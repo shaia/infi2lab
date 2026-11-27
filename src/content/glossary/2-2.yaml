@@ -1,0 +1,28 @@
+# Terms first defined in lesson 2.2 (integration by parts and reduction formulas).
+- id: integration-by-parts
+  term: אינטגרציה בחלקים
+  en: integration by parts
+  symbol: '\int_a^b u\,v''=\big[uv\big]_a^b-\int_a^b u''\,v'
+  definition: >-
+    לפונקציות $u,v$ גזירות ברציפות ב-$[a,b]$: $\int_a^b u\,v'=\big[uv\big]_a^b-\int_a^b u'\,v$. זה כלל המכפלה
+    לגזירה, $(uv)'=u'v+uv'$, אחרי ניוטון-לייבניץ.
+  reject: ['אינטגרציה לפי חלקים']
+  lesson: '2.2'
+- id: reduction-formula
+  term: נוסחת נסיגה
+  en: reduction formula
+  definition: >-
+    נוסחה שמבטאת אינטגרל שתלוי במספר טבעי $n$ דרך אותו אינטגרל עם $n$ קטן יותר. למשל, ל-$W_n=\int_0^{\pi/2}\sin^nx\,dx$:
+    $W_n=\frac{n-1}{n}W_{n-2}$, עם $W_0=\frac\pi2$ ו-$W_1=1$.
+  reject: []
+  lesson: '2.2'
+- id: integral-remainder
+  term: שארית אינטגרלית
+  en: integral form of the remainder
+  symbol: 'f(x)-T_n(x)=\frac{1}{n!}\int_a^x f^{(n+1)}(t)(x-t)^n\,dt'
+  definition: >-
+    כש-$f^{(n+1)}$ רציפה בקטע שבין $a$ ל-$x$, ההפרש בין $f(x)$ לפולינום טיילור $T_n(x)$ סביב $a$ שווה
+    $\frac{1}{n!}\int_a^x f^{(n+1)}(t)(x-t)^n\,dt$. ב-$n=0$ זו נוסחת ניוטון-לייבניץ, וכל אינטגרציה בחלקים מעלה את
+    $n$ באחד.
+  reject: []
+  lesson: '2.2'

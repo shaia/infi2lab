@@ -1,0 +1,383 @@
+# Lesson 3.3 — absolute and conditional convergence of improper integrals; Dirichlet and Abel.
+# Objectives (src/course.ts):
+#   OBJ-3.3-1  prove that an absolutely convergent improper integral converges
+#   OBJ-3.3-2  state and apply the Dirichlet and Abel tests for improper integrals
+#   OBJ-3.3-3  prove that the integral of sin x / x over the ray converges conditionally and not absolutely
+# Keys recomputed in screens/tools/recompute-improper.py.
+chapter: 3
+questions:
+  - id: Q-3.3-def
+    type: mc
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מה פירוש "$\int_a^\infty f(x)\,dx$ מתכנס בתנאי"?
+    choices:
+      - text: '$\int_a^\infty f$ מתכנס ו-$\int_a^\infty|f|$ מתבדר'
+        correct: true
+        feedback: >-
+          נכון. ההתכנסות "מותנית" בביטולים בין השטחים החיוביים לשליליים; בלעדיהם, ב-$|f|$, השטח אינסופי. הדוגמה
+          היסודית: $\frac{\sin x}{x}$.
+      - text: '$\int_a^\infty|f|$ מתכנס ו-$\int_a^\infty f$ מתבדר'
+        feedback: >-
+          זה לא יכול לקרות: אינטגרל שמתכנס בהחלט מתכנס (המשפט של השיעור). הכיוון שנכשל הוא ההפוך: התכנסות לא גוררת
+          התכנסות בהחלט.
+        misconception: MC-c3-conv-implies-abs
+      - text: '$\int_a^\infty f$ מתכנס אף ש-$f(x)$ לא שואפת ל-$0$'
+        feedback: >-
+          זה לא קשור לבהחלט או בתנאי. פונקציית הקוצים של שיעור 3.1 לא שואפת ל-$0$, והיא אי-שלילית, ולכן האינטגרל שלה
+          מתכנס בהחלט.
+        misconception: MC-c3-integrand-to-zero-needed
+
+  - id: Q-3.3-converse
+    type: twotier
+    objectives: [OBJ-3.3-1, OBJ-3.3-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: אם $\int_1^\infty f$ מתכנס, אז $\int_1^\infty|f|$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. רק הכיוון ההפוך הוא משפט.
+      - text: נכון
+        feedback: >-
+          $\int_1^\infty\frac{\sin x}{x}\,dx$ מתכנס, ו-$\int_1^\infty\frac{|\sin x|}{x}\,dx$ מתבדר.
+        misconception: MC-c3-conv-implies-abs
+    reasons:
+      - text: '$f(x)=\frac{\sin x}{x}$: האינטגרל מתכנס, ושל $|f|$ מתבדר כי בכל קטע $[k\pi,(k+1)\pi]$ הוא לפחות $\frac{2}{(k+1)\pi}$'
+        correct: true
+        feedback: >-
+          בדיוק. סכום החסמים הוא טור הרמוני (כפול $\frac2\pi$), ולכן השטח של $|f|$ אינסופי.
+      - text: '$|f|\ge f$, ולכן $\int|f|\ge\int f$, וזה מספר סופי'
+        feedback: >-
+          חסם מלרע סופי לא אומר דבר על התכנסות. צריך חסם מלעיל, והוא בכיוון ההפוך: $|f|$ גדולה מ-$f$.
+        misconception: MC-c3-comparison-wrong-direction
+      - text: 'אם $\int f$ מתכנס אז $f\to0$, ולכן גם $|f|\to0$ ו-$\int|f|$ מתכנס'
+        feedback: >-
+          שני הצעדים שגויים: התכנסות לא מחייבת $f\to0$, ו-$|f|\to0$ לא מספיק להתכנסות ($\frac1x$).
+        misconception: MC-c3-integrand-to-zero-enough
+
+  - id: Q-3.3-dirichlet-statement
+    type: mc
+    objectives: [OBJ-3.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f$ רציפה ב-$[a,\infty)$ ו-$g$ גזירה ברציפות שם. מהן ההנחות של מבחן דיריכלה, שמבטיחות ש-$\int_a^\infty f(x)g(x)\,dx$
+      מתכנס?
+    choices:
+      - text: 'האינטגרלים $F(R)=\int_a^R f$ חסומים, ו-$g$ מונוטונית ושואפת ל-$0$'
+        correct: true
+        feedback: >-
+          נכון. למשל $f=\sin x$ ($|F(R)|\le2$) ו-$g=\frac1x$. זו המקבילה של מבחן דיריכלה לטורים מאינפי 1, עם
+          $\int_a^R f$ במקום הסכומים החלקיים.
+      - text: '$f$ חסומה, ו-$g$ מונוטונית ושואפת ל-$0$'
+        feedback: >-
+          $f\equiv1$ חסומה, $g=\frac1x$ יורדת ל-$0$, ו-$\int_1^\infty\frac{dx}{x}$ מתבדר. החסימות הנדרשת היא של
+          האינטגרלים $F(R)$.
+        misconception: MC-c3-dirichlet-bounded-f-enough
+      - text: 'האינטגרלים $F(R)$ חסומים, ו-$g(x)\to0$'
+        feedback: >-
+          בלי מונוטוניות המבחן נכשל: עם $g=\frac{1}{\sqrt x}+\frac{\sin x}{x}$ (חיובית, שואפת ל-$0$) האינטגרל
+          $\int_1^\infty\sin x\,g(x)\,dx$ מתבדר.
+        misconception: MC-c3-dirichlet-no-monotone
+      - text: '$\int_a^\infty f$ מתכנס, ו-$g$ מונוטונית וחסומה'
+        feedback: >-
+          זה מבחן **אבל**, משפט נכון אחר. בדיריכלה ההנחה על $f$ חלשה יותר (חסימות במקום התכנסות), ולכן ההנחה על $g$
+          חזקה יותר (שואפת ל-$0$ במקום חסומה).
+        misconception: MC-c3-abel-dirichlet-swap
+
+  - id: Q-3.3-sinx-zero
+    type: twotier
+    objectives: [OBJ-3.3-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: ב-$\int_0^\infty\frac{\sin x}{x}\,dx$ יש שתי נקודות בעייתיות, $0$ ו-$\infty$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הנקודה הבעייתית היחידה היא $\infty$.
+      - text: נכון
+        feedback: >-
+          המכנה מתאפס ב-$0$, אבל המנה חסומה שם: $\frac{\sin x}{x}\to1$.
+        misconception: MC-c3-sinx-over-x-at-zero
+    reasons:
+      - text: '$\frac{\sin x}{x}\to1$ כש-$x\to0$, ולכן הפונקציה חסומה ב-$(0,1]$ ומשלימים אותה ברציפות בערך $1$ ב-$0$'
+        correct: true
+        feedback: >-
+          בדיוק. $\int_0^1\frac{\sin x}{x}\,dx$ הוא אינטגרל רימן של פונקציה רציפה בקטע סגור (שיעור 1.3).
+      - text: 'המכנה מתאפס ב-$0$, וכל נקודה שבה הנוסחה לא מוגדרת היא נקודה בעייתית'
+        feedback: >-
+          נקודה בעייתית היא נקודה שבה הפונקציה לא חסומה (או קצה אינסופי). כאן היא חסומה ליד $0$.
+        misconception: MC-c3-sinx-over-x-at-zero
+      - text: 'ליד $0$ הפונקציה מתנהגת כמו $\frac1x$, שמתבדרת'
+        feedback: >-
+          $\sin x\approx x$ ליד $0$, ולכן $\frac{\sin x}{x}\approx1$, לא $\frac1x$. ההתנהגות כמו $\frac1x$ היא של
+          $\frac{|\sin x|}{x}$ בממוצע **באינסוף**.
+        misconception: MC-c3-sinx-over-x-at-zero
+
+  - id: Q-3.3-abs-proof
+    type: rank
+    objectives: [OBJ-3.3-1]
+    level: mid
+    prompt: >-
+      הוכחה: $f$ אינטגרבילית בכל קטע $[a,R]$ ו-$\int_a^\infty|f|$ מתכנס. אז $\int_a^\infty f$ מתכנס.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: eps
+        label: 'יהי $\varepsilon>0$.'
+      - id: cauchyabs
+        label: 'לפי קריטריון קושי (שיעור 3.1) עבור $\int_a^\infty|f|$, יש $M$ כך ש-$\int_{R_1}^{R_2}|f|<\varepsilon$ לכל $R_2>R_1>M$.'
+      - id: ineq
+        label: 'לכל $R_2>R_1>M$: $\left|\int_{R_1}^{R_2}f\right|\le\int_{R_1}^{R_2}|f|<\varepsilon$ (שיעור 1.4).'
+      - id: done
+        label: 'זה תנאי קושי עבור $\int_a^\infty f$, ולפי הכיוון השני של הקריטריון $\int_a^\infty f$ מתכנס.'
+    order: [eps, cauchyabs, ineq, done]
+    correctFeedback: >-
+      נכון. הוכחה אחרת: $0\le f+|f|\le2|f|$, ולכן $\int(f+|f|)$ מתכנס לפי מבחן ההשוואה, ו-$f=(f+|f|)-|f|$.
+    wrongFeedback: >-
+      התחילו מ-$\varepsilon$, קחו את ה-$M$ של $|f|$, העבירו אותו ל-$f$ באי-שוויון של הערך המוחלט, וסיימו בקריטריון
+      קושי.
+
+  - id: Q-3.3-cos-x2
+    type: twotier
+    objectives: [OBJ-3.3-1]
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\int_1^\infty\frac{\cos x}{x^2}\,dx$ מתכנס בהחלט.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. הערך המוחלט חסום על ידי פונקציה עם אינטגרל מתכנס.
+      - text: 'לא נכון: הוא מתכנס רק בתנאי'
+        feedback: >-
+          דעיכה כמו $\frac1{x^2}$ חזקה מספיק כדי שגם $|f|$ תתכנס: $\left|\frac{\cos x}{x^2}\right|\le\frac1{x^2}$.
+        misconception: MC-c3-dirichlet-gives-absolute
+    reasons:
+      - text: '$\left|\frac{\cos x}{x^2}\right|\le\frac{1}{x^2}$ ו-$\int_1^\infty\frac{dx}{x^2}$ מתכנס, ולכן $\int|f|$ מתכנס לפי מבחן ההשוואה'
+        correct: true
+        feedback: >-
+          בדיוק. מבחן ההשוואה מופעל על $|f|\ge0$, וזה מה שבהחלט אומר.
+      - text: 'מבחן דיריכלה עם $f=\cos x$ ו-$g=\frac{1}{x^2}$'
+        feedback: >-
+          דיריכלה מוכיח רק שהאינטגרל מתכנס, לא שהוא מתכנס בהחלט. לשם כך בודקים את $\int|f|$.
+        misconception: MC-c3-dirichlet-gives-absolute
+      - text: '$\frac{\cos x}{x^2}\to0$'
+        feedback: >-
+          שאיפה לאפס לא מספיקה, לא להתכנסות ולא להתכנסות בהחלט.
+        misconception: MC-c3-integrand-to-zero-enough
+
+  - id: Q-3.3-classify
+    type: mc
+    objectives: [OBJ-3.3-2, OBJ-3.3-1]
+    level: mid
+    prompt: >-
+      סווגו את $\int_1^\infty\frac{\cos x}{\sqrt x}\,dx$: מתכנס בהחלט, מתכנס בתנאי, או מתבדר?
+    choices:
+      - text: מתכנס בתנאי
+        correct: true
+        feedback: >-
+          נכון. מתכנס לפי דיריכלה: $\left|\int_1^R\cos x\,dx\right|\le2$, ו-$\frac{1}{\sqrt x}$ יורדת ל-$0$. לא בהחלט:
+          $\frac{|\cos x|}{\sqrt x}\ge\frac{\cos^2x}{\sqrt x}=\frac{1}{2\sqrt x}+\frac{\cos2x}{2\sqrt x}$; האינטגרל של
+          המחובר השני מתכנס (דיריכלה) ושל הראשון מתבדר, ולכן הסכום מתבדר.
+      - text: מתכנס בהחלט
+        feedback: >-
+          דיריכלה נותן רק התכנסות. ובהחלט זה לא קורה: $|\cos x|\ge\cos^2x$, וממוצע $\cos^2x$ הוא $\frac12$, כך
+          ש-$\frac{|\cos x|}{\sqrt x}$ "כמו" $\frac{1}{2\sqrt x}$, עם $p=\frac12\le1$.
+        misconception: MC-c3-dirichlet-gives-absolute
+      - text: 'מתבדר: הפונקציה מתנהגת כמו $\frac{1}{\sqrt x}$, ו-$\frac12\le1$'
+        feedback: >-
+          השוואה לפי סדר גודל היא לפונקציות אי-שליליות. כאן הסימן מתחלף, והביטולים נותנים התכנסות.
+        misconception: MC-c3-comparison-needs-nonneg
+
+  - id: Q-3.3-abel
+    type: mc
+    objectives: [OBJ-3.3-2]
+    level: mid
+    prompt: >-
+      איך מוכיחים ש-$\int_1^\infty\frac{\sin x}{x}\arctan x\,dx$ מתכנס?
+    choices:
+      - text: 'מבחן אבל: $\int_1^\infty\frac{\sin x}{x}$ מתכנס, ו-$\arctan x$ עולה וחסומה'
+        correct: true
+        feedback: >-
+          נכון. $\arctan x$ לא שואפת ל-$0$ (היא שואפת ל-$\frac\pi2$), ולכן דיריכלה לא חל ישירות; אבל דורש רק מונוטונית
+          וחסומה, בתמורה להתכנסות של $\int f$.
+      - text: 'מבחן דיריכלה עם $f=\frac{\sin x}{x}$ ו-$g=\arctan x$'
+        feedback: >-
+          דיריכלה דורש ש-$g\to0$, ו-$\arctan x\to\frac\pi2$. (עם $f=\sin x$ ו-$g=\arctan x$ המסקנה אפילו שגויה:
+          $\int_1^\infty\sin x\arctan x\,dx$ מתבדר.)
+        misconception: MC-c3-abel-dirichlet-swap
+      - text: 'בהחלט: $\left|\frac{\sin x}{x}\arctan x\right|\le\frac{\pi}{2x}$'
+        feedback: >-
+          אי-השוויון נכון, אבל $\int_1^\infty\frac{dx}{x}$ מתבדר, וחסם מלעיל מתבדר לא אומר דבר.
+        misconception: MC-c3-comparison-wrong-direction
+
+  - id: Q-3.3-sinx-lower
+    type: numeric
+    objectives: [OBJ-3.3-3]
+    level: mid
+    prompt: >-
+      בהוכחה ש-$\int_\pi^\infty\frac{|\sin x|}{x}\,dx$ מתבדר חוסמים בכל קטע $[k\pi,(k+1)\pi]$ את $\frac1x$ מלרע
+      ב-$\frac{1}{(k+1)\pi}$, ומשתמשים ב-$\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx=2$. מהו החסם התחתון שמתקבל כך
+      ל-$\int_\pi^{4\pi}\frac{|\sin x|}{x}\,dx$? תשובה מדויקת (אפשר לכתוב ביטוי עם pi).
+    answer: 0.689671420065
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac2\pi\left(\frac12+\frac13+\frac14\right)=\frac{13}{6\pi}\approx0.6897$. (הערך האמיתי כ-$0.8730$.) באופן
+      כללי $\int_\pi^{N\pi}\frac{|\sin x|}{x}\,dx\ge\frac2\pi\sum_{k=2}^{N}\frac1k$, ואגף ימין שואף לאינסוף.
+    wrongFeedback: >-
+      יש שלושה קטעים, $k=1,2,3$. בכל אחד האינטגרל לפחות $\frac{2}{(k+1)\pi}$. סכמו.
+    commonWrong:
+      - value: 1.16713624934
+        feedback: >-
+          $\frac{2}{\pi}\left(1+\frac12+\frac13\right)=\frac{11}{3\pi}$ משתמש ב-$\frac{1}{k\pi}$, שגדול מ-$\frac1x$ בקטע:
+          זה חסם **עליון**, ולהתבדרות הוא לא עוזר.
+        misconception: MC-c3-comparison-wrong-direction
+
+  - id: Q-3.3-sinx-facts
+    type: multi
+    objectives: [OBJ-3.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מה נכון לגבי $\int_0^\infty\frac{\sin x}{x}\,dx$? סמנו את כולם.
+    choices:
+      - text: 'הנקודה הבעייתית היחידה היא $\infty$'
+        correct: true
+        feedback: 'נכון: $\frac{\sin x}{x}\to1$ ליד $0$.'
+      - text: האינטגרל מתכנס
+        correct: true
+        feedback: 'נכון: דיריכלה ב-$[1,\infty)$ עם $\sin x$ ו-$\frac1x$; ב-$[0,1]$ זה אינטגרל רימן רגיל.'
+      - text: '$\int_0^\infty\frac{|\sin x|}{x}\,dx$ מתבדר'
+        correct: true
+        feedback: 'נכון: בכל קטע $[k\pi,(k+1)\pi]$ לפחות $\frac{2}{(k+1)\pi}$, טור הרמוני.'
+      - text: האינטגרל מתכנס בהחלט
+        feedback: >-
+          $\int|f|$ מתבדר, ולכן ההתכנסות בתנאי בלבד.
+        misconception: MC-c3-conv-implies-abs
+      - text: 'האינטגרל מתבדר, כי באינסוף הפונקציה מתנהגת כמו $\frac1x$'
+        feedback: >-
+          השוואה לפי סדר גודל היא לפונקציות אי-שליליות. כאן הסימן מתחלף בכל קטע באורך $\pi$, והשטחים מתבטלים חלקית.
+        misconception: MC-c3-comparison-needs-nonneg
+      - text: 'יש נקודה בעייתית גם ב-$0$'
+        feedback: >-
+          הפונקציה חסומה ליד $0$ ומשלימים אותה ברציפות. נקודה בעייתית היא נקודה של אי-חסימות.
+        misconception: MC-c3-sinx-over-x-at-zero
+
+  - id: Q-3.3-no-monotone
+    type: twotier
+    objectives: [OBJ-3.3-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $g$ רציפה וחיובית ב-$[1,\infty)$ ו-$g(x)\to0$, אז $\int_1^\infty\sin x\cdot g(x)\,dx$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. ההנחה שחסרה היא המונוטוניות של $g$, וזו לא הנחה טכנית.
+      - text: 'נכון, לפי מבחן דיריכלה'
+        feedback: >-
+          דיריכלה דורש ש-$g$ **מונוטונית** ושואפת ל-$0$. בלי מונוטוניות $g$ יכולה "להתאים" את עצמה לסימן של $\sin x$.
+        misconception: MC-c3-dirichlet-no-monotone
+    reasons:
+      - text: >-
+          $g(x)=\frac{1}{\sqrt x}+\frac{\sin x}{x}$ חיובית ושואפת ל-$0$, ו-$\sin x\,g(x)=\frac{\sin x}{\sqrt x}+\frac{\sin^2x}{x}$:
+          האינטגרל של המחובר הראשון מתכנס ושל השני מתבדר
+        correct: true
+        feedback: >-
+          בדיוק. $g>0$ כי $\frac1{\sqrt x}\ge\frac1x>\frac{|\sin x|}{x}$ ל-$x\ge1$. $\frac{\sin^2x}{x}=\frac{1}{2x}-\frac{\cos2x}{2x}$,
+          והאינטגרל של $\frac{\cos 2x}{2x}$ מתכנס (דיריכלה), ושל $\frac1{2x}$ לא. אילו $\int\sin x\,g$ היה מתכנס,
+          גם $\int\frac{\sin^2x}{x}=\int\sin x\,g-\int\frac{\sin x}{\sqrt x}$ היה מתכנס. (במספרים: האינטגרל עד $R$ גדל
+          כמו $\frac12\ln R$.)
+      - text: '$\left|\int_1^R\sin x\,dx\right|\le2$ ו-$g\to0$, וזה מה שדיריכלה צריך'
+        feedback: >-
+          חסרה המונוטוניות של $g$. בהוכחה היא נותנת $\int_{R_1}^{R_2}|g'|=g(R_1)-g(R_2)$.
+        misconception: MC-c3-dirichlet-no-monotone
+      - text: '$|\sin x\,g(x)|\le g(x)\to0$'
+        feedback: >-
+          שאיפה לאפס של הפונקציה לא מספיקה להתכנסות של האינטגרל ($\frac1x$).
+        misconception: MC-c3-integrand-to-zero-enough
+
+  - id: Q-3.3-sin-x2
+    type: mc
+    objectives: [OBJ-3.3-2]
+    level: exam
+    prompt: >-
+      סווגו את $\int_1^\infty\sin\left(x^2\right)dx$.
+    choices:
+      - text: 'מתכנס בתנאי'
+        correct: true
+        feedback: >-
+          נכון. בהצבה $t=x^2$ על $[1,R]$ (שיעור 2.1) ומעבר לגבול: $\int_1^\infty\sin\left(x^2\right)dx=\int_1^\infty\frac{\sin t}{2\sqrt t}\,dt$,
+          שמתכנס לפי דיריכלה (כ-$0.3164$). לא בהחלט: $\frac{|\sin t|}{2\sqrt t}\ge\frac{\sin^2t}{2\sqrt t}=\frac{1-\cos2t}{4\sqrt t}$,
+          והאינטגרל של אגף ימין מתבדר.
+      - text: 'מתבדר, כי $\sin\left(x^2\right)$ לא שואפת ל-$0$'
+        feedback: >-
+          לאינטגרלים אין תנאי "האיבר שואף לאפס". כאן הפונקציה מתנודדת מהר יותר ויותר, והשטחים מתבטלים.
+        misconception: MC-c3-integrand-to-zero-needed
+      - text: מתכנס בהחלט
+        feedback: >-
+          אחרי ההצבה $|\sin(x^2)|$ הופך ל-$\frac{|\sin t|}{2\sqrt t}$, ש"בממוצע" כמו $\frac{1}{\pi\sqrt t}$, עם $p=\frac12$:
+          מתבדר.
+        misconception: MC-c3-conv-implies-abs
+      - text: 'מתבדר: $\left|\sin\left(x^2\right)\right|\le1$, ו-$\int_1^\infty1\,dx$ מתבדר'
+        feedback: >-
+          חסם מלעיל מתבדר לא אומר דבר.
+        misconception: MC-c3-comparison-wrong-direction
+
+  - id: Q-3.3-dirichlet-proof
+    type: rank
+    objectives: [OBJ-3.3-2]
+    level: exam
+    prompt: >-
+      הוכחת מבחן דיריכלה: $f$ רציפה ב-$[a,\infty)$ עם $|F(R)|\le M$ לכל $R$, כאשר $F(R)=\int_a^R f$; $g$ גזירה
+      ברציפות, יורדת ושואפת ל-$0$ (ולכן $g\ge0$ ו-$g'\le0$). אז $\int_a^\infty fg$ מתכנס.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: parts
+        label: 'לכל $a\le R_1<R_2$, אינטגרציה בחלקים (שיעור 2.2): $\int_{R_1}^{R_2}fg=F(R_2)g(R_2)-F(R_1)g(R_1)-\int_{R_1}^{R_2}Fg''$.'
+      - id: boundary
+        label: 'מ-$|F|\le M$ ו-$g\ge0$: $|F(R_2)g(R_2)-F(R_1)g(R_1)|\le M\left(g(R_1)+g(R_2)\right)$.'
+      - id: integral
+        label: 'מ-$g''\le0$: $\left|\int_{R_1}^{R_2}Fg''\right|\le M\int_{R_1}^{R_2}(-g'')=M\left(g(R_1)-g(R_2)\right)$.'
+      - id: sum
+        label: 'יחד: $\left|\int_{R_1}^{R_2}fg\right|\le2Mg(R_1)$.'
+      - id: cauchy
+        label: 'יהי $\varepsilon>0$; כי $g\to0$ יש $K$ עם $2Mg(R_1)<\varepsilon$ לכל $R_1>K$, וזה תנאי קושי (שיעור 3.1). לכן $\int_a^\infty fg$ מתכנס.'
+    order: [parts, boundary, integral, sum, cauchy]
+    correctFeedback: >-
+      נכון. שימו לב איפה כל הנחה נכנסה: חסימות $F$ בשני החסמים, $g\ge0$ בחסם של האיברים בקצוות, $g'\le0$
+      (המונוטוניות) בחישוב $\int|g'|=g(R_1)-g(R_2)$, ו-$g\to0$ רק בשלב האחרון.
+    wrongFeedback: >-
+      התחילו באינטגרציה בחלקים בקטע $[R_1,R_2]$, חסמו כל אחד משני האיברים בנפרד, חברו, ורק אז הפעילו את קריטריון קושי.
+
+  - id: Q-3.3-abs-diverge-proof
+    type: rank
+    objectives: [OBJ-3.3-3]
+    level: exam
+    prompt: >-
+      הוכחה ש-$\int_0^\infty\frac{\sin x}{x}\,dx$ אינו מתכנס בהחלט, כלומר ש-$\int_\pi^\infty\frac{|\sin x|}{x}\,dx$ מתבדר.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: bound
+        label: 'לכל $k\in\mathbb{N}$ ו-$x\in[k\pi,(k+1)\pi]$: $\frac{|\sin x|}{x}\ge\frac{|\sin x|}{(k+1)\pi}$.'
+      - id: piece
+        label: '$\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx=2$, ולכן $\int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx\ge\frac{2}{(k+1)\pi}$.'
+      - id: sum
+        label: 'סכימה על $k=1,\dots,N-1$ ואדיטיביות: $\int_\pi^{N\pi}\frac{|\sin x|}{x}\,dx\ge\frac2\pi\sum_{k=2}^{N}\frac1k$.'
+      - id: harmonic
+        label: 'הטור ההרמוני מתבדר (אינפי 1), ולכן אגף ימין שואף לאינסוף כש-$N\to\infty$.'
+      - id: done
+        label: 'הפונקציה אי-שלילית, ולכן $R\mapsto\int_\pi^R\frac{|\sin x|}{x}\,dx$ עולה; היא לא חסומה, ולכן מתבדרת.'
+    order: [bound, piece, sum, harmonic, done]
+    correctFeedback: >-
+      נכון. יחד עם ההתכנסות (דיריכלה) זה אומר ש-$\int_0^\infty\frac{\sin x}{x}\,dx$ מתכנס בתנאי.
+    wrongFeedback: >-
+      חסמו בקטע אחד, חשבו את האינטגרל בקטע, סכמו את הקטעים, השוו לטור ההרמוני, ורק בסוף הסיקו התבדרות מהמונוטוניות.

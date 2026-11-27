@@ -1,0 +1,19 @@
+# Misconceptions first detected in lesson 6.5 (expansions of the elementary functions, the binomial series).
+- id: MC-c6-binomial-coefficient
+  title: מחשבים מקדם בינומי מוכלל כמו מקדם בינומי רגיל, או מאבדים סימן
+  belief: >-
+    המקדם של $x^3$ ב-$\sqrt{1+x}$ הוא $\frac{(1/2)^3}{3!}$, או שכל המקדמים של $\sqrt{1+x}$ חיוביים.
+  truth: >-
+    $\binom{\alpha}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$: הגורמים יורדים באחד בכל צעד. ל-$\alpha=\frac12$,
+    $k=3$: $\frac{\frac12\cdot\left(-\frac12\right)\cdot\left(-\frac32\right)}{6}=\frac1{16}$, ול-$k=2$ המקדם
+    $-\frac18$ שלילי.
+  remedy: { lesson: '6.5', label: 'המקדם הבינומי המוכלל' }
+
+- id: MC-c6-expansion-where-defined
+  title: חושבים שפיתוח לטור נכון בכל מקום שבו הפונקציה מוגדרת
+  belief: >-
+    $\ln(1+x)=\sum_{n\ge1}\frac{(-1)^{n+1}x^n}{n}$ לכל $x>-1$, כי שם הלוגריתם מוגדר.
+  truth: >-
+    הפיתוח נכון רק איפה שהטור מתכנס ל-$f$: ל-$\ln(1+x)$ זה $(-1,1]$. ב-$x>1$ האיבר הכללי $\frac{x^n}{n}$ אינו
+    שואף לאפס והטור מתבדר, אף ש-$\ln(1+x)$ מוגדר.
+  remedy: { lesson: '6.5', label: 'איפה כל פיתוח נכון' }

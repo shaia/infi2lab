@@ -1,0 +1,314 @@
+# Chapter 6 — exam questions in the style of an 80132 final (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Keys recomputed in screens/tools/recompute-ch6.py.
+chapter: 6
+questions:
+  - id: Q-6-exam-1
+    type: exam
+    title: טור חזקות, סכום סגור וערך בקצה
+    prompt: >-
+      נתון טור החזקות $f(x)=\sum_{n=1}^{\infty}\frac{x^n}{n(n+1)}$.
+    parts:
+      - label: א
+        points: 4
+        type: numeric
+        objectives: [OBJ-6.1-2]
+        prompt: 'חשבו את רדיוס ההתכנסות של הטור.'
+        answer: 1
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. $\left|\frac{a_{n+1}}{a_n}\right|=\frac{n(n+1)}{(n+1)(n+2)}=\frac{n}{n+2}\to1$, ולכן $R=1$.
+        wrongFeedback: 'חשבו את גבול המנה של המקדמים וקחו את ההפכי.'
+        commonWrong:
+          - value: 0
+            feedback: >-
+              המקדמים שואפים לאפס, אבל לאט, כמו $\frac1{n^2}$: $\sqrt[n]{n(n+1)}\to1$, ולכן $R=1$.
+
+      - label: ב
+        points: 5
+        type: mc
+        objectives: [OBJ-6.1-3]
+        qualitative: true
+        prompt: 'מהו קטע ההתכנסות של הטור?'
+        choices:
+          - text: '$[-1,1]$'
+            correct: true
+            feedback: >-
+              נכון. בשני הקצוות $\left|\frac{(\pm1)^n}{n(n+1)}\right|\le\frac1{n^2}$, והטור מתכנס בהחלט.
+          - text: '$(-1,1)$'
+            feedback: >-
+              בקצוות הטור מתכנס בהחלט: השוו ל-$\sum\frac{1}{n^2}$.
+            misconception: MC-c6-endpoints-alike
+          - text: '$[-1,1)$'
+            feedback: >-
+              ב-$x=1$ הטור הוא $\sum\frac1{n(n+1)}=1$, טור טלסקופי מתכנס. זה לא $\sum\frac1n$.
+            misconception: MC-c6-endpoints-alike
+
+      - label: ג
+        points: 10
+        type: open
+        objectives: [OBJ-6.2-3, OBJ-6.2-2]
+        prompt: >-
+          הוכיחו שלכל $x\in(-1,1)$, $x\ne0$, מתקיים $f(x)=1+\frac{1-x}{x}\ln(1-x)$.
+        solution:
+          - kind: given
+            text: '$f(x)=\sum_{n\ge1}\frac{x^n}{n(n+1)}$ עם רדיוס התכנסות $1$ (סעיף א).'
+          - kind: goal
+            text: '$f(x)=1+\frac{1-x}{x}\ln(1-x)$ לכל $0<|x|<1$.'
+          - kind: idea
+            text: >-
+              המכנה $n(n+1)$ נולד משתי אינטגרציות של טור הנדסי. נכפול ב-$x$ כדי שהחזקות יתאימו, נגזור פעם אחת
+              ונזהה טור מוכר, ואז נחזור באינטגרל.
+          - kind: definition
+            text: 'נגדיר $g(x)=xf(x)=\sum_{n\ge1}\frac{x^{n+1}}{n(n+1)}$ ב-$(-1,1)$; הרדיוס של טור זה גם $1$.'
+          - kind: theorem
+            text: >-
+              סכום של טור חזקות גזיר בפנים קטע ההתכנסות, ואת הנגזרת מקבלים בגזירה איבר-איבר (שיעור 6.2):
+              $g'(x)=\sum_{n\ge1}\frac{x^n}{n}$ לכל $|x|<1$.
+          - kind: step
+            text: >-
+              $\sum_{n\ge1}\frac{x^n}{n}=-\ln(1-x)$ ב-$(-1,1)$: לשני הצדדים אותה נגזרת, $\sum_{n\ge0}x^n=\frac{1}{1-x}$
+              (גזירה איבר-איבר), ושניהם מתאפסים ב-$0$; לפי לגרנז' ההפרש קבוע, ולכן אפס.
+          - kind: computation
+            text: >-
+              נגדיר $h(x)=(1-x)\ln(1-x)+x$. אז $h'(x)=-\ln(1-x)-1+1=-\ln(1-x)$ ו-$h(0)=0$.
+          - kind: step
+            text: >-
+              $g'=h'$ ב-$(-1,1)$ ו-$g(0)=0=h(0)$; ההפרש $g-h$ גזיר עם נגזרת אפס בקטע, ולכן לפי לגרנז' הוא קבוע, ושווה
+              לערכו ב-$0$, כלומר $0$. לכן $g(x)=(1-x)\ln(1-x)+x$.
+          - kind: check
+            text: >-
+              פיתוח של $h$: $(1-x)\left(-x-\frac{x^2}{2}-\frac{x^3}{3}\right)+x+O(x^4)=\frac{x^2}{2}+\frac{x^3}{6}+O(x^4)$,
+              ואכן $\frac{x^2}{1\cdot2}+\frac{x^3}{2\cdot3}$ הם שני האיברים הראשונים של $g$.
+          - kind: result
+            text: 'לכל $0<|x|<1$: $f(x)=\frac{g(x)}{x}=1+\frac{1-x}{x}\ln(1-x)$.'
+        rubric:
+          - text: מגדירים את x כפול f כדי שגזירה אחת תיתן טור מוכר
+            weight: 2
+          - text: מצדיקים את הגזירה איבר-איבר בפנים קטע ההתכנסות, עם הרדיוס
+            weight: 3
+          - text: מזהים את סכום הטור של x בחזקת n חלקי n כמינוס הלוגריתם של 1 פחות x, עם הצדקה
+            weight: 2
+          - text: עוברים מנגזרות שוות וערך שווה באפס לשוויון הפונקציות (לגרנז'), ומחלקים ב-x רק כש-x שונה מאפס
+            weight: 3
+
+      - label: ד
+        points: 6
+        type: numeric
+        standalone: false
+        objectives: [OBJ-6.3-1, OBJ-6.3-2]
+        prompt: >-
+          בעזרת סעיף ג ומשפט אבל, חשבו את $\sum_{n=1}^{\infty}\frac{(-1)^n}{n(n+1)}$. תשובה מדויקת (אפשר להקליד למשל 1-2*ln(2)).
+        answer: -0.386294361120
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $1-2\ln2$. הטור מתכנס ב-$x=-1$ (סעיף ב), ולכן לפי משפט אבל
+          $\sum\frac{(-1)^n}{n(n+1)}=\lim_{x\to-1^+}f(x)=1+\frac{2}{-1}\ln2=1-2\ln2$, כי הביטוי מסעיף ג רציף ב-$-1$.
+        wrongFeedback: >-
+          הציבו $x\to-1^+$ בנוסחה מסעיף ג. משפט אבל הוא שמתיר זאת.
+        commonWrong:
+          - value: 0.386294361120
+            feedback: >-
+              הסימן: ב-$x=-1$, $\frac{1-x}{x}=\frac{2}{-1}=-2$, והתוצאה $1-2\ln2<0$. (האיבר הראשון של הטור, $-\frac12$,
+              שלילי.)
+          - value: 1
+            feedback: >-
+              $1=f(1)=\sum\frac1{n(n+1)}$, הקצה השני.
+
+  - id: Q-6-exam-2
+    type: exam
+    title: פונקציה חלקה שאינה שווה לטור הטיילור שלה
+    prompt: >-
+      נגדיר $f(x)=e^{-1/x^2}$ לכל $x\ne0$, ו-$f(0)=0$.
+    parts:
+      - label: א
+        points: 12
+        type: open
+        objectives: [OBJ-6.4-2]
+        prompt: >-
+          הוכיחו ש-$f$ גזירה אינסוף פעמים בכל הישר, ו-$f^{(n)}(0)=0$ לכל $n\ge0$.
+        solution:
+          - kind: goal
+            text: 'לכל $n\ge0$ הנגזרת $f^{(n)}$ קיימת בכל הישר, ו-$f^{(n)}(0)=0$.'
+          - kind: idea
+            text: >-
+              מחוץ לאפס כל הנגזרות הן פולינום ב-$\frac1x$ כפול $e^{-1/x^2}$. באפס מחשבים מהגדרת הנגזרת, והאקספוננט
+              שואף לאפס מהר יותר מכל חזקה של $\frac1x$ שואפת לאינסוף.
+          - kind: step
+            text: >-
+              טענת עזר 1: לכל $n\ge0$ יש פולינום $P_n$ כך ש-$f^{(n)}(x)=P_n\left(\frac1x\right)e^{-1/x^2}$ לכל $x\ne0$.
+              באינדוקציה: $P_0=1$. אם הטענה נכונה ל-$n$, אז לפי כללי הגזירה, לכל $x\ne0$,
+              $f^{(n+1)}(x)=\left(-\frac{1}{x^2}P_n'\left(\frac1x\right)+\frac{2}{x^3}P_n\left(\frac1x\right)\right)e^{-1/x^2}$,
+              כלומר $P_{n+1}(t)=-t^2P_n'(t)+2t^3P_n(t)$, שוב פולינום.
+          - kind: step
+            text: >-
+              טענת עזר 2: לכל $k\ge0$, $\lim_{x\to0}\frac{1}{|x|^k}e^{-1/x^2}=0$. נציב $t=\frac1{|x|}\to\infty$: צריך
+              $t^ke^{-t^2}\to0$. מתקיים $e^{s}\ge\frac{s^m}{m!}$ לכל $s>0$ ו-$m\in\mathbb{N}$ (מהטור של $e^s$, שכל
+              איבריו חיוביים), ועם $s=t^2$ ו-$m=k$: $t^ke^{-t^2}\le\frac{k!\,t^k}{t^{2k}}=\frac{k!}{t^k}\to0$ כש-$k\ge1$;
+              ל-$k=0$, $e^{-t^2}\to0$.
+          - kind: step
+            text: >-
+              מטענת עזר 2 נובע: לכל פולינום $Q$, $\lim_{x\to0}Q\left(\frac1x\right)e^{-1/x^2}=0$, כי זה סכום סופי של
+              איברים מהצורה $\frac{c}{x^k}e^{-1/x^2}$, וכל אחד מהם שואף לאפס.
+          - kind: step
+            text: >-
+              אינדוקציה על $n$ לטענה "$f^{(n)}$ קיימת בכל הישר ו-$f^{(n)}(0)=0$". בסיס: $f(0)=0$. צעד: נניח שהטענה נכונה
+              ל-$n$. מחוץ לאפס $f^{(n)}$ גזירה לפי טענת עזר 1. באפס:
+              $\frac{f^{(n)}(h)-f^{(n)}(0)}{h}=\frac1hP_n\left(\frac1h\right)e^{-1/h^2}=Q\left(\frac1h\right)e^{-1/h^2}$ עם
+              $Q(t)=tP_n(t)$, ולפי הצעד הקודם הגבול כש-$h\to0$ הוא $0$. לכן $f^{(n+1)}(0)$ קיים ושווה ל-$0$.
+          - kind: result
+            text: '$f$ גזירה אינסוף פעמים בכל הישר, ו-$f^{(n)}(0)=0$ לכל $n$.'
+        rubric:
+          - text: מוכיחים באינדוקציה את הצורה של הנגזרת מחוץ לאפס, פולינום באחד חלקי x כפול האקספוננט
+            weight: 3
+          - text: מוכיחים שהאקספוננט כפול כל חזקה של אחד חלקי x שואף לאפס, עם נימוק (לא רק "האקספוננט גובר")
+            weight: 3
+          - text: מחשבים את הנגזרת באפס מהגדרת הנגזרת, ולא מגבול של הנגזרת
+            weight: 3
+          - text: מארגנים את הכול באינדוקציה עם בסיס וצעד ברורים
+            weight: 3
+
+      - label: ב
+        points: 6
+        type: twotier
+        objectives: [OBJ-6.4-2, OBJ-6.4-1]
+        qualitative: true
+        prompt: >-
+          האם יש סביבה $(-\delta,\delta)$ של $0$ שבה $f$ שווה לסכום של טור חזקות סביב $0$?
+        choices:
+          - text: לא
+            correct: true
+            feedback: >-
+              נכון. $f$ אינה אנליטית באפס, אף שהיא גזירה אינסוף פעמים שם.
+          - text: כן, כי $f$ גזירה אינסוף פעמים
+            feedback: >-
+              גזירות אינסוף פעמים אינה מספיקה: זו בדיוק הדוגמה הנגדית.
+            misconception: MC-c6-smooth-is-analytic
+        reasons:
+          - text: 'טור כזה היה בהכרח טור הטיילור של $f$ באפס, שהוא טור האפס (סעיף א); אבל $f(x)>0$ לכל $x\ne0$'
+            correct: true
+            feedback: >-
+              בדיוק: יחידות הפיתוח (שיעור 6.4) הופכת את השאלה "יש טור כלשהו?" לשאלה על טור הטיילור.
+          - text: 'טור הטיילור של $f$ מתבדר בכל $x\ne0$'
+            feedback: >-
+              טור האפס מתכנס בכל נקודה. הבעיה היא שהוא מתכנס לפונקציה הלא נכונה.
+          - text: 'אולי יש טור חזקות אחר, שאינו טור הטיילור, ששווה ל-$f$'
+            feedback: >-
+              אין: אם $f=\sum a_nx^n$ בסביבה של $0$, אז $a_n=\frac{f^{(n)}(0)}{n!}$.
+            misconception: MC-c6-smooth-is-analytic
+
+      - label: ג
+        points: 7
+        type: numeric
+        objectives: [OBJ-6.4-1, OBJ-6.4-2]
+        prompt: >-
+          נגדיר $g(x)=\frac{1}{1-x}+f(x)$ ב-$(-1,1)$, ונסמן ב-$S(x)$ את סכום טור הטיילור של $g$ סביב $0$. חשבו את
+          $g\left(\frac12\right)-S\left(\frac12\right)$. תשובה מדויקת (למשל exp(-4)).
+        answer: 0.0183156388887
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $e^{-4}$. הנגזרות של $f$ באפס מתאפסות, ולכן טור הטיילור של $g$ הוא זה של $\frac{1}{1-x}$, כלומר
+          $\sum x^n$, ו-$S\left(\frac12\right)=2$. אבל $g\left(\frac12\right)=2+e^{-4}$.
+        wrongFeedback: >-
+          מהו טור הטיילור של $g$? השתמשו בסעיף א.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              זה היה נכון אילו $g$ הייתה שווה לטור שלה. אבל $f\left(\frac12\right)=e^{-4}\ne0$, וטור הטיילור "אינו
+              רואה" את $f$.
+            misconception: MC-c6-smooth-is-analytic
+          - value: 0.778800783071
+            feedback: >-
+              $e^{-1/4}$: הצבתם $x$ במקום $x^2$. $f\left(\frac12\right)=e^{-1/(1/4)}=e^{-4}$.
+
+  - id: Q-6-exam-3
+    type: exam
+    title: הטור של ארקסינוס והסכום שלו בקצה
+    prompt: >-
+      ידוע (שיעור 6.5) שלכל $x\in(-1,1)$:
+      $$\arcsin x=\sum_{k=0}^{\infty}\frac{c_k}{2k+1}x^{2k+1},\qquad c_k=\frac{1}{4^k}\binom{2k}{k}=\prod_{j=1}^{k}\frac{2j-1}{2j}\ (c_0=1).$$
+    parts:
+      - label: א
+        points: 5
+        type: numeric
+        objectives: [OBJ-6.5-2]
+        prompt: 'חשבו את המקדם של $x^7$ בטור. תשובה מדויקת (שבר מותר).'
+        answer: 0.0446428571429
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac{5}{112}$. $k=3$: $c_3=\frac12\cdot\frac34\cdot\frac56=\frac{5}{16}$, והמקדם $\frac{5}{16\cdot7}$.
+        wrongFeedback: 'מצאו את $k$ שבו $2k+1=7$, חשבו את $c_k$ כמכפלה, וחלקו ב-$2k+1$.'
+        commonWrong:
+          - value: 0.3125
+            feedback: '$\frac{5}{16}=c_3$; חסרה החלוקה ב-$2k+1=7$, שבאה מהאינטגרציה.'
+          - value: 0.0535714285714
+            feedback: '$\frac{3}{56}=\frac{3/8}{7}$: לקחתם $c_2=\frac38$ במקום $c_3$. ל-$x^7$, $2k+1=7$ נותן $k=3$.'
+      - label: ב
+        points: 5
+        type: mc
+        objectives: [OBJ-6.1-2, OBJ-6.5-2]
+        prompt: 'מהו רדיוס ההתכנסות של הטור?'
+        choices:
+          - text: '$1$'
+            correct: true
+            feedback: >-
+              נכון. זה הרדיוס של הטור הבינומי של $(1-t^2)^{-1/2}$, ואינטגרציה איבר-איבר אינה משנה רדיוס. ישירות: מנת
+              האיברים העוקבים בטור של $\arcsin x$ שואפת ל-$x^2$.
+          - text: '$\infty$'
+            feedback: >-
+              $\arcsin$ מוגדרת רק ב-$[-1,1]$, וגם ישירות: מנת האיברים העוקבים שואפת ל-$x^2$, כך שב-$|x|>1$ הטור מתבדר.
+            misconception: MC-c6-smooth-on-R-means-R-infinite
+          - text: '$\frac12$'
+            feedback: >-
+              $\frac12$ הוא המעריך בטור הבינומי, לא הרדיוס.
+      - label: ג
+        points: 15
+        type: open
+        objectives: [OBJ-6.3-1, OBJ-6.3-2, OBJ-6.5-3]
+        prompt: >-
+          הוכיחו ש-$\displaystyle\sum_{k=0}^{\infty}\frac{c_k}{2k+1}=\frac{\pi}{2}$.
+        solution:
+          - kind: given
+            text: '$\arcsin x=\sum_{k\ge0}\frac{c_k}{2k+1}x^{2k+1}$ ב-$(-1,1)$, עם $c_k=\prod_{j=1}^k\frac{2j-1}{2j}$.'
+          - kind: goal
+            text: 'הטור מתכנס ב-$x=1$, וסכומו שם $\frac\pi2$.'
+          - kind: idea
+            text: >-
+              משפט אבל: אם הטור מתכנס בקצה $x=1$, סכומו שם הוא הגבול של $\arcsin x$ כש-$x\to1^-$, כלומר $\frac\pi2$.
+              לכן העיקר הוא להוכיח התכנסות בקצה, בעזרת חסם על $c_k$.
+          - kind: step
+            text: >-
+              חסם: לכל $j\ge1$, $\frac{2j-1}{2j}\le\frac{2j}{2j+1}$, כי זה שקול ל-$(2j-1)(2j+1)\le(2j)^2$, כלומר
+              $4j^2-1\le4j^2$.
+          - kind: computation
+            text: >-
+              לכן $c_k^2=\prod_{j=1}^k\frac{2j-1}{2j}\cdot\frac{2j-1}{2j}\le\prod_{j=1}^k\frac{2j-1}{2j}\cdot\frac{2j}{2j+1}=\prod_{j=1}^k\frac{2j-1}{2j+1}=\frac{1}{2k+1}$
+              (מכפלה טלסקופית), ו-$0<c_k\le\frac{1}{\sqrt{2k+1}}$.
+          - kind: step
+            text: >-
+              מכאן $0<\frac{c_k}{2k+1}\le\frac{1}{(2k+1)^{3/2}}\le\frac{1}{k^{3/2}}$ לכל $k\ge1$. הטור $\sum k^{-3/2}$
+              מתכנס (טור $p$ עם $p=\frac32>1$, מאינפי 1), ולפי מבחן ההשוואה הטור החיובי $\sum\frac{c_k}{2k+1}$ מתכנס.
+              זה בדיוק טור החזקות בנקודה $x=1$.
+          - kind: theorem
+            text: >-
+              משפט אבל (שיעור 6.3): טור החזקות מתכנס בקצה $x=1$, ולכן סכומו רציף משמאל ב-$1$:
+              $\sum_{k\ge0}\frac{c_k}{2k+1}=\lim_{x\to1^-}\sum_{k\ge0}\frac{c_k}{2k+1}x^{2k+1}=\lim_{x\to1^-}\arcsin x$.
+          - kind: step
+            text: '$\arcsin$ רציפה ב-$[-1,1]$, ולכן $\lim_{x\to1^-}\arcsin x=\arcsin1=\frac\pi2$.'
+          - kind: check
+            text: >-
+              בדיקה מספרית: הסכום החלקי עד $k=399$ הוא $1.5426$, והזנב בסדר גודל $\frac{1}{\sqrt{400\pi}}\approx0.028$;
+              יחד $1.5708\approx\frac\pi2$. ההתכנסות איטית, ולכן רק ההוכחה מכריעה.
+          - kind: result
+            text: '$\sum_{k=0}^{\infty}\frac{c_k}{2k+1}=\frac{\pi}{2}$.'
+        rubric:
+          - text: מזהים שצריך משפט אבל, ושההנחה שלו היא התכנסות בקצה
+            weight: 2
+          - text: מוכיחים חסם על c_k מסדר אחד חלקי שורש k (או חסם שקול), עם נימוק מלא
+            weight: 5
+          - text: מסיקים התכנסות בקצה במבחן ההשוואה עם טור p מתאים
+            weight: 3
+          - text: מפעילים את משפט אבל ואת רציפות הארקסינוס ב-1 כדי לקבל פאי חצאים
+            weight: 3
+          - text: לא "מציבים x=1" בשוויון שהוכח רק בקטע הפתוח בלי הצדקה
+            weight: 2

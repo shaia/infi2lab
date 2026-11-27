@@ -1,0 +1,319 @@
+# Lesson 1.1 — partitions and Darboux sums.
+# Objectives (src/course.ts):
+#   OBJ-1.1-1  define a partition, a refinement, the upper and lower Darboux sums, and compute them
+#   OBJ-1.1-2  prove that refining raises the lower sum and lowers the upper sum, and every lower sum ≤ every upper sum
+#   OBJ-1.1-3  define the upper and lower integral and Darboux integrability; Dirichlet's function is not integrable
+# Keys recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1.1-upper-x2
+    type: numeric
+    objectives: [OBJ-1.1-1]
+    level: basic
+    prompt: >-
+      תהי $f(x)=x^2$ על $[0,1]$ ו-$P=\{0,\frac14,\frac12,\frac34,1\}$. חשבו את סכום דרבו העליון $U(f,P)$.
+      תשובה מדויקת (שבר או עשרוני).
+    answer: 0.46875
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $U(f,P)=\frac{15}{32}$. $f$ עולה ב-$[0,1]$, ולכן בכל קטע הסופרמום בקצה הימני:
+      $U(f,P)=\frac14\left(\frac1{16}+\frac4{16}+\frac9{16}+\frac{16}{16}\right)=\frac{30}{64}=\frac{15}{32}$.
+    wrongFeedback: >-
+      בכל קטע $[x_{k-1},x_k]$ מצאו $M_k=\sup f$, הכפילו באורך הקטע $\frac14$, וסכמו.
+    commonWrong:
+      - value: 0.21875
+        feedback: >-
+          $\frac{7}{32}$ הוא הסכום ה**תחתון** $L(f,P)$: לקחתם בכל קטע את האינפימום (הקצה השמאלי). העליון לוקח את
+          הסופרמום.
+      - value: 1.875
+        feedback: >-
+          שכחתם להכפיל באורך הקטע: $\sum M_k=\frac{30}{16}$, אבל $U(f,P)=\sum M_k\,\Delta x_k$ עם $\Delta x_k=\frac14$.
+
+  - id: Q-1.1-refinement
+    type: mc
+    objectives: [OBJ-1.1-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      תהי $P=\{0,\frac12,1\}$ חלוקה של $[0,1]$. איזו מהחלוקות הבאות היא עידון של $P$?
+    choices:
+      - text: '$\{0,\frac14,\frac12,1\}$'
+        correct: true
+        feedback: >-
+          נכון. היא מכילה את כל הנקודות של $P$ ($0$, $\frac12$, $1$) ועוד נקודה. עידון הוא בדיוק $P\subseteq Q$.
+      - text: '$\{0,\frac13,\frac23,1\}$'
+        feedback: >-
+          יש בה יותר נקודות וכל קטעיה קצרים יותר, אבל $\frac12$ אינה בה, ולכן היא אינה עידון של $P$. העידון המשותף של
+          שתיהן הוא $\{0,\frac13,\frac12,\frac23,1\}$.
+        misconception: MC-c1-refinement-more-points
+      - text: '$\{0,\frac1{10},\frac2{10},\dots,\frac9{10},1\}$ בלי $\frac12$'
+        feedback: >-
+          הקטעים קצרים, אבל נקודה של $P$ חסרה. עידון לא נמדד באורך הקטעים אלא בהכלה $P\subseteq Q$.
+        misconception: MC-c1-refinement-more-points
+      - text: '$\{0,1\}$'
+        feedback: >-
+          זו חלוקה גסה יותר: $P$ עידון שלה, ולא להפך.
+
+  - id: Q-1.1-refine-effect
+    type: mc
+    objectives: [OBJ-1.1-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f$ חסומה על $[a,b]$, ו-$Q$ עידון של החלוקה $P$. מה תמיד נכון?
+    choices:
+      - text: '$L(f,P)\le L(f,Q)\le U(f,Q)\le U(f,P)$'
+        correct: true
+        feedback: >-
+          נכון. הוספת נקודה מחליפה קטע אחד בשני חלקים; האינפימום על חלק גדול או שווה לאינפימום על הקטע כולו, והסופרמום
+          על חלק קטן או שווה. לכן הסכום התחתון לא יורד והעליון לא עולה.
+      - text: '$L(f,Q)\le L(f,P)\le U(f,P)\le U(f,Q)$'
+        feedback: >-
+          הכיוון הפוך. ל-$f(x)=x$ על $[0,1]$: $U(f,\{0,1\})=1$, ואחרי הוספת $\frac12$ הסכום העליון יורד ל-$\frac34$.
+      - text: 'ההפרש $U(f,Q)-L(f,Q)$ קטן ממש מ-$U(f,P)-L(f,P)$'
+        feedback: >-
+          עידון רק לא מגדיל את ההפרש. לפונקציית דיריכלה ההפרש $b-a$ לכל חלוקה, ולפונקציה קבועה הוא $0$ תמיד.
+        misconception: MC-c1-refinement-closes-gap
+      - text: '$U(f,Q)-L(f,Q)\to0$ כשמוסיפים עוד ועוד נקודות'
+        feedback: >-
+          לא לכל פונקציה חסומה. בפונקציית דיריכלה על $[0,1]$ ההפרש $1$ בכל חלוקה, כמה נקודות שלא נוסיף.
+        misconception: MC-c1-refinement-closes-gap
+
+  - id: Q-1.1-def
+    type: mc
+    objectives: [OBJ-1.1-3]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f$ חסומה על $[a,b]$. מתי $f$ אינטגרבילית לפי דרבו?
+    choices:
+      - text: 'כאשר $\sup_P L(f,P)=\inf_P U(f,P)$'
+        correct: true
+        feedback: >-
+          נכון: האינטגרל התחתון שווה לעליון, והערך המשותף הוא $\int_a^b f$.
+      - text: 'כאשר האינטגרל העליון והאינטגרל התחתון קיימים'
+        feedback: >-
+          הם קיימים לכל פונקציה חסומה: אלה סופרמום ואינפימום של קבוצות חסומות של מספרים. ההגדרה דורשת שהם **שווים**.
+          לפונקציית דיריכלה על $[0,1]$ הם $0$ ו-$1$.
+        misconception: MC-c1-integrals-exist-means-integrable
+      - text: 'כאשר יש חלוקה $P$ עם $L(f,P)=U(f,P)$'
+        feedback: >-
+          זה חזק מדי: $L(f,P)=U(f,P)$ קורה רק לפונקציה קבועה. $f(x)=x$ אינטגרבילית, ובכל חלוקה $U(f,P)-L(f,P)>0$.
+      - text: 'כאשר $f$ רציפה'
+        feedback: >-
+          רציפות מספיקה (שיעור 1.3), אבל היא לא ההגדרה ואינה הכרחית: פונקציית מדרגה עם קפיצה אינטגרבילית.
+        misconception: MC-c1-many-discontinuities
+
+  - id: Q-1.1-dirichlet-upper
+    type: numeric
+    objectives: [OBJ-1.1-3]
+    level: basic
+    prompt: >-
+      פונקציית דיריכלה: $D(x)=1$ ל-$x$ רציונלי ו-$D(x)=0$ ל-$x$ אי-רציונלי. חשבו את האינטגרל העליון
+      $\overline{\int_0^2} D$.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. בכל קטע של כל חלוקה יש רציונלי, ולכן $M_k=1$ ו-$U(D,P)=\sum\Delta x_k=2$ לכל $P$. האינפימום של קבוצה
+      שכל איבריה $2$ הוא $2$. (האינטגרל התחתון $0$, ולכן $D$ אינה אינטגרבילית.)
+    wrongFeedback: >-
+      חשבו את $M_k$ בקטע כלשהו $[x_{k-1},x_k]$ בעזרת צפיפות הרציונליים, ואז את $U(D,P)$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $0$ הוא האינטגרל ה**תחתון**. העליון רואה את הסופרמום בכל קטע, ובכל קטע יש רציונלי שבו $D=1$. "מעט" רציונליים
+          לא משנה דבר: אינטגרל רימן רואה רק קטעים.
+        misconception: MC-c1-rationals-negligible
+      - value: 1
+        feedback: >-
+          $M_k=1$ בכל קטע, אבל כופלים באורכים: $\sum M_k\Delta x_k=\sum\Delta x_k=2$, אורך הקטע $[0,2]$.
+
+  - id: Q-1.1-lower-x2-symmetric
+    type: numeric
+    objectives: [OBJ-1.1-1]
+    level: mid
+    prompt: >-
+      תהי $f(x)=x^2$ על $[-1,1]$ ו-$P=\{-1,-\frac12,0,\frac12,1\}$. חשבו את סכום דרבו התחתון $L(f,P)$. תשובה מדויקת.
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $L(f,P)=\frac14$. האינפימומים בארבעת הקטעים הם $\frac14,0,0,\frac14$ (בשני הקטעים האמצעיים המינימום
+      ב-$0$), ולכן $L(f,P)=\frac12\left(\frac14+0+0+\frac14\right)=\frac14$.
+    wrongFeedback: >-
+      $f$ אינה מונוטונית ב-$[-1,1]$. בכל קטע מצאו את האינפימום של $x^2$ על כל הקטע: בקטע שמכיל את $0$ הוא $0$.
+    commonWrong:
+      - value: 0.75
+        feedback: >-
+          זה סכום עם הערכים בקצה השמאלי ($1,\frac14,0,\frac14$), או בקצה הימני. בקטעים $[-1,-\frac12]$ ו-$[-\frac12,0]$
+          הפונקציה יורדת, והאינפימום בקצה **הימני**. האינפימום הוא על כל הקטע, לא בקצה קבוע.
+        misconception: MC-c1-darboux-endpoint-values
+      - value: 1.25
+        feedback: >-
+          $\frac54$ הוא הסכום ה**עליון** (סופרמומים $1,\frac14,\frac14,1$). השאלה שואלת על התחתון.
+
+  - id: Q-1.1-sup-jump
+    type: numeric
+    objectives: [OBJ-1.1-1]
+    level: mid
+    prompt: >-
+      תהי $f(x)=x$ לכל $x\in[0,1)$ ו-$f(1)=0$, ותהי $P=\{0,\frac12,1\}$. חשבו את $U(f,P)$. תשובה מדויקת.
+    answer: 0.75
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac34$. ב-$[0,\frac12]$ הסופרמום $\frac12$; ב-$[\frac12,1]$ הסופרמום $1$, אף שאין בו נקודה עם
+      $f(x)=1$: הערכים $x<1$ מתקרבים ל-$1$. לכן $U(f,P)=\frac12\cdot\frac12+1\cdot\frac12=\frac34$.
+    wrongFeedback: >-
+      הסופרמום של $f$ על קטע הוא החסם העליון הקטן ביותר של **כל** הערכים בקטע, גם כשהוא לא מתקבל.
+    commonWrong:
+      - value: 0.25
+        feedback: >-
+          לקחתם את הערכים בקצה הימני: $f(\frac12)=\frac12$ ו-$f(1)=0$. אבל ב-$[\frac12,1]$ יש ערכים קרובים ל-$1$
+          כרצוננו, ולכן $M_2=1$.
+        misconception: MC-c1-darboux-endpoint-values
+
+  - id: Q-1.1-any-two
+    type: twotier
+    objectives: [OBJ-1.1-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f$ חסומה על $[a,b]$, ו-$P,Q$ שתי חלוקות כלשהן של $[a,b]$ (אף אחת אינה עידון של השנייה). נכון או לא נכון:
+      $L(f,P)\le U(f,Q)$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. זו הסיבה שהאינטגרל התחתון קטן או שווה לעליון: כל סכום תחתון הוא חסם מלרע לכל סכום עליון.
+      - text: לא נכון; אפשר להשוות רק סכומים של אותה חלוקה
+        feedback: >-
+          את שתי החלוקות משווים דרך חלוקה שלישית שמעדנת את שתיהן, ואז הטענה נכונה לכל זוג.
+        misconception: MC-c1-sums-different-partitions
+    reasons:
+      - text: 'החלוקה $P\cup Q$ מעדנת את שתיהן, ולכן $L(f,P)\le L(f,P\cup Q)\le U(f,P\cup Q)\le U(f,Q)$'
+        correct: true
+        feedback: >-
+          בדיוק: שני שימושים בלמה על עידון, ובאמצע $L\le U$ לאותה חלוקה.
+      - text: '$L(f,P)\le U(f,P)$, ו-$U(f,P)\le U(f,Q)$ אם ב-$Q$ פחות נקודות'
+        feedback: >-
+          סכומים עליונים של שתי חלוקות כלליות אינם ניתנים להשוואה. ל-$f$ ששווה $1$ ב-$[0,\frac12)$ ו-$0$ ב-$[\frac12,1]$:
+          $U(f,\{0,\frac12,1\})=\frac12$ ואילו $U(f,\{0,\frac13,\frac23,1\})=\frac23$: בשנייה יותר נקודות, והסכום העליון שלה גדול יותר.
+        misconception: MC-c1-sums-different-partitions
+      - text: 'בכל קטע האינפימום קטן מהסופרמום'
+        feedback: >-
+          זה נותן $L(f,P)\le U(f,P)$ לאותה חלוקה בלבד: הקטעים של $P$ ושל $Q$ שונים, ואין קטע משותף להשוות בו.
+        misconception: MC-c1-sums-different-partitions
+
+  - id: Q-1.1-dirichlet-why
+    type: twotier
+    objectives: [OBJ-1.1-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      פונקציית דיריכלה $D$ (שווה $1$ ברציונליים ו-$0$ באי-רציונליים) אינטגרבילית ב-$[0,1]$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון: האינטגרל העליון $1$ והתחתון $0$.
+      - text: נכון, והאינטגרל $0$
+        feedback: >-
+          זו תשובה של תורת מידה, לא של רימן. בכל קטע יש רציונלי, ולכן כל סכום עליון $1$, והאינטגרל העליון $1\ne0$.
+        misconception: MC-c1-rationals-negligible
+    reasons:
+      - text: 'בכל קטע יש רציונליים ואי-רציונליים, ולכן לכל חלוקה $U(D,P)=1$ ו-$L(D,P)=0$'
+        correct: true
+        feedback: >-
+          בדיוק. מכאן $\inf_P U(D,P)=1\ne0=\sup_P L(D,P)$: האינטגרלים העליון והתחתון שונים.
+      - text: '$D$ אינה רציפה באף נקודה, ופונקציה עם אינסוף נקודות אי-רציפות אינה אינטגרבילית'
+        feedback: >-
+          המסקנה נכונה והנימוק לא. פונקציית רימן אינה רציפה בכל רציונלי, כלומר באינסוף נקודות, והיא אינטגרבילית
+          (שיעור 1.3). מה שמכריע הוא הסכומים, לא ספירת נקודות האי-רציפות.
+        misconception: MC-c1-many-discontinuities
+      - text: 'לפונקציה $D$ אין סופרמום על קטעים, ולכן סכומי דרבו לא מוגדרים'
+        feedback: >-
+          $D$ חסומה ($0\le D\le1$), ולכן בכל קטע יש לה סופרמום ($1$) ואינפימום ($0$). הסכומים מוגדרים היטב; הם
+          פשוט לא מתקרבים זה לזה.
+
+  - id: Q-1.1-lower-integral
+    type: numeric
+    objectives: [OBJ-1.1-3, OBJ-1.1-1]
+    level: exam
+    prompt: >-
+      תהי $f(x)=1$ ל-$x$ רציונלי ו-$f(x)=x$ ל-$x$ אי-רציונלי, על $[0,1]$. חשבו את האינטגרל התחתון
+      $\underline{\int_0^1} f$. תשובה מדויקת.
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac12$. בקטע $[x_{k-1},x_k]$ יש אי-רציונליים קרובים כרצוננו ל-$x_{k-1}$, וכל ערך בקטע לפחות
+      $x_{k-1}$ (גם הערך $1$ ברציונליים), ולכן $m_k=x_{k-1}$. כך $L(f,P)=\sum x_{k-1}\Delta x_k=L(x,P)$, הסכום התחתון
+      של $g(x)=x$, והסופרמום שלו על כל החלוקות $\frac12$ (בחלוקות אחידות $L=\frac{n-1}{2n}\to\frac12$, וכל
+      $L(x,P)\le\frac12$ כי $\frac12$ הוא האינטגרל של $x$). האינטגרל העליון $1$, ולכן $f$ אינה אינטגרבילית.
+    wrongFeedback: >-
+      מצאו את $m_k$ בקטע כללי: מהו האינפימום של הערכים $x$ (באי-רציונליים) ו-$1$ (ברציונליים)? השוו לסכום התחתון
+      של $g(x)=x$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          כאן הערכים באי-רציונליים הם $x$, לא $0$: באינפימום על $[x_{k-1},x_k]$ מתקבל $x_{k-1}$, לא $0$ (חוץ מהקטע
+          הראשון).
+      - value: 1
+        feedback: >-
+          $1$ הוא האינטגרל ה**עליון**: בכל קטע יש רציונלי שבו $f=1$. השאלה שואלת על התחתון.
+
+  - id: Q-1.1-equal-sums
+    type: twotier
+    objectives: [OBJ-1.1-1, OBJ-1.1-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f$ חסומה על $[a,b]$, ויש חלוקה $P$ כך ש-$L(f,P)=U(f,P)$. נכון או לא נכון: $f$ קבועה בכל הקטע $[a,b]$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. שוויון בחלוקה **אחת** הוא נדיר מאוד: הוא קורה רק לפונקציה קבועה.
+      - text: לא נכון; $f$ יכולה להיות פונקציית מדרגה שקופצת בנקודות החלוקה
+        feedback: >-
+          נסו: $f=0$ ב-$[0,\frac12]$ ו-$f=1$ ב-$(\frac12,1]$ עם $P=\{0,\frac12,1\}$. בקטע הסגור $[\frac12,1]$ יש גם
+          את הערך $f(\frac12)=0$, ולכן $m_2=0$, $M_2=1$ ו-$U(f,P)-L(f,P)=\frac12$. הקטעים סגורים, ונקודת החלוקה שייכת
+          לשניהם.
+        misconception: MC-c1-darboux-endpoint-values
+    reasons:
+      - text: '$U(f,P)-L(f,P)=\sum (M_k-m_k)\Delta x_k$ עם מחוברים אי-שליליים, ולכן $M_k=m_k$ לכל $k$: $f$ קבועה בכל קטע סגור, וקטעים שכנים חולקים נקודה, ולכן זה אותו קבוע'
+        correct: true
+        feedback: >-
+          בדיוק. סכום של מספרים אי-שליליים הוא $0$ רק כשכולם $0$, ו-$\Delta x_k>0$.
+      - text: 'מ-$L(f,P)=U(f,P)$ נובע ש-$f$ אינטגרבילית, ופונקציה אינטגרבילית קבועה'
+        feedback: >-
+          $f$ אכן אינטגרבילית, אבל פונקציה אינטגרבילית אינה בהכרח קבועה: $f(x)=x$ אינטגרבילית. המידע החזק כאן הוא
+          השוויון בחלוקה **אחת**.
+        misconception: MC-c1-integrals-exist-means-integrable
+
+  - id: Q-1.1-one-point
+    type: rank
+    objectives: [OBJ-1.1-2]
+    level: exam
+    prompt: >-
+      הוכחה שהוספת נקודה אחת לחלוקה לא מקטינה את הסכום התחתון: $f$ חסומה על $[a,b]$, $P=\{x_0<\dots<x_n\}$,
+      ו-$Q=P\cup\{y\}$ עם $x_{k-1}<y<x_k$. צריך להוכיח $L(f,P)\le L(f,Q)$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: same
+        label: 'הסכומים $L(f,P)$ ו-$L(f,Q)$ נבדלים רק בקטע $[x_{k-1},x_k]$; שאר המחוברים זהים.'
+      - id: notation
+        label: 'נסמן $m=\inf_{[x_{k-1},x_k]}f$, $m'' =\inf_{[x_{k-1},y]}f$, $m''''=\inf_{[y,x_k]}f$.'
+      - id: subset
+        label: 'אינפימום על תת-קבוצה גדול או שווה לאינפימום על הקבוצה כולה, ולכן $m\le m''$ ו-$m\le m''''$.'
+      - id: split
+        label: '$m(x_k-x_{k-1})=m(y-x_{k-1})+m(x_k-y)\le m''(y-x_{k-1})+m''''(x_k-y)$.'
+      - id: done
+        label: 'המחובר של $P$ קטן או שווה לשני המחוברים של $Q$ שמחליפים אותו, ולכן $L(f,P)\le L(f,Q)$.'
+      - id: induct
+        label: 'עידון כללי מתקבל מהוספת מספר סופי של נקודות, אחת אחרי השנייה; באינדוקציה $L(f,P)\le L(f,Q)$ לכל עידון $Q$.'
+    order: [same, notation, subset, split, done, induct]
+    correctFeedback: >-
+      נכון. הכלי היחיד הוא "אינפימום על קבוצה קטנה יותר גדול יותר". לסכום העליון ההוכחה זהה עם סופרמום, והאי-שוויון
+      מתהפך: $U(f,Q)\le U(f,P)$.
+    wrongFeedback: >-
+      התחילו מכך שרק קטע אחד משתנה, הגדירו את שלושת האינפימומים, השוו אותם, ורק אז פצלו את האורך. האינדוקציה באה
+      בסוף.

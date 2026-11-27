@@ -1,0 +1,397 @@
+# Lesson 4.2 — uniform convergence.
+# Objectives (src/course.ts):
+#   OBJ-4.2-1  define uniform convergence and decide it by the sup of the difference from the limit
+#   OBJ-4.2-2  disprove uniform convergence with a sequence of points where the difference does not tend to 0
+#   OBJ-4.2-3  state and prove the Cauchy criterion for uniform convergence
+# Every sup is found exactly at its maximiser (screens/tools/recompute-ch4.py).
+chapter: 4
+questions:
+  - id: Q-4.2-definition
+    type: mc
+    objectives: [OBJ-4.2-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f_n,f$ פונקציות בתחום $I$. איזה תנאי שקול ל-"$f_n\to f$ במידה שווה ב-$I$"?
+    choices:
+      - text: '$\sup_{x\in I}|f_n(x)-f(x)|\to0$ כש-$n\to\infty$'
+        correct: true
+        feedback: >-
+          נכון. "$|f_n(x)-f(x)|<\varepsilon$ לכל $x\in I$" אומר בדיוק שהסופרמום קטן מ-$\varepsilon$ או שווה לו, ולכן
+          ההגדרה (עם $N$ אחד לכל $x$) היא ההגדרה של $d_n=\sup_{x\in I}|f_n(x)-f(x)|\to0$.
+      - text: 'לכל $x\in I$ מתקיים $|f_n(x)-f(x)|\to0$'
+        feedback: >-
+          זו התכנסות **נקודתית**: לכל $x$ יש $N$ משלו. $x^n$ ב-$[0,1)$ מקיימת אותה, ו-$\sup_{[0,1)}x^n=1$ לכל $n$.
+        misconception: MC-c4-pointwise-is-uniform
+      - text: 'לכל $n$ הסופרמום $\sup_{x\in I}|f_n(x)-f(x)|$ סופי'
+        feedback: >-
+          סופיות אינה שאיפה לאפס: $f_n=f+1$ מקיימת $\sup|f_n-f|=1$ לכל $n$, ואינה מתכנסת ל-$f$ כלל.
+      - text: 'קיים $N$ כך ש-$f_n=f$ לכל $n>N$'
+        feedback: >-
+          זה מספיק אבל חזק מדי: $\frac{\sin nx}{n}\to0$ במידה שווה (הסופרמום $\frac1n$), ואף $f_n$ אינה שווה
+          ל-$0$.
+
+  - id: Q-4.2-x-over-n
+    type: mc
+    objectives: [OBJ-4.2-1]
+    level: basic
+    prompt: >-
+      $f_n(x)=\frac{x}{n}$ בקרן $[0,\infty)$. מה נכון?
+    choices:
+      - text: 'מתכנסת נקודתית ל-$0$ ולא במידה שווה: $\sup_{x\ge0}\frac{x}{n}=\infty$ לכל $n$'
+        correct: true
+        feedback: >-
+          נכון. לכל $x$ קבוע $\frac xn\to0$, אבל לכל $n$ הנקודה $x=n$ נותנת $f_n(n)=1$, ולכן הסופרמום אינו קטן
+          מ-$1$ (ולמעשה אינסופי). בקטע חסום $[0,b]$ הסופרמום $\frac bn\to0$, וההתכנסות שם במידה שווה.
+      - text: 'מתכנסת במידה שווה, כי $\frac{x}{n}\to0$ לכל $x$'
+        feedback: >-
+          זו התכנסות נקודתית. ה-$N$ שמתאים ל-$x$ הוא בערך $\frac{x}{\varepsilon}$, והוא גדל בלי חסם עם $x$: אין $N$
+          אחד לכל הקרן.
+        misconception: MC-c4-pointwise-is-uniform
+      - text: 'אינה מתכנסת אפילו נקודתית, כי לכל $n$ הפונקציה לא חסומה'
+        feedback: >-
+          התכנסות נקודתית נבדקת ב-$x$ קבוע: $\frac xn\to0$ לכל $x$. חוסר החסימות של כל $f_n$ פוגע רק בהתכנסות במידה
+          שווה.
+      - text: 'מתכנסת במידה שווה, כי $\sup_{x\in[0,1]}\frac xn=\frac1n\to0$'
+        feedback: >-
+          זה נכון בקטע $[0,1]$, אבל השאלה על הקרן. הסופרמום מחושב על **כל** התחום.
+        misconception: MC-c4-sup-at-wrong-point
+
+  - id: Q-4.2-sup-numeric
+    type: numeric
+    objectives: [OBJ-4.2-1]
+    level: basic
+    prompt: >-
+      $f_n(x)=\frac{x}{1+nx^2}$ שואפות ל-$0$ בכל הישר. חשבו את $\sup_{x\in\mathbb{R}}|f_n(x)|$ עבור $n=100$. תשובה
+      מדויקת.
+    answer: 0.05
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f_n'(x)=\frac{1-nx^2}{(1+nx^2)^2}$ מתאפסת ב-$x=\pm\frac{1}{\sqrt n}$, והמקסימום של $|f_n|$ הוא
+      $f_n\left(\frac1{\sqrt n}\right)=\frac{1}{2\sqrt n}$; ב-$n=100$ זה $\frac1{20}$. מכיוון ש-$\frac1{2\sqrt n}\to0$,
+      ההתכנסות במידה שווה בכל הישר.
+    wrongFeedback: >-
+      גזרו את $f_n$ לפי $x$ (ב-$n$ קבוע), מצאו את נקודת המקסימום, והציבו אותה.
+    commonWrong:
+      - value: 0.00990099
+        feedback: >-
+          $\frac1{101}=f_{100}(1)$ הוא הערך בנקודה $x=1$, לא הסופרמום. המקסימום מתקבל ב-$x=\frac1{10}$, ונקודת המקסימום
+          זזה עם $n$.
+        misconception: MC-c4-sup-at-wrong-point
+      - value: 0.1
+        feedback: >-
+          $\frac1{10}$ היא **נקודת** המקסימום $x=\frac{1}{\sqrt{100}}$. הציבו אותה ב-$f_{100}$: $\frac{0.1}{1+1}=0.05$.
+
+  - id: Q-4.2-moving-point
+    type: numeric
+    objectives: [OBJ-4.2-2]
+    level: basic
+    prompt: >-
+      כדי להראות ש-$x^n$ אינה מתכנסת ל-$0$ במידה שווה ב-$[0,1)$ בוחרים את הנקודות $x_n=1-\frac1n$. חשבו את
+      $\lim_{n\to\infty}x_n^{\,n}$. תשובה מדויקת (אפשר לכתוב e).
+    answer: 0.367879441171
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\left(1-\frac1n\right)^n\to\frac1e$. לכן $\sup_{[0,1)}x^n\ge x_n^{\,n}$, וזה לא שואף ל-$0$: ההתכנסות אינה
+      במידה שווה.
+    wrongFeedback: >-
+      זה גבול מוכר מאינפי 1: $\left(1+\frac an\right)^n\to e^a$. כאן $a=-1$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $x_n<1$, אבל $x_n$ זזה לכיוון $1$ ביחד עם $n$: זו סדרה חדשה, לא $x^n$ ב-$x$ קבוע. הגבול הוא $\frac1e$.
+        misconception: MC-c4-moving-point
+      - value: 1
+        feedback: >-
+          הבסיס שואף ל-$1$ והמעריך לאינסוף: צורה לא מוגדרת. $\left(1-\frac1n\right)^n\to e^{-1}$.
+        misconception: MC-c4-indeterminate-form
+
+  - id: Q-4.2-negation
+    type: mc
+    objectives: [OBJ-4.2-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f_n\to f$ נקודתית ב-$I$. מהו הניסוח של "ההתכנסות **אינה** במידה שווה ב-$I$"?
+    choices:
+      - text: 'קיים $\varepsilon_0>0$ כך שלכל $N$ יש $n>N$ ו-$x\in I$ עם $|f_n(x)-f(x)|\ge\varepsilon_0$'
+        correct: true
+        feedback: >-
+          נכון. שקול לכך שיש $\varepsilon_0$ וסדרת אינדקסים $n_k\to\infty$ ונקודות $x_k$ עם
+          $|f_{n_k}(x_k)-f(x_k)|\ge\varepsilon_0$: זה הכלי של סדרת הנקודות.
+      - text: 'קיימים $\varepsilon_0>0$ ו-$x\in I$ כך שלכל $N$ יש $n>N$ עם $|f_n(x)-f(x)|\ge\varepsilon_0$'
+        feedback: >-
+          כאן $x$ נבחר לפני $N$ וקבוע: זו השלילה של התכנסות **בנקודה** $x$, והיא סותרת את הנתון שההתכנסות נקודתית.
+          הנקודה צריכה להיות מותרת להשתנות עם $n$.
+        misconception: MC-c4-negation-quantifiers
+      - text: 'לכל $\varepsilon>0$ ולכל $N$ יש $n>N$ ו-$x\in I$ עם $|f_n(x)-f(x)|\ge\varepsilon$'
+        feedback: >-
+          השלילה של "לכל $\varepsilon$" היא "קיים $\varepsilon_0$". הניסוח הזה חזק מדי: ב-$x^n$ על $[0,1)$ הוא נכשל
+          ב-$\varepsilon=2$, ובכל זאת ההתכנסות שם אינה במידה שווה.
+        misconception: MC-c4-negation-quantifiers
+      - text: 'קיים $x\in I$ כך ש-$|f_n(x)-f(x)|$ אינו שואף ל-$0$'
+        feedback: >-
+          זה אומר שאין התכנסות נקודתית ב-$x$, וזה סותר את הנתון. כשל של התכנסות במידה שווה נראה רק בנקודות שזזות
+          עם $n$.
+        misconception: MC-c4-pointwise-is-uniform
+
+  - id: Q-4.2-sup-formula
+    type: expr
+    objectives: [OBJ-4.2-1]
+    level: mid
+    prompt: >-
+      $f_n(x)=x^n(1-x)$ שואפות ל-$0$ בכל נקודה של $[0,1]$. מצאו את $d_n=\sup_{x\in[0,1]}|f_n(x)|$ כביטוי ב-$n$
+      (במשתנה n).
+    answer: 'n^n/(n+1)^(n+1)'
+    answerTex: '$d_n=f_n\left(\frac{n}{n+1}\right)=\frac{n^n}{(n+1)^{n+1}}$'
+    variables: [n]
+    domain: [1, 30]
+    correctFeedback: >-
+      נכון. $f_n'(x)=x^{n-1}\left(n-(n+1)x\right)$ מתאפסת בפנים רק ב-$x=\frac{n}{n+1}$, ובקצוות $f_n=0$. לכן
+      $d_n=\left(\frac{n}{n+1}\right)^n\frac1{n+1}\le\frac1{n+1}\to0$: ההתכנסות במידה שווה. (ובדיוק:
+      $n\,d_n\to\frac1e$.)
+    wrongFeedback: >-
+      גזרו לפי $x$ ב-$n$ קבוע: $f_n'(x)=nx^{n-1}-(n+1)x^n$. מצאו את נקודת המקסימום והציבו.
+    commonWrong:
+      - expr: '(1/2)^(n+1)'
+        feedback: >-
+          זה הערך בנקודה $x=\frac12$. נקודת המקסימום היא $\frac{n}{n+1}$, והיא זזה לכיוון $1$ עם $n$.
+        misconception: MC-c4-sup-at-wrong-point
+      - expr: '(n/(n+1))^n'
+        feedback: >-
+          שכחתם את הגורם $1-x=\frac1{n+1}$ בנקודת המקסימום.
+      - expr: '1/(n+1)'
+        feedback: >-
+          $\frac1{n+1}$ הוא חסם עליון נוח ($x^n\le1$), לא הסופרמום: ב-$n=1$ הסופרמום $\frac14$ ולא $\frac12$.
+
+  - id: Q-4.2-nxexp-sup
+    type: numeric
+    objectives: [OBJ-4.2-1]
+    level: mid
+    prompt: >-
+      $f_n(x)=nxe^{-nx^2}$ שואפות ל-$0$ בכל נקודה של $[0,1]$. חשבו את $\sup_{x\in[0,1]}f_n(x)$ עבור $n=8$. תשובה
+      מדויקת (אפשר לכתוב e ושורש).
+    answer: 1.21306131943
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f_n'(x)=n e^{-nx^2}(1-2nx^2)$ מתאפסת ב-$x=\frac{1}{\sqrt{2n}}$ (ב-$n=8$: $x=\frac14$), והמקסימום
+      $\sqrt{\frac{n}{2e}}$; ב-$n=8$ זה $\frac{2}{\sqrt e}$. הסופרמום שואף לאינסוף, ולכן ההתכנסות אינה במידה שווה, אף
+      שבכל נקודה $f_n(x)\to0$.
+    wrongFeedback: >-
+      גזרו לפי $x$: $f_n'(x)=ne^{-nx^2}\left(1-2nx^2\right)$. מצאו את נקודת המקסימום בקטע והציבו.
+    commonWrong:
+      - value: 0.00268370102
+        feedback: >-
+          $8e^{-8}=f_8(1)$ הוא הערך בקצה. המקסימום מתקבל בפנים, ב-$x=\frac14$.
+        misconception: MC-c4-sup-at-wrong-point
+      - value: 1.04052019005
+        feedback: >-
+          זה הערך ב-$x=\frac{1}{\sqrt8}$. נקודת הקיצון מקיימת $2nx^2=1$, כלומר $x=\frac{1}{\sqrt{2n}}=\frac14$.
+        misconception: MC-c4-sup-at-wrong-point
+
+  - id: Q-4.2-pieces
+    type: twotier
+    objectives: [OBJ-4.2-1, OBJ-4.2-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      ידוע ש-$x^n\to0$ במידה שווה בכל קטע $[0,a]$ עם $0<a<1$. נכון או לא נכון: לכן $x^n\to0$ במידה שווה
+      ב-$[0,1)$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. ב-$[0,a]$ הסופרמום $a^n\to0$, אבל ב-$[0,1)$ הסופרמום $1$ לכל $n$.
+      - text: נכון
+        feedback: >-
+          כל $[0,a]$ מקבל $N$ משלו, וה-$N$ הזה גדל בלי חסם כש-$a\to1$: ל-$\varepsilon=\frac12$ צריך $a^N<\frac12$,
+          כלומר $N>\frac{\ln 2}{-\ln a}\to\infty$. אין $N$ אחד לכל $[0,1)$.
+        misconception: MC-c4-uniform-on-pieces
+    reasons:
+      - text: '$\sup_{x\in[0,1)}x^n=1$ לכל $n$ (הנקודות $2^{-1/n}$ נותנות $x^n=\frac12$)'
+        correct: true
+        feedback: >-
+          בדיוק. $x^n$ רציפה ועולה, ולכן $\sup_{[0,1)}x^n=\lim_{x\to1^-}x^n=1$. או בעזרת סדרת נקודות:
+          $x_n=2^{-1/n}\in[0,1)$ ו-$x_n^{\,n}=\frac12\not\to0$.
+      - text: 'כל $x\in[0,1)$ שייך לאיזה $[0,a]$, ושם ההתכנסות במידה שווה'
+        feedback: >-
+          זה מוכיח רק התכנסות נקודתית ב-$[0,1)$. כל נקודה מכוסה, אבל ה-$N$ של הקטע שמכסה אותה תלוי בה.
+        misconception: MC-c4-uniform-on-pieces
+      - text: 'ההתכנסות לא במידה שווה כי פונקציית הגבול ב-$[0,1)$ אינה רציפה'
+        feedback: >-
+          ב-$[0,1)$ פונקציית הגבול היא $0$, רציפה. הקפיצה היא בנקודה $1$, שאינה בתחום.
+        misconception: MC-c4-limit-ignores-endpoint
+
+  - id: Q-4.2-point-choice
+    type: mc
+    objectives: [OBJ-4.2-2]
+    level: mid
+    prompt: >-
+      $f_n(x)=\frac{nx}{1+n^2x^2}$ שואפות ל-$0$ בכל נקודה של $[0,1]$. איזו סדרת נקודות מוכיחה שההתכנסות אינה
+      במידה שווה?
+    choices:
+      - text: '$x_n=\frac1n$'
+        correct: true
+        feedback: >-
+          נכון. $f_n\left(\frac1n\right)=\frac{1}{1+1}=\frac12$ לכל $n$, ולכן $\sup_{[0,1]}|f_n|\ge\frac12$. (זו גם
+          נקודת המקסימום, והסופרמום הוא בדיוק $\frac12$.)
+      - text: '$x_n=\frac12$ לכל $n$'
+        feedback: >-
+          נקודה קבועה לעולם אינה מפריכה: ההתכנסות נקודתית, ולכן $f_n\left(\frac12\right)=\frac{n/2}{1+n^2/4}\to0$.
+          הנקודה חייבת לזוז עם $n$.
+        misconception: MC-c4-pointwise-is-uniform
+      - text: '$x_n=\frac1{n^2}$'
+        feedback: >-
+          $f_n\left(\frac1{n^2}\right)=\frac{1/n}{1+1/n^2}\to0$: הנקודות מתקרבות ל-$0$ מהר מדי ומחמיצות את הגבעה, שנמצאת
+          ב-$x=\frac1n$.
+        misconception: MC-c4-sup-at-wrong-point
+      - text: '$x_n=\frac1{\sqrt n}$'
+        feedback: >-
+          $f_n\left(\frac1{\sqrt n}\right)=\frac{\sqrt n}{1+n}\to0$: הנקודות מתקרבות ל-$0$ לאט מדי, והגבעה כבר עברה
+          אותן.
+        misconception: MC-c4-sup-at-wrong-point
+
+  - id: Q-4.2-intervals
+    type: multi
+    objectives: [OBJ-4.2-1, OBJ-4.2-2]
+    level: mid
+    prompt: >-
+      $f_n(x)=\frac{nx}{1+n^2x^2}$ שואפות ל-$0$ בכל נקודה של $[0,\infty)$. באילו מהקבוצות ההתכנסות במידה שווה?
+      סמנו את כולן.
+    choices:
+      - text: '$\left[\frac12,1\right]$'
+        correct: true
+        feedback: >-
+          נכון. ל-$n\ge2$ נקודת המקסימום $\frac1n$ משמאל לקטע ו-$f_n$ יורדת בו, ולכן הסופרמום
+          $f_n\left(\frac12\right)=\frac{2n}{4+n^2}\to0$.
+      - text: '$[1,\infty)$'
+        correct: true
+        feedback: >-
+          נכון. $f_n$ יורדת ב-$\left[\frac1n,\infty\right)$, ולכן הסופרמום הוא $f_n(1)=\frac{n}{1+n^2}\to0$.
+      - text: '$(0,1]$'
+        feedback: >-
+          $x_n=\frac1n\in(0,1]$ ו-$f_n(x_n)=\frac12$. הסרת הנקודה $0$ לא עוזרת: הגבעה נמצאת ליד $0$, לא בו.
+        misconception: MC-c4-uniform-on-pieces
+      - text: '$[0,\infty)$'
+        feedback: >-
+          אותה סדרת נקודות $x_n=\frac1n$ נותנת $\frac12$ לכל $n$.
+
+  - id: Q-4.2-cauchy-statement
+    type: mc
+    objectives: [OBJ-4.2-3]
+    level: basic
+    qualitative: true
+    prompt: >-
+      מהו קריטריון קושי להתכנסות במידה שווה של $f_n$ בתחום $I$?
+    choices:
+      - text: 'לכל $\varepsilon>0$ קיים $N$ כך שלכל $m,n>N$ ולכל $x\in I$ מתקיים $|f_n(x)-f_m(x)|<\varepsilon$'
+        correct: true
+        feedback: >-
+          נכון. $N$ אחד לכל הזוגות ולכל הנקודות. היתרון: לא צריך לדעת מראש את פונקציית הגבול.
+      - text: 'לכל $x\in I$ סדרת המספרים $f_n(x)$ היא סדרת קושי'
+        feedback: >-
+          זה שקול להתכנסות נקודתית בלבד (קריטריון קושי לסדרות מספרים, לכל $x$ לחוד). $x^n$ ב-$[0,1)$ מקיימת אותו.
+        misconception: MC-c4-pointwise-is-uniform
+      - text: '$\sup_{x\in I}|f_{n+1}(x)-f_n(x)|\to0$'
+        feedback: >-
+          השוואה של איברים סמוכים לא מספיקה: $f_n=\sqrt n$ (פונקציות קבועות) מקיימות
+          $\sqrt{n+1}-\sqrt n\to0$ ואינן מתכנסות.
+        misconception: MC-c4-cauchy-consecutive
+      - text: 'קיים $N$ כך שלכל $m,n>N$ מתקיים $f_n=f_m$'
+        feedback: >-
+          זה אומר שהסדרה קבועה מ-$N$ והלאה: מספיק, אבל חזק מדי. $\frac{\sin nx}{n}$ מקיימת את הקריטריון ואינה קבועה
+          מאף מקום.
+
+  - id: Q-4.2-consecutive
+    type: twotier
+    objectives: [OBJ-4.2-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם $\sup_{x\in I}|f_{n+1}(x)-f_n(x)|\to0$, אז $f_n$ מתכנסת במידה שווה ב-$I$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $f_n(x)=\ln n$ (קבועות): $\sup|f_{n+1}-f_n|=\ln\left(1+\frac1n\right)\to0$, ו-$f_n\to\infty$ בכל
+          נקודה.
+      - text: נכון
+        feedback: >-
+          זה קריטריון קושי רק לזוגות סמוכים. הצעדים יכולים לקטון ובכל זאת להצטבר לאינסוף, כמו
+          $\ln(n+1)-\ln n\to0$ עם $\ln n\to\infty$.
+        misconception: MC-c4-cauchy-consecutive
+    reasons:
+      - text: 'בקריטריון צריך $|f_n-f_m|<\varepsilon$ לכל $m,n>N$, וב-$f_n=\ln n$: $f_{2n}-f_n=\ln2$ לכל $n$'
+        correct: true
+        feedback: >-
+          בדיוק. הזוג $(n,2n)$ מראה שהקריטריון נכשל עם $\varepsilon=\ln2$, אף שהזוגות הסמוכים מתקרבים.
+      - text: 'הקריטריון לסדרות מספרים דורש רק הפרשים סמוכים, וכך גם לפונקציות'
+        feedback: >-
+          גם לסדרות מספרים הקריטריון דורש **כל** זוג $m,n>N$. הסדרה $\ln n$ מראה שהפרשים סמוכים לא מספיקים.
+        misconception: MC-c4-cauchy-consecutive
+      - text: 'הסופרמום מחושב בכל $I$, ולכן ההתכנסות במידה שווה'
+        feedback: >-
+          הסופרמום אכן מחושב על כל $I$, וזה עושה את התנאי "במידה שווה". אבל התנאי עצמו (רק זוגות סמוכים) חלש מדי
+          כדי לתת התכנסות.
+        misconception: MC-c4-cauchy-consecutive
+
+  - id: Q-4.2-cauchy-proof
+    type: rank
+    objectives: [OBJ-4.2-3]
+    level: exam
+    prompt: >-
+      הוכחה של הכיוון "קריטריון קושי $\Leftarrow$ התכנסות במידה שווה": נניח שלכל $\varepsilon>0$ יש $N$ כך
+      ש-$|f_n(x)-f_m(x)|<\varepsilon$ לכל $m,n>N$ ולכל $x\in I$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: pointwise
+        label: 'לכל $x\in I$ קבוע, $f_n(x)$ היא סדרת קושי של מספרים, ולכן מתכנסת. נגדיר $f(x)=\lim_{n\to\infty}f_n(x)$.'
+      - id: eps
+        label: 'יהי $\varepsilon>0$, ויהי $N$ מהקריטריון.'
+      - id: fix
+        label: 'נקבע $n>N$ ו-$x\in I$. לכל $m>N$ מתקיים $|f_n(x)-f_m(x)|<\varepsilon$.'
+      - id: limit
+        label: 'נשאיף $m\to\infty$: אי-שוויון חלש נשמר בגבול, ולכן $|f_n(x)-f(x)|\le\varepsilon$.'
+      - id: sup
+        label: '$N$ לא תלוי ב-$x$, ולכן $\sup_{x\in I}|f_n(x)-f(x)|\le\varepsilon$ לכל $n>N$: $f_n\to f$ במידה שווה.'
+    order: [pointwise, eps, fix, limit, sup]
+    correctFeedback: >-
+      נכון. קודם בונים את פונקציית הגבול (קושי לסדרות מספרים), ורק אחר כך מעבירים לגבול ב-$m$ את אי-השוויון
+      שמובטח במידה שווה. המעבר לגבול הופך את $<$ ל-$\le$, וזה מספיק.
+    wrongFeedback: >-
+      אי אפשר לדבר על $|f_n-f|$ לפני שיש $f$: מתחילים בבניית $f$ נקודה-נקודה. ה-$m$ נשלח לאינסוף רק אחרי שקובעים
+      $n$ ו-$x$.
+
+  - id: Q-4.2-closure
+    type: twotier
+    objectives: [OBJ-4.2-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f_n$ רציפות בקטע $[0,1]$ ומתכנסות במידה שווה בקטע הפתוח $(0,1)$. נכון או לא נכון: $f_n$ מתכנסות במידה שווה
+      בכל $[0,1]$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. הרציפות של $f_n-f_m$ בקצוות מעבירה את חסם קושי מ-$(0,1)$ לקצוות.
+      - text: לא נכון
+        feedback: >-
+          הדוגמה $x^n$ לא מתאימה: היא אינה מתכנסת במידה שווה גם ב-$(0,1)$ (הסופרמום שם $1$). כשההתכנסות בפנים במידה
+          שווה, הרציפות בקצוות לא משאירה לה מקום להיכשל.
+        misconception: MC-c4-uniform-on-pieces
+    reasons:
+      - text: 'לפי קושי יש $N$ עם $|f_n-f_m|<\varepsilon$ ב-$(0,1)$ לכל $m,n>N$; ברציפות $|f_n(0)-f_m(0)|=\lim_{x\to0^+}|f_n(x)-f_m(x)|\le\varepsilon$, וכך ב-$1$'
+        correct: true
+        feedback: >-
+          בדיוק. מכאן $\sup_{[0,1]}|f_n-f_m|\le\varepsilon$ לכל $m,n>N$, וקריטריון קושי בכיוון ההפוך נותן התכנסות
+          במידה שווה ב-$[0,1]$.
+      - text: 'פונקציית הגבול רציפה ב-$[0,1]$, ולכן ההתכנסות במידה שווה'
+        feedback: >-
+          גבול רציף אינו גורר התכנסות במידה שווה ($\frac{nx}{1+n^2x^2}$ ב-$[0,1]$), וגם לא נתון כאן שהגבול רציף בקצוות.
+          הטיעון הנכון עובר דרך קושי.
+        misconception: MC-c4-continuous-limit-uniform
+      - text: 'שתי נקודות הן קבוצה סופית, ובקבוצה סופית כל התכנסות היא במידה שווה'
+        feedback: >-
+          הטענה על קבוצה סופית נכונה, אבל צריך גם שבשתי הנקודות $f_n$ מתכנסות, וזה נובע רק מהרציפות. בלי רציפות:
+          $f_n(0)=n$, $f_n=0$ ב-$(0,1]$ מתכנסת במידה שווה ב-$(0,1)$ ואינה מתכנסת ב-$0$.

@@ -1,0 +1,22 @@
+# Misconceptions first detected in lesson 5.2 (uniform Dirichlet and Abel tests).
+- id: MC-c5-dirichlet-pointwise-bound
+  title: במבחן דיריכלה במידה שווה מסתפקים בחסם על הסכומים החלקיים שתלוי בנקודה
+  belief: >-
+    ב-$(0,2\pi)$ מתקיים $\left|\sum_{k=1}^n\sin kx\right|\le\frac{1}{|\sin(x/2)|}$ לכל $n$, ולכן לפי דיריכלה
+    $\sum\frac{\sin nx}{n}$ מתכנס שם במידה שווה.
+  truth: >-
+    מבחן דיריכלה להתכנסות במידה שווה דורש קבוע **אחד** $M$ עם $\left|\sum_{k=1}^ng_k(x)\right|\le M$ לכל $n$ ולכל $x\in I$.
+    החסם $\frac{1}{|\sin(x/2)|}$ אינו חסום כש-$x\to0$, וב-$(0,2\pi)$ ההתכנסות אכן אינה במידה שווה: ב-$x=\frac{\pi}{4n}$
+    הבלוק $\sum_{k=n+1}^{2n}\frac{\sin kx}{k}\ge\frac{\sqrt2}{4}$. בכל $[\delta,2\pi-\delta]$ החסם $\frac{1}{\sin(\delta/2)}$
+    אחיד, והמבחן חל.
+  remedy: { lesson: '5.2', label: 'דיריכלה במידה שווה: חסם אחד לכל הנקודות' }
+
+- id: MC-c5-abel-no-monotone
+  title: מפעילים את מבחן אבל במידה שווה בלי לבדוק שהגורם החסום מונוטוני
+  belief: >-
+    אם $\sum g_n$ מתכנס במידה שווה ו-$f_n$ חסומות במשותף, אז $\sum f_ng_n$ מתכנס במידה שווה.
+  truth: >-
+    המונוטוניות של $f_n(x)$ ב-$n$ נחוצה כבר לטורי מספרים: $g_n=\frac{(-1)^n}{\sqrt n}$ נותן טור מתכנס, $f_n=(-1)^n$ חסומות,
+    והמכפלה היא $\frac{1}{\sqrt n}$, שהטור שלה מתבדר. בהוכחה, המונוטוניות היא שהופכת את סכום ההפרשים
+    $\sum|f_k-f_{k+1}|$ לטלסקופי.
+  remedy: { lesson: '5.2', label: 'מבחן אבל במידה שווה: שלוש ההנחות' }

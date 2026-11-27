@@ -1,0 +1,36 @@
+# Misconceptions first detected in lesson 3.4 (the Gamma function, enrichment).
+- id: MC-c3-gamma-shift
+  title: מזיזים באחד את הקשר בין פונקציית גמא לעצרת
+  belief: >-
+    $\Gamma(n)=n!$, או $\Gamma(s+1)=(s+1)\Gamma(s)$.
+  truth: >-
+    $\Gamma(s+1)=s\,\Gamma(s)$ ו-$\Gamma(1)=1$, ולכן $\Gamma(n+1)=n!$ ו-$\Gamma(n)=(n-1)!$. למשל
+    $\Gamma(5)=\int_0^\infty x^4e^{-x}\,dx=4!=24$.
+  remedy: { lesson: '3.4', label: 'נוסחת הנסיגה של גמא והעצרת' }
+
+- id: MC-c3-gamma-zero-ignored
+  title: בודקים את האינטגרל של גמא רק באינסוף
+  belief: >-
+    $\int_0^\infty x^{s-1}e^{-x}\,dx$ מתכנס לכל $s$, כי $e^{-x}$ דועכת מהר מכל חזקה.
+  truth: >-
+    כש-$s<1$ גם $0$ נקודה בעייתית: $x^{s-1}e^{-x}$ מתנהגת שם כמו $x^{s-1}=\frac{1}{x^{1-s}}$, שמתכנסת רק כש-$1-s<1$,
+    כלומר $s>0$. ב-$s=0$: $\frac{e^{-x}}{x}\ge\frac{e^{-1}}{x}$ ב-$(0,1]$, והאינטגרל מתבדר.
+  remedy: { lesson: '3.4', label: 'שתי הנקודות הבעייתיות של גמא' }
+
+- id: MC-c3-gauss-half
+  title: מבלבלים בין האינטגרל של גאוס על כל הישר לבין האינטגרל על חצי ישר
+  belief: >-
+    $\int_0^\infty e^{-x^2}\,dx=\sqrt\pi$, או $\Gamma\left(\tfrac12\right)=\frac{\sqrt\pi}{2}$.
+  truth: >-
+    $\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi$, ולכן מסימטריה $\int_0^\infty e^{-x^2}\,dx=\frac{\sqrt\pi}{2}$. ההצבה
+    $x=t^2$ נותנת $\Gamma\left(\tfrac12\right)=2\int_0^\infty e^{-t^2}\,dt=\sqrt\pi$.
+  remedy: { lesson: '3.4', label: 'גמא של חצי והאינטגרל של גאוס' }
+
+- id: MC-c3-gamma-scaling
+  title: שוכחים את הגורם שההצבה מוסיפה כשמעבירים אינטגרל לצורה של גמא
+  belief: >-
+    $\int_0^\infty x^{s-1}e^{-ax}\,dx=\frac{\Gamma(s)}{a^{s-1}}$, או $\int_0^\infty x^2e^{-x^2}dx=\Gamma\left(\tfrac32\right)$.
+  truth: >-
+    בהצבה $t=ax$ גם $dx=\frac{dt}{a}$, ולכן $\int_0^\infty x^{s-1}e^{-ax}\,dx=\frac{\Gamma(s)}{a^{s}}$. בהצבה $t=x^2$
+    גם $dx=\frac{dt}{2\sqrt t}$, ולכן $\int_0^\infty x^2e^{-x^2}\,dx=\frac12\Gamma\left(\tfrac32\right)=\frac{\sqrt\pi}{4}$.
+  remedy: { lesson: '3.4', label: 'חישוב אינטגרלים בעזרת גמא: ההצבה כולה' }

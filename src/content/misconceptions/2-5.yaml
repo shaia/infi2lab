@@ -1,0 +1,47 @@
+# Misconceptions first detected in lesson 2.5 (area, arc length and volume).
+- id: MC-c2-area-signed-integral
+  title: מחשבים שטח כאינטגרל של אותו הפרש בכל הקטע, בלי לבדוק איזה גרף עליון
+  belief: >-
+    השטח בין $f$ ל-$g$ ב-$[a,b]$ הוא תמיד $\int_a^b(f-g)$, גם כשהגרפים נחתכים או כשהגבול העליון או התחתון של
+    התחום מתחלף באמצע.
+  truth: >-
+    השטח הוא $\int_a^b|f-g|$: מפצלים בנקודות החיתוך, ובכל חלק מחסרים את התחתון מהעליון. האינטגרל עם הסימן
+    מקזז חלקים: $\int_0^\pi(\sin x-\cos x)\,dx=2$, ואילו השטח $2\sqrt2$.
+  remedy: { lesson: '2.5', label: 'שטח בין גרפים' }
+
+- id: MC-c2-darboux-difference
+  title: חושבים שהסכום התחתון של הפרש הוא הפרש הסכומים התחתונים
+  belief: >-
+    $L(f-g,P)=L(f,P)-L(g,P)$, ולכן התחום שבין הגרפים חסום בין $L(f,P)-L(g,P)$ לבין $U(f,P)-U(g,P)$.
+  truth: >-
+    בפס $[x_{i-1},x_i]$ הגובה המובטח של התחום הוא $m_i(f)-M_i(g)$, המינימום של העליונה פחות המקסימום של
+    התחתונה. לכן $L(f,P)-U(g,P)\le S\le U(f,P)-L(g,P)$, ושני החסמים שואפים ל-$\int f-\int g$.
+  remedy: { lesson: '2.5', label: 'נוסחת השטח מסכומי דרבו' }
+
+- id: MC-c2-arclength-formula
+  title: טועים בנוסחת אורך הגרף
+  belief: >-
+    אורך הגרף הוא $\int\sqrt{1+f^2}$, או $\int\left(1+f'^2\right)$ בלי שורש, או $\int|f'|$.
+  truth: >-
+    האורך הוא $\int_a^b\sqrt{1+f'(x)^2}\,dx$: גבול של אורכי קווים שבורים, כשכל קטע אורכו
+    $\sqrt{\Delta x^2+\Delta y^2}$ ו-$\Delta y=f'(c)\Delta x$ (לגרנז'). האורך תלוי בשיפוע ולא בגובה, והוא תמיד
+    לפחות $b-a$.
+  remedy: { lesson: '2.5', label: 'נוסחת אורך הגרף' }
+
+- id: MC-c2-disc-radius-not-squared
+  title: בנפח גוף סיבוב לא מעלים את הרדיוס בריבוע
+  belief: >-
+    נפח גוף הסיבוב של $f$ הוא $\pi\int f$ (או $2\pi\int f$), כלומר $\pi$ כפול השטח מתחת לגרף.
+  truth: >-
+    החתך ב-$x$ הוא עיגול ברדיוס $f(x)$, ששטחו $\pi f(x)^2$, ולכן הנפח $\pi\int_a^bf^2$. לגליל $f\equiv2$
+    ב-$[0,1]$ הנפח $4\pi$, לא $2\pi$.
+  remedy: { lesson: '2.5', label: 'שיטת הדיסקות' }
+
+- id: MC-c2-washer-square-difference
+  title: בשיטת הטבעות מעלים בריבוע את הפרש הרדיוסים
+  belief: >-
+    כשמסובבים תחום שבין $g\le f$, הנפח הוא $\pi\int(f-g)^2$.
+  truth: >-
+    החתך הוא טבעת: עיגול ברדיוס $f$ פחות עיגול ברדיוס $g$, ששטחה $\pi\left(f^2-g^2\right)$, וזה אינו
+    $\pi(f-g)^2$ (ההפרש $2g(f-g)\ge0$ חסר). לכן הנפח $\pi\int\left(f^2-g^2\right)$.
+  remedy: { lesson: '2.5', label: 'שיטת הטבעות' }

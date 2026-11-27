@@ -1,0 +1,299 @@
+# Chapter 3 (improper integrals) — exam questions in the style of an 80132 final (original questions, not from a
+# real exam). Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Keys recomputed in screens/tools/recompute-improper.py.
+chapter: 3
+questions:
+  - id: Q-3-exam-1
+    type: exam
+    title: האינטגרל של סינוס חלקי חזקה
+    prompt: >-
+      לכל $p$ ממשי נגדיר $I(p)=\int_1^\infty\frac{\sin x}{x^p}\,dx$.
+    parts:
+      - label: א
+        points: 12
+        type: open
+        objectives: [OBJ-3.3-2, OBJ-3.1-3]
+        prompt: >-
+          הוכיחו ש-$I(p)$ מתכנס לכל $p>0$ ומתבדר לכל $p\le0$.
+        solution:
+          - kind: given
+            text: '$p\in\mathbb{R}$, והפונקציה $\frac{\sin x}{x^p}$ רציפה ב-$[1,\infty)$, ולכן אינטגרבילית בכל $[1,R]$.'
+          - kind: goal
+            text: '$I(p)$ מתכנס כש-$p>0$ ומתבדר כש-$p\le0$.'
+          - kind: idea
+            text: >-
+              כש-$p>0$: מבחן דיריכלה, עם $\sin x$ (האינטגרלים שלו חסומים) ו-$x^{-p}$ (יורדת לאפס). כש-$p\le0$: הגורם
+              $x^{-p}$ לא קטן מ-$1$, ולכן בכל קטע שבו $\sin x\ge0$ האינטגרל לפחות $2$, וקריטריון קושי נכשל.
+          - kind: step
+            text: >-
+              מקרה $p>0$. נסמן $F(R)=\int_1^R\sin x\,dx=\cos1-\cos R$; אז $|F(R)|\le2$ לכל $R\ge1$. הפונקציה
+              $g(x)=x^{-p}$ גזירה ברציפות ב-$[1,\infty)$, $g'(x)=-px^{-p-1}<0$, ולכן היא יורדת, ו-$g(x)\to0$ כש-$x\to\infty$.
+          - kind: theorem
+            text: 'לפי מבחן דיריכלה (שיעור 3.3) $\int_1^\infty\sin x\cdot x^{-p}\,dx$ מתכנס.'
+          - kind: step
+            text: >-
+              מקרה $p\le0$. לכל $x\ge1$ מתקיים $x^{-p}\ge1$, כי $-p\ge0$. לכל $k\in\mathbb{N}$ ולכל
+              $x\in[2k\pi,(2k+1)\pi]$ מתקיים $\sin x\ge0$, ולכן $\sin x\cdot x^{-p}\ge\sin x$ שם.
+          - kind: computation
+            text: >-
+              $\int_{2k\pi}^{(2k+1)\pi}\frac{\sin x}{x^p}\,dx\ge\int_{2k\pi}^{(2k+1)\pi}\sin x\,dx=\left[-\cos x\right]_{2k\pi}^{(2k+1)\pi}=2$.
+          - kind: step
+            text: >-
+              ניקח $\varepsilon=1$. לכל $M$ יש $k\in\mathbb{N}$ עם $2k\pi>M$, ועם $R_1=2k\pi$, $R_2=(2k+1)\pi$ מתקיים
+              $R_2>R_1>M$ ו-$\left|\int_{R_1}^{R_2}\frac{\sin x}{x^p}\,dx\right|\ge2>\varepsilon$. לכן תנאי קושי (שיעור
+              3.1) לא מתקיים.
+          - kind: result
+            text: '$I(p)$ מתכנס לכל $p>0$, ומתבדר לכל $p\le0$.'
+        rubric:
+          - text: מזהים את מבחן דיריכלה ובודקים את ההנחות שלו (חסימות של האינטגרלים של סינוס; x בחזקת מינוס p גזירה ברציפות, יורדת ושואפת לאפס)
+            weight: 4
+          - text: במקרה p אי-חיובי חוסמים את הגורם x בחזקת מינוס p מלרע ב-1 ובוחרים קטעים שבהם הסינוס אי-שלילי
+            weight: 3
+          - text: מחשבים שהאינטגרל על כל קטע כזה לפחות 2
+            weight: 2
+          - text: מנסחים נכון את השלילה של קריטריון קושי (אפסילון אחד, ולכל M זוג קצוות מעבר ל-M)
+            weight: 3
+
+      - label: ב
+        points: 6
+        type: mc
+        objectives: [OBJ-3.3-1, OBJ-3.3-3]
+        prompt: >-
+          לאילו ערכים של $p$ האינטגרל $I(p)$ מתכנס **בהחלט**?
+        choices:
+          - text: '$p>1$'
+            correct: true
+            feedback: >-
+              נכון. כש-$p>1$: $\frac{|\sin x|}{x^p}\le\frac1{x^p}$, ומבחן ההשוואה. כש-$0<p\le1$:
+              $\frac{|\sin x|}{x^p}\ge\frac{|\sin x|}{x}$ ל-$x\ge1$, והאינטגרל של אגף ימין מתבדר (שיעור 3.3).
+          - text: '$p>0$'
+            feedback: >-
+              זה תחום ההתכנסות, מסעיף א. דיריכלה לא נותן התכנסות בהחלט: ב-$p=1$ האינטגרל של $\frac{|\sin x|}{x}$ מתבדר.
+            misconception: MC-c3-dirichlet-gives-absolute
+          - text: '$p\ge1$'
+            feedback: >-
+              ב-$p=1$ ההתכנסות בתנאי בלבד: $\int_1^\infty\frac{|\sin x|}{x}\,dx$ מתבדר.
+            misconception: MC-c3-borderline-p-one
+
+      - label: ג
+        points: 7
+        type: twotier
+        objectives: [OBJ-3.3-2]
+        prompt: >-
+          נכון או לא נכון: $\int_1^\infty\left(\frac{\sin x}{\sqrt x}+\frac{\sin^2x}{x}\right)dx$ מתכנס. (שימו לב שהאינטגרנד הוא
+          $\sin x\cdot g(x)$ עם $g(x)=\frac1{\sqrt x}+\frac{\sin x}{x}$, פונקציה חיובית ששואפת ל-$0$.)
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. זו בדיוק הדוגמה שמראה שבמבחן דיריכלה המונוטוניות של $g$ נחוצה.
+          - text: נכון
+            feedback: >-
+              $g\to0$ אבל אינה מונוטונית, ולכן דיריכלה לא חל. החלק השני מתבדר.
+            misconception: MC-c3-dirichlet-no-monotone
+        reasons:
+          - text: >-
+              $\frac{\sin^2x}{x}=\frac{1}{2x}-\frac{\cos2x}{2x}$; האינטגרל של $\frac{\cos2x}{2x}$ מתכנס (דיריכלה) ושל
+              $\frac1{2x}$ מתבדר, ו-$\int\frac{\sin x}{\sqrt x}$ מתכנס (סעיף א)
+            correct: true
+            feedback: >-
+              בדיוק. אילו כל האינטגרל היה מתכנס, אז גם $\int\frac{\sin^2x}{x}$, כהפרש של שני אינטגרלים מתכנסים, וגם
+              $\int\frac{1}{2x}=\int\frac{\sin^2x}{x}+\int\frac{\cos2x}{2x}$; סתירה.
+          - text: '$\sin^2x$ חסומה ו-$\frac1x$ יורדת ל-$0$, ולכן לפי דיריכלה החלק השני מתכנס, והראשון מתכנס לפי סעיף א'
+            feedback: >-
+              דיריכלה דורש ש-$\int_1^R\sin^2x\,dx$ יהיה חסום, והוא $\frac{R-1}{2}-\frac{\sin2R-\sin2}{4}\to\infty$.
+            misconception: MC-c3-dirichlet-bounded-f-enough
+          - text: 'שני המחוברים שואפים ל-$0$, ולכן האינטגרל מתכנס'
+            feedback: >-
+              שאיפה לאפס אינה מספיקה: $\frac{1}{2x}\to0$ והאינטגרל שלה מתבדר.
+            misconception: MC-c3-integrand-to-zero-enough
+
+  - id: Q-3-exam-2
+    type: exam
+    title: מבחן האינטגרל והערכת זנב
+    prompt: >-
+      נתבונן בטור $\sum_{n=2}^{\infty}\frac{1}{n\ln^2n}$ ובזנב שלו $R_N=\sum_{n=N+1}^{\infty}\frac{1}{n\ln^2n}$, עבור $N\ge2$.
+    parts:
+      - label: א
+        points: 5
+        type: numeric
+        objectives: [OBJ-3.1-1, OBJ-2.1-2]
+        prompt: >-
+          חשבו את $\int_2^\infty\frac{dx}{x\ln^2x}$. תשובה מדויקת (אפשר ביטוי עם $\ln$).
+        answer: 1.44269504089
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac{1}{\ln2}$. הצבה $u=\ln x$: $\int_2^R\frac{dx}{x\ln^2x}=\int_{\ln2}^{\ln R}\frac{du}{u^2}=\frac1{\ln2}-\frac{1}{\ln R}\to\frac{1}{\ln2}$.
+        wrongFeedback: >-
+          הציבו $u=\ln x$ ($du=\frac{dx}{x}$), חשבו את $\int_2^R$ ושלחו $R\to\infty$.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              $-\frac{1}{\ln R}\to0$ הוא רק הגבול של הפונקציה הקדומה; צריך להחסיר את ערכה ב-$2$, שהוא $-\frac1{\ln2}$.
+            misconception: MC-c3-antiderivative-at-infinity
+          - value: 0.69314718056
+            feedback: >-
+              $\ln2$ הוא ההופכי של התשובה: הפונקציה הקדומה של $u^{-2}$ היא $-u^{-1}$, ובגבול התחתון $u=\ln2$.
+            misconception: MC-c1-antiderivative-vs-derivative
+
+      - label: ב
+        points: 12
+        type: open
+        objectives: [OBJ-3.2-2]
+        prompt: >-
+          תהי $f$ רציפה, חיובית ויורדת ב-$[N,\infty)$, ונניח ש-$\int_N^\infty f$ מתכנס. הוכיחו:
+          $$\int_{N+1}^{\infty}f\ \le\ \sum_{n=N+1}^{\infty}f(n)\ \le\ \int_N^\infty f,$$
+          והסיקו ש-$\frac{1}{\ln(N+1)}\le R_N\le\frac{1}{\ln N}$ עבור הטור הנתון.
+        solution:
+          - kind: given
+            text: '$f$ רציפה, חיובית ויורדת ב-$[N,\infty)$, ו-$\int_N^\infty f$ מתכנס.'
+          - kind: goal
+            text: '$\int_{N+1}^{\infty}f\le\sum_{n=N+1}^{\infty}f(n)\le\int_N^\infty f$, ולטור הנתון $\frac{1}{\ln(N+1)}\le R_N\le\frac{1}{\ln N}$.'
+          - kind: idea
+            text: >-
+              משווים כל איבר $f(n)$ לאינטגרל על קטע באורך $1$: משמאלו ($[n-1,n]$) הפונקציה גדולה ממנו, ומימינו ($[n,n+1]$)
+              קטנה ממנו. סוכמים, ועוברים לגבול.
+          - kind: step
+            text: >-
+              יהי $n\ge N+1$. $f$ יורדת, ולכן $f(x)\ge f(n)$ לכל $x\in[n-1,n]$ ו-$f(x)\le f(n)$ לכל $x\in[n,n+1]$. ממונוטוניות
+              האינטגרל (שיעור 1.4): $\int_n^{n+1}f\le f(n)\le\int_{n-1}^{n}f$.
+          - kind: computation
+            text: >-
+              סוכמים על $n=N+1,\dots,M$ ומשתמשים באדיטיביות: $\int_{N+1}^{M+1}f\le\sum_{n=N+1}^{M}f(n)\le\int_N^M f$.
+          - kind: step
+            text: >-
+              כש-$M\to\infty$ שני האינטגרלים מתכנסים ל-$\int_{N+1}^\infty f$ ול-$\int_N^\infty f$. הסכומים החלקיים
+              $\sum_{n=N+1}^{M}f(n)$ עולים (כי $f>0$) וחסומים על ידי $\int_N^\infty f$ (כי $f\ge0$ ו-$\int_N^Mf\le\int_N^\infty f$),
+              ולכן מתכנסים ל-$R_N$. אי-שוויון חלש נשמר בגבול, ומתקבל האי-שוויון הנדרש.
+          - kind: step
+            text: >-
+              לטור הנתון: $f(x)=\frac{1}{x\ln^2x}$ רציפה וחיובית ב-$[2,\infty)$. $(x\ln^2x)'=\ln^2x+2\ln x>0$ ל-$x>1$, ולכן
+              המכנה עולה ו-$f$ יורדת.
+          - kind: computation
+            text: >-
+              בהצבה $u=\ln x$: $\int_N^R\frac{dx}{x\ln^2x}=\frac{1}{\ln N}-\frac{1}{\ln R}\to\frac1{\ln N}$, ובאותו חישוב
+              $\int_{N+1}^\infty\frac{dx}{x\ln^2x}=\frac{1}{\ln(N+1)}$.
+          - kind: result
+            text: '$\frac{1}{\ln(N+1)}\le R_N\le\frac{1}{\ln N}$ לכל $N\ge2$.'
+        rubric:
+          - text: משווים את f(n) לאינטגרלים על שני הקטעים הסמוכים, עם נימוק מהמונוטוניות
+            weight: 3
+          - text: סוכמים עד M ועוברים לגבול, ומסבירים למה סדרת הסכומים החלקיים מתכנסת
+            weight: 3
+          - text: בודקים שהפונקציה של הטור הנתון חיובית ויורדת
+            weight: 3
+          - text: מחשבים נכון את שני האינטגרלים בהצבה ומקבלים את החסמים
+            weight: 3
+
+      - label: ג
+        points: 8
+        type: numeric
+        objectives: [OBJ-3.2-2]
+        standalone: false
+        prompt: >-
+          מהו ה-$N$ הקטן ביותר שעבורו החסם העליון מסעיף ב **מבטיח** $R_N<0.1$?
+        answer: 22027
+        tolerance: 0.000001
+        correctFeedback: >-
+          נכון. $\frac{1}{\ln N}<0.1$ אם ורק אם $\ln N>10$, כלומר $N>e^{10}\approx22026.47$, ולכן $N=22027$. הטור הזה
+          מתכנס לאט מאוד: צריך יותר מעשרים אלף איברים כדי שהזנב יהיה מתחת לעשירית.
+        wrongFeedback: >-
+          פתרו $\frac{1}{\ln N}<0.1$, כלומר $N>e^{10}$, וקחו את המספר הטבעי הקטן ביותר שמקיים זאת.
+        commonWrong:
+          - value: 22026
+            feedback: >-
+              $22026<e^{10}$, ולכן $\frac1{\ln22026}>0.1$. אם יצא לכם $22026$ מ-$\frac{1}{\ln(N+1)}<0.1$: זה החסם
+              **התחתון**, והוא לא מבטיח דבר על $R_N$ מלמעלה.
+            misconception: MC-c3-tail-wrong-bounds
+
+  - id: Q-3-exam-3
+    type: exam
+    title: אינטגרל עם שתי נקודות בעייתיות
+    prompt: >-
+      לכל $a$ ממשי נגדיר $I(a)=\int_0^\infty\frac{dx}{x^a(1+x)}$.
+    parts:
+      - label: א
+        points: 5
+        type: mc
+        objectives: [OBJ-3.2-3]
+        prompt: >-
+          לאילו ערכים של $a$ האינטגרל $I(a)$ מתכנס?
+        choices:
+          - text: '$0<a<1$'
+            correct: true
+            feedback: >-
+              נכון. ליד $0$ הפונקציה כמו $\frac1{x^a}$ (צריך $a<1$), ובאינסוף כמו $\frac{1}{x^{a+1}}$ (צריך $a+1>1$).
+          - text: '$a<1$'
+            feedback: >-
+              זה רק התנאי ליד $0$. באינסוף צריך גם $a>0$: ב-$a=0$ האינטגרל $\int_1^\infty\frac{dx}{1+x}$ מתבדר.
+            misconception: MC-c3-one-endpoint-enough
+          - text: '$a>0$'
+            feedback: >-
+              זה רק התנאי באינסוף. ליד $0$ צריך $a<1$: ב-$a=2$ הפונקציה כמו $\frac{1}{x^2}$ ליד $0$.
+            misconception: MC-c3-one-endpoint-enough
+          - text: '$0\le a\le1$'
+            feedback: >-
+              בקצוות מתקבל המקרה הגבולי: ב-$a=1$ ליד $0$ כמו $\frac1x$, וב-$a=0$ באינסוף כמו $\frac1x$. שניהם מתבדרים.
+            misconception: MC-c3-borderline-p-one
+
+      - label: ב
+        points: 12
+        type: open
+        objectives: [OBJ-3.2-1, OBJ-3.2-3]
+        prompt: >-
+          הוכיחו ש-$I(a)$ מתכנס אם ורק אם $0<a<1$.
+        solution:
+          - kind: given
+            text: '$f(x)=\frac{1}{x^a(1+x)}$ רציפה וחיובית ב-$(0,\infty)$.'
+          - kind: goal
+            text: '$I(a)$ מתכנס אם ורק אם $0<a<1$.'
+          - kind: idea
+            text: >-
+              מפצלים ב-$1$, כך שבכל חלק נקודה בעייתית אחת לכל היותר, ומשווים בכל חלק לחזקה של $x$ במבחן ההשוואה הגבולי.
+              $I(a)$ מתכנס אם ורק אם שני החלקים מתכנסים.
+          - kind: theorem
+            text: >-
+              מבחן ההשוואה הגבולי (שיעור 3.2): אם $f,g>0$ ו-$\frac{f(x)}{g(x)}\to L$ עם $0<L<\infty$ ליד הנקודה הבעייתית, אז
+              האינטגרלים של $f$ ושל $g$ שם מתכנסים יחד או מתבדרים יחד.
+          - kind: step
+            text: >-
+              החלק $\int_0^1f$: עם $g(x)=x^{-a}$, $\frac{f(x)}{g(x)}=\frac{1}{1+x}\to1$ כש-$x\to0^+$. ו-$\int_0^1x^{-a}\,dx$
+              מתכנס אם ורק אם $a<1$ (שיעור 3.1; כש-$a\le0$ זה אינטגרל רימן רגיל). לכן $\int_0^1f$ מתכנס אם ורק אם $a<1$.
+          - kind: step
+            text: >-
+              החלק $\int_1^\infty f$: עם $h(x)=x^{-(a+1)}$, $\frac{f(x)}{h(x)}=\frac{x}{1+x}\to1$ כש-$x\to\infty$.
+              ו-$\int_1^\infty x^{-(a+1)}\,dx$ מתכנס אם ורק אם $a+1>1$. לכן $\int_1^\infty f$ מתכנס אם ורק אם $a>0$.
+          - kind: step
+            text: >-
+              $I(a)$ מתכנס אם ורק אם שני החלקים מתכנסים, כלומר אם ורק אם $a<1$ וגם $a>0$.
+          - kind: result
+            text: '$I(a)$ מתכנס אם ורק אם $0<a<1$.'
+        rubric:
+          - text: מפצלים לשתי נקודות בעייתיות ומסבירים שהאינטגרל מתכנס רק אם שני החלקים מתכנסים
+            weight: 3
+          - text: ליד אפס משווים ל-x בחזקת מינוס a, מחשבים את גבול המנה ומסיקים a קטן מ-1
+            weight: 3
+          - text: באינסוף משווים ל-x בחזקת מינוס a+1, מחשבים את גבול המנה ומסיקים a חיובי
+            weight: 3
+          - text: מצטטים את מבחן ההשוואה הגבולי עם התנאי שהגבול חיובי וסופי, ומוכיחים גם את כיוון ההתבדרות
+            weight: 3
+
+      - label: ג
+        points: 8
+        type: numeric
+        objectives: [OBJ-3.1-1, OBJ-2.1-2]
+        prompt: >-
+          חשבו את $I\left(\tfrac12\right)=\int_0^\infty\frac{dx}{\sqrt x\,(1+x)}$. תשובה מדויקת (אפשר ביטוי עם pi).
+        answer: 3.14159265359
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\pi$. בהצבה $x=t^2$ על $[\varepsilon,R]$: $\frac{2t\,dt}{t(1+t^2)}$, ולכן
+          $\int_\varepsilon^R\frac{dx}{\sqrt x(1+x)}=2\left(\arctan\sqrt R-\arctan\sqrt\varepsilon\right)\to2\cdot\frac\pi2=\pi$.
+        wrongFeedback: >-
+          הציבו $x=t^2$ ($dx=2t\,dt$), קבלו $\int\frac{2\,dt}{1+t^2}$, ושלחו את שני הקצוות לגבולם.
+        commonWrong:
+          - value: 1.5707963267949
+            feedback: >-
+              $\frac\pi2$ הוא החלק $\int_0^1$ בלבד (וגם $\int_1^\infty$ שווה $\frac\pi2$). יש שתי נקודות בעייתיות, ושני
+              החלקים נספרים.
+            misconception: MC-c3-one-endpoint-enough

@@ -1,0 +1,312 @@
+# Lesson 3.4 — the Gamma function (enrichment).
+# Objectives (src/course.ts):
+#   OBJ-3.4-1  prove that the integral defining Gamma converges for every s > 0
+#   OBJ-3.4-2  prove the recursion of Gamma and deduce Gamma(n+1) = n!
+#   OBJ-3.4-3  compute Gamma(1/2) from the Gauss integral; use Gamma to compute integrals
+# Keys recomputed in screens/tools/recompute-improper.py.
+chapter: 3
+questions:
+  - id: Q-3.4-def
+    type: mc
+    objectives: [OBJ-3.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\Gamma(s)=\int_0^\infty x^{s-1}e^{-x}\,dx$ עבור $s>0$. מהן הנקודות הבעייתיות של האינטגרל?
+    choices:
+      - text: '$\infty$ תמיד, ו-$0$ כש-$0<s<1$'
+        correct: true
+        feedback: >-
+          נכון. כש-$s\ge1$ הפונקציה $x^{s-1}e^{-x}$ חסומה ליד $0$ (היא רציפה ב-$[0,1]$), וכש-$s<1$ היא מתפוצצת כמו
+          $\frac{1}{x^{1-s}}$.
+      - text: 'רק $\infty$'
+        feedback: >-
+          כש-$s<1$ גם $0$ נקודה בעייתית: למשל ב-$s=\frac12$ הפונקציה $\frac{e^{-x}}{\sqrt x}$ לא חסומה ליד $0$.
+        misconception: MC-c3-gamma-zero-ignored
+      - text: 'רק $0$ כש-$s<1$; ב-$\infty$ אין בעיה, כי $x^{s-1}e^{-x}\to0$'
+        feedback: >-
+          קטע אינסופי הוא תמיד נקודה בעייתית: האינטגרל מוגדר כגבול כש-$R\to\infty$, וצריך להוכיח שהגבול קיים. שאיפה
+          לאפס לבדה לא מבטיחה זאת.
+        misconception: MC-c3-integrand-to-zero-enough
+
+  - id: Q-3.4-gamma5
+    type: numeric
+    objectives: [OBJ-3.4-2]
+    level: basic
+    prompt: >-
+      חשבו את $\Gamma(5)=\int_0^\infty x^4e^{-x}\,dx$.
+    answer: 24
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\Gamma(5)=4\,\Gamma(4)=4\cdot3\cdot2\cdot1\cdot\Gamma(1)=4!=24$.
+    wrongFeedback: >-
+      הפעילו $\Gamma(s+1)=s\,\Gamma(s)$ שוב ושוב עד $\Gamma(1)=1$.
+    commonWrong:
+      - value: 120
+        feedback: >-
+          $120=5!=\Gamma(6)$. הקשר הוא $\Gamma(n+1)=n!$, ולכן $\Gamma(5)=4!$.
+        misconception: MC-c3-gamma-shift
+
+  - id: Q-3.4-gamma-half
+    type: numeric
+    objectives: [OBJ-3.4-3]
+    level: basic
+    prompt: >-
+      חשבו את $\Gamma\left(\tfrac12\right)$, בעזרת $\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi$. תשובה מדויקת (אפשר
+      לכתוב sqrt(pi)).
+    answer: 1.77245385091
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\sqrt\pi$. בהצבה $x=t^2$: $\Gamma\left(\tfrac12\right)=\int_0^\infty x^{-1/2}e^{-x}\,dx=2\int_0^\infty e^{-t^2}\,dt=\int_{-\infty}^{\infty}e^{-t^2}\,dt$.
+    wrongFeedback: >-
+      הציבו $x=t^2$, $dx=2t\,dt$, וזכרו שהאינטגרל של גאוס הנתון הוא על כל הישר.
+    commonWrong:
+      - value: 0.886226925453
+        feedback: >-
+          $\frac{\sqrt\pi}{2}=\int_0^\infty e^{-t^2}\,dt$. בהצבה $x=t^2$ מתקבל הגורם $2$ מ-$dx=2t\,dt$: $\Gamma\left(\tfrac12\right)=2\cdot\frac{\sqrt\pi}{2}$.
+        misconception: MC-c3-gauss-half
+
+  - id: Q-3.4-converge
+    type: twotier
+    objectives: [OBJ-3.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\int_0^\infty x^{s-1}e^{-x}\,dx$ מתכנס לכל $s>0$ ומתבדר לכל $s\le0$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. באינסוף האינטגרל מתכנס לכל $s$; מה שמכריע הוא הנקודה $0$.
+      - text: 'לא נכון: הוא מתכנס לכל $s$ ממשי'
+        feedback: >-
+          $e^{-x}$ עוזרת רק באינסוף. ליד $0$ היא כמעט $1$, והפונקציה מתנהגת כמו $x^{s-1}$.
+        misconception: MC-c3-gamma-zero-ignored
+    reasons:
+      - text: 'ליד $0$: $e^{-1}x^{s-1}\le x^{s-1}e^{-x}\le x^{s-1}$, ו-$\int_0^1x^{s-1}\,dx$ מתכנס בדיוק כש-$1-s<1$; באינסוף $x^{s-1}e^{-x}\le\frac1{x^2}$ מנקודה מסוימת'
+        correct: true
+        feedback: >-
+          בדיוק. שני החסמים ב-$(0,1]$ מעבירים גם התכנסות (כש-$s>0$) וגם התבדרות (כש-$s\le0$).
+      - text: '$e^{-x}$ דועכת מהר מכל חזקה, ולכן האינטגרל מתכנס בכל מקרה'
+        feedback: >-
+          זה נכון באינסוף בלבד. ב-$s=0$: $\frac{e^{-x}}{x}\ge\frac{e^{-1}}{x}$ ב-$(0,1]$, והאינטגרל מתבדר.
+        misconception: MC-c3-gamma-zero-ignored
+      - text: 'ליד $0$ הפונקציה כמו $x^{s-1}$, שמתכנסת כש-$1-s>1$'
+        feedback: >-
+          ליד $0$ האינטגרל של $\frac{1}{x^p}$ מתכנס כש-$p<1$, לא $p>1$.
+        misconception: MC-c3-p-test-reversed
+
+  - id: Q-3.4-s-zero
+    type: mc
+    objectives: [OBJ-3.4-1]
+    level: mid
+    prompt: >-
+      מה נכון לגבי $\int_0^\infty\frac{e^{-x}}{x}\,dx$ (המקרה $s=0$)?
+    choices:
+      - text: 'מתבדר: ב-$(0,1]$ מתקיים $\frac{e^{-x}}{x}\ge\frac{e^{-1}}{x}$, ו-$\int_0^1\frac{dx}{x}$ מתבדר'
+        correct: true
+        feedback: >-
+          נכון. החלק $\int_1^\infty\frac{e^{-x}}{x}\,dx$ דווקא מתכנס (כ-$0.2194$), אבל מספיק שחלק אחד מתבדר.
+      - text: 'מתכנס, כי $e^{-x}$ דועכת מהר'
+        feedback: >-
+          הדעיכה עוזרת באינסוף. הבעיה ב-$0$, שם $e^{-x}\approx1$.
+        misconception: MC-c3-gamma-zero-ignored
+      - text: 'מתבדר, כי באינסוף המנה עם $\frac1x$ היא $e^{-x}\to0$ ו-$\int_1^\infty\frac{dx}{x}$ מתבדר'
+        feedback: >-
+          המסקנה נכונה מסיבה אחרת. מנה ששואפת ל-$0$ עם פונקציה שהאינטגרל שלה מתבדר לא אומרת דבר; באינסוף
+          $\frac{e^{-x}}{x}\le e^{-x}$ והחלק הזה מתכנס.
+        misconception: MC-c3-limit-comparison-zero-case
+
+  - id: Q-3.4-factorial
+    type: twotier
+    objectives: [OBJ-3.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\Gamma(n)=n!$ לכל $n\in\mathbb{N}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\Gamma(2)=\int_0^\infty xe^{-x}\,dx=1$, ואילו $2!=2$.
+      - text: נכון
+        feedback: >-
+          הקשר מוזז באחד: $\Gamma(n)=(n-1)!$. ב-$n=1$ במקרה $\Gamma(1)=1=1!$, אבל כבר $\Gamma(2)=1\ne2$.
+        misconception: MC-c3-gamma-shift
+    reasons:
+      - text: '$\Gamma(s+1)=s\,\Gamma(s)$ ו-$\Gamma(1)=1$ נותנים באינדוקציה $\Gamma(n+1)=n!$, כלומר $\Gamma(n)=(n-1)!$'
+        correct: true
+        feedback: >-
+          בדיוק. הנסיגה כופלת ב-$s$, לא ב-$s+1$.
+      - text: '$\Gamma(s+1)=(s+1)\Gamma(s)$ ו-$\Gamma(1)=1$, ובאינדוקציה $\Gamma(n)=n!$'
+        feedback: >-
+          בחלקים: $\int x^se^{-x}=\left[-x^se^{-x}\right]+s\int x^{s-1}e^{-x}$; הגורם הוא $s$, המעריך שנגזר.
+        misconception: MC-c3-gamma-shift
+
+  - id: Q-3.4-recursion-proof
+    type: rank
+    objectives: [OBJ-3.4-2]
+    level: mid
+    prompt: >-
+      הוכחה: לכל $s>0$, $\Gamma(s+1)=s\,\Gamma(s)$, ולכן $\Gamma(n+1)=n!$ לכל $n\in\mathbb{N}$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: parts
+        label: 'לכל $0<\varepsilon<R$, בחלקים (שיעור 2.2): $\int_\varepsilon^Rx^se^{-x}\,dx=\left[-x^se^{-x}\right]_\varepsilon^R+s\int_\varepsilon^Rx^{s-1}e^{-x}\,dx$.'
+      - id: boundary
+        label: '$\varepsilon^se^{-\varepsilon}\to0$ כש-$\varepsilon\to0^+$ (כי $s>0$), ו-$R^se^{-R}\to0$ כש-$R\to\infty$.'
+      - id: limit
+        label: 'שני האינטגרלים מתכנסים (גמא מתכנסת לכל $s>0$), ובגבול: $\Gamma(s+1)=s\,\Gamma(s)$.'
+      - id: one
+        label: '$\Gamma(1)=\int_0^\infty e^{-x}\,dx=1$.'
+      - id: induction
+        label: 'באינדוקציה: $\Gamma(n+1)=n\,\Gamma(n)=n\cdot(n-1)!=n!$.'
+    order: [parts, boundary, limit, one, induction]
+    correctFeedback: >-
+      נכון. בחלקים עובדים על קטע סגור $[\varepsilon,R]$, שם הכול אינטגרל רימן, ורק אז עוברים לגבול: כך עושים כל חישוב
+      של אינטגרל מוכלל.
+    wrongFeedback: >-
+      אינטגרציה בחלקים בקטע סגור, אחר כך גבולות האיברים בקצוות, אחר כך הגבול של האינטגרלים, ורק אז האינדוקציה.
+
+  - id: Q-3.4-x3e2x
+    type: numeric
+    objectives: [OBJ-3.4-3, OBJ-3.4-2]
+    level: mid
+    prompt: >-
+      חשבו את $\int_0^\infty x^3e^{-2x}\,dx$ בעזרת פונקציית גמא. תשובה מדויקת (אפשר שבר).
+    answer: 0.375
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac38$. בהצבה $t=2x$: $x^3=\frac{t^3}{8}$ ו-$dx=\frac{dt}{2}$, ולכן האינטגרל הוא
+      $\frac{1}{16}\int_0^\infty t^3e^{-t}\,dt=\frac{\Gamma(4)}{2^4}=\frac{6}{16}$.
+    wrongFeedback: >-
+      הציבו $t=2x$ והחליפו גם את $x^3$ וגם את $dx$. אחר כך השתמשו ב-$\Gamma(4)=3!$.
+    commonWrong:
+      - value: 0.75
+        feedback: >-
+          $\frac{\Gamma(4)}{2^3}$: שכחתם את $\frac12$ שבא מ-$dx=\frac{dt}{2}$. באופן כללי $\int_0^\infty x^{s-1}e^{-ax}\,dx=\frac{\Gamma(s)}{a^s}$.
+        misconception: MC-c3-gamma-scaling
+      - value: 1.5
+        feedback: >-
+          $\frac{4!}{2^4}$: השתמשתם ב-$\Gamma(4)=4!$. הנכון $\Gamma(4)=3!=6$.
+        misconception: MC-c3-gamma-shift
+
+  - id: Q-3.4-gamma-52
+    type: numeric
+    objectives: [OBJ-3.4-2, OBJ-3.4-3]
+    level: mid
+    prompt: >-
+      חשבו את $\Gamma\left(\tfrac52\right)$. תשובה מדויקת (אפשר ביטוי עם sqrt(pi)).
+    answer: 1.32934038818
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{3\sqrt\pi}{4}$. $\Gamma\left(\tfrac52\right)=\tfrac32\,\Gamma\left(\tfrac32\right)=\tfrac32\cdot\tfrac12\,\Gamma\left(\tfrac12\right)=\tfrac34\sqrt\pi$.
+    wrongFeedback: >-
+      הפעילו פעמיים $\Gamma(s+1)=s\,\Gamma(s)$, עם $s=\frac32$ ואחר כך $s=\frac12$, וסיימו ב-$\Gamma\left(\tfrac12\right)=\sqrt\pi$.
+    commonWrong:
+      - value: 3.32335097045
+        feedback: >-
+          $\frac52\cdot\frac32\cdot\frac12\sqrt\pi$: כפלתם גם ב-$\frac52$. הגורם בנסיגה הוא $s$ כש-$\Gamma(s+1)=s\Gamma(s)$,
+          כלומר $\frac32$ ו-$\frac12$ בלבד.
+        misconception: MC-c3-gamma-shift
+
+  - id: Q-3.4-a-expr
+    type: expr
+    objectives: [OBJ-3.4-3]
+    level: mid
+    prompt: >-
+      לכל $a>0$ חשבו את $\int_0^\infty x^2e^{-ax}\,dx$ כביטוי במשתנה a.
+    answer: '2/a^3'
+    answerTex: '$\int_0^\infty x^2e^{-ax}\,dx=\frac{\Gamma(3)}{a^3}=\frac{2}{a^3}$'
+    variables: [a]
+    domain: [0.5, 3]
+    correctFeedback: >-
+      נכון. $t=ax$: $\int_0^\infty\frac{t^2}{a^2}e^{-t}\frac{dt}{a}=\frac{\Gamma(3)}{a^3}=\frac{2}{a^3}$.
+    wrongFeedback: >-
+      הציבו $t=ax$; כל הגורמים של $a$ יחד נותנים $a^{-3}$, ו-$\Gamma(3)=2!$.
+    commonWrong:
+      - expr: '2/a^2'
+        feedback: >-
+          שכחתם את $\frac1a$ שבא מ-$dx=\frac{dt}{a}$.
+        misconception: MC-c3-gamma-scaling
+      - expr: '1/a^3'
+        feedback: >-
+          $\Gamma(3)=2!=2$, לא $1$: האינטגרל של $t^2e^{-t}$ הוא $\Gamma(3)$, כי המעריך הוא $s-1=2$.
+        misconception: MC-c3-gamma-shift
+      - expr: '6/a^3'
+        feedback: >-
+          $6=3!=\Gamma(4)$. ל-$x^2$ מתאים $\Gamma(3)=2$.
+        misconception: MC-c3-gamma-shift
+
+  - id: Q-3.4-half-why
+    type: twotier
+    objectives: [OBJ-3.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\Gamma\left(\tfrac12\right)=\int_{-\infty}^{\infty}e^{-t^2}\,dt$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון, ושניהם $\sqrt\pi$.
+      - text: 'לא נכון: $\Gamma\left(\tfrac12\right)=\int_0^\infty e^{-t^2}\,dt$'
+        feedback: >-
+          ההצבה $x=t^2$ מביאה גורם $2$: $dx=2t\,dt$ ו-$x^{-1/2}=\frac1t$.
+        misconception: MC-c3-gauss-half
+    reasons:
+      - text: 'בהצבה $x=t^2$: $\Gamma\left(\tfrac12\right)=2\int_0^\infty e^{-t^2}\,dt$, ו-$e^{-t^2}$ זוגית'
+        correct: true
+        feedback: >-
+          בדיוק. ההצבה נעשית בקטע $[\varepsilon,R]$ ואחר כך עוברים לגבול, כמו בכל אינטגרל מוכלל.
+      - text: 'בהצבה $x=t^2$ מקבלים $\int_0^\infty e^{-t^2}\,dt$, ועוד חצי ישר מגיע מהערכים השליליים של $t$'
+        feedback: >-
+          ההצבה $x=t^2$ עם $t>0$ מכסה את כל $(0,\infty)$ פעם אחת. הגורם $2$ בא מ-$dx=2t\,dt$, לא מהערכים השליליים.
+        misconception: MC-c3-gamma-scaling
+
+  - id: Q-3.4-x2-ex2
+    type: numeric
+    objectives: [OBJ-3.4-3]
+    level: exam
+    prompt: >-
+      חשבו את $\int_0^\infty x^2e^{-x^2}\,dx$ בעזרת פונקציית גמא. תשובה מדויקת (אפשר ביטוי עם sqrt(pi)).
+    answer: 0.443113462726
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{\sqrt\pi}{4}$. $u=x^2$, $dx=\frac{du}{2\sqrt u}$: $\int_0^\infty u\,e^{-u}\frac{du}{2\sqrt u}=\frac12\int_0^\infty u^{1/2}e^{-u}\,du=\frac12\Gamma\left(\tfrac32\right)=\frac12\cdot\frac{\sqrt\pi}{2}$.
+    wrongFeedback: >-
+      הציבו $u=x^2$, כתבו גם את $dx$ במונחי $u$, וזהו את המעריך של $u$ כ-$s-1$.
+    commonWrong:
+      - value: 0.886226925453
+        feedback: >-
+          $\Gamma\left(\tfrac32\right)=\frac{\sqrt\pi}{2}$ בלי הגורם $\frac12$ שבא מ-$dx=\frac{du}{2\sqrt u}$.
+        misconception: MC-c3-gamma-scaling
+      - value: 0.664670194090
+        feedback: >-
+          $\frac{3\sqrt\pi}{8}=\frac12\Gamma\left(\tfrac52\right)$: המעריך של $u$ הוא $\frac12=s-1$, ולכן $s=\frac32$, לא $\frac52$.
+        misconception: MC-c3-gamma-shift
+
+  - id: Q-3.4-converge-proof
+    type: rank
+    objectives: [OBJ-3.4-1]
+    level: exam
+    prompt: >-
+      הוכחה ש-$\Gamma(s)=\int_0^\infty x^{s-1}e^{-x}\,dx$ מתכנס לכל $s>0$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: split
+        label: 'מפצלים: $\int_0^1x^{s-1}e^{-x}\,dx$ ו-$\int_1^\infty x^{s-1}e^{-x}\,dx$; מספיק שכל אחד מתכנס.'
+      - id: zero
+        label: 'ב-$(0,1]$: $0<x^{s-1}e^{-x}\le x^{s-1}$, ו-$\int_0^1x^{s-1}\,dx=\frac1s$ מתכנס (כי $1-s<1$); לפי מבחן ההשוואה החלק הראשון מתכנס.'
+      - id: limit
+        label: '$x^{s+1}e^{-x}\to0$ כש-$x\to\infty$ (אקספוננט גובר על חזקה, אינפי 1), ולכן יש $M\ge1$ עם $x^{s-1}e^{-x}\le\frac{1}{x^2}$ לכל $x\ge M$.'
+      - id: inf
+        label: '$\int_M^\infty\frac{dx}{x^2}$ מתכנס, ולפי מבחן ההשוואה גם $\int_M^\infty x^{s-1}e^{-x}\,dx$; ו-$\int_1^M$ אינטגרל רימן של פונקציה רציפה.'
+      - id: done
+        label: 'שני החלקים מתכנסים, ולכן $\Gamma(s)$ מתכנס לכל $s>0$.'
+    order: [split, zero, limit, inf, done]
+    correctFeedback: >-
+      נכון. בדיוק השלב השני הוא שדורש $s>0$; השלבים באינסוף נכונים לכל $s$ ממשי.
+    wrongFeedback: >-
+      פצלו לשתי הנקודות הבעייתיות, טפלו בכל אחת במבחן ההשוואה (ליד $0$ עם $x^{s-1}$, באינסוף עם $\frac1{x^2}$), ורק אז
+      הסיקו.

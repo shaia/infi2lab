@@ -1,0 +1,17 @@
+# Terms first defined in lesson 5.4 (a continuous nowhere differentiable function; enrichment).
+- id: sawtooth-function
+  term: פונקציית שן משור
+  en: sawtooth function
+  symbol: 's(x)=\min_{k\in\mathbb{Z}}|x-k|'
+  definition: >-
+    $s(x)$ הוא המרחק מ-$x$ למספר השלם הקרוב אליו. היא רציפה, מחזורית עם מחזור $1$, $0\le s\le\frac12$, ולינארית עם שיפוע $\pm1$
+    בכל קטע $\left[\frac k2,\frac{k+1}{2}\right]$.
+  reject: []
+  lesson: '5.4'
+- id: nowhere-differentiable-function
+  term: פונקציה שאינה גזירה באף נקודה
+  en: nowhere differentiable function
+  definition: >-
+    פונקציה שאין לה נגזרת באף נקודה של התחום. דוגמה רציפה: פונקציית טקאגי $T(x)=\sum_{n=0}^\infty\frac{s(2^nx)}{2^n}$.
+  reject: []
+  lesson: '5.4'

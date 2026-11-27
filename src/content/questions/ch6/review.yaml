@@ -1,0 +1,381 @@
+# Chapter 6 — review questions over the whole chapter (power series and Taylor series), easy to hard.
+# Each names the lesson to go back to. Keys recomputed in screens/tools/recompute-ch6.py.
+chapter: 6
+questions:
+  - id: Q-6-review-01
+    type: numeric
+    objectives: [OBJ-6.1-2]
+    level: basic
+    prompt: >-
+      חשבו את רדיוס ההתכנסות של $\sum_{n=1}^{\infty}\frac{x^n}{n^2\,4^n}$.
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\sqrt[n]{\frac{1}{n^24^n}}=\frac{1}{4\left(\sqrt[n]{n}\right)^2}\to\frac14$, ולפי קושי-הדמר $R=4$.
+    wrongFeedback: >-
+      חשבו $\lim\sqrt[n]{|a_n|}$ או $\lim\left|\frac{a_{n+1}}{a_n}\right|$, וקחו את ההפכי.
+    commonWrong:
+      - value: 0.25
+        feedback: >-
+          $\frac14$ הוא $\lim\sqrt[n]{|a_n|}$, כלומר $\frac1R$. הרדיוס הוא ההפכי.
+        misconception: MC-c6-R-is-ratio-limit
+    hints:
+      - 'חזרו לשיעור 6.1: נוסחת קושי-הדמר.'
+
+  - id: Q-6-review-02
+    type: mc
+    objectives: [OBJ-6.1-2, OBJ-6.1-3]
+    level: basic
+    prompt: >-
+      מהו קטע ההתכנסות של $\sum_{n=1}^{\infty}\frac{(x+1)^n}{\sqrt n}$?
+    choices:
+      - text: '$[-2,0)$'
+        correct: true
+        feedback: >-
+          נכון. המרכז $-1$ ו-$R=1$. ב-$x=0$: $\sum\frac1{\sqrt n}$ מתבדר (טור $p$ עם $p=\frac12$). ב-$x=-2$:
+          $\sum\frac{(-1)^n}{\sqrt n}$ מתכנס לפי לייבניץ.
+      - text: '$(-2,0)$'
+        feedback: >-
+          ב-$x=-2$ מתקבל טור לייבניץ $\sum\frac{(-1)^n}{\sqrt n}$, שמתכנס. בודקים כל קצה לבד.
+        misconception: MC-c6-endpoints-alike
+      - text: '$[-1,1)$'
+        feedback: >-
+          המרכז הוא הנקודה שבה $x+1=0$, כלומר $-1$, לא $0$.
+      - text: '$[-2,0]$'
+        feedback: >-
+          ב-$x=0$ הטור $\sum\frac{1}{\sqrt n}$ מתבדר: $p=\frac12\le1$.
+        misconception: MC-c6-endpoints-alike
+    hints:
+      - 'חזרו לשיעור 6.1: בדיקת הקצוות, כל קצה לבד.'
+
+  - id: Q-6-review-03
+    type: numeric
+    objectives: [OBJ-6.2-3, OBJ-6.5-3]
+    level: basic
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{1}{n\,3^n}$. תשובה מדויקת (למשל ln(3/2)).
+    answer: 0.405465108108
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\ln\frac32$. $\sum_{n\ge1}\frac{x^n}{n}=-\ln(1-x)$ ב-$(-1,1)$ (אינטגרציה איבר-איבר של
+      $\frac{1}{1-t}=\sum t^n$), וב-$x=\frac13$: $-\ln\frac23=\ln\frac32$.
+    wrongFeedback: >-
+      זהו את הטור $\sum\frac{x^n}{n}$ בנקודה $x=\frac13$.
+    commonWrong:
+      - value: 0.287682072452
+        feedback: >-
+          $\ln\frac43=\ln(1+x)$ ב-$x=\frac13$: זה סכום הטור המתחלף $\sum\frac{(-1)^{n+1}}{n3^n}$. כאן כל האיברים
+          חיוביים.
+      - value: 0.5
+        feedback: >-
+          $\frac12=\sum\frac1{3^n}$, בלי החלוקה ב-$n$. את ה-$\frac1n$ נותנת אינטגרציה של הטור ההנדסי.
+    hints:
+      - 'חזרו לשיעור 6.2: אינטגרציה איבר-איבר של הטור ההנדסי.'
+
+  - id: Q-6-review-04
+    type: mc
+    objectives: [OBJ-6.4-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      מהו טור הטיילור של $e^x$ סביב הנקודה $x_0=1$?
+    choices:
+      - text: '$\sum_{n=0}^{\infty}\frac{e}{n!}(x-1)^n$'
+        correct: true
+        feedback: >-
+          נכון. כל הנגזרות של $e^x$ ב-$1$ שוות ל-$e$. אפשר לראות זאת גם כך: $e^x=e\cdot e^{x-1}$.
+      - text: '$\sum_{n=0}^{\infty}\frac{x^n}{n!}$'
+        feedback: >-
+          זה הטור סביב $0$. סביב $1$ החזקות הן של $x-1$, והמקדמים $\frac{f^{(n)}(1)}{n!}$.
+      - text: '$\sum_{n=0}^{\infty}\frac{(x-1)^n}{n!}$'
+        feedback: >-
+          זה הטור של $e^{x-1}$. המקדמים הם $\frac{f^{(n)}(1)}{n!}=\frac{e}{n!}$.
+      - text: '$\sum_{n=0}^{\infty}e\,(x-1)^n$'
+        feedback: >-
+          חסרה העצרת: המקדם הוא $\frac{f^{(n)}(1)}{n!}$.
+        misconception: MC-c6-coef-is-derivative
+    hints:
+      - 'חזרו לשיעור 6.4: הגדרת טור טיילור סביב נקודה כלשהי.'
+
+  - id: Q-6-review-05
+    type: numeric
+    objectives: [OBJ-6.4-1, OBJ-6.5-1]
+    level: basic
+    prompt: >-
+      מהו המקדם של $x^4$ בטור החזקות של $e^x\cos x$ סביב $0$? תשובה מדויקת (שבר מותר).
+    answer: -0.166666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $-\frac16$. במכפלת קושי: $\frac{1}{24}\cdot1+\frac12\cdot\left(-\frac12\right)+1\cdot\frac1{24}=\frac1{24}-\frac14+\frac1{24}=-\frac16$
+      (שאר הצירופים כוללים חזקה אי-זוגית של $\cos$, שמקדמה $0$).
+    wrongFeedback: >-
+      כפלו $\left(1+x+\frac{x^2}2+\frac{x^3}6+\frac{x^4}{24}\right)\left(1-\frac{x^2}{2}+\frac{x^4}{24}\right)$ ואספו את $x^4$.
+    commonWrong:
+      - value: 0.0833333333333
+        feedback: >-
+          $\frac1{24}+\frac1{24}$: חסרה התרומה $\frac{x^2}{2}\cdot\left(-\frac{x^2}{2}\right)=-\frac{x^4}{4}$.
+      - value: -4
+        feedback: >-
+          $-4$ הוא הנגזרת הרביעית באפס, $4!\cdot\left(-\frac16\right)$. השאלה שואלת על המקדם.
+        misconception: MC-c6-coef-is-derivative
+    hints:
+      - 'חזרו לשיעור 6.5: מכפלה של פיתוחים (ומשפט מרטנס מאינפי 1).'
+
+  - id: Q-6-review-06
+    type: twotier
+    objectives: [OBJ-6.2-1, OBJ-4.3-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      לטור החזקות $\sum a_nx^n$ רדיוס $R=1$. נכון או לא נכון: סכומו רציף בכל נקודה של $(-1,1)$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון, אף שההתכנסות ב-$(-1,1)$ כולו לא חייבת להיות במידה שווה.
+      - text: לא נכון, כי ההתכנסות ב-$(-1,1)$ אינה בהכרח במידה שווה
+        feedback: >-
+          רציפות היא תכונה מקומית: מספיק שההתכנסות תהיה במידה שווה בקטע סגור סביב כל נקודה.
+        misconception: MC-c6-uniform-on-open-interval
+    reasons:
+      - text: 'לכל $x_0\in(-1,1)$ יש $r$ עם $|x_0|<r<1$; ב-$[-r,r]$ ההתכנסות במידה שווה, ולכן הסכום רציף שם, ובפרט ב-$x_0$'
+        correct: true
+        feedback: >-
+          בדיוק: התכנסות במידה שווה בקטעים סגורים בפנים (שיעור 6.2), וגבול במידה שווה של רציפות רציף (שיעור 4.3).
+      - text: 'הטור מתכנס במידה שווה בכל $(-1,1)$'
+        feedback: >-
+          לא בהכרח: $\sum x^n$ אינו מתכנס במידה שווה ב-$(-1,1)$. ובכל זאת סכומו $\frac{1}{1-x}$ רציף שם.
+        misconception: MC-c6-uniform-on-open-interval
+      - text: 'כל טור של פונקציות רציפות שמתכנס בכל נקודה הוא בעל סכום רציף'
+        feedback: >-
+          לא נכון לטורי פונקציות באופן כללי: $\sum_{n\ge0}\left(x^{n+1}-x^n\right)$ ב-$[0,1]$ הוא טלסקופי, וסכומו $-1$
+          ב-$[0,1)$ ו-$0$ ב-$x=1$.
+    hints:
+      - 'חזרו לשיעור 6.2, ולשיעור 4.3: רציפות של גבול במידה שווה.'
+
+  - id: Q-6-review-07
+    type: twotier
+    objectives: [OBJ-6.2-1, OBJ-6.3-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: $\sum_{n=1}^{\infty}\frac{x^n}{n}$ מתכנס במידה שווה בקטע $[-1,0]$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. אף ש-$\sum\frac1n$ מתבדר, ההתכנסות בקצה $-1$ מספיקה.
+      - text: לא נכון, מבחן ה-M נכשל כי $\sum\frac1n$ מתבדר
+        feedback: >-
+          מבחן ה-M הוא תנאי מספיק בלבד. כאן הכלי הוא משפט אבל, בקצה $-1$.
+    reasons:
+      - text: 'הטור מתכנס ב-$x=-1$ (לייבניץ), ולפי משפט אבל (בקצה השמאלי) הוא מתכנס במידה שווה ב-$[-1,0]$'
+        correct: true
+        feedback: >-
+          בדיוק. ההוכחה של משפט אבל נותנת התכנסות במידה שווה בכל הקטע שבין המרכז לקצה שבו הטור מתכנס.
+      - text: 'טור חזקות מתכנס במידה שווה בכל קטע ההתכנסות שלו, כאן $[-1,1)$'
+        feedback: >-
+          ב-$[0,1)$ ההתכנסות אינה במידה שווה: $\sum_{n=N+1}^{2N}\frac{x^n}{n}\ge\frac{N x^{2N}}{2N}\to\frac12$ כש-$x\to1^-$,
+          ולכן הזנבות אינם קטנים במידה שווה.
+        misconception: MC-c6-uniform-on-open-interval
+      - text: '$\left|\frac{x^n}{n}\right|\le\frac1n$ ב-$[-1,0]$'
+        feedback: >-
+          החסם נכון, אבל $\sum\frac1n$ מתבדר, ולכן הוא אינו מוכיח דבר.
+    hints:
+      - 'חזרו לשיעור 6.3: משפט אבל נותן התכנסות במידה שווה עד הקצה.'
+
+  - id: Q-6-review-08
+    type: numeric
+    objectives: [OBJ-6.4-1, OBJ-6.5-1]
+    level: mid
+    prompt: >-
+      תהי $f(x)=e^{x^2}$. חשבו את $f^{(6)}(0)$ בעזרת טור.
+    answer: 120
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $e^{x^2}=\sum\frac{x^{2n}}{n!}$, והמקדם של $x^6$ ($n=3$) הוא $\frac16$. לפי יחידות הפיתוח
+      $f^{(6)}(0)=6!\cdot\frac16=120$.
+    wrongFeedback: >-
+      הציבו $x^2$ בטור של $e^t$, מצאו את המקדם של $x^6$ וכפלו ב-$6!$.
+    commonWrong:
+      - value: 0.166666666667
+        feedback: >-
+          $\frac16$ הוא המקדם של $x^6$. הנגזרת היא $6!$ כפול המקדם.
+        misconception: MC-c6-coef-is-derivative
+      - value: 0.00138888888889
+        feedback: >-
+          $\frac{1}{720}=\frac{1}{6!}$ הוא המקדם של $x^6$ ב-$e^x$, לא ב-$e^{x^2}$.
+    hints:
+      - 'חזרו לשיעור 6.4: המקדם הוא $\frac{f^{(n)}(0)}{n!}$.'
+
+  - id: Q-6-review-09
+    type: expr
+    objectives: [OBJ-6.2-3]
+    level: mid
+    prompt: >-
+      מצאו נוסחה סגורה ל-$\sum_{k=0}^{\infty}\frac{x^{2k+1}}{2k+1}$ בקטע $(-1,1)$ (במשתנה x).
+    answer: 'log((1+x)/(1-x))/2'
+    answerTex: '$\sum_{k=0}^{\infty}\frac{x^{2k+1}}{2k+1}=\frac12\ln\frac{1+x}{1-x}$'
+    variables: [x]
+    domain: [-0.9, 0.9]
+    correctFeedback: >-
+      נכון. הנגזרת איבר-איבר היא $\sum x^{2k}=\frac{1}{1-x^2}=\frac12\left(\frac1{1-x}+\frac1{1+x}\right)$, והסכום מתאפס
+      ב-$0$; לכן הוא $\frac12\left(-\ln(1-x)+\ln(1+x)\right)$.
+    wrongFeedback: >-
+      גזרו איבר-איבר, סכמו את הטור ההנדסי שמתקבל, פרקו לשברים חלקיים, ובצעו אינטגרציה מ-$0$.
+    commonWrong:
+      - expr: 'log((1+x)/(1-x))'
+        feedback: >-
+          חסר $\frac12$: $\frac{1}{1-x^2}=\frac12\left(\frac{1}{1-x}+\frac{1}{1+x}\right)$.
+      - expr: '-log(1-x)'
+        feedback: >-
+          $-\ln(1-x)=\sum_{n\ge1}\frac{x^n}{n}$ כולל גם חזקות זוגיות. כאן רק החזקות האי-זוגיות.
+      - expr: 'atan(x)'
+        feedback: >-
+          $\arctan x=\sum\frac{(-1)^kx^{2k+1}}{2k+1}$ עם סימנים מתחלפים. כאן כל הסימנים חיוביים.
+    hints:
+      - 'חזרו לשיעור 6.2: גזירה ואינטגרציה איבר-איבר של טור הנדסי.'
+
+  - id: Q-6-review-10
+    type: numeric
+    objectives: [OBJ-6.5-3]
+    level: mid
+    prompt: >-
+      חשבו את $\lim_{x\to0}\frac{\ln(1+x)-x+\frac{x^2}{2}}{x^3}$. תשובה מדויקת (שבר מותר).
+    answer: 0.333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac13$. $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots$, והמונה $\frac{x^3}{3}+O(x^4)$. (כלל לופיטל מאינפי
+      1 נותן אותה תשובה, אחרי שלוש הפעלות.)
+    wrongFeedback: >-
+      פתחו את $\ln(1+x)$ עד $x^3$; שני האיברים הראשונים מתבטלים.
+    commonWrong:
+      - value: -0.333333333333
+        feedback: >-
+          הסימנים ב-$\ln(1+x)$ מתחלפים ומתחילים בפלוס: $+x$, $-\frac{x^2}{2}$, $+\frac{x^3}{3}$.
+      - value: 0.166666666667
+        feedback: >-
+          $\frac16=\frac1{3!}$: המקדם של $x^3$ ב-$\ln(1+x)$ הוא $\frac13$, לא $\frac{1}{3!}$. (הנגזרת השלישית באפס
+          היא $2$.)
+        misconception: MC-c6-coef-is-derivative
+    hints:
+      - 'חזרו לשיעור 6.5: חישוב גבולות בעזרת פיתוחים.'
+
+  - id: Q-6-review-11
+    type: multi
+    objectives: [OBJ-6.2-1, OBJ-6.3-1, OBJ-5.1-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      אילו מהטורים הבאים מתכנסים במידה שווה בכל הקטע הסגור $[-1,1]$? סמנו את כולם.
+    choices:
+      - text: '$\sum_{n=1}^{\infty}\frac{x^n}{n^2}$'
+        correct: true
+        feedback: 'נכון: מבחן ה-M עם $\frac{1}{n^2}$.'
+      - text: '$\sum_{n=0}^{\infty}\frac{x^n}{n!}$'
+        correct: true
+        feedback: >-
+          נכון: $R=\infty$, ו-$[-1,1]$ הוא קטע סגור בתוך קטע ההתכנסות (או מבחן ה-M עם $\frac1{n!}$).
+      - text: '$\sum_{n=1}^{\infty}\frac{(-1)^nx^{2n}}{n}$'
+        correct: true
+        feedback: >-
+          נכון. עם $y=x^2\in[0,1]$ זה $\sum\frac{(-1)^ny^n}{n}$, שמתכנס ב-$y=1$; לפי משפט אבל ההתכנסות במידה שווה
+          ב-$y\in[0,1]$, כלומר ב-$x\in[-1,1]$. מבחן ה-M לא היה עובד כאן.
+      - text: '$\sum_{n=1}^{\infty}\frac{x^n}{n}$'
+        feedback: >-
+          ב-$x=1$ הטור הוא הטור ההרמוני ומתבדר, ולכן אין אפילו התכנסות נקודתית בכל הקטע.
+        misconception: MC-c6-endpoints-alike
+      - text: '$\sum_{n=1}^{\infty}nx^n$'
+        feedback: >-
+          הרדיוס $1$, ובקצוות האיבר הכללי $n(\pm1)^n$ אינו שואף לאפס.
+    hints:
+      - 'חזרו לשיעורים 6.2 ו-6.3, ולמבחן ה-M משיעור 5.1.'
+
+  - id: Q-6-review-12
+    type: numeric
+    objectives: [OBJ-6.3-2]
+    level: exam
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n(n+1)}$. תשובה מדויקת (אפשר להקליד למשל 2*ln(2)-1).
+    answer: 0.386294361120
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $2\ln2-1$. $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$, ושני הטורים מתכנסים: $\sum\frac{(-1)^{n+1}}{n}=\ln2$ (משפט
+      אבל), ו-$\sum_{n\ge1}\frac{(-1)^{n+1}}{n+1}=\sum_{m\ge2}\frac{(-1)^m}{m}=1-\ln2$. ההפרש $\ln2-(1-\ln2)$.
+    wrongFeedback: >-
+      פרקו לשברים חלקיים, וכתבו כל חלק בעזרת הטור ההרמוני המתחלף. הפרדה לשני טורים מותרת כי שניהם מתכנסים.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $1=\sum\frac1{n(n+1)}$, הטור הטלסקופי בלי הסימנים המתחלפים.
+      - value: 0
+        feedback: >-
+          $\ln2-\ln2$: שני הטורים אינם שווים, כי ב-$\sum\frac{(-1)^{n+1}}{n+1}$ האינדקס מוזז, והסימן של כל איבר
+          מתהפך.
+    hints:
+      - 'חזרו לשיעור 6.3: הסכום של הטור ההרמוני המתחלף.'
+
+  - id: Q-6-review-13
+    type: twotier
+    objectives: [OBJ-6.3-1, OBJ-6.2-3, OBJ-1.5-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: $\int_0^1\frac{dx}{1+x}=\sum_{n=0}^{\infty}\frac{(-1)^n}{n+1}$, ואת השוויון אפשר להצדיק
+      באינטגרציה איבר-איבר של $\sum(-1)^nx^n$ על $[0,1]$.
+    choices:
+      - text: 'השוויון נכון, אבל לא באינטגרציה איבר-איבר ישירות על $[0,1]$'
+        correct: true
+        feedback: >-
+          נכון. $\sum(-1)^nx^n$ מתבדר ב-$x=1$ ואינו מתכנס במידה שווה ב-$[0,1)$, ולכן המשפט על אינטגרציה איבר-איבר
+          (שיעור 5.3) אינו חל על $[0,1]$. העוקף: לעבוד ב-$[0,r]$ ולהשאיף $r\to1^-$.
+      - text: 'השוויון נכון, ואינטגרציה איבר-איבר על $[0,1]$ מצדיקה אותו'
+        feedback: >-
+          המשפט על אינטגרציה איבר-איבר דורש התכנסות במידה שווה בקטע, וכאן הטור אפילו אינו מתכנס ב-$x=1$.
+        misconception: MC-c6-plug-endpoint
+      - text: 'השוויון לא נכון, כי $\sum(-1)^nx^n$ מתבדר ב-$x=1$'
+        feedback: >-
+          שני הצדדים שווים ל-$\ln2$: הטור $\sum\frac{(-1)^n}{n+1}$ מתכנס לפי לייבניץ ומשפט אבל נותן את סכומו.
+          ההתבדרות של הטור שמתחת לאינטגרל בנקודה אחת לא סותרת את השוויון.
+    reasons:
+      - text: 'ל-$r<1$: $\int_0^r\frac{dx}{1+x}=\sum\frac{(-1)^nr^{n+1}}{n+1}$ (במידה שווה ב-$[0,r]$); כש-$r\to1^-$ האגף השמאלי שואף ל-$\int_0^1$ (רציפות הפונקציה הצוברת) והימני לסכום ב-$1$ (משפט אבל)'
+        correct: true
+        feedback: >-
+          בדיוק: שיעור 6.2 בפנים, שיעור 6.3 בקצה, ורציפות של $F(r)=\int_0^r$ (שיעור 1.5).
+      - text: 'כל טור חזקות מותר לבצע עליו אינטגרציה איבר-איבר בכל קטע ההתכנסות'
+        feedback: >-
+          רק בקטעים סגורים בתוך הקטע הפתוח, שם ההתכנסות במידה שווה. בקצה צריך את משפט אבל.
+        misconception: MC-c6-uniform-on-open-interval
+    hints:
+      - 'חזרו לשיעור 6.3 (משפט אבל), ולשיעור 1.5: הפונקציה הצוברת רציפה.'
+
+  - id: Q-6-review-14
+    type: twotier
+    objectives: [OBJ-6.4-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f$ גזירה אינסוף פעמים בקטע $(-1,1)$, ולכל $n$ ולכל $x\in(-1,1)$: $\left|f^{(n)}(x)\right|\le n!$. נכון או לא
+      נכון: $f$ שווה לטור הטיילור שלה סביב $0$ בכל הקטע $(-1,1)$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון, אף שהנגזרות לא חייבות להיות חסומות במשותף. (דוגמה: $f(x)=\frac1{2-x}$, שבה
+          $f^{(n)}(x)=\frac{n!}{(2-x)^{n+1}}$ ו-$2-x>1$ ב-$(-1,1)$, כך שההנחה מתקיימת, אבל
+          $f^{(n)}(0)=\frac{n!}{2^{n+1}}\to\infty$.)
+      - text: לא נכון, כי הנגזרות אינן חסומות במשותף
+        feedback: >-
+          חסם משותף הוא תנאי מספיק, לא הכרחי. מה שצריך הוא שהשארית תשאף לאפס, וכאן היא שואפת.
+        misconception: MC-c6-smooth-is-analytic
+    reasons:
+      - text: 'לפי שארית לגרנז'': $|R_n(x)|\le\frac{(n+1)!}{(n+1)!}|x|^{n+1}=|x|^{n+1}\to0$ לכל $|x|<1$'
+        correct: true
+        feedback: >-
+          בדיוק. העצרות מתבטלות, ונשארת חזקה של $|x|<1$. (נוסחת טיילור עם שארית לגרנז' היא מאינפי 1.)
+      - text: 'טור הטיילור מתכנס ב-$(-1,1)$, כי $\left|\frac{f^{(n)}(0)}{n!}\right|\le1$'
+        feedback: >-
+          זה מראה רק שהטור מתכנס, לא שהוא מתכנס ל-$f$. בלי הערכת השארית $e^{-1/x^2}$ הייתה דוגמה נגדית.
+        misconception: MC-c6-convergence-is-equality
+    hints:
+      - 'חזרו לשיעור 6.4: השארית שואפת לאפס, ונוסחת טיילור עם שארית מאינפי 1.'

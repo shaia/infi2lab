@@ -1,0 +1,325 @@
+# Chapter 7 (bridge to Advanced Infi 1) — review questions over the whole chapter, easy to hard.
+# Each names the lesson to go back to; several reach back to the Riemann integral (ch1), sequences of functions (ch4),
+# series of functions (ch5) and power series (ch6). Numbers recomputed in screens/tools/recompute-ch7.py.
+chapter: 7
+questions:
+  - id: Q-7-review-01
+    type: mc
+    objectives: [OBJ-7.1-1]
+    level: basic
+    qualitative: true
+    prompt: 'האם קבוצת כל הקטעים הפתוחים $(p,q)$ עם קצוות רציונליים $p<q$ בת מנייה?'
+    choices:
+      - text: 'כן: ההתאמה $(p,q)\mapsto(p,q)$ היא פונקציה חד-חד-ערכית לתוך $\mathbb{Q}\times\mathbb{Q}$, שהיא בת מנייה, והקבוצה אינסופית'
+        correct: true
+        feedback: >-
+          נכון. $\mathbb{Q}\times\mathbb{Q}$ היא איחוד בן מנייה $\bigcup_{q\in\mathbb{Q}}\mathbb{Q}\times\{q\}$ של קבוצות
+          בנות מנייה. באינפי מתקדם 1 העובדה הזו נותנת בסיס בן מנייה לקבוצות הפתוחות בישר.
+      - text: 'לא: בין כל שני קטעים כאלה יש קטע נוסף, ולכן אי אפשר לסדר אותם ברשימה'
+        feedback: >-
+          רשימה אינה צריכה להיות מסודרת לפי גודל או הכלה. גם $\mathbb{Q}$ צפופה ובת מנייה.
+        misconception: MC-c7-dense-not-countable
+      - text: 'לא: כל קטע מכיל אינסוף שאינו בן מנייה של נקודות'
+        feedback: >-
+          זה נכון לכל קטע, אבל כאן סופרים **קטעים**, לא נקודות. כל קטע נקבע על ידי זוג רציונליים.
+        misconception: MC-c7-infinite-is-countable
+    hints:
+      - 'חזרו לשיעור 7.1: מכפלה ואיחוד בן מנייה של קבוצות בנות מנייה.'
+
+  - id: Q-7-review-02
+    type: numeric
+    objectives: [OBJ-7.4-1]
+    level: basic
+    prompt: 'חשבו את המרחק האוקלידי בין $x=(3,-1,4)$ ל-$y=(1,5,-5)$ ב-$\mathbb{R}^3$.'
+    answer: 11
+    tolerance: 0.001
+    correctFeedback: 'נכון: $x-y=(2,-6,9)$ ו-$\|x-y\|=\sqrt{4+36+81}=\sqrt{121}=11$.'
+    wrongFeedback: 'חשבו את $x-y$ רכיב אחרי רכיב, ואז את שורש סכום הריבועים.'
+    commonWrong:
+      - value: 17
+        feedback: '$2+6+9$ הוא סכום הערכים המוחלטים של הרכיבים, לא הנורמה האוקלידית.'
+        misconception: MC-c7-norm-sum
+      - value: 5
+        feedback: 'זה סכום הרכיבים $2-6+9$. מעלים בריבוע כדי שהסימנים לא יבטלו זה את זה.'
+        misconception: MC-c7-norm-sum
+      - value: 121
+        feedback: 'זה $\|x-y\|^2$. שכחתם את השורש.'
+    hints:
+      - 'חזרו לשיעור 7.4: הנורמה והמרחק האוקלידיים.'
+
+  - id: Q-7-review-03
+    type: multi
+    objectives: [OBJ-7.2-1]
+    level: basic
+    qualitative: true
+    prompt: 'אילו מהקבוצות הבאות ממידה אפס? סמנו את כולן.'
+    choices:
+      - text: '$\mathbb{Z}$'
+        correct: true
+        feedback: 'נכון: בת מנייה.'
+      - text: '$\mathbb{Q}$'
+        correct: true
+        feedback: 'נכון: בת מנייה, אף שהיא צפופה.'
+      - text: 'קבוצת קנטור'
+        correct: true
+        feedback: 'נכון: היא מוכלת ב-$C_n$, שסכום אורכי הקטעים שלה $\left(\frac23\right)^n\to0$, אף שאינה בת מנייה.'
+      - text: 'הקטע $[0,0.001]$'
+        feedback: >-
+          קטע קצר אינו ממידה אפס: מידה אפס דורשת כיסוי בסכום אורכים קטן מ-**כל** $\varepsilon$, וכל כיסוי של
+          $[0,0.001]$ בקטעים פתוחים הוא באורך כולל $0.001$ לפחות.
+      - text: 'קבוצת האי-רציונליים ב-$[0,1]$'
+        feedback: 'היא אינה מכילה קטע, אבל אילו הייתה ממידה אפס, גם $[0,1]$ הייתה (איחוד עם $\mathbb{Q}\cap[0,1]$).'
+        misconception: MC-c7-no-interval-measure-zero
+    hints:
+      - 'חזרו לשיעור 7.2: ההגדרה של מידה אפס וקבוצת קנטור.'
+
+  - id: Q-7-review-04
+    type: numeric
+    objectives: [OBJ-7.3-1, OBJ-4.2-1]
+    level: basic
+    prompt: >-
+      הפולינום $p(x)=1+x$ מקרב את $e^x$ בקטע $[0,1]$. חשבו את המרחק במידה שווה
+      $\sup_{x\in[0,1]}\left|e^x-p(x)\right|$. תשובה מדויקת (אפשר לכתוב בעזרת e).
+    answer: 0.718281828459
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $e-2$. הפונקציה $g(x)=e^x-1-x$ מקיימת $g'(x)=e^x-1\ge0$ ב-$[0,1]$, ולכן היא עולה והמקסימום ב-$x=1$. לפי
+      משפט הקירוב (ובמקרה הזה גם לפי טור הטיילור) אפשר להקטין את המרחק כרצוננו בפולינום ממעלה גבוהה יותר.
+    wrongFeedback: 'בדקו שההפרש $e^x-1-x$ עולה בקטע, וחשבו אותו בקצה.'
+    commonWrong:
+      - value: 1.718281828459
+        feedback: '$e-1$ הוא $e^x-1$ ב-$x=1$; שכחתם להחסיר גם את $x=1$.'
+      - value: 0
+        feedback: 'ההפרש מתאפס רק ב-$x=0$. מרחק במידה שווה הוא הסופרמום על כל הקטע.'
+        misconception: MC-c7-approx-pointwise
+    hints:
+      - 'חזרו לשיעור 7.3 (מה פירוש קירוב במידה שווה) ולשיעור 4.2 (הסופרמום של ההפרש).'
+
+  - id: Q-7-review-05
+    type: twotier
+    objectives: [OBJ-1.3-1, OBJ-7.1-3, OBJ-7.2-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      בשיעור 1.3 הוכחנו בסכומי דרבו שפונקציה מונוטונית בקטע סגור אינטגרבילית. האם משפט לבג נותן הוכחה שנייה?
+    choices:
+      - text: כן
+        correct: true
+        feedback: 'נכון: שני משפטים מהפרק הזה מתחברים להוכחה של שורה אחת.'
+      - text: 'לא: לפונקציה מונוטונית יכולות להיות אינסוף נקודות אי-רציפות'
+        feedback: >-
+          נכון שיכולות להיות אינסוף (קפיצה בכל $\frac1n$), אבל לבג דורש רק מידה אפס, וקבוצה בת מנייה היא ממידה אפס.
+        misconception: MC-c7-lebesgue-countable
+    reasons:
+      - text: '$f$ חסומה (בין $f(a)$ ל-$f(b)$), וקבוצת נקודות האי-רציפות שלה בת מנייה או סופית (שיעור 7.1), ולכן ממידה אפס'
+        correct: true
+        feedback: 'בדיוק: חסימות, מספר בן מנייה של קפיצות, ומידה אפס.'
+      - text: 'פונקציה מונוטונית רציפה פרט למספר סופי של נקודות'
+        feedback: >-
+          $f(x)=\sum_{n:\,1/n\le x}2^{-n}$ עולה ב-$[0,1]$ ואינה רציפה בכל $\frac1n$. קבוצת נקודות האי-רציפות יכולה
+          להיות אינסופית, ואפילו צפופה.
+        misconception: MC-c7-monotone-jumps-uncountable
+      - text: 'פונקציה מונוטונית רציפה בכל נקודה'
+        feedback: 'פונקציית מדרגה $\mathbf{1}_{[1/2,1]}$ עולה ואינה רציפה ב-$\frac12$.'
+    hints:
+      - 'חזרו לשיעור 7.1 (הקפיצות של פונקציה מונוטונית) ולשיעור 7.2 (משפט לבג).'
+
+  - id: Q-7-review-06
+    type: twotier
+    objectives: [OBJ-1.4-2, OBJ-7.2-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם $f:[0,1]\to\mathbb{R}$ חסומה ו-$|f|$ אינטגרבילית, אז $f$ אינטגרבילית.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. הכיוון "$f$ אינטגרבילית גורר $|f|$ אינטגרבילית" נכון (שיעור 1.4); ההפוך לא.'
+      - text: נכון
+        feedback: '$f=1$ ברציונליים ו-$f=-1$ באי-רציונליים: $|f|\equiv1$ אינטגרבילית, ו-$f$ לא.'
+        misconception: MC-c7-composition-integrable
+    reasons:
+      - text: '$f=1$ ברציונליים ו-$-1$ באי-רציונליים אינה רציפה באף נקודה, ולכן לפי לבג אינה אינטגרבילית, בעוד ש-$|f|\equiv1$ רציפה'
+        correct: true
+        feedback: >-
+          בדיוק. $|f|$ היא $h\circ f$ עם $h(y)=|y|$ רציפה, ולכן אינטגרביליות עוברת מ-$f$ ל-$|f|$, אבל לא חזרה: הפונקציה
+          ההפוכה ל-$|\cdot|$ אינה קיימת.
+      - text: 'נקודות האי-רציפות של $f$ הן נקודות האי-רציפות של $|f|$'
+        feedback: 'בדוגמה $|f|$ רציפה בכל מקום ו-$f$ באף מקום: הערך המוחלט יכול "להחליק" קפיצות של סימן.'
+        misconception: MC-c7-discontinuity-set-wrong
+      - text: '$f=|f|$ או $f=-|f|$ בכל נקודה, ולכן $f$ אינטגרבילית'
+        feedback: 'הבחירה בין $+$ ל-$-$ משתנה מנקודה לנקודה, וזו בדיוק הבעיה.'
+    hints:
+      - 'חזרו לשיעור 7.2: הרכבה ומשפט לבג; ולשיעור 1.4: ערך מוחלט של פונקציה אינטגרבילית.'
+
+  - id: Q-7-review-07
+    type: numeric
+    objectives: [OBJ-4.2-1, OBJ-7.4-3]
+    level: mid
+    prompt: >-
+      $f_n(x)=\frac{x}{1+nx^2}$ שואפות ל-$0$ בכל $x\in\mathbb{R}$. חשבו את מרחק הסופרמום
+      $d_\infty(f_4,0)=\sup_{x\in\mathbb{R}}|f_4(x)|$. תשובה מדויקת.
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f_n'(x)=\frac{1-nx^2}{(1+nx^2)^2}$ מתאפסת ב-$x=\pm\frac1{\sqrt n}$, ושם $|f_n|=\frac{1}{2\sqrt n}$; עבור
+      $n=4$ זה $\frac14$. מכיוון ש-$\frac1{2\sqrt n}\to0$, ההתכנסות במידה שווה על כל הישר: במרחק הסופרמום
+      $f_n\to0$.
+    wrongFeedback: 'גזרו את $f_4$, מצאו את הנקודות הקריטיות והציבו.'
+    commonWrong:
+      - value: 0.5
+        feedback: 'זה $\frac1{\sqrt n}$, מיקום הנקודה הקריטית. הערך שם הוא $\frac{1/\sqrt n}{1+1}=\frac{1}{2\sqrt n}$.'
+      - value: 0
+        feedback: 'הגבול הנקודתי $0$, אבל לכל $n$ קבוע הסופרמום חיובי.'
+        misconception: MC-c7-pointwise-is-sup-close
+    hints:
+      - 'חזרו לשיעור 7.4 (מרחק הסופרמום) ולשיעור 4.2 (הכרעה בעזרת הסופרמום של ההפרש).'
+
+  - id: Q-7-review-08
+    type: twotier
+    objectives: [OBJ-6.2-2, OBJ-7.3-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: כל פונקציה רציפה ב-$[0,1]$ היא הסכום של טור חזקות סביב $\frac12$ שמתכנס אליה במידה שווה
+      ב-$[0,1]$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. משפט הקירוב נותן פולינומים שמתכנסים במידה שווה, אבל לא סכומים חלקיים של טור חזקות **אחד**.
+      - text: 'נכון: זה משפט הקירוב של ויירשטראס'
+        feedback: >-
+          בסדרת פולינומים של משפט הקירוב כל פולינום חדש לגמרי, ולא "הפולינום הקודם ועוד איבר". סכום של טור חזקות
+          גזיר בתוך קטע ההתכנסות, ו-$\left|x-\frac12\right|$ אינה.
+        misconception: MC-c7-approx-is-taylor
+    reasons:
+      - text: 'סכום של טור חזקות גזיר אינסוף פעמים בתוך קטע ההתכנסות (שיעור 6.2), ו-$\left|x-\frac12\right|$ אינה גזירה ב-$\frac12$'
+        correct: true
+        feedback: >-
+          בדיוק. אם טור סביב $\frac12$ מתכנס ב-$[0,1]$, הרדיוס שלו לפחות $\frac12$, והנקודה $\frac12$ היא מרכז הקטע,
+          שבו הסכום גזיר.
+      - text: 'פולינומי ברנשטיין של $f$ הם הסכומים החלקיים של טור חזקות'
+        feedback: >-
+          $B_{n+1}f-B_nf$ אינו מונום אחד; כל המקדמים של $B_nf$ משתנים עם $n$. ראו $B_2\left(x^2\right)=\frac{x+x^2}{2}$
+          לעומת $B_1\left(x^2\right)=x$.
+        misconception: MC-c7-approx-is-taylor
+      - text: 'יש פונקציות רציפות שאין להן קירוב במידה שווה בפולינומים'
+        feedback: 'בקטע סגור אין כאלה: זה בדיוק משפט הקירוב.'
+        misconception: MC-c7-approx-on-R
+    hints:
+      - 'חזרו לשיעור 7.3 (משפט הקירוב) ולשיעור 6.2 (גזירות של סכום טור חזקות).'
+
+  - id: Q-7-review-09
+    type: twotier
+    objectives: [OBJ-5.1-2, OBJ-7.3-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: כל פונקציה רציפה $f$ ב-$[0,1]$ היא סכום של טור $\sum_{n=1}^{\infty}q_n$ של **פולינומים** שמתכנס
+      אליה במידה שווה ב-$[0,1]$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. זה ניסוח של משפט הקירוב בשפת טורי פונקציות (בניגוד לטור חזקות, השאלה הקודמת).'
+      - text: לא נכון
+        feedback: 'בונים את הטור מהקירובים עצמם: טור טלסקופי של הפרשים.'
+        misconception: MC-c7-approx-is-taylor
+    reasons:
+      - text: 'בוחרים פולינומים $p_n$ עם $\sup|f-p_n|<2^{-n}$, ו-$q_1=p_1$, $q_{n+1}=p_{n+1}-p_n$; אז $\sup|q_{n+1}|<3\cdot2^{-n-1}$ ומבחן ה-M נותן התכנסות במידה שווה, לסכום $\lim p_n=f$'
+        correct: true
+        feedback: >-
+          בדיוק. הסכום החלקי ה-$n$ הוא $p_n$ (טלסקופי), והוא שואף ל-$f$ במידה שווה. מבחן ה-M (שיעור 5.1) אפילו לא
+          נחוץ כאן, אבל הוא מראה שהטור מתכנס בהחלט ובמידה שווה.
+      - text: 'לוקחים את טור הטיילור של $f$'
+        feedback: '$f$ רציפה בלבד, ואולי אינה גזירה באף נקודה (שיעור 5.4); אין לה טור טיילור.'
+        misconception: MC-c7-approx-is-taylor
+      - text: 'כל טור של פולינומים שמתכנס במידה שווה מתכנס לפולינום'
+        feedback: 'הסכומים החלקיים של $\sum\frac{x^n}{n!}$ מתכנסים במידה שווה ב-$[0,1]$ ל-$e^x$.'
+        misconception: MC-c7-polynomial-limit-is-polynomial
+    hints:
+      - 'חזרו לשיעור 7.3 (משפט הקירוב) ולשיעור 5.1 (מבחן ה-M).'
+
+  - id: Q-7-review-10
+    type: twotier
+    objectives: [OBJ-7.3-3, OBJ-4.4-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^{2k}\,dx=0$ לכל $k=0,1,2,\dots$ (רק המומנטים **הזוגיים**). האם $f\equiv0$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: >-
+          נכון, ב-$[0,1]$ המומנטים הזוגיים מספיקים. (ב-$[-1,1]$ לא: $f(x)=x$ מקיימת $\int_{-1}^1x\cdot x^{2k}\,dx=0$.)
+      - text: 'לא: צריך את כל המומנטים'
+        feedback: >-
+          ב-$[0,1]$ הפולינומים ב-$x^2$ מקרבים כל פונקציה רציפה, כי $x\mapsto x^2$ חד-חד-ערכית על $[0,1]$.
+        misconception: MC-c7-finite-moments
+    reasons:
+      - text: '$g(t)=f(\sqrt t)$ רציפה ב-$[0,1]$; לפי משפט הקירוב יש פולינומים $q_n\to g$ במידה שווה, ולכן $q_n(x^2)\to f(x)$ במידה שווה ב-$[0,1]$, ו-$0=\int_0^1f(x)q_n(x^2)\,dx\to\int_0^1f^2$'
+        correct: true
+        feedback: >-
+          בדיוק. $\sup_{x\in[0,1]}\left|q_n(x^2)-f(x)\right|=\sup_{t\in[0,1]}|q_n(t)-g(t)|$, כי $x^2$ עובר על כל $[0,1]$.
+          החלפת גבול ואינטגרל מותרת בהתכנסות במידה שווה (שיעור 4.4), ופונקציה רציפה אי-שלילית עם אינטגרל $0$ היא אפס.
+      - text: 'כבר $k=0$ נותן $\int_0^1f=0$, ולכן $f\equiv0$'
+        feedback: '$f(x)=x-\frac12$ מקיימת $\int_0^1f=0$ ואינה אפס.'
+        misconception: MC-c7-finite-moments
+      - text: 'כל פולינום הוא צירוף של חזקות זוגיות'
+        feedback: '$x$ אינו צירוף של $1,x^2,x^4,\dots$ כפונקציה על $\mathbb{R}$. הטיעון צריך להשתמש בכך שהקטע הוא $[0,1]$.'
+    hints:
+      - 'חזרו לשיעור 7.3 (מומנטים) ולשיעור 4.4 (החלפת גבול ואינטגרל).'
+
+  - id: Q-7-review-11
+    type: twotier
+    objectives: [OBJ-7.4-2, OBJ-7.4-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $S=\{x\in\mathbb{R}^2:\|x\|=1\}$ מעגל היחידה. נכון או לא נכון: לסדרה $x_k=(\cos k,\sin k)$ יש תת-סדרה שמתכנסת
+      לנקודה של $S$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. שני מרכיבים: קיום תת-סדרה מתכנסת, ושהגבול נשאר על המעגל.'
+      - text: 'לא נכון: הסדרה אינה מתכנסת ואינה מחזורית'
+        feedback: 'הסדרה עצמה אכן אינה מתכנסת, אבל השאלה על תת-סדרה.'
+    reasons:
+      - text: '$\|x_k\|=1$, ולפי בולצאנו-ויירשטראס ב-$\mathbb{R}^2$ יש תת-סדרה $x_{k_j}\to a$; ו-$\big|\|x_{k_j}\|-\|a\|\big|\le\|x_{k_j}-a\|\to0$, ולכן $\|a\|=1$'
+        correct: true
+        feedback: >-
+          בדיוק. הטיעון השני מראה ש-$S$ **סגורה**: היא מכילה את הגבול של כל סדרה מתכנסת שלה. חסומה וסגורה: זו
+          ההקדמה לקומפקטיות באינפי מתקדם 1.
+      - text: 'בוחרים תת-סדרה שבה $\cos k$ מתכנס ותת-סדרה שבה $\sin k$ מתכנס'
+        feedback: 'צריך תת-סדרה אחת לשני הרכיבים: בוחרים את השנייה **מתוך** הראשונה.'
+        misconception: MC-c7-bw-separate-subsequences
+      - text: 'הגבול של תת-סדרה מתכנסת יכול להיות בתוך העיגול, כי $S$ אינה פתוחה'
+        feedback: '$S$ אכן אינה פתוחה, אבל היא סגורה; ו"לא פתוחה" אינו מה שקובע לאן גבולות הולכים.'
+        misconception: MC-c7-not-open-is-closed
+    hints:
+      - 'חזרו לשיעור 7.4: בולצאנו-ויירשטראס ב-$\mathbb{R}^n$ וקבוצות סגורות.'
+
+  - id: Q-7-review-12
+    type: mc
+    objectives: [OBJ-7.1-2, OBJ-7.2-1]
+    level: exam
+    qualitative: true
+    prompt: 'מה נכון לגבי קבוצת קנטור $C$?'
+    choices:
+      - text: '$C$ אינה בת מנייה, ובכל זאת ממידה אפס'
+        correct: true
+        feedback: >-
+          נכון. ממידה אפס כי $C\subseteq C_n$ וסכום האורכים $\left(\frac23\right)^n\to0$; לא בת מנייה כי היא מתאימה
+          לסדרות של $0$ ו-$2$ בבסיס 3, ואלה לסדרות של $0$ ו-$1$, שהאלכסון של קנטור מראה שאינן בנות מנייה.
+      - text: '$C$ בת מנייה: היא קבוצת הקצוות של הקטעים שהוצאו'
+        feedback: >-
+          הקצוות ($0,1,\frac13,\frac23,\frac19,\dots$) הם קבוצה בת מנייה בתוך $C$, אבל $C$ גדולה יותר: למשל
+          $\frac14=0.0202\ldots_3\in C$ ואינו קצה של שום קטע.
+        misconception: MC-c7-measure-zero-countable
+      - text: '$C$ אינה בת מנייה, ולכן אינה ממידה אפס'
+        feedback: 'מידה אפס אינה "בת מנייה": $C$ מוכלת בקטעים שסכום אורכיהם קטן כרצוננו.'
+        misconception: MC-c7-measure-zero-countable
+      - text: '$C$ ריקה, כי סכום האורכים שהוצאו הוא $1$'
+        feedback: '$0,1,\frac14,\frac34$ ב-$C$. אורך כולל $1$ שהוצא אינו אומר שלא נשארו נקודות.'
+    hints:
+      - 'חזרו לשיעור 7.1 (האלכסון של קנטור) ולשיעור 7.2 (קבוצת קנטור).'

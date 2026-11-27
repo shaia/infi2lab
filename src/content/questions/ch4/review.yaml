@@ -1,0 +1,359 @@
+# Chapter 4 — review questions over the whole chapter, easy to hard. Each names the lesson to go back to.
+# Numbers recomputed by screens/tools/recompute-ch4.py.
+chapter: 4
+questions:
+  - id: Q-4-review-01
+    type: numeric
+    objectives: [OBJ-4.1-1]
+    level: basic
+    prompt: >-
+      $f_n(x)=\left(1+\frac{x}{n}\right)^{2n}$. חשבו את ערך פונקציית הגבול בנקודה $x=\ln 2$.
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\left(1+\frac xn\right)^{2n}=\left(\left(1+\frac xn\right)^n\right)^2\to e^{2x}$, וב-$x=\ln2$ זה
+      $e^{2\ln 2}=4$.
+    wrongFeedback: >-
+      כתבו $f_n(x)=\left(\left(1+\frac xn\right)^n\right)^2$ והשתמשו בגבול המוכר $\left(1+\frac xn\right)^n\to e^x$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          הבסיס שואף ל-$1$ והמעריך לאינסוף: צורה לא מוגדרת. הגבול הוא $e^{2x}$.
+        misconception: MC-c4-indeterminate-form
+      - value: 2
+        feedback: >-
+          $2=e^{\ln 2}$ הוא הגבול של $\left(1+\frac xn\right)^n$. כאן המעריך $2n$, ולכן הגבול $e^{2x}$.
+    hints:
+      - 'חזרו לשיעור 4.1: מקבעים $x$ ומחשבים גבול של סדרת מספרים.'
+
+  - id: Q-4-review-02
+    type: mc
+    objectives: [OBJ-4.2-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      איזו מהסדרות הבאות מתכנסת במידה שווה בקטע $[0,1]$?
+    choices:
+      - text: '$\frac{\sin nx}{\sqrt n}$'
+        correct: true
+        feedback: >-
+          נכון. הגבול $0$ ו-$\sup_{[0,1]}\left|\frac{\sin nx}{\sqrt n}\right|\le\frac1{\sqrt n}\to0$ (ובשוויון מ-$n\ge2$,
+          בנקודה $\frac{\pi}{2n}\in[0,1]$).
+      - text: '$x^n$'
+        feedback: >-
+          הגבול קופץ ב-$1$, וכל $x^n$ רציפה: ההתכנסות אינה במידה שווה.
+        misconception: MC-c4-pointwise-is-uniform
+      - text: '$\frac{nx}{1+n^2x^2}$'
+        feedback: >-
+          $f_n\left(\frac1n\right)=\frac12$ לכל $n$: הסופרמום לא שואף לאפס, אף שהגבול $0$ רציף.
+        misconception: MC-c4-continuous-limit-uniform
+      - text: '$nxe^{-nx^2}$'
+        feedback: >-
+          הסופרמום $\sqrt{\frac{n}{2e}}$ (בנקודה $\frac1{\sqrt{2n}}$) שואף לאינסוף.
+        misconception: MC-c4-pointwise-is-uniform
+    hints:
+      - 'חזרו לשיעור 4.2: מחשבים את הסופרמום של ההפרש מהגבול.'
+
+  - id: Q-4-review-03
+    type: mc
+    objectives: [OBJ-4.1-1, OBJ-4.2-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      מה פירוש "$f_n\to f$ נקודתית ב-$I$, אבל לא במידה שווה"?
+    choices:
+      - text: 'לכל $x$ קבוע $f_n(x)\to f(x)$, אבל $\sup_{x\in I}|f_n(x)-f(x)|$ אינו שואף ל-$0$'
+        correct: true
+        feedback: >-
+          נכון. ה-$N$ של כל נקודה קיים, אבל אין $N$ אחד שמתאים לכל הנקודות יחד.
+      - text: 'יש נקודה $x\in I$ שבה $f_n(x)$ אינה שואפת ל-$f(x)$'
+        feedback: >-
+          זה סותר את ההתכנסות הנקודתית. הכשל של מידה שווה נראה רק בנקודות שזזות עם $n$.
+        misconception: MC-c4-negation-quantifiers
+      - text: 'הפונקציה $f$ אינה רציפה'
+        feedback: >-
+          גבול לא רציף הוא סיבה אפשרית, לא ההגדרה: $\frac{nx}{1+n^2x^2}$ ב-$[0,1]$ מתכנסת לגבול רציף ולא במידה שווה.
+        misconception: MC-c4-continuous-limit-uniform
+      - text: 'בכל קטע סגור שמוכל ב-$I$ ההתכנסות במידה שווה'
+        feedback: >-
+          זה לא נובע ולא שקול: $\frac{nx}{1+n^2x^2}$ אינה מתכנסת במידה שווה בקטע הסגור $[0,1]$.
+        misconception: MC-c4-uniform-on-pieces
+    hints:
+      - 'חזרו לשיעורים 4.1 ו-4.2: סדר הכמתים בשתי ההגדרות.'
+
+  - id: Q-4-review-04
+    type: numeric
+    objectives: [OBJ-4.2-1]
+    level: mid
+    prompt: >-
+      $f_n(x)=xe^{-nx}$ בקרן $[0,\infty)$. חשבו את $\sup_{x\ge0}f_n(x)$ עבור $n=5$. תשובה מדויקת (אפשר לכתוב e).
+    answer: 0.0735758882343
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f_n'(x)=e^{-nx}(1-nx)$, המקסימום ב-$x=\frac1n$ והוא $\frac{1}{en}$; ב-$n=5$ זה $\frac{1}{5e}$. הסופרמום
+      שואף ל-$0$, ולכן $f_n\to0$ במידה שווה בכל הקרן.
+    wrongFeedback: >-
+      גזרו לפי $x$, מצאו את נקודת המקסימום והציבו.
+    commonWrong:
+      - value: 0.2
+        feedback: >-
+          $\frac15$ היא **נקודת** המקסימום. הציבו: $f_5\left(\frac15\right)=\frac15e^{-1}$.
+      - value: 0.0067379469991
+        feedback: >-
+          זה $f_5(1)=e^{-5}$, ערך בנקודה קבועה. המקסימום ב-$x=\frac15$.
+        misconception: MC-c4-sup-at-wrong-point
+    hints:
+      - 'חזרו לשיעור 4.2: הסופרמום מחושב בנקודת המקסימום, שזזה עם $n$.'
+
+  - id: Q-4-review-05
+    type: twotier
+    objectives: [OBJ-4.2-2, OBJ-4.3-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f_n(x)=\frac{1}{1+(x-n)^2}$ בישר. נכון או לא נכון: $f_n\to0$ במידה שווה ב-$\mathbb{R}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. לכל $x$ קבוע $f_n(x)\to0$, אבל $f_n(n)=1$ לכל $n$: הגבעה בגובה $1$ נודדת ימינה.
+      - text: נכון
+        feedback: >-
+          בכל קטע חסום $[-a,a]$ ההתכנסות במידה שווה (הסופרמום $\frac{1}{1+(n-a)^2}$ כש-$n>a$), אבל בישר הנקודות $x_n=n$
+          נותנות $1$.
+        misconception: MC-c4-uniform-on-pieces
+    reasons:
+      - text: 'סדרת הנקודות $x_n=n$ נותנת $f_n(x_n)=1\not\to0$'
+        correct: true
+        feedback: >-
+          בדיוק: סדרת נקודות שזזה עם $n$ מפריכה התכנסות במידה שווה.
+      - text: 'הגבול $0$ רציף וכל $f_n$ רציפה, ולכן ההתכנסות במידה שווה'
+        feedback: >-
+          גבול רציף לא מבטיח התכנסות במידה שווה: המשפט על הרציפות הולך רק בכיוון ההפוך.
+        misconception: MC-c4-continuous-limit-uniform
+      - text: 'בכל נקודה קבועה ההפרש שואף ל-$0$'
+        feedback: >-
+          זה מוכיח התכנסות נקודתית בלבד.
+        misconception: MC-c4-pointwise-is-uniform
+    hints:
+      - 'חזרו לשיעור 4.2: הפרכה בעזרת סדרת נקודות.'
+
+  - id: Q-4-review-06
+    type: numeric
+    objectives: [OBJ-4.1-2, OBJ-2.2-1]
+    level: mid
+    prompt: >-
+      $f_n(x)=n^2xe^{-nx}$ שואפות ל-$0$ בכל נקודה של $[0,1]$. חשבו את $\lim_{n\to\infty}\int_0^1f_n(x)\,dx$.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. באינטגרציה בחלקים: $\int_0^1n^2xe^{-nx}dx=1-(n+1)e^{-n}\to1$, ואילו האינטגרל של הגבול $0$.
+    wrongFeedback: >-
+      חשבו את האינטגרל ב-$n$ קבוע (אינטגרציה בחלקים, או הצבה $u=nx$), ורק אחר כך עברו לגבול.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $0$ הוא האינטגרל של פונקציית הגבול. ב-$n$ קבוע האינטגרל $1-(n+1)e^{-n}\to1$.
+        misconception: MC-c4-limit-integral-swap
+    hints:
+      - 'חזרו לשיעור 4.1 (גבול האינטגרלים מול האינטגרל של הגבול) ולשיעור 2.2 (אינטגרציה בחלקים).'
+
+  - id: Q-4-review-07
+    type: numeric
+    objectives: [OBJ-4.3-2, OBJ-4.4-1]
+    level: mid
+    prompt: >-
+      חשבו את $\lim_{n\to\infty}\int_{-1}^{1}\sqrt{x^2+\frac1n}\,dx$. תשובה מדויקת.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. הסדרה יורדת ב-$n$, כולן רציפות והגבול $|x|$ רציף בקטע סגור: לפי דיני ההתכנסות במידה שווה (הסופרמום
+      $\frac1{\sqrt n}$). לכן מותר להחליף: $\int_{-1}^1|x|\,dx=1$.
+    wrongFeedback: >-
+      מצאו את פונקציית הגבול, הצדיקו התכנסות במידה שווה (דיני או סופרמום ישיר), והחליפו גבול ואינטגרל.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $\sqrt{x^2}=|x|$, לא $x$. $\int_{-1}^1x\,dx=0$, אבל $\int_{-1}^1|x|\,dx=1$.
+      - value: 0.5
+        feedback: >-
+          $\frac12=\int_0^1|x|\,dx$ הוא חצי מהקטע. הקטע הוא $[-1,1]$.
+    hints:
+      - 'חזרו לשיעור 4.3 (משפט דיני) ולשיעור 4.4 (החלפת גבול ואינטגרל).'
+
+  - id: Q-4-review-08
+    type: numeric
+    objectives: [OBJ-4.1-2, OBJ-3.1-1]
+    level: mid
+    prompt: >-
+      $f_n(x)=\frac{n}{1+n^2x^2}$ שואפות ל-$0$ בכל נקודה של $(0,\infty)$. חשבו את
+      $\lim_{n\to\infty}\int_0^\infty f_n(x)\,dx$. תשובה מדויקת (אפשר לכתוב pi).
+    answer: 1.57079632679
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. בהצבה $u=nx$: $\int_0^\infty\frac{n\,dx}{1+n^2x^2}=\int_0^\infty\frac{du}{1+u^2}=\frac\pi2$ לכל $n$. הגבול
+      של האינטגרלים $\frac\pi2$, והאינטגרל של הגבול $0$.
+    wrongFeedback: >-
+      הציבו $u=nx$: האינטגרל לא תלוי ב-$n$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          זה האינטגרל של פונקציית הגבול. התכנסות נקודתית לא מתירה להחליף, וכאן כל האינטגרלים $\frac\pi2$.
+        misconception: MC-c4-limit-integral-swap
+      - value: 3.14159265359
+        feedback: >-
+          $\pi=\int_{-\infty}^\infty\frac{du}{1+u^2}$. הקטע כאן מתחיל ב-$0$.
+    hints:
+      - 'חזרו לשיעור 4.1 ולשיעור 3.1 (אינטגרל מוכלל על קרן).'
+
+  - id: Q-4-review-09
+    type: multi
+    objectives: [OBJ-4.2-1, OBJ-4.2-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      על סדרת פונקציות $f_n$ בתחום $I$ ידוע רק הנתון שבכל סעיף. באילו סעיפים הנתון **מבטיח** ש-$f_n$ מתכנסת במידה שווה
+      ב-$I$? סמנו את כולם.
+    choices:
+      - text: '$\sup_{x\in I}|f_{n+1}(x)-f_n(x)|\le\frac{1}{2^n}$ לכל $n$'
+        correct: true
+        feedback: >-
+          נכון. לכל $m>n$: $|f_m-f_n|\le\sum_{k=n}^{m-1}2^{-k}<2^{1-n}$ בכל נקודה. זה קריטריון קושי.
+      - text: 'יש $f$ עם $|f_n(x)-f(x)|\le\frac{1}{n}$ לכל $x\in I$ ולכל $n$'
+        correct: true
+        feedback: >-
+          נכון: $\sup|f_n-f|\le\frac1n\to0$.
+      - text: '$\sup_{x\in I}|f_{n+1}(x)-f_n(x)|\le\frac{1}{n}$ לכל $n$'
+        feedback: >-
+          $f_n=1+\frac12+\dots+\frac1n$ (קבועות) מקיימות את זה, ושואפות לאינסוף. הפרשים סמוכים קטנים לא מספיקים.
+        misconception: MC-c4-cauchy-consecutive
+      - text: 'יש $f$ עם $|f_n(x)-f(x)|\le\frac{x}{n}$ לכל $x\in I=[0,\infty)$'
+        feedback: >-
+          החסם תלוי ב-$x$ ואינו חסום בקרן. $f_n(x)=\frac xn$ ו-$f=0$ מקיימות אותו, ו-$\sup_{x\ge0}\frac xn=\infty$.
+        misconception: MC-c4-pointwise-is-uniform
+    hints:
+      - 'חזרו לשיעור 4.2: הסופרמום של ההפרש וקריטריון קושי.'
+
+  - id: Q-4-review-10
+    type: expr
+    objectives: [OBJ-4.3-2, OBJ-4.4-1, OBJ-1.5-1]
+    level: mid
+    prompt: >-
+      $F_n(x)=\int_0^x\left(1+\frac tn\right)^n dt$ בקטע $[0,1]$. מצאו את $\lim_{n\to\infty}F_n(x)$ (במשתנה x).
+    answer: 'exp(x) - 1'
+    answerTex: '$\lim_{n\to\infty}\int_0^x\left(1+\tfrac tn\right)^n dt=\int_0^x e^t\,dt=e^x-1$'
+    variables: [x]
+    domain: [0, 1]
+    correctFeedback: >-
+      נכון. $\left(1+\frac tn\right)^n\to e^t$ במידה שווה ב-$[0,1]$ (דיני), ולכן גם בכל $[0,x]$, ומותר להחליף:
+      $F_n(x)\to\int_0^xe^t\,dt=e^x-1$.
+    wrongFeedback: >-
+      הצדיקו התכנסות במידה שווה של האינטגרנד (דיני), החליפו גבול ואינטגרל, וחשבו את האינטגרל.
+    commonWrong:
+      - expr: 'exp(x)'
+        feedback: >-
+          $\int_0^xe^t\,dt=e^x-e^0$: שכחתם את הגבול התחתון. ואכן $F_n(0)=0$.
+      - expr: 'x'
+        feedback: >-
+          $\left(1+\frac tn\right)^n$ לא שואפת ל-$1$: צורה לא מוגדרת, והגבול $e^t$.
+        misconception: MC-c4-indeterminate-form
+    hints:
+      - 'חזרו לשיעור 4.3 (דיני), לשיעור 4.4 (החלפה) ולשיעור 1.5 (הפונקציה הצוברת).'
+
+  - id: Q-4-review-11
+    type: twotier
+    objectives: [OBJ-4.4-2, OBJ-4.2-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f_n$ גזירות ברציפות בקטע $[a,b]$, $f_n\to f$ במידה שווה, **וגם** $f_n'\to g$ במידה שווה. נכון או לא נכון: $f$
+      גזירה ו-$f'=g$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. ההתכנסות של $f_n$ נותנת בפרט נקודה שבה $f_n$ מתכנסות, והנגזרות מתכנסות במידה שווה: אלה בדיוק ההנחות
+          של המשפט על גזירה איבר-איבר.
+      - text: לא נכון
+        feedback: >-
+          הדוגמאות הנגדיות ($\sqrt{x^2+\frac1n}$, $\frac{\sin nx}{n}$) הן מקרים שבהם הנגזרות **לא** מתכנסות במידה שווה.
+          כאן הן כן, והמשפט חל.
+        misconception: MC-c4-limit-derivative-swap
+    reasons:
+      - text: 'המשפט דורש התכנסות בנקודה אחת והתכנסות במידה שווה של $f_n''$, ושני התנאים מתקיימים'
+        correct: true
+        feedback: >-
+          בדיוק. ההתכנסות במידה שווה של $f_n$ עצמן היא יותר ממה שהמשפט צריך: מספיקה נקודה אחת.
+      - text: '$f_n\to f$ במידה שווה, וזה מספיק כדי לגזור איבר-איבר'
+        feedback: >-
+          זה לא מספיק: $\sqrt{x^2+\frac1n}\to|x|$ במידה שווה, והגבול אינו גזיר. מה שמציל כאן הוא ההנחה על $f_n'$.
+        misconception: MC-c4-uniform-allows-derivative
+      - text: 'גבול במידה שווה של פונקציות גזירות הוא גזיר'
+        feedback: >-
+          לא נכון באופן כללי: $|x|$ הוא גבול במידה שווה של $\sqrt{x^2+\frac1n}$.
+        misconception: MC-c4-uniform-allows-derivative
+    hints:
+      - 'חזרו לשיעור 4.4: ההנחות של המשפט על גזירה איבר-איבר.'
+
+  - id: Q-4-review-12
+    type: twotier
+    objectives: [OBJ-4.3-1, OBJ-4.2-2]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f_n$ רציפות בקטע $[a,b]$ ו-$f_n\to f$ במידה שווה שם. נכון או לא נכון: לכל סדרה $x_n\to x_0$ בקטע מתקיים
+      $f_n(x_n)\to f(x_0)$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $|f_n(x_n)-f(x_0)|\le|f_n(x_n)-f(x_n)|+|f(x_n)-f(x_0)|\le\sup|f_n-f|+|f(x_n)-f(x_0)|$, ושני המחוברים
+          שואפים ל-$0$: הראשון במידה שווה, השני כי $f$ רציפה (שיעור 4.3) ולפי היינה.
+      - text: לא נכון
+        feedback: >-
+          ב-$x^n$ עם $x_n=1-\frac1n$ אכן $x_n^{\,n}\to\frac1e\ne0$, אבל שם ההתכנסות אינה במידה שווה. בהתכנסות במידה
+          שווה זה לא יכול לקרות.
+        misconception: MC-c4-moving-point
+    reasons:
+      - text: 'מפצלים ל-$|f_n(x_n)-f(x_n)|$, שקטן מ-$\sup|f_n-f|$, ול-$|f(x_n)-f(x_0)|$, שקטן בזכות רציפות $f$'
+        correct: true
+        feedback: >-
+          בדיוק. שני הכלים של הפרק בשורה אחת: מידה שווה שולטת בנקודה הזזה, ורציפות הגבול בתזוזה עצמה.
+      - text: 'כל $f_n$ רציפה, ולכן $f_n(x_n)\to f_n(x_0)$'
+        feedback: >-
+          $f_n(x_n)$ היא סדרה שבה גם הפונקציה וגם הנקודה משתנות; רציפות של $f_n$ אחת לא אומרת עליה דבר. צריך את
+          ההתכנסות במידה שווה.
+        misconception: MC-c4-moving-point
+      - text: 'מספיקה התכנסות נקודתית: $f_n(x_0)\to f(x_0)$'
+        feedback: >-
+          הנקודה $x_n$ זזה, ובהתכנסות נקודתית זה נכשל: $x^n$ עם $x_n=1-\frac1n\to1$ נותנת $\frac1e$ ולא $f(1)=1$.
+        misconception: MC-c4-pointwise-is-uniform
+    hints:
+      - 'חזרו לשיעור 4.3 (רציפות הגבול) ולשיעור 4.2 (סדרת נקודות).'
+
+  - id: Q-4-review-13
+    type: numeric
+    objectives: [OBJ-4.2-1, OBJ-4.4-3]
+    level: exam
+    prompt: >-
+      $f_n(x)=nx^n(1-x)$ בקטע $[0,1]$. חשבו את $\lim_{n\to\infty}\sup_{x\in[0,1]}f_n(x)$. תשובה מדויקת (אפשר
+      לכתוב e). (שימו לב: $\int_0^1f_n=\frac{n}{(n+1)(n+2)}\to0$.)
+    answer: 0.367879441171
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. המקסימום ב-$x=\frac{n}{n+1}$ והוא $\left(\frac{n}{n+1}\right)^{n+1}\to\frac1e$. לכן ההתכנסות ל-$0$ אינה
+      במידה שווה, ובכל זאת גבול האינטגרלים $0$ הוא האינטגרל של הגבול: התכנסות במידה שווה מספיקה להחלפה ואינה הכרחית.
+    wrongFeedback: >-
+      גזרו לפי $x$: $f_n'(x)=nx^{n-1}\left(n-(n+1)x\right)$. הציבו את נקודת המקסימום והשאיפו $n\to\infty$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          בכל נקודה $f_n(x)\to0$, אבל הסופרמום מחושב בנקודה שזזה, $\frac{n}{n+1}$, ושם הערך שואף ל-$\frac1e$. וגם
+          $\int_0^1f_n\to0$ לא מוכיח התכנסות במידה שווה.
+        misconception: MC-c4-interchange-converse
+      - value: 1
+        feedback: >-
+          $\left(\frac{n}{n+1}\right)^{n+1}=\left(1-\frac1{n+1}\right)^{n+1}$: צורה $1^\infty$, והגבול $e^{-1}$.
+        misconception: MC-c4-indeterminate-form
+    hints:
+      - 'חזרו לשיעור 4.2 (חישוב הסופרמום) ולשיעור 4.4 (מתי ההחלפה מותרת).'

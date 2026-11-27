@@ -1,0 +1,275 @@
+# Lesson 5.2 — the Dirichlet and Abel tests for uniform convergence.
+# Objectives (src/course.ts):
+#   OBJ-5.2-1  state and prove the uniform Dirichlet test
+#   OBJ-5.2-2  state the uniform Abel test and apply it
+#   OBJ-5.2-3  decide uniform convergence of series like sum sin(nx)/n on different intervals
+# Summation by parts and the numerical Dirichlet/Abel tests are Infi 1 knowledge. Numbers: screens/tools/recompute-ch5.py.
+chapter: 5
+questions:
+  - id: Q-5.2-dirichlet-statement
+    type: mc
+    objectives: [OBJ-5.2-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      מהו הניסוח הנכון של מבחן דיריכלה להתכנסות במידה שווה של $\sum f_n(x)g_n(x)$ בתחום $I$?
+    choices:
+      - text: 'הסכומים החלקיים של $\sum g_n$ חסומים במשותף ב-$I$, לכל $x$ הסדרה $f_n(x)$ מונוטונית, ו-$f_n\to0$ במידה שווה ב-$I$'
+        correct: true
+        feedback: >-
+          נכון. שלוש ההנחות של דיריכלה לטורי מספרים, כל אחת בגרסה אחידה: חסם אחד $M$ לסכומים החלקיים בכל $x$, ושאיפה לאפס
+          במידה שווה.
+      - text: 'לכל $x$ הסכומים החלקיים $\sum_{k=1}^ng_k(x)$ חסומים, $f_n(x)$ מונוטונית, ו-$f_n\to0$ במידה שווה'
+        feedback: >-
+          חסם שתלוי ב-$x$ לא מספיק: ב-$(0,2\pi)$ מתקיים $\left|\sum_{k=1}^n\sin kx\right|\le\frac{1}{|\sin(x/2)|}$, החסם הזה לא
+          חסום, ו-$\sum\frac{\sin nx}{n}$ אינו מתכנס שם במידה שווה.
+        misconception: MC-c5-dirichlet-pointwise-bound
+      - text: 'הסכומים החלקיים של $\sum g_n$ חסומים במשותף, ו-$f_n\to0$ במידה שווה (בלי מונוטוניות)'
+        feedback: >-
+          בלי מונוטוניות המבחן נכשל כבר לטורי מספרים: $g_n=(-1)^n$ ו-$f_n=\frac{(-1)^n}{\sqrt n}$ (קבועות) נותנים
+          $\sum\frac{1}{\sqrt n}=\infty$.
+        misconception: MC-c3-dirichlet-no-monotone
+      - text: '$\sum g_n$ מתכנס במידה שווה, ו-$f_n$ מונוטונית וחסומה במשותף'
+        feedback: >-
+          אלה ההנחות של מבחן **אבל**, לא של דיריכלה: באבל הטור $\sum g_n$ עצמו מתכנס, ו-$f_n$ רק חסומות.
+        misconception: MC-c3-abel-dirichlet-swap
+
+  - id: Q-5.2-bound-numeric
+    type: numeric
+    objectives: [OBJ-5.2-3]
+    level: basic
+    prompt: >-
+      לכל $x\notin2\pi\mathbb{Z}$ ולכל $n$: $\left|\sum_{k=1}^n\sin kx\right|\le\frac{1}{|\sin(x/2)|}$. חשבו את
+      $\max_{x\in[\pi/3,\,5\pi/3]}\frac{1}{|\sin(x/2)|}$, החסם האחיד שמבחן דיריכלה צריך בקטע הזה.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. ב-$\left[\frac\pi3,\frac{5\pi}3\right]$ הזווית $\frac x2$ בין $\frac\pi6$ ל-$\frac{5\pi}{6}$, ושם $\sin\frac x2\ge\frac12$,
+      עם שוויון בקצוות. לכן הסכומים החלקיים חסומים במשותף על ידי $2$.
+    wrongFeedback: >-
+      $\frac{1}{\sin(x/2)}$ הכי גדול כש-$\sin\frac x2$ הכי קטן. איפה זה קורה בקטע?
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $1=\frac{1}{\sin(\pi/2)}$ הוא הערך ב-$x=\pi$, המינימום של החסם. המקסימום בקצוות.
+        misconception: MC-c4-sup-at-wrong-point
+      - value: 1.15470053838
+        feedback: >-
+          זה $\frac{1}{\sin(\pi/3)}$: הצבתם $x$ במקום $\frac x2$.
+
+  - id: Q-5.2-abel-statement
+    type: mc
+    objectives: [OBJ-5.2-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      מבחן אבל להתכנסות במידה שווה של $\sum f_n(x)g_n(x)$ ב-$I$: אילו הנחות?
+    choices:
+      - text: '$\sum g_n$ מתכנס במידה שווה ב-$I$, לכל $x$ הסדרה $f_n(x)$ מונוטונית, ו-$f_n$ חסומות במשותף'
+        correct: true
+        feedback: >-
+          נכון. הדרישה החזקה יותר על $\sum g_n$ (התכנסות, לא רק סכומים חסומים) מאפשרת לוותר על $f_n\to0$.
+      - text: 'הסכומים החלקיים של $\sum g_n$ חסומים במשותף, ו-$f_n$ מונוטונית וחסומה במשותף'
+        feedback: >-
+          זה חלש מדי: $g_n=(-1)^n$ ו-$f_n=1$ נותנים $\sum(-1)^n$, שמתבדר. עם סכומים חלקיים חסומים צריך $f_n\to0$ (דיריכלה).
+        misconception: MC-c3-abel-dirichlet-swap
+      - text: '$\sum g_n$ מתכנס במידה שווה, ו-$f_n$ חסומות במשותף (בלי מונוטוניות)'
+        feedback: >-
+          בלי מונוטוניות: $g_n=\frac{(-1)^n}{\sqrt n}$ (מתכנס) ו-$f_n=(-1)^n$ (חסומות) נותנים $\sum\frac1{\sqrt n}=\infty$.
+        misconception: MC-c5-abel-no-monotone
+      - text: '$\sum g_n$ מתכנס בכל נקודה, ו-$f_n$ מונוטונית וחסומה בכל נקודה'
+        feedback: >-
+          כך מקבלים רק התכנסות נקודתית (מבחן אבל לטורי מספרים בכל $x$). למידה שווה כל ההנחות צריכות להיות אחידות ב-$x$.
+        misconception: MC-c5-dirichlet-pointwise-bound
+
+  - id: Q-5.2-closed-form
+    type: expr
+    objectives: [OBJ-5.2-3, OBJ-5.2-1]
+    level: mid
+    prompt: >-
+      מצאו נוסחה סגורה ל-$\sum_{k=1}^n\sin kx$ עבור $x\notin2\pi\mathbb{Z}$ (במשתנים x ו-n). רמז: כפלו ב-$2\sin\frac x2$.
+    answer: 'sin(n*x/2)*sin((n+1)*x/2)/sin(x/2)'
+    answerTex: '$\sum_{k=1}^n\sin kx=\frac{\cos\frac x2-\cos\left(n+\frac12\right)x}{2\sin\frac x2}=\frac{\sin\frac{nx}{2}\sin\frac{(n+1)x}{2}}{\sin\frac x2}$'
+    variables: [x, n]
+    domain: [0.5, 3]
+    correctFeedback: >-
+      נכון. $2\sin\frac x2\sin kx=\cos\left(k-\frac12\right)x-\cos\left(k+\frac12\right)x$, והסכום טלסקופי. מכאן
+      $\left|\sum_{k=1}^n\sin kx\right|\le\frac{1}{|\sin(x/2)|}$, החסם שמבחן דיריכלה צריך.
+    wrongFeedback: >-
+      כפלו כל איבר ב-$2\sin\frac x2$ והשתמשו ב-$2\sin A\sin B=\cos(A-B)-\cos(A+B)$: הסכום הופך לטלסקופי.
+    commonWrong:
+      - expr: '(cos(x/2) - cos((n+1/2)*x))/sin(x/2)'
+        feedback: >-
+          כפלתם ב-$2\sin\frac x2$, ולכן צריך לחלק בו, לא רק ב-$\sin\frac x2$: חסר הגורם $\frac12$.
+      - expr: '(cos(x/2) - cos((n+1/2)*x))/(2*sin(x/2)) + 1'
+        feedback: >-
+          הסכום הטלסקופי $\sum_{k=1}^n\left[\cos\left(k-\frac12\right)x-\cos\left(k+\frac12\right)x\right]$ משאיר רק את
+          האיבר הראשון והאחרון; אין שם קבוע נוסף.
+
+  - id: Q-5.2-intervals
+    type: multi
+    objectives: [OBJ-5.2-3]
+    level: mid
+    prompt: >-
+      באילו מהקבוצות הטור $\sum_{n=1}^\infty\frac{\sin nx}{n}$ מתכנס במידה שווה? סמנו את כולן.
+    choices:
+      - text: '$\left[\frac\pi3,\frac{5\pi}{3}\right]$'
+        correct: true
+        feedback: >-
+          נכון. דיריכלה: הסכומים החלקיים של $\sum\sin nx$ חסומים שם במשותף על ידי $2$, ו-$\frac1n$ יורדת לאפס (במידה שווה,
+          כי אינה תלויה ב-$x$).
+      - text: '$\left[\frac{\pi}{2},\pi\right]$'
+        correct: true
+        feedback: >-
+          נכון: זה מוכל ב-$\left[\frac\pi3,\frac{5\pi}3\right]$, ומידה שווה עוברת לתת-קבוצה.
+      - text: '$(0,\pi]$'
+        feedback: >-
+          ליד $0$ אין חסם אחיד, ואכן ההתכנסות אינה במידה שווה: ב-$x=\frac{\pi}{4n}$ כל $kx$ עם $n<k\le2n$ בין $\frac\pi4$
+          ל-$\frac\pi2$, ולכן $\sum_{k=n+1}^{2n}\frac{\sin kx}{k}\ge n\cdot\frac{\sqrt2/2}{2n}=\frac{\sqrt2}{4}$: קושי נכשל.
+        misconception: MC-c5-dirichlet-pointwise-bound
+      - text: '$[0,2\pi]$'
+        feedback: >-
+          אותו בלוק ב-$x=\frac{\pi}{4n}$ מראה שאין מידה שווה: הקטע מכיל את הנקודות $\frac{\pi}{4n}$, שבהן קושי נכשל.
+        misconception: MC-c4-uniform-on-pieces
+
+  - id: Q-5.2-abel-apply
+    type: mc
+    objectives: [OBJ-5.2-2]
+    level: mid
+    prompt: >-
+      איזה מבחן מוכיח שהטור $\sum_{n=1}^\infty\frac{(-1)^n}{n}\arctan(nx)$ מתכנס במידה שווה בכל הישר?
+    choices:
+      - text: 'מבחן אבל, עם $g_n=\frac{(-1)^n}{n}$ ו-$f_n(x)=\arctan(nx)$'
+        correct: true
+        feedback: >-
+          נכון. $\sum\frac{(-1)^n}{n}$ מתכנס (לייבניץ), ובמידה שווה כי אינו תלוי ב-$x$; לכל $x$ הסדרה $\arctan(nx)$ מונוטונית
+          ב-$n$ (עולה ל-$x>0$, יורדת ל-$x<0$); ו-$|\arctan(nx)|<\frac\pi2$.
+      - text: 'מבחן ה-M, עם $M_n=\frac{\pi}{2n}$'
+        feedback: >-
+          $\sum\frac{\pi}{2n}=\infty$, ו-$\sup_x\left|\frac{\arctan(nx)}{n}\right|=\frac{\pi}{2n}$: אין חסם סכים טוב יותר. מבחן
+          ה-M לא חל (וזה לא אומר שהטור לא מתכנס במידה שווה).
+        misconception: MC-c5-m-test-necessary
+      - text: 'מבחן דיריכלה, עם $g_n=\frac{(-1)^n}{n}$ ו-$f_n(x)=\arctan(nx)$'
+        feedback: >-
+          דיריכלה דורש $f_n\to0$ במידה שווה, ו-$\arctan(nx)\to\pm\frac\pi2$ לכל $x\ne0$. עם החלוקה הזאת של המכפלה ההנחות הן
+          של אבל.
+        misconception: MC-c3-abel-dirichlet-swap
+      - text: 'אף מבחן; הטור אינו מתכנס במידה שווה כי $\arctan(nx)$ אינה שואפת לאפס'
+        feedback: >-
+          ההנחה $f_n\to0$ שייכת לדיריכלה. במבחן אבל מספיק ש-$f_n$ חסומות ומונוטוניות.
+        misconception: MC-c3-abel-dirichlet-swap
+
+  - id: Q-5.2-abel-exp
+    type: twotier
+    objectives: [OBJ-5.2-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: הטור $\sum_{n=1}^\infty\frac{(-1)^n}{n}e^{-x/n}$ מתכנס במידה שווה בקרן $[0,\infty)$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון: מבחן אבל. ושימו לב שבשום נקודה הטור אינו מתכנס בהחלט: $\frac{e^{-x/n}}{n}\ge\frac{e^{-x}}{n}$.
+      - text: לא נכון
+        feedback: >-
+          ב-$x$ גדול $e^{-x/n}$ קטנה, אבל היא תמיד בין $0$ ל-$1$ ומונוטונית ב-$n$: זה בדיוק מה שמבחן אבל צריך.
+        misconception: MC-c5-m-test-necessary
+    reasons:
+      - text: '$\sum\frac{(-1)^n}{n}$ מתכנס ולא תלוי ב-$x$; לכל $x\ge0$ הסדרה $e^{-x/n}$ עולה ב-$n$; ו-$0<e^{-x/n}\le1$'
+        correct: true
+        feedback: >-
+          בדיוק: שלוש ההנחות של אבל, כל אחת אחידה ב-$x$.
+      - text: 'מבחן ה-M עם $M_n=\frac1n$'
+        feedback: >-
+          $\sum\frac1n=\infty$. מבחן ה-M לא חל, כי הטור אינו מתכנס בהחלט.
+        misconception: MC-c5-m-test-necessary
+      - text: 'מבחן דיריכלה: $e^{-x/n}\to0$ במידה שווה'
+        feedback: >-
+          $e^{-x/n}\to1$, לא ל-$0$, לכל $x$ קבוע. דיריכלה לא מתאים כאן; אבל כן.
+        misconception: MC-c3-abel-dirichlet-swap
+
+  - id: Q-5.2-pointwise-bound
+    type: twotier
+    objectives: [OBJ-5.2-1, OBJ-5.2-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: $\sum_{n=1}^\infty\frac{\sin nx}{n}$ מתכנס במידה שווה ב-$(0,2\pi)$, כי לכל $x\in(0,2\pi)$ הסכומים
+      החלקיים של $\sum\sin nx$ חסומים ו-$\frac1n$ יורדת לאפס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הנימוק מוכיח רק התכנסות נקודתית (דיריכלה בכל $x$ לחוד). ההתכנסות אינה במידה שווה: ב-$x=\frac{\pi}{4n}$ הבלוק
+          $\sum_{k=n+1}^{2n}\frac{\sin kx}{k}$ גדול מ-$\frac{\sqrt2}{4}$.
+      - text: נכון
+        feedback: >-
+          החסם על הסכומים החלקיים הוא $\frac{1}{|\sin(x/2)|}$, והוא לא חסום כש-$x\to0^+$. מבחן דיריכלה במידה שווה דורש חסם
+          אחד.
+        misconception: MC-c5-dirichlet-pointwise-bound
+    reasons:
+      - text: 'ב-$x_n=\frac{\pi}{4n}$: $\frac{\pi}{4}<kx_n\le\frac\pi2$ ל-$n<k\le2n$, ולכן הבלוק לפחות $n\cdot\frac{\sqrt2}{2}\cdot\frac{1}{2n}=\frac{\sqrt2}{4}$'
+        correct: true
+        feedback: >-
+          בדיוק: קריטריון קושי במידה שווה נכשל עם $\varepsilon=\frac{\sqrt2}{4}$. הנקודה זזה אל $0$ ביחד עם $n$.
+      - text: 'הסכום רציף ב-$(0,2\pi)$ (נתון שהוא $\frac{\pi-x}{2}$ שם), ולכן ההתכנסות במידה שווה'
+        feedback: >-
+          סכום רציף לא מוכיח מידה שווה. הסכום כאן אכן רציף ב-$(0,2\pi)$, וההתכנסות בכל זאת אינה במידה שווה.
+        misconception: MC-c5-sum-continuous-means-uniform
+      - text: 'ההתכנסות אינה במידה שווה כי הטור אינו מתכנס בהחלט'
+        feedback: >-
+          התכנסות בהחלט לא נדרשת למידה שווה: ב-$\left[\frac\pi3,\frac{5\pi}3\right]$ הטור מתכנס במידה שווה ולא בהחלט.
+        misconception: MC-c5-uniform-needs-absolute
+
+  - id: Q-5.2-cos-series
+    type: mc
+    objectives: [OBJ-5.2-3]
+    level: exam
+    prompt: >-
+      באיזה מהקטעים הטור $\sum_{n=1}^\infty\frac{\cos nx}{n}$ מתכנס במידה שווה? (לכל $x\notin2\pi\mathbb{Z}$:
+      $\left|\sum_{k=1}^n\cos kx\right|\le\frac{1}{|\sin(x/2)|}$.)
+    choices:
+      - text: '$\left[\frac\pi2,\frac{3\pi}{2}\right]$'
+        correct: true
+        feedback: >-
+          נכון. שם $\sin\frac x2\ge\sin\frac\pi4=\frac{\sqrt2}{2}$, החסם האחיד $\sqrt2$, ו-$\frac1n$ יורדת לאפס: דיריכלה.
+      - text: '$\left[-\frac\pi2,\frac\pi2\right]$'
+        feedback: >-
+          הקטע מכיל את $0$, ושם הטור הוא $\sum\frac1n$, שמתבדר. אין אפילו התכנסות נקודתית.
+      - text: '$(0,\pi]$'
+        feedback: >-
+          הטור מתכנס בכל נקודה של $(0,\pi]$, אבל לא במידה שווה: ב-$x=\frac{\pi}{6n}$ כל $kx$ עם $n<k\le2n$ בין $\frac\pi6$
+          ל-$\frac\pi3$, $\cos kx\ge\frac12$, והבלוק לפחות $\frac14$.
+        misconception: MC-c5-dirichlet-pointwise-bound
+      - text: '$[\pi,2\pi)$'
+        feedback: >-
+          זו אותה בעיה בקצה השני: ליד $2\pi$ החסם $\frac{1}{|\sin(x/2)|}$ לא חסום, והבלוק ב-$x=2\pi-\frac{\pi}{6n}$ לפחות
+          $\frac14$.
+        misconception: MC-c5-dirichlet-pointwise-bound
+
+  - id: Q-5.2-dirichlet-proof
+    type: rank
+    objectives: [OBJ-5.2-1]
+    level: exam
+    prompt: >-
+      הוכחת מבחן דיריכלה במידה שווה. נסמן $G_n(x)=\sum_{k=1}^ng_k(x)$, נתון $|G_n(x)|\le M$ לכל $n,x$, $f_n(x)$ מונוטונית
+      ב-$n$ לכל $x$, ו-$\varepsilon_n=\sup_{x\in I}|f_n(x)|\to0$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: parts
+        label: 'סכימה בחלקים: $\sum_{k=n+1}^mf_kg_k=f_mG_m-f_{n+1}G_n+\sum_{k=n+1}^{m-1}(f_k-f_{k+1})G_k$.'
+      - id: mono
+        label: 'מונוטוניות: כל ההפרשים $f_k(x)-f_{k+1}(x)$ באותו סימן, ולכן $\sum_{k=n+1}^{m-1}|f_k-f_{k+1}|=|f_{n+1}-f_m|$.'
+      - id: bound
+        label: 'לכן $\left|\sum_{k=n+1}^mf_k(x)g_k(x)\right|\le M\left(|f_m|+|f_{n+1}|+|f_{n+1}-f_m|\right)\le4M\varepsilon_{n+1}^*$, עם $\varepsilon_{n+1}^*=\sup_{j\ge n+1}\varepsilon_j$.'
+      - id: uniform
+        label: 'החסם $4M\varepsilon_{n+1}^*$ אינו תלוי ב-$x$ ושואף ל-$0$ כש-$n\to\infty$.'
+      - id: cauchy
+        label: 'לכן הסכומים החלקיים מקיימים את קריטריון קושי במידה שווה, והטור מתכנס במידה שווה ב-$I$.'
+    order: [parts, mono, bound, uniform, cauchy]
+    correctFeedback: >-
+      נכון. זו ההוכחה של דיריכלה לטורי מספרים, וכל חסם בה אחיד ב-$x$: $M$ מהסכומים החלקיים, $\varepsilon_n$ מההתכנסות
+      במידה שווה. המונוטוניות היא שהופכת את הסכום של ההפרשים לטלסקופי.
+    wrongFeedback: >-
+      הסדר: סכימה בחלקים, אחר כך מונוטוניות (טלסקופ), אחר כך החסם, ובסוף קריטריון קושי.

@@ -1,0 +1,357 @@
+# Lesson 4.4 — interchanging the limit with the integral and with the derivative.
+# Objectives (src/course.ts):
+#   OBJ-4.4-1  uniform convergence on a closed interval lets the limit and the integral be interchanged
+#   OBJ-4.4-2  state and prove term-by-term differentiation: convergence at one point + uniform convergence of the derivatives
+#   OBJ-4.4-3  check which hypotheses hold in a given problem and decide whether the interchange is allowed
+# Numbers recomputed by screens/tools/recompute-ch4.py.
+chapter: 4
+questions:
+  - id: Q-4.4-exp-integral
+    type: numeric
+    objectives: [OBJ-4.4-1]
+    level: basic
+    prompt: >-
+      $\left(1+\frac xn\right)^n\to e^x$ במידה שווה בקטע $[0,1]$ (משפט דיני, שיעור 4.3). חשבו את
+      $\lim_{n\to\infty}\int_0^1\left(1+\frac xn\right)^n dx$. תשובה מדויקת (אפשר לכתוב e).
+    answer: 1.71828182846
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. ההתכנסות במידה שווה בקטע סגור, ולכן מותר להחליף: $\lim\int_0^1 f_n=\int_0^1 e^x\,dx=e-1$.
+    wrongFeedback: >-
+      ההתכנסות במידה שווה בקטע סגור וחסום: החליפו גבול ואינטגרל וחשבו $\int_0^1 e^x\,dx$.
+    commonWrong:
+      - value: 2.71828182846
+        feedback: >-
+          $\int_0^1 e^x\,dx=e^1-e^0=e-1$: שכחתם את הגבול התחתון.
+      - value: 1
+        feedback: >-
+          $\left(1+\frac xn\right)^n$ לא שואפת ל-$1$: זו צורה לא מוגדרת, והגבול הוא $e^x$.
+        misconception: MC-c4-indeterminate-form
+
+  - id: Q-4.4-statement
+    type: mc
+    objectives: [OBJ-4.4-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f_n$ רציפות בקטע $[a,b]$. מה מבטיח ש-$\int_a^b f_n\to\int_a^b f$?
+    choices:
+      - text: '$f_n\to f$ במידה שווה ב-$[a,b]$'
+        correct: true
+        feedback: >-
+          נכון. $\left|\int_a^b f_n-\int_a^b f\right|\le(b-a)\sup_{[a,b]}|f_n-f|\to0$. (ו-$f$ רציפה לפי שיעור 4.3, ולכן
+          אינטגרבילית.)
+      - text: '$f_n\to f$ נקודתית ב-$[a,b]$'
+        feedback: >-
+          לא מספיק: $nxe^{-nx^2}\to0$ נקודתית ב-$[0,1]$, והאינטגרלים $\frac{1-e^{-n}}{2}\to\frac12$.
+        misconception: MC-c4-limit-integral-swap
+      - text: '$f_n\to f$ נקודתית ו-$f$ רציפה'
+        feedback: >-
+          הגבעה המשולשת בגובה $n$ על $\left[0,\frac2n\right]$: הגבול $0$ רציף, וכל האינטגרלים $1$.
+        misconception: MC-c4-continuous-limit-enough
+      - text: '$f_n\to f$ במידה שווה בכל קטע $[a+\delta,b]$ עם $\delta>0$'
+        feedback: >-
+          לא מספיק: $nxe^{-nx^2}$ מתכנסת במידה שווה בכל $[\delta,1]$ (הסופרמום שם $n\delta e^{-n\delta^2}$ מ-$n$ מסוים
+          והלאה), והאינטגרלים על $[0,1]$ שואפים ל-$\frac12$, לא ל-$0$.
+        misconception: MC-c4-uniform-on-pieces
+
+  - id: Q-4.4-termwise-statement
+    type: mc
+    objectives: [OBJ-4.4-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f_n$ גזירות ברציפות בקטע $[a,b]$ (כל $f_n'$ רציפה). אילו הנחות מבטיחות ש-$f_n$ מתכנסות לפונקציה גזירה $f$
+      עם $f'=\lim f_n'$?
+    choices:
+      - text: 'יש נקודה $x_0\in[a,b]$ שבה $f_n(x_0)$ מתכנסת, ו-$f_n''$ מתכנסות במידה שווה ב-$[a,b]$'
+        correct: true
+        feedback: >-
+          נכון: זה המשפט על גזירה איבר-איבר, בגרסה עם נגזרות רציפות שמוכחת דרך המשפט היסודי. המסקנה: $f_n\to f$ במידה
+          שווה ב-$[a,b]$, $f$ גזירה, ו-$f'=\lim f_n'$. (המשפט נכון גם כש-$f_n$ רק גזירות, בהוכחה אחרת דרך משפט
+          לגרנז'.)
+      - text: '$f_n\to f$ במידה שווה ב-$[a,b]$'
+        feedback: >-
+          לא מספיק: $\sqrt{x^2+\frac1n}\to|x|$ במידה שווה ב-$[-1,1]$, והגבול אינו גזיר ב-$0$.
+        misconception: MC-c4-uniform-allows-derivative
+      - text: '$f_n\to f$ נקודתית ו-$f_n''$ מתכנסות נקודתית'
+        feedback: >-
+          $\frac{x}{1+nx^2}\to0$ ו-$f_n'(0)=1\to1$, בעוד $f'(0)=0$. התכנסות נקודתית של הנגזרות לא מספיקה.
+        misconception: MC-c4-limit-derivative-swap
+      - text: '$f_n''$ מתכנסות במידה שווה ב-$[a,b]$ (בלי שום תנאי על $f_n$ עצמן)'
+        feedback: >-
+          $f_n=n$ (קבועות): $f_n'=0$ מתכנסות במידה שווה, ו-$f_n$ אינן מתכנסות בשום נקודה. הנגזרות קובעות את $f_n$ רק
+          עד קבוע.
+        misconception: MC-c4-termwise-forget-value
+
+  - id: Q-4.4-nx1x2
+    type: numeric
+    objectives: [OBJ-4.4-1, OBJ-4.4-3]
+    level: mid
+    prompt: >-
+      $f_n(x)=nx\left(1-x^2\right)^n$ שואפות ל-$0$ בכל נקודה של $[0,1]$. חשבו את
+      $\lim_{n\to\infty}\int_0^1 f_n(x)\,dx$. תשובה מדויקת.
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. בהצבה $u=1-x^2$: $\int_0^1 nx(1-x^2)^n dx=\frac{n}{2(n+1)}\to\frac12\ne0$. מכאן (בשלילת המשפט) ההתכנסות
+      **אינה** במידה שווה; ואכן $\sup_{[0,1]}f_n=f_n\left(\frac{1}{\sqrt{2n+1}}\right)$ גדל כמו $\sqrt n$.
+    wrongFeedback: >-
+      הציבו $u=1-x^2$ ($du=-2x\,dx$), חשבו ב-$n$ קבוע, ורק אחר כך עברו לגבול.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          זה $\int_0^1\lim f_n$. ההחלפה מותרת רק בהתכנסות במידה שווה, וכאן אין כזו:
+          $\int_0^1f_n=\frac{n}{2(n+1)}\to\frac12$.
+        misconception: MC-c4-limit-integral-swap
+      - value: 1
+        feedback: >-
+          $nx\,dx=-\frac n2\,du$: שכחתם את החצי. $\int_0^1f_n=\frac n2\cdot\frac{1}{n+1}$.
+
+  - id: Q-4.4-integral-proof
+    type: rank
+    objectives: [OBJ-4.4-1]
+    level: mid
+    prompt: >-
+      הוכחה: אם $f_n$ רציפות ב-$[a,b]$ ו-$f_n\to f$ במידה שווה ב-$[a,b]$, אז $\int_a^b f_n\to\int_a^b f$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: integrable
+        label: '$f$ רציפה ב-$[a,b]$ (גבול במידה שווה של רציפות, שיעור 4.3), ולכן אינטגרבילית.'
+      - id: eps
+        label: 'יהי $\varepsilon>0$. יש $N$ כך ש-$\sup_{[a,b]}|f_n-f|<\frac{\varepsilon}{b-a}$ לכל $n>N$.'
+      - id: abs
+        label: 'לכל $n>N$: $\left|\int_a^b f_n-\int_a^b f\right|=\left|\int_a^b(f_n-f)\right|\le\int_a^b|f_n-f|$.'
+      - id: bound
+        label: '$\int_a^b|f_n-f|\le(b-a)\sup_{[a,b]}|f_n-f|<\varepsilon$.'
+      - id: done
+        label: 'לכן $\int_a^b f_n\to\int_a^b f$.'
+    order: [integrable, eps, abs, bound, done]
+    correctFeedback: >-
+      נכון. החסם $(b-a)\sup|f_n-f|$ הוא כל הסוד: הוא דורש סופרמום קטן (במידה שווה) **וגם** קטע באורך סופי.
+    wrongFeedback: >-
+      קודם מוודאים שיש ל-$f$ אינטגרל, אחר כך בוחרים $\varepsilon$ ו-$N$, ורק אז מעריכים את ההפרש: ערך מוחלט
+      פנימה, ואחר כך הסופרמום החוצה.
+
+  - id: Q-4.4-converse
+    type: twotier
+    objectives: [OBJ-4.4-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם $f_n$ רציפות ב-$[0,1]$, $f_n\to f$ נקודתית, $f$ אינטגרבילית ו-$\int_0^1f_n\to\int_0^1f$, אז
+      ההתכנסות במידה שווה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $x^n$: $\int_0^1x^n=\frac1{n+1}\to0=\int_0^1f$ (הגבול $0$ פרט לנקודה אחת), וההתכנסות אינה במידה שווה.
+      - text: נכון
+        feedback: >-
+          המשפט נותן רק "במידה שווה $\Leftarrow$ החלפה". ב-$x^n$ ההחלפה מצליחה, וההתכנסות אינה במידה שווה (הגבול
+          קופץ ב-$1$).
+        misconception: MC-c4-interchange-converse
+    reasons:
+      - text: 'התכנסות במידה שווה מספיקה להחלפה ואינה הכרחית; $x^n$ ב-$[0,1]$ היא דוגמה'
+        correct: true
+        feedback: >-
+          בדיוק. האינטגרל "לא רואה" את הקפיצה בנקודה אחת, ולכן ההחלפה מצליחה גם בלי התכנסות במידה שווה.
+      - text: 'אם ההתכנסות לא הייתה במידה שווה, האינטגרלים לא היו מתכנסים לאינטגרל של הגבול'
+        feedback: >-
+          זה ההיפוך של המשפט. $x^n$ מראה שהוא לא נכון.
+        misconception: MC-c4-interchange-converse
+      - text: 'הגבול $f$ אינטגרבילי, ולכן ההתכנסות במידה שווה'
+        feedback: >-
+          אינטגרביליות של הגבול לא קשורה למידה שווה: הגבול של $x^n$ אינטגרבילי, וההתכנסות אינה במידה שווה.
+        misconception: MC-c4-continuous-limit-uniform
+
+  - id: Q-4.4-sqrt-trap
+    type: twotier
+    objectives: [OBJ-4.4-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם $f_n$ גזירות בקטע $[-1,1]$ ו-$f_n\to f$ במידה שווה שם, אז $f$ גזירה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $f_n(x)=\sqrt{x^2+\frac1n}$ גזירות, $\sup_{[-1,1]}\left|f_n-|x|\right|=\frac{1}{\sqrt n}\to0$ (בנקודה
+          $0$), והגבול $|x|$ אינו גזיר ב-$0$.
+      - text: נכון
+        feedback: >-
+          התכנסות במידה שווה שולטת בערכים, לא בשיפועים. $\sqrt{x^2+\frac1n}$ קרובות ל-$|x|$ במידה שווה, והפינה של
+          $|x|$ ב-$0$ נשארת.
+        misconception: MC-c4-uniform-allows-derivative
+    reasons:
+      - text: 'במשפט על גזירה איבר-איבר צריך ש-$f_n''$ יתכנסו במידה שווה; כאן $f_n''(x)=\frac{x}{\sqrt{x^2+1/n}}$ שואפות לפונקציית הסימן, שאינה רציפה'
+        correct: true
+        feedback: >-
+          בדיוק. ולכן (שיעור 4.3) ההתכנסות של הנגזרות אינה במידה שווה, וההנחה של המשפט נכשלת.
+      - text: 'גבול במידה שווה של פונקציות רציפות הוא רציף, וכך גם עם גזירות'
+        feedback: >-
+          המשפט על רציפות לא עובר לגזירות. $|x|$ רציפה (כמו שהמשפט מבטיח) ואינה גזירה.
+        misconception: MC-c4-uniform-allows-derivative
+      - text: 'ההתכנסות אינה במידה שווה, כי ב-$0$ ההפרש הוא $\frac1{\sqrt n}$'
+        feedback: >-
+          $\frac1{\sqrt n}\to0$, וזה הסופרמום: ההתכנסות **כן** במידה שווה. הכשל הוא בגזירות.
+        misconception: MC-c4-sup-at-wrong-point
+
+  - id: Q-4.4-sin-expr
+    type: expr
+    objectives: [OBJ-4.4-2]
+    level: mid
+    prompt: >-
+      $f_n$ גזירות ברציפות בקטע $[0,1]$, $f_n(0)=2+\frac1n$, ו-$f_n'(x)=\cos x+\frac{x^n}{n}$. מצאו את
+      $f=\lim_{n\to\infty}f_n$ (במשתנה x).
+    answer: '2 + sin(x)'
+    answerTex: '$f(x)=\lim f_n(0)+\int_0^x\cos t\,dt=2+\sin x$'
+    variables: [x]
+    domain: [0, 1]
+    correctFeedback: >-
+      נכון. $\sup_{[0,1]}\left|f_n'-\cos x\right|=\sup\frac{x^n}{n}=\frac1n\to0$, ו-$f_n(0)\to2$. לפי המשפט $f_n\to f$
+      במידה שווה, $f'=\cos x$ ו-$f(0)=2$, ולכן $f=2+\sin x$.
+    wrongFeedback: >-
+      בדקו ש-$f_n'\to\cos x$ במידה שווה ו-$f_n(0)$ מתכנסת; אז $f'=\cos x$, ואת הקבוע קובע $\lim f_n(0)$.
+    commonWrong:
+      - expr: 'sin(x)'
+        feedback: >-
+          הנגזרת קובעת את $f$ רק עד קבוע. $f(0)=\lim f_n(0)=2$, ולכן $f=2+\sin x$.
+        misconception: MC-c4-termwise-forget-value
+      - expr: 'cos(x)'
+        feedback: >-
+          $\cos x$ הוא הגבול של הנגזרות, כלומר $f'$. השאלה מבקשת את $f$ עצמה.
+
+  - id: Q-4.4-deriv-at-zero
+    type: numeric
+    objectives: [OBJ-4.4-3]
+    level: mid
+    prompt: >-
+      $f_n(x)=\frac{x}{1+nx^2}$ מתכנסות ל-$0$ במידה שווה בכל הישר (הסופרמום $\frac1{2\sqrt n}$). חשבו את
+      $\lim_{n\to\infty}f_n'(0)$.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f_n'(x)=\frac{1-nx^2}{(1+nx^2)^2}$, ולכן $f_n'(0)=1$ לכל $n$, בעוד $f'(0)=0$. ההנחה שנכשלת: $f_n'$ שואפות
+      לפונקציה שהיא $1$ ב-$0$ ו-$0$ בשאר הנקודות, לא רציפה, ולכן ההתכנסות שלהן אינה במידה שווה.
+    wrongFeedback: >-
+      גזרו לפי $x$ ב-$n$ קבוע והציבו $x=0$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $0=f'(0)$ הוא הנגזרת של הגבול. התכנסות במידה שווה של $f_n$ לא מעבירה את הנגזרות: $f_n'(0)=1$ לכל $n$.
+        misconception: MC-c4-uniform-allows-derivative
+
+  - id: Q-4.4-arctan
+    type: mc
+    objectives: [OBJ-4.4-2, OBJ-4.4-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f_n(x)=\frac{\arctan(nx)}{n}$ בקטע $[-1,1]$: $\sup_{[-1,1]}|f_n|=\frac{\arctan n}{n}\to0$, ו-$f_n'(0)=1$ לכל
+      $n$ בעוד הגבול $0$. כל $f_n$ גזירה ברציפות. איזו הנחה של המשפט על גזירה איבר-איבר נכשלת?
+    choices:
+      - text: 'הנגזרות $f_n''(x)=\frac{1}{1+n^2x^2}$ אינן מתכנסות במידה שווה'
+        correct: true
+        feedback: >-
+          נכון. הן שואפות ל-$1$ ב-$0$ ול-$0$ בשאר הנקודות: גבול לא רציף של פונקציות רציפות, ולכן ההתכנסות אינה במידה
+          שווה (שיעור 4.3).
+      - text: 'הפונקציות $f_n$ אינן מתכנסות במידה שווה'
+        feedback: >-
+          הן כן: הסופרמום $\frac{\arctan n}{n}\le\frac{\pi}{2n}\to0$. וזה לא מה שהמשפט דורש: התכנסות במידה שווה של
+          $f_n$ לא מספיקה.
+        misconception: MC-c4-uniform-allows-derivative
+      - text: 'אין נקודה שבה $f_n$ מתכנסות'
+        feedback: >-
+          $f_n(0)=0$ לכל $n$: יש נקודה כזו, ולמעשה $f_n$ מתכנסות בכל נקודה.
+        misconception: MC-c4-termwise-forget-value
+      - text: 'כל ההנחות מתקיימות; המשפט מתיר להחליף רק בפנים הקטע, ו-$0$ היא נקודה מיוחדת'
+        feedback: >-
+          $0$ היא נקודה פנימית של $[-1,1]$, ולמשפט אין חריגים. כשהמסקנה נכשלת, אחת ההנחות נכשלת: כאן ההתכנסות של
+          הנגזרות.
+        misconception: MC-c4-limit-derivative-swap
+
+  - id: Q-4.4-unbounded
+    type: twotier
+    objectives: [OBJ-4.4-1, OBJ-4.4-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f_n(x)=\frac1ne^{-x/n}$ בקרן $[0,\infty)$. נכון או לא נכון:
+      $\lim_{n\to\infty}\int_0^\infty f_n(x)\,dx=\int_0^\infty\lim_{n\to\infty}f_n(x)\,dx$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\int_0^\infty\frac1ne^{-x/n}dx=1$ לכל $n$, והגבול $0$, שהאינטגרל שלו $0$. וזאת אף ש-$f_n\to0$ במידה
+          שווה: $\sup_{x\ge0}f_n(x)=\frac1n$.
+      - text: נכון
+        feedback: >-
+          ההתכנסות אכן במידה שווה, אבל המשפט דורש קטע **חסום**: החסם $(b-a)\sup|f_n-f|$ חסר ערך כש-$b=\infty$. כאן
+          $\int_0^\infty f_n=1$ לכל $n$.
+        misconception: MC-c4-interchange-unbounded
+    reasons:
+      - text: 'השטח $1$ נמרח על קטע באורך שגדל כמו $n$: הגובה $\frac1n$ קטן, אבל האורך גדל באותו קצב'
+        correct: true
+        feedback: >-
+          בדיוק. בקטע חסום $[0,b]$ ההחלפה כן מותרת: $\int_0^b f_n=1-e^{-b/n}\to0$.
+      - text: 'ההתכנסות אינה במידה שווה, כי הקרן אינה חסומה'
+        feedback: >-
+          $\sup_{[0,\infty)}|f_n|=\frac1n\to0$: ההתכנסות במידה שווה. הבעיה היא באורך התחום, לא בסופרמום.
+        misconception: MC-c4-sup-at-wrong-point
+      - text: 'האינטגרלים המוכללים $\int_0^\infty f_n$ מתבדרים'
+        feedback: >-
+          $\int_0^\infty\frac1ne^{-x/n}dx=\left[-e^{-x/n}\right]_0^\infty=1$: כולם מתכנסים.
+
+  - id: Q-4.4-which-swap
+    type: multi
+    objectives: [OBJ-4.4-3]
+    level: exam
+    prompt: >-
+      בכל הסעיפים $f_n\to f$ נקודתית בקטע $[0,1]$. באילו מהם
+      $\lim_{n\to\infty}\int_0^1f_n=\int_0^1f$? סמנו את כולם.
+    choices:
+      - text: '$f_n(x)=\frac{\sin nx}{n}$'
+        correct: true
+        feedback: >-
+          נכון. $\sup|f_n|\le\frac1n$: במידה שווה, ולכן מותר להחליף. ישירות: $\int_0^1f_n=\frac{1-\cos n}{n^2}\to0$.
+      - text: '$f_n(x)=x^n$'
+        correct: true
+        feedback: >-
+          נכון, אף שההתכנסות אינה במידה שווה: $\int_0^1x^n=\frac1{n+1}\to0$, והגבול $0$ פרט לנקודה $1$, כך שגם
+          האינטגרל שלו $0$. התכנסות במידה שווה אינה תנאי הכרחי.
+      - text: '$f_n(x)=nx(1-x^2)^n$'
+        feedback: >-
+          $\int_0^1f_n=\frac{n}{2(n+1)}\to\frac12$, והגבול $0$. ההתכנסות אינה במידה שווה, וההחלפה נכשלת.
+        misconception: MC-c4-limit-integral-swap
+      - text: '$f_n(x)=n^2x(1-x)^n$'
+        feedback: >-
+          $\int_0^1f_n=\frac{n^2}{(n+1)(n+2)}\to1$, והגבול $0$.
+        misconception: MC-c4-limit-integral-swap
+
+  - id: Q-4.4-termwise-proof
+    type: rank
+    objectives: [OBJ-4.4-2]
+    level: exam
+    prompt: >-
+      הוכחת המשפט על גזירה איבר-איבר בגרסה עם נגזרות רציפות: $f_n$ גזירות ברציפות ב-$[a,b]$, $f_n(x_0)\to c$ עבור
+      $x_0\in[a,b]$, ו-$f_n'\to g$ במידה שווה ב-$[a,b]$. צריך: $f_n\to f$ במידה שווה, ו-$f'=g$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: gcont
+        label: '$g$ רציפה: גבול במידה שווה של הפונקציות הרציפות $f_n''$ (שיעור 4.3).'
+      - id: define
+        label: '$g$ רציפה ולכן אינטגרבילית; נגדיר $f(x)=c+\int_{x_0}^x g(t)\,dt$.'
+      - id: ftc
+        label: 'לפי המשפט היסודי $f_n(x)=f_n(x_0)+\int_{x_0}^x f_n''(t)\,dt$, ולכן $f_n(x)-f(x)=\left(f_n(x_0)-c\right)+\int_{x_0}^x\left(f_n''-g\right)dt$.'
+      - id: estimate
+        label: '$|f_n(x)-f(x)|\le|f_n(x_0)-c|+(b-a)\sup_{[a,b]}|f_n''-g|$, וזה לא תלוי ב-$x$ ושואף ל-$0$: $f_n\to f$ במידה שווה.'
+      - id: derivative
+        label: '$g$ רציפה, ולכן לפי המשפט היסודי $f$ גזירה ו-$f''=g=\lim f_n''$.'
+    order: [gcont, define, ftc, estimate, derivative]
+    correctFeedback: >-
+      נכון. ההוכחה עוברת דרך האינטגרל: החלפת גבול ואינטגרל (התכנסות במידה שווה של הנגזרות) ואחריה המשפט היסודי.
+      הנקודה $x_0$ נותנת את הקבוע $c$.
+    wrongFeedback: >-
+      קודם מבטיחים ש-$g$ רציפה (כדי שיהיה לה אינטגרל, והוא יהיה גזיר), אחר כך מגדירים את המועמד $f$, כותבים את
+      ההפרש $f_n-f$ בעזרת המשפט היסודי, מעריכים אותו במידה שווה, ובסוף גוזרים.

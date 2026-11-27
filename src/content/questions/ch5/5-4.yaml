@@ -1,0 +1,292 @@
+# Lesson 5.4 — a continuous nowhere differentiable function (enrichment).
+# Objectives (src/course.ts):
+#   OBJ-5.4-1  build, with the M-test, a continuous function as a sum of sawtooth functions
+#   OBJ-5.4-2  prove that the function built is nowhere differentiable
+#   OBJ-5.4-3  explain why a uniform limit of differentiable functions need not be differentiable
+# The function used throughout: s(x) = distance from x to the nearest integer, T(x) = sum_{n>=0} s(2^n x)/2^n (Takagi).
+# Numbers: screens/tools/recompute-ch5.py (exact rational arithmetic for T).
+chapter: 5
+questions:
+  - id: Q-5.4-m-sum
+    type: numeric
+    objectives: [OBJ-5.4-1]
+    level: basic
+    prompt: >-
+      $s(x)$ הוא המרחק מ-$x$ למספר השלם הקרוב, ו-$T(x)=\sum_{n=0}^\infty\frac{s(2^nx)}{2^n}$. מבחן ה-M משתמש
+      ב-$M_n=\sup_x\frac{s(2^nx)}{2^n}$. חשבו את $\sum_{n=0}^\infty M_n$.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $0\le s\le\frac12$ והערך $\frac12$ מתקבל (בחצאים), ולכן $M_n=\frac{1}{2^{n+1}}$ ו-$\sum_{n\ge0}\frac{1}{2^{n+1}}=1$.
+      הטור מתכנס במידה שווה בכל הישר, ו-$0\le T\le1$.
+    wrongFeedback: >-
+      מהו הערך הגדול ביותר של $s$? חלקו אותו ב-$2^n$ וסכמו טור הנדסי מ-$n=0$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $\sum_{n\ge0}\frac1{2^n}=2$ מניח ש-$s$ מגיעה ל-$1$. אבל $s\le\frac12$: המרחק לשלם הקרוב לעולם אינו גדול מחצי.
+      - value: 0.5
+        feedback: >-
+          זה $M_0$ בלבד. השאלה על סכום כל ה-$M_n$.
+
+  - id: Q-5.4-T-third
+    type: numeric
+    objectives: [OBJ-5.4-1]
+    level: basic
+    prompt: >-
+      חשבו את $T\left(\frac13\right)$, כאשר $T(x)=\sum_{n=0}^\infty\frac{s(2^nx)}{2^n}$ ו-$s(x)$ המרחק מ-$x$ לשלם הקרוב. תשובה
+      מדויקת.
+    answer: 0.666666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $2^n\bmod 3$ הוא $1$ או $2$, ולכן $\frac{2^n}{3}$ רחוק $\frac13$ בדיוק מהשלם הקרוב: $s\left(\frac{2^n}{3}\right)=\frac13$
+      לכל $n$. לכן $T\left(\frac13\right)=\frac13\sum_{n\ge0}\frac1{2^n}=\frac23$.
+    wrongFeedback: >-
+      חשבו את $s\left(\frac13\right),s\left(\frac23\right),s\left(\frac43\right),s\left(\frac83\right)$: מה חוזר?
+    commonWrong:
+      - value: 0.333333333333
+        feedback: >-
+          זה האיבר הראשון ($n=0$) בלבד. כל האיברים $\frac{1/3}{2^n}$, וסכומם $\frac23$.
+
+  - id: Q-5.4-continuity
+    type: twotier
+    objectives: [OBJ-5.4-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      האם $T(x)=\sum_{n=0}^\infty\frac{s(2^nx)}{2^n}$ רציפה בכל הישר?
+    choices:
+      - text: כן
+        correct: true
+        feedback: >-
+          נכון. כל איבר רציף, ומבחן ה-M ($M_n=\frac{1}{2^{n+1}}$) נותן התכנסות במידה שווה.
+      - text: לא, כי יש לה פינות בכל מקום
+        feedback: >-
+          פינות פוגעות בגזירות, לא ברציפות. $|x|$ רציפה עם פינה; $T$ רציפה עם "פינות" צפופות.
+        misconception: MC-c5-continuous-somewhere-differentiable
+    reasons:
+      - text: 'הסכומים החלקיים רציפים ומתכנסים במידה שווה (מבחן ה-M), וגבול במידה שווה של רציפות הוא רציף'
+        correct: true
+        feedback: >-
+          בדיוק: שיעור 5.1 (מבחן ה-M) ושיעור 5.3 (רציפות הסכום).
+      - text: 'הטור מתכנס בכל נקודה, וכל איבר רציף'
+        feedback: >-
+          התכנסות נקודתית של רציפות לא מבטיחה רציפות ($\sum x^n(1-x)$ ב-$[0,1]$). צריך מידה שווה.
+        misconception: MC-c4-pointwise-keeps-continuity
+      - text: 'כל סכום חלקי גזיר כמעט בכל נקודה, ולכן גם $T$'
+        feedback: >-
+          גזירות אינה עוברת בגבול במידה שווה, ו-$T$ אכן אינה גזירה באף נקודה. הרציפות באה ממקום אחר: מבחן ה-M.
+        misconception: MC-c5-kinks-countable
+
+  - id: Q-5.4-sqrt
+    type: twotier
+    objectives: [OBJ-5.4-3]
+    level: basic
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: גבול במידה שווה של פונקציות גזירות בקטע $[-1,1]$ גזיר שם.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\sqrt{x^2+\frac1n}\to|x|$ במידה שווה (הסופרמום $\frac1{\sqrt n}$, בנקודה $0$), והגבול אינו גזיר ב-$0$. פונקציית
+          טקאגי מראה שהגבול יכול להיות לא גזיר **באף** נקודה.
+      - text: נכון
+        feedback: >-
+          המידה השווה שולטת בערכים בלבד. הנגזרות של $\sqrt{x^2+\frac1n}$ שואפות לפונקציית הסימן, והגבול $|x|$ אינו גזיר ב-$0$.
+        misconception: MC-c4-uniform-allows-derivative
+    reasons:
+      - text: 'המשפט על גזירה איבר-איבר דורש מידה שווה של הנגזרות, וב-$\sqrt{x^2+\frac1n}$ הנגזרות שואפות לגבול לא רציף'
+        correct: true
+        feedback: >-
+          בדיוק. גבול לא רציף של נגזרות רציפות מראה שההתכנסות שלהן אינה במידה שווה (שיעור 4.3).
+      - text: 'גבול במידה שווה של רציפות רציף, ובאותו אופן גזירות עוברת לגבול'
+        feedback: >-
+          ההוכחה של הרציפות (אפסילון שלישים) לא עובדת לנגזרות: מנות ההפרשים של $f_n$ ושל $f$ יכולות להיות רחוקות גם
+          כש-$f_n$ ו-$f$ קרובות.
+        misconception: MC-c4-uniform-allows-derivative
+      - text: 'לגבול תמיד יש נגזרת, אבל היא לא בהכרח הגבול של הנגזרות'
+        feedback: >-
+          $|x|$ אינה גזירה ב-$0$ בכלל. וטקאגי אינה גזירה באף נקודה.
+        misconception: MC-c5-continuous-somewhere-differentiable
+
+  - id: Q-5.4-tail
+    type: numeric
+    objectives: [OBJ-5.4-1, OBJ-5.4-3]
+    level: mid
+    prompt: >-
+      $T_N(x)=\sum_{n=0}^N\frac{s(2^nx)}{2^n}$ הם הסכומים החלקיים של $T$. לפי מבחן ה-M,
+      $\sup_x|T(x)-T_N(x)|\le\sum_{n>N}\frac{1}{2^{n+1}}$. חשבו את החסם הזה עבור $N=4$.
+    answer: 0.03125
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון: $\sum_{n\ge5}\frac{1}{2^{n+1}}=\frac{1}{2^5}=\frac{1}{32}$. כלומר הפונקציה המשוננת $T_4$ (שבריר הקווים) קרובה ל-$T$
+      עד $\frac1{32}$ בכל נקודה, ובכל זאת אין לזה שום השלכה על השיפועים.
+    wrongFeedback: >-
+      זה זנב של טור הנדסי: $\sum_{n\ge N+1}\frac{1}{2^{n+1}}=\frac{1}{2^{N+1}}$.
+    commonWrong:
+      - value: 0.0625
+        feedback: >-
+          $\frac{1}{16}=\frac{1}{2^{N}}$: התחלתם את הזנב ב-$n=4$, אבל $T_4$ כבר כולל את $n=4$.
+      - value: 0.015625
+        feedback: >-
+          $\frac1{64}$ הוא האיבר הראשון של הזנב ($n=5$) בלבד, לא כל הזנב.
+
+  - id: Q-5.4-dyadic-quotient
+    type: numeric
+    objectives: [OBJ-5.4-2]
+    level: mid
+    prompt: >-
+      חשבו את מנת ההפרשים $\frac{T\left(\frac14\right)-T(0)}{\frac14}$ על הקטע הדיאדי $\left[0,\frac14\right]$.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $T(0)=0$, ו-$T\left(\frac14\right)=s\left(\frac14\right)+\frac{s(1/2)}{2}+0+\dots=\frac14+\frac14=\frac12$ (מ-$n=2$
+      והלאה $2^n\cdot\frac14$ שלם). המנה $2=1+1$: סכום השיפועים של שני האיברים הראשונים על הקטע, כל אחד $\pm1$.
+    wrongFeedback: >-
+      חשבו את $T\left(\frac14\right)$: רק $n=0$ ו-$n=1$ תורמים, כי $2^n\cdot\frac14$ שלם ל-$n\ge2$.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $\frac12=T\left(\frac14\right)-T(0)$ הוא ההפרש. מחלקים באורך הקטע $\frac14$.
+      - value: 1
+        feedback: >-
+          זה השיפוע של האיבר $n=0$ בלבד. גם האיבר $n=1$, $\frac{s(2x)}{2}$, עולה בשיפוע $1$ על $\left[0,\frac14\right]$.
+
+  - id: Q-5.4-parity
+    type: mc
+    objectives: [OBJ-5.4-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      על הקטע הדיאדי $[u_m,v_m]=\left[\frac{k}{2^m},\frac{k+1}{2^m}\right]$ שמכיל את $x$, מנת ההפרשים של $T$ היא
+      $D_m=\sum_{n=0}^{m-1}\varepsilon_n$ עם $\varepsilon_n\in\{1,-1\}$. למה הסדרה $D_m$ אינה מתכנסת?
+    choices:
+      - text: '$D_{m+1}-D_m=\varepsilon_m=\pm1$, ולכן $|D_{m+1}-D_m|=1$ לכל $m$ והסדרה אינה סדרת קושי'
+        correct: true
+        feedback: >-
+          נכון. סדרה מתכנסת היא סדרת קושי, ובפרט ההפרש בין איברים סמוכים שואף לאפס. כאן הוא תמיד $1$.
+      - text: '$D_m\to\infty$, כי מוסיפים עוד ועוד איברים'
+        feedback: >-
+          הסימנים יכולים להתחלף, ואז $D_m$ חסומה: ב-$x=\frac13$ הסדרה היא $1,0,1,0,\dots$. היא לא שואפת לאינסוף, ובכל זאת
+          אינה מתכנסת.
+      - text: '$T$ אינה רציפה, ולכן מנות ההפרשים לא מתכנסות'
+        feedback: >-
+          $T$ רציפה (מבחן ה-M). הכשל הוא בגזירות בלבד.
+        misconception: MC-c5-continuous-somewhere-differentiable
+      - text: '$D_m$ מתכנסת לכל $x$ שאינו דיאדי, ולכן $T$ גזירה שם'
+        feedback: >-
+          לכל $x$, דיאדי או לא, $D_{m+1}-D_m=\pm1$. הנימוק לא מבחין בין נקודות.
+        misconception: MC-c5-kinks-countable
+
+  - id: Q-5.4-partial-sums
+    type: mc
+    objectives: [OBJ-5.4-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $T_N\to T$ במידה שווה. למה המשפט על גזירה איבר-איבר (שיעור 4.4) לא נותן ש-$T$ גזירה?
+    choices:
+      - text: 'בנקודה לא דיאדית $T_N''(x)=\sum_{n=0}^N\varepsilon_n$ עם $\varepsilon_n=\pm1$, וזה לא מתכנס: הנגזרות לא מתכנסות במידה שווה (ואפילו לא נקודתית)'
+        correct: true
+        feedback: >-
+          נכון. ההנחה החיונית של המשפט נכשלת לגמרי. (בנוסף, כל $T_N$ אינה גזירה בנקודות דיאדיות.)
+      - text: 'ההתכנסות $T_N\to T$ אינה במידה שווה'
+        feedback: >-
+          היא כן: $\sup|T-T_N|\le\frac{1}{2^{N+1}}$. ומידה שווה של $T_N$ עצמן לא מספיקה בכל מקרה.
+        misconception: MC-c4-uniform-allows-derivative
+      - text: 'המשפט כן נותן גזירות, אבל רק בנקודות שאינן דיאדיות'
+        feedback: >-
+          המשפט דורש שהנגזרות יתכנסו במידה שווה בקטע, ובשום קטע הן לא מתכנסות. $T$ אינה גזירה גם בנקודות לא דיאדיות.
+        misconception: MC-c5-kinks-countable
+      - text: 'כי $T$ אינה רציפה'
+        feedback: >-
+          $T$ רציפה, גבול במידה שווה של רציפות.
+        misconception: MC-c5-continuous-somewhere-differentiable
+
+  - id: Q-5.4-lemma
+    type: twotier
+    objectives: [OBJ-5.4-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f$ גזירה ב-$x$, ו-$u_m\le x\le v_m$ עם $u_m<v_m$ ו-$v_m-u_m\to0$. נכון או לא נכון:
+      $\frac{f(v_m)-f(u_m)}{v_m-u_m}\to f'(x)$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. זו הלמה שמעבירה את חוסר ההתכנסות של $D_m$ לחוסר גזירות של $T$.
+      - text: 'לא נכון: זה נכון רק כש-$x$ הוא אחד מהקצוות'
+        feedback: >-
+          כש-$x$ בפנים, המנה היא ממוצע משוקלל של שתי מנות חד-צדדיות, ושתיהן שואפות ל-$f'(x)$.
+    reasons:
+      - text: 'המנה היא $\lambda Q(u_m,x)+(1-\lambda)Q(x,v_m)$ עם $\lambda=\frac{x-u_m}{v_m-u_m}\in[0,1]$, ושתי המנות שואפות ל-$f''(x)$'
+        correct: true
+        feedback: >-
+          בדיוק. $|\lambda a+(1-\lambda)b-L|\le\max(|a-L|,|b-L|)$. (כש-$x=u_m$ או $x=v_m$ נשארת מנה אחת.)
+      - text: 'זו ההגדרה של הנגזרת'
+        feedback: >-
+          ההגדרה משתמשת במנה $\frac{f(x+h)-f(x)}{h}$ עם $x$ כקצה. כאן שני הקצוות זזים, וצריך את טיעון הממוצע המשוקלל.
+      - text: 'זה נכון לכל $f$ רציפה ב-$x$'
+        feedback: >-
+          רציפות לא מספיקה: ל-$|x|$ ב-$0$ עם $u_m=-\frac1m$, $v_m=\frac{2}{m}$ המנות $\frac13$, ועם $u_m=-\frac{2}{m}$, $v_m=\frac1m$ הן
+          $-\frac13$. בלי נגזרת אין גבול אחד.
+        misconception: MC-c5-continuous-somewhere-differentiable
+
+  - id: Q-5.4-somewhere
+    type: twotier
+    objectives: [OBJ-5.4-2]
+    level: exam
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: כל פונקציה רציפה בקטע $[0,1]$ גזירה לפחות בנקודה אחת.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. פונקציית טקאגי רציפה ואינה גזירה באף נקודה.
+      - text: נכון
+        feedback: >-
+          האינטואיציה של "גרף עם כמה פינות" מטעה: יש פונקציות רציפות שהגרף שלהן "פינה" בכל מקום.
+        misconception: MC-c5-continuous-somewhere-differentiable
+    reasons:
+      - text: 'ב-$T$, בכל $x$ מנות ההפרשים על הקטעים הדיאדיים סביב $x$ הן $D_m=\sum_{n<m}\pm1$, שמשתנות ב-$\pm1$ בכל צעד ולכן אינן מתכנסות'
+        correct: true
+        feedback: >-
+          בדיוק: ולפי הלמה, אילו $T'(x)$ הייתה קיימת, $D_m$ היו מתכנסות אליה.
+      - text: 'לפי משפט לגרנז'' יש נקודה $c$ שבה הנגזרת שווה לשיפוע המיתר'
+        feedback: >-
+          לגרנז' מניח שהפונקציה גזירה בפנים הקטע. בלי ההנחה הזאת אין נקודה כזו.
+        misconception: MC-c5-continuous-somewhere-differentiable
+      - text: 'פונקציה רציפה היא גבול במידה שווה של פונקציות גזירות, ולכן גזירה ברוב הנקודות'
+        feedback: >-
+          גבול במידה שווה לא מעביר גזירות: $T$ היא גבול במידה שווה של שברי קווים, ואינה גזירה באף נקודה.
+        misconception: MC-c5-kinks-countable
+
+  - id: Q-5.4-proof
+    type: rank
+    objectives: [OBJ-5.4-2]
+    level: exam
+    prompt: >-
+      הוכחה ש-$T(x)=\sum_{n=0}^\infty\frac{s(2^nx)}{2^n}$ אינה גזירה בנקודה $x$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: assume
+        label: 'נניח בשלילה ש-$T''(x)$ קיימת.'
+      - id: dyadic
+        label: 'לכל $m$ נבחר $k$ עם $u_m=\frac{k}{2^m}\le x<v_m=\frac{k+1}{2^m}$.'
+      - id: vanish
+        label: 'ל-$n\ge m$: $2^nu_m$ ו-$2^nv_m$ שלמים, ולכן האיבר ה-$n$ מתאפס בשני הקצוות.'
+      - id: slopes
+        label: 'ל-$n<m$: האיבר ה-$n$ לינארי על $[u_m,v_m]$ עם שיפוע $\varepsilon_n=\pm1$. לכן $D_m=\frac{T(v_m)-T(u_m)}{v_m-u_m}=\sum_{n=0}^{m-1}\varepsilon_n$.'
+      - id: noconv
+        label: '$|D_{m+1}-D_m|=1$ לכל $m$, ולכן $D_m$ אינה מתכנסת.'
+      - id: contra
+        label: 'אבל לפי הלמה (שני קצוות סביב $x$, אורך שואף לאפס) $D_m\to T''(x)$: סתירה.'
+    order: [assume, dyadic, vanish, slopes, noconv, contra]
+    correctFeedback: >-
+      נכון. שימו לב שהנקודה $x$ כלשהי: הטיעון לא מבחין בין נקודות דיאדיות לאחרות, ולכן $T$ אינה גזירה באף נקודה.
+    wrongFeedback: >-
+      מתחילים מההנחה בשלילה ומהקטעים הדיאדיים, מחשבים את מנות ההפרשים (האיברים הגבוהים נעלמים, הנמוכים תורמים $\pm1$),
+      ורק בסוף משתמשים בלמה כדי להגיע לסתירה.

@@ -1,0 +1,332 @@
+# Chapter 2 — review questions over the core lessons 2.1–2.5, easy to hard, some reaching back to chapter 1
+# (the Riemann integral). Never an objective of the enrichment lesson 2.6. Each names the lesson to go back to.
+# Keys recomputed in screens/tools/recompute-ch2.py.
+chapter: 2
+questions:
+  - id: Q-2-review-01
+    type: expr
+    objectives: [OBJ-2.2-1]
+    level: basic
+    prompt: 'חשבו $\int x\cos x\,dx$ (במשתנה x).'
+    answer: 'x*sin(x) + cos(x)'
+    answerTex: '$\int x\cos x\,dx=x\sin x+\cos x+C$'
+    variables: [x]
+    domain: [-3, 3]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $u=x$, $v'=\cos x$: $x\sin x-\int\sin x\,dx=x\sin x+\cos x+C$.
+    wrongFeedback: 'אינטגרציה בחלקים עם $u=x$, $v''=\cos x$.'
+    commonWrong:
+      - expr: 'x*sin(x)'
+        feedback: 'חסר $-\int\sin x\,dx=\cos x$. גזרו: $(x\sin x)''=\sin x+x\cos x$.'
+        misconception: MC-c2-parts-drop-integral
+      - expr: 'x*sin(x) - cos(x)'
+        feedback: '$-\int\sin x\,dx=-(-\cos x)=+\cos x$: טעות סימן.'
+        misconception: MC-c2-parts-sign
+    hints: ['חזרו לשיעור 2.2: נוסחת האינטגרציה בחלקים.']
+
+  - id: Q-2-review-02
+    type: numeric
+    objectives: [OBJ-2.1-2]
+    level: basic
+    prompt: >-
+      חשבו את $\int_0^1\frac{x}{1+x^2}\,dx$. תשובה מדויקת (למשל ln(2)/2).
+    answer: 0.34657359028
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{\ln2}{2}$. $u=1+x^2$, $du=2x\,dx$, והגבולות $1$ ו-$2$: $\frac12\int_1^2\frac{du}{u}=\frac{\ln2}{2}$.
+    wrongFeedback: 'הציבו $u=1+x^2$ ועדכנו את הגבולות.'
+    commonWrong:
+      - value: 0.69314718056
+        feedback: '$\ln2$ בלי החצי: $x\,dx=\frac{du}{2}$.'
+        misconception: MC-c2-subst-forget-factor
+      - value: 0.785398163397
+        feedback: >-
+          $\frac\pi4=\int_0^1\frac{dx}{1+x^2}$. כאן יש $x$ במונה, חצי הנגזרת של המכנה: לוגריתם, לא ארקטנגנס.
+        misconception: MC-c2-quadratic-always-atan
+    hints: ['חזרו לשיעור 2.1: כלל ההצבה לאינטגרל מסוים.']
+
+  - id: Q-2-review-03
+    type: mc
+    objectives: [OBJ-2.1-3, OBJ-2.2-1]
+    qualitative: true
+    level: basic
+    prompt: 'איזו שיטה מתאימה ל-$\int x^2e^{x^3}\,dx$?'
+    choices:
+      - text: 'הצבה $u=x^3$'
+        correct: true
+        feedback: >-
+          נכון. $du=3x^2\,dx$, והגורם $x^2$ נמצא: $\frac13\int e^u\,du=\frac{e^{x^3}}{3}+C$.
+      - text: 'אינטגרציה בחלקים עם $u=x^2$, $v''=e^{x^3}$'
+        feedback: >-
+          כדי להשתמש בבחירה הזו צריך את $v$, פונקציה קדומה של $e^{x^3}$, ולה אין נוסחה אלמנטרית. כאן הגורם $x^2$
+          הוא בדיוק הנגזרת הפנימית.
+        misconception: MC-c2-parts-choice-indifferent
+      - text: 'הצבה $u=x^2$'
+        feedback: >-
+          $du=2x\,dx$, ונשאר $x\,e^{u^{3/2}}$: הנגזרת של $x^2$ אינה מופיעה כגורם.
+        misconception: MC-c2-subst-no-du
+    hints: ['חזרו לשיעור 2.1: בחירת הצבה.']
+
+  - id: Q-2-review-04
+    type: numeric
+    objectives: [OBJ-2.2-1]
+    level: basic
+    prompt: >-
+      חשבו את $\int_0^{\pi}x\sin x\,dx$. תשובה מדויקת (למשל pi).
+    answer: 3.14159265359
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\pi$. $\big[-x\cos x\big]_0^\pi+\int_0^\pi\cos x\,dx=\pi+0$.
+    wrongFeedback: 'אינטגרציה בחלקים עם $u=x$, $v''=\sin x$, $v=-\cos x$.'
+    commonWrong:
+      - value: -3.14159265359
+        feedback: >-
+          $v=-\cos x$, ולכן $uv=-x\cos x$, וב-$\pi$ זה $-\pi\cos\pi=\pi$. איבדתם מינוס.
+        misconception: MC-c2-parts-sign
+    hints: ['חזרו לשיעור 2.2.']
+
+  - id: Q-2-review-05
+    type: numeric
+    objectives: [OBJ-1.2-3, OBJ-2.3-2]
+    level: mid
+    prompt: >-
+      חשבו את $\lim_{n\to\infty}\sum_{k=1}^n\frac{n}{n^2+k^2}$. תשובה מדויקת (למשל pi/4).
+    answer: 0.785398163397
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac\pi4$. $\frac{n}{n^2+k^2}=\frac1n\cdot\frac{1}{1+(k/n)^2}$: סכום רימן של $\frac{1}{1+x^2}$ על
+      $[0,1]$ בחלוקה לחלקים שווים, ולכן הגבול $\int_0^1\frac{dx}{1+x^2}=\arctan1$.
+    wrongFeedback: 'הוציאו $\frac1n$ וזהו סכום רימן של פונקציה רציפה על $[0,1]$.'
+    commonWrong:
+      - value: 0.69314718056
+        feedback: >-
+          $\ln2=\big[\ln(1+x^2)\big]_0^1$: לוגריתם של המכנה, אבל המונה $1$ אינו נגזרתו.
+        misconception: MC-c2-numerator-not-derivative
+    hints: ['חזרו לשיעור 1.2 (גבולות של סכומים בעזרת אינטגרל) ולשיעור 2.3 (ארקטנגנס).']
+
+  - id: Q-2-review-06
+    type: expr
+    objectives: [OBJ-1.5-3, OBJ-2.1-1]
+    level: mid
+    prompt: >-
+      $F(x)=\int_0^{x^2}e^{-t^2}\,dt$. חשבו את $F'(x)$ (במשתנה x).
+    answer: '2*x*exp(-x^4)'
+    answerTex: '$F''(x)=2x\,e^{-x^4}$'
+    variables: [x]
+    domain: [-1.5, 1.5]
+    correctFeedback: >-
+      נכון. $G(u)=\int_0^ue^{-t^2}dt$ היא פונקציה קדומה של $e^{-u^2}$ (המשפט היסודי), ו-$F=G\circ\varphi$ עם
+      $\varphi(x)=x^2$. כלל השרשרת: $F'(x)=e^{-x^4}\cdot2x$. אין צורך בנוסחה ל-$G$, ואין כזו.
+    wrongFeedback: 'כתבו $F(x)=G(x^2)$, כאשר $G''(u)=e^{-u^2}$, וגזרו בכלל השרשרת.'
+    commonWrong:
+      - expr: 'exp(-x^4)'
+        feedback: 'חסרה הנגזרת הפנימית $(x^2)''=2x$ מכלל השרשרת.'
+        misconception: MC-c1-var-limit-chain
+      - expr: 'exp(-x^2)'
+        feedback: >-
+          הצבתם את $x$ במקום $x^2$, וגם הנגזרת הפנימית $2x$ חסרה. המשפט היסודי נותן $G'(u)=e^{-u^2}$, וכאן
+          $F'(x)=G'(x^2)\cdot2x$.
+        misconception: MC-c1-var-limit-chain
+    hints: ['חזרו לשיעור 1.5: גזירת אינטגרל עם גבול משתנה.']
+
+  - id: Q-2-review-07
+    type: numeric
+    objectives: [OBJ-2.4-1]
+    level: mid
+    prompt: >-
+      חשבו את $\int_0^{\pi/2}\sin^2x\cos^3x\,dx$. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.133333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{2}{15}$. החזקה של הקוסינוס אי-זוגית: $\cos^3x=(1-\sin^2x)\cos x$, ועם $u=\sin x$:
+      $\int_0^1u^2(1-u^2)\,du=\frac13-\frac15$.
+    wrongFeedback: 'הפרידו קוסינוס אחד והציבו $u=\sin x$.'
+    commonWrong:
+      - value: 0.523598775598
+        feedback: >-
+          $\frac\pi6=\int_0^{\pi/2}\sin^2x\,dx\cdot\int_0^{\pi/2}\cos^3x\,dx=\frac\pi4\cdot\frac23$: האינטגרל אינו כפלי.
+        misconception: MC-c1-integral-multiplicative
+    hints: ['חזרו לשיעור 2.4: מכפלות של חזקות של סינוס וקוסינוס.']
+
+  - id: Q-2-review-08
+    type: expr
+    objectives: [OBJ-2.3-1, OBJ-2.3-2]
+    level: mid
+    prompt: 'חשבו $\int\frac{dx}{x(x+1)}$ בקרן $x>0$ (במשתנה x).'
+    answer: 'log(x) - log(x+1)'
+    answerTex: '$\int\frac{dx}{x(x+1)}=\ln\frac{x}{x+1}+C$'
+    variables: [x]
+    domain: [0.5, 3]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $\frac{1}{x(x+1)}=\frac1x-\frac{1}{x+1}$ (כיסוי: $A=1$, $B=-1$).
+    wrongFeedback: 'פרקו: $\frac{1}{x(x+1)}=\frac Ax+\frac{B}{x+1}$.'
+    commonWrong:
+      - expr: 'log(x^2+x)'
+        feedback: >-
+          $\left(\ln(x^2+x)\right)'=\frac{2x+1}{x(x+1)}$: המונה $1$ אינו נגזרת המכנה.
+        misconception: MC-c2-numerator-not-derivative
+      - expr: 'log(x)*log(x+1)'
+        feedback: >-
+          פונקציה קדומה של מכפלה אינה מכפלת הפונקציות הקדומות. פרקו לסכום.
+        misconception: MC-c1-integral-multiplicative
+    hints: ['חזרו לשיעור 2.3.']
+
+  - id: Q-2-review-09
+    type: twotier
+    objectives: [OBJ-1.5-1, OBJ-2.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: לפונקציה $e^{-x^2}$ יש פונקציה קדומה בכל הישר.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $F(x)=\int_0^xe^{-t^2}dt$ גזירה ו-$F'=e^{-x^2}$, כי $e^{-x^2}$ רציפה.
+      - text: לא נכון
+        feedback: >-
+          אין לה **נוסחה** אלמנטרית, אבל פונקציה קדומה יש: $\int_0^xe^{-t^2}dt$, לפי המשפט היסודי.
+        misconception: MC-c2-elementary-antiderivative-exists
+    reasons:
+      - text: 'היא רציפה, והפונקציה הצוברת של פונקציה רציפה היא פונקציה קדומה שלה'
+        correct: true
+        feedback: >-
+          בדיוק: המשפט היסודי (שיעור 1.5). הפונקציה הזו חשובה מספיק כדי שיהיה לה שם (פונקציית השגיאה), דווקא
+          מפני שאין לה נוסחה.
+      - text: '$-\frac{e^{-x^2}}{2x}$ היא פונקציה קדומה'
+        feedback: >-
+          גזרו: $\left(-\frac{e^{-x^2}}{2x}\right)'=e^{-x^2}+\frac{e^{-x^2}}{2x^2}$. חלוקה בנגזרת הפנימית עובדת רק
+          כשהיא קבועה, וגם $x=0$ מחוץ לתחום.
+        misconception: MC-c2-divide-by-inner-derivative
+      - text: 'יש לה פונקציה קדומה רק בקטעים חסומים'
+        feedback: >-
+          $F(x)=\int_0^xe^{-t^2}dt$ מוגדרת וגזירה בכל $x$: לכל $x$ האינטגרל הוא על קטע חסום, ובכל נקודה המשפט
+          היסודי חל. "בכל הישר" אינו דורש אינטגרל מוכלל.
+        misconception: MC-c2-accumulation-always-antiderivative
+    hints: ['חזרו לשיעור 1.5 ולשיעור 2.1: קיום פונקציה קדומה לעומת נוסחה.']
+
+  - id: Q-2-review-10
+    type: numeric
+    objectives: [OBJ-2.5-1, OBJ-2.3-2]
+    level: mid
+    prompt: >-
+      חשבו את השטח של התחום הכלוא בין $y=\frac{1}{1+x^2}$ ל-$y=\frac{x^2}{2}$. תשובה מדויקת (למשל pi/2 - 1/3).
+    answer: 1.237462993461
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac\pi2-\frac13$. נקודות החיתוך: $\frac{1}{1+x^2}=\frac{x^2}{2}$ נותן $x^4+x^2-2=0$, כלומר $x=\pm1$.
+      $\int_{-1}^1\left(\frac{1}{1+x^2}-\frac{x^2}{2}\right)dx=\frac\pi2-\frac13$.
+    wrongFeedback: 'מצאו את נקודות החיתוך (משוואה ריבועית ב-$x^2$), ובין לבין $\frac{1}{1+x^2}$ למעלה.'
+    commonWrong:
+      - value: -0.333333333333
+        feedback: >-
+          $\big[\ln(1+x^2)\big]_{-1}^{1}=0$, ולכן קיבלתם $-\frac13$: אבל $\int\frac{dx}{1+x^2}=\arctan x$. ושטח אינו
+          שלילי.
+        misconception: MC-c2-numerator-not-derivative
+      - value: 0.618731496731
+        feedback: >-
+          זה החצי: $\int_0^1$. התחום סימטרי, והוא משתרע מ-$-1$ עד $1$.
+    hints: ['חזרו לשיעור 2.5 (שטח בין גרפים) ולשיעור 2.3.']
+
+  - id: Q-2-review-11
+    type: numeric
+    objectives: [OBJ-2.5-2, OBJ-2.4-3]
+    level: mid
+    prompt: >-
+      חשבו את אורך הגרף של $y=\frac{x^2}{2}$ בקטע $[0,1]$. תשובה מדויקת (למשל (sqrt(2)+ln(1+sqrt(2)))/2).
+    answer: 1.147793574696
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{\sqrt2+\ln\left(1+\sqrt2\right)}{2}$. $\int_0^1\sqrt{1+x^2}\,dx$ בהצבה $x=\sinh t$, כאשר
+      $\sinh t=\frac{e^t-e^{-t}}{2}$ ו-$\cosh t=\frac{e^t+e^{-t}}{2}$ (שיעור 2.4): $dx=\cosh t\,dt$,
+      $\sqrt{1+\sinh^2t}=\cosh t$, ו-$\int\cosh^2t\,dt=\frac t2+\frac{\sinh t\cosh t}{2}$. הגבול העליון: $\sinh t=1$
+      כש-$t=\ln\left(1+\sqrt2\right)$, ושם $\cosh t=\sqrt2$.
+    wrongFeedback: >-
+      האורך $\int_0^1\sqrt{1+x^2}\,dx$; הציבו $x=\sinh t$, כאשר $\sinh t=\frac{e^t-e^{-t}}{2}$,
+      $\cosh t=\frac{e^t+e^{-t}}{2}$ ו-$\cosh^2t-\sinh^2t=1$.
+    commonWrong:
+      - value: 1.333333333333
+        feedback: '$\frac43=\int_0^1\left(1+x^2\right)dx$: חסר השורש.'
+        misconception: MC-c2-arclength-formula
+    hints: ['חזרו לשיעור 2.5 (נוסחת האורך) ולשיעור 2.4 (שורש של ביטוי ריבועי).']
+
+  - id: Q-2-review-12
+    type: numeric
+    objectives: [OBJ-2.4-2]
+    level: exam
+    prompt: >-
+      חשבו את $\int_0^{\pi/2}\frac{dx}{1+\sin x}$.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $1$. $t=\tan\frac x2$ מעביר את $\left[0,\frac\pi2\right]$ ל-$[0,1]$ (ההצבה מוגדרת בכל הקטע),
+      $1+\sin x=\frac{(1+t)^2}{1+t^2}$, ולכן $\int_0^1\frac{2\,dt}{(1+t)^2}=\Big[-\frac{2}{1+t}\Big]_0^1=-1+2$.
+    wrongFeedback: 'הציבו $t=\tan\frac x2$: $1+t^2+2t=(1+t)^2$.'
+    commonWrong:
+      - value: 0.5
+        feedback: '$dx=\frac{2\,dt}{1+t^2}$: חסר הגורם $2$.'
+        misconception: MC-c2-weierstrass-dx
+    hints: ['חזרו לשיעור 2.4: הצבת טנגנס חצי הזווית.']
+
+  - id: Q-2-review-13
+    type: twotier
+    objectives: [OBJ-2.2-3, OBJ-1.4-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $f^{(n+1)}$ רציפה בקטע $[a,x]$. נכון או לא נכון: מהצורה האינטגרלית של השארית נובעת צורת לגרנז', כלומר
+      יש $c\in[a,x]$ עם $f(x)-T_n(x)=\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$.
+
+      (אפשר להשתמש בגרסה עם משקל של משפט הערך הממוצע האינטגרלי: אם $h$ רציפה ב-$[a,b]$ ו-$g\ge0$ אינטגרבילית
+      שם, יש $c\in[a,b]$ עם $\int_a^bh\,g=h(c)\int_a^bg$.)
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. המשקל $(x-t)^n$ אינו משנה סימן ב-$[a,x]$, וזה מאפשר משפט ערך ממוצע אינטגרלי עם משקל.
+      - text: לא נכון
+        feedback: >-
+          זה נכון, והמפתח הוא שהמשקל $(x-t)^n\ge0$. סמנו ב-$m,M$ את המינימום והמקסימום של $f^{(n+1)}$ ב-$[a,x]$,
+          כפלו את $m\le f^{(n+1)}(t)\le M$ במשקל ובצעו אינטגרציה.
+        misconception: MC-c2-integral-remainder-form
+    reasons:
+      - text: 'אם $m\le f^{(n+1)}\le M$, אז $m\int_a^x(x-t)^ndt\le\int_a^xf^{(n+1)}(t)(x-t)^ndt\le M\int_a^x(x-t)^ndt$, ומשפט ערך הביניים נותן $c$'
+        correct: true
+        feedback: >-
+          בדיוק. $\int_a^x(x-t)^n\,dt=\frac{(x-a)^{n+1}}{n+1}$, ולכן המנה של השארית ב-$\frac{(x-a)^{n+1}}{(n+1)!}$ בין
+          $m$ ל-$M$, ו-$f^{(n+1)}$ הרציפה מקבלת אותה בנקודה $c$ (משפט ערך הביניים, כמו בהוכחת משפט הערך הממוצע
+          האינטגרלי בשיעור 1.4).
+      - text: '$\int_a^xf^{(n+1)}(t)(x-t)^ndt=\int_a^xf^{(n+1)}\cdot\int_a^x(x-t)^ndt$'
+        feedback: >-
+          האינטגרל אינו כפלי. מה שנכון הוא אי-שוויון בעזרת החסמים $m,M$, ואחריו ערך ביניים.
+        misconception: MC-c1-integral-multiplicative
+      - text: 'משפט הערך הממוצע נותן $c$ עם $\int_a^xf^{(n+1)}(t)(x-t)^ndt=f^{(n+1)}(c)(x-c)^n(x-a)$'
+        feedback: >-
+          זו הפעלה של משפט הערך הממוצע על כל המכפלה, והיא נותנת צורה אחרת של השארית (צורת קושי), לא את צורת לגרנז'.
+          לצורת לגרנז' מוציאים רק את $f^{(n+1)}$ ומשאירים את המשקל באינטגרל.
+        misconception: MC-c2-integral-remainder-form
+    hints: ['חזרו לשיעור 2.2 (השארית האינטגרלית) ולשיעור 1.4 (משפט הערך הממוצע האינטגרלי).']
+
+  - id: Q-2-review-14
+    type: numeric
+    objectives: [OBJ-2.5-3, OBJ-2.2-1]
+    level: exam
+    prompt: >-
+      מסובבים סביב ציר ה-$x$ את התחום שמתחת ל-$y=\ln x$, $1\le x\le e$. חשבו את הנפח. תשובה מדויקת (למשל pi(e-2)).
+    answer: 2.256548915494
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\pi(e-2)$. $\pi\int_1^e\ln^2x\,dx$; אינטגרציה בחלקים פעמיים: $\int\ln^2x\,dx=x\ln^2x-2x\ln x+2x$,
+      ובין $1$ ל-$e$: $(e-2e+2e)-2=e-2$.
+    wrongFeedback: 'הנפח $\pi\int_1^e\ln^2x\,dx$. בצעו אינטגרציה בחלקים עם $u=\ln^2x$, $v''=1$.'
+    commonWrong:
+      - value: 3.14159265359
+        feedback: '$\pi=\pi\int_1^e\ln x\,dx$: הרדיוס לא הועלה בריבוע.'
+        misconception: MC-c2-disc-radius-not-squared
+      - value: 8.539734222674
+        feedback: >-
+          $\pi e=\pi\big[x\ln^2x\big]_1^e$: נשאר $-\int2\ln x\,dx$ מהאינטגרציה בחלקים.
+        misconception: MC-c2-parts-drop-integral
+    hints: ['חזרו לשיעור 2.5 (נפח) ולשיעור 2.2 (בחלקים).']

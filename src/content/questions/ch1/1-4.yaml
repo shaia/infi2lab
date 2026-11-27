@@ -1,0 +1,360 @@
+# Lesson 1.4 — properties of the integral.
+# Objectives (src/course.ts):
+#   OBJ-1.4-1  linearity, monotonicity and additivity over intervals
+#   OBJ-1.4-2  φ∘f (φ continuous), |f| and products are integrable; |∫f| ≤ ∫|f|
+#   OBJ-1.4-3  the integral mean value theorem; estimating sums by integrals
+# No Newton–Leibniz yet (lesson 1.5): values come from lessons 1.1–1.2 (∫₀ᵇ x = b²/2, ∫₀ᵇ x² = b³/3) or are given.
+# Keys recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1.4-additivity
+    type: numeric
+    objectives: [OBJ-1.4-1]
+    level: basic
+    prompt: >-
+      $f$ אינטגרבילית ב-$[0,3]$, ונתון $\int_0^1 f=2$ ו-$\int_0^3 f=5$. חשבו את $\int_1^3\left(2f(x)+1\right)dx$.
+    answer: 8
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי אדיטיביות $\int_1^3 f=\int_0^3 f-\int_0^1 f=3$, ולפי לינאריות
+      $\int_1^3(2f+1)=2\cdot3+\int_1^3 1\,dx=6+2=8$.
+    wrongFeedback: >-
+      קודם $\int_1^3 f$ מאדיטיביות, אחר כך לינאריות. שימו לב לאינטגרל של הקבוע $1$ על קטע באורך $2$.
+    commonWrong:
+      - value: 7
+        feedback: >-
+          $\int_1^3 1\,dx$ הוא אורך הקטע, $2$, ולא $1$: האינטגרל של קבוע $c$ על $[a,b]$ הוא $c(b-a)$.
+      - value: 12
+        feedback: >-
+          לקחתם $\int_1^3 f=5$, כלומר את האינטגרל על כל $[0,3]$: $2\cdot5+2=12$. צריך להחסיר את החלק $[0,1]$.
+
+  - id: Q-1.4-sign-converse
+    type: twotier
+    objectives: [OBJ-1.4-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f$ אינטגרבילית ב-$[a,b]$ ו-$\int_a^b f\ge0$. נכון או לא נכון: $f(x)\ge0$ לכל $x\in[a,b]$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. האינטגרל הוא "סכום" של ערכים, וערכים שליליים יכולים להתקזז עם חיוביים.
+      - text: נכון
+        feedback: >-
+          מונוטוניות אומרת: $f\ge0$ גורר $\int f\ge0$. ההפך לא נכון.
+        misconception: MC-c1-integral-sign-pointwise
+    reasons:
+      - text: '$f(x)=x$ על $[-1,2]$: $\int_{-1}^2 x\,dx=\frac32\ge0$, ו-$f<0$ ב-$[-1,0)$'
+        correct: true
+        feedback: >-
+          בדיוק. $\int_{-1}^0 x\,dx=-\frac12$ ו-$\int_0^2 x\,dx=2$ (שיעורים 1.1–1.2), והסכום חיובי.
+      - text: 'מונוטוניות האינטגרל: אם $f$ הייתה שלילית בנקודה, האינטגרל היה שלילי'
+        feedback: >-
+          מונוטוניות משווה שתי פונקציות בכל נקודה ומסיקה על האינטגרלים, לא להפך. ערך שלילי בנקודה, או אפילו בקטע, לא
+          מכריע את סימן האינטגרל.
+        misconception: MC-c1-integral-sign-pointwise
+
+  - id: Q-1.4-abs-value
+    type: numeric
+    objectives: [OBJ-1.4-2]
+    level: basic
+    prompt: >-
+      חשבו את $\int_{-1}^{2}|x|\,dx$, בעזרת אדיטיביות והערכים $\int_0^b x\,dx=\frac{b^2}{2}$ (שיעור 1.2). תשובה
+      מדויקת.
+    answer: 2.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac52$. $\int_{-1}^0|x|\,dx=\int_{-1}^0(-x)\,dx=\frac12$ ו-$\int_0^2 x\,dx=2$. לעומת זאת
+      $\left|\int_{-1}^2 x\,dx\right|=\left|2-\frac12\right|=\frac32$, קטן יותר, כפי שאי-השוויון $\left|\int f\right|\le\int|f|$ אומר.
+    wrongFeedback: >-
+      פצלו ב-$0$: ב-$[-1,0]$ $|x|=-x$, וב-$[0,2]$ $|x|=x$.
+    commonWrong:
+      - value: 1.5
+        feedback: >-
+          זה $\left|\int_{-1}^2 x\,dx\right|$: הערך המוחלט מחוץ לאינטגרל. בפנים אין ביטול בין החלק השלילי לחיובי.
+        misconception: MC-c1-abs-out-of-integral
+
+  - id: Q-1.4-product
+    type: numeric
+    objectives: [OBJ-1.4-2]
+    level: basic
+    prompt: >-
+      $f(x)=g(x)=x$ על $[0,1]$, כך ש-$\int_0^1 f=\int_0^1 g=\frac12$. חשבו את $\int_0^1 f(x)g(x)\,dx$. תשובה מדויקת.
+    answer: 0.333333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac13$: $fg=x^2$, ו-$\int_0^1x^2\,dx=\frac13$ (שיעור 1.1). מכפלת האינטגרלים $\frac14$ שונה: האינטגרל לא
+      כפלי.
+    wrongFeedback: >-
+      חשבו את המכפלה $f(x)g(x)$ ואז את האינטגרל שלה.
+    commonWrong:
+      - value: 0.25
+        feedback: >-
+          $\frac14=\int_0^1 f\cdot\int_0^1 g$. האינטגרל של מכפלה אינו מכפלת האינטגרלים; המשפט אומר רק שהמכפלה
+          אינטגרבילית.
+        misconception: MC-c1-integral-multiplicative
+
+  - id: Q-1.4-mvt-point
+    type: numeric
+    objectives: [OBJ-1.4-3]
+    level: basic
+    prompt: >-
+      לפי משפט הערך הממוצע האינטגרלי יש $c\in[0,3]$ עם $\int_0^3 x^2\,dx=3c^2$. נתון $\int_0^3x^2\,dx=9$ (שיעור 1.2).
+      מצאו את $c$. תשובה מדויקת.
+    answer: 1.73205080756888
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $c=\sqrt3$: הערך הממוצע של $x^2$ בקטע הוא $\frac93=3$, ו-$c^2=3$ עם $c\in[0,3]$.
+    wrongFeedback: >-
+      פתרו $3c^2=9$ בקטע $[0,3]$.
+    commonWrong:
+      - value: 1.5
+        feedback: >-
+          $\frac32$ הוא אמצע הקטע, ו-$f(\frac32)=\frac94\ne3$. המשפט לא אומר איפה $c$; מוצאים אותו מהמשוואה.
+        misconception: MC-c1-mvt-midpoint
+      - value: 3
+        feedback: >-
+          $3$ הוא הערך הממוצע $f(c)$, לא הנקודה $c$.
+
+  - id: Q-1.4-zero-integral
+    type: twotier
+    objectives: [OBJ-1.4-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f\ge0$ אינטגרבילית ב-$[a,b]$ ו-$\int_a^b f=0$. נכון או לא נכון: $f(x)=0$ לכל $x\in[a,b]$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. שינוי ערך במספר סופי של נקודות לא משנה את האינטגרל (שיעור 1.3).
+      - text: נכון
+        feedback: >-
+          זה נכון רק כשמוסיפים הנחה. בלעדיה, פונקציה ששווה $1$ בנקודה אחת ו-$0$ בשאר הקטע היא דוגמה נגדית.
+        misconception: MC-c1-integral-sign-pointwise
+    reasons:
+      - text: '$f(a)=1$ ו-$f(x)=0$ לכל $x\ne a$: $f\ge0$ ו-$\int_a^b f=0$'
+        correct: true
+        feedback: >-
+          בדיוק. אם $f$ גם **רציפה**, הטענה נכונה: מ-$f(x_0)>0$ נובע $f>\frac{f(x_0)}2$ בקטע קטן סביב $x_0$, והאינטגרל
+          חיובי.
+      - text: 'אם $f(x_0)>0$, אז $f$ חיובית בסביבה של $x_0$, ולכן $\int_a^b f>0$'
+        feedback: >-
+          "חיובית בסביבה" נובעת מרציפות ב-$x_0$, ואין כאן הנחה כזו. בלי רציפות ערך חיובי בנקודה אחת לא תורם כלום
+          לאינטגרל.
+        misconception: MC-c1-integral-sign-pointwise
+
+  - id: Q-1.4-abs-converse
+    type: twotier
+    objectives: [OBJ-1.4-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f$ חסומה על $[0,1]$ ו-$|f|$ אינטגרבילית שם. נכון או לא נכון: $f$ אינטגרבילית ב-$[0,1]$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. המשפט עובד בכיוון אחד: $f$ אינטגרבילית גוררת $|f|$ אינטגרבילית.
+      - text: נכון
+        feedback: >-
+          הערך המוחלט "מוחק" את הסימן, ובסימן יכול להסתתר כל חוסר הסדר.
+        misconception: MC-c1-abs-integrable-implies
+    reasons:
+      - text: '$f=1$ ברציונליים ו-$f=-1$ באי-רציונליים: $|f|\equiv1$, ובכל קטע $M_k-m_k=2$, כך ש-$U(f,P)-L(f,P)=2$ לכל $P$'
+        correct: true
+        feedback: >-
+          בדיוק. זה גרסה של פונקציית דיריכלה: $f=2D-1$.
+      - text: '$f=\frac{|f|+f}{2}-\frac{|f|-f}{2}$, וכל אחד מהחלקים אינטגרבילי'
+        feedback: >-
+          הזהות נכונה, אבל $\frac{|f|+f}{2}=\max(f,0)$ אינטגרבילית רק אם $f$ אינטגרבילית: זה מעגלי. בדוגמה עם $\pm1$
+          החלק $\max(f,0)$ הוא פונקציית דיריכלה.
+        misconception: MC-c1-abs-integrable-implies
+      - text: '$f=\varphi\circ|f|$ עבור פונקציה רציפה $\varphi$'
+        feedback: >-
+          אי אפשר לשחזר את $f$ מ-$|f|$ בעזרת פונקציה של $|f|$: הסימן אבד. ב-$\pm1$ הערך $|f|=1$ מתאים גם ל-$f=1$ וגם
+          ל-$f=-1$.
+        misconception: MC-c1-abs-integrable-implies
+
+  - id: Q-1.4-mvt-continuity
+    type: twotier
+    objectives: [OBJ-1.4-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: לכל פונקציה $f$ אינטגרבילית ב-$[a,b]$ יש $c\in[a,b]$ עם $\int_a^b f=f(c)(b-a)$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון: המשפט מניח רציפות.
+      - text: נכון
+        feedback: >-
+          הממוצע אכן בין $m$ ל-$M$, אבל כדי שהפונקציה **תקבל** אותו צריך את משפט ערך הביניים, כלומר רציפות.
+        misconception: MC-c1-mvt-without-continuity
+    reasons:
+      - text: '$f=0$ ב-$[0,1)$ ו-$f=1$ ב-$[1,2]$: $\int_0^2 f=1$, הממוצע $\frac12$, ו-$f$ לא מקבלת את הערך $\frac12$'
+        correct: true
+        feedback: >-
+          בדיוק. בלי רציפות נשאר רק $m(b-a)\le\int_a^b f\le M(b-a)$.
+      - text: '$m\le\frac1{b-a}\int_a^b f\le M$, ולכן יש $c$ שבו $f$ שווה לממוצע'
+        feedback: >-
+          המעבר "בין $m$ ל-$M$, ולכן מתקבל" הוא משפט ערך הביניים, שדורש רציפות. לפונקציית מדרגה יש פער בטווח.
+        misconception: MC-c1-mvt-without-continuity
+      - text: 'בוחרים $c=\frac{a+b}{2}$'
+        feedback: >-
+          גם לפונקציה רציפה $c$ אינו בהכרח האמצע: ל-$x^2$ על $[0,3]$ $c=\sqrt3$.
+        misconception: MC-c1-mvt-midpoint
+
+  - id: Q-1.4-sum-direction
+    type: mc
+    objectives: [OBJ-1.4-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f$ חיובית ויורדת ב-$[1,\infty)$, ו-$n\ge2$. איזה אי-שוויון נכון תמיד?
+    choices:
+      - text: '$\sum_{k=2}^{n}f(k)\le\int_1^n f\le\sum_{k=1}^{n-1}f(k)$'
+        correct: true
+        feedback: >-
+          נכון. ב-$[k,k+1]$: $f(k+1)\le f(x)\le f(k)$; לפי מונוטוניות $f(k+1)\le\int_k^{k+1}f\le f(k)$, וסוכמים לפי
+          אדיטיביות מ-$k=1$ עד $n-1$.
+      - text: '$\sum_{k=1}^{n-1}f(k)\le\int_1^n f\le\sum_{k=2}^{n}f(k)$'
+        feedback: >-
+          הכיוון הפוך. לפונקציה יורדת המלבן על $[k,k+1]$ בגובה $f(k)$ (הקצה השמאלי) נמצא **מעל** הגרף.
+        misconception: MC-c1-sum-integral-direction
+      - text: '$\int_1^n f\le\sum_{k=2}^{n}f(k)$'
+        feedback: >-
+          $\sum_{k=2}^n f(k)$ הוא סכום המלבנים בגובה הקצה הימני, שנמצאים **מתחת** לגרף של פונקציה יורדת.
+        misconception: MC-c1-sum-integral-direction
+      - text: '$\int_1^n f=\sum_{k=1}^{n}f(k)$'
+        feedback: >-
+          שוויון אין כאן: ל-$f(x)=\frac1{x^2}$ ו-$n=2$ הסכום $1+\frac14$, והאינטגרל קטן מ-$f(1)=1$.
+
+  - id: Q-1.4-linearity-proof
+    type: rank
+    objectives: [OBJ-1.4-1]
+    level: mid
+    prompt: >-
+      הוכחה שאם $f,g$ אינטגרביליות ב-$[a,b]$, אז $f+g$ אינטגרבילית ו-$\int_a^b(f+g)=\int_a^b f+\int_a^b g$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: local
+        label: 'בכל קטע: $\inf(f+g)\ge\inf f+\inf g$ ו-$\sup(f+g)\le\sup f+\sup g$.'
+      - id: chain
+        label: 'לכן לכל חלוקה $P$: $L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P)$.'
+      - id: choose
+        label: 'יהי $\varepsilon>0$. בוחרים $P_1,P_2$ עם פער קטן מ-$\frac\varepsilon2$ ל-$f$ ול-$g$, ו-$P=P_1\cup P_2$ (עידון לא מגדיל פער).'
+      - id: integrable
+        label: 'אז $U(f+g,P)-L(f+g,P)<\varepsilon$, ולפי תנאי רימן $f+g$ אינטגרבילית.'
+      - id: equal
+        label: 'גם $\int(f+g)$ וגם $\int f+\int g$ נמצאים בקטע $[L(f,P)+L(g,P),\,U(f,P)+U(g,P)]$, שאורכו קטן מ-$\varepsilon$; אפסילון כלשהו, ולכן הם שווים.'
+    order: [local, chain, choose, integrable, equal]
+    correctFeedback: >-
+      נכון. אי-השוויון בכל קטע הוא הלב: הסופרמום של סכום קטן או שווה לסכום הסופרמומים, כי שני המחוברים לא חייבים
+      להגיע לשיא באותה נקודה.
+    wrongFeedback: >-
+      התחילו מקטע אחד, עברו לחלוקה כלשהי, ורק אז בחרו חלוקה לפי אפסילון. השוויון של האינטגרלים בא אחרון.
+
+  - id: Q-1.4-abs-proof
+    type: rank
+    objectives: [OBJ-1.4-2]
+    level: mid
+    prompt: >-
+      הוכחה שאם $f$ אינטגרבילית ב-$[a,b]$, אז $\left|\int_a^b f\right|\le\int_a^b|f|$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: integrable
+        label: '$|f|=\varphi\circ f$ עם $\varphi(t)=|t|$ רציפה, ולכן $|f|$ אינטגרבילית.'
+      - id: pointwise
+        label: 'לכל $x$: $-|f(x)|\le f(x)\le|f(x)|$.'
+      - id: monotone
+        label: 'לפי מונוטוניות ולינאריות: $-\int_a^b|f|\le\int_a^b f\le\int_a^b|f|$.'
+      - id: done
+        label: 'זה בדיוק $\left|\int_a^b f\right|\le\int_a^b|f|$.'
+    order: [integrable, pointwise, monotone, done]
+    correctFeedback: >-
+      נכון. בלי השלב הראשון $\int|f|$ אפילו לא מוגדר: האינטגרביליות של $|f|$ היא החלק הקשה, והיא באה מהמשפט על הרכבה
+      עם פונקציה רציפה.
+    wrongFeedback: >-
+      לפני שמשווים אינטגרלים צריך לדעת שהם קיימים. אחר כך אי-שוויון בכל נקודה, ממנו אי-שוויון של אינטגרלים, וממנו המסקנה.
+
+  - id: Q-1.4-composition
+    type: twotier
+    objectives: [OBJ-1.4-2]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f$ ו-$g$ אינטגרביליות ב-$[0,1]$, ו-$g([0,1])\subseteq[0,1]$. נכון או לא נכון: $f\circ g$ אינטגרבילית ב-$[0,1]$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. המשפט על הרכבה דורש שהפונקציה החיצונית רציפה, ובלי זה הוא נכשל.
+      - text: נכון
+        feedback: >-
+          המשפט שהוכחנו הוא על $\varphi\circ g$ עם $\varphi$ **רציפה**. כאן $f$ רק אינטגרבילית.
+        misconception: MC-c1-composition-any-order
+    reasons:
+      - text: '$g=R$ פונקציית רימן ו-$f(0)=0$, $f(y)=1$ ל-$y\ne0$. שתיהן אינטגרביליות, ו-$f(R(x))$ שווה $1$ ברציונליים ו-$0$ באי-רציונליים: פונקציית דיריכלה'
+        correct: true
+        feedback: >-
+          בדיוק. $f$ חסומה עם נקודת אי-רציפות אחת, $R$ אינטגרבילית (שיעור 1.3), וההרכבה אינה אינטגרבילית.
+      - text: 'אם $\varphi$ רציפה ו-$g$ אינטגרבילית אז $\varphi\circ g$ אינטגרבילית, וכל פונקציה אינטגרבילית "כמעט רציפה"'
+        feedback: >-
+          "כמעט רציפה" אינו מושג שהמשפט מכיר. ההוכחה משתמשת ברציפות במידה שווה של $\varphi$ על קטע סגור, ופונקציה עם
+          קפיצה אחת כבר שוברת אותה.
+        misconception: MC-c1-composition-any-order
+      - text: 'ההרכבה חסומה, וחסימות מספיקה לאינטגרביליות'
+        feedback: >-
+          חסימות היא תנאי הכרחי, לא מספיק: פונקציית דיריכלה חסומה ואינה אינטגרבילית.
+        misconception: MC-c1-refinement-closes-gap
+
+  - id: Q-1.4-shrinking
+    type: numeric
+    objectives: [OBJ-1.4-3]
+    level: exam
+    prompt: >-
+      חשבו את $\lim_{n\to\infty} n\int_0^{1/n}\frac{2+t}{1+t^2}\,dt$, בעזרת משפט הערך הממוצע האינטגרלי.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f(t)=\frac{2+t}{1+t^2}$ רציפה, ולכן יש $c_n\in[0,\frac1n]$ עם $\int_0^{1/n}f=\frac1n f(c_n)$. מכאן
+      $n\int_0^{1/n}f=f(c_n)$, ו-$c_n\to0$, ולכן מרציפות $f(c_n)\to f(0)=2$.
+    wrongFeedback: >-
+      כתבו את האינטגרל כ-$\frac1n f(c_n)$ לפי משפט הערך הממוצע, וצמצמו עם $n$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          האינטגרל אכן שואף ל-$0$, אבל הוא מוכפל ב-$n$: זו צורה של אפס כפול אינסוף. משפט הערך הממוצע מראה שהמכפלה היא
+          ערך של $f$.
+      - value: 1.5
+        feedback: >-
+          $\frac32=f(1)$. הנקודה $c_n$ נמצאת ב-$[0,\frac1n]$, ולכן שואפת ל-$0$, לא ל-$1$: הגבול הוא $f(0)$.
+
+  - id: Q-1.4-harmonic
+    type: rank
+    objectives: [OBJ-1.4-3, OBJ-1.4-1]
+    level: exam
+    prompt: >-
+      יהי $H_n=\sum_{k=1}^n\frac1k$ ו-$I_n=\int_1^n\frac{dx}{x}$ ($\frac1x$ רציפה ב-$[1,n]$, ולכן אינטגרבילית). הוכחה
+      שהסדרה $a_n=H_n-I_n$ יורדת וחיובית, ולכן מתכנסת. (בשיעור 1.5 נראה ש-$I_n=\ln n$.)
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: local
+        label: 'ב-$[k,k+1]$: $\frac1{k+1}\le\frac1x\le\frac1k$, ולפי מונוטוניות $\frac1{k+1}\le\int_k^{k+1}\frac{dx}x\le\frac1k$.'
+      - id: sum
+        label: 'לפי אדיטיביות $I_n=\sum_{k=1}^{n-1}\int_k^{k+1}\frac{dx}{x}$, ולכן $H_n-1\le I_n\le H_{n-1}$.'
+      - id: positive
+        label: 'מכאן $a_n=H_n-I_n\ge H_n-H_{n-1}=\frac1n>0$.'
+      - id: decreasing
+        label: '$a_n-a_{n+1}=\int_n^{n+1}\frac{dx}{x}-\frac1{n+1}\ge0$, לפי השלב הראשון עם $k=n$.'
+      - id: limit
+        label: 'סדרה יורדת וחסומה מלרע מתכנסת (מאינפי 1), ולכן $a_n$ מתכנסת.'
+    order: [local, sum, positive, decreasing, limit]
+    correctFeedback: >-
+      נכון. הגבול הוא קבוע אוילר, $\gamma\approx0.5772$ (למשל $a_{1000}\approx0.5777$). ההערכה $H_n-1\le I_n\le H_{n-1}$ היא
+      בדיוק השוואה בין סכום לאינטגרל.
+    wrongFeedback: >-
+      התחילו מקטע אחד $[k,k+1]$, סכמו לפי אדיטיביות, הסיקו חיוביות ומונוטוניות, ובסוף השתמשו במשפט על סדרות מונוטוניות.

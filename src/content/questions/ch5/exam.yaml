@@ -1,0 +1,314 @@
+# Chapter 5 — exam questions in the style of an 80132 final (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Only core lessons 5.1–5.3 (5.4 is enrichment). Numbers: screens/tools/recompute-ch5.py.
+chapter: 5
+questions:
+  - id: Q-5-exam-1
+    type: exam
+    title: טור שהנגזרת שלו רציפה
+    prompt: >-
+      נגדיר $f(x)=\sum_{n=1}^\infty\frac{1}{n^2+x^2}$ לכל $x\in\mathbb{R}$.
+    parts:
+      - label: א
+        points: 6
+        type: numeric
+        objectives: [OBJ-4.2-1]
+        prompt: >-
+          חשבו את $\sup_{x\in\mathbb{R}}\left|\frac{d}{dx}\frac{1}{1+x^2}\right|$. תשובה מדויקת (אפשר לכתוב שורש).
+        answer: 0.649519052838
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. $\frac{d}{dx}\frac{1}{1+x^2}=-\frac{2x}{(1+x^2)^2}$. הנגזרת של $\frac{x}{(1+x^2)^2}$ היא $\frac{1-3x^2}{(1+x^2)^3}$, ולכן
+          המקסימום של הערך המוחלט ב-$x=\pm\frac{1}{\sqrt3}$: $\frac{2/\sqrt3}{16/9}=\frac{3\sqrt3}{8}$.
+        wrongFeedback: >-
+          גזרו את $\frac{2x}{(1+x^2)^2}$, מצאו את נקודת המקסימום והציבו.
+        commonWrong:
+          - value: 0.5
+            feedback: >-
+              $\frac12$ הוא הערך ב-$x=1$, נקודה קבועה. המקסימום ב-$x=\frac1{\sqrt3}$.
+            misconception: MC-c4-sup-at-wrong-point
+          - value: 0.577350269190
+            feedback: >-
+              $\frac{1}{\sqrt3}$ היא נקודת המקסימום, לא הערך בה.
+
+      - label: ב
+        points: 12
+        type: open
+        objectives: [OBJ-5.1-2, OBJ-5.3-1, OBJ-5.3-2]
+        prompt: >-
+          הוכיחו ש-$f$ גזירה בכל הישר, ש-$f'(x)=-\sum_{n=1}^\infty\frac{2x}{(n^2+x^2)^2}$, וש-$f'$ רציפה.
+        solution:
+          - kind: given
+            text: '$f_n(x)=\frac{1}{n^2+x^2}$, $f=\sum f_n$, ו-$f_n''(x)=-\frac{2x}{(n^2+x^2)^2}$.'
+          - kind: goal
+            text: '$f$ גזירה ב-$\mathbb{R}$, $f''=\sum f_n''$, ו-$f''$ רציפה.'
+          - kind: idea
+            text: >-
+              המשפט על גזירה איבר-איבר: צריך התכנסות בנקודה אחת והתכנסות במידה שווה של טור הנגזרות. את שתיהן נותן מבחן ה-M,
+              ואת החסם על הנגזרות נותן סעיף א אחרי שינוי קנה מידה.
+          - kind: step
+            text: >-
+              $0<f_n(x)\le\frac1{n^2}$ ו-$\sum\frac1{n^2}<\infty$, ולכן לפי מבחן ה-M הטור מתכנס במידה שווה בישר; בפרט הוא מתכנס
+              בכל נקודה.
+          - kind: computation
+            text: >-
+              נציב $x=nt$: $|f_n'(x)|=\frac{2nt}{n^4(1+t^2)^2}=\frac{1}{n^3}\cdot\frac{2|t|}{(1+t^2)^2}\le\frac{1}{n^3}\cdot\frac{3\sqrt3}{8}$,
+              לפי סעיף א. לכן $\sup_x|f_n'(x)|=\frac{3\sqrt3}{8n^3}$.
+          - kind: step
+            text: >-
+              $\sum\frac{3\sqrt3}{8n^3}<\infty$, ולכן לפי מבחן ה-M הטור $\sum f_n'$ מתכנס במידה שווה בכל הישר, ובפרט בכל קטע $[a,b]$.
+          - kind: theorem
+            text: >-
+              בכל קטע $[a,b]$: הסכומים החלקיים $S_N$ גזירים ברציפות, $S_N(0)$ מתכנסת, ו-$S_N'=\sum_{n\le N}f_n'$ מתכנסות במידה שווה. לפי
+              המשפט על גזירה איבר-איבר $f$ גזירה ב-$[a,b]$ ו-$f'=\sum f_n'$. כל $x$ נמצא בקטע כזה.
+          - kind: step
+            text: >-
+              כל $f_n'$ רציפה, והטור $\sum f_n'$ מתכנס במידה שווה, ולכן סכומו $f'$ רציף (רציפות הסכום).
+          - kind: result
+            text: '$f$ גזירה ברציפות בכל הישר, ו-$f''(x)=-\sum_{n=1}^\infty\frac{2x}{(n^2+x^2)^2}$.'
+        rubric:
+          - text: מוכיחים התכנסות של הטור עצמו (לפחות בנקודה אחת) במבחן ה-M
+            weight: 2
+          - text: מחשבים את הסופרמום של הנגזרות בעזרת שינוי קנה מידה או גזירה, ומקבלים חסם מסדר אחד חלקי n בשלישית
+            weight: 4
+          - text: מפעילים את המשפט על גזירה איבר-איבר עם שתי ההנחות שלו, ולא רק מידה שווה של הטור עצמו
+            weight: 4
+          - text: מסיקים שהנגזרת רציפה כסכום של טור במידה שווה של פונקציות רציפות
+            weight: 2
+
+      - label: ג
+        points: 7
+        type: twotier
+        objectives: [OBJ-3.2-1, OBJ-5.3-2]
+        prompt: >-
+          האם האינטגרל המוכלל $\int_0^\infty f(x)\,dx$ מתכנס?
+        choices:
+          - text: לא
+            correct: true
+            feedback: >-
+              נכון. ל-$x\ge1$: לכל $n\le x$ מתקיים $n^2+x^2\le2x^2$, ויש לפחות $\frac x2$ מספרים כאלה, ולכן
+              $f(x)\ge\frac{x}{2}\cdot\frac{1}{2x^2}=\frac{1}{4x}$. לפי מבחן ההשוואה האינטגרל מתבדר.
+          - text: כן
+            feedback: >-
+              $f$ חסומה ושואפת ל-$0$, אבל לאט מדי: $f(x)\ge\frac{1}{4x}$ ל-$x\ge1$, ו-$\int_1^\infty\frac{dx}{x}=\infty$.
+            misconception: MC-c3-integrand-to-zero-enough
+        reasons:
+          - text: '$f(x)\ge\frac{1}{4x}$ ל-$x\ge1$, ומבחן ההשוואה לאינטגרלים מוכללים'
+            correct: true
+            feedback: >-
+              בדיוק. (ואכן $f(x)\approx\frac{\pi}{2x}$ ל-$x$ גדול, אבל החסם מלרע מספיק.)
+          - text: 'כל $\int_0^\infty\frac{dx}{n^2+x^2}=\frac{\pi}{2n}$ מתכנס, ולכן גם האינטגרל של הסכום'
+            feedback: >-
+              אינטגרציה איבר-איבר על קרן אינסופית לא נובעת ממידה שווה. וכאן אפילו $\sum\frac{\pi}{2n}$ מתבדר.
+            misconception: MC-c4-interchange-unbounded
+          - text: '$0<f\le\sum\frac{1}{n^2}$: $f$ חסומה, ולכן האינטגרל מתכנס'
+            feedback: >-
+              חסימות לא מספיקה על קרן אינסופית, וגם לא שאיפה לאפס: $\frac{1}{1+x}$ חסומה ושואפת ל-$0$, והאינטגרל שלה
+              מתבדר.
+            misconception: MC-c3-integrand-to-zero-enough
+
+  - id: Q-5-exam-2
+    type: exam
+    title: טור הסינוסים ותחומי המידה השווה
+    prompt: >-
+      נגדיר $S(x)=\sum_{n=1}^\infty\frac{\sin nx}{n}$.
+    parts:
+      - label: א
+        points: 11
+        type: open
+        objectives: [OBJ-5.2-1, OBJ-5.2-3, OBJ-5.3-1]
+        prompt: >-
+          יהי $0<\delta<\pi$. הוכיחו שהטור מתכנס במידה שווה בקטע $[\delta,2\pi-\delta]$, והסיקו ש-$S$ רציפה בכל הקטע הפתוח
+          $(0,2\pi)$.
+        solution:
+          - kind: given
+            text: '$S(x)=\sum\frac{\sin nx}{n}$, $0<\delta<\pi$.'
+          - kind: goal
+            text: 'התכנסות במידה שווה ב-$[\delta,2\pi-\delta]$; רציפות של $S$ בכל נקודה של $(0,2\pi)$.'
+          - kind: idea
+            text: >-
+              מבחן דיריכלה במידה שווה עם $g_n(x)=\sin nx$ ו-$f_n=\frac1n$. החסם על הסכומים החלקיים של $\sum\sin nx$ בא מנוסחה
+              סגורה, והוא אחיד כשמתרחקים מ-$0$ ומ-$2\pi$. הרציפות מקומית.
+          - kind: computation
+            text: >-
+              $2\sin\frac x2\sin kx=\cos\left(k-\frac12\right)x-\cos\left(k+\frac12\right)x$, ולכן בסכום טלסקופי
+              $2\sin\frac x2\sum_{k=1}^n\sin kx=\cos\frac x2-\cos\left(n+\frac12\right)x$, ו-$\left|\sum_{k=1}^n\sin kx\right|\le\frac{1}{|\sin(x/2)|}$.
+          - kind: step
+            text: >-
+              ל-$x\in[\delta,2\pi-\delta]$: $\frac x2\in\left[\frac\delta2,\pi-\frac\delta2\right]$, ושם $\sin\frac x2\ge\sin\frac\delta2>0$.
+              לכן $\left|\sum_{k=1}^n\sin kx\right|\le M=\frac{1}{\sin(\delta/2)}$ לכל $n$ ולכל $x$ בקטע: הסכומים החלקיים חסומים
+              במשותף.
+          - kind: theorem
+            text: >-
+              $f_n=\frac1n$ יורדת ושואפת ל-$0$, ובמידה שווה כי אינה תלויה ב-$x$. לפי מבחן דיריכלה להתכנסות במידה שווה הטור
+              מתכנס במידה שווה ב-$[\delta,2\pi-\delta]$.
+          - kind: step
+            text: >-
+              כל איבר רציף, ולכן $S$ רציפה ב-$[\delta,2\pi-\delta]$ (רציפות הסכום). יהי $x_0\in(0,2\pi)$; נבחר
+              $\delta=\frac12\min(x_0,2\pi-x_0)$. אז $x_0$ נקודה פנימית של $[\delta,2\pi-\delta]$, ולכן $S$ רציפה ב-$x_0$.
+          - kind: result
+            text: 'הטור מתכנס במידה שווה בכל $[\delta,2\pi-\delta]$, ו-$S$ רציפה ב-$(0,2\pi)$.'
+        rubric:
+          - text: מוכיחים את החסם על הסכומים החלקיים של סכום הסינוסים (נוסחה טלסקופית)
+            weight: 3
+          - text: מראים שהחסם אחיד בקטע, בעזרת חסם מלרע על סינוס של חצי הזווית
+            weight: 3
+          - text: בודקים את שאר ההנחות של דיריכלה (מונוטוניות, שאיפה לאפס במידה שווה) ומסיקים מידה שווה
+            weight: 2
+          - text: מסיקים רציפות בכל נקודה של הקטע הפתוח דרך בחירת דלתא שתלויה בנקודה
+            weight: 3
+
+      - label: ב
+        points: 7
+        type: twotier
+        objectives: [OBJ-5.2-3, OBJ-4.2-2]
+        prompt: >-
+          האם הטור מתכנס במידה שווה בקטע הפתוח $(0,2\pi)$?
+        choices:
+          - text: לא
+            correct: true
+            feedback: >-
+              נכון. ב-$x_n=\frac{\pi}{4n}$ הבלוק $\sum_{k=n+1}^{2n}\frac{\sin kx_n}{k}$ לפחות $\frac{\sqrt2}{4}$ לכל $n$.
+          - text: כן
+            feedback: >-
+              לפי סעיף א המידה השווה היא בכל $[\delta,2\pi-\delta]$, וזה לא עובר לאיחוד: ליד $0$ החסם $\frac{1}{\sin(\delta/2)}$
+              מתפוצץ, וההתכנסות אכן נכשלת שם.
+            misconception: MC-c4-uniform-on-pieces
+        reasons:
+          - text: 'ל-$n<k\le2n$: $\frac\pi4<kx_n\le\frac\pi2$, $\sin kx_n\ge\frac{\sqrt2}{2}$ ו-$\frac1k\ge\frac{1}{2n}$, ולכן קריטריון קושי נכשל'
+            correct: true
+            feedback: >-
+              בדיוק: $n$ איברים, כל אחד לפחות $\frac{\sqrt2}{4n}$.
+          - text: '$S$ רציפה ב-$(0,2\pi)$ לפי סעיף א, ולכן ההתכנסות במידה שווה'
+            feedback: >-
+              סכום רציף לא גורר מידה שווה, וכאן זה בדיוק המצב.
+            misconception: MC-c5-sum-continuous-means-uniform
+          - text: 'החסם $\frac{1}{|\sin(x/2)|}$ אינו חסום ב-$(0,2\pi)$, ולכן אין מידה שווה'
+            feedback: >-
+              כשל של הנחה של דיריכלה לא מוכיח שהמסקנה נכשלת. צריך הוכחה ישירה, כמו הבלוק.
+            misconception: MC-c5-m-test-necessary
+
+      - label: ג
+        points: 7
+        type: numeric
+        objectives: [OBJ-5.3-1]
+        prompt: >-
+          ידוע ש-$S(x)=\frac{\pi-x}{2}$ לכל $x\in(0,2\pi)$. חשבו את $\lim_{x\to0^+}S(x)-S(0)$. תשובה מדויקת (אפשר לכתוב pi).
+        answer: 1.57079632679
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון: $S(0)=0$ (כל האיברים $0$) והגבול מימין $\frac\pi2$. הקפיצה מראה שוב שאין מידה שווה בשום קטע $[0,\delta]$.
+        wrongFeedback: >-
+          חשבו את $S(0)$ ישירות מהטור, ואת הגבול מימין מהנוסחה $\frac{\pi-x}{2}$.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              $S$ רציפה רק ב-$(0,2\pi)$. ב-$0$ עצמו $S(0)=0$ ואילו $\lim_{x\to0^+}\frac{\pi-x}{2}=\frac\pi2$.
+            misconception: MC-c4-pointwise-keeps-continuity
+          - value: 3.14159265359
+            feedback: >-
+              $\pi$ הוא המרחק בין הגבול משמאל ל-$2\pi$ (שהוא $-\frac\pi2$) לגבול מימין ל-$0$ (שהוא $\frac\pi2$). כאן מבקשים רק
+              את הגבול מימין ל-$0$ פחות $S(0)=0$.
+
+  - id: Q-5-exam-3
+    type: exam
+    title: הסכום של אחד חלקי n בריבוע
+    prompt: >-
+      מותר להשתמש בלי הוכחה בכך ש-$\sum_{n=1}^\infty\frac{\sin nx}{n}=\frac{\pi-x}{2}$ לכל $x\in(0,2\pi)$, ושההתכנסות במידה שווה
+      בכל קטע $[\delta,2\pi-\delta]$ עם $0<\delta<\pi$. נגדיר $g(x)=\sum_{n=1}^\infty\frac{\cos nx}{n^2}$.
+    parts:
+      - label: א
+        points: 12
+        type: open
+        objectives: [OBJ-5.3-2, OBJ-5.3-1]
+        prompt: >-
+          הוכיחו ש-$g$ רציפה בכל הישר, ושלכל $x\in[0,2\pi]$ מתקיים $g(x)=g(\pi)+\frac{(\pi-x)^2}{4}$.
+        solution:
+          - kind: given
+            text: '$\sum\frac{\sin nt}{n}=\frac{\pi-t}{2}$ ב-$(0,2\pi)$, במידה שווה בכל $[\delta,2\pi-\delta]$; $g(x)=\sum\frac{\cos nx}{n^2}$.'
+          - kind: goal
+            text: '$g$ רציפה, ו-$g(x)-g(\pi)=\frac{(\pi-x)^2}{4}$ לכל $x\in[0,2\pi]$.'
+          - kind: idea
+            text: >-
+              נבצע אינטגרציה איבר-איבר של טור הסינוסים מ-$\pi$ עד $x$ (שם יש מידה שווה), ונקבל את ההפרש $g(\pi)-g(x)$. בקצוות
+              $0,2\pi$, שבהם אין מידה שווה של טור הסינוסים, נשתמש ברציפות של $g$.
+          - kind: step
+            text: >-
+              $\left|\frac{\cos nx}{n^2}\right|\le\frac1{n^2}$ ו-$\sum\frac{1}{n^2}<\infty$: לפי מבחן ה-M הטור מתכנס במידה שווה בישר,
+              וכל איבר רציף, ולכן $g$ רציפה.
+          - kind: step
+            text: >-
+              ב-$x=\pi$ שני האגפים של הזהות שווים ל-$g(\pi)$. יהי $x\in(0,2\pi)$, $x\ne\pi$, ו-$\delta=\min(x,2\pi-x)\in(0,\pi)$.
+              הקטע הסגור שבין $\pi$ ל-$x$ מוכל ב-$[\delta,2\pi-\delta]$, ושם טור
+              הסינוסים מתכנס במידה שווה לפונקציה רציפה; לכן מותר לבצע אינטגרציה איבר-איבר.
+          - kind: computation
+            text: >-
+              $\int_\pi^x\frac{\sin nt}{n}dt=\frac{\cos n\pi-\cos nx}{n^2}$, ו-$\int_\pi^x\frac{\pi-t}{2}dt=-\frac{(\pi-x)^2}{4}$. לכן
+              $\sum_{n=1}^\infty\frac{\cos n\pi-\cos nx}{n^2}=-\frac{(\pi-x)^2}{4}$.
+          - kind: step
+            text: >-
+              שני הטורים $\sum\frac{\cos n\pi}{n^2}$ ו-$\sum\frac{\cos nx}{n^2}$ מתכנסים, ולכן מותר לפצל: $g(\pi)-g(x)=-\frac{(\pi-x)^2}{4}$,
+              כלומר $g(x)=g(\pi)+\frac{(\pi-x)^2}{4}$ לכל $x\in(0,2\pi)$.
+          - kind: step
+            text: >-
+              בקצוות: $g$ רציפה וגם $g(\pi)+\frac{(\pi-x)^2}{4}$ רציפה, ושתיהן שוות ב-$(0,2\pi)$. נשאיף $x\to0^+$ ו-$x\to2\pi^-$
+              ונקבל את השוויון גם ב-$0$ וב-$2\pi$.
+          - kind: result
+            text: '$g$ רציפה בישר, ו-$g(x)=g(\pi)+\frac{(\pi-x)^2}{4}$ לכל $x\in[0,2\pi]$.'
+        rubric:
+          - text: מוכיחים את הרציפות של g במבחן ה-M
+            weight: 2
+          - text: מצדיקים את האינטגרציה איבר-איבר בקטע שבין פאי ל-x, בעזרת המידה השווה בקטע שמתרחק מ-0 ומ-2 פאי
+            weight: 4
+          - text: מחשבים נכון את שני האינטגרלים ומקבלים את הזהות בקטע הפתוח
+            weight: 3
+          - text: מעבירים את הזהות לקצוות 0 ו-2 פאי ברציפות, ולא באינטגרציה עד הקצה
+            weight: 3
+
+      - label: ב
+        points: 6
+        type: numeric
+        objectives: [OBJ-5.3-2, OBJ-5.3-3]
+        standalone: false
+        prompt: >-
+          הסבירו למה $\int_0^{2\pi}g(x)\,dx=0$, והסיקו מסעיף א את $g(\pi)=\sum_{n=1}^\infty\frac{(-1)^n}{n^2}$. תשובה מדויקת (אפשר
+          לכתוב pi).
+        answer: -0.822467033424
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $g(\pi)=-\frac{\pi^2}{12}$. הטור של $g$ מתכנס במידה שווה (מבחן ה-M), ולכן $\int_0^{2\pi}g=\sum\int_0^{2\pi}\frac{\cos nx}{n^2}dx=0$.
+          מסעיף א: $0=2\pi g(\pi)+\int_0^{2\pi}\frac{(\pi-x)^2}{4}dx=2\pi g(\pi)+\frac{\pi^3}{6}$.
+        wrongFeedback: >-
+          בצעו אינטגרציה של הזהות מסעיף א על $[0,2\pi]$: אגף שמאל $0$, ואגף ימין $2\pi g(\pi)+\int_0^{2\pi}\frac{(\pi-x)^2}{4}dx$.
+        commonWrong:
+          - value: 0.822467033424
+            feedback: >-
+              הסימן: $2\pi g(\pi)=-\frac{\pi^3}{6}$, ולכן $g(\pi)$ שלילי. וזה הגיוני: האיבר הראשון של $\sum\frac{(-1)^n}{n^2}$ הוא $-1$.
+          - value: -1.64493406685
+            feedback: >-
+              $\int_0^{2\pi}\frac{(\pi-x)^2}{4}dx=\frac{\pi^3}{6}$, לא $\frac{\pi^3}{3}$: $\int_0^{2\pi}(\pi-x)^2dx=\frac{2\pi^3}{3}$, וחלקי $4$.
+
+      - label: ג
+        points: 7
+        type: numeric
+        objectives: [OBJ-5.3-3]
+        standalone: false
+        prompt: >-
+          חשבו את $\sum_{n=1}^\infty\frac{1}{n^2}$. תשובה מדויקת (אפשר לכתוב pi).
+        answer: 1.64493406685
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון: $\sum\frac1{n^2}=g(0)=g(\pi)+\frac{\pi^2}{4}=-\frac{\pi^2}{12}+\frac{\pi^2}{4}=\frac{\pi^2}{6}$. שימו לב שהשוויון ב-$x=0$
+          הגיע מהרציפות של $g$, לא מאינטגרציה עד $0$.
+        wrongFeedback: >-
+          הציבו $x=0$ בזהות של סעיף א, עם $g(\pi)$ מסעיף ב.
+        commonWrong:
+          - value: 1.23370055014
+            feedback: >-
+              $\frac{\pi^2}{8}=\sum_{n\text{ odd}}\frac1{n^2}$, הסכום על האי-זוגיים בלבד. $g(0)$ סוכם את כל ה-$n$.
+          - value: 2.46740110027
+            feedback: >-
+              $\frac{\pi^2}{4}$ הוא רק $\frac{(\pi-0)^2}{4}$; שכחתם להוסיף את $g(\pi)=-\frac{\pi^2}{12}$.
+          - value: 3.28986813370
+            feedback: >-
+              $\frac{\pi^2}{3}=\frac{\pi^2}{4}+\frac{\pi^2}{12}$: הסימן של $g(\pi)$ שלילי.

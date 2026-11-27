@@ -1,0 +1,27 @@
+# Terms first defined in lesson 1.5 (the fundamental theorem).
+- id: accumulation-function
+  term: הפונקציה הצוברת
+  en: accumulation function (integral function)
+  symbol: 'F(x)=\int_a^x f(t)\,dt'
+  definition: >-
+    לפונקציה $f$ אינטגרבילית ב-$[a,b]$: $F(x)=\int_a^x f(t)\,dt$ לכל $x\in[a,b]$. היא רציפה (ואם $|f|\le M$ אז
+    $|F(x)-F(y)|\le M|x-y|$), ו-$F(a)=0$.
+  reject: []
+  lesson: '1.5'
+- id: fundamental-theorem
+  term: המשפט היסודי של החשבון האינפיניטסימלי
+  en: fundamental theorem of calculus
+  definition: >-
+    אם $f$ אינטגרבילית ב-$[a,b]$ ורציפה בנקודה $x_0$, הפונקציה הצוברת $F(x)=\int_a^x f$ גזירה ב-$x_0$ ו-$F'(x_0)=f(x_0)$.
+    בפרט, לכל פונקציה רציפה בקטע יש פונקציה קדומה.
+  reject: []
+  lesson: '1.5'
+- id: newton-leibniz-formula
+  term: נוסחת ניוטון-לייבניץ
+  en: Newton–Leibniz formula
+  symbol: '\int_a^b f=F(b)-F(a)'
+  definition: >-
+    אם $f$ אינטגרבילית ב-$[a,b]$ ו-$F$ פונקציה קדומה שלה בכל הקטע ($F'=f$ ב-$[a,b]$), אז
+    $\int_a^b f=F(b)-F(a)$, שנכתב גם $\left[F\right]_a^b$.
+  reject: [ניוטון לייבניץ]
+  lesson: '1.5'

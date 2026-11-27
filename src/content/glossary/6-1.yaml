@@ -1,0 +1,46 @@
+# Terms first defined in lesson 6.1.
+- id: power-series
+  term: טור חזקות
+  en: power series
+  symbol: '\sum_{n=0}^{\infty} a_n (x-x_0)^n'
+  definition: >-
+    טור פונקציות מהצורה $\sum_{n=0}^{\infty}a_n(x-x_0)^n$, עם מקדמים ממשיים $a_n$ ומרכז $x_0$. בכל $x$ הוא טור
+    מספרי, וקבוצת ה-$x$-ים שבהם הוא מתכנס היא קטע שמרכזו $x_0$ (אולי רק הנקודה $x_0$ או כל הישר).
+  reject: []
+  lesson: '6.1'
+- id: abel-lemma
+  term: הלמה של אבל
+  en: Abel's lemma (power series)
+  definition: >-
+    אם טור החזקות $\sum a_n(x-x_0)^n$ מתכנס בנקודה $x_1\ne x_0$, אז הוא מתכנס בהחלט בכל $x$ עם
+    $|x-x_0|<|x_1-x_0|$. ההוכחה: $a_n(x_1-x_0)^n\to0$ ולכן חסום ב-$M$, ומשווים לטור הנדסי. על הנקודה הנגדית
+    $2x_0-x_1$ הלמה אינה אומרת דבר. ממנה נובע שקבוצת ההתכנסות היא קטע סביב המרכז.
+  reject: []
+  lesson: '6.1'
+- id: radius-of-convergence
+  term: רדיוס התכנסות
+  en: radius of convergence
+  symbol: 'R'
+  definition: >-
+    המספר $R\in[0,\infty]$ שעבורו טור החזקות $\sum a_n(x-x_0)^n$ מתכנס בהחלט לכל $|x-x_0|<R$ ומתבדר לכל
+    $|x-x_0|>R$. הוא קיים לכל טור חזקות, ונוסחת קושי-הדמר נותנת אותו: $\frac1R=\limsup_{n\to\infty}\sqrt[n]{|a_n|}$.
+  reject: []
+  lesson: '6.1'
+- id: interval-of-convergence
+  term: קטע ההתכנסות
+  en: interval of convergence
+  definition: >-
+    קבוצת הנקודות שבהן טור חזקות מתכנס: הקטע $(x_0-R,x_0+R)$ בתוספת אלה מהקצוות $x_0\pm R$ שבהם הטור המספרי
+    מתכנס. כל אחד מארבעת הצירופים של הקצוות אפשרי.
+  reject: []
+  lesson: '6.1'
+- id: cauchy-hadamard-formula
+  term: נוסחת קושי-הדמר
+  en: Cauchy–Hadamard formula
+  symbol: '\frac{1}{R}=\limsup_{n\to\infty}\sqrt[n]{|a_n|}'
+  definition: >-
+    רדיוס ההתכנסות של $\sum a_n(x-x_0)^n$ נתון על ידי $\frac1R=\limsup_{n\to\infty}\sqrt[n]{|a_n|}$, עם
+    $\frac10=\infty$ ו-$\frac1\infty=0$. הנוסחה נובעת ממבחן השורש בגרסת הגבול העליון, ותקפה תמיד, גם כשלמנה
+    $\frac{a_{n+1}}{a_n}$ אין גבול.
+  reject: []
+  lesson: '6.1'

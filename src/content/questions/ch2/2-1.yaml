@@ -1,0 +1,413 @@
+# Lesson 2.1 — antiderivative and substitution.
+# Objectives (src/course.ts):
+#   OBJ-2.1-1  define antiderivative and indefinite integral; prove two antiderivatives on an interval differ by a constant
+#   OBJ-2.1-2  prove the substitution rule (indefinite and definite) and apply it
+#   OBJ-2.1-3  choose a suitable substitution and check the result by differentiation
+# Keys recomputed in screens/tools/recompute-ch2.py (every expr key differentiated, every number evaluated).
+chapter: 2
+questions:
+  - id: Q-2.1-def
+    type: mc
+    objectives: [OBJ-2.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      תהי $f$ מוגדרת בקטע $I$. מתי $F$ נקראת פונקציה קדומה של $f$ בקטע $I$?
+    choices:
+      - text: '$F$ גזירה בכל נקודה של $I$, ו-$F''(x)=f(x)$ לכל $x\in I$'
+        correct: true
+        feedback: >-
+          נכון. זו ההגדרה, והיא אינה מזכירה אינטגרל כלל. האינטגרל הלא מסוים $\int f(x)\,dx$ הוא אוסף כל
+          הפונקציות הקדומות של $f$ בקטע.
+      - text: '$F(x)=\int_a^x f(t)\,dt$ עבור $a\in I$ כלשהו'
+        feedback: >-
+          זו הפונקציה הצוברת. היא פונקציה קדומה כש-$f$ רציפה (המשפט היסודי, שיעור 1.5), אבל לא תמיד: לפונקציית
+          הסימן בקטע $[-1,1]$ הפונקציה הצוברת מ-$-1$ היא $|x|-1$, שאינה גזירה ב-$0$. ולפונקציית הסימן אין בכלל
+          פונקציה קדומה (שיעור 1.5).
+        misconception: MC-c2-accumulation-always-antiderivative
+      - text: '$F$ רציפה ב-$I$, ו-$F''(x)=f(x)$ פרט למספר סופי של נקודות'
+        feedback: >-
+          ההגדרה דורשת $F'=f$ בכל נקודה. עם חריגים, $F(x)=|x|$ הייתה "פונקציה קדומה" של פונקציית הסימן בקטע
+          $[-1,1]$, אף שלפונקציית הסימן אין פונקציה קדומה (שיעור 1.5). והיא הייתה "פונקציה קדומה" גם של כל
+          פונקציה ששווה לסימן פרט ל-$x=0$, מה שלא יהיה ערכה ב-$0$.
+        misconception: MC-c2-accumulation-always-antiderivative
+
+  - id: Q-2.1-initial-value
+    type: numeric
+    objectives: [OBJ-2.1-1]
+    level: basic
+    prompt: >-
+      $F$ היא פונקציה קדומה של $f(x)=3x^2+2$ בכל הישר, ו-$F(1)=5$. חשבו את $F(2)$.
+    answer: 14
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $x^3+2x$ היא פונקציה קדומה, ושתי פונקציות קדומות בקטע (כאן כל הישר) נבדלות בקבוע, ולכן
+      $F(x)=x^3+2x+C$. מ-$F(1)=3+C=5$ נקבל $C=2$, ו-$F(2)=8+4+2=14$.
+    wrongFeedback: >-
+      כתבו $F(x)=x^3+2x+C$ (למה מותר?), מצאו את $C$ מהתנאי $F(1)=5$, והציבו $x=2$.
+    commonWrong:
+      - value: 12
+        feedback: >-
+          $12=2^3+2\cdot2$ הוא הערך של פונקציה קדומה אחת, $x^3+2x$, שבה $F(1)=3$ ולא $5$. התנאי $F(1)=5$ קובע
+          את הקבוע: $C=2$.
+        misconception: MC-c2-antiderivative-is-unique
+      - value: 9
+        feedback: >-
+          $9=\int_1^2 f=F(2)-F(1)$, ההפרש ולא הערך. מוסיפים את $F(1)=5$.
+
+  - id: Q-2.1-xex2
+    type: expr
+    objectives: [OBJ-2.1-2]
+    level: basic
+    prompt: 'חשבו $\int x\,e^{x^2}\,dx$ (פונקציה קדומה במשתנה x).'
+    answer: 'exp(x^2)/2'
+    answerTex: '$\int x e^{x^2}\,dx=\frac{e^{x^2}}{2}+C$'
+    variables: [x]
+    domain: [-1.5, 1.5]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $u=x^2$, $du=2x\,dx$, ולכן $x\,dx=\frac{du}{2}$ ו-$\frac12\int e^u\,du=\frac{e^{x^2}}{2}+C$. בדיקה:
+      $\left(\frac{e^{x^2}}{2}\right)'=\frac{2x\,e^{x^2}}{2}=x\,e^{x^2}$.
+    wrongFeedback: 'הציבו $u=x^2$, ובדקו את התשובה בגזירה.'
+    commonWrong:
+      - expr: 'exp(x^2)'
+        feedback: >-
+          גזרו: $\left(e^{x^2}\right)'=2x\,e^{x^2}$, פי 2 מהנדרש. מ-$du=2x\,dx$ נשאר הגורם $\frac12$.
+        misconception: MC-c2-subst-forget-factor
+      - expr: 'x^2*exp(x^2)/2'
+        feedback: >-
+          אחרי ההצבה לא נשאר $x$: הגורם $x\,dx$ נבלע כולו ב-$\frac{du}{2}$. גזירה של התשובה שלכם נותנת
+          $x\,e^{x^2}(1+x^2)$.
+        misconception: MC-c2-subst-no-du
+    hints: ['$u=x^2$.']
+
+  - id: Q-2.1-tan
+    type: expr
+    objectives: [OBJ-2.1-2]
+    level: basic
+    prompt: 'חשבו פונקציה קדומה של $\tan x$ בקטע $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$ (במשתנה x).'
+    answer: '-log(cos(x))'
+    answerTex: '$\int\tan x\,dx=-\ln(\cos x)+C$ בקטע הזה'
+    variables: [x]
+    domain: [-1.3, 1.3]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $\tan x=\frac{\sin x}{\cos x}$ ועם $u=\cos x$, $du=-\sin x\,dx$: $\int\frac{\sin x}{\cos x}dx=-\int\frac{du}{u}$.
+      בקטע הזה $\cos x>0$, ולכן אין צורך בערך מוחלט.
+    wrongFeedback: 'כתבו $\tan x=\frac{\sin x}{\cos x}$ והציבו $u=\cos x$. שימו לב לסימן של $du$.'
+    commonWrong:
+      - expr: 'log(cos(x))'
+        feedback: >-
+          $du=-\sin x\,dx$, ולכן $\sin x\,dx=-du$: חסר מינוס. גזרו את $\ln(\cos x)$ ותקבלו $-\tan x$.
+        misconception: MC-c2-subst-forget-factor
+      - expr: 'log(sin(x))'
+        feedback: >-
+          לוגריתם של המונה אינו פונקציה קדומה. הכלל $\int\frac{u'}{u}=\ln|u|$ לוקח את הלוגריתם של מי שהנגזרת
+          שלו במונה, כאן $\cos x$.
+        misconception: MC-c2-numerator-not-derivative
+    hints: ['$\tan x=\frac{\sin x}{\cos x}$, ו-$(\cos x)''=-\sin x$.']
+
+  - id: Q-2.1-choose
+    type: mc
+    objectives: [OBJ-2.1-3]
+    qualitative: true
+    level: basic
+    prompt: 'איזו הצבה מתאימה ל-$\int\frac{\cos x}{1+\sin^2 x}\,dx$?'
+    choices:
+      - text: '$u=\sin x$'
+        correct: true
+        feedback: >-
+          נכון. $du=\cos x\,dx$, והגורם $\cos x$ כבר נמצא באינטגרל. נשאר $\int\frac{du}{1+u^2}=\arctan u+C$.
+      - text: '$u=1+\sin^2 x$'
+        feedback: >-
+          $du=2\sin x\cos x\,dx$, ובאינטגרל אין $\sin x$ שיתאים. מציבים את הביטוי שנגזרתו מופיעה כגורם, לא את
+          המכנה כולו.
+        misconception: MC-c2-subst-no-du
+      - text: '$u=\cos x$'
+        feedback: >-
+          $du=-\sin x\,dx$, ובאינטגרל אין $\sin x$ כגורם. אחרי ההצבה היה נשאר $\sin^2 x=1-u^2$ במכנה וגם
+          $dx=-\frac{du}{\sqrt{1-u^2}}$: מסובך יותר מההתחלה.
+        misconception: MC-c2-subst-no-du
+    hints: ['הנגזרת של איזה ביטוי מופיעה כגורם?']
+
+  - id: Q-2.1-atan-sin
+    type: expr
+    objectives: [OBJ-2.1-3, OBJ-2.1-2]
+    level: basic
+    prompt: 'חשבו $\int\frac{\cos x}{1+\sin^2 x}\,dx$ (במשתנה x).'
+    answer: 'atan(sin(x))'
+    answerTex: '$\int\frac{\cos x}{1+\sin^2 x}\,dx=\arctan(\sin x)+C$'
+    variables: [x]
+    domain: [-3, 3]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $u=\sin x$: $\int\frac{du}{1+u^2}=\arctan u+C$. בדיקה בגזירה: $\frac{1}{1+\sin^2x}\cdot\cos x$.
+    wrongFeedback: 'הציבו $u=\sin x$ וזכרו ש-$(\arctan u)''=\frac{1}{1+u^2}$.'
+    commonWrong:
+      - expr: 'log(1+sin(x)^2)'
+        feedback: >-
+          $\left(\ln(1+\sin^2x)\right)'=\frac{2\sin x\cos x}{1+\sin^2x}$: הלוגריתם של המכנה מתאים רק כשהמונה הוא
+          נגזרת המכנה.
+        misconception: MC-c2-numerator-not-derivative
+      - expr: 'atan(sin(x))*cos(x)'
+        feedback: >-
+          אחרי ההצבה הגורם $\cos x\,dx$ הוא $du$, הוא לא נשאר בתשובה. גזרו את מה שכתבתם: מתקבל
+          $\frac{\cos^2x}{1+\sin^2x}-\sin x\arctan(\sin x)$, לא האינטגרנד.
+        misconception: MC-c2-subst-no-du
+    hints: ['$u=\sin x$.']
+
+  - id: Q-2.1-log-square
+    type: numeric
+    objectives: [OBJ-2.1-2]
+    level: mid
+    prompt: >-
+      חשבו את $\int_1^e\frac{(\ln x)^2}{x}\,dx$. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac13$. $u=\ln x$, $du=\frac{dx}{x}$, והגבולות עוברים יחד עם ההצבה: $x=1\mapsto u=0$,
+      $x=e\mapsto u=1$. נשאר $\int_0^1u^2\,du=\frac13$.
+    wrongFeedback: >-
+      הציבו $u=\ln x$, וחשבו את הגבולות החדשים: לאן עוברים $x=1$ ו-$x=e$?
+    commonWrong:
+      - value: 6.361845641062
+        feedback: >-
+          זה $\int_1^e u^2\,du=\frac{e^3-1}{3}$: החלפתם את האינטגרנד ל-$u$ והשארתם את הגבולות של $x$. בכלל ההצבה
+          לאינטגרל מסוים הגבולות הם $u(1)=0$ ו-$u(e)=1$.
+        misconception: MC-c2-subst-limits-unchanged
+      - value: 0.5
+        feedback: >-
+          $\frac12=\int_0^1u\,du$: זה האינטגרל של $\frac{\ln x}{x}$. כאן הלוגריתם בריבוע, ו-$\int u^2\,du=\frac{u^3}{3}$.
+    hints: ['$u=\ln x$; מה הם הגבולות החדשים?']
+
+  - id: Q-2.1-non-interval
+    type: twotier
+    objectives: [OBJ-2.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: כל שתי פונקציות קדומות של $\frac1x$ בתחום $\mathbb{R}\setminus\{0\}$ נבדלות בקבוע.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $F(x)=\ln|x|$ ו-$G(x)=\ln|x|+\mathbb{1}_{x>0}$ (כלומר $G=\ln x+1$ ל-$x>0$ ו-$G=\ln(-x)$ ל-$x<0$)
+          הן שתיהן פונקציות קדומות של $\frac1x$ בתחום, ו-$G-F$ שווה $1$ ל-$x>0$ ו-$0$ ל-$x<0$: לא קבוע.
+      - text: נכון
+        feedback: >-
+          ההפרש של שתי פונקציות קדומות הוא בעל נגזרת $0$, אבל המסקנה "קבוע" נובעת מלגרנז' רק בקטע. התחום
+          $\mathbb{R}\setminus\{0\}$ הוא איחוד של שני קטעים, ובכל אחד מהם הקבוע יכול להיות אחר.
+        misconception: MC-c2-one-constant-non-interval
+    reasons:
+      - text: 'התחום אינו קטע: בכל אחד משני חלקיו ההפרש קבוע, והקבועים יכולים להיות שונים'
+        correct: true
+        feedback: >-
+          בדיוק. ההוכחה של "נבדלות בקבוע" מפעילה את לגרנז' על $[x,y]$ שמוכל בתחום. בין נקודה שלילית לחיובית
+          אין קטע כזה. לכן הכתיב $\int\frac{dx}{x}=\ln|x|+C$ נכון בכל אחד מהקטעים בנפרד.
+      - text: 'ההפרש של שתי פונקציות קדומות הוא בעל נגזרת אפס, ולכן קבוע'
+        feedback: >-
+          זה נכון רק בקטע. כאן ההפרש $\mathbb{1}_{x>0}$ גזיר בכל התחום עם נגזרת $0$, ואינו קבוע.
+        misconception: MC-c2-one-constant-non-interval
+      - text: 'ל-$\frac1x$ יש פונקציה קדומה אחת בלבד, $\ln|x|$'
+        feedback: >-
+          לכל פונקציה שיש לה פונקציה קדומה יש אינסוף כאלה: מוסיפים קבוע. השאלה היא אם כל שתיים נבדלות **בקבוע
+          אחד**.
+        misconception: MC-c2-antiderivative-is-unique
+
+  - id: Q-2.1-differ-proof
+    type: rank
+    objectives: [OBJ-2.1-1]
+    level: mid
+    prompt: >-
+      הוכחה: אם $F$ ו-$G$ פונקציות קדומות של $f$ בקטע $I$, אז יש קבוע $C$ כך ש-$F(x)=G(x)+C$ לכל $x\in I$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: define
+        label: 'נגדיר $H=F-G$. היא גזירה ב-$I$ ו-$H''(x)=f(x)-f(x)=0$ לכל $x\in I$.'
+      - id: pick
+        label: 'יהיו $x<y$ שתי נקודות כלשהן של $I$. מכיוון ש-$I$ קטע, $[x,y]\subseteq I$.'
+      - id: lagrange
+        label: 'לפי משפט לגרנז'' יש $c\in(x,y)$ כך ש-$H(y)-H(x)=H''(c)(y-x)$.'
+      - id: zero
+        label: '$H''(c)=0$, ולכן $H(y)=H(x)$.'
+      - id: done
+        label: 'הנקודות היו כלשהן, ולכן $H$ קבועה ב-$I$: $F=G+C$.'
+    order: [define, pick, lagrange, zero, done]
+    correctFeedback: >-
+      נכון. ההנחה "$I$ קטע" נכנסת בשלב השני: בלי $[x,y]\subseteq I$ אי אפשר להפעיל את לגרנז', וב-$\mathbb{R}\setminus\{0\}$
+      המסקנה אכן נכשלת.
+    wrongFeedback: >-
+      מגדירים קודם את ההפרש ומחשבים את נגזרתו; אחר כך בוחרים שתי נקודות, מפעילים לגרנז' על הקטע שביניהן,
+      ורק בסוף מסיקים שההפרש קבוע.
+
+  - id: Q-2.1-not-injective
+    type: twotier
+    objectives: [OBJ-2.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: בכלל ההצבה לאינטגרל מסוים
+      $$\int_a^b f(\varphi(x))\,\varphi'(x)\,dx=\int_{\varphi(a)}^{\varphi(b)}f(u)\,du$$
+      (עם $f$ רציפה בקטע שמכיל את התמונה של $\varphi$, ו-$\varphi'$ רציפה ב-$[a,b]$) צריך גם ש-$\varphi$ תהיה
+      חד-חד-ערכית.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. למשל $\int_{-1}^{2}2x\,e^{x^2}dx$ עם $\varphi(x)=x^2$, שאינה חד-חד-ערכית ב-$[-1,2]$: שני האגפים
+          שווים $e^4-e$.
+      - text: נכון
+        feedback: >-
+          בדקו את הדוגמה $\int_{-1}^{2}2x\,e^{x^2}dx$: הפונקציה $e^{x^2}$ היא פונקציה קדומה, ולכן האינטגרל
+          $e^4-e$; וגם $\int_1^4e^u\,du=e^4-e$. ההוכחה לא משתמשת בהפיכות.
+        misconception: MC-c2-subst-needs-injective
+    reasons:
+      - text: 'אם $F$ קדומה של $f$, אז $F\circ\varphi$ קדומה של $f(\varphi)\varphi''$ (כלל השרשרת), ושני האגפים שווים $F(\varphi(b))-F(\varphi(a))$ לפי ניוטון-לייבניץ'
+        correct: true
+        feedback: >-
+          בדיוק. ההוכחה עוברת דרך פונקציה קדומה, ובה $\varphi$ מופיעה רק דרך כלל השרשרת. מה שצריך: $f$ רציפה
+          (כדי שתהיה לה פונקציה קדומה, המשפט היסודי) ו-$\varphi'$ רציפה (כדי שהאגף השמאלי יהיה אינטגרבילי).
+      - text: 'כש-$\varphi$ אינה חד-חד-ערכית, הקטע $[\varphi(a),\varphi(b)]$ "נספר פעמיים" ואין שוויון'
+        feedback: >-
+          מה ש"נספר פעמיים" מתקזז: ב-$[-1,0]$ ההצבה עוברת מ-$1$ ל-$0$, ובחלק של $[0,1]$ חוזרת מ-$0$ ל-$1$, והאינטגרלים
+          מתבטלים עם הסימן. השוויון מתקיים.
+        misconception: MC-c2-subst-needs-injective
+      - text: 'בלי הפיכות אי אפשר לחזור מ-$u$ ל-$x$'
+        feedback: >-
+          באינטגרל מסוים לא חוזרים ל-$x$: מחליפים את הגבולות. הפיכות נדרשת רק בכיוון השני, כשמציבים $x=\psi(t)$
+          ורוצים לבטא את $t$ דרך $x$.
+        misconception: MC-c2-subst-needs-injective
+
+  - id: Q-2.1-check
+    type: twotier
+    objectives: [OBJ-2.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: כמו ש-$\int e^{3x}dx=\frac{e^{3x}}{3}+C$, כך גם $\int e^{x^2}dx=\frac{e^{x^2}}{2x}+C$ בקרן
+      $(0,\infty)$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. בגזירה: $\left(\frac{e^{x^2}}{2x}\right)'=e^{x^2}\left(1-\frac{1}{2x^2}\right)\ne e^{x^2}$.
+      - text: נכון
+        feedback: >-
+          בדקו בגזירה: $\left(\frac{e^{x^2}}{2x}\right)'=e^{x^2}-\frac{e^{x^2}}{2x^2}$. האיבר השני בא מגזירת $\frac{1}{2x}$.
+        misconception: MC-c2-divide-by-inner-derivative
+    reasons:
+      - text: 'חלוקה בנגזרת הפנימית עובדת רק כשהיא קבועה, כלומר כשהביטוי הפנימי לינארי'
+        correct: true
+        feedback: >-
+          בדיוק. ב-$e^{3x}$ הנגזרת הפנימית היא המספר $3$; ב-$e^{x^2}$ היא $2x$, ואת $x$ שבמכנה כלל המנה גוזר גם
+          הוא. ל-$e^{x^2}$ יש פונקציה קדומה (המשפט היסודי), אבל אין לה נוסחה בפונקציות האלמנטריות.
+      - text: 'חסר ערך מוחלט: צריך $\frac{e^{x^2}}{2|x|}$'
+        feedback: >-
+          בקרן $(0,\infty)$ הערך המוחלט לא משנה דבר. הבעיה היא שהנגזרת אינה האינטגרנד.
+        misconception: MC-c2-divide-by-inner-derivative
+      - text: 'האינטגרל הזה אינו קיים, כי ל-$e^{x^2}$ אין פונקציה קדומה'
+        feedback: >-
+          ל-$e^{x^2}$ יש פונקציה קדומה, $\int_0^xe^{t^2}dt$, כי היא רציפה (המשפט היסודי, שיעור 1.5). אין לה רק
+          **נוסחה** אלמנטרית.
+        misconception: MC-c2-elementary-antiderivative-exists
+    hints: ['גזרו את $\frac{e^{x^2}}{2x}$ בכלל המנה.']
+
+  - id: Q-2.1-sqrt
+    type: expr
+    objectives: [OBJ-2.1-3]
+    level: mid
+    prompt: 'חשבו $\int\frac{dx}{\sqrt{x}\,(1+x)}$ בקרן $x>0$ (במשתנה x).'
+    answer: '2*atan(sqrt(x))'
+    answerTex: '$\int\frac{dx}{\sqrt x\,(1+x)}=2\arctan\sqrt x+C$'
+    variables: [x]
+    domain: [0.2, 4]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $u=\sqrt x$, $du=\frac{dx}{2\sqrt x}$, ו-$1+x=1+u^2$: $\int\frac{2\,du}{1+u^2}=2\arctan\sqrt x+C$.
+      בדיקה: $\frac{2}{1+x}\cdot\frac{1}{2\sqrt x}$.
+    wrongFeedback: 'הציבו $u=\sqrt x$; אז $x=u^2$ ו-$\frac{dx}{\sqrt x}=2\,du$.'
+    commonWrong:
+      - expr: 'atan(sqrt(x))'
+        feedback: >-
+          גזרו: $\left(\arctan\sqrt x\right)'=\frac{1}{2\sqrt x(1+x)}$, חצי מהנדרש. $\frac{dx}{\sqrt x}=2\,du$.
+        misconception: MC-c2-subst-forget-factor
+      - expr: '2*sqrt(x)*log(1+x)'
+        feedback: >-
+          אינטגרל של מכפלה אינו מכפלת האינטגרלים: $\int\frac{dx}{\sqrt x}=2\sqrt x$ ו-$\int\frac{dx}{1+x}=\ln(1+x)$,
+          אבל המכפלה שלהם אינה פונקציה קדומה של המכפלה.
+        misconception: MC-c1-integral-multiplicative
+    hints: ['$u=\sqrt x$.']
+
+  - id: Q-2.1-subst-proof
+    type: rank
+    objectives: [OBJ-2.1-2]
+    level: exam
+    prompt: >-
+      הוכחה של כלל ההצבה לאינטגרל מסוים: תהי $f$ רציפה בקטע $J$, ותהי $\varphi:[a,b]\to J$ גזירה ברציפות. אז
+      $\int_a^b f(\varphi(x))\varphi'(x)\,dx=\int_{\varphi(a)}^{\varphi(b)}f(u)\,du$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: F
+        label: 'נקבע $c\in J$ ונגדיר $F(u)=\int_c^u f(t)\,dt$. $f$ רציפה, ולכן לפי המשפט היסודי $F''=f$ ב-$J$.'
+      - id: chain
+        label: 'לפי כלל השרשרת $F\circ\varphi$ גזירה ב-$[a,b]$ ו-$(F\circ\varphi)''(x)=f(\varphi(x))\,\varphi''(x)$.'
+      - id: integrable
+        label: 'הפונקציה $f(\varphi(x))\varphi''(x)$ רציפה ב-$[a,b]$, ולכן אינטגרבילית, ו-$F\circ\varphi$ פונקציה קדומה שלה.'
+      - id: nl-left
+        label: 'לפי ניוטון-לייבניץ האגף השמאלי שווה $F(\varphi(b))-F(\varphi(a))$.'
+      - id: nl-right
+        label: 'לפי ניוטון-לייבניץ גם $\int_{\varphi(a)}^{\varphi(b)}f(u)\,du=F(\varphi(b))-F(\varphi(a))$, ושני האגפים שווים.'
+    order: [F, chain, integrable, nl-left, nl-right]
+    correctFeedback: >-
+      נכון. שימו לב איפה נכנסה כל הנחה: רציפות $f$ נותנת פונקציה קדומה, רציפות $\varphi'$ נותנת
+      אינטגרביליות של האגף השמאלי, ואף שלב לא דורש ש-$\varphi$ תהיה חד-חד-ערכית.
+    wrongFeedback: >-
+      ההוכחה עוברת דרך פונקציה קדומה: קודם בונים אותה, אחר כך גוזרים את ההרכבה, ורק אז מפעילים
+      ניוטון-לייבניץ, פעם לכל אגף.
+
+  - id: Q-2.1-two-constants
+    type: numeric
+    objectives: [OBJ-2.1-1]
+    level: exam
+    prompt: >-
+      $F$ גזירה ב-$\mathbb{R}\setminus\{0\}$, $F'(x)=\frac1x$ לכל $x\ne0$, $F(1)=0$ ו-$F(-1)=2$. חשבו את $F(-e)$.
+    answer: 3
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. בכל אחד מהקטעים $(-\infty,0)$ ו-$(0,\infty)$ בנפרד $F$ שונה מ-$\ln|x|$ בקבוע, אבל הקבועים יכולים
+      להיות שונים: $F(x)=\ln x$ ל-$x>0$ ו-$F(x)=\ln(-x)+2$ ל-$x<0$. לכן $F(-e)=1+2=3$.
+    wrongFeedback: >-
+      התחום הוא איחוד של שני קטעים. בכל קטע $F=\ln|x|+C$, עם קבוע משלו. מצאו את הקבוע של הקטע השלילי.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          לקחתם קבוע אחד לכל התחום, $F=\ln|x|$ מהתנאי $F(1)=0$. אבל $F(-1)=2\ne\ln1$: בקטע השלילי הקבוע $2$.
+        misconception: MC-c2-one-constant-non-interval
+    hints: ['בכל קטע בנפרד: $F=\ln|x|+C$.']
+
+  - id: Q-2.1-reflection
+    type: numeric
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    level: exam
+    prompt: >-
+      חשבו את $I=\int_0^{\pi}\frac{x\sin x}{1+\cos^2x}\,dx$. תשובה מדויקת (למשל pi^2/4).
+    answer: 2.467401100272
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $I=\frac{\pi^2}{4}$. ההצבה $x=\pi-t$ משאירה את $\frac{\sin x}{1+\cos^2x}$ ומחליפה את $x$ ב-$\pi-t$:
+      $I=\int_0^{\pi}\frac{(\pi-t)\sin t}{1+\cos^2t}dt=\pi\int_0^{\pi}\frac{\sin t}{1+\cos^2t}dt-I$. עם
+      $u=\cos t$: $\int_0^\pi\frac{\sin t}{1+\cos^2t}dt=\int_{-1}^{1}\frac{du}{1+u^2}=\frac{\pi}{2}$. לכן
+      $2I=\frac{\pi^2}{2}$.
+    wrongFeedback: >-
+      ל-$x\sin x$ אין דרך ישירה כאן. הציבו $x=\pi-t$: $\sin(\pi-t)=\sin t$, $\cos^2(\pi-t)=\cos^2t$, והאינטגרל
+      המקורי חוזר עם סימן מינוס. פתרו את המשוואה ב-$I$.
+    commonWrong:
+      - value: 4.934802200545
+        feedback: >-
+          $\frac{\pi^2}{2}$ הוא $2I$: אחרי ההצבה קיבלתם $I=\frac{\pi^2}{2}-I$, וצריך עוד לחלק ב-$2$.
+        misconception: MC-c2-recurring-integral
+      - value: 1.570796326795
+        feedback: >-
+          $\frac{\pi}{2}$ הוא $\int_0^\pi\frac{\sin t}{1+\cos^2t}dt$, בלי $x$. ההצבה $x=\pi-t$ הופכת את $x$
+          ל-$\pi-t$, והגורם $\pi$ נשאר.
+    hints: ['הציבו $x=\pi-t$.']

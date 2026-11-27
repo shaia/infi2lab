@@ -1,0 +1,271 @@
+# Lesson 6.3 — Abel's theorem at the endpoint.
+# Objectives (src/course.ts):
+#   OBJ-6.3-1  state and prove Abel's theorem: convergence at an endpoint gives one-sided continuity there
+#   OBJ-6.3-2  compute with it the sums of the alternating harmonic series and of Leibniz's series for pi/4
+#   OBJ-6.3-3  show that the converse of Abel's theorem is false
+# Keys recomputed in screens/tools/recompute-ch6.py.
+chapter: 6
+questions:
+  - id: Q-6.3-statement
+    type: mc
+    objectives: [OBJ-6.3-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      לטור $\sum_{n=0}^{\infty}a_nx^n$ רדיוס התכנסות $1$, ובקטע $(-1,1)$ נסמן את סכומו $f(x)$. מה אומר משפט אבל?
+    choices:
+      - text: 'אם $\sum a_n$ מתכנס, אז $\lim_{x\to1^-}f(x)=\sum_{n=0}^{\infty}a_n$'
+        correct: true
+        feedback: >-
+          נכון. התכנסות בקצה גוררת שהסכום רציף שם מצד אחד: מותר "להציב" את הקצה, אבל רק בגבול מבפנים.
+      - text: 'אם $\lim_{x\to1^-}f(x)$ קיים, אז $\sum a_n$ מתכנס לגבול הזה'
+        feedback: >-
+          זה הכיוון ההפוך, והוא לא נכון: ל-$\sum(-1)^nx^n=\frac1{1+x}$ הגבול ב-$1$ הוא $\frac12$, ו-$\sum(-1)^n$
+          מתבדר.
+        misconception: MC-c6-abel-converse
+      - text: 'הטור תמיד מתכנס ב-$x=1$, והסכום רציף שם'
+        feedback: >-
+          $\sum x^n$ מתבדר ב-$x=1$. משפט אבל מניח את ההתכנסות בקצה, ואינו מבטיח אותה.
+        misconception: MC-c6-endpoints-alike
+      - text: '$f$ רציפה בכל הקטע $(-1,1)$'
+        feedback: >-
+          זה נכון, אבל זה המשפט משיעור 6.2 (התכנסות במידה שווה בקטעים סגורים בפנים). משפט אבל עוסק בקצה.
+
+  - id: Q-6.3-ln2
+    type: numeric
+    objectives: [OBJ-6.3-2]
+    level: basic
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}$. תשובה מדויקת (אפשר להקליד ln 2).
+    answer: 0.693147180560
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\ln2$. ב-$(-1,1)$: $\ln(1+x)=\sum\frac{(-1)^{n+1}x^n}{n}$ (אינטגרציה איבר-איבר של
+      $\frac1{1+t}=\sum(-1)^nt^n$). ב-$x=1$ הטור מתכנס לפי לייבניץ, ולפי משפט אבל סכומו
+      $\lim_{x\to1^-}\ln(1+x)=\ln2$.
+    wrongFeedback: >-
+      מצאו פונקציה שזה הטור שלה בנקודה $x=1$, ובדקו שהטור מתכנס שם כדי להפעיל את משפט אבל.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $1$ הוא האיבר הראשון בלבד, וגם חסם עליון לסכום. הסכומים החלקיים מתנודדים: $1,\frac12,\frac56,\dots$
+          ומתכנסים ל-$\ln2\approx0.693$.
+
+  - id: Q-6.3-pi4
+    type: numeric
+    objectives: [OBJ-6.3-2]
+    level: basic
+    prompt: >-
+      חשבו את $\sum_{k=0}^{\infty}\frac{(-1)^k}{2k+1}=1-\frac13+\frac15-\dots$. תשובה מדויקת (אפשר להקליד pi/4).
+    answer: 0.785398163397
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac\pi4$. $\arctan x=\sum\frac{(-1)^kx^{2k+1}}{2k+1}$ ב-$(-1,1)$; ב-$x=1$ הטור מתכנס (לייבניץ), ולפי
+      משפט אבל סכומו $\lim_{x\to1^-}\arctan x=\arctan1=\frac\pi4$.
+    wrongFeedback: >-
+      זה טור הארקטנגנס בנקודה $x=1$. מה $\arctan1$?
+    commonWrong:
+      - value: 1.5707963268
+        feedback: >-
+          $\frac\pi2$ הוא הגבול של $\arctan x$ באינסוף. כאן מציבים $x=1$: $\arctan1=\frac\pi4$.
+      - value: 0.693147180560
+        feedback: >-
+          $\ln2$ הוא סכום הטור ההרמוני המתחלף $\sum\frac{(-1)^{n+1}}{n}$. כאן המכנים אי-זוגיים בלבד.
+
+  - id: Q-6.3-converse-limit
+    type: numeric
+    objectives: [OBJ-6.3-3]
+    level: basic
+    prompt: >-
+      חשבו את $\lim_{x\to1^-}\sum_{n=0}^{\infty}(-1)^nx^n$. תשובה מדויקת (שבר מותר).
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. ב-$(-1,1)$ הסכום הוא $\frac{1}{1+x}$, והגבול ב-$1$ הוא $\frac12$. ובכל זאת הטור $\sum(-1)^n$ מתבדר:
+      קיום הגבול לא גורר התכנסות בקצה.
+    wrongFeedback: >-
+      זה טור הנדסי במנה $-x$. מצאו את סכומו ב-$(-1,1)$ וקחו גבול.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          ייתכן שחשבתם שהסכומים החלקיים של $\sum(-1)^n$, $1,0,1,0,\dots$, קובעים את הגבול. אבל הגבול הוא של
+          הפונקציה $\frac{1}{1+x}$, והוא $\frac12$.
+        misconception: MC-c6-plug-endpoint
+      - value: 1
+        feedback: >-
+          $\frac{1}{1-x}$ הוא סכום $\sum x^n$. כאן המנה $-x$, והסכום $\frac{1}{1+x}$.
+
+  - id: Q-6.3-uniform-on-01
+    type: twotier
+    objectives: [OBJ-6.3-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם $\sum_{n=0}^{\infty}a_n$ מתכנס, אז $\sum_{n=0}^{\infty}a_nx^n$ מתכנס במידה שווה בקטע $[0,1]$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון, וזה לב ההוכחה של משפט אבל: מהתכנסות במידה שווה ב-$[0,1]$ נובע שהסכום רציף שם, ובפרט משמאל ב-$1$.
+      - text: לא נכון, מבחן ה-M לא חל כש-$\sum|a_n|$ מתבדר
+        feedback: >-
+          מבחן ה-M הוא תנאי מספיק בלבד. כש-$\sum|a_n|$ מתבדר (כמו ב-$a_n=\frac{(-1)^n}{n+1}$) מבחן אבל להתכנסות
+          במידה שווה עדיין חל.
+    reasons:
+      - text: 'מבחן אבל במידה שווה: $\sum a_n$ מתכנס (במידה שווה, כי אינו תלוי ב-$x$), ו-$x^n$ מונוטונית ב-$n$ וחסומה ב-$1$ בכל $[0,1]$'
+        correct: true
+        feedback: >-
+          בדיוק (שיעור 5.2). ההנחות: טור שמתכנס במידה שווה, כפול סדרה מונוטונית ב-$n$ לכל $x$ וחסומה במשותף.
+      - text: 'מבחן ה-M עם $M_n=|a_n|$'
+        feedback: >-
+          זה עובד רק כש-$\sum|a_n|$ מתכנס. ל-$a_n=\frac{(-1)^n}{n+1}$ הוא מתבדר, ובכל זאת הטענה נכונה.
+      - text: 'טור חזקות מתכנס במידה שווה בכל קטע ההתכנסות שלו'
+        feedback: >-
+          לא: $\sum x^n$ אינו מתכנס במידה שווה ב-$[0,1)$. כאן ההתכנסות בקצה היא שעושה את ההבדל.
+        misconception: MC-c6-uniform-on-open-interval
+
+  - id: Q-6.3-why-abel
+    type: twotier
+    objectives: [OBJ-6.3-1, OBJ-6.3-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      ידוע ש-$\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}x^n}{n}$ לכל $x\in(-1,1)$. נכון או לא נכון: השוויון נכון
+      גם ב-$x=1$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון: $\sum\frac{(-1)^{n+1}}{n}=\ln2$. אבל זה דורש נימוק, כי מה שהוכח הוא השוויון בפנים הקטע.
+      - text: לא נכון, הפיתוח נכון רק בקטע הפתוח
+        feedback: >-
+          ההוכחה בגזירה או באינטגרציה איבר-איבר עובדת רק בפנים, אבל משפט אבל מרחיב את השוויון לקצה שבו הטור
+          מתכנס.
+    reasons:
+      - text: 'הטור מתכנס ב-$1$ (לייבניץ), ולפי משפט אבל סכומו שם הוא $\lim_{x\to1^-}\ln(1+x)=\ln2$, מרציפות $\ln$'
+        correct: true
+        feedback: >-
+          בדיוק: שלושה מרכיבים, התכנסות בקצה, משפט אבל, ורציפות הפונקציה בקצה.
+      - text: 'השוויון נכון בכל $(-1,1)$, ולכן מותר להציב את $x=1$'
+        feedback: >-
+          הצבה ישירה אינה מוצדקת: $\frac1{1+x}=\sum(-1)^nx^n$ ב-$(-1,1)$, וב-$x=1$ השוויון נכשל, כי הטור
+          $\sum(-1)^n$ מתבדר.
+        misconception: MC-c6-plug-endpoint
+      - text: 'הטור מתכנס ב-$x=1$, ולכן סכומו $\ln2$'
+        feedback: >-
+          התכנסות אומרת שיש לטור סכום, לא מהו. כדי לקשר את הסכום ל-$\ln2$ צריך את משפט אבל.
+        misconception: MC-c6-plug-endpoint
+
+  - id: Q-6.3-converse-false
+    type: twotier
+    objectives: [OBJ-6.3-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם $\lim_{x\to1^-}\sum_{n=0}^{\infty}a_nx^n=L$ קיים וסופי, אז $\sum_{n=0}^{\infty}a_n$ מתכנס
+      ל-$L$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $a_n=(-1)^n$: הגבול $\frac12$, והטור מתבדר.
+      - text: נכון
+        feedback: >-
+          זה הכיוון ההפוך של משפט אבל. $\sum(-1)^nx^n=\frac1{1+x}\to\frac12$, ו-$\sum(-1)^n$ מתבדר, כי האיבר הכללי
+          אינו שואף לאפס.
+        misconception: MC-c6-abel-converse
+    reasons:
+      - text: 'ב-$a_n=(-1)^n$ הגבול $\frac12$ קיים, ו-$a_n\not\to0$, ולכן $\sum a_n$ מתבדר'
+        correct: true
+        feedback: >-
+          בדיוק. דוגמה נגדית אחת מספיקה. הכיוון ההפוך נכון רק עם הנחות נוספות (משפטים "טאובריים"), למשל $a_n\ge0$.
+      - text: 'משפט אבל הוא "אם ורק אם"'
+        feedback: >-
+          משפט אבל הוא כיוון אחד: מהתכנסות בקצה לרציפות. הדוגמה $(-1)^n$ מפריכה את הכיוון השני.
+        misconception: MC-c6-abel-converse
+      - text: 'הגבול קיים רק כשהטור מתכנס בקצה'
+        feedback: >-
+          $\frac1{1+x}$ רציפה ב-$1$, אף שהטור שלה מתבדר שם. גבול של הסכום בקצה יכול להתקיים בלי התכנסות.
+        misconception: MC-c6-abel-converse
+
+  - id: Q-6.3-proof
+    type: rank
+    objectives: [OBJ-6.3-1]
+    level: exam
+    prompt: >-
+      סדרו את ההוכחה של משפט אבל: אם $\sum_{n=0}^{\infty}a_n$ מתכנס ו-$f(x)=\sum a_nx^n$ ב-$(-1,1)$, אז
+      $\lim_{x\to1^-}f(x)=\sum_{n=0}^{\infty}a_n$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: def
+        label: 'נגדיר $g(x)=\sum_{n=0}^{\infty}a_nx^n$ לכל $x\in[0,1]$; ב-$x=1$ הטור מתכנס לפי ההנחה, ו-$g=f$ ב-$[0,1)$.'
+      - id: abel
+        label: 'ההנחות של מבחן אבל במידה שווה מתקיימות לטור שמגדיר את $g$: לכל $x\in[0,1]$ הסדרה $x^n$ יורדת ב-$n$ ו-$0\le x^n\le1$, והטור $\sum a_n$ מתכנס במידה שווה כי אינו תלוי ב-$x$.'
+      - id: uniform
+        label: 'לפי מבחן אבל להתכנסות במידה שווה, $\sum a_nx^n$ מתכנס במידה שווה ב-$[0,1]$.'
+      - id: cont
+        label: 'כל איבר $a_nx^n$ רציף, ולכן הסכום $g$ רציף ב-$[0,1]$ (שיעור 5.3), ובפרט משמאל ב-$1$.'
+      - id: done
+        label: '$\lim_{x\to1^-}f(x)=\lim_{x\to1^-}g(x)=g(1)=\sum a_n$.'
+    order: [def, abel, uniform, cont, done]
+    correctFeedback: >-
+      נכון. ההוכחה משתמשת בכל הכלים של פרקים 4–5: מבחן אבל במידה שווה ורציפות סכום של טור שמתכנס במידה שווה.
+    wrongFeedback: >-
+      הרציפות היא המסקנה של ההתכנסות במידה שווה, וזו של מבחן אבל. התחילו מהגדרת הפונקציה על הקטע הסגור.
+
+  - id: Q-6.3-cube
+    type: numeric
+    objectives: [OBJ-6.3-2]
+    level: exam
+    prompt: >-
+      חשבו את $\sum_{k=0}^{\infty}\frac{(-1)^k}{3k+1}=1-\frac14+\frac17-\dots$ בעזרת הטור
+      $\frac1{1+t^3}=\sum_{k\ge0}(-1)^kt^{3k}$ ומשפט אבל. תשובה מדויקת (אפשר להקליד למשל ln(2)/3+pi/(3*sqrt(3))).
+    answer: 0.835648848265
+    tolerance: 0.0005
+    correctFeedback: >-
+      נכון: $\frac{\ln2}{3}+\frac{\pi}{3\sqrt3}\approx0.8356$. אינטגרציה איבר-איבר ב-$[0,x]$, $0<x<1$:
+      $\int_0^x\frac{dt}{1+t^3}=\sum\frac{(-1)^kx^{3k+1}}{3k+1}$. ב-$x=1$ הטור מתכנס (לייבניץ), ולפי אבל סכומו
+      $\int_0^1\frac{dt}{1+t^3}$, שמחשבים בשברים חלקיים (שיעור 2.3).
+    wrongFeedback: >-
+      הסכום הוא $\int_0^1\frac{dt}{1+t^3}$. פרקו $\frac{1}{1+t^3}=\frac{1}{3(1+t)}+\frac{2-t}{3(t^2-t+1)}$.
+    commonWrong:
+      - value: 0.231049060187
+        feedback: >-
+          $\frac{\ln2}{3}$ הוא רק החלק של $\frac{1}{3(1+t)}$. חסר האינטגרל של $\frac{2-t}{3(t^2-t+1)}$, שנותן
+          $\frac{\pi}{3\sqrt3}$.
+      - value: 0.785398163397
+        feedback: >-
+          $\frac\pi4$ הוא סכום $\sum\frac{(-1)^k}{2k+1}$. כאן המכנים $3k+1$, והפונקציה המתאימה היא $\frac{1}{1+t^3}$.
+
+  - id: Q-6.3-positive-tauber
+    type: twotier
+    objectives: [OBJ-6.3-1, OBJ-6.3-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      שאלת העמקה, מעבר למה שהשיעור דורש: הכיוון ההפוך של משפט אבל בתוספת הנחה. נתון $a_n\ge0$ לכל $n$, הרדיוס של
+      $\sum a_nx^n$ לפחות $1$, ו-$\lim_{x\to1^-}\sum_{n=0}^{\infty}a_nx^n=L$ סופי. נכון או לא נכון: $\sum a_n$ מתכנס
+      ל-$L$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. בלי ההנחה $a_n\ge0$ הכיוון ההפוך של משפט אבל נכשל (הדוגמה $(-1)^n$); איתה הוא נכון, וההוכחה קצרה.
+      - text: לא נכון, כמו בדוגמה $(-1)^n$
+        feedback: >-
+          בדוגמה $(-1)^n$ יש איברים שליליים. ההנחה $a_n\ge0$ משנה את התמונה: הסכומים החלקיים מונוטוניים.
+        misconception: MC-c6-abel-converse
+    reasons:
+      - text: 'לכל $N$: $\sum_{n\le N}a_nx^n\le f(x)\le L$ ל-$x\in[0,1)$ (הפונקציה עולה); ב-$x\to1^-$ מקבלים $S_N\le L$. סדרה עולה וחסומה מתכנסת, ואז אבל נותן שהסכום $L$'
+        correct: true
+        feedback: >-
+          בדיוק. $f$ עולה ב-$[0,1)$ כי כל איבר עולה, ולכן $f(x)\le L$. מכאן $S_N\le L$ לכל $N$, והטור החיובי
+          מתכנס; עכשיו משפט אבל נותן $\sum a_n=\lim_{x\to1^-}f(x)=L$.
+      - text: 'משפט אבל אומר שהטור מתכנס בקצה'
+        feedback: >-
+          משפט אבל מניח התכנסות בקצה; הוא לא מוכיח אותה. כאן צריך להוכיח קודם התכנסות, בעזרת $a_n\ge0$.
+        misconception: MC-c6-abel-converse
+      - text: 'כל טור חזקות עם מקדמים חיוביים מתכנס בקצה'
+        feedback: >-
+          $\sum x^n$ מתבדר ב-$1$. אבל שם $\lim_{x\to1^-}\frac1{1-x}=\infty$, והנתון כאן הוא גבול סופי.
+        misconception: MC-c6-endpoints-alike

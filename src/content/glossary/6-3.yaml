@@ -1,0 +1,9 @@
+# Terms first defined in lesson 6.3.
+- id: abel-theorem-power-series
+  term: משפט אבל
+  en: Abel's theorem (power series)
+  definition: >-
+    אם טור החזקות $\sum a_nx^n$, עם רדיוס $R$ סופי וחיובי, מתכנס בקצה $x=R$, אז הוא מתכנס במידה שווה בקטע $[0,R]$,
+    ולכן סכומו $f$ רציף משמאל ב-$R$: $\lim_{x\to R^-}f(x)=\sum a_nR^n$. כך גם בקצה $-R$, מימין.
+  reject: []
+  lesson: '6.3'

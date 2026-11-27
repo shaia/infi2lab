@@ -1,0 +1,431 @@
+# Lesson 3.2 — comparison tests and the integral test.
+# Objectives (src/course.ts):
+#   OBJ-3.2-1  apply the comparison test and the limit comparison test to improper integrals of non-negative functions
+#   OBJ-3.2-2  state and prove the integral test for a series with positive decreasing terms; estimate a tail with it
+#   OBJ-3.2-3  decide convergence by the order of magnitude of the function near each problem point
+# Keys recomputed in screens/tools/recompute-ch5.py.
+chapter: 3
+questions:
+  - id: Q-3.2-compare-statement
+    type: mc
+    objectives: [OBJ-3.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $0\le f(x)\le g(x)$ לכל $x\ge a$, ושתיהן אינטגרביליות בכל קטע $[a,R]$. מה נכון תמיד?
+    choices:
+      - text: 'אם $\int_a^\infty g$ מתכנס, אז $\int_a^\infty f$ מתכנס, ו-$\int_a^\infty f\le\int_a^\infty g$'
+        correct: true
+        feedback: >-
+          נכון. $R\mapsto\int_a^R f$ עולה (כי $f\ge0$) וחסומה על ידי $\int_a^\infty g$, ולכן מתכנסת. השקולה: אם
+          $\int_a^\infty f$ מתבדר, גם $\int_a^\infty g$ מתבדר.
+      - text: 'אם $\int_a^\infty f$ מתכנס, אז $\int_a^\infty g$ מתכנס'
+        feedback: >-
+          פונקציה קטנה עם אינטגרל סופי לא אומרת דבר על פונקציה גדולה ממנה: $\frac{1}{x^2}\le\frac1x$ ב-$[1,\infty)$,
+          ו-$\int_1^\infty\frac{dx}{x}$ מתבדר.
+        misconception: MC-c3-comparison-wrong-direction
+      - text: 'אם $\int_a^\infty g$ מתבדר, אז $\int_a^\infty f$ מתבדר'
+        feedback: >-
+          חסם מלעיל אינסופי לא אומר דבר: $\int_1^\infty\frac{dx}{x}$ מתבדר ו-$\int_1^\infty\frac{dx}{x^2}=1$.
+        misconception: MC-c3-comparison-wrong-direction
+
+  - id: Q-3.2-limit-comp
+    type: mc
+    objectives: [OBJ-3.2-1, OBJ-3.2-3]
+    level: basic
+    prompt: >-
+      מה נכון לגבי $\int_1^\infty\frac{\sqrt x+1}{x^2+3}\,dx$?
+    choices:
+      - text: 'מתכנס: עם $g(x)=x^{-3/2}$ המנה $\frac{f(x)}{g(x)}\to1$, ו-$\int_1^\infty x^{-3/2}\,dx$ מתכנס'
+        correct: true
+        feedback: >-
+          נכון. $\frac{(\sqrt x+1)x^{3/2}}{x^2+3}\to1$, מספר חיובי סופי, ולכן שני האינטגרלים מתכנסים או מתבדרים יחד;
+          ו-$p=\frac32>1$.
+      - text: 'מתבדר: עם $g(x)=\frac1x$ המנה שואפת ל-$0$, ו-$\int_1^\infty\frac{dx}{x}$ מתבדר'
+        feedback: >-
+          גבול מנה $0$ אומר רק ש-$f\le g$ מנקודה מסוימת, וזה מעביר התכנסות, לא התבדרות. צריך פונקציית השוואה שהמנה
+          איתה שואפת למספר חיובי סופי.
+        misconception: MC-c3-limit-comparison-zero-case
+      - text: 'מתכנס, כי הפונקציה שואפת ל-$0$ באינסוף'
+        feedback: >-
+          המסקנה נכונה והנימוק לא: גם $\frac1x\to0$ והאינטגרל שלה מתבדר. מה שקובע הוא הקצב, $x^{-3/2}$.
+        misconception: MC-c3-integrand-to-zero-enough
+
+  - id: Q-3.2-test-statement
+    type: mc
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f$ רציפה, חיובית ויורדת ב-$[1,\infty)$. מה אומר מבחן האינטגרל?
+    choices:
+      - text: '$\sum_{n=1}^{\infty}f(n)$ מתכנס אם ורק אם $\int_1^\infty f(x)\,dx$ מתכנס'
+        correct: true
+        feedback: >-
+          נכון. ובנוסף הוא נותן חסמים: $\int_1^\infty f\le\sum_{n=1}^{\infty}f(n)\le f(1)+\int_1^\infty f$.
+      - text: 'אם שניהם מתכנסים, אז $\sum_{n=1}^{\infty}f(n)=\int_1^\infty f(x)\,dx$'
+        feedback: >-
+          המבחן לא נותן שוויון: $\sum_{n=1}^{\infty}\frac1{n^2}\ge1+\frac14>1=\int_1^\infty\frac{dx}{x^2}$.
+        misconception: MC-c3-sum-equals-integral
+      - text: 'אותו דבר נכון לכל $f$ רציפה וחיובית, גם בלי שהיא יורדת'
+        feedback: >-
+          המונוטוניות נחוצה להשוואה בין $f(n)$ לאינטגרל על $[n,n+1]$. בלעדיה: $\sin^2(\pi x)$ מתאפסת בכל $n$ טבעי,
+          והאינטגרל שלה מתבדר.
+        misconception: MC-c3-integral-test-no-monotone
+
+  - id: Q-3.2-tail-upper
+    type: numeric
+    objectives: [OBJ-3.2-2]
+    level: basic
+    prompt: >-
+      נסמן $R_{10}=\sum_{n=11}^{\infty}\frac{1}{n^2}$. מהו החסם העליון על $R_{10}$ שנותן מבחן האינטגרל (החסם של הזנב
+      באינטגרל)? תשובה מדויקת.
+    answer: 0.1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{1}{10}$. לכל $n\ge11$: $\frac{1}{n^2}\le\int_{n-1}^{n}\frac{dx}{x^2}$, כי $\frac1{x^2}\ge\frac1{n^2}$
+      ב-$[n-1,n]$. סוכמים: $R_{10}\le\int_{10}^\infty\frac{dx}{x^2}=\frac1{10}$. ובאמת $R_{10}\approx0.0952$.
+    wrongFeedback: >-
+      השוו כל איבר $\frac{1}{n^2}$ לאינטגרל על קטע באורך $1$ שבו הפונקציה גדולה ממנו או שווה לו. באיזה קטע זה קורה,
+      $[n-1,n]$ או $[n,n+1]$?
+    commonWrong:
+      - value: 0.0909090909091
+        feedback: >-
+          $\frac1{11}=\int_{11}^\infty\frac{dx}{x^2}$ הוא החסם **התחתון**: בקטע $[n,n+1]$ הפונקציה קטנה מ-$\frac1{n^2}$,
+          ולכן $\int_n^{n+1}\frac{dx}{x^2}\le\frac1{n^2}$.
+        misconception: MC-c3-tail-wrong-bounds
+
+  - id: Q-3.2-sin2
+    type: twotier
+    objectives: [OBJ-3.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\int_1^\infty\frac{\sin^2x}{x^2}\,dx$ מתכנס.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. הפונקציה אי-שלילית וחסומה מלעיל על ידי פונקציה עם אינטגרל מתכנס.
+      - text: לא נכון
+        feedback: >-
+          המונה חסום ב-$1$, והמכנה נותן דעיכה כמו $\frac1{x^2}$, מהירה מספיק.
+        misconception: MC-c3-comparison-wrong-direction
+    reasons:
+      - text: '$0\le\frac{\sin^2x}{x^2}\le\frac1{x^2}$, ו-$\int_1^\infty\frac{dx}{x^2}$ מתכנס: מבחן ההשוואה'
+        correct: true
+        feedback: >-
+          בדיוק. כאן מבחן ההשוואה הגבולי לא נוח (המנה $\sin^2x$ אין לה גבול), וההשוואה הישירה עושה את העבודה.
+      - text: '$\frac{\sin^2x}{x^2}\to0$ כש-$x\to\infty$'
+        feedback: >-
+          שאיפה לאפס לא מספיקה: $\frac1x\to0$ והאינטגרל שלה מתבדר.
+        misconception: MC-c3-integrand-to-zero-enough
+      - text: '$\frac{\sin^2x}{x^2}\le\frac1x$, ולכן מבחן ההשוואה עם $\frac1x$'
+        feedback: >-
+          אי-השוויון נכון ל-$x\ge1$, אבל $\int_1^\infty\frac{dx}{x}$ מתבדר, וחסם מלעיל מתבדר לא אומר דבר.
+        misconception: MC-c3-comparison-wrong-direction
+
+  - id: Q-3.2-zero-ratio
+    type: twotier
+    objectives: [OBJ-3.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f,g$ רציפות וחיוביות ב-$[1,\infty)$, $\frac{f(x)}{g(x)}\to0$ כש-$x\to\infty$, ו-$\int_1^\infty g$ מתבדר. האם
+      בהכרח $\int_1^\infty f$ מתבדר?
+    choices:
+      - text: לא
+        correct: true
+        feedback: >-
+          נכון. $f=\frac1{x^2}$, $g=\frac1x$: המנה $\frac1x\to0$, $\int g$ מתבדר ו-$\int f=1$ מתכנס.
+      - text: כן
+        feedback: >-
+          גבול מנה $0$ מעביר רק התכנסות של $\int g$ ל-$\int f$. כאן $\int g$ מתבדר, והמבחן שותק.
+        misconception: MC-c3-limit-comparison-zero-case
+    reasons:
+      - text: 'מנה ששואפת ל-$0$ נותנת רק $f\le g$ מנקודה מסוימת, וחסם מלעיל מתבדר לא אומר דבר'
+        correct: true
+        feedback: >-
+          בדיוק. הקביעה "מתכנסים יחד או מתבדרים יחד" דורשת גבול מנה חיובי סופי.
+      - text: 'לפי מבחן ההשוואה הגבולי שני האינטגרלים מתנהגים אותו דבר'
+        feedback: >-
+          רק כשהגבול $L$ מקיים $0<L<\infty$. במקרה $L=0$: אם $\int g$ מתכנס גם $\int f$; ההפך לא.
+        misconception: MC-c3-limit-comparison-zero-case
+      - text: '$f\le g$ מנקודה מסוימת, ולכן $\int f\le\int g=\infty$, כלומר $\int f$ מתבדר'
+        feedback: >-
+          "$\le\infty$" נכון לכל מספר. חסם מלעיל מעביר התכנסות כלפי מטה, לא התבדרות.
+        misconception: MC-c3-comparison-wrong-direction
+
+  - id: Q-3.2-sign
+    type: twotier
+    objectives: [OBJ-3.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $f,g$ רציפות, $f(x)\le g(x)$ לכל $x\ge0$, ו-$\int_0^\infty g$ מתכנס, אז $\int_0^\infty f$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $f\equiv-1$ ו-$g(x)=e^{-x}$: $f\le g$, $\int_0^\infty e^{-x}\,dx=1$, ו-$\int_0^R f=-R\to-\infty$.
+      - text: נכון
+        feedback: >-
+          מבחן ההשוואה דורש $0\le f$. בלי זה $f$ יכולה לרדת ל-$-\infty$ בשטח: $f\equiv-1\le e^{-x}$.
+        misconception: MC-c3-comparison-needs-nonneg
+    reasons:
+      - text: 'מבחן ההשוואה דורש $0\le f\le g$; בלי $f\ge0$ אין חסם מלרע, ו-$f\equiv-1$ היא דוגמה נגדית'
+        correct: true
+        feedback: >-
+          בדיוק. מה שכן נכון: אם $|f|\le g$ ו-$\int g$ מתכנס, אז $\int f$ מתכנס (שיעור 3.3).
+      - text: 'זה מבחן ההשוואה, ולכן נכון'
+        feedback: >-
+          המבחן הוא לפונקציות אי-שליליות, שם $\int_a^R f$ עולה ב-$R$.
+        misconception: MC-c3-comparison-needs-nonneg
+      - text: '$\int_0^R f\le\int_0^R g\le\int_0^\infty g$, כלומר האינטגרלים חסומים, ולכן מתכנסים'
+        feedback: >-
+          זה חסם מלעיל בלבד, וגם חסימות לא מספיקה בלי מונוטוניות: $\int_0^R\sin x\,dx$ חסום ומתבדר.
+        misconception: MC-c3-bounded-partial-integrals
+
+  - id: Q-3.2-nlogn
+    type: twotier
+    objectives: [OBJ-3.2-2, OBJ-3.2-3]
+    level: mid
+    prompt: >-
+      הכריעו בעזרת מבחן האינטגרל: האם $\sum_{n=2}^{\infty}\frac{1}{n\ln n}$ מתכנס? (בקורס הטורים באינפי 1 הכרענו את אותו טור
+      במבחן העיבוי.)
+    choices:
+      - text: מתבדר
+        correct: true
+        feedback: >-
+          נכון. זו אותה תוצאה כמו במבחן העיבוי מאינפי 1, בדרך אחרת.
+      - text: מתכנס
+        feedback: >-
+          $\ln n$ גדל לאט מכל חזקה חיובית של $n$, והוא לא מספיק כדי להפוך את $\frac1n$ לטור מתכנס.
+        misconception: MC-c3-log-beats-power
+    reasons:
+      - text: '$\frac{1}{x\ln x}$ חיובית ויורדת ב-$[2,\infty)$, ו-$\int_2^R\frac{dx}{x\ln x}=\ln\ln R-\ln\ln2\to\infty$'
+        correct: true
+        feedback: >-
+          בדיוק. ההצבה $u=\ln x$ (שיעור 2.1) הופכת את האינטגרל ל-$\int_{\ln2}^{\ln R}\frac{du}{u}$. המכנה $x\ln x$ עולה,
+          ולכן הפונקציה יורדת, ומבחן האינטגרל חל.
+      - text: '$\frac{1}{n\ln n}\le\frac1n$ לכל $n\ge3$, והטור ההרמוני מתבדר'
+        feedback: >-
+          חסם מלעיל מתבדר לא אומר דבר. כדי להראות התבדרות צריך חסם **מלרע** מתבדר.
+        misconception: MC-c3-comparison-wrong-direction
+      - text: '$\frac{1}{x\ln x}$ דועכת מהר יותר מ-$\frac1x$, ולכן כמו $\frac{1}{x^{1+\varepsilon}}$'
+        feedback: >-
+          לכל $\varepsilon>0$, $\frac{1}{x\ln x}$ גדולה מ-$\frac{1}{x^{1+\varepsilon}}$ מנקודה מסוימת ($\ln x<x^\varepsilon$),
+          ולכן ההשוואה הזו לא עוזרת. החישוב הישיר נותן $\ln\ln R\to\infty$.
+        misconception: MC-c3-log-beats-power
+
+  - id: Q-3.2-sum-vs-int
+    type: numeric
+    objectives: [OBJ-3.2-2]
+    level: mid
+    prompt: >-
+      חשבו את $\int_1^\infty\frac{dx}{x(x+1)}$. תשובה מדויקת (אפשר לכתוב קבועים כמו $\ln 3$ או $\pi$).
+    answer: 0.693147180560
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\ln2$. $\frac{1}{x(x+1)}=\frac1x-\frac1{x+1}$, ולכן $\int_1^R=\ln\frac{R}{R+1}+\ln2\to\ln2$. שימו לב: הטור
+      $\sum_{n=1}^{\infty}\frac1{n(n+1)}$ שווה $1$ (טור טלסקופי, מאינפי 1), והאינטגרל $\ln 2$. מבחן האינטגרל מבטיח שניהם מתכנסים, לא
+      שהם שווים.
+    wrongFeedback: >-
+      פרקו לשברים חלקיים, $\frac1x-\frac1{x+1}$, חשבו את $\int_1^R$ ושלחו $R\to\infty$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $1$ הוא סכום הטור $\sum\frac{1}{n(n+1)}$, לא האינטגרל. מבחן האינטגרל אינו נותן שוויון בין השניים.
+        misconception: MC-c3-sum-equals-integral
+
+  - id: Q-3.2-tail-expr
+    type: expr
+    objectives: [OBJ-3.2-2]
+    level: mid
+    prompt: >-
+      לכל $N\in\mathbb{N}$ נסמן $R_N=\sum_{k=N+1}^{\infty}\frac{1}{k^3}$. כתבו את החסם העליון על $R_N$ שנותן מבחן
+      האינטגרל, כביטוי במשתנה n (במקום N).
+    answer: '1/(2*n^2)'
+    answerTex: '$R_N\le\int_N^\infty\frac{dx}{x^3}=\frac{1}{2N^2}$'
+    variables: [n]
+    domain: [1, 10]
+    correctFeedback: >-
+      נכון. $\frac{1}{k^3}\le\int_{k-1}^k\frac{dx}{x^3}$, וסכימה על $k\ge N+1$ נותנת $\int_N^\infty\frac{dx}{x^3}=\frac{1}{2N^2}$.
+      למשל ב-$N=10$: $R_{10}\approx0.004525\le0.005$.
+    wrongFeedback: >-
+      החסם העליון הוא אינטגרל שמתחיל ב-$N$: כל איבר $\frac1{k^3}$ קטן מהאינטגרל על $[k-1,k]$.
+    commonWrong:
+      - expr: '1/(2*(n+1)^2)'
+        feedback: >-
+          זה $\int_{N+1}^\infty\frac{dx}{x^3}$, החסם **התחתון**. למשל ב-$N=10$ הוא $\frac{1}{242}\approx0.00413$, קטן מ-$R_{10}\approx0.00452$.
+        misconception: MC-c3-tail-wrong-bounds
+      - expr: '1/n^2'
+        feedback: >-
+          הפונקציה הקדומה של $x^{-3}$ היא $-\frac{1}{2x^2}$; חסר הגורם $\frac12$.
+
+  - id: Q-3.2-two-ends
+    type: mc
+    objectives: [OBJ-3.2-3]
+    level: mid
+    prompt: >-
+      מה נכון לגבי $\int_0^\infty\frac{dx}{\sqrt x+x^2}$?
+    choices:
+      - text: 'מתכנס: ליד $0$ הפונקציה מתנהגת כמו $x^{-1/2}$, ובאינסוף כמו $x^{-2}$'
+        correct: true
+        feedback: >-
+          נכון. מפצלים ב-$1$. ליד $0$: $\sqrt x\cdot f(x)=\frac{\sqrt x}{\sqrt x+x^2}\to1$ ו-$p=\frac12<1$. באינסוף:
+          $x^2f(x)\to1$ ו-$p=2>1$. שני החלקים מתכנסים (הערך כ-$2.418$).
+      - text: 'מתבדר: ליד $0$ הפונקציה לא חסומה'
+        feedback: >-
+          פונקציה לא חסומה יכולה לתחום שטח סופי. ליד $0$ היא כמו $\frac1{\sqrt x}$, שהאינטגרל שלה על $(0,1]$ הוא $2$.
+        misconception: MC-c3-unbounded-means-divergent
+      - text: 'מתכנס: מספיק לבדוק באינסוף, ושם היא כמו $x^{-2}$'
+        feedback: >-
+          המסקנה נכונה והנימוק חסר: יש נקודה בעייתית גם ב-$0$, וצריך לבדוק גם אותה. עם $\frac{1}{x+x^2}$ אותו נימוק היה
+          נותן "מתכנס", והאינטגרל שם מתבדר ליד $0$.
+        misconception: MC-c3-one-endpoint-enough
+      - text: 'מתבדר: ליד $0$ הפונקציה כמו $x^{-1/2}$, ו-$\frac12<1$'
+        feedback: >-
+          ליד $0$ התנאי להתכנסות הוא $p<1$, ו-$\frac12<1$, ולכן החלק הזה מתכנס.
+        misconception: MC-c3-p-test-reversed
+
+  - id: Q-3.2-classify
+    type: multi
+    objectives: [OBJ-3.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אילו מהאינטגרלים הבאים מתכנסים? סמנו את כולם.
+    choices:
+      - text: '$\int_0^1\frac{dx}{\sqrt{\sin x}}$'
+        correct: true
+        feedback: 'נכון: $\frac{\sqrt x}{\sqrt{\sin x}}\to1$, כלומר כמו $x^{-1/2}$ ליד $0$.'
+      - text: '$\int_1^\infty\frac{\ln x}{x^2}\,dx$'
+        correct: true
+        feedback: >-
+          נכון: $\frac{x^{3/2}\ln x}{x^2}=\frac{\ln x}{\sqrt x}\to0$, ולכן מנקודה מסוימת $\frac{\ln x}{x^2}\le x^{-3/2}$.
+          הלוגריתם "אוכל" רק חלק קטן מהחזקה.
+      - text: '$\int_2^\infty\frac{dx}{x\ln^2x}$'
+        correct: true
+        feedback: 'נכון: $\int_2^R\frac{dx}{x\ln^2x}=\frac1{\ln2}-\frac{1}{\ln R}\to\frac{1}{\ln2}$.'
+      - text: '$\int_0^1\frac{dx}{\sin x}$'
+        feedback: >-
+          $\frac{x}{\sin x}\to1$, כלומר כמו $\frac1x$ ליד $0$: המקרה הגבולי $p=1$, שמתבדר.
+        misconception: MC-c3-borderline-p-one
+      - text: '$\int_2^\infty\frac{dx}{x\ln x}$'
+        feedback: >-
+          $\int_2^R\frac{dx}{x\ln x}=\ln\ln R-\ln\ln2\to\infty$. גורם $\ln x$ אחד לא מספיק; $\ln^2x$ כבר כן.
+        misconception: MC-c3-log-beats-power
+
+  - id: Q-3.2-ln-sqrt
+    type: twotier
+    objectives: [OBJ-3.2-3, OBJ-3.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\int_0^1\frac{\ln x}{\sqrt x}\,dx$ מתכנס.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון, וערכו $-4$ (בחלקים: $\left[2\sqrt x\ln x-4\sqrt x\right]_\varepsilon^1\to-4$).
+      - text: לא נכון
+        feedback: >-
+          שני הגורמים לא חסומים ליד $0$, אבל $|\ln x|$ גדל לאט מכל חזקה שלילית של $x$, והמכפלה עדיין מתנהגת טוב מספיק.
+        misconception: MC-c3-unbounded-means-divergent
+    reasons:
+      - text: '$x^{1/4}\ln x\to0$, ולכן $0\le-\frac{\ln x}{\sqrt x}\le x^{-3/4}$ ליד $0$, ו-$\frac34<1$'
+        correct: true
+        feedback: >-
+          בדיוק. הפונקציה שלילית ב-$(0,1)$, ולכן משווים את $-f\ge0$. גורם לוגריתמי ליד $0$ עולה לכל היותר "חזקה
+          קטנה כרצוננו".
+      - text: 'מכפלה של שתי פונקציות לא חסומות לא חסומה, ולכן האינטגרל מתבדר'
+        feedback: >-
+          חוסר חסימות לא קובע: $\frac{1}{\sqrt x}$ לא חסומה ו-$\int_0^1\frac{dx}{\sqrt x}=2$. מה שקובע הוא קצב הגדילה.
+        misconception: MC-c3-unbounded-means-divergent
+      - text: 'השוואה גבולית עם $x^{-1/2}$: המנה $\ln x\to-\infty$, ולכן מתבדר'
+        feedback: >-
+          מנה ששואפת ל-$\pm\infty$ אומרת רק ש-$|f|$ גדולה מ-$g$ ליד $0$, וזה מעביר התבדרות של $\int g$, לא התכנסות. צריך
+          פונקציית השוואה אחרת, $x^{-3/4}$.
+        misconception: MC-c3-limit-comparison-zero-case
+
+  - id: Q-3.2-param
+    type: mc
+    objectives: [OBJ-3.2-3]
+    level: exam
+    prompt: >-
+      לאילו ערכים ממשיים של $a$ מתכנס $\int_0^\infty\frac{x^a}{1+x^3}\,dx$?
+    choices:
+      - text: '$-1<a<2$'
+        correct: true
+        feedback: >-
+          נכון. ליד $0$ הפונקציה כמו $x^a=\frac{1}{x^{-a}}$: צריך $-a<1$, כלומר $a>-1$. באינסוף היא כמו
+          $x^{a-3}=\frac1{x^{3-a}}$: צריך $3-a>1$, כלומר $a<2$. שני החלקים צריכים להתכנס.
+      - text: '$a<2$'
+        feedback: >-
+          זה רק התנאי באינסוף. ב-$0$ יש נקודה בעייתית כש-$a<0$: עם $a=-2$ הפונקציה כמו $\frac1{x^2}$ ליד $0$, והאינטגרל מתבדר.
+        misconception: MC-c3-one-endpoint-enough
+      - text: '$-1\le a\le2$'
+        feedback: >-
+          בקצוות $a=-1$ ו-$a=2$ מתקבל המקרה הגבולי $\frac1x$ (ליד $0$ או באינסוף), שמתבדר.
+        misconception: MC-c3-borderline-p-one
+      - text: 'לאף $a$'
+        feedback: >-
+          זה יוצא כשמחליפים את התנאים: $p>1$ ליד $0$ ו-$p<1$ באינסוף. הנכון הפוך: ליד $0$ $p<1$, באינסוף $p>1$.
+        misconception: MC-c3-p-test-reversed
+
+  - id: Q-3.2-no-monotone
+    type: twotier
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $f$ רציפה ואי-שלילית ב-$[1,\infty)$ והטור $\sum_{n=1}^{\infty}f(n)$ מתכנס, אז $\int_1^\infty f$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. בלי מונוטוניות הערכים בנקודות הטבעיות לא מייצגים את הפונקציה.
+      - text: נכון, לפי מבחן האינטגרל
+        feedback: >-
+          מבחן האינטגרל דורש ש-$f$ יורדת. בלעדיו: $f(x)=\sin^2(\pi x)$, $f(n)=0$, והאינטגרל מתבדר.
+        misconception: MC-c3-integral-test-no-monotone
+    reasons:
+      - text: '$f(x)=\sin^2(\pi x)$: $f(n)=0$ לכל $n$, ו-$\int_1^R f=\frac{R-1}{2}-\frac{\sin(2\pi R)}{4\pi}\to\infty$'
+        correct: true
+        feedback: >-
+          בדיוק. ($\sin^2(\pi x)=\frac{1-\cos(2\pi x)}{2}$.) גם הכיוון השני נכשל בלי מונוטוניות: פונקציית הקוצים של שיעור
+          3.1 מקיימת $f(n)=1$ והאינטגרל שלה מתכנס.
+      - text: 'בהוכחת מבחן האינטגרל משתמשים רק בכך ש-$f\ge0$'
+        feedback: >-
+          ההוכחה משתמשת ב-$f(k+1)\le f(x)\le f(k)$ בקטע $[k,k+1]$, כלומר בכך ש-$f$ יורדת.
+        misconception: MC-c3-integral-test-no-monotone
+      - text: 'האינטגרל שווה לסכום הטור, ולכן סופי'
+        feedback: >-
+          גם לפונקציה יורדת האינטגרל והסכום אינם שווים; המבחן נותן רק "מתכנסים יחד".
+        misconception: MC-c3-sum-equals-integral
+
+  - id: Q-3.2-test-proof
+    type: rank
+    objectives: [OBJ-3.2-2]
+    level: exam
+    prompt: >-
+      הוכחת מבחן האינטגרל: $f$ חיובית ויורדת ב-$[1,\infty)$, ו-$S_n=\sum_{k=1}^{n}f(k)$. הוכיחו ש-$\sum f(n)$
+      מתכנס אם ורק אם $\int_1^\infty f$ מתכנס.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: mono
+        label: '$f$ יורדת, ולכן לכל $k$ ולכל $x\in[k,k+1]$: $f(k+1)\le f(x)\le f(k)$.'
+      - id: integ
+        label: '$f$ מונוטונית ולכן אינטגרבילית בכל קטע (שיעור 1.3); ממונוטוניות האינטגרל: $f(k+1)\le\int_k^{k+1}f\le f(k)$.'
+      - id: sum
+        label: 'סוכמים על $k=1,\dots,n-1$: $S_n-f(1)\le\int_1^n f\le S_{n-1}$.'
+      - id: dir1
+        label: 'אם $\int_1^\infty f$ מתכנס: $S_n\le f(1)+\int_1^\infty f$ (כי $f\ge0$), טור חיובי עם סכומים חלקיים חסומים, ולכן מתכנס (מאינפי 1).'
+      - id: dir2
+        label: 'אם $\sum f(n)=S$ מתכנס: $\int_1^R f\le\int_1^{n}f\le S_{n-1}\le S$ לכל $n\ge R$, ו-$R\mapsto\int_1^R f$ עולה וחסומה, ולכן מתכנסת.'
+    order: [mono, integ, sum, dir1, dir2]
+    correctFeedback: >-
+      נכון. אותו אי-שוויון של שלב הסכימה נותן גם את הערכת הזנב: $\int_{N+1}^\infty f\le\sum_{n>N}f(n)\le\int_N^\infty f$.
+    wrongFeedback: >-
+      התחילו מהמונוטוניות בקטע אחד, עברו לאינטגרל על הקטע, סכמו, ורק אז הסיקו כל אחד משני הכיוונים.

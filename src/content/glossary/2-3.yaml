@@ -1,0 +1,10 @@
+# Terms first defined in lesson 2.3 (rational functions and partial fractions).
+- id: partial-fractions
+  term: שברים חלקיים
+  en: partial fractions
+  definition: >-
+    כל פונקציה רציונלית אמיתית $\frac{r}{q}$ (מעלת המונה קטנה ממעלת המכנה) היא סכום של שברים מהצורה
+    $\frac{A}{(x-a)^k}$, לכל גורם לינארי $(x-a)^m$ של $q$ ולכל $k\le m$, ומהצורה $\frac{Bx+C}{(x^2+px+s)^k}$, לכל
+    גורם ריבועי אי-פריק $(x^2+px+s)^m$ ולכל $k\le m$. כשהמעלה אינה קטנה, מחלקים קודם עם שארית.
+  reject: []
+  lesson: '2.3'

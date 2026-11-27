@@ -1,0 +1,362 @@
+# Lesson 7.4 — a first step in R^n: distance, convergence, open sets (chapter 7, bridge to Advanced Infi 1).
+# Objectives (src/course.ts):
+#   OBJ-7.4-1  define the Euclidean norm and distance in R^n; prove the triangle inequality with Cauchy–Schwarz
+#   OBJ-7.4-2  a sequence in R^n converges iff every coordinate does; Bolzano–Weierstrass in R^n
+#   OBJ-7.4-3  define open and closed sets; see uniform convergence as convergence in the sup-distance
+# The questions lead into advinfilab chapter 1 (norms 1, 2 and max, open and closed sets, the sup metric).
+# Numbers recomputed in screens/tools/recompute-ch7.py.
+chapter: 7
+questions:
+  - id: Q-7.4-norm
+    type: numeric
+    objectives: [OBJ-7.4-1]
+    level: basic
+    prompt: 'חשבו את הנורמה האוקלידית $\|x\|$ של $x=(1,-2,2)\in\mathbb{R}^3$.'
+    answer: 3
+    tolerance: 0.001
+    correctFeedback: 'נכון: $\|x\|=\sqrt{1^2+(-2)^2+2^2}=\sqrt9=3$.'
+    wrongFeedback: 'הנורמה האוקלידית היא שורש סכום הריבועים של הרכיבים.'
+    commonWrong:
+      - value: 1
+        feedback: 'זה סכום הרכיבים $1-2+2$. אורך אינו יכול לבטל רכיבים זה את זה: מעלים בריבוע.'
+        misconception: MC-c7-norm-sum
+      - value: 5
+        feedback: >-
+          $|1|+|-2|+|2|=5$ הוא סכום הערכים המוחלטים: נורמה אחרת (באינפי מתקדם 1, "נורמה 1"), לא האוקלידית.
+        misconception: MC-c7-norm-sum
+      - value: 9
+        feedback: 'זה $\|x\|^2$. שכחתם להוציא שורש.'
+
+  - id: Q-7.4-componentwise
+    type: twotier
+    objectives: [OBJ-7.4-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $x_k=\left(x_k^{(1)},\dots,x_k^{(n)}\right)$ סדרה ב-$\mathbb{R}^n$ ו-$a\in\mathbb{R}^n$. נכון או לא נכון:
+      $\|x_k-a\|\to0$ אם ורק אם $x_k^{(i)}\to a^{(i)}$ לכל $i=1,\dots,n$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. כך מעבירים כל שאלת התכנסות ב-$\mathbb{R}^n$ ל-$n$ שאלות על סדרות של מספרים.'
+      - text: 'לא נכון: צריך גם שהנורמות $\|x_k\|$ יתכנסו'
+        feedback: >-
+          התכנסות של הנורמות נובעת מהתכנסות הרכיבים ($\big|\|x_k\|-\|a\|\big|\le\|x_k-a\|$), ואינה תנאי נוסף.
+    reasons:
+      - text: 'לכל $i$: $\left|x_k^{(i)}-a^{(i)}\right|\le\|x_k-a\|\le\sum_{j=1}^{n}\left|x_k^{(j)}-a^{(j)}\right|$'
+        correct: true
+        feedback: >-
+          בדיוק. האי-שוויון השמאלי נותן את הכיוון "$\Rightarrow$", והימני, עם סכום של $n$ סדרות ששואפות ל-$0$, את
+          "$\Leftarrow$". הימני נובע מאי-שוויון המשולש עם $x-a=\sum_j\left(x^{(j)}-a^{(j)}\right)e_j$.
+      - text: '$\|x_k-a\|=\sum_{i=1}^{n}\left|x_k^{(i)}-a^{(i)}\right|$'
+        feedback: >-
+          זה לא השוויון הנכון: הנורמה האוקלידית היא שורש סכום הריבועים. אבל הסכום הוא חסם עליון, וזה מה שצריך.
+        misconception: MC-c7-norm-sum
+      - text: 'אם הנורמות $\|x_k\|$ מתכנסות ל-$\|a\|$, גם כל רכיב מתכנס'
+        feedback: >-
+          לא: $x_k=\left((-1)^k,0\right)$ מקיימת $\|x_k\|=1$ לכל $k$, והרכיב הראשון אינו מתכנס.
+
+  - id: Q-7.4-limit-norm
+    type: numeric
+    objectives: [OBJ-7.4-2]
+    level: basic
+    prompt: >-
+      $x_k=\left(\frac{3k}{k+1},\ 4+\frac{(-1)^k}{k}\right)\in\mathbb{R}^2$. חשבו את $\lim_{k\to\infty}\|x_k\|$.
+    answer: 5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. הרכיבים מתכנסים ל-$3$ ול-$4$, ולכן $x_k\to(3,4)$, והנורמה רציפה:
+      $\|x_k\|\to\sqrt{9+16}=5$.
+    wrongFeedback: 'מצאו את הגבול של כל רכיב, ואז את הנורמה של וקטור הגבול.'
+    commonWrong:
+      - value: 7
+        feedback: '$3+4$ הוא סכום הרכיבים; הנורמה האוקלידית היא $\sqrt{3^2+4^2}$.'
+        misconception: MC-c7-norm-sum
+      - value: 25
+        feedback: 'זה $\|(3,4)\|^2$. שכחתם להוציא שורש.'
+
+  - id: Q-7.4-open-multi
+    type: multi
+    objectives: [OBJ-7.4-3]
+    level: basic
+    qualitative: true
+    prompt: 'אילו מהקבוצות הבאות ב-$\mathbb{R}^2$ פתוחות? סמנו את כולן.'
+    choices:
+      - text: 'העיגול הפתוח $\{(x,y):x^2+y^2<1\}$'
+        correct: true
+        feedback: >-
+          נכון. אם $\|a\|<1$, הכדור ברדיוס $r=1-\|a\|$ סביב $a$ מוכל בעיגול: לפי אי-שוויון המשולש
+          $\|x\|\le\|x-a\|+\|a\|<1$.
+      - text: 'חצי המישור $\{(x,y):x>0\}$'
+        correct: true
+        feedback: 'נכון. סביב $(a,b)$ עם $a>0$ הכדור ברדיוס $a$ מוכל בחצי המישור, כי $|x-a|\le\|(x,y)-(a,b)\|<a$.'
+      - text: '$\mathbb{R}^2$ כולו'
+        correct: true
+        feedback: 'נכון: כל כדור מוכל ב-$\mathbb{R}^2$.'
+      - text: 'העיגול הסגור $\{(x,y):x^2+y^2\le1\}$'
+        feedback: >-
+          הנקודה $(1,0)$ שייכת לו, וכל כדור סביבה מכיל את $\left(1+\frac r2,0\right)$, שאינה בעיגול.
+        misconception: MC-c7-open-ball-everywhere
+      - text: 'ציר ה-$x$, $\{(x,0):x\in\mathbb{R}\}$'
+        feedback: >-
+          כל כדור סביב $(a,0)$ מכיל את $\left(a,\frac r2\right)$, שאינה על הציר. ב-$\mathbb{R}$ הישר פתוח, אבל כאן
+          הוא תת-קבוצה של המישור.
+        misconception: MC-c7-open-ball-everywhere
+
+  - id: Q-7.4-sup-dist
+    type: numeric
+    objectives: [OBJ-7.4-3]
+    level: basic
+    prompt: >-
+      מרחק הסופרמום בין שתי פונקציות רציפות ב-$[0,1]$ הוא $d_\infty(f,g)=\sup_{x\in[0,1]}|f(x)-g(x)|$. חשבו את
+      $d_\infty(f,g)$ עבור $f(x)=x$ ו-$g(x)=x^2$. תשובה מדויקת.
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון: $x-x^2$ מקבלת מקסימום ב-$x=\frac12$, שם ערכה $\frac14$. ב-$d_\infty$, $f_n\to f$ פירושו בדיוק התכנסות
+      במידה שווה (שיעור 4.2).
+    wrongFeedback: 'מצאו את המקסימום של $|x-x^2|$ בקטע.'
+    commonWrong:
+      - value: 0.166666666667
+        feedback: >-
+          $\int_0^1(x-x^2)\,dx=\frac16$ הוא מרחק אחר, "מרחק האינטגרל". כאן לוקחים את ההפרש הגדול ביותר.
+      - value: 0
+        feedback: 'בקצוות ההפרש $0$, אבל הסופרמום נלקח על כל הקטע.'
+
+  - id: Q-7.4-cs-max
+    type: numeric
+    objectives: [OBJ-7.4-1]
+    level: mid
+    prompt: >-
+      מהו הערך הגדול ביותר של $2a+3b+6c$ כאשר $a^2+b^2+c^2=1$?
+    answer: 7
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי קושי-שוורץ $2a+3b+6c=\langle(2,3,6),(a,b,c)\rangle\le\|(2,3,6)\|\cdot1=\sqrt{49}=7$, ויש שוויון
+      ב-$(a,b,c)=\frac17(2,3,6)$, כפולה של $(2,3,6)$.
+    wrongFeedback: 'כתבו את הביטוי כמכפלה פנימית של $(2,3,6)$ ו-$(a,b,c)$ והפעילו את קושי-שוורץ.'
+    commonWrong:
+      - value: 11
+        feedback: >-
+          $2+3+6$ מתקבל ב-$a=b=c=1$, אבל אז $a^2+b^2+c^2=3\ne1$.
+        misconception: MC-c7-norm-sum
+      - value: 49
+        feedback: 'זה $\|(2,3,6)\|^2$; החסם הוא $\|(2,3,6)\|=7$.'
+
+  - id: Q-7.4-cs-equality
+    type: mc
+    objectives: [OBJ-7.4-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      עם $\langle x,y\rangle=\sum_i x_iy_i$: מתי מתקיים שוויון $|\langle x,y\rangle|=\|x\|\,\|y\|$ עבור $x,y\in\mathbb{R}^n$?
+    choices:
+      - text: 'בדיוק כשאחד הווקטורים הוא כפולה של השני'
+        correct: true
+        feedback: >-
+          נכון. אם $y\ne0$, הפונקציה $\varphi(t)=\|x-ty\|^2$ מקבלת את הערך $0$ בדיוק כש-$x=ty$, וזה המקרה שבו
+          הדיסקרימיננטה מתאפסת.
+      - text: 'רק כש-$x=y$'
+        feedback: >-
+          $x=(1,2)$ ו-$y=(-2,-4)$: $|\langle x,y\rangle|=10=\sqrt5\cdot\sqrt{20}$. כל כפולה, גם שלילית, נותנת שוויון.
+        misconception: MC-c7-cs-equality-equal
+      - text: 'כש-$x$ ו-$y$ מאונכים, $\langle x,y\rangle=0$'
+        feedback: >-
+          אז אגף שמאל $0$, ואגף ימין $0$ רק אם אחד מהם $0$. ל-$(1,0)$ ו-$(0,1)$: $0<1$. ניצבות היא המקרה הרחוק ביותר
+          משוויון.
+      - text: 'אף פעם, האי-שוויון תמיד חזק'
+        feedback: 'ל-$y=x\ne0$: $\langle x,x\rangle=\|x\|^2$, שוויון.'
+        misconception: MC-c7-cs-equality-equal
+
+  - id: Q-7.4-triangle-rank
+    type: rank
+    objectives: [OBJ-7.4-1]
+    level: mid
+    prompt: 'הוכחה של אי-שוויון המשולש $\|x+y\|\le\|x\|+\|y\|$ ב-$\mathbb{R}^n$ בעזרת קושי-שוורץ.'
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: expand
+        label: '$\|x+y\|^2=\sum_i(x_i+y_i)^2=\|x\|^2+2\langle x,y\rangle+\|y\|^2$.'
+      - id: cs
+        label: 'את המחובר האמצעי חוסמים בקושי-שוורץ: $2\langle x,y\rangle\le2|\langle x,y\rangle|\le2\|x\|\,\|y\|$.'
+      - id: square
+        label: 'לכן $\|x+y\|^2\le\|x\|^2+2\|x\|\,\|y\|+\|y\|^2=\left(\|x\|+\|y\|\right)^2$.'
+      - id: root
+        label: 'שני האגפים אי-שליליים, והשורש עולה, ולכן $\|x+y\|\le\|x\|+\|y\|$.'
+    order: [expand, cs, square, root]
+    correctFeedback: >-
+      נכון. ממנו נובע אי-שוויון המשולש למרחק: $\|x-z\|\le\|x-y\|+\|y-z\|$ (מציבים $x-y$ ו-$y-z$). זו אחת משלוש
+      האקסיומות של מטריקה שבהן פותח אינפי מתקדם 1.
+    wrongFeedback: 'פתחו את הריבוע, חסמו את המחובר האמצעי בקושי-שוורץ, זהו ריבוע של סכום, ורק בסוף הוציאו שורש.'
+
+  - id: Q-7.4-norms-compare
+    type: mc
+    objectives: [OBJ-7.4-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      עבור $x\in\mathbb{R}^n$ נסמן $\|x\|_\infty=\max_i|x_i|$. איזה מהבאים נכון לכל $x\in\mathbb{R}^n$?
+    choices:
+      - text: '$\|x\|_\infty\le\|x\|\le\sqrt n\,\|x\|_\infty$'
+        correct: true
+        feedback: >-
+          נכון. $\max_i x_i^2\le\sum_i x_i^2\le n\max_i x_i^2$, ומוציאים שורש. לכן $\|x_k-a\|\to0$ אם ורק אם
+          $\|x_k-a\|_\infty\to0$: שתי הנורמות נותנות אותן סדרות מתכנסות. באינפי מתקדם 1 זו "שקילות ליפשיץ".
+      - text: '$\|x\|\le\|x\|_\infty$'
+        feedback: 'ל-$x=(1,1)$: $\|x\|=\sqrt2>1=\|x\|_\infty$.'
+      - text: '$\|x\|=|x_1|+\dots+|x_n|$, ולכן $\|x\|\le n\|x\|_\infty$ ואין חסם טוב יותר'
+        feedback: >-
+          $\|x\|$ אינו סכום הערכים המוחלטים; הוא שורש סכום הריבועים, והחסם הוא $\sqrt n\,\|x\|_\infty$, הדוק
+          ב-$x=(1,\dots,1)$.
+        misconception: MC-c7-norm-sum
+      - text: '$\|x\|=\|x\|_\infty$ ב-$\mathbb{R}^2$'
+        feedback: 'ל-$(3,-4)$: $\|x\|=5$ ו-$\|x\|_\infty=4$.'
+
+  - id: Q-7.4-bw
+    type: twotier
+    objectives: [OBJ-7.4-2]
+    level: mid
+    qualitative: true
+    prompt: 'נכון או לא נכון: לכל סדרה חסומה ב-$\mathbb{R}^2$ יש תת-סדרה מתכנסת.'
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון: בולצאנו-ויירשטראס ב-$\mathbb{R}^n$. "חסומה" פירושו $\|x_k\|\le M$ לכל $k$.'
+      - text: 'לא נכון: זה נכון רק ב-$\mathbb{R}$'
+        feedback: 'כל רכיב של סדרה חסומה הוא סדרה חסומה של מספרים, ושני שימושים במשפט מ-$\mathbb{R}$ מספיקים.'
+    reasons:
+      - text: 'בוחרים תת-סדרה $x_{k_j}$ שבה הרכיב הראשון מתכנס, ו**מתוכה** תת-סדרה שבה גם הרכיב השני מתכנס; לפי ההתכנסות לפי רכיבים, התת-סדרה האחרונה מתכנסת'
+        correct: true
+        feedback: >-
+          בדיוק. תת-סדרה של סדרה מתכנסת מתכנסת לאותו גבול, ולכן ברכיב הראשון ההתכנסות נשמרת. ב-$\mathbb{R}^n$ חוזרים
+          על הצעד $n$ פעמים.
+      - text: 'בוחרים תת-סדרה שבה הרכיב הראשון מתכנס ותת-סדרה (אחרת) שבה הרכיב השני מתכנס'
+        feedback: >-
+          התת-סדרות יכולות להשתמש באינדקסים זרים: אם לרכיב הראשון נבחרו האינדקסים הזוגיים ולשני האי-זוגיים, הזוגות
+          $\left(x^{(1)}_{2j},x^{(2)}_{2j+1}\right)$ אינם איברים של הסדרה. צריך תת-סדרה **אחת** של הווקטורים.
+        misconception: MC-c7-bw-separate-subsequences
+      - text: 'סדרה חסומה ב-$\mathbb{R}^2$ מתכנסת'
+        feedback: '$x_k=\left((-1)^k,0\right)$ חסומה ואינה מתכנסת. המשפט מבטיח רק תת-סדרה.'
+
+  - id: Q-7.4-subseq-multi
+    type: multi
+    objectives: [OBJ-7.4-2]
+    level: mid
+    prompt: 'לאילו מהסדרות הבאות ב-$\mathbb{R}^2$ יש תת-סדרה מתכנסת? סמנו את כולן.'
+    choices:
+      - text: '$x_k=\left((-1)^k,\ \sin k\right)$'
+        correct: true
+        feedback: 'נכון: $\|x_k\|\le\sqrt2$, ולפי בולצאנו-ויירשטראס ב-$\mathbb{R}^2$ יש תת-סדרה מתכנסת.'
+      - text: '$x_k=\left(\cos k,\ k^{(-1)^k}\right)$'
+        correct: true
+        feedback: >-
+          נכון, אף שהסדרה אינה חסומה (ל-$k$ זוגי הרכיב השני $k$). התת-סדרה של האי-זוגיים,
+          $\left(\cos k,\frac1k\right)$, חסומה, ולה יש תת-סדרה מתכנסת. חסימות היא תנאי מספיק, לא הכרחי.
+      - text: '$x_k=\left(k,\ \frac1k\right)$'
+        feedback: >-
+          בכל תת-סדרה הרכיב הראשון שואף לאינסוף, ולכן אף תת-סדרה אינה מתכנסת.
+      - text: '$x_k=\left((-1)^kk,\ 0\right)$'
+        feedback: '$\|x_k\|=k\to\infty$ לאורך כל תת-סדרה, ולכן אין תת-סדרה מתכנסת.'
+
+  - id: Q-7.4-not-open-closed
+    type: twotier
+    objectives: [OBJ-7.4-3]
+    level: mid
+    qualitative: true
+    prompt: 'נכון או לא נכון: קבוצה ב-$\mathbb{R}$ שאינה פתוחה היא סגורה.'
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. "פתוחה" ו"סגורה" אינן הפכים.'
+      - text: נכון
+        feedback: '$[0,1)$ אינה פתוחה ואינה סגורה.'
+        misconception: MC-c7-not-open-is-closed
+    reasons:
+      - text: '$[0,1)$ אינה פתוחה (אין קטע סביב $0$ בתוכה) ואינה סגורה (הסדרה $1-\frac1n$ בתוכה מתכנסת ל-$1$, שאינו בה)'
+        correct: true
+        feedback: >-
+          בדיוק. ובכיוון השני, $\mathbb{R}$ והקבוצה הריקה גם פתוחות וגם סגורות. באינפי מתקדם 1 תכריעו את ארבע
+          האפשרויות במרחבים כלליים.
+      - text: 'סגורה מוגדרת כ"לא פתוחה"'
+        feedback: 'סגורה מוגדרת כקבוצה שהמשלים שלה פתוח; באופן שקול, כזו שמכילה את גבולות הסדרות המתכנסות שלה.'
+        misconception: MC-c7-not-open-is-closed
+      - text: 'כל קבוצה ב-$\mathbb{R}$ היא איחוד של קטעים, ולכן פתוחה או סגורה'
+        feedback: '$\mathbb{Q}$ אינה פתוחה ואינה סגורה, ו-$[0,1)$ היא קטע אחד שאינו פתוח ואינו סגור.'
+        misconception: MC-c7-not-open-is-closed
+
+  - id: Q-7.4-sup-uniform
+    type: twotier
+    objectives: [OBJ-7.4-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: עבור $f_n(x)=x^n$ ב-$[0,1)$ מתקיים $\sup_{x\in[0,1)}|f_n(x)-0|\to0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. ההתכנסות ל-$0$ היא נקודתית ולא במידה שווה ב-$[0,1)$.'
+      - text: נכון
+        feedback: '$x^n\to0$ לכל $x\in[0,1)$, אבל לכל $n$ יש $x$ קרוב ל-$1$ עם $x^n>\frac12$.'
+        misconception: MC-c7-pointwise-is-sup-close
+    reasons:
+      - text: 'לכל $n$: $\sup_{[0,1)}x^n=1$, כי $x^n\to1$ כש-$x\to1^-$'
+        correct: true
+        feedback: >-
+          בדיוק. המרחק $d_\infty(f_n,0)=1$ לכל $n$, ולכן $f_n$ אינה מתכנסת ל-$0$ במרחק הסופרמום, כלומר לא במידה שווה
+          (שיעור 4.2). לעומת זאת ב-$\left[0,\frac12\right]$ המרחק $2^{-n}\to0$.
+      - text: 'לכל $x$ קבוע $x^n\to0$, ולכן גם הסופרמום שואף ל-$0$'
+        feedback: 'זו התכנסות נקודתית; את הסופרמום לוקחים לפני הגבול, וה-$x$ הגרוע זז עם $n$.'
+        misconception: MC-c7-pointwise-is-sup-close
+      - text: 'הסופרמום הוא $0$ כי $1\notin[0,1)$'
+        feedback: 'סופרמום אינו מקסימום: $1$ אינו מתקבל, אבל $x^n$ מתקרבת אליו כרצוננו.'
+
+  - id: Q-7.4-cs-proof
+    type: twotier
+    objectives: [OBJ-7.4-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $x,y\in\mathbb{R}^n$, $y\ne0$, ו-$\varphi(t)=\|x-ty\|^2=\|y\|^2t^2-2\langle x,y\rangle t+\|x\|^2$. נכון או לא
+      נכון: מכך ש-$\varphi(t)\ge0$ לכל $t\in\mathbb{R}$ נובע $\langle x,y\rangle^2\le\|x\|^2\|y\|^2$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון: זו ההוכחה של אי-שוויון קושי-שוורץ.'
+      - text: 'לא נכון: צריך גם ש-$\langle x,y\rangle\ge0$'
+        feedback: 'הסימן של $\langle x,y\rangle$ לא משנה: הוא מופיע בריבוע בדיסקרימיננטה.'
+    reasons:
+      - text: 'לפולינום ריבועי עם מקדם מוביל חיובי שאינו שלילי בשום מקום יש לכל היותר שורש ממשי אחד, ולכן הדיסקרימיננטה $4\langle x,y\rangle^2-4\|x\|^2\|y\|^2\le0$'
+        correct: true
+        feedback: >-
+          בדיוק. דרך שנייה: מציבים את נקודת המינימום $t_0=\frac{\langle x,y\rangle}{\|y\|^2}$ ומקבלים
+          $0\le\varphi(t_0)=\|x\|^2-\frac{\langle x,y\rangle^2}{\|y\|^2}$.
+      - text: 'כל המקדמים של $\varphi$ אי-שליליים'
+        feedback: 'המקדם $-2\langle x,y\rangle$ שלילי כש-$\langle x,y\rangle>0$. אי-שליליות של $\varphi$ אינה עוברת למקדמים.'
+      - text: '$\varphi(0)=\|x\|^2\ge0$'
+        feedback: 'ערך אחד לא אומר דבר על $\langle x,y\rangle$. צריך ש-$\varphi\ge0$ **לכל** $t$.'
+
+  - id: Q-7.4-intersection
+    type: twotier
+    objectives: [OBJ-7.4-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם $U_1,U_2,U_3,\dots$ קבוצות פתוחות ב-$\mathbb{R}$, אז $\bigcap_{k=1}^{\infty}U_k$ פתוחה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. רק חיתוך של מספר **סופי** של קבוצות פתוחות פתוח בהכרח.'
+      - text: נכון
+        feedback: '$\bigcap_{k}\left(-\frac1k,\frac1k\right)=\{0\}$, ונקודה אינה קבוצה פתוחה ב-$\mathbb{R}$.'
+        misconception: MC-c7-intersection-open
+    reasons:
+      - text: '$\bigcap_{k=1}^{\infty}\left(-\frac1k,\frac1k\right)=\{0\}$: הרדיוס שעובד עבור $0$ בכל $U_k$ הוא $\frac1k$, והמינימום על אינסוף $k$-ים אינו חיובי'
+        correct: true
+        feedback: >-
+          בדיוק. בחיתוך סופי לוקחים $r=\min(r_1,\dots,r_m)>0$; באינסוף קבוצות האינפימום של הרדיוסים יכול להיות $0$.
+          (בכיוון השני, איחוד של כל משפחה של קבוצות פתוחות פתוח.)
+      - text: 'בכל $U_k$ יש כדור סביב כל נקודה של החיתוך, ולכן יש כדור בחיתוך'
+        feedback: 'הכדורים שונים בכל $U_k$; צריך כדור **אחד** שמוכל בכולן, והרדיוסים יכולים לשאוף ל-$0$.'
+        misconception: MC-c7-intersection-open
+      - text: 'החיתוך של קבוצות פתוחות הוא תמיד ריק'
+        feedback: '$(0,2)\cap(1,3)=(1,2)$ פתוח ולא ריק, ובדוגמה הנכונה החיתוך $\{0\}$.'

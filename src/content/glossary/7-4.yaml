@@ -1,0 +1,33 @@
+# Terms first defined in lesson 7.4.
+- id: euclidean-norm
+  term: נורמה אוקלידית
+  en: Euclidean norm
+  symbol: '\|x\|'
+  definition: >-
+    ל-$x=(x_1,\dots,x_n)\in\mathbb{R}^n$: $\|x\|=\sqrt{x_1^2+\dots+x_n^2}$, האורך של $x$. המרחק האוקלידי בין $x$ ל-$y$
+    הוא $\|x-y\|$. הנורמה מקיימת $\|x\|\ge0$ עם שוויון רק ב-$0$, $\|tx\|=|t|\,\|x\|$, ואי-שוויון המשולש
+    $\|x+y\|\le\|x\|+\|y\|$.
+  lesson: '7.4'
+- id: cauchy-schwarz
+  term: אי-שוויון קושי-שוורץ
+  en: Cauchy–Schwarz inequality
+  symbol: '|\langle x,y\rangle|\le\|x\|\,\|y\|'
+  definition: >-
+    לכל $x,y\in\mathbb{R}^n$, עם המכפלה הפנימית $\langle x,y\rangle=\sum_{i=1}^{n}x_iy_i$:
+    $|\langle x,y\rangle|\le\|x\|\,\|y\|$, ושוויון מתקיים בדיוק כשאחד הווקטורים הוא כפולה של השני. ממנו נובע
+    אי-שוויון המשולש.
+  lesson: '7.4'
+- id: open-set
+  term: קבוצה פתוחה
+  en: open set
+  definition: >-
+    $A\subseteq\mathbb{R}^n$ פתוחה אם לכל $a\in A$ יש $r>0$ כך שהכדור הפתוח $\{x:\|x-a\|<r\}$ מוכל ב-$A$. איחוד של
+    קבוצות פתוחות פתוח, וחיתוך של מספר סופי שלהן פתוח.
+  lesson: '7.4'
+- id: closed-set
+  term: קבוצה סגורה
+  en: closed set
+  definition: >-
+    $A\subseteq\mathbb{R}^n$ סגורה אם המשלים שלה פתוח; באופן שקול, אם הגבול של כל סדרה מתכנסת של נקודות של $A$ שייך
+    ל-$A$. קבוצה יכולה להיות גם פתוחה וגם סגורה ($\mathbb{R}^n$), או אף אחת מהן ($[0,1)$).
+  lesson: '7.4'

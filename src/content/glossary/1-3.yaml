@@ -1,0 +1,10 @@
+# Terms first defined in lesson 1.3 (which functions are integrable).
+- id: riemann-function
+  term: פונקציית רימן
+  en: Riemann function (Thomae function)
+  symbol: 'R(x)'
+  definition: >-
+    על $[0,1]$: $R\left(\frac pq\right)=\frac1q$ כאשר $\frac pq$ שבר מצומצם עם $q\ge1$ (בפרט $R(0)=R(1)=1$), ו-$R(x)=0$
+    לכל $x$ אי-רציונלי. היא רציפה בכל אי-רציונלי, אינה רציפה בכל רציונלי, ואינטגרבילית עם $\int_0^1 R=0$.
+  reject: []
+  lesson: '1.3'

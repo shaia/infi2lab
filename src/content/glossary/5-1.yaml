@@ -1,0 +1,19 @@
+# Terms first defined in lesson 5.1 (series of functions, the Weierstrass M-test).
+- id: function-series
+  term: טור פונקציות
+  en: series of functions
+  symbol: '\sum_{n=1}^{\infty}f_n(x)'
+  definition: >-
+    לסדרת פונקציות $f_n$ בתחום $I$ מתאימים את הסכומים החלקיים $S_N(x)=\sum_{n=1}^Nf_n(x)$. הטור מתכנס נקודתית (במידה
+    שווה) ב-$I$ אם סדרת הפונקציות $S_N$ מתכנסת נקודתית (במידה שווה) ב-$I$; הגבול $S(x)=\sum_{n=1}^\infty f_n(x)$ הוא סכום
+    הטור.
+  reject: []
+  lesson: '5.1'
+- id: weierstrass-m-test
+  term: מבחן ה-M של ויירשטראס
+  en: Weierstrass M-test
+  definition: >-
+    אם יש מספרים $M_n$ כך ש-$|f_n(x)|\le M_n$ לכל $x\in I$ ולכל $n$, ו-$\sum M_n<\infty$, אז הטור $\sum f_n$ מתכנס במידה שווה
+    ובהחלט ב-$I$. החסם הטוב ביותר הוא $M_n=\sup_{x\in I}|f_n(x)|$.
+  reject: []
+  lesson: '5.1'

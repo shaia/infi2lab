@@ -1,0 +1,356 @@
+# Lesson 6.5 — expansions of the elementary functions and the binomial series.
+# Objectives (src/course.ts):
+#   OBJ-6.5-1  expand exp, sin, cos, log and arctan, and say where each expansion holds
+#   OBJ-6.5-2  expand the binomial series for a real exponent and find its radius of convergence
+#   OBJ-6.5-3  use expansions to compute limits, integrals and sums of numerical series
+# Keys recomputed in screens/tools/recompute-ch6.py.
+chapter: 6
+questions:
+  - id: Q-6.5-ln-where
+    type: mc
+    objectives: [OBJ-6.5-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      באיזו קבוצה בדיוק מתקיים $\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}x^n}{n}$?
+    choices:
+      - text: '$(-1,1]$'
+        correct: true
+        feedback: >-
+          נכון. ב-$(-1,1)$ מאינטגרציה איבר-איבר של הטור ההנדסי; ב-$x=1$ הטור מתכנס (לייבניץ) ומשפט אבל נותן
+          $\ln2$; ב-$x=-1$ הטור הוא מינוס הטור ההרמוני ומתבדר, וגם $\ln0$ אינו מוגדר; וב-$|x|>1$ האיבר הכללי אינו
+          שואף לאפס.
+      - text: '$(-1,\infty)$'
+        feedback: >-
+          שם מוגדר הלוגריתם, אבל הטור מתבדר לכל $x>1$: $\frac{x^n}{n}\to\infty$. פיתוח נכון רק איפה שהטור מתכנס
+          לפונקציה.
+        misconception: MC-c6-expansion-where-defined
+      - text: '$(-1,1)$'
+        feedback: >-
+          חסר הקצה $x=1$: שם הטור מתכנס, ולפי משפט אבל השוויון נשמר (שיעור 6.3).
+        misconception: MC-c6-endpoints-alike
+      - text: '$[-1,1]$'
+        feedback: >-
+          ב-$x=-1$ הטור הוא $-\sum\frac1n$, שמתבדר, ו-$\ln(1+x)$ אינו מוגדר שם.
+        misconception: MC-c6-endpoints-alike
+
+  - id: Q-6.5-cos-square
+    type: expr
+    objectives: [OBJ-6.5-1]
+    level: basic
+    prompt: >-
+      כתבו את פולינום הטיילור מסדר $6$ של $\cos\left(x^2\right)$ סביב $0$ (במשתנה x), בעזרת הטור של $\cos$.
+    answer: '1 - x^4/2'
+    answerTex: '$T_6(x)=1-\frac{x^4}{2}$'
+    variables: [x]
+    domain: [-1, 1]
+    correctFeedback: >-
+      נכון. $\cos t=1-\frac{t^2}{2}+\frac{t^4}{24}-\dots$, ובהצבה $t=x^2$: $1-\frac{x^4}{2}+\frac{x^8}{24}-\dots$. עד
+      חזקה $6$ נשארים שני האיברים הראשונים; לפי יחידות הפיתוח זה טור הטיילור של $\cos(x^2)$.
+    wrongFeedback: >-
+      הציבו $t=x^2$ בטור של $\cos t$ ושמרו רק חזקות של $x$ עד $6$.
+    commonWrong:
+      - expr: '1 - x^2/2 + x^4/24 - x^6/720'
+        feedback: >-
+          זה $T_6$ של $\cos x$. כאן מציבים $x^2$ במקום $t$, וכל חזקה מוכפלת.
+      - expr: '1 - x^4/2 + x^8/24'
+        feedback: >-
+          האיבר $\frac{x^8}{24}$ ממעלה $8$, ולכן אינו שייך לפולינום מסדר $6$.
+
+  - id: Q-6.5-sqrt-coefficient
+    type: numeric
+    objectives: [OBJ-6.5-2]
+    level: basic
+    prompt: >-
+      מהו המקדם של $x^3$ בפיתוח של $\sqrt{1+x}$ לטור חזקות סביב $0$? תשובה מדויקת (שבר מותר).
+    answer: 0.0625
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac1{16}$. $\binom{1/2}{3}=\frac{\frac12\cdot\left(-\frac12\right)\cdot\left(-\frac32\right)}{3!}=\frac{3/8}{6}=\frac1{16}$.
+    wrongFeedback: >-
+      $\binom{\alpha}{3}=\frac{\alpha(\alpha-1)(\alpha-2)}{3!}$ עם $\alpha=\frac12$. שימו לב לסימנים.
+    commonWrong:
+      - value: -0.0625
+        feedback: >-
+          שני הגורמים $\alpha-1=-\frac12$ ו-$\alpha-2=-\frac32$ שליליים, והמכפלה שלהם חיובית.
+        misconception: MC-c6-binomial-coefficient
+      - value: 0.0208333333333
+        feedback: >-
+          $\frac{1}{48}=\frac{(1/2)^3}{3!}$: לקחתם $\alpha^3$ במקום $\alpha(\alpha-1)(\alpha-2)$.
+        misconception: MC-c6-binomial-coefficient
+      - value: 0.375
+        feedback: >-
+          $\frac38$ הוא המונה $\alpha(\alpha-1)(\alpha-2)$. חסרה החלוקה ב-$3!$.
+        misconception: MC-c6-binomial-coefficient
+
+  - id: Q-6.5-limit-sin
+    type: numeric
+    objectives: [OBJ-6.5-3]
+    level: basic
+    prompt: >-
+      חשבו את $\lim_{x\to0}\frac{\sin x-x+\frac{x^3}{6}}{x^5}$. תשובה מדויקת (שבר מותר).
+    answer: 0.00833333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac1{120}$. $\sin x-x+\frac{x^3}{6}=\frac{x^5}{120}-\frac{x^7}{5040}+\dots$, ואחרי חלוקה ב-$x^5$ נשאר
+      $\frac{1}{120}+O(x^2)$.
+    wrongFeedback: >-
+      כתבו את הטור של $\sin x$; שני האיברים הראשונים מתבטלים.
+    commonWrong:
+      - value: -0.00833333333333
+        feedback: >-
+          הסימנים בטור של $\sin$ מתחלפים: $x-\frac{x^3}{6}+\frac{x^5}{120}$, והאיבר עם $x^5$ חיובי.
+      - value: 0.166666666667
+        feedback: >-
+          $\frac16$ הוא המקדם של $x^3$, שכבר בוטל במונה. האיבר הראשון שנשאר הוא $\frac{x^5}{5!}$.
+
+  - id: Q-6.5-sum-cos1
+    type: numeric
+    objectives: [OBJ-6.5-3]
+    level: basic
+    qualitative: true
+    prompt: >-
+      חשבו את $\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k)!}$. תשובה מדויקת (אפשר להקליד cos(1)).
+    answer: 0.540302305868
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\cos1$: זה הטור של $\cos x=\sum\frac{(-1)^kx^{2k}}{(2k)!}$ בנקודה $x=1$, והפיתוח נכון בכל הישר.
+    wrongFeedback: >-
+      איזו פונקציה אלמנטרית יש לה טור עם $(2k)!$ במכנה וסימנים מתחלפים?
+    commonWrong:
+      - value: 0.841470984808
+        feedback: >-
+          $\sin1$ הוא סכום הטור עם $(2k+1)!$. כאן החזקות זוגיות: זה $\cos$.
+      - value: 0.367879441171
+        feedback: >-
+          $e^{-1}=\sum\frac{(-1)^n}{n!}$ על כל ה-$n$. כאן רק ה-$n$ הזוגיים.
+
+  - id: Q-6.5-exp-sin
+    type: expr
+    objectives: [OBJ-6.5-1]
+    level: mid
+    prompt: >-
+      כתבו את פולינום הטיילור מסדר $4$ של $e^x\sin x$ סביב $0$ (במשתנה x), בעזרת מכפלת הטורים.
+    answer: 'x + x^2 + x^3/3'
+    answerTex: '$T_4(x)=x+x^2+\frac{x^3}{3}$'
+    variables: [x]
+    domain: [-1, 1]
+    correctFeedback: >-
+      נכון. $\left(1+x+\frac{x^2}{2}+\frac{x^3}{6}+\dots\right)\left(x-\frac{x^3}{6}+\dots\right)$: המקדם של $x^3$
+      הוא $\frac12-\frac16=\frac13$, ושל $x^4$ הוא $\frac16-\frac16=0$. מכפלת קושי של שני טורים שמתכנסים בהחלט
+      מתכנסת למכפלה (משפט מרטנס, מאינפי 1).
+    wrongFeedback: >-
+      כפלו את שני הטורים ואספו את המקדמים של $x^1,\dots,x^4$ לפי מכפלת קושי.
+    commonWrong:
+      - expr: 'x + x^2 + x^3/2'
+        feedback: >-
+          המקדם של $x^3$ מקבל שתי תרומות: $\frac{x^2}{2}\cdot x$ ו-$1\cdot\left(-\frac{x^3}{6}\right)$. שכחתם את
+          השנייה.
+      - expr: 'x + x^2 + x^3/3 - x^4/6'
+        feedback: >-
+          ל-$x^4$ יש שתי תרומות שמבטלות זו את זו: $\frac{x^3}{6}\cdot x$ ו-$x\cdot\left(-\frac{x^3}{6}\right)$.
+
+  - id: Q-6.5-exp-equality
+    type: twotier
+    objectives: [OBJ-6.5-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: $e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ לכל $x\in\mathbb{R}$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. אבל שימו לב לנימוק: מה שמוכיח את השוויון הוא השארית, לא רדיוס ההתכנסות.
+      - text: 'לא נכון, השוויון נכון רק ב-$(-1,1)$'
+        feedback: >-
+          $(-1,1)$ הוא תחום הפיתוח של $\ln(1+x)$ ושל $\frac1{1-x}$. לאקספוננט השארית שואפת לאפס לכל $x$.
+        misconception: MC-c6-expansion-where-defined
+    reasons:
+      - text: 'לפי שארית לגרנז'' $|R_n(x)|\le e^{|x|}\frac{|x|^{n+1}}{(n+1)!}\to0$ לכל $x$'
+        correct: true
+        feedback: >-
+          בדיוק. כל הנגזרות של $e^x$ הן $e^x$, ובקטע בין $0$ ל-$x$ הן חסומות ב-$e^{|x|}$.
+      - text: 'מבחן המנה נותן $R=\infty$, ולכן הטור שווה ל-$e^x$ בכל הישר'
+        feedback: >-
+          $R=\infty$ אומר שהטור מתכנס בכל נקודה, לא שהוא מתכנס ל-$e^x$. טור הטיילור של $e^{-1/x^2}$ מתכנס בכל הישר
+          ושווה לה רק באפס.
+        misconception: MC-c6-convergence-is-equality
+      - text: '$e^x$ גזירה אינסוף פעמים בכל הישר'
+        feedback: >-
+          גם $e^{-1/x^2}$ (עם $0$ באפס) גזירה אינסוף פעמים בכל הישר, ואינה שווה לטור שלה.
+        misconception: MC-c6-smooth-is-analytic
+
+  - id: Q-6.5-binomial-radius
+    type: twotier
+    objectives: [OBJ-6.5-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      יהי $\alpha=\frac12$. מהו רדיוס ההתכנסות של הטור הבינומי $\sum_{k=0}^{\infty}\binom{\alpha}{k}x^k$?
+    choices:
+      - text: '$1$'
+        correct: true
+        feedback: >-
+          נכון. וזה נכון לכל $\alpha$ שאינו טבעי או אפס; ל-$\alpha$ טבעי הטור הוא פולינום ו-$R=\infty$.
+      - text: '$\infty$, כי $\sqrt{1+x}$ מוגדרת לכל $x\ge-1$'
+        feedback: >-
+          תחום ההגדרה אינו קובע את הרדיוס. ב-$x=2$, למשל, האיבר הכללי אינו שואף לאפס.
+        misconception: MC-c6-expansion-where-defined
+      - text: '$\frac12$'
+        feedback: >-
+          $\alpha$ אינו הרדיוס. הרדיוס בא מגבול המנה של המקדמים.
+    reasons:
+      - text: '$\left|\frac{\binom{\alpha}{k+1}}{\binom{\alpha}{k}}\right|=\frac{|\alpha-k|}{k+1}\to1$, ולכן $R=1$'
+        correct: true
+        feedback: >-
+          בדיוק. המנה מחושבת ישר מההגדרה: $\binom{\alpha}{k+1}=\binom{\alpha}{k}\cdot\frac{\alpha-k}{k+1}$, והיא אינה
+          מתאפסת כש-$\alpha\notin\{0,1,2,\dots\}$.
+      - text: '$|\binom{\alpha}{k}|\le1$ לכל $k$, ולכן $R=\infty$'
+        feedback: >-
+          חסימות של המקדמים נותנת רק $R\ge1$ (השוואה לטור הנדסי), לא $R=\infty$. כדי לדעת את $R$ בדיוק צריך את
+          גבול המנה.
+      - text: 'בגלל $\sqrt{1+x}$ לא מוגדרת ב-$x<-1$'
+        feedback: >-
+          תחום ההגדרה אינו קובע את הרדיוס: $\sqrt{1+x}$ מוגדרת לכל $x>1$, ובכל זאת הטור מתבדר שם. ההוכחה היא מבחן
+          המנה על המקדמים.
+        misconception: MC-c6-expansion-where-defined
+
+  - id: Q-6.5-cube-root
+    type: expr
+    objectives: [OBJ-6.5-2]
+    level: mid
+    prompt: >-
+      כתבו את פולינום הטיילור מסדר $2$ של $\sqrt[3]{1+x}$ סביב $0$ (במשתנה x), מהטור הבינומי.
+    answer: '1 + x/3 - x^2/9'
+    answerTex: '$T_2(x)=1+\frac{x}{3}-\frac{x^2}{9}$'
+    variables: [x]
+    domain: [-0.9, 0.9]
+    correctFeedback: >-
+      נכון. $\alpha=\frac13$: $\binom{1/3}{1}=\frac13$, $\binom{1/3}{2}=\frac{\frac13\cdot\left(-\frac23\right)}{2}=-\frac19$.
+    wrongFeedback: >-
+      $\binom{\alpha}{2}=\frac{\alpha(\alpha-1)}{2}$ עם $\alpha=\frac13$.
+    commonWrong:
+      - expr: '1 + x/3 + x^2/9'
+        feedback: >-
+          $\alpha-1=-\frac23$ שלילי, ולכן $\binom{1/3}{2}<0$.
+        misconception: MC-c6-binomial-coefficient
+      - expr: '1 + x/3 - x^2/18'
+        feedback: >-
+          $\binom{1/3}{2}=\frac{\frac13\cdot\left(-\frac23\right)}{2}=-\frac{2}{18}=-\frac19$. חילקתם פעמיים.
+        misconception: MC-c6-binomial-coefficient
+
+  - id: Q-6.5-limit-mix
+    type: numeric
+    objectives: [OBJ-6.5-3]
+    level: mid
+    prompt: >-
+      חשבו את $\lim_{x\to0}\frac{e^{x^2}-\cos x-\frac32x^2}{x^4}$. תשובה מדויקת (שבר מותר).
+    answer: 0.458333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{11}{24}$. $e^{x^2}=1+x^2+\frac{x^4}{2}+\dots$ ו-$\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}-\dots$; ההפרש
+      $\frac32x^2+\left(\frac12-\frac1{24}\right)x^4+\dots$.
+    wrongFeedback: >-
+      פתחו את שתי הפונקציות עד $x^4$ והחסירו. האיברים עם $x^2$ מתבטלים מול $\frac32x^2$.
+    commonWrong:
+      - value: 0.541666666667
+        feedback: >-
+          $\frac{13}{24}=\frac12+\frac1{24}$: המקדם של $x^4$ ב-$\cos x$ הוא $+\frac1{24}$, ומחסירים אותו.
+      - value: 0.5
+        feedback: >-
+          זה רק המקדם של $x^4$ ב-$e^{x^2}$. גם $\cos x$ תורם איבר עם $x^4$.
+
+  - id: Q-6.5-sum-2e
+    type: numeric
+    objectives: [OBJ-6.5-3]
+    level: mid
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{n^2}{n!}$. תשובה מדויקת (אפשר להקליד 2e).
+    answer: 5.43656365692
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $2e$. $\sum\frac{n^2x^n}{n!}=x\frac{d}{dx}\left(x\frac{d}{dx}e^x\right)=(x^2+x)e^x$, ובנקודה $x=1$: $2e$.
+      (בדרך אחרת: $\frac{n^2}{n!}=\frac{n}{(n-1)!}=\frac{1}{(n-2)!}+\frac{1}{(n-1)!}$.)
+    wrongFeedback: >-
+      פעלו פעמיים ב"גזרו ואז כפלו ב-$x$" על $e^x=\sum\frac{x^n}{n!}$, והציבו $x=1$.
+    commonWrong:
+      - value: 2.71828182846
+        feedback: >-
+          $e=\sum\frac{n}{n!}$. עם $n^2$ צריך עוד גזירה: $(x^2+x)e^x$.
+        misconception: MC-c6-derivative-index-shift
+      - value: 8.15484548538
+        feedback: >-
+          $3e$: ייתכן שפתחתם $(x^2+2x)e^x$. $x\frac{d}{dx}\left(xe^x\right)=x(e^x+xe^x)=(x+x^2)e^x$.
+
+  - id: Q-6.5-binomial-proof
+    type: rank
+    objectives: [OBJ-6.5-2]
+    level: exam
+    prompt: >-
+      סדרו את ההוכחה ש-$g(x)=\sum_{k=0}^{\infty}\binom{\alpha}{k}x^k$ שווה ל-$(1+x)^\alpha$ לכל $x\in(-1,1)$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: radius
+        label: 'רדיוס ההתכנסות לפחות $1$ (גבול המנה של המקדמים), ולכן $g$ גזירה איבר-איבר ב-$(-1,1)$.'
+      - id: ode
+        label: 'מהזהות $(k+1)\binom{\alpha}{k+1}+k\binom{\alpha}{k}=\alpha\binom{\alpha}{k}$ נובע $(1+x)g''(x)=\alpha g(x)$.'
+      - id: h
+        label: 'נגדיר $h(x)=\frac{g(x)}{(1+x)^\alpha}$; אז $h''(x)=\frac{(1+x)g''(x)-\alpha g(x)}{(1+x)^{\alpha+1}}=0$.'
+      - id: const
+        label: 'לפי לגרנז'' $h$ קבועה ב-$(-1,1)$, ו-$h(0)=g(0)=1$.'
+      - id: done
+        label: 'לכן $g(x)=(1+x)^\alpha$ לכל $x\in(-1,1)$.'
+    order: [radius, ode, h, const, done]
+    correctFeedback: >-
+      נכון. ההוכחה עוקפת את השארית: במקום להעריך $R_n$, מראים ששתי הפונקציות פותרות אותה משוואה עם אותו ערך באפס.
+    wrongFeedback: >-
+      את הגזירה איבר-איבר מותר לבצע רק אחרי שיודעים את הרדיוס; המשוואה $(1+x)g'=\alpha g$ באה לפני הפונקציה העזר $h$.
+
+  - id: Q-6.5-arcsin
+    type: expr
+    objectives: [OBJ-6.5-2]
+    level: exam
+    prompt: >-
+      בעזרת הטור הבינומי של $\left(1-t^2\right)^{-1/2}$ ואינטגרציה איבר-איבר מ-$0$ עד $x$, כתבו את פולינום הטיילור
+      מסדר $5$ של $\arcsin x$ סביב $0$ (במשתנה x).
+    answer: 'x + x^3/6 + 3*x^5/40'
+    answerTex: '$T_5(x)=x+\frac{x^3}{6}+\frac{3x^5}{40}$'
+    variables: [x]
+    domain: [-0.9, 0.9]
+    correctFeedback: >-
+      נכון. $(1-t^2)^{-1/2}=1+\frac12t^2+\frac38t^4+\dots$ (המקדמים $\binom{-1/2}{k}(-1)^k$), ואינטגרציה נותנת
+      $x+\frac{x^3}{6}+\frac{3x^5}{40}+\dots$.
+    wrongFeedback: >-
+      $\binom{-1/2}{1}=-\frac12$, $\binom{-1/2}{2}=\frac38$; הציבו $-t^2$, ואחר כך חלקו כל חזקה $t^{2k}$ ב-$2k+1$.
+    commonWrong:
+      - expr: 'x - x^3/6 + 3*x^5/40'
+        feedback: >-
+          בהצבה של $-t^2$ ב-$(1+u)^{-1/2}$ הסימנים מתבטלים: $\binom{-1/2}{1}(-t^2)=+\frac12t^2$.
+        misconception: MC-c6-binomial-coefficient
+      - expr: 'x + x^3/2 + 3*x^5/8'
+        feedback: >-
+          אלה המקדמים של $(1-t^2)^{-1/2}$ לפני האינטגרציה. האינטגרל של $t^{2k}$ הוא $\frac{x^{2k+1}}{2k+1}$.
+
+  - id: Q-6.5-si-integral
+    type: numeric
+    objectives: [OBJ-6.5-3]
+    level: exam
+    prompt: >-
+      חשבו את $\int_0^1\frac{\sin x}{x}\,dx$ בעזרת טור (עד ארבע ספרות אחרי הנקודה לפחות).
+    answer: 0.946083070367
+    tolerance: 0.0001
+    correctFeedback: >-
+      נכון, בערך $0.94608$. $\frac{\sin x}{x}=\sum\frac{(-1)^kx^{2k}}{(2k+1)!}$ מתכנס במידה שווה ב-$[0,1]$, ולכן
+      $\int_0^1\frac{\sin x}{x}dx=\sum\frac{(-1)^k}{(2k+1)\,(2k+1)!}=1-\frac1{18}+\frac1{600}-\frac1{35280}+\dots$. זה טור
+      לייבניץ, והשגיאה אחרי שלושה איברים קטנה מ-$\frac1{35280}<3\cdot10^{-5}$.
+    wrongFeedback: >-
+      חלקו את הטור של $\sin x$ ב-$x$, בצעו אינטגרציה איבר-איבר מ-$0$ עד $1$, וסכמו איברים עד שהבא קטן מהדיוק
+      הנדרש.
+    commonWrong:
+      - value: 0.944444444444
+        feedback: >-
+          $1-\frac1{18}$: עצרתם אחרי שני איברים. האיבר הבא, $\frac1{600}\approx0.0017$, עדיין גדול מהדיוק הנדרש.
+      - value: 0.841470984808
+        feedback: >-
+          $\sin 1$ הוא $\sum\frac{(-1)^k}{(2k+1)!}$, בלי החלוקה ב-$2k+1$ שבאה מהאינטגרציה.

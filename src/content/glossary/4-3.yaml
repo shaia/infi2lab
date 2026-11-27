@@ -1,0 +1,9 @@
+# Terms first defined in lesson 4.3 (continuity of the limit, Dini's theorem).
+- id: dini-theorem
+  term: משפט דיני
+  en: Dini's theorem
+  definition: >-
+    אם $f_n$ רציפות בקטע סגור וחסום $[a,b]$, מתכנסות נקודתית לפונקציה רציפה $f$, ולכל $x$ הסדרה $f_n(x)$
+    מונוטונית (עולה לכל $x$, או יורדת לכל $x$), אז $f_n\to f$ במידה שווה ב-$[a,b]$.
+  reject: []
+  lesson: '4.3'

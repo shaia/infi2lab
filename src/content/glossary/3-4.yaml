@@ -1,0 +1,10 @@
+# Terms first defined in lesson 3.4 (the Gamma function, enrichment).
+- id: gamma-function
+  term: פונקציית גמא
+  en: Gamma function
+  symbol: '\Gamma(s)'
+  definition: >-
+    לכל $s>0$: $\Gamma(s)=\int_0^\infty x^{s-1}e^{-x}\,dx$, אינטגרל מוכלל שמתכנס לכל $s>0$. היא מקיימת
+    $\Gamma(s+1)=s\,\Gamma(s)$ ו-$\Gamma(1)=1$, ולכן $\Gamma(n+1)=n!$; ו-$\Gamma\left(\tfrac12\right)=\sqrt\pi$.
+  reject: ['פונקציית גאמה']
+  lesson: '3.4'

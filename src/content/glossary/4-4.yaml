@@ -1,0 +1,17 @@
+# Terms first defined in lesson 4.4 (interchanging limits).
+- id: interchange-of-limits
+  term: החלפת סדר הגבולות
+  en: interchange of limits
+  definition: >-
+    מעבר מ-$\lim_{n\to\infty}\int_a^b f_n$ ל-$\int_a^b\lim_{n\to\infty}f_n$, או מ-$\lim f_n'$ ל-$\left(\lim f_n\right)'$.
+    ההחלפה אינה מותרת תמיד; התכנסות במידה שווה (של $f_n$ לאינטגרל, של $f_n'$ לנגזרת) היא התנאי המספיק.
+  reject: []
+  lesson: '4.4'
+- id: term-by-term
+  term: איבר-איבר
+  en: term by term
+  definition: >-
+    פעולה (גזירה, אינטגרציה) על כל איבר של סדרה או של טור לחוד, ואחר כך מעבר לגבול: גזירה איבר-איבר של $f_n$
+    פירושה לחשב את $\lim f_n'$ במקום את $\left(\lim f_n\right)'$.
+  reject: []
+  lesson: '4.4'

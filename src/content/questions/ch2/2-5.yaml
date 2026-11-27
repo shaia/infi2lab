@@ -1,0 +1,385 @@
+# Lesson 2.5 — area, arc length and volume.
+# Objectives (src/course.ts):
+#   OBJ-2.5-1  compute the area between graphs, and justify the formula with Darboux sums
+#   OBJ-2.5-2  derive and apply the formula for the length of the graph of a continuously differentiable function
+#   OBJ-2.5-3  compute the volume of a solid of revolution by the disc method
+# All integrals here are proper (bounded functions on closed bounded intervals).
+# Keys recomputed in screens/tools/recompute-ch2.py.
+chapter: 2
+questions:
+  - id: Q-2.5-area-basic
+    type: numeric
+    objectives: [OBJ-2.5-1]
+    level: basic
+    prompt: >-
+      חשבו את השטח של התחום הכלוא בין הגרפים של $y=x$ ו-$y=x^2$. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.166666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac16$. הגרפים נחתכים ב-$x=0$ וב-$x=1$, ובין לבין $x\ge x^2$: $\int_0^1(x-x^2)\,dx=\frac12-\frac13$.
+    wrongFeedback: 'מצאו את נקודות החיתוך, קבעו איזה גרף עליון, וחשבו את האינטגרל של העליון פחות התחתון.'
+    commonWrong:
+      - value: -0.166666666667
+        feedback: >-
+          שטח אינו שלילי: $\int_0^1(x^2-x)\,dx=-\frac16$ מחסר את העליון מהתחתון. ב-$(0,1)$ מתקיים $x>x^2$.
+        misconception: MC-c2-area-signed-integral
+      - value: 0.5
+        feedback: >-
+          $\frac12=\int_0^1x\,dx$ הוא השטח מתחת ל-$y=x$ בלבד. מחסרים את השטח מתחת ל-$y=x^2$.
+    hints: ['$x\ge x^2$ ב-$[0,1]$.']
+
+  - id: Q-2.5-length-formula
+    type: mc
+    objectives: [OBJ-2.5-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f$ גזירה ברציפות ב-$[a,b]$. מהו אורך הגרף של $f$?
+    choices:
+      - text: '$\int_a^b\sqrt{1+f''(x)^2}\,dx$'
+        correct: true
+        feedback: >-
+          נכון. קטע קטן של הגרף הוא כמעט קטע ישר עם הפרשים $\Delta x$ ו-$f'(c)\Delta x$, ואורכו
+          $\sqrt{1+f'(c)^2}\,\Delta x$.
+      - text: '$\int_a^b\sqrt{1+f(x)^2}\,dx$'
+        feedback: >-
+          האורך תלוי בשיפוע, לא בגובה: הזזה של הגרף למעלה ($f+5$) לא משנה את האורך, ואילו הנוסחה הזו משתנה.
+        misconception: MC-c2-arclength-formula
+      - text: '$\int_a^b\left(1+f''(x)^2\right)dx$'
+        feedback: >-
+          חסר השורש: אורך של קטע עם הפרשים $\Delta x,\Delta y$ הוא $\sqrt{\Delta x^2+\Delta y^2}$ (פיתגורס). לגרף
+          של $f(x)=x$ ב-$[0,1]$ הנוסחה הזו נותנת $2$, והאורך $\sqrt2$.
+        misconception: MC-c2-arclength-formula
+      - text: '$\int_a^b|f''(x)|\,dx$'
+        feedback: >-
+          זה רק השינוי האנכי הכולל. לפונקציה קבועה הוא $0$, והגרף שלה באורך $b-a$.
+        misconception: MC-c2-arclength-formula
+
+  - id: Q-2.5-x32
+    type: numeric
+    objectives: [OBJ-2.5-2]
+    level: basic
+    prompt: >-
+      חשבו את אורך הגרף של $f(x)=x^{3/2}$ בקטע $[0,4]$. תשובה מדויקת (למשל (8/27)(10sqrt(10)-1)).
+    answer: 9.073415289387
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{8}{27}\left(10\sqrt{10}-1\right)$. $f'(x)=\frac32\sqrt x$, ולכן $1+f'^2=1+\frac94x$, ועם
+      $u=1+\frac94x$: $\int_0^4\sqrt{1+\frac94x}\,dx=\frac49\cdot\frac23\Big[u^{3/2}\Big]_1^{10}$.
+    wrongFeedback: 'חשבו $1+f''(x)^2=1+\frac94x$, ובצעו אינטגרציה לשורש שלו בהצבה לינארית.'
+    commonWrong:
+      - value: 22
+        feedback: >-
+          $22=\int_0^4\left(1+\frac94x\right)dx$: חסר השורש. האורך של קטע ישר הוא $\sqrt{\Delta x^2+\Delta y^2}$.
+        misconception: MC-c2-arclength-formula
+      - value: 13.982896378273
+        feedback: >-
+          זה $\int_0^4\sqrt{1+x^3}\,dx$: הצבתם את $f$ במקום $f'$. האורך תלוי בשיפוע.
+        misconception: MC-c2-arclength-formula
+    hints: ['$f''(x)=\frac32\sqrt x$.']
+
+  - id: Q-2.5-disc-formula
+    type: mc
+    objectives: [OBJ-2.5-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f\ge0$ רציפה ב-$[a,b]$. מסובבים את התחום שמתחת לגרף סביב ציר ה-$x$. מהו נפח גוף הסיבוב?
+    choices:
+      - text: '$\pi\int_a^bf(x)^2\,dx$'
+        correct: true
+        feedback: >-
+          נכון. החתך ב-$x$ הוא עיגול ברדיוס $f(x)$, ששטחו $\pi f(x)^2$. סכומי דרבו של $\pi f^2$ חוסמים את סכום הנפחים
+          של גלילים דקים מבפנים ומבחוץ.
+      - text: '$\pi\int_a^bf(x)\,dx$'
+        feedback: >-
+          שטח העיגול ברדיוס $r$ הוא $\pi r^2$, לא $\pi r$. בבדיקת יחידות: אינטגרל של אורך לפי אורך הוא שטח, לא נפח.
+        misconception: MC-c2-disc-radius-not-squared
+      - text: '$2\pi\int_a^bf(x)\,dx$'
+        feedback: >-
+          $2\pi f(x)$ הוא היקף העיגול, לא שטחו. נפח מקבלים מאינטגרל של **שטחי** החתכים.
+        misconception: MC-c2-disc-radius-not-squared
+      - text: '$\left(\pi\int_a^bf(x)\,dx\right)^2$'
+        feedback: >-
+          הריבוע הוא של הרדיוס בכל חתך, לפני האינטגרל. ריבוע של אינטגרל אינו אינטגרל של ריבוע.
+        misconception: MC-c1-integral-multiplicative
+
+  - id: Q-2.5-ball
+    type: numeric
+    objectives: [OBJ-2.5-3]
+    level: basic
+    prompt: >-
+      מסובבים את חצי העיגול $y=\sqrt{4-x^2}$, $-2\le x\le2$, סביב ציר ה-$x$ ומקבלים כדור ברדיוס $2$. חשבו את
+      נפחו בשיטת הדיסקות. תשובה מדויקת (למשל 32pi/3).
+    answer: 33.510321638291
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{32\pi}{3}$. $\pi\int_{-2}^{2}(4-x^2)\,dx=\pi\left(16-\frac{16}{3}\right)$, כמו $\frac43\pi r^3$
+      עם $r=2$.
+    wrongFeedback: 'הרדיוס של החתך ב-$x$ הוא $\sqrt{4-x^2}$, ושטח החתך $\pi(4-x^2)$.'
+    commonWrong:
+      - value: 19.739208802179
+        feedback: >-
+          $2\pi^2=\pi\int_{-2}^2\sqrt{4-x^2}\,dx$: לא העליתם את הרדיוס בריבוע. שטח החתך הוא $\pi r^2$.
+        misconception: MC-c2-disc-radius-not-squared
+    hints: ['$\pi\int_{-2}^{2}(4-x^2)\,dx$.']
+
+  - id: Q-2.5-sin-cos-area
+    type: numeric
+    objectives: [OBJ-2.5-1]
+    level: mid
+    prompt: >-
+      חשבו את השטח של התחום שבין הגרפים של $\sin x$ ושל $\cos x$ בקטע $[0,\pi]$. תשובה מדויקת (למשל 2sqrt(2)).
+    answer: 2.828427124746
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $2\sqrt2$. הגרפים נחתכים ב-$\frac\pi4$: לפני כן $\cos x$ למעלה ואחר כך $\sin x$.
+      $\int_0^{\pi/4}(\cos x-\sin x)\,dx+\int_{\pi/4}^{\pi}(\sin x-\cos x)\,dx=(\sqrt2-1)+(1+\sqrt2)$.
+    wrongFeedback: >-
+      השטח הוא $\int_0^\pi|\sin x-\cos x|\,dx$. מצאו איפה הגרפים נחתכים ופצלו שם.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2=\int_0^\pi(\sin x-\cos x)\,dx$, האינטגרל עם סימן: ב-$\left[0,\frac\pi4\right]$ הוא מחסר שטח במקום
+          להוסיף. כשהגרפים מתחלפים, מפצלים.
+        misconception: MC-c2-area-signed-integral
+    hints: ['$\sin x=\cos x$ ב-$x=\frac\pi4$.']
+
+  - id: Q-2.5-darboux
+    type: mc
+    objectives: [OBJ-2.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f,g$ אינטגרביליות ב-$[a,b]$ ו-$g\le f$. נסמן ב-$S$ את שטח התחום שביניהן. לכל חלוקה $P$, המלבנים
+      $[x_{i-1},x_i]\times[M_i(g),m_i(f)]$ (כש-$M_i(g)\le m_i(f)$) מוכלים בתחום, והמלבנים
+      $[x_{i-1},x_i]\times[m_i(g),M_i(f)]$ מכסים אותו. איזה חסם נובע מכך?
+    choices:
+      - text: '$L(f,P)-U(g,P)\le S\le U(f,P)-L(g,P)$'
+        correct: true
+        feedback: >-
+          נכון. המלבנים הפנימיים נותנים $\sum(m_i(f)-M_i(g))\Delta x_i=L(f,P)-U(g,P)$ (פסים שבהם אין מלבן פנימי רק
+          מקטינים את הסכום הזה), והחיצוניים $U(f,P)-L(g,P)$. שני החסמים שואפים ל-$\int_a^bf-\int_a^bg$ כשמעדנים,
+          ולכן $S=\int_a^b(f-g)$.
+      - text: '$L(f,P)-L(g,P)\le S\le U(f,P)-U(g,P)$'
+        feedback: >-
+          הסכום התחתון של הפרש אינו הפרש הסכומים התחתונים. בפס אחד הגובה הפנימי הוא $m_i(f)-M_i(g)$: המינימום של
+          העליונה פחות **המקסימום** של התחתונה.
+        misconception: MC-c2-darboux-difference
+      - text: '$U(f,P)-L(g,P)\le S\le L(f,P)-U(g,P)$'
+        feedback: >-
+          הכיוון הפוך: מלבנים שמכסים את התחום נותנים חסם **עליון** לשטח, ומלבנים שמוכלים בו חסם תחתון.
+        misconception: MC-c2-darboux-difference
+
+  - id: Q-2.5-length-derive
+    type: rank
+    objectives: [OBJ-2.5-2]
+    level: mid
+    prompt: >-
+      גזירת נוסחת אורך הגרף של $f$ גזירה ברציפות ב-$[a,b]$, כגבול של אורכי קווים שבורים.
+    help: 'סדרו את השלבים לפי הסדר הנכון.'
+    items:
+      - id: polygon
+        label: 'לחלוקה $P$ מחברים את הנקודות $(x_i,f(x_i))$; אורך הקו השבור $\sum\sqrt{\Delta x_i^2+(f(x_i)-f(x_{i-1}))^2}$.'
+      - id: lagrange
+        label: 'לפי לגרנז'' יש $c_i\in(x_{i-1},x_i)$ עם $f(x_i)-f(x_{i-1})=f''(c_i)\Delta x_i$.'
+      - id: riemann
+        label: 'לכן האורך הוא $\sum\sqrt{1+f''(c_i)^2}\,\Delta x_i$: סכום רימן של $\sqrt{1+f''^2}$.'
+      - id: continuous
+        label: '$\sqrt{1+f''^2}$ רציפה, ולכן אינטגרבילית, וסכומי רימן שלה שואפים לאינטגרל כשהפרמטר של החלוקה שואף ל-$0$.'
+    order: [polygon, lagrange, riemann, continuous]
+    correctFeedback: >-
+      נכון. שני משפטים עושים את העבודה: לגרנז' הופך את הקו השבור לסכום רימן, והשקילות בין סכומי רימן לאינטגרל
+      (שיעור 1.2) מעבירה לגבול. רציפות $f'$ נדרשת בשלב האחרון.
+    wrongFeedback: >-
+      התחילו מהקו השבור, החליפו כל הפרש של ערכי $f$ בעזרת לגרנז', זהו סכום רימן, ורק בסוף עברו לגבול.
+
+  - id: Q-2.5-log-cos
+    type: numeric
+    objectives: [OBJ-2.5-2]
+    level: mid
+    prompt: >-
+      חשבו את אורך הגרף של $f(x)=\ln(\cos x)$ בקטע $\left[0,\frac\pi4\right]$. תשובה מדויקת (למשל ln(1+sqrt(2))).
+    answer: 0.88137358702
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\ln(1+\sqrt2)$. $f'(x)=-\tan x$, $1+\tan^2x=\frac{1}{\cos^2x}$, ולכן האורך
+      $\int_0^{\pi/4}\frac{dx}{\cos x}=\Big[\ln\left(\frac{1}{\cos x}+\tan x\right)\Big]_0^{\pi/4}=\ln(\sqrt2+1)$.
+    wrongFeedback: 'גזרו: $f''=-\tan x$, ו-$1+\tan^2x=\frac{1}{\cos^2x}$. השורש מפשט את הכול.'
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $1=\int_0^{\pi/4}\left(1+\tan^2x\right)dx=\tan\frac\pi4$: חסר השורש.
+        misconception: MC-c2-arclength-formula
+    hints: ['$\sqrt{1+\tan^2x}=\frac{1}{\cos x}$ בקטע הזה.']
+
+  - id: Q-2.5-circle-arc
+    type: numeric
+    objectives: [OBJ-2.5-2]
+    level: mid
+    prompt: >-
+      חשבו את אורך הגרף של $f(x)=\sqrt{1-x^2}$ בקטע $\left[0,\frac12\right]$. תשובה מדויקת (למשל pi/6).
+    answer: 0.523598775598
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac\pi6$. $f'(x)=-\frac{x}{\sqrt{1-x^2}}$, $1+f'^2=\frac{1}{1-x^2}$, והאורך
+      $\int_0^{1/2}\frac{dx}{\sqrt{1-x^2}}=\arcsin\frac12$: קשת של מעגל היחידה שהזווית שלה $\frac\pi6$. (על
+      $[0,1]$ הנגזרת אינה חסומה ליד $1$, והנוסחה של השיעור אינה חלה ישירות.)
+    wrongFeedback: 'חשבו $1+f''(x)^2=\frac{1}{1-x^2}$ והוציאו שורש.'
+    commonWrong:
+      - value: 0.549306144334
+        feedback: >-
+          $\frac12\ln3=\int_0^{1/2}\frac{dx}{1-x^2}$: חסר השורש.
+        misconception: MC-c2-arclength-formula
+    hints: ['$1+\frac{x^2}{1-x^2}=\frac{1}{1-x^2}$.']
+
+  - id: Q-2.5-washer
+    type: numeric
+    objectives: [OBJ-2.5-3]
+    level: mid
+    prompt: >-
+      מסובבים סביב ציר ה-$x$ את התחום שבין $y=x$ ל-$y=x^2$ בקטע $[0,1]$. חשבו את נפח הגוף. תשובה מדויקת (למשל 2pi/15).
+    answer: 0.418879020479
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{2\pi}{15}$. החתך ב-$x$ הוא טבעת: עיגול ברדיוס $x$ פחות עיגול ברדיוס $x^2$, ששטחה
+      $\pi\left(x^2-x^4\right)$. $\pi\left(\frac13-\frac15\right)=\frac{2\pi}{15}$.
+    wrongFeedback: 'שטח הטבעת הוא $\pi R^2-\pi r^2$, עם $R=x$ ו-$r=x^2$.'
+    commonWrong:
+      - value: 0.10471975512
+        feedback: >-
+          $\frac{\pi}{30}=\pi\int_0^1(x-x^2)^2\,dx$: העליתם בריבוע את ההפרש. שטח טבעת הוא $\pi(R^2-r^2)$, לא $\pi(R-r)^2$.
+        misconception: MC-c2-washer-square-difference
+      - value: 0.523598775598
+        feedback: >-
+          $\frac{\pi}{6}=\pi\int_0^1(x-x^2)\,dx$: לא העליתם בריבוע בכלל.
+        misconception: MC-c2-disc-radius-not-squared
+    hints: ['$\pi\int_0^1\left(x^2-x^4\right)dx$.']
+
+  - id: Q-2.5-sin-volume
+    type: numeric
+    objectives: [OBJ-2.5-3]
+    level: mid
+    prompt: >-
+      מסובבים סביב ציר ה-$x$ את התחום שמתחת ל-$y=\sin x$, $0\le x\le\pi$. חשבו את הנפח. תשובה מדויקת (למשל pi^2/2).
+    answer: 4.934802200545
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{\pi^2}{2}$. $\pi\int_0^\pi\sin^2x\,dx=\pi\cdot\frac\pi2$.
+    wrongFeedback: 'הנפח הוא $\pi\int_0^\pi\sin^2x\,dx$; השתמשו ב-$\sin^2x=\frac{1-\cos2x}{2}$.'
+    commonWrong:
+      - value: 6.28318530718
+        feedback: >-
+          $2\pi=\pi\int_0^\pi\sin x\,dx$: הרדיוס לא הועלה בריבוע.
+        misconception: MC-c2-disc-radius-not-squared
+    hints: ['$\int_0^\pi\sin^2x\,dx=\frac\pi2$.']
+
+  - id: Q-2.5-pi-times-area
+    type: twotier
+    objectives: [OBJ-2.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: נפח גוף הסיבוב של $f\ge0$ סביב ציר ה-$x$ שווה ל-$\pi$ כפול השטח שמתחת לגרף.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $f\equiv2$ ב-$[0,1]$: הגוף גליל ברדיוס $2$ ובגובה $1$, נפחו $4\pi$, ואילו $\pi$ כפול השטח הוא $2\pi$.
+      - text: נכון
+        feedback: >-
+          בדקו גליל: $f\equiv2$ ב-$[0,1]$ נותן נפח $\pi\cdot2^2\cdot1=4\pi$, ו-$\pi\cdot\int_0^12\,dx=2\pi$.
+        misconception: MC-c2-disc-radius-not-squared
+    reasons:
+      - text: 'החתך ב-$x$ הוא עיגול ששטחו $\pi f(x)^2$, והנפח $\pi\int f^2$, שאינו $\pi\int f$ בדרך כלל'
+        correct: true
+        feedback: >-
+          בדיוק. השוויון $\int f^2=\int f$ קורה במקרה (למשל $f\equiv1$), לא בגלל משפט.
+      - text: 'כל חתך תורם $\pi$ כפול הגובה $f(x)$'
+        feedback: >-
+          שטח העיגול ברדיוס $f(x)$ הוא $\pi f(x)^2$. גם היחידות אומרות זאת: $\pi f(x)\,dx$ הוא שטח, לא נפח.
+        misconception: MC-c2-disc-radius-not-squared
+      - text: 'הנפח הוא $\left(\int_a^bf\right)^2$ כפול $\pi$'
+        feedback: >-
+          הריבוע בא בכל חתך בנפרד: $\int f^2\ne\left(\int f\right)^2$ (למשל $f(x)=x$ ב-$[0,1]$: $\frac13$ מול $\frac14$).
+        misconception: MC-c1-integral-multiplicative
+
+  - id: Q-2.5-parabola-line
+    type: numeric
+    objectives: [OBJ-2.5-1]
+    level: exam
+    prompt: >-
+      חשבו את השטח של התחום הכלוא בין הפרבולה $y^2=2x$ לבין הישר $y=x-4$.
+    answer: 18
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $18$. נקודות החיתוך $(2,-2)$ ו-$(8,4)$. בתור פונקציות של $y$: הישר $x=y+4$ מימין לפרבולה $x=\frac{y^2}{2}$
+      לכל $y\in[-2,4]$, ולכן השטח $\int_{-2}^{4}\left(y+4-\frac{y^2}{2}\right)dy=6+24-12=18$.
+    wrongFeedback: >-
+      במשתנה $x$ הגבול התחתון של התחום מתחלף ב-$x=2$ (מ-$-\sqrt{2x}$ לישר). קל יותר לבצע אינטגרציה לפי $y$.
+    commonWrong:
+      - value: 12.666666666667
+        feedback: >-
+          $\frac{38}{3}=\int_2^8\left(\sqrt{2x}-(x-4)\right)dx$ מכסה רק את $x\in[2,8]$. ב-$[0,2]$ התחום הוא בין
+          $-\sqrt{2x}$ ל-$\sqrt{2x}$ ותורם עוד $\frac{16}{3}$. נוסחה אחת $f-g$ לא מתאימה לכל הקטע.
+        misconception: MC-c2-area-signed-integral
+    hints: ['בצעו אינטגרציה לפי $y$, מ-$-2$ עד $4$.']
+
+  - id: Q-2.5-length-at-least
+    type: twotier
+    objectives: [OBJ-2.5-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $f$ גזירה ברציפות ב-$[a,b]$. נכון או לא נכון: אורך הגרף של $f$ שווה $b-a$ אם ורק אם $f$ קבועה.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. האורך תמיד לפחות $b-a$, והשוויון מאפיין את הפונקציות הקבועות.
+      - text: לא נכון
+        feedback: >-
+          ל-$f$ קבועה האורך $b-a$. אם $f'(x_0)\ne0$ בנקודה אחת, רציפות $f'$ נותנת קטע שבו $\sqrt{1+f'^2}>1$ ממש,
+          והאורך גדול מ-$b-a$.
+        misconception: MC-c2-arclength-formula
+    reasons:
+      - text: '$\sqrt{1+f''^2}-1\ge0$ רציפה, והאינטגרל שלה $0$ רק אם היא אפס זהותית, כלומר $f''\equiv0$'
+        correct: true
+        feedback: >-
+          בדיוק. אם $g\ge0$ רציפה ו-$g(x_0)>0$, אז $g>\frac{g(x_0)}{2}$ בקטע סביב $x_0$, והאינטגרל חיובי. ו-$f'\equiv0$
+          בקטע גוררת ש-$f$ קבועה (לגרנז').
+      - text: 'האורך הוא $\int_a^b|f''|$, ו-$\int|f''|=0$ רק כש-$f''\equiv0$'
+        feedback: >-
+          האורך הוא $\int_a^b\sqrt{1+f'^2}$, לא $\int|f'|$: לפונקציה קבועה $\int|f'|=0$ והאורך $b-a$.
+        misconception: MC-c2-arclength-formula
+      - text: 'האורך תמיד שווה $\sqrt{(b-a)^2+(f(b)-f(a))^2}$'
+        feedback: >-
+          זה אורך הקטע הישר בין נקודות הקצה, חסם **תחתון** לאורך. ל-$\sin x$ ב-$[0,2\pi]$ הוא $2\pi$, והגרף ארוך
+          יותר.
+        misconception: MC-c2-arclength-formula
+
+  - id: Q-2.5-torus
+    type: numeric
+    objectives: [OBJ-2.5-3]
+    level: exam
+    prompt: >-
+      מסובבים את העיגול $x^2+(y-2)^2\le1$ סביב ציר ה-$x$ ומקבלים טורוס. חשבו את נפחו בשיטת הטבעות. תשובה
+      מדויקת (למשל 4pi^2).
+    answer: 39.478417604357
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $4\pi^2$. ב-$x\in[-1,1]$ החתך הוא טבעת עם $R=2+\sqrt{1-x^2}$ ו-$r=2-\sqrt{1-x^2}$, ו-$R^2-r^2=8\sqrt{1-x^2}$.
+      הנפח $8\pi\int_{-1}^1\sqrt{1-x^2}\,dx=8\pi\cdot\frac\pi2$ (שטח חצי עיגול).
+    wrongFeedback: >-
+      הרדיוס החיצוני $2+\sqrt{1-x^2}$ והפנימי $2-\sqrt{1-x^2}$; שטח הטבעת $\pi(R^2-r^2)$.
+    commonWrong:
+      - value: 16.755160819146
+        feedback: >-
+          $\frac{16\pi}{3}=\pi\int_{-1}^1(R-r)^2\,dx$: העליתם בריבוע את עובי הטבעת. שטחה $\pi(R^2-r^2)$, וזה מה
+          שנותן $8\sqrt{1-x^2}$.
+        misconception: MC-c2-washer-square-difference
+      - value: 19.739208802179
+        feedback: >-
+          $2\pi^2=8\pi\cdot\frac\pi4$: לקחתם את $\int_{-1}^1\sqrt{1-x^2}\,dx$ כשטח רבע עיגול. על $[-1,1]$ זה שטח
+          **חצי** עיגול היחידה, $\frac\pi2$, וכפול $8\pi$ זה $4\pi^2$.
+    hints: ['$(2+s)^2-(2-s)^2=8s$.']

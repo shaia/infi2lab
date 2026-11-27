@@ -1,0 +1,427 @@
+# Lesson 2.4 — trigonometric substitutions and roots.
+# Objectives (src/course.ts):
+#   OBJ-2.4-1  integrate products of powers of sine and cosine
+#   OBJ-2.4-2  use the half-angle tangent substitution to turn a rational integral in sin, cos into a rational one
+#   OBJ-2.4-3  integrate with a square root of a quadratic by a trigonometric or hyperbolic substitution
+# Keys recomputed in screens/tools/recompute-ch2.py.
+chapter: 2
+questions:
+  - id: Q-2.4-odd-power
+    type: mc
+    objectives: [OBJ-2.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      איזו הצבה הופכת את $\int\sin^3x\cos^2x\,dx$ מיד לאינטגרל של פולינום?
+    choices:
+      - text: '$u=\cos x$'
+        correct: true
+        feedback: >-
+          נכון. החזקה של הסינוס אי-זוגית: מפרידים סינוס אחד, $\sin^3x=(1-\cos^2x)\sin x$, ו-$\sin x\,dx=-du$.
+          נשאר $-\int(1-u^2)u^2\,du$.
+      - text: '$u=\sin x$'
+        feedback: >-
+          $du=\cos x\,dx$, ואחרי שמפרידים $\cos x$ נשאר $\cos x=\sqrt{1-u^2}$: לא פולינום. מפרידים גורם אחד מהחזקה
+          ה**אי-זוגית**, כאן של הסינוס.
+        misconception: MC-c2-subst-no-du
+      - text: '$u=\tan x$'
+        feedback: >-
+          $du=\frac{dx}{\cos^2x}$, והאינטגרל הופך ל-$\int\frac{u^3}{(1+u^2)^{7/2}}du$, לא פולינום.
+        misconception: MC-c2-subst-no-du
+
+  - id: Q-2.4-sin3cos2
+    type: expr
+    objectives: [OBJ-2.4-1]
+    level: basic
+    prompt: 'חשבו $\int\sin^3x\cos^2x\,dx$ (במשתנה x).'
+    answer: '-cos(x)^3/3 + cos(x)^5/5'
+    answerTex: '$\int\sin^3x\cos^2x\,dx=-\frac{\cos^3x}{3}+\frac{\cos^5x}{5}+C$'
+    variables: [x]
+    domain: [-3, 3]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $u=\cos x$: $-\int(1-u^2)u^2\,du=-\frac{u^3}{3}+\frac{u^5}{5}+C$.
+    wrongFeedback: 'כתבו $\sin^3x=(1-\cos^2x)\sin x$ והציבו $u=\cos x$, $du=-\sin x\,dx$.'
+    commonWrong:
+      - expr: 'cos(x)^3/3 - cos(x)^5/5'
+        feedback: '$\sin x\,dx=-du$: חסר מינוס לכל הביטוי.'
+        misconception: MC-c2-subst-forget-factor
+      - expr: 'sin(x)^4/4 * cos(x)^3/3'
+        feedback: >-
+          פונקציה קדומה של מכפלה אינה מכפלת הפונקציות הקדומות, וגם $\frac{\sin^4x}{4}$ אינה פונקציה קדומה של
+          $\sin^3x$.
+        misconception: MC-c1-integral-multiplicative
+    hints: ['$u=\cos x$.']
+
+  - id: Q-2.4-sin2
+    type: expr
+    objectives: [OBJ-2.4-1]
+    level: basic
+    prompt: 'חשבו $\int\sin^2x\,dx$ (במשתנה x).'
+    answer: 'x/2 - sin(2*x)/4'
+    answerTex: '$\int\sin^2x\,dx=\frac x2-\frac{\sin2x}{4}+C$'
+    variables: [x]
+    domain: [-3, 3]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. חזקה זוגית: $\sin^2x=\frac{1-\cos2x}{2}$, ו-$\int\cos2x\,dx=\frac{\sin2x}{2}$.
+    wrongFeedback: 'השתמשו בזהות $\sin^2x=\frac{1-\cos2x}{2}$.'
+    commonWrong:
+      - expr: 'sin(x)^3/3'
+        feedback: >-
+          $\left(\frac{\sin^3x}{3}\right)'=\sin^2x\cos x$: כלל החזקה דורש את הנגזרת הפנימית $\cos x$ כגורם.
+        misconception: MC-c2-power-rule-on-composite
+      - expr: 'x/2 - sin(2*x)/2'
+        feedback: '$\int\cos2x\,dx=\frac{\sin2x}{2}$: חסר החילוק בנגזרת הפנימית $2$.'
+        misconception: MC-c2-subst-forget-factor
+    hints: ['$\sin^2x=\frac{1-\cos2x}{2}$.']
+
+  - id: Q-2.4-weierstrass-dx
+    type: mc
+    objectives: [OBJ-2.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בהצבה $t=\tan\frac x2$ בקטע $(-\pi,\pi)$, למה שווה $dx$?
+    choices:
+      - text: '$dx=\frac{2\,dt}{1+t^2}$'
+        correct: true
+        feedback: >-
+          נכון. $x=2\arctan t$, ולכן $\frac{dx}{dt}=\frac{2}{1+t^2}$. יחד עם $\sin x=\frac{2t}{1+t^2}$
+          ו-$\cos x=\frac{1-t^2}{1+t^2}$ כל אינטגרל רציונלי בסינוס וקוסינוס הופך לרציונלי ב-$t$.
+      - text: '$dx=\frac{dt}{1+t^2}$'
+        feedback: >-
+          זה $d(\arctan t)$, אבל $x=2\arctan t$: הגורם $2$ חסר.
+        misconception: MC-c2-weierstrass-dx
+      - text: '$dx=\left(1+t^2\right)dt$'
+        feedback: >-
+          זה ההפך: $dt=\frac{1+t^2}{2}\,dx$. ובכל מקרה חסר הגורם $2$.
+        misconception: MC-c2-weierstrass-dx
+      - text: '$dx=dt$'
+        feedback: >-
+          $t$ אינה $x$ בתוספת קבוע: $\frac{dt}{dx}=\frac{1}{2\cos^2\frac x2}$, ולא $1$.
+        misconception: MC-c2-weierstrass-dx
+
+  - id: Q-2.4-sqrt-choose
+    type: mc
+    objectives: [OBJ-2.4-3]
+    qualitative: true
+    level: basic
+    prompt: 'איזו הצבה מתאימה ל-$\int\sqrt{1-x^2}\,dx$ בקטע $[-1,1]$?'
+    choices:
+      - text: '$x=\sin\theta$, $\theta\in\left[-\frac\pi2,\frac\pi2\right]$'
+        correct: true
+        feedback: >-
+          נכון. $1-\sin^2\theta=\cos^2\theta$, ובקטע הזה $\cos\theta\ge0$, ולכן $\sqrt{1-x^2}=\cos\theta$, ו-$dx=\cos\theta\,d\theta$.
+      - text: '$x=\tan\theta$'
+        feedback: >-
+          $\tan$ מתאים ל-$\sqrt{1+x^2}$: $1+\tan^2\theta=\frac{1}{\cos^2\theta}$. כאן $1-\tan^2\theta$ אינו ריבוע.
+        misconception: MC-c2-trig-sub-mismatch
+      - text: '$x=\cosh t$'
+        feedback: >-
+          $\cosh$ מתאים ל-$\sqrt{x^2-1}$: $\cosh^2t-1=\sinh^2t$. וחוץ מזה $\cosh t\ge1$, כך שהוא לא מכסה את $[-1,1]$.
+        misconception: MC-c2-trig-sub-mismatch
+      - text: '$u=1-x^2$'
+        feedback: >-
+          $du=-2x\,dx$, ובאינטגרל אין $x$ שיתאים. ($u=1-x^2$ מתאים ל-$\int x\sqrt{1-x^2}\,dx$.)
+        misconception: MC-c2-subst-no-du
+
+  - id: Q-2.4-sin2cos2
+    type: numeric
+    objectives: [OBJ-2.4-1]
+    level: mid
+    prompt: >-
+      חשבו את $\int_0^{\pi}\sin^2x\cos^2x\,dx$. תשובה מדויקת (למשל pi/8).
+    answer: 0.392699081699
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac\pi8$. $\sin x\cos x=\frac{\sin2x}{2}$, ולכן $\sin^2x\cos^2x=\frac{\sin^22x}{4}=\frac{1-\cos4x}{8}$.
+      האינטגרל של $\cos4x$ על $[0,\pi]$ מתאפס, ונשאר $\frac{\pi}{8}$.
+    wrongFeedback: 'שתי החזקות זוגיות: השתמשו ב-$\sin x\cos x=\frac{\sin2x}{2}$ ואחר כך בזהות לריבוע.'
+    commonWrong:
+      - value: 2.467401100272
+        feedback: >-
+          $\frac{\pi^2}{4}=\int_0^\pi\sin^2x\,dx\cdot\int_0^\pi\cos^2x\,dx$: האינטגרל של מכפלה אינו מכפלת האינטגרלים.
+        misconception: MC-c1-integral-multiplicative
+      - value: 0
+        feedback: >-
+          $\left[\frac{\sin^3x}{3}\cdot\frac{\cos^3x}{3}\right]_0^\pi=0$, אבל זו אינה פונקציה קדומה. האינטגרנד אי-שלילי
+          ואינו אפס זהותית, ולכן האינטגרל חיובי.
+        misconception: MC-c2-power-rule-on-composite
+    hints: ['$\sin^2x\cos^2x=\frac{1-\cos4x}{8}$.']
+
+  - id: Q-2.4-odd-cos
+    type: twotier
+    objectives: [OBJ-2.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\int_0^{\pi}\cos^{2k+1}x\,dx=0$ לכל $k\ge0$ שלם.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. למשל $k=1$: $\int_0^\pi\cos^3x\,dx=\left[\sin x-\frac{\sin^3x}{3}\right]_0^\pi=0$.
+      - text: לא נכון
+        feedback: >-
+          בדקו את $k=1$: $\cos^3x=(1-\sin^2x)\cos x$, ועם $u=\sin x$ הגבולות $0$ ו-$0$: האינטגרל $0$. וזה לא
+          מקרה: ההצבה $x=\pi-t$ מראה זאת לכל $k$.
+        misconception: MC-c2-power-rule-on-composite
+    reasons:
+      - text: 'ההצבה $x=\pi-t$ נותנת $\cos(\pi-t)=-\cos t$, ולכן האינטגרל $I$ מקיים $I=-I$'
+        correct: true
+        feedback: >-
+          בדיוק. החזקה האי-זוגית שומרת את הסימן: $\cos^{2k+1}(\pi-t)=-\cos^{2k+1}t$, והקטע $[0,\pi]$ עובר לעצמו.
+      - text: '$\int\cos^{2k+1}x\,dx=\frac{\cos^{2k+2}x}{2k+2}$, וזה שווה בשני הקצוות'
+        feedback: >-
+          זו אינה פונקציה קדומה (חסרה הנגזרת הפנימית $-\sin x$), והתוצאה הנכונה במקרה. לחזקה זוגית אותו "נימוק"
+          היה נותן $\int_0^\pi\cos^2x\,dx=\Big[\frac{\cos^3x}{3}\Big]_0^\pi=-\frac23$, מספר שלילי לאינטגרנד אי-שלילי;
+          ובאמת הוא $\frac\pi2$.
+        misconception: MC-c2-power-rule-on-composite
+      - text: 'האינטגרל של מכפלה הוא מכפלת האינטגרלים, ו-$\int_0^\pi\cos x\,dx=0$'
+        feedback: >-
+          $\int_0^\pi\cos^2x\,dx=\frac\pi2\ne0^2$: האינטגרל אינו כפלי.
+        misconception: MC-c1-integral-multiplicative
+
+  - id: Q-2.4-weierstrass-derive
+    type: rank
+    objectives: [OBJ-2.4-2]
+    level: mid
+    prompt: >-
+      הוכחה ש-$\sin x=\frac{2t}{1+t^2}$ כאשר $t=\tan\frac x2$ ו-$x\in(-\pi,\pi)$.
+    help: 'סדרו את השלבים לפי הסדר הנכון.'
+    items:
+      - id: double
+        label: 'לפי נוסחת הזווית הכפולה $\sin x=2\sin\frac x2\cos\frac x2$.'
+      - id: tan
+        label: '$\cos\frac x2\ne0$ (כי $\frac x2\in\left(-\frac\pi2,\frac\pi2\right)$), ולכן $\sin x=2\tan\frac x2\cos^2\frac x2$.'
+      - id: identity
+        label: 'מהזהות $1+\tan^2\alpha=\frac{1}{\cos^2\alpha}$: $\cos^2\frac x2=\frac{1}{1+t^2}$.'
+      - id: result
+        label: 'מציבים: $\sin x=\frac{2t}{1+t^2}$.'
+    order: [double, tan, identity, result]
+    correctFeedback: >-
+      נכון. באותה דרך $\cos x=\cos^2\frac x2-\sin^2\frac x2=\cos^2\frac x2\left(1-t^2\right)=\frac{1-t^2}{1+t^2}$.
+      התנאי $x\in(-\pi,\pi)$ נחוץ: ב-$x=\pi$ ההצבה אינה מוגדרת.
+    wrongFeedback: >-
+      התחילו מהזווית הכפולה, הוציאו $\cos^2\frac x2$ כדי לקבל טנגנס, ובטאו את $\cos^2\frac x2$ דרך $t$.
+
+  - id: Q-2.4-two-plus-cos
+    type: expr
+    objectives: [OBJ-2.4-2]
+    level: mid
+    prompt: >-
+      חשבו $\int\frac{dx}{2+\cos x}$ בקטע $(-\pi,\pi)$ (במשתנה x).
+    answer: '2/sqrt(3)*atan(tan(x/2)/sqrt(3))'
+    answerTex: '$\int\frac{dx}{2+\cos x}=\frac{2}{\sqrt3}\arctan\left(\frac{\tan(x/2)}{\sqrt3}\right)+C$'
+    variables: [x]
+    domain: [-2.8, 2.8]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $2+\cos x=\frac{2(1+t^2)+1-t^2}{1+t^2}=\frac{3+t^2}{1+t^2}$, ועם $dx=\frac{2\,dt}{1+t^2}$:
+      $\int\frac{2\,dt}{3+t^2}=\frac{2}{\sqrt3}\arctan\frac{t}{\sqrt3}+C$.
+    wrongFeedback: 'הציבו $t=\tan\frac x2$, $\cos x=\frac{1-t^2}{1+t^2}$, $dx=\frac{2\,dt}{1+t^2}$.'
+    commonWrong:
+      - expr: '1/sqrt(3)*atan(tan(x/2)/sqrt(3))'
+        feedback: '$dx=\frac{2\,dt}{1+t^2}$: חסר הגורם $2$.'
+        misconception: MC-c2-weierstrass-dx
+      - expr: 'log(2+cos(x))'
+        feedback: >-
+          $\left(\ln(2+\cos x)\right)'=\frac{-\sin x}{2+\cos x}$. המונה $1$ אינו נגזרת המכנה.
+        misconception: MC-c2-numerator-not-derivative
+    hints: ['$2+\cos x=\frac{3+t^2}{1+t^2}$.']
+
+  - id: Q-2.4-cosec
+    type: expr
+    objectives: [OBJ-2.4-2]
+    level: mid
+    prompt: 'חשבו $\int\frac{dx}{\sin x}$ בקטע $(0,\pi)$ (במשתנה x).'
+    answer: 'log(tan(x/2))'
+    answerTex: '$\int\frac{dx}{\sin x}=\ln\left(\tan\frac x2\right)+C$ בקטע הזה'
+    variables: [x]
+    domain: [0.3, 2.8]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $\frac{dx}{\sin x}=\frac{1+t^2}{2t}\cdot\frac{2\,dt}{1+t^2}=\frac{dt}{t}$, ולכן $\ln|t|+C$, ובקטע
+      $(0,\pi)$ מתקיים $t=\tan\frac x2>0$.
+    wrongFeedback: 'הציבו $t=\tan\frac x2$: הכול מצטמצם ל-$\frac{dt}{t}$.'
+    commonWrong:
+      - expr: 'log(sin(x))'
+        feedback: >-
+          $\left(\ln\sin x\right)'=\frac{\cos x}{\sin x}$, לא $\frac{1}{\sin x}$. לוגריתם של המכנה דורש את
+          הנגזרת שלו במונה.
+        misconception: MC-c2-numerator-not-derivative
+      - expr: 'log(tan(x/2))/2'
+        feedback: '$dx=\frac{2\,dt}{1+t^2}$, והגורם $2$ מצטמצם עם ה-$2$ של $\sin x=\frac{2t}{1+t^2}$: אין חצי.'
+        misconception: MC-c2-weierstrass-dx
+    hints: ['$t=\tan\frac x2$.']
+
+  - id: Q-2.4-semicircle
+    type: expr
+    objectives: [OBJ-2.4-3]
+    level: mid
+    prompt: 'חשבו $\int\sqrt{1-x^2}\,dx$ בקטע $(-1,1)$ (במשתנה x).'
+    answer: '(x*sqrt(1-x^2) + asin(x))/2'
+    answerTex: '$\int\sqrt{1-x^2}\,dx=\frac{x\sqrt{1-x^2}+\arcsin x}{2}+C$'
+    variables: [x]
+    domain: [-0.9, 0.9]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $x=\sin\theta$: $\int\cos^2\theta\,d\theta=\frac\theta2+\frac{\sin2\theta}{4}=\frac\theta2+\frac{\sin\theta\cos\theta}{2}$,
+      ו-$\theta=\arcsin x$, $\cos\theta=\sqrt{1-x^2}$ (כי $\cos\theta\ge0$).
+    wrongFeedback: >-
+      הציבו $x=\sin\theta$ עם $\theta\in\left[-\frac\pi2,\frac\pi2\right]$, חשבו $\int\cos^2\theta\,d\theta$,
+      וחזרו ל-$x$ דרך $\sin2\theta=2\sin\theta\cos\theta$.
+    commonWrong:
+      - expr: '-2*(1-x^2)^(3/2)/3'
+        feedback: >-
+          כלל החזקה על $(1-x^2)^{1/2}$ דורש את הנגזרת הפנימית $-2x$ כגורם, ואין כזה. גזרו: מתקבל $2x\sqrt{1-x^2}$.
+        misconception: MC-c2-power-rule-on-composite
+      - expr: '(x*sqrt(1-x^2) - asin(x))/2'
+        feedback: >-
+          $\cos^2\theta=\frac{1+\cos2\theta}{2}$, עם פלוס: $\int\cos^2\theta\,d\theta=\frac{\theta}{2}+\frac{\sin2\theta}{4}$.
+    hints: ['$x=\sin\theta$, $dx=\cos\theta\,d\theta$.']
+
+  - id: Q-2.4-sqrt-sign
+    type: twotier
+    objectives: [OBJ-2.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בהצבה $x=\sin\theta$ עם $\theta\in\left[\frac\pi2,\frac{3\pi}{2}\right]$ (גם היא מכסה את $[-1,1]$), נכון או לא
+      נכון: $\sqrt{1-x^2}=\cos\theta$?
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. ב-$\left[\frac\pi2,\frac{3\pi}{2}\right]$ מתקיים $\cos\theta\le0$, ולכן
+          $\sqrt{1-x^2}=\sqrt{\cos^2\theta}=|\cos\theta|=-\cos\theta$. למשל $\theta=\pi$: $x=0$, $\sqrt{1}=1$ ו-$\cos\pi=-1$.
+      - text: נכון
+        feedback: >-
+          ב-$\theta=\pi$: $x=0$, $\sqrt{1-0}=1$, אבל $\cos\pi=-1$. שורש הוא תמיד אי-שלילי: $\sqrt{\cos^2\theta}=|\cos\theta|$.
+        misconception: MC-c2-sqrt-square-sign
+    reasons:
+      - text: '$\sqrt{a^2}=|a|$, והסימן של $\cos\theta$ תלוי בקטע שבו בוחרים את $\theta$'
+        correct: true
+        feedback: >-
+          בדיוק. לכן מקובל לבחור $\theta\in\left[-\frac\pi2,\frac\pi2\right]$, שם $\cos\theta\ge0$ וההצבה הפיכה
+          ($\theta=\arcsin x$).
+      - text: '$1-\sin^2\theta=\cos^2\theta$ לכל $\theta$, ולכן $\sqrt{1-x^2}=\cos\theta$ תמיד'
+        feedback: >-
+          השוויון בין הריבועים נכון לכל $\theta$; ההוצאה של השורש לא: $\sqrt{\cos^2\theta}=|\cos\theta|$.
+        misconception: MC-c2-sqrt-square-sign
+
+  - id: Q-2.4-asinh
+    type: expr
+    objectives: [OBJ-2.4-3]
+    level: mid
+    prompt: >-
+      חשבו $\int\frac{dx}{\sqrt{x^2+1}}$ (במשתנה x). אפשר להציב $x=\sinh t$ או $x=\tan\theta$. תזכורת:
+      $\sinh t=\frac{e^t-e^{-t}}{2}$, $\cosh t=\frac{e^t+e^{-t}}{2}$, $(\sinh t)'=\cosh t$ ו-$\cosh^2t-\sinh^2t=1$.
+    answer: 'log(x + sqrt(x^2+1))'
+    answerTex: '$\int\frac{dx}{\sqrt{x^2+1}}=\ln\left(x+\sqrt{x^2+1}\right)+C$'
+    variables: [x]
+    domain: [-2, 2]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $x=\sinh t$, $dx=\cosh t\,dt$ ו-$\sqrt{x^2+1}=\cosh t$: האינטגרל $\int dt=t$. מ-$e^t-e^{-t}=2x$ נקבל
+      $e^t=x+\sqrt{x^2+1}$, ולכן $t=\ln\left(x+\sqrt{x^2+1}\right)$.
+    wrongFeedback: 'הציבו $x=\sinh t$ ($\cosh^2t-\sinh^2t=1$), ובטאו את $t$ דרך $x$ בעזרת $e^t$.'
+    commonWrong:
+      - expr: 'atan(x)'
+        feedback: >-
+          $\arctan x$ היא הפונקציה הקדומה של $\frac{1}{1+x^2}$, בלי שורש. כאן יש שורש, וההצבה המתאימה $x=\sinh t$.
+        misconception: MC-c2-trig-sub-mismatch
+      - expr: '2*sqrt(x^2+1)'
+        feedback: >-
+          כלל החזקה דורש את הנגזרת הפנימית $2x$ כגורם. גזרו: $\left(2\sqrt{x^2+1}\right)'=\frac{2x}{\sqrt{x^2+1}}$.
+        misconception: MC-c2-power-rule-on-composite
+    hints: ['$\cosh^2t-\sinh^2t=1$.']
+
+  - id: Q-2.4-across-pi
+    type: twotier
+    objectives: [OBJ-2.4-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      סטודנט חישב $\int_0^{2\pi}\frac{dx}{2+\cos x}$ בהצבה $t=\tan\frac x2$: "ב-$x=0$ ו-$x=2\pi$ מתקבל $t=0$, ולכן
+      האינטגרל הוא $\int_0^0\frac{2\,dt}{3+t^2}=0$." האם החישוב נכון?
+    choices:
+      - text: לא
+        correct: true
+        feedback: >-
+          נכון. האינטגרנד חיובי, ולכן האינטגרל חיובי. הערך הנכון $\frac{2\pi}{\sqrt3}$: מפצלים ל-$[0,\pi]$
+          ול-$[\pi,2\pi]$ (או משתמשים במחזוריות ובקטע $(-\pi,\pi)$).
+      - text: כן
+        feedback: >-
+          פונקציה חיובית ממש אינה יכולה לתת אינטגרל $0$. משהו בהצבה נשבר בדרך.
+        misconception: MC-c2-weierstrass-across-pi
+    reasons:
+      - text: '$\tan\frac x2$ אינה מוגדרת ב-$x=\pi$, שבתוך הקטע; כלל ההצבה דורש פונקציה גזירה ברציפות בכל הקטע'
+        correct: true
+        feedback: >-
+          בדיוק. ב-$[0,\pi)$ ההצבה מעבירה ל-$[0,\infty)$, וב-$(\pi,2\pi]$ ל-$(-\infty,0]$: הקטע של $t$ הוא כל הישר,
+          לא $[0,0]$. בגבולות של אינטגרל מסוים מציבים רק הצבה שמוגדרת בכל הקטע.
+      - text: 'החישוב נכון, כי $\tan\frac x2$ מחזורית'
+        feedback: >-
+          המחזוריות היא בדיוק הבעיה: $t$ חוזר ל-$0$ אחרי שעבר דרך אינסוף. ההצבה צריכה להיות מוגדרת בכל הקטע.
+        misconception: MC-c2-weierstrass-across-pi
+      - text: 'הבעיה היא שחסר הגורם $2$ ב-$dx$'
+        feedback: >-
+          הגורם $2$ דווקא נמצא ($\frac{2\,dt}{3+t^2}$), וגם בלעדיו $\int_0^0=0$. הבעיה היא הנקודה $x=\pi$.
+        misconception: MC-c2-weierstrass-dx
+
+  - id: Q-2.4-full-period
+    type: numeric
+    objectives: [OBJ-2.4-2]
+    level: exam
+    prompt: >-
+      חשבו את $\int_0^{2\pi}\frac{dx}{2+\cos x}$. תשובה מדויקת (למשל 2pi/sqrt(3)).
+    answer: 3.627598728468
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{2\pi}{\sqrt3}$. ההצבה $x=2\pi-s$ מראה ש-$\int_\pi^{2\pi}=\int_0^\pi$. ב-$[0,\pi)$ הפונקציה
+      $G(x)=\frac{2}{\sqrt3}\arctan\frac{\tan(x/2)}{\sqrt3}$ קדומה, ולכן לכל $a<\pi$:
+      $\int_0^a\frac{dx}{2+\cos x}=G(a)$. הפונקציה הצוברת רציפה (שיעור 1.5), ולכן
+      $\int_0^\pi=\lim_{a\to\pi^-}G(a)=\frac{2}{\sqrt3}\cdot\frac\pi2=\frac{\pi}{\sqrt3}$, והתשובה כפולה מזה.
+    wrongFeedback: >-
+      אל תציבו $t=\tan\frac x2$ על קטע שמכיל את $\pi$. חשבו את האינטגרל על $[0,a]$ עם $a<\pi$, השתמשו ברציפות
+      הפונקציה הצוברת כדי להגיע ל-$\pi$, ואחר כך בסימטריה.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $0$ בא מהצבה $t=\tan\frac x2$ על $[0,2\pi]$, שבו היא אינה מוגדרת ב-$x=\pi$. האינטגרנד חיובי.
+        misconception: MC-c2-weierstrass-across-pi
+      - value: 1.813799364234
+        feedback: >-
+          $\frac{\pi}{\sqrt3}$ הוא חצי מהתשובה. או שחסר הגורם $2$ ב-$dx=\frac{2\,dt}{1+t^2}$, או שחישבתם רק את
+          $\int_0^\pi$ ולא הכפלתם ב-$2$ בשביל $\int_\pi^{2\pi}$.
+        misconception: MC-c2-weierstrass-dx
+    hints: ['על $[-a,a]$ עם $a<\pi$ ההצבה מותרת; הפונקציה הצוברת רציפה.']
+
+  - id: Q-2.4-x2-sqrt
+    type: numeric
+    objectives: [OBJ-2.4-3]
+    level: exam
+    prompt: >-
+      חשבו את $\int_0^1\frac{x^2}{\sqrt{4-x^2}}\,dx$. תשובה מדויקת (למשל pi/3 - sqrt(3)/2).
+    answer: 0.181172147412
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac\pi3-\frac{\sqrt3}{2}$. $x=2\sin\theta$ עם $\theta\in\left[0,\frac\pi6\right]$ (כי $\sin\frac\pi6=\frac12$):
+      $\int_0^{\pi/6}\frac{4\sin^2\theta\cdot2\cos\theta}{2\cos\theta}d\theta=\int_0^{\pi/6}(2-2\cos2\theta)\,d\theta
+      =\frac\pi3-\sin\frac\pi3$.
+    wrongFeedback: >-
+      הציבו $x=2\sin\theta$. לאן עוברים הגבולות $x=0$ ו-$x=1$?
+    commonWrong:
+      - value: 1.090702573174
+        feedback: >-
+          $2-\sin2=\big[2\theta-\sin2\theta\big]_0^1$: השארתם את הגבולות של $x$. ב-$\theta$ הגבולות הם
+          $0$ ו-$\arcsin\frac12=\frac\pi6$.
+        misconception: MC-c2-subst-limits-unchanged
+      - value: 0.045293036853
+        feedback: >-
+          $\frac{\pi}{12}-\frac{\sqrt3}{8}=\int_0^{\pi/6}\sin^2\theta\,d\theta$, רבע מהתשובה: $x^2=4\sin^2\theta$,
+          והגורם $4$ נשאר.
+        misconception: MC-c2-subst-forget-factor
+    hints: ['$x=2\sin\theta$, $\theta\in\left[0,\frac\pi6\right]$.']

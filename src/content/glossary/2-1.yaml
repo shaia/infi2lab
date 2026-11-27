@@ -1,0 +1,30 @@
+# Terms first defined in lesson 2.1 (antiderivative and substitution).
+- id: antiderivative
+  term: פונקציה קדומה
+  en: antiderivative (primitive)
+  definition: >-
+    $F$ היא פונקציה קדומה של $f$ בקטע $I$ אם $F$ גזירה בכל נקודה של $I$ ו-$F'(x)=f(x)$ לכל $x\in I$. שתי פונקציות
+    קדומות של אותה $f$ בקטע נבדלות בקבוע; בתחום שאינו קטע, כמו $\mathbb{R}\setminus\{0\}$, הקבוע יכול להשתנות
+    מקטע לקטע.
+  reject: []
+  lesson: '2.1'
+- id: indefinite-integral
+  term: אינטגרל לא מסוים
+  en: indefinite integral
+  symbol: '\int f(x)\,dx'
+  definition: >-
+    $\int f(x)\,dx$ מסמן את אוסף כל הפונקציות הקדומות של $f$ בקטע. כותבים $\int f(x)\,dx=F(x)+C$, כאשר $F$
+    פונקציה קדומה אחת ו-$C$ קבוע כלשהו.
+  reject: ['אינטגרל בלתי מסוים']
+  lesson: '2.1'
+- id: substitution-rule
+  term: כלל ההצבה
+  en: substitution rule (change of variables)
+  symbol: '\int_a^b f(\varphi(x))\varphi''(x)\,dx=\int_{\varphi(a)}^{\varphi(b)}f(u)\,du'
+  definition: >-
+    אם $f$ רציפה בקטע שמכיל את התמונה של $\varphi$, ו-$\varphi$ גזירה ברציפות ב-$[a,b]$, אז
+    $\int_a^b f(\varphi(x))\varphi'(x)\,dx=\int_{\varphi(a)}^{\varphi(b)}f(u)\,du$; ובאינטגרל לא מסוים
+    $\int f(\varphi(x))\varphi'(x)\,dx=F(\varphi(x))+C$ כאשר $F$ פונקציה קדומה של $f$. אין צורך ש-$\varphi$ תהיה
+    חד-חד-ערכית.
+  reject: []
+  lesson: '2.1'

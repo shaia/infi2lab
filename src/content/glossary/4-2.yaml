@@ -1,0 +1,28 @@
+# Terms first defined in lesson 4.2 (uniform convergence).
+- id: uniform-convergence
+  term: התכנסות במידה שווה
+  en: uniform convergence
+  symbol: 'f_n\rightrightarrows f'
+  definition: >-
+    $f_n\to f$ במידה שווה בתחום $I$ אם לכל $\varepsilon>0$ קיים $N$, אחד לכל הנקודות, כך שלכל $n>N$ ולכל
+    $x\in I$ מתקיים $|f_n(x)-f(x)|<\varepsilon$. שקול לכך ש-$\sup_{x\in I}|f_n(x)-f(x)|\to0$. כותבים
+    $f_n\rightrightarrows f$.
+  reject: ['התכנסות אחידה']
+  lesson: '4.2'
+- id: sup-distance
+  term: מרחק הסופרמום
+  en: sup-distance
+  symbol: 'd_n=\sup_{x\in I}|f_n(x)-f(x)|'
+  definition: >-
+    המרחק בין $f_n$ ל-$f$ בתחום $I$: $d_n=\sup_{x\in I}|f_n(x)-f(x)|$ (אולי $\infty$). ההתכנסות במידה שווה אם ורק
+    אם $d_n\to0$. מחשבים אותו במציאת נקודת המקסימום של $|f_n-f|$ ב-$n$ קבוע.
+  reject: []
+  lesson: '4.2'
+- id: uniform-cauchy-criterion
+  term: קריטריון קושי להתכנסות במידה שווה
+  en: Cauchy criterion for uniform convergence
+  definition: >-
+    $f_n$ מתכנסת במידה שווה בתחום $I$ אם ורק אם לכל $\varepsilon>0$ קיים $N$ כך שלכל $m,n>N$ ולכל $x\in I$
+    מתקיים $|f_n(x)-f_m(x)|<\varepsilon$. הקריטריון לא דורש לדעת מראש את פונקציית הגבול.
+  reject: []
+  lesson: '4.2'

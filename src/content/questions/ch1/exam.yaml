@@ -1,0 +1,308 @@
+# Chapter 1 (the Riemann integral) — exam questions in the style of an 80132 final (original questions, not from a
+# real exam). Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Keys recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1-exam-1
+    type: exam
+    title: סכומי דרבו ותנאי רימן
+    prompt: >-
+      על הקטע $[0,1]$ נגדיר $g(x)=x$ ל-$x$ רציונלי ו-$g(x)=-x$ ל-$x$ אי-רציונלי.
+    parts:
+      - label: א
+        points: 5
+        type: numeric
+        objectives: [OBJ-1.1-1]
+        prompt: >-
+          תהי $P=\{0,\frac14,\frac12,\frac34,1\}$. חשבו את $U(g,P)$. תשובה מדויקת.
+        answer: 0.625
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac58$. בקטע $[x_{k-1},x_k]$ כל ערך של $g$ לכל היותר $x_k$, ויש רציונליים קרובים כרצוננו ל-$x_k$,
+          ולכן $M_k=x_k$: $U(g,P)=\frac14\left(\frac14+\frac12+\frac34+1\right)=\frac58$.
+        wrongFeedback: >-
+          בכל קטע: מהו הסופרמום של הערכים $x$ (ברציונליים) ו-$-x$ (באי-רציונליים)? השתמשו בצפיפות הרציונליים.
+        commonWrong:
+          - value: 0.375
+            feedback: >-
+              לקחתם את הקצה השמאלי. הסופרמום של $x$ על רציונליים בקטע $[x_{k-1},x_k]$ הוא הקצה **הימני** $x_k$.
+            misconception: MC-c1-darboux-endpoint-values
+          - value: -0.625
+            feedback: >-
+              זה $L(g,P)$: באי-רציונליים $g=-x$, והאינפימום בכל קטע $-x_k$.
+
+      - label: ב
+        points: 12
+        type: open
+        objectives: [OBJ-1.2-1, OBJ-1.1-3]
+        prompt: >-
+          הוכיחו ש-$g$ אינה אינטגרבילית ב-$[0,1]$.
+        solution:
+          - kind: given
+            text: '$g(x)=x$ ל-$x\in\mathbb{Q}\cap[0,1]$ ו-$g(x)=-x$ ל-$x\in[0,1]\setminus\mathbb{Q}$. $g$ חסומה: $|g(x)|=x\le1$.'
+          - kind: goal
+            text: '$g$ אינה אינטגרבילית ב-$[0,1]$.'
+          - kind: idea
+            text: >-
+              בכל קטע של כל חלוקה, ליד הקצה הימני $x_k$ יש רציונליים (ערכים קרובים ל-$x_k$) ואי-רציונליים (ערכים קרובים
+              ל-$-x_k$). הפער $U-L$ הוא לפחות $1$ לכל חלוקה, ותנאי רימן נכשל עם $\varepsilon=1$.
+          - kind: step
+            text: >-
+              תהי $P=\{0=x_0<\dots<x_n=1\}$ חלוקה כלשהי, ו-$1\le k\le n$. לכל $x\in[x_{k-1},x_k]$:
+              $-x_k\le-x\le g(x)\le x\le x_k$. לכן $M_k\le x_k$ ו-$m_k\ge-x_k$.
+          - kind: step
+            text: >-
+              מצפיפות הרציונליים והאי-רציונליים יש סדרות $r_j\in\mathbb{Q}$ ו-$s_j\notin\mathbb{Q}$ בקטע $(x_{k-1},x_k)$
+              ששואפות ל-$x_k$. אז $g(r_j)=r_j\to x_k$ ו-$g(s_j)=-s_j\to-x_k$, ולכן $M_k=x_k$ ו-$m_k=-x_k$.
+          - kind: computation
+            text: >-
+              $U(g,P)-L(g,P)=\sum_{k=1}^n 2x_k\,\Delta x_k\ge\sum_{k=1}^n (x_k+x_{k-1})(x_k-x_{k-1})=\sum_{k=1}^n\left(x_k^2-x_{k-1}^2\right)=1-0=1$,
+              כי $2x_k\ge x_k+x_{k-1}$ והסכום טלסקופי.
+          - kind: theorem
+            text: >-
+              לפי תנאי רימן, אם $g$ הייתה אינטגרבילית הייתה חלוקה עם $U(g,P)-L(g,P)<1$. ראינו ש-$U(g,P)-L(g,P)\ge1$ לכל
+              חלוקה $P$.
+          - kind: result
+            text: '$g$ אינה אינטגרבילית ב-$[0,1]$.'
+        rubric:
+          - text: מחשבים נכון את הסופרמום והאינפימום בכל קטע (הקצה הימני ומינוסו), עם נימוק של צפיפות
+            weight: 4
+          - text: מבטאים את הפער כ-2 כפול סכום של הקצוות הימניים כפול האורכים
+            weight: 2
+          - text: חוסמים את הפער מלמטה במספר חיובי קבוע שלא תלוי בחלוקה (טלסקופי, או השוואה לאינטגרל של x)
+            weight: 4
+          - text: מסיקים מתנאי רימן (שלילתו עם אפסילון אחד לכל החלוקות) שהפונקציה אינה אינטגרבילית
+            weight: 2
+
+      - label: ג
+        points: 8
+        type: twotier
+        objectives: [OBJ-1.4-2, OBJ-1.3-2]
+        prompt: >-
+          נכון או לא נכון: $g^2$ אינטגרבילית ב-$[0,1]$.
+        choices:
+          - text: נכון
+            correct: true
+            feedback: >-
+              נכון. העלאה בריבוע מוחקת את הסימן, ואיתו את כל חוסר הסדר.
+          - text: לא נכון, כי $g$ אינה אינטגרבילית
+            feedback: >-
+              מכך ש-$g$ אינה אינטגרבילית לא נובע דבר על $g^2$. כאן $g^2$ פשוט פונקציה רציפה.
+        reasons:
+          - text: '$g(x)^2=x^2$ לכל $x\in[0,1]$, וזו פונקציה רציפה (או מונוטונית) בקטע סגור'
+            correct: true
+            feedback: >-
+              בדיוק: חישוב ישיר ומשפט משיעור 1.3. זו גם דוגמה לכך ש-$f^2$ אינטגרבילית לא גוררת $f$ אינטגרבילית.
+          - text: '$g^2=\varphi\circ g$ עם $\varphi(t)=t^2$ רציפה, ולכן לפי המשפט על הרכבה היא אינטגרבילית'
+            feedback: >-
+              המשפט על הרכבה מניח ש-$g$ **אינטגרבילית**, וכאן היא לא. המסקנה נכונה במקרה, מסיבה אחרת.
+            misconception: MC-c1-closure-without-integrable
+          - text: '$g^2=g\cdot g$, ומכפלה של פונקציות אינטגרביליות אינטגרבילית'
+            feedback: >-
+              גם המשפט על מכפלה מניח ששני הגורמים אינטגרביליים. לפי סעיף ב, $g$ אינה אינטגרבילית.
+            misconception: MC-c1-closure-without-integrable
+
+  - id: Q-1-exam-2
+    type: exam
+    title: המשפט היסודי ומשוואה אינטגרלית
+    prompt: >-
+      בשאלה זו $s(t)=\frac{\sin t}{t}$ ל-$t\ne0$ ו-$s(0)=1$; זו פונקציה רציפה על כל הישר.
+    parts:
+      - label: א
+        points: 7
+        type: expr
+        objectives: [OBJ-1.5-3]
+        prompt: >-
+          תהי $G(x)=\int_0^{x^2}s(t)\,dt$. חשבו את $G'(x)$ ל-$x\ne0$ (במשתנה x).
+        answer: '2*sin(x^2)/x'
+        answerTex: '$G''(x)=2x\cdot\frac{\sin(x^2)}{x^2}=\frac{2\sin(x^2)}{x}$'
+        variables: [x]
+        domain: [0.2, 2]
+        correctFeedback: >-
+          נכון. $s$ רציפה, ולכן $H(u)=\int_0^u s$ גזירה עם $H'=s$, ו-$G'(x)=s(x^2)\cdot2x=\frac{2\sin(x^2)}{x}$.
+        wrongFeedback: >-
+          $G(x)=H(x^2)$ עם $H(u)=\int_0^u s(t)\,dt$. המשפט היסודי וכלל השרשרת.
+        commonWrong:
+          - expr: 'sin(x^2)/x^2'
+            feedback: >-
+              חסרה הנגזרת הפנימית $2x$ של הגבול העליון $x^2$.
+            misconception: MC-c1-var-limit-chain
+          - expr: '2*sin(x)'
+            feedback: >-
+              הצבתם $x$ במקום הגבול העליון $x^2$: $s(x^2)=\frac{\sin(x^2)}{x^2}$.
+            misconception: MC-c1-var-limit-chain
+
+      - label: ב
+        points: 6
+        type: numeric
+        objectives: [OBJ-1.5-1, OBJ-1.5-3]
+        prompt: >-
+          חשבו את $\lim_{x\to0}\frac{G(x)}{x^2}$.
+        answer: 1
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. $G$ רציפה ו-$G(0)=0$: אפס חלקי אפס. לפי לופיטל (מאינפי 1) וסעיף א,
+          $\lim\frac{G'(x)}{2x}=\lim\frac{\sin(x^2)}{x^2}=1$. (או: משפט הערך הממוצע נותן $G(x)=x^2 s(c_x)$ עם $c_x\to0$.)
+        wrongFeedback: >-
+          זו צורה של אפס חלקי אפס. גזרו לפי סעיף א, או השתמשו במשפט הערך הממוצע האינטגרלי.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              המונה שואף ל-$0$ באותו קצב כמו $x^2$: $G(x)\approx x^2\cdot s(0)=x^2$.
+          - value: 2
+            feedback: >-
+              גזרתם את המכנה $x^2$ ל-$x$ במקום ל-$2x$: $\frac{G'(x)}{x}=\frac{2\sin(x^2)}{x^2}\to2$. הנכון:
+              $\frac{G'(x)}{(x^2)'}=\frac{2\sin(x^2)/x}{2x}=\frac{\sin(x^2)}{x^2}\to1$.
+
+      - label: ג
+        points: 12
+        type: open
+        objectives: [OBJ-1.5-1, OBJ-1.5-2]
+        prompt: >-
+          $f$ רציפה על הישר ומקיימת $f(x)=1+\int_0^x f(t)\,dt$ לכל $x\in\mathbb{R}$. הוכיחו ש-$f(x)=e^x$ לכל $x$.
+        solution:
+          - kind: given
+            text: '$f$ רציפה על $\mathbb{R}$, ו-$f(x)=1+\int_0^x f(t)\,dt$ לכל $x$.'
+          - kind: goal
+            text: '$f(x)=e^x$ לכל $x\in\mathbb{R}$.'
+          - kind: idea
+            text: >-
+              אגף ימין גזיר לפי המשפט היסודי, ולכן גם $f$ גזירה ומקיימת $f'=f$ עם $f(0)=1$. נראה שהמנה $\frac{f}{e^x}$ קבועה.
+          - kind: theorem
+            text: >-
+              $f$ רציפה בכל נקודה, ולכן לפי המשפט היסודי $F(x)=\int_0^x f(t)\,dt$ גזירה בכל $x$ ו-$F'(x)=f(x)$.
+          - kind: step
+            text: '$f=1+F$, ולכן $f$ גזירה ו-$f''(x)=F''(x)=f(x)$ לכל $x$.'
+          - kind: step
+            text: 'הצבת $x=0$: $f(0)=1+\int_0^0 f=1$.'
+          - kind: computation
+            text: 'נגדיר $h(x)=e^{-x}f(x)$. אז $h''(x)=e^{-x}f''(x)-e^{-x}f(x)=e^{-x}\left(f''(x)-f(x)\right)=0$ לכל $x$.'
+          - kind: theorem
+            text: >-
+              פונקציה גזירה על הישר שנגזרתה אפס בכל נקודה קבועה (מלגרנז'): לכל $x$ יש $c$ בין $0$ ל-$x$ עם
+              $h(x)-h(0)=h'(c)\,x=0$. לכן $h(x)=h(0)=f(0)=1$.
+          - kind: check
+            text: >-
+              $e^x$ אכן מקיימת את המשוואה: לפי ניוטון-לייבניץ $1+\int_0^x e^t\,dt=1+e^x-1=e^x$.
+          - kind: result
+            text: '$f(x)=e^x$ לכל $x\in\mathbb{R}$.'
+        rubric:
+          - text: מצטטים את המשפט היסודי עם ההנחה שלו (רציפות של f) ומסיקים ש-f גזירה עם f' = f
+            weight: 4
+          - text: מוצאים את תנאי ההתחלה f(0) = 1 מהמשוואה
+            weight: 2
+          - text: מוכיחים שהפתרון יחיד (למשל דרך h = e^(-x) f ונגזרת אפס), ולא רק מנחשים את e^x
+            weight: 4
+          - text: מצדיקים ש"נגזרת אפס גוררת קבועה" (לגרנז') ובודקים שהתוצאה מקיימת את המשוואה
+            weight: 2
+
+  - id: Q-1-exam-3
+    type: exam
+    title: פונקציית רימן והרכבות
+    prompt: >-
+      פונקציית רימן על $[0,1]$: $R\left(\frac pq\right)=\frac1q$ לשבר מצומצם $\frac pq$ עם $q\ge1$ (בפרט $R(0)=R(1)=1$),
+      ו-$R(x)=0$ לכל $x$ אי-רציונלי.
+    parts:
+      - label: א
+        points: 5
+        type: numeric
+        objectives: [OBJ-1.1-1, OBJ-1.3-3]
+        prompt: >-
+          תהי $P=\{0,\frac16,\frac13,\frac12,\frac23,\frac56,1\}$. חשבו את $U(R,P)$. תשובה מדויקת.
+        answer: 0.611111111111111
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac{11}{18}$. הסופרמומים בששת הקטעים: $1$ (ב-$0$), $\frac13$ (ב-$\frac13$), $\frac12$, $\frac12$ (ב-$\frac12$),
+          $\frac13$ (ב-$\frac23$), $1$ (ב-$1$). לכן $U=\frac16\left(1+\frac13+\frac12+\frac12+\frac13+1\right)=\frac{11}{18}$.
+        wrongFeedback: >-
+          בכל קטע מצאו את הרציונלי עם המכנה הקטן ביותר; זכרו ש-$R(0)=R(1)=1$.
+        commonWrong:
+          - value: 0.333333333333333
+            feedback: >-
+              שכחתם ש-$0=\frac01$ ו-$1=\frac11$: בקטעים הראשון והאחרון הסופרמום $1$, לא $\frac16$.
+          - value: 0
+            feedback: >-
+              $0$ הוא הסכום התחתון (ובסוף גם האינטגרל), אבל בכל קטע יש רציונליים, והסופרמום חיובי.
+            misconception: MC-c1-rationals-negligible
+
+      - label: ב
+        points: 12
+        type: open
+        objectives: [OBJ-1.3-3, OBJ-1.2-1]
+        prompt: >-
+          הוכיחו ש-$R$ אינטגרבילית ב-$[0,1]$ ו-$\int_0^1 R=0$.
+        solution:
+          - kind: given
+            text: 'פונקציית רימן $R$ על $[0,1]$; $0\le R\le1$.'
+          - kind: goal
+            text: 'לכל $\varepsilon>0$ יש חלוקה $P$ עם $U(R,P)-L(R,P)<\varepsilon$, ו-$\int_0^1R=0$.'
+          - kind: idea
+            text: >-
+              כל הסכומים התחתונים $0$. ערכים "גבוהים" (לפחות $\frac\varepsilon2$) מתקבלים רק במספר סופי של נקודות; מבודדים
+              אותן בקטעים קצרים, ובשאר הקטעים כל הערכים קטנים.
+          - kind: step
+            text: >-
+              בכל קטע של כל חלוקה יש אי-רציונלי, ושם $R=0$; ו-$R\ge0$. לכן $m_k=0$ ו-$L(R,P)=0$ לכל $P$.
+          - kind: step
+            text: >-
+              יהי $0<\varepsilon<1$. הקבוצה $A=\{x\in[0,1]:R(x)\ge\frac\varepsilon2\}$ מכילה רק שברים $\frac pq$ עם
+              $q\le\frac2\varepsilon$ ו-$0\le p\le q$, ולכן היא סופית. נסמן $K=|A|$ (ו-$K\ge2$, כי $0,1\in A$).
+          - kind: definition
+            text: >-
+              נבחר $\delta>0$ **אי-רציונלי** עם $\delta<\frac{\varepsilon}{8K}$ וקטן מחצי המרחק המינימלי בין שתי נקודות של
+              $A$. החלוקה $P$: הנקודות $0,1$ והנקודות $a\pm\delta$ לכל $a\in A$ שנמצאות ב-$(0,1)$.
+          - kind: step
+            text: >-
+              כל $a\in A$ נמצא בקטע אחד של $P$ באורך לכל היותר $2\delta$ ($[a-\delta,a+\delta]$, או $[0,\delta]$, או
+              $[1-\delta,1]$). בקטעים האלה $M_k\le1$, ותרומתם לכל היותר $K\cdot2\delta<\frac\varepsilon4$.
+          - kind: step
+            text: >-
+              הקצוות $a\pm\delta$ אי-רציונליים ($a$ רציונלי ו-$\delta$ אי-רציונלי), ולכן כל קטע אחר של $P$ אינו מכיל אף
+              נקודה של $A$: בו $R<\frac\varepsilon2$ בכל נקודה, $M_k\le\frac\varepsilon2$, ותרומת כל הקטעים האלה לכל היותר
+              $\frac\varepsilon2\cdot1$.
+          - kind: computation
+            text: '$U(R,P)-L(R,P)=U(R,P)<\frac\varepsilon4+\frac\varepsilon2<\varepsilon$.'
+          - kind: theorem
+            text: >-
+              לפי תנאי רימן $R$ אינטגרבילית, ו-$\int_0^1R=\sup_P L(R,P)=0$.
+          - kind: result
+            text: '$R$ אינטגרבילית ב-$[0,1]$ ו-$\int_0^1 R=0$.'
+        rubric:
+          - text: מראים שכל סכום תחתון הוא 0 (צפיפות האי-רציונליים)
+            weight: 2
+          - text: מוכיחים שקבוצת הנקודות שבהן R גדולה מאפסילון חלקי 2 סופית
+            weight: 3
+          - text: בונים חלוקה שמבודדת את הנקודות האלה בקטעים שאורכם הכולל קטן, ומוודאים שבשאר הקטעים אין נקודות כאלה
+            weight: 4
+          - text: מחברים את שתי התרומות לפער קטן מאפסילון ומסיקים אינטגרביליות וערך 0
+            weight: 3
+
+      - label: ג
+        points: 8
+        type: twotier
+        objectives: [OBJ-1.4-2, OBJ-1.1-3]
+        prompt: >-
+          נכון או לא נכון: הפונקציה $h(x)=\operatorname{sgn}\left(R(x)\right)$ אינטגרבילית ב-$[0,1]$.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. $\operatorname{sgn}$ חסומה עם נקודת אי-רציפות אחת, ו-$R$ אינטגרבילית, ובכל זאת ההרכבה אינה.
+          - text: נכון
+            feedback: >-
+              המשפט על הרכבה דורש שהפונקציה החיצונית רציפה, ו-$\operatorname{sgn}$ לא רציפה ב-$0$, בדיוק בערך ש-$R$ מקבלת
+              בכל האי-רציונליים.
+            misconception: MC-c1-composition-any-order
+        reasons:
+          - text: '$h(x)=1$ ל-$x$ רציונלי ($R(x)>0$) ו-$h(x)=0$ ל-$x$ אי-רציונלי: זו פונקציית דיריכלה, עם $U=1$ ו-$L=0$ בכל חלוקה'
+            correct: true
+            feedback: >-
+              בדיוק. מכאן שבמשפט "$\varphi\circ f$ אינטגרבילית" אי אפשר להחליש את הרציפות של $\varphi$ לאינטגרביליות.
+          - text: '$\operatorname{sgn}$ ו-$R$ שתיהן אינטגרביליות, ולכן גם ההרכבה'
+            feedback: >-
+              הרכבה של אינטגרביליות אינה בהכרח אינטגרבילית: זו בדיוק הדוגמה הנגדית.
+            misconception: MC-c1-composition-any-order
+          - text: 'ל-$\operatorname{sgn}$ נקודת אי-רציפות אחת, ולכן גם ל-$h$ מספר סופי של נקודות אי-רציפות'
+            feedback: >-
+              נקודת אי-רציפות אחת של החיצונית יכולה להפוך לאינסוף נקודות של ההרכבה: $h$ לא רציפה באף נקודה.
+            misconception: MC-c1-composition-any-order

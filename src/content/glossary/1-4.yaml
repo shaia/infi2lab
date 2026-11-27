@@ -1,0 +1,9 @@
+# Terms first defined in lesson 1.4 (properties of the integral).
+- id: integral-mean-value-theorem
+  term: משפט הערך הממוצע האינטגרלי
+  en: mean value theorem for integrals
+  definition: >-
+    אם $f$ רציפה ב-$[a,b]$, קיימת נקודה $c\in[a,b]$ עם $\int_a^b f=f(c)(b-a)$. המספר
+    $\frac{1}{b-a}\int_a^b f$ נקרא הערך הממוצע של $f$ בקטע.
+  reject: []
+  lesson: '1.4'

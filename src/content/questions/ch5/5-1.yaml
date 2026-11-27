@@ -1,0 +1,354 @@
+# Lesson 5.1 — series of functions and the Weierstrass M-test.
+# Objectives (src/course.ts):
+#   OBJ-5.1-1  define pointwise and uniform convergence of a series of functions; the general term tends to 0 uniformly
+#   OBJ-5.1-2  state and prove the Weierstrass M-test and apply it
+#   OBJ-5.1-3  recognise a series that converges uniformly but not absolutely, or absolutely at each point but not uniformly
+# Numerical series (Leibniz, comparison, harmonic) are Infi 1 knowledge. Numbers: screens/tools/recompute-ch5.py.
+chapter: 5
+questions:
+  - id: Q-5.1-definition
+    type: mc
+    objectives: [OBJ-5.1-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      מה פירוש "הטור $\sum_{n=1}^\infty f_n$ מתכנס במידה שווה בתחום $I$"?
+    choices:
+      - text: 'הסכומים החלקיים $S_N=\sum_{n=1}^Nf_n$ מתכנסים במידה שווה ב-$I$, כלומר $\sup_{x\in I}\left|\sum_{n>N}f_n(x)\right|\to0$'
+        correct: true
+        feedback: >-
+          נכון. טור פונקציות הוא סדרת הסכומים החלקיים שלו, וכל מה שנלמד בפרק 4 חל עליה: הזנב $S-S_N$ צריך לשאוף לאפס
+          במידה שווה.
+      - text: '$\sum_{n=1}^\infty\sup_{x\in I}|f_n(x)|<\infty$'
+        feedback: >-
+          זה התנאי של מבחן ה-M: מספיק, לא הכרחי. $\sum\frac{(-1)^n}{n+x^2}$ מתכנס במידה שווה בישר, ו-$\sum\frac1n=\infty$.
+        misconception: MC-c5-m-test-necessary
+      - text: '$\sup_{x\in I}|f_n(x)|\to0$'
+        feedback: >-
+          זה תנאי הכרחי בלבד. $\sum\frac{x^n}{n}$ ב-$[0,1)$ מקיים אותו ואינו מתכנס שם במידה שווה.
+        misconception: MC-c5-terms-uniform-zero-enough
+      - text: 'לכל $x\in I$ הטור $\sum|f_n(x)|$ מתכנס'
+        feedback: >-
+          זו התכנסות בהחלט בכל נקודה לחוד. $\sum_{n\ge1}\frac{x^2}{(1+x^2)^n}$ מקיים אותה ואינו מתכנס במידה שווה בישר.
+        misconception: MC-c5-absolute-implies-uniform
+
+  - id: Q-5.1-sum-expr
+    type: expr
+    objectives: [OBJ-5.1-1]
+    level: basic
+    prompt: >-
+      מצאו את הסכום $S(x)=\sum_{n=0}^\infty\frac{x^2}{(1+x^2)^n}$ עבור $x\ne0$ (במשתנה x). (ב-$x=0$ כל האיברים $0$.)
+    answer: '1 + x^2'
+    answerTex: '$S(x)=x^2\cdot\frac{1}{1-\frac{1}{1+x^2}}=1+x^2$ עבור $x\ne0$'
+    variables: [x]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. זה טור הנדסי עם מנה $q=\frac{1}{1+x^2}<1$ ואיבר ראשון $x^2$. שימו לב: $S(0)=0$, ואילו $1+x^2\to1$ כש-$x\to0$.
+    wrongFeedback: >-
+      זה טור הנדסי: איבר ראשון $x^2$ (ב-$n=0$), מנה $\frac{1}{1+x^2}$. הסכום הוא איבר ראשון חלקי $1-q$.
+    commonWrong:
+      - expr: '1'
+        feedback: >-
+          זה הסכום מ-$n=1$. כאן הטור מתחיל ב-$n=0$, והאיבר הראשון הוא $x^2$.
+      - expr: 'x^2*(1+x^2)'
+        feedback: >-
+          $1-q=1-\frac{1}{1+x^2}=\frac{x^2}{1+x^2}$, ולכן $\frac{x^2}{1-q}=1+x^2$: בדקו את החילוק בשבר.
+
+  - id: Q-5.1-terms-necessary
+    type: twotier
+    objectives: [OBJ-5.1-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם $\sum f_n$ מתכנס במידה שווה ב-$I$, אז $f_n\to0$ במידה שווה ב-$I$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. זה הגרסה במידה שווה של "האיבר הכללי של טור מתכנס שואף לאפס".
+      - text: לא נכון
+        feedback: >-
+          $f_n=S_n-S_{n-1}$, ושני הסכומים החלקיים קרובים ל-$S$ במידה שווה; לכן גם ההפרש קטן במידה שווה.
+    reasons:
+      - text: 'לפי קריטריון קושי עם $m=n-1$: $\sup_x|f_n(x)|=\sup_x|S_n(x)-S_{n-1}(x)|<\varepsilon$ לכל $n>N+1$'
+        correct: true
+        feedback: >-
+          בדיוק: קריטריון קושי להתכנסות במידה שווה (שיעור 4.2) מוחל על הסכומים החלקיים, עם זוג אינדקסים סמוכים.
+      - text: 'לכל $x$ הטור $\sum f_n(x)$ מתכנס, ולכן $f_n(x)\to0$'
+        feedback: >-
+          זה נותן רק $f_n\to0$ נקודתית. בשביל "במידה שווה" צריך את החסם על הסופרמום, שבא מקריטריון קושי.
+        misconception: MC-c4-pointwise-is-uniform
+      - text: 'אם $f_n\to0$ במידה שווה, הטור מתכנס במידה שווה'
+        feedback: >-
+          זה הכיוון ההפוך, והוא לא נכון ($\sum\frac{x^n}{n}$ ב-$[0,1)$). וחוץ מזה זה לא עונה על הטענה.
+        misconception: MC-c5-terms-uniform-zero-enough
+
+  - id: Q-5.1-m-statement
+    type: mc
+    objectives: [OBJ-5.1-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      מהו הניסוח הנכון של מבחן ה-M של ויירשטראס?
+    choices:
+      - text: 'אם יש מספרים $M_n$ עם $|f_n(x)|\le M_n$ לכל $x\in I$ ולכל $n$, ו-$\sum M_n<\infty$, אז $\sum f_n$ מתכנס במידה שווה ובהחלט ב-$I$'
+        correct: true
+        feedback: >-
+          נכון. החסם $M_n$ הוא מספר אחד לכל $n$, שמתאים לכל הנקודות; הטוב ביותר הוא $\sup_{x\in I}|f_n(x)|$.
+      - text: 'אם לכל $x$ יש מספרים $M_n(x)$ עם $|f_n(x)|\le M_n(x)$ ו-$\sum_nM_n(x)<\infty$, אז הטור מתכנס במידה שווה'
+        feedback: >-
+          חסם שתלוי ב-$x$ הוא בדיוק מבחן ההשוואה בכל נקודה, ונותן רק התכנסות נקודתית: $|x^n|\le|x|^n$ ב-$(-1,1)$, ו-$\sum x^n$
+          אינו מתכנס שם במידה שווה.
+        misconception: MC-c5-m-depends-on-x
+      - text: 'אם $\sup_{x\in I}|f_n(x)|\to0$, אז $\sum f_n$ מתכנס במידה שווה'
+        feedback: >-
+          שאיפה לאפס אינה סכימות: $\sum\frac{x^n}{n}$ ב-$[0,1)$ עם $\sup=\frac1n$.
+        misconception: MC-c5-terms-uniform-zero-enough
+      - text: '$\sum f_n$ מתכנס במידה שווה ב-$I$ אם ורק אם $\sum\sup_{x\in I}|f_n(x)|<\infty$'
+        feedback: >-
+          הכיוון "רק אם" לא נכון: $\sum\frac{(-1)^n}{n+x^2}$ מתכנס במידה שווה בישר, ו-$\sum\sup\frac{1}{n+x^2}=\sum\frac1n=\infty$.
+        misconception: MC-c5-m-test-necessary
+
+  - id: Q-5.1-m-expr
+    type: expr
+    objectives: [OBJ-5.1-2]
+    level: basic
+    prompt: >-
+      $f_n(x)=\frac{x}{1+n^4x^2}$ בישר. מצאו את $M_n=\sup_{x\in\mathbb{R}}|f_n(x)|$ כביטוי ב-$n$ (במשתנה n).
+    answer: '1/(2*n^2)'
+    answerTex: '$M_n=f_n\left(\frac{1}{n^2}\right)=\frac{1}{2n^2}$'
+    variables: [n]
+    domain: [1, 20]
+    correctFeedback: >-
+      נכון. $f_n'(x)=\frac{1-n^4x^2}{(1+n^4x^2)^2}$ מתאפסת ב-$x=\pm\frac{1}{n^2}$. $\sum\frac{1}{2n^2}<\infty$, ולכן לפי
+      מבחן ה-M הטור $\sum f_n$ מתכנס במידה שווה ובהחלט בכל הישר.
+    wrongFeedback: >-
+      גזרו לפי $x$ ב-$n$ קבוע, מצאו את נקודת המקסימום והציבו.
+    commonWrong:
+      - expr: '1/(1+n^4)'
+        feedback: >-
+          זה $f_n(1)$, ערך בנקודה קבועה. המקסימום ב-$x=\frac{1}{n^2}$, שזזה עם $n$.
+        misconception: MC-c4-sup-at-wrong-point
+      - expr: '1/n^2'
+        feedback: >-
+          $\frac{1}{n^2}$ היא נקודת המקסימום. הציבו: $f_n\left(\frac1{n^2}\right)=\frac{1/n^2}{1+1}$.
+
+  - id: Q-5.1-geometric
+    type: mc
+    objectives: [OBJ-5.1-1, OBJ-5.1-2]
+    level: mid
+    prompt: >-
+      מה נכון לגבי הטור $\sum_{n=0}^\infty x^n$ בקטע $(-1,1)$?
+    choices:
+      - text: 'הוא מתכנס במידה שווה בכל $[-a,a]$ עם $a<1$, ולא ב-$(-1,1)$'
+        correct: true
+        feedback: >-
+          נכון. ב-$[-a,a]$: $|x^n|\le a^n$ ו-$\sum a^n<\infty$ (מבחן ה-M). ב-$(-1,1)$: $\sup|x^n|=1$, האיבר הכללי לא שואף
+          לאפס במידה שווה, ולכן הטור לא מתכנס במידה שווה.
+      - text: 'הוא מתכנס במידה שווה ב-$(-1,1)$, כי הוא מתכנס במידה שווה בכל $[-a,a]$'
+        feedback: >-
+          ה-$N$ של $[-a,a]$ גדל כש-$a\to1$, ואין $N$ אחד לכל הקטע: $\sup_{(-1,1)}|x^n|=1$.
+        misconception: MC-c4-uniform-on-pieces
+      - text: 'הוא מתכנס במידה שווה ב-$(-1,1)$ לפי מבחן ה-M עם $M_n=|x|^n$'
+        feedback: >-
+          $M_n$ חייבים להיות מספרים שלא תלויים ב-$x$. $\sup_{(-1,1)}|x|^n=1$, ו-$\sum1=\infty$.
+        misconception: MC-c5-m-depends-on-x
+      - text: 'הוא אינו מתכנס במידה שווה באף קטע, כי אינו מתכנס ב-$x=1$'
+        feedback: >-
+          ההתנהגות ב-$1$ לא משנה בקטע $[-a,a]$ שאינו מכיל אותו. שם מבחן ה-M עובד.
+
+  - id: Q-5.1-tail-numeric
+    type: numeric
+    objectives: [OBJ-5.1-1, OBJ-5.1-3]
+    level: mid
+    prompt: >-
+      לטור $\sum_{n=1}^\infty\frac{x^2}{(1+x^2)^n}$ הזנב אחרי $N$ איברים הוא $R_N(x)=\sum_{n>N}\frac{x^2}{(1+x^2)^n}=(1+x^2)^{-N}$
+      לכל $x\ne0$ (ו-$R_N(0)=0$). חשבו את $\sup_{x\in\mathbb{R}}R_{10}(x)$.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $(1+x^2)^{-10}\to1$ כש-$x\to0$, ולכן הסופרמום $1$ (לא מתקבל). זה נכון לכל $N$, ולכן הטור אינו מתכנס במידה
+      שווה בישר, אף שהוא מתכנס בהחלט (איברים אי-שליליים) בכל נקודה.
+    wrongFeedback: >-
+      הזנב הוא $(1+x^2)^{-N}$ ל-$x\ne0$. מה קורה לו כש-$x$ מתקרב ל-$0$?
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $R_{10}(0)=0$, אבל זו נקודה אחת. ליד $0$ (ולא בו) הזנב קרוב ל-$1$.
+        misconception: MC-c4-limit-ignores-endpoint
+      - value: 0.0009765625
+        feedback: >-
+          $2^{-10}=R_{10}(1)$ הוא ערך בנקודה קבועה. הסופרמום "נמצא" ליד $0$.
+        misconception: MC-c4-sup-at-wrong-point
+
+  - id: Q-5.1-xn-over-n
+    type: twotier
+    objectives: [OBJ-5.1-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      ב-$[0,1)$: $\sup_x\frac{x^n}{n}=\frac1n\to0$. נכון או לא נכון: $\sum_{n=1}^\infty\frac{x^n}{n}$ מתכנס במידה שווה ב-$[0,1)$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. האיבר הכללי שואף לאפס במידה שווה, וזה תנאי הכרחי בלבד. קריטריון קושי נכשל.
+      - text: נכון
+        feedback: >-
+          שאיפה של האיבר הכללי לאפס במידה שווה לא מספיקה, בדיוק כמו ש-$\frac1n\to0$ לא מספיק להתכנסות של $\sum\frac1n$.
+        misconception: MC-c5-terms-uniform-zero-enough
+    reasons:
+      - text: '$\sup_{[0,1)}\sum_{k=n+1}^{2n}\frac{x^k}{k}=\sum_{k=n+1}^{2n}\frac1k\ge n\cdot\frac{1}{2n}=\frac12$ לכל $n$'
+        correct: true
+        feedback: >-
+          בדיוק. כש-$x\to1^-$ הבלוק שואף לבלוק של הטור ההרמוני, שגדול מ-$\frac12$. לכן קריטריון קושי (במידה שווה) נכשל עם
+          $\varepsilon=\frac12$.
+      - text: 'ב-$x=1$ הטור הוא הטור ההרמוני, שמתבדר'
+        feedback: >-
+          $1\notin[0,1)$. הנקודה $1$ משפיעה רק דרך הנקודות הקרובות אליה, וזה בדיוק מה שהבלוק בודק.
+        misconception: MC-c4-limit-ignores-endpoint
+      - text: 'מבחן ה-M נכשל ($\sum\frac1n=\infty$), ולכן הטור אינו מתכנס במידה שווה'
+        feedback: >-
+          המסקנה נכונה, אבל הנימוק לא: כשל של מבחן ה-M לא מוכיח דבר. $\sum\frac{(-1)^n}{n+x^2}$ נכשל במבחן ה-M ומתכנס במידה
+          שווה.
+        misconception: MC-c5-m-test-necessary
+
+  - id: Q-5.1-m-apply
+    type: multi
+    objectives: [OBJ-5.1-2]
+    level: mid
+    prompt: >-
+      לאילו מהטורים **מבחן ה-M** מוכיח התכנסות במידה שווה בתחום הנתון? סמנו את כולם.
+    choices:
+      - text: '$\sum_{n=1}^\infty\frac{\sin nx}{n^2}$ בישר'
+        correct: true
+        feedback: >-
+          נכון: $\left|\frac{\sin nx}{n^2}\right|\le\frac1{n^2}$, ו-$\sum\frac{1}{n^2}<\infty$.
+      - text: '$\sum_{n=1}^\infty x^2e^{-nx}$ בקרן $[0,\infty)$'
+        correct: true
+        feedback: >-
+          נכון. המקסימום של $x^2e^{-nx}$ ב-$x=\frac2n$ הוא $\frac{4e^{-2}}{n^2}$, וזה סכים.
+      - text: '$\sum_{n=1}^\infty\frac{(-1)^n}{n+x^2}$ בישר'
+        feedback: >-
+          $\sup_x\frac{1}{n+x^2}=\frac1n$, ו-$\sum\frac1n=\infty$: מבחן ה-M לא חל. הטור בכל זאת מתכנס במידה שווה, בגלל אומדן
+          הזנב של לייבניץ.
+        misconception: MC-c5-m-test-necessary
+      - text: '$\sum_{n=1}^\infty e^{-nx}$ בקרן $(0,\infty)$'
+        feedback: >-
+          $\sup_{x>0}e^{-nx}=1$: האיבר הכללי אפילו לא שואף לאפס במידה שווה, והטור לא מתכנס שם במידה שווה. בכל $[a,\infty)$ עם
+          $a>0$ מבחן ה-M עובד עם $M_n=e^{-na}$.
+        misconception: MC-c5-m-depends-on-x
+
+  - id: Q-5.1-leibniz
+    type: twotier
+    objectives: [OBJ-5.1-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: הטור $\sum_{n=1}^\infty\frac{(-1)^n}{n+x^2}$ מתכנס במידה שווה בכל הישר.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. ובשום נקודה הוא אינו מתכנס בהחלט: $\frac{1}{n+x^2}\ge\frac{1}{n(1+x^2)}$, וזה טור הרמוני כפול קבוע.
+      - text: לא נכון
+        feedback: >-
+          מבחן ה-M אכן נכשל, אבל זה לא מוכיח דבר. לכל $x$ זה טור לייבניץ, והאומדן של הזנב שלו לא תלוי ב-$x$.
+        misconception: MC-c5-m-test-necessary
+    reasons:
+      - text: 'לכל $x$ זה טור לייבניץ, ולכן $|R_N(x)|\le\frac{1}{N+1+x^2}\le\frac{1}{N+1}$'
+        correct: true
+        feedback: >-
+          בדיוק. אומדן הזנב של לייבניץ (מאינפי 1) בכל נקודה, עם חסם שאינו תלוי ב-$x$: $\sup_x|R_N(x)|\le\frac{1}{N+1}\to0$.
+      - text: 'מבחן ה-M עם $M_n=\frac1n$'
+        feedback: >-
+          $\sum\frac1n=\infty$: מבחן ה-M דורש חסמים סכימים, ולכן הוא לא חל כאן.
+        misconception: MC-c5-terms-uniform-zero-enough
+      - text: 'הטור מתכנס בהחלט בכל נקודה, ולכן במידה שווה'
+        feedback: >-
+          הטור אינו מתכנס בהחלט באף נקודה, וגם התכנסות בהחלט בכל נקודה לא הייתה מספיקה.
+        misconception: MC-c5-absolute-implies-uniform
+
+  - id: Q-5.1-m-proof
+    type: rank
+    objectives: [OBJ-5.1-2]
+    level: exam
+    prompt: >-
+      הוכחת מבחן ה-M: נתון $|f_n(x)|\le M_n$ לכל $x\in I$ ולכל $n$, ו-$\sum M_n<\infty$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: eps
+        label: 'יהי $\varepsilon>0$. $\sum M_n$ מתכנס, ולכן לפי קריטריון קושי לטורים יש $N$ כך ש-$\sum_{k=n+1}^mM_k<\varepsilon$ לכל $m>n>N$.'
+      - id: bound
+        label: 'לכל $m>n>N$ ולכל $x\in I$: $|S_m(x)-S_n(x)|\le\sum_{k=n+1}^m|f_k(x)|\le\sum_{k=n+1}^mM_k<\varepsilon$.'
+      - id: indep
+        label: '$N$ נבחר לפני $x$ ואינו תלוי בו: הסכומים החלקיים מקיימים את קריטריון קושי להתכנסות במידה שווה.'
+      - id: conclude
+        label: 'לפי קריטריון קושי (שיעור 4.2) $S_n$ מתכנסת במידה שווה ב-$I$, כלומר הטור מתכנס במידה שווה.'
+      - id: abs
+        label: 'אותו חישוב עם $|f_k|$ במקום $f_k$ מראה שגם $\sum|f_n|$ מתכנס במידה שווה: ההתכנסות גם בהחלט.'
+    order: [eps, bound, indep, conclude, abs]
+    correctFeedback: >-
+      נכון. כל ההוכחה היא קושי פעמיים: לטור המספרים $\sum M_n$, ולסדרת הפונקציות $S_n$. החסם $M_k$ שלא תלוי ב-$x$ הוא
+      מה שמעביר את ה-$N$ מטור המספרים לכל הנקודות יחד.
+    wrongFeedback: >-
+      מתחילים מטור המספרים $\sum M_n$ (קושי), חוסמים בעזרתו את הבלוק של הטור בכל $x$, ורק אז מסיקים התכנסות במידה שווה.
+
+  - id: Q-5.1-absolute-not-uniform
+    type: twotier
+    objectives: [OBJ-5.1-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם $\sum|f_n(x)|$ מתכנס לכל $x\in I$, אז $\sum f_n$ מתכנס במידה שווה ב-$I$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\sum_{n\ge1}\frac{x^2}{(1+x^2)^n}$ בישר: האיברים אי-שליליים, הטור מתכנס בכל נקודה, והזנב
+          $(1+x^2)^{-N}$ (ל-$x\ne0$) מקיים $\sup_xR_N=1$ לכל $N$.
+      - text: נכון
+        feedback: >-
+          התכנסות בהחלט בכל נקודה היא עדיין התכנסות נקודה-נקודה, עם $N$ שתלוי ב-$x$. בדוגמה $\sum\frac{x^2}{(1+x^2)^n}$ ה-$N$
+          גדל בלי חסם כש-$x\to0$.
+        misconception: MC-c5-absolute-implies-uniform
+    reasons:
+      - text: 'בדוגמה $\sum_{n\ge1}\frac{x^2}{(1+x^2)^n}$: הזנב אחרי $N$ איברים הוא $(1+x^2)^{-N}\to1$ כש-$x\to0$'
+        correct: true
+        feedback: >-
+          בדיוק. ואפשר לראות את זה גם מהסכום: הוא $1$ ל-$x\ne0$ ו-$0$ ב-$x=0$, ואילו גבול במידה שווה של הסכומים החלקיים
+          הרציפים היה רציף (שיעור 4.3).
+      - text: 'מבחן ה-M דורש התכנסות בהחלט, ולכן התכנסות בהחלט גוררת התכנסות במידה שווה'
+        feedback: >-
+          מבחן ה-M דורש חסמים **אחידים** סכימים, לא רק התכנסות בהחלט בכל נקודה.
+        misconception: MC-c5-m-depends-on-x
+      - text: 'הדוגמה $\sum\frac{(-1)^n}{n+x^2}$ מתכנסת במידה שווה ולא בהחלט'
+        feedback: >-
+          זה נכון, אבל זה הכיוון השני (במידה שווה בלי בהחלט). הטענה כאן היא על בהחלט בלי במידה שווה.
+
+  - id: Q-5.1-bumps
+    type: mc
+    objectives: [OBJ-5.1-2, OBJ-5.1-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      לכל $n$ תהי $f_n\ge0$ פונקציה רציפה ב-$[0,1]$ שמתאפסת מחוץ לקטע $\left[\frac{1}{n+1},\frac1n\right]$ ומקסימום שלה $\frac1n$
+      ("גבעה" בגובה $\frac1n$). מה נכון לגבי $\sum_{n=1}^\infty f_n$ ב-$[0,1]$?
+    choices:
+      - text: 'הטור מתכנס במידה שווה (ובהחלט), אף ש-$\sum\sup|f_n|=\infty$'
+        correct: true
+        feedback: >-
+          נכון. הגבעות כמעט זרות (שתיים סמוכות נוגעות רק בנקודה שבה שתיהן $0$), ולכן בכל $x$ לכל היותר איבר אחד שונה
+          מאפס. הזנב אחרי $N$ איברים הוא לכן לכל היותר $\sup_{n>N}\frac1n=\frac{1}{N+1}\to0$.
+      - text: 'הטור אינו מתכנס במידה שווה, כי $\sum\frac1n=\infty$'
+        feedback: >-
+          מבחן ה-M הוא תנאי מספיק בלבד, גם לפונקציות אי-שליליות. כאן הסופרמומים לא "מצטברים", כי הם בנקודות שונות.
+        misconception: MC-c5-m-test-necessary
+      - text: 'הטור מתכנס במידה שווה לפי מבחן ה-M'
+        feedback: >-
+          $M_n$ חייב להיות לפחות $\sup|f_n|=\frac1n$, ו-$\sum\frac1n=\infty$: מבחן ה-M לא חל. ההתכנסות במידה שווה באה
+          מחישוב ישיר של הזנב.
+        misconception: MC-c5-m-depends-on-x
+      - text: 'הטור מתבדר בנקודות שבהן הגבעות נמצאות'
+        feedback: >-
+          בכל נקודה לכל היותר איבר אחד שונה מאפס, ולכן הטור מתכנס בכל נקודה (סכום סופי).

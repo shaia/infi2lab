@@ -1,0 +1,315 @@
+# Lesson 1.3 — which functions are integrable.
+# Objectives (src/course.ts):
+#   OBJ-1.3-1  a monotone function on a closed interval is integrable
+#   OBJ-1.3-2  a continuous function on a closed interval is integrable (by Cantor's theorem, from Infi 1)
+#   OBJ-1.3-3  bounded with finitely many discontinuities is integrable; Riemann's function is integrable
+# Keys recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1.3-monotone-gap
+    type: numeric
+    objectives: [OBJ-1.3-1]
+    level: basic
+    prompt: >-
+      תהי $f(x)=x^3$ על $[0,2]$, ו-$P_{40}$ החלוקה האחידה ל-$40$ קטעים. חשבו את $U(f,P_{40})-L(f,P_{40})$.
+    answer: 0.4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפונקציה עולה ובחלוקה אחידה $U-L=\frac{b-a}{n}\left(f(b)-f(a)\right)=\frac{2}{40}\cdot8=0.4$: הסכום
+      $\sum\left(f(x_k)-f(x_{k-1})\right)$ טלסקופי.
+    wrongFeedback: >-
+      $f$ עולה, ולכן $M_k=f(x_k)$ ו-$m_k=f(x_{k-1})$. כתבו את $U-L$ כסכום ושימו לב שהוא טלסקופי.
+    commonWrong:
+      - value: 0.2
+        feedback: >-
+          לקחתם רוחב $\frac1{40}$, אבל אורך הקטע $2$, ולכן כל קטע באורך $\frac2{40}$.
+        misconception: MC-c1-riemann-sum-wrong-width
+
+  - id: Q-1.3-cantor-role
+    type: mc
+    objectives: [OBJ-1.3-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      בהוכחה שפונקציה רציפה בקטע סגור $[a,b]$ אינטגרבילית משתמשים במשפט קנטור (מאינפי 1). למה הוא נחוץ?
+    choices:
+      - text: 'הוא נותן $\delta$ אחד שמתאים לכל הקטע, כך שבכל חלוקה עם $\lambda(P)<\delta$ מתקיים $M_k-m_k<\frac{\varepsilon}{b-a}$ בכל הקטעים בבת אחת'
+        correct: true
+        feedback: >-
+          נכון. רציפות במידה שווה היא בדיוק "דלתא אחד לכל הנקודות", ואז $U-L<\frac{\varepsilon}{b-a}\sum\Delta x_k=\varepsilon$.
+      - text: 'רציפות בכל נקודה נותנת לכל נקודה $\delta$ משלה, וקנטור רק מבטיח שהסופרמום בכל קטע מתקבל'
+        feedback: >-
+          אם לכל נקודה יש $\delta_x$ משלה, ייתכן ש-$\inf_x\delta_x=0$ ואין חלוקה אחת שמתאימה לכולן. בדיוק את זה קנטור
+          פותר. (שהסופרמום מתקבל זה משפט ויירשטראס.)
+        misconception: MC-c1-pointwise-delta-enough
+      - text: 'הוא מבטיח ש-$f$ חסומה, כדי שסכומי דרבו יהיו מוגדרים'
+        feedback: >-
+          חסימות באה ממשפט ויירשטראס (פונקציה רציפה בקטע סגור חסומה), לא מקנטור. קנטור נותן רציפות **במידה שווה**.
+      - text: 'הוא מראה ש-$f$ מונוטונית בכל קטע קצר מספיק, ואז משתמשים במשפט על פונקציות מונוטוניות'
+        feedback: >-
+          פונקציה רציפה לא חייבת להיות מונוטונית בשום קטע (יש פונקציות רציפות שאינן מונוטוניות באף קטע). ההוכחה לא
+          עוברת דרך מונוטוניות.
+
+  - id: Q-1.3-riemann-upper
+    type: numeric
+    objectives: [OBJ-1.3-3]
+    level: basic
+    prompt: >-
+      פונקציית רימן על $[0,1]$: $R\left(\frac pq\right)=\frac1q$ לשבר מצומצם (בפרט $R(0)=R(1)=1$), ו-$R(x)=0$ לכל
+      $x$ אי-רציונלי. חשבו את $U(R,P)$ עבור $P=\{0,\frac14,\frac12,\frac34,1\}$. תשובה מדויקת.
+    answer: 0.75
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac34$. בכל קטע הסופרמום מתקבל ברציונלי עם המכנה הקטן ביותר: ב-$[0,\frac14]$ ב-$0$ (ערך $1$),
+      ב-$[\frac14,\frac12]$ וב-$[\frac12,\frac34]$ ב-$\frac12$ (ערך $\frac12$), וב-$[\frac34,1]$ ב-$1$ (ערך $1$). לכן
+      $U=\frac14\left(1+\frac12+\frac12+1\right)=\frac34$. בחלוקות עדינות יותר הסכום קטן (ל-$100$ קטעים בערך $0.13$),
+      והאינטגרל $0$.
+    wrongFeedback: >-
+      בכל קטע חפשו את הרציונלי עם המכנה הקטן ביותר; הסופרמום של $R$ בקטע הוא $\frac1q$ שלו. אל תשכחו את הקצוות $0$ ו-$1$.
+    commonWrong:
+      - value: 0.375
+        feedback: >-
+          שכחתם ש-$0=\frac01$ ו-$1=\frac11$, ולכן $R(0)=R(1)=1$. בקטעים $[0,\frac14]$ ו-$[\frac34,1]$ הסופרמום $1$.
+      - value: 0
+        feedback: >-
+          $0$ הוא הסכום ה**תחתון** (בכל קטע יש אי-רציונלי) והוא גם האינטגרל. אבל בכל קטע יש גם רציונליים, והסופרמום
+          חיובי: הסכום העליון רואה אותם.
+        misconception: MC-c1-rationals-negligible
+
+  - id: Q-1.3-change-points
+    type: twotier
+    objectives: [OBJ-1.3-3]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f$ אינטגרבילית ב-$[a,b]$, ו-$g$ שווה ל-$f$ חוץ ממספר סופי של נקודות. נכון או לא נכון: $g$ אינטגרבילית
+      ו-$\int_a^b g=\int_a^b f$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. ערכים במספר סופי של נקודות לא משפיעים על האינטגרל. לכן מותר, למשל, לא להגדיר פונקציה במספר סופי של
+          נקודות כשמדברים על האינטגרל שלה.
+      - text: לא נכון; $g$ עלולה להיות לא אינטגרבילית
+        feedback: >-
+          $g-f$ אפס חוץ ממספר סופי של נקודות, ופונקציה כזו אינטגרבילית עם אינטגרל $0$; ו-$g=f+(g-f)$.
+    reasons:
+      - text: 'בוחרים חלוקה עם $U(f,P)-L(f,P)<\varepsilon$ ומעדנים אותה כך שהנקודות שהשתנו נמצאות בקטעים שאורכם הכולל קטן מ-$\frac{\varepsilon}{2M}$ ($M$ חסם של $|f|$ ושל $|g|$); בשאר הקטעים ל-$f$ ול-$g$ אותם $M_k$ ו-$m_k$'
+        correct: true
+        feedback: >-
+          בדיוק. הקטעים המיוחדים תורמים לכל סכום לכל היותר $M\cdot\frac{\varepsilon}{2M}=\frac\varepsilon2$ בערך מוחלט,
+          ולכן $U(g,P)-L(g,P)<\varepsilon+\frac\varepsilon2+\frac\varepsilon2=2\varepsilon$ ו-$|U(g,P)-U(f,P)|\le\varepsilon$. לפי תנאי רימן $g$ אינטגרבילית, ואפסילון
+          כלשהו נותן $\int g=\int f$.
+      - text: 'לנקודה אורך אפס, ולכן מותר לשנות ערכים בכל קבוצה של נקודות, גם אינסופית, בלי לשנות את האינטגרל'
+        feedback: >-
+          לקבוצה אינסופית זה לא נכון: שינוי של פונקציית האפס בכל הרציונליים ל-$1$ נותן את פונקציית דיריכלה, שאינה
+          אינטגרבילית בכלל.
+        misconception: MC-c1-rationals-negligible
+
+  - id: Q-1.3-monotone-jumps
+    type: twotier
+    objectives: [OBJ-1.3-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      על $[0,1]$ נגדיר $f(0)=0$ ו-$f(x)=\frac1m$ לכל $x\in\left(\frac1{m+1},\frac1m\right]$, $m\in\mathbb N$. לפונקציה
+      קפיצה בכל נקודה $\frac1m$ עם $m\ge2$. נכון או לא נכון: $f$ אינטגרבילית ב-$[0,1]$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון: אינסוף קפיצות לא מונעות אינטגרביליות.
+      - text: לא נכון
+        feedback: >-
+          הספירה של נקודות האי-רציפות לא מכריעה. כאן יש משפט שמטפל בכל הקפיצות בבת אחת.
+        misconception: MC-c1-many-discontinuities
+    reasons:
+      - text: '$f$ עולה (במובן החלש) ב-$[0,1]$, ופונקציה מונוטונית בקטע סגור אינטגרבילית'
+        correct: true
+        feedback: >-
+          בדיוק. ככל ש-$x$ גדל, $m$ קטן ו-$\frac1m$ גדל. בהוכחה על פונקציות מונוטוניות הפער $\frac{(b-a)(f(b)-f(a))}{n}$ לא
+          תלוי במספר הקפיצות.
+      - text: 'יש לה אינסוף נקודות אי-רציפות, ולכן אינה אינטגרבילית'
+        feedback: >-
+          המשפט שאנחנו מכירים (מספר סופי של נקודות אי-רציפות) הוא תנאי מספיק, לא הכרחי. פונקציה מונוטונית אינטגרבילית
+          תמיד, גם עם אינסוף קפיצות.
+        misconception: MC-c1-many-discontinuities
+      - text: 'היא רציפה חוץ מבנקודה $0$, ולכן אינטגרבילית'
+        feedback: >-
+          היא קופצת בכל $\frac1m$ עם $m\ge2$: משמאל ל-$\frac12$ הערך $\frac12$ ומימין לו $1$. המסקנה נכונה, הנימוק לא.
+
+  - id: Q-1.3-monotone-proof
+    type: rank
+    objectives: [OBJ-1.3-1]
+    level: mid
+    prompt: >-
+      הוכחה שפונקציה עולה $f$ על $[a,b]$ אינטגרבילית (אם $f(a)=f(b)$ היא קבועה; נניח $f(a)<f(b)$).
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: eps
+        label: 'יהי $\varepsilon>0$, ותהי $P_n$ החלוקה האחידה של $[a,b]$ ל-$n$ קטעים, $\Delta x_k=\frac{b-a}{n}$.'
+      - id: ends
+        label: '$f$ עולה, ולכן בקטע $[x_{k-1},x_k]$: $M_k=f(x_k)$ ו-$m_k=f(x_{k-1})$.'
+      - id: tele
+        label: '$U(f,P_n)-L(f,P_n)=\frac{b-a}{n}\sum_{k=1}^n\left(f(x_k)-f(x_{k-1})\right)=\frac{(b-a)(f(b)-f(a))}{n}$.'
+      - id: choose
+        label: 'בוחרים $n>\frac{(b-a)(f(b)-f(a))}{\varepsilon}$, ואז $U(f,P_n)-L(f,P_n)<\varepsilon$.'
+      - id: done
+        label: 'לפי תנאי רימן $f$ אינטגרבילית.'
+    order: [eps, ends, tele, choose, done]
+    correctFeedback: >-
+      נכון. שימו לב שהמונוטוניות משמשת פעם אחת בלבד: לזהות את $M_k$ ו-$m_k$ בקצוות. ההוכחה לא משתמשת ברציפות.
+    wrongFeedback: >-
+      התחילו מאפסילון וחלוקה, זהו את $M_k$ ו-$m_k$, חשבו את הפער (סכום טלסקופי), ורק אז בחרו את $n$.
+
+  - id: Q-1.3-open-interval
+    type: twotier
+    objectives: [OBJ-1.3-2, OBJ-1.3-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f$ רציפה בקטע $(0,1]$. נכון או לא נכון: לכל ערך שנבחר ל-$f(0)$, הפונקציה אינטגרבילית ב-$[0,1]$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. חסרה הנחה שאי אפשר לוותר עליה.
+      - text: נכון, כי לפונקציה לכל היותר נקודת אי-רציפות אחת
+        feedback: >-
+          המשפט על מספר סופי של נקודות אי-רציפות מניח שהפונקציה **חסומה**. $f(x)=\frac1x$ רציפה ב-$(0,1]$ ואינה חסומה.
+        misconception: MC-c1-unbounded-integrable
+    reasons:
+      - text: '$f(x)=\frac1x$: לכל חלוקה, הסופרמום בקטע הראשון $[0,x_1]$ אינסופי, ולכן $U(f,P)$ לא מוגדר'
+        correct: true
+        feedback: >-
+          בדיוק. אינטגרביליות רימן מוגדרת רק לפונקציות חסומות. לפונקציה כמו $\frac1{\sqrt x}$ נגדיר בפרק 3 אינטגרל
+          **מוכלל**, שהוא מושג אחר.
+      - text: 'הקטע $(0,1]$ אינו סגור, ולכן משפט קנטור לא חל, ולכן אף פונקציה כזו אינה אינטגרבילית'
+        feedback: >-
+          המסקנה "אף פונקציה" שגויה: $\sin\frac1x$ (עם $f(0)=0$) רציפה ב-$(0,1]$, חסומה ואינטגרבילית ב-$[0,1]$. מה
+          שמכריע הוא החסימות.
+      - text: 'פונקציה רציפה בקטע אינטגרבילית, ולכן מספיק לבדוק את הנקודה $0$'
+        feedback: >-
+          המשפט על פונקציות רציפות הוא על קטע **סגור**, שם הפונקציה חסומה (ויירשטראס). ב-$(0,1]$ רציפות לא נותנת
+          חסימות.
+        misconception: MC-c1-unbounded-integrable
+
+  - id: Q-1.3-which-integrable
+    type: multi
+    objectives: [OBJ-1.3-1, OBJ-1.3-2, OBJ-1.3-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      אילו מהפונקציות הבאות אינטגרביליות ב-$[0,1]$? סמנו את כולן.
+    choices:
+      - text: '$f(x)=\lfloor 10x\rfloor$'
+        correct: true
+        feedback: >-
+          נכון: מונוטונית (וגם חסומה עם מספר סופי של קפיצות).
+      - text: 'פונקציית רימן $R$'
+        correct: true
+        feedback: >-
+          נכון: אף שהיא לא רציפה בכל רציונלי, $\int_0^1 R=0$.
+      - text: '$f(x)=\sin\frac1x$ ל-$x>0$, ו-$f(0)=0$'
+        correct: true
+        feedback: >-
+          נכון: חסומה, ורציפה חוץ מבנקודה $0$.
+      - text: 'פונקציית דיריכלה'
+        feedback: >-
+          לא: בכל חלוקה $U=1$ ו-$L=0$.
+        misconception: MC-c1-rationals-negligible
+      - text: '$f(x)=\frac1x$ ל-$x>0$, ו-$f(0)=0$'
+        feedback: >-
+          לא חסומה, ולכן אינה אינטגרבילית רימן, אף שיש לה נקודת אי-רציפות אחת בלבד.
+        misconception: MC-c1-unbounded-integrable
+      - text: '$f(x)=x$ ל-$x$ רציונלי, ו-$f(x)=0$ ל-$x$ אי-רציונלי'
+        feedback: >-
+          לא: בכל קטע $m_k=0$ ו-$M_k=x_k$, ולכן האינטגרל התחתון $0$ והעליון $\int_0^1 x\,dx=\frac12$. היא רציפה רק
+          ב-$0$.
+        misconception: MC-c1-rationals-negligible
+
+  - id: Q-1.3-sin-inverse
+    type: twotier
+    objectives: [OBJ-1.3-3, OBJ-1.3-2]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f(x)=\sin\frac1x$ ל-$x\in(0,1]$ ו-$f(0)=0$. היא אינה רציפה ב-$0$ ואינה רציפה במידה שווה ב-$(0,1]$. נכון או
+      לא נכון: $f$ אינטגרבילית ב-$[0,1]$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. אינטגרביליות לא דורשת רציפות במידה שווה; היא דורשת שהפער בין הסכומים ייסגר.
+      - text: לא נכון
+        feedback: >-
+          הבעיה ב-$0$ "תופסת" קטע קצר כרצוננו, והפונקציה חסומה, ולכן תרומתה לפער קטנה כרצוננו.
+    reasons:
+      - text: 'יהי $0<\varepsilon<2$. ב-$[0,\frac\varepsilon4]$ התרומה לפער לכל היותר $2\cdot\frac\varepsilon4$; ב-$[\frac\varepsilon4,1]$ $f$ רציפה ולכן יש חלוקה עם פער קטן מ-$\frac\varepsilon2$; מאחדים את שתי החלוקות'
+        correct: true
+        feedback: >-
+          בדיוק: $M-m\le2$ בקטע הראשון, ופער הקטע השני קטן מ-$\frac\varepsilon2$. זו ההוכחה של המשפט על מספר סופי של
+          נקודות אי-רציפות במקרה של נקודה אחת.
+      - text: '$f$ רציפה בקטע $(0,1]$, וזה מספיק'
+        feedback: >-
+          זה לא מספיק: $\frac1x$ רציפה ב-$(0,1]$ ואינה אינטגרבילית. כאן מה שמציל הוא שגם $f$ **חסומה**.
+        misconception: MC-c1-unbounded-integrable
+      - text: 'בכל קטע $[\delta,1]$ היא רציפה במידה שווה, ולכן היא רציפה במידה שווה ב-$(0,1]$'
+        feedback: >-
+          רציפות במידה שווה בכל $[\delta,1]$ לא עוברת ל-$(0,1]$: $\sin\frac1x$ אינה רציפה במידה שווה שם (הנקודות
+          $\frac1{2\pi m}$ ו-$\frac1{2\pi m+\pi/2}$). וההוכחה גם לא צריכה זאת.
+        misconception: MC-c1-pointwise-delta-enough
+
+  - id: Q-1.3-continuous-proof
+    type: rank
+    objectives: [OBJ-1.3-2]
+    level: exam
+    prompt: >-
+      הוכחה שפונקציה רציפה $f$ בקטע $[a,b]$ אינטגרבילית.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: eps
+        label: 'יהי $\varepsilon>0$.'
+      - id: cantor
+        label: 'לפי משפט קנטור $f$ רציפה במידה שווה ב-$[a,b]$: יש $\delta>0$ כך ש-$|x-y|<\delta$ גורר $|f(x)-f(y)|<\frac{\varepsilon}{b-a}$.'
+      - id: partition
+        label: 'תהי $P$ חלוקה עם $\lambda(P)<\delta$ (למשל אחידה עם $n>\frac{b-a}{\delta}$).'
+      - id: weier
+        label: 'בכל קטע $[x_{k-1},x_k]$, לפי ויירשטראס, $M_k=f(s)$ ו-$m_k=f(t)$ עם $|s-t|\le\Delta x_k<\delta$, ולכן $M_k-m_k<\frac{\varepsilon}{b-a}$.'
+      - id: sum
+        label: '$U(f,P)-L(f,P)=\sum_k(M_k-m_k)\Delta x_k<\frac{\varepsilon}{b-a}\sum_k\Delta x_k=\varepsilon$.'
+      - id: done
+        label: 'לפי תנאי רימן $f$ אינטגרבילית.'
+    order: [eps, cantor, partition, weier, sum, done]
+    correctFeedback: >-
+      נכון. ה-$\delta$ נבחר לפני החלוקה ולא תלוי בקטע: זה כל ההבדל בין רציפות במידה שווה לרציפות בכל נקודה.
+      (ויירשטראס לא הכרחי: מספיק ש-$|f(x)-f(y)|<\frac{\varepsilon}{b-a}$ לכל $x,y$ בקטע גורר $M_k-m_k\le\frac{\varepsilon}{b-a}$.)
+    wrongFeedback: >-
+      הסדר: אפסילון, ממנו דלתא (קנטור), מהדלתא החלוקה, ורק אז ההערכה בכל קטע והסכום.
+
+  - id: Q-1.3-riemann-proof
+    type: rank
+    objectives: [OBJ-1.3-3]
+    level: exam
+    prompt: >-
+      הוכחה שפונקציית רימן $R$ אינטגרבילית ב-$[0,1]$ ו-$\int_0^1 R=0$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: lower
+        label: 'בכל קטע יש אי-רציונלי, ולכן $m_k=0$ ו-$L(R,P)=0$ לכל חלוקה $P$.'
+      - id: eps
+        label: 'יהי $\varepsilon>0$.'
+      - id: finite
+        label: 'הקבוצה $A=\{x\in[0,1]: R(x)\ge\frac\varepsilon2\}$ סופית: אלה שברים $\frac pq$ עם $q\le\frac2\varepsilon$ ו-$0\le p\le q$. נסמן $K=|A|$.'
+      - id: cover
+        label: 'בוחרים חלוקה $P$ שבה כל נקודה של $A$ נמצאת בקטעים שאורכם הכולל קטן מ-$\frac{\varepsilon}{2K}$.'
+      - id: estimate
+        label: 'בקטעים שנוגעים ב-$A$: $M_k\le1$, ותרומתם קטנה מ-$\frac\varepsilon2$. בשאר הקטעים $M_k<\frac\varepsilon2$, ותרומתם קטנה מ-$\frac\varepsilon2\cdot1$.'
+      - id: done
+        label: '$U(R,P)-L(R,P)=U(R,P)<\varepsilon$: לפי תנאי רימן $R$ אינטגרבילית, ו-$\int_0^1 R=\sup_P L(R,P)=0$.'
+    order: [lower, eps, finite, cover, estimate, done]
+    correctFeedback: >-
+      נכון. הרעיון: רק מספר סופי של נקודות "גבוהות", וקטעים קצרים מבודדים אותן. כל השאר נמוך מ-$\frac\varepsilon2$.
+    wrongFeedback: >-
+      קודם העובדה שנכונה לכל חלוקה (הסכום התחתון $0$), אחר כך אפסילון, הקבוצה הסופית של הנקודות הגבוהות, החלוקה שמבודדת
+      אותן, ההערכה, והמסקנה.

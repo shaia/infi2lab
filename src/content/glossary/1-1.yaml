@@ -1,0 +1,63 @@
+# Terms first defined in lesson 1.1 (partitions and Darboux sums).
+- id: partition
+  term: חלוקה
+  en: partition
+  symbol: 'P=\{x_0<x_1<\dots<x_n\}'
+  definition: >-
+    חלוקה של הקטע $[a,b]$ היא קבוצה סופית של נקודות $P=\{x_0<x_1<\dots<x_n\}$ עם $x_0=a$ ו-$x_n=b$. היא מחלקת
+    את הקטע ל-$n$ קטעים $[x_{k-1},x_k]$, שאורכיהם $\Delta x_k=x_k-x_{k-1}$.
+  reject: []
+  lesson: '1.1'
+- id: refinement
+  term: עידון
+  en: refinement
+  definition: >-
+    חלוקה $Q$ של $[a,b]$ היא עידון של החלוקה $P$ אם $P\subseteq Q$, כלומר $Q$ מתקבלת מ-$P$ בהוספת נקודות. לכל שתי
+    חלוקות $P,Q$ החלוקה $P\cup Q$ היא עידון משותף שלהן.
+  reject: []
+  lesson: '1.1'
+- id: lower-darboux-sum
+  term: סכום דרבו תחתון
+  en: lower Darboux sum
+  symbol: 'L(f,P)'
+  definition: >-
+    לפונקציה חסומה $f$ על $[a,b]$ ולחלוקה $P$: $L(f,P)=\sum_{k=1}^n m_k\,\Delta x_k$, כאשר
+    $m_k=\inf\{f(x): x\in[x_{k-1},x_k]\}$.
+  reject: [דארבו]
+  lesson: '1.1'
+- id: upper-darboux-sum
+  term: סכום דרבו עליון
+  en: upper Darboux sum
+  symbol: 'U(f,P)'
+  definition: >-
+    לפונקציה חסומה $f$ על $[a,b]$ ולחלוקה $P$: $U(f,P)=\sum_{k=1}^n M_k\,\Delta x_k$, כאשר
+    $M_k=\sup\{f(x): x\in[x_{k-1},x_k]\}$.
+  reject: []
+  lesson: '1.1'
+- id: lower-integral
+  term: אינטגרל תחתון
+  en: lower integral
+  symbol: '\underline{\int_a^b} f'
+  definition: >-
+    $\underline{\int_a^b} f=\sup_P L(f,P)$, הסופרמום של כל הסכומים התחתונים על כל החלוקות של $[a,b]$. הוא קיים
+    לכל פונקציה חסומה.
+  reject: []
+  lesson: '1.1'
+- id: upper-integral
+  term: אינטגרל עליון
+  en: upper integral
+  symbol: '\overline{\int_a^b} f'
+  definition: >-
+    $\overline{\int_a^b} f=\inf_P U(f,P)$, האינפימום של כל הסכומים העליונים על כל החלוקות של $[a,b]$. הוא קיים
+    לכל פונקציה חסומה, ותמיד $\underline{\int_a^b} f\le\overline{\int_a^b} f$.
+  reject: []
+  lesson: '1.1'
+- id: riemann-integrable
+  term: אינטגרבילית רימן
+  en: Riemann integrable
+  symbol: '\int_a^b f'
+  definition: >-
+    פונקציה חסומה $f$ על $[a,b]$ היא אינטגרבילית (רימן, או לפי דרבו) אם $\underline{\int_a^b} f=\overline{\int_a^b} f$.
+    הערך המשותף הוא האינטגרל $\int_a^b f$, או $\int_a^b f(x)\,dx$.
+  reject: [ריימן]
+  lesson: '1.1'

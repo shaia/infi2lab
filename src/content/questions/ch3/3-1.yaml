@@ -1,0 +1,421 @@
+# Lesson 3.1 — improper integrals: definition and basic examples.
+# Objectives (src/course.ts):
+#   OBJ-3.1-1  define the improper integral on a ray and of a function unbounded near a point, and with several problem points
+#   OBJ-3.1-2  compute the integrals of 1/x^p on [1,∞) and on (0,1], and decide when they converge
+#   OBJ-3.1-3  state the Cauchy criterion; explain why convergence does not force f → 0
+# Keys recomputed in screens/tools/recompute-ch5.py.
+chapter: 3
+questions:
+  - id: Q-3.1-def-ray
+    type: mc
+    objectives: [OBJ-3.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f$ מוגדרת בקרן $[a,\infty)$. מה ההגדרה של "האינטגרל המוכלל $\int_a^\infty f(x)\,dx$ מתכנס"?
+    choices:
+      - text: '$f$ אינטגרבילית בכל קטע $[a,R]$, והגבול $\lim_{R\to\infty}\int_a^R f(x)\,dx$ קיים וסופי'
+        correct: true
+        feedback: >-
+          נכון. אינטגרל מוכלל הוא גבול של אינטגרלי רימן רגילים: קודם צריך שכל $\int_a^R f$ יהיה מוגדר (שיעור 1.1),
+          ואז שהפונקציה $R\mapsto\int_a^R f$ תתכנס כש-$R\to\infty$.
+      - text: '$f$ אינטגרבילית בכל קטע $[a,R]$, ו-$f(x)\to0$ כש-$x\to\infty$'
+        feedback: >-
+          שאיפה לאפס לא מספיקה: $\frac1x\to0$ ו-$\int_1^R\frac{dx}{x}=\ln R\to\infty$. וגם לא נחוצה, כמו שנראה בהמשך
+          השיעור.
+        misconception: MC-c3-integrand-to-zero-enough
+      - text: '$f$ אינטגרבילית בכל קטע $[a,n]$, $n\in\mathbb{N}$, והסדרה $\int_a^n f(x)\,dx$ מתכנסת'
+        feedback: >-
+          הגבול צריך להיות על כל הממשיים $R\to\infty$. $\int_0^n\sin(2\pi x)\,dx=0$ לכל $n$ טבעי, אבל
+          $\int_0^{n+\frac12}\sin(2\pi x)\,dx=\frac1\pi$, ולכן $\int_0^\infty\sin(2\pi x)\,dx$ מתבדר.
+        misconception: MC-c3-integer-limits-enough
+      - text: '$f$ אינטגרבילית בכל קטע $[a,R]$, ויש $C$ כך ש-$\left|\int_a^R f(x)\,dx\right|\le C$ לכל $R$'
+        feedback: >-
+          חסימות אינה התכנסות: $\int_0^R\sin x\,dx=1-\cos R$ חסום בין $0$ ל-$2$ ומתנודד בלי גבול. (לפונקציה אי-שלילית
+          חסימות כן מספיקה, כי אז $\int_a^R f$ עולה ב-$R$.)
+        misconception: MC-c3-bounded-partial-integrals
+
+  - id: Q-3.1-exp
+    type: numeric
+    objectives: [OBJ-3.1-1]
+    level: basic
+    prompt: >-
+      חשבו את $\int_0^\infty e^{-3x}\,dx$ לפי ההגדרה. תשובה מדויקת (אפשר שבר).
+    answer: 0.333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac13$. $\int_0^R e^{-3x}\,dx=\left[-\frac{e^{-3x}}{3}\right]_0^R=\frac13-\frac{e^{-3R}}{3}\to\frac13$ כש-$R\to\infty$.
+    wrongFeedback: >-
+      חשבו קודם את $\int_0^R e^{-3x}\,dx$ בנוסחת ניוטון-לייבניץ (פונקציה קדומה: $-\frac{e^{-3x}}{3}$), ורק אז שלחו את
+      $R$ לאינסוף.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          זה רק הגבול של הפונקציה הקדומה, $-\frac{e^{-3R}}{3}\to0$. צריך להחסיר את ערכה בגבול התחתון:
+          $0-\left(-\frac13\right)=\frac13$.
+        misconception: MC-c3-antiderivative-at-infinity
+      - value: 3
+        feedback: >-
+          הנגזרת של $e^{-3x}$ היא $-3e^{-3x}$, ולכן הפונקציה הקדומה היא $-\frac{e^{-3x}}{3}$: מחלקים ב-$3$, לא כופלים.
+
+  - id: Q-3.1-p-ray
+    type: numeric
+    objectives: [OBJ-3.1-2]
+    level: basic
+    prompt: >-
+      חשבו את $\int_1^\infty\frac{dx}{x^4}$. תשובה מדויקת.
+    answer: 0.333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac13$. $\int_1^R x^{-4}\,dx=\left[-\frac{1}{3x^3}\right]_1^R=\frac13-\frac{1}{3R^3}\to\frac13$; באופן כללי
+      $\int_1^\infty\frac{dx}{x^p}=\frac{1}{p-1}$ כש-$p>1$.
+    wrongFeedback: >-
+      הפונקציה הקדומה של $x^{-4}$ היא $\frac{x^{-3}}{-3}$. הציבו $R$ ו-$1$, ושלחו $R\to\infty$.
+    commonWrong:
+      - value: -0.333333333333
+        feedback: >-
+          זו הנוסחה $\frac{1}{1-p}$ של הקטע $(0,1]$, לא של הקרן. אינטגרל של פונקציה חיובית לא יכול להיות שלילי.
+        misconception: MC-c3-p-test-reversed
+      - value: 0
+        feedback: >-
+          $-\frac{1}{3R^3}\to0$, אבל צריך להחסיר גם את ערך הפונקציה הקדומה ב-$1$, שהוא $-\frac13$.
+        misconception: MC-c3-antiderivative-at-infinity
+
+  - id: Q-3.1-p-zero
+    type: numeric
+    objectives: [OBJ-3.1-2]
+    level: basic
+    prompt: >-
+      חשבו את $\int_0^1\frac{dx}{x^{2/3}}$ (הפונקציה לא חסומה ליד $0$). תשובה מדויקת.
+    answer: 3
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\int_\varepsilon^1x^{-2/3}\,dx=\left[3x^{1/3}\right]_\varepsilon^1=3-3\varepsilon^{1/3}\to3$ כש-$\varepsilon\to0^+$.
+      באופן כללי $\int_0^1\frac{dx}{x^p}=\frac{1}{1-p}$ כש-$p<1$.
+    wrongFeedback: >-
+      חשבו את $\int_\varepsilon^1 x^{-2/3}\,dx$ עם הפונקציה הקדומה $3x^{1/3}$, ושלחו $\varepsilon\to0^+$.
+    commonWrong:
+      - value: -3
+        feedback: >-
+          הצבתם בנוסחה $\frac{1}{p-1}$ של הקרן. ליד $0$ הנוסחה היא $\frac{1}{1-p}=\frac{1}{1/3}=3$.
+        misconception: MC-c3-p-test-reversed
+
+  - id: Q-3.1-F-of-R
+    type: expr
+    objectives: [OBJ-3.1-2]
+    level: basic
+    prompt: >-
+      לכל $R>1$ נסמן $F(R)=\int_1^R\frac{dx}{x^3}$. כתבו את $F(R)$ כביטוי במשתנה r (במקום R).
+    answer: '1/2 - 1/(2*r^2)'
+    answerTex: '$F(R)=\frac12-\frac{1}{2R^2}$, ולכן $\int_1^\infty\frac{dx}{x^3}=\lim_{R\to\infty}F(R)=\frac12$'
+    variables: [r]
+    domain: [1.2, 5]
+    correctFeedback: >-
+      נכון. $\left[-\frac{1}{2x^2}\right]_1^R=-\frac{1}{2R^2}+\frac12$. מכאן האינטגרל המוכלל הוא $\frac12$.
+    wrongFeedback: >-
+      הפונקציה הקדומה של $x^{-3}$ היא $-\frac{1}{2x^2}$. הציבו את הגבול העליון $R$ והחסירו את הערך ב-$1$.
+    commonWrong:
+      - expr: '-1/(2*r^2)'
+        feedback: >-
+          שכחתם להחסיר את הערך בגבול התחתון, $-\frac12$. כך גם הגבול היה יוצא $0$, ואינטגרל של פונקציה חיובית אינו $0$.
+        misconception: MC-c3-antiderivative-at-infinity
+      - expr: '1/(2*r^2) - 1/2'
+        feedback: >-
+          הסימן הפוך: חישבתם $F(1)-F(R)$. התוצאה שלילית, ואינטגרל של פונקציה חיובית על $[1,R]$ חיובי.
+        misconception: MC-c1-antiderivative-vs-derivative
+
+  - id: Q-3.1-cauchy-statement
+    type: mc
+    objectives: [OBJ-3.1-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f$ אינטגרבילית בכל קטע $[a,R]$. מהו קריטריון קושי להתכנסות של $\int_a^\infty f(x)\,dx$?
+    choices:
+      - text: 'לכל $\varepsilon>0$ יש $M$ כך שלכל $R_2>R_1>M$: $\left|\int_{R_1}^{R_2}f\right|<\varepsilon$'
+        correct: true
+        feedback: >-
+          נכון. זה קריטריון קושי לגבול של הפונקציה $F(R)=\int_a^R f$ כש-$R\to\infty$, כי $F(R_2)-F(R_1)=\int_{R_1}^{R_2}f$.
+      - text: 'לכל $\varepsilon>0$ יש $M$ כך שלכל $x>M$: $|f(x)|<\varepsilon$'
+        feedback: >-
+          זה אומר ש-$f\to0$, וזה לא מספיק ($\frac1x$) וגם לא נחוץ (קוצים צרים).
+        misconception: MC-c3-integrand-to-zero-needed
+      - text: 'לכל $\varepsilon>0$ יש $M$ כך שלכל $R>M$: $\left|\int_{R}^{R+1}f\right|<\varepsilon$'
+        feedback: >-
+          חלון ברוחב קבוע לא מספיק: $\int_R^{R+1}\frac{dx}{x}=\ln\left(1+\frac1R\right)\to0$, ובכל זאת
+          $\int_1^\infty\frac{dx}{x}$ מתבדר. הקריטריון דורש כל $R_2>R_1>M$.
+        misconception: MC-c3-cauchy-fixed-window
+      - text: 'לכל $\varepsilon>0$ יש $N$ כך שלכל $m>n>N$ טבעיים: $\left|\int_{n}^{m}f\right|<\varepsilon$'
+        feedback: >-
+          זה קריטריון קושי לסדרה $\int_a^n f$ בלבד. עם $f(x)=\sin(2\pi x)$ כל האינטגרלים בין מספרים טבעיים הם $0$,
+          והאינטגרל מתבדר.
+        misconception: MC-c3-integer-limits-enough
+
+  - id: Q-3.1-which-p
+    type: multi
+    objectives: [OBJ-3.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אילו מהאינטגרלים המוכללים הבאים מתכנסים? סמנו את כולם.
+    choices:
+      - text: '$\int_1^\infty\frac{dx}{x^2}$'
+        correct: true
+        feedback: 'נכון: באינסוף $p=2>1$, והערך $1$.'
+      - text: '$\int_0^1\frac{dx}{\sqrt x}$'
+        correct: true
+        feedback: 'נכון: ליד $0$ $p=\frac12<1$, והערך $2$, אף שהפונקציה לא חסומה.'
+      - text: '$\int_1^\infty\frac{dx}{\sqrt x}$'
+        feedback: >-
+          באינסוף צריך $p>1$, וכאן $p=\frac12$: $\int_1^R\frac{dx}{\sqrt x}=2\sqrt R-2\to\infty$.
+        misconception: MC-c3-p-test-reversed
+      - text: '$\int_0^1\frac{dx}{x^2}$'
+        feedback: >-
+          ליד $0$ צריך $p<1$, וכאן $p=2$: $\int_\varepsilon^1\frac{dx}{x^2}=\frac1\varepsilon-1\to\infty$.
+        misconception: MC-c3-p-test-reversed
+      - text: '$\int_1^\infty\frac{dx}{x}$'
+        feedback: >-
+          המקרה הגבולי $p=1$ מתבדר: $\int_1^R\frac{dx}{x}=\ln R\to\infty$, אף ש-$\frac1x\to0$.
+        misconception: MC-c3-borderline-p-one
+      - text: '$\int_0^\infty\frac{dx}{x^2}$'
+        feedback: >-
+          יש כאן שתי נקודות בעייתיות. באינסוף הכול בסדר, אבל ליד $0$ החלק $\int_0^1\frac{dx}{x^2}$ מתבדר, ולכן כל
+          האינטגרל מתבדר.
+        misconception: MC-c3-one-endpoint-enough
+
+  - id: Q-3.1-unbounded
+    type: twotier
+    objectives: [OBJ-3.1-1, OBJ-3.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $f$ רציפה ב-$(0,1]$ ו-$f(x)\to\infty$ כש-$x\to0^+$, אז $\int_0^1 f(x)\,dx$ מתבדר.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\frac{1}{\sqrt x}\to\infty$, ו-$\int_0^1\frac{dx}{\sqrt x}=2$.
+      - text: נכון
+        feedback: >-
+          פונקציה לא חסומה יכולה לתחום שטח סופי, אם היא מתפוצצת לאט מספיק: $\int_\varepsilon^1\frac{dx}{\sqrt x}=2-2\sqrt\varepsilon\to2$.
+        misconception: MC-c3-unbounded-means-divergent
+    reasons:
+      - text: 'מה שקובע הוא קצב הפיצוץ: $\int_0^1\frac{dx}{x^p}$ מתכנס לכל $p<1$'
+        correct: true
+        feedback: >-
+          בדיוק. ההגדרה היא גבול של $\int_\varepsilon^1 f$, והגבול הזה יכול להיות סופי גם כש-$f$ לא חסומה.
+      - text: 'פונקציה שאינה חסומה אינה אינטגרבילית רימן, ולכן אין לה אינטגרל'
+        feedback: >-
+          נכון שאינה אינטגרבילית רימן ב-$[0,1]$; בדיוק לכן מגדירים את האינטגרל המוכלל, כגבול של אינטגרלים על
+          $[\varepsilon,1]$, שם היא חסומה ורציפה.
+        misconception: MC-c3-unbounded-means-divergent
+      - text: 'האינטגרל מתכנס רק כש-$p>1$, כמו בקרן'
+        feedback: >-
+          ליד $0$ התנאי הפוך: $p<1$. עם $p=2$ ליד $0$ האינטגרל מתבדר.
+        misconception: MC-c3-p-test-reversed
+
+  - id: Q-3.1-inner-point
+    type: mc
+    objectives: [OBJ-3.1-1]
+    level: mid
+    prompt: >-
+      סטודנט כתב: $\int_{-1}^{1}\frac{dx}{x^2}=\left[-\frac1x\right]_{-1}^{1}=-1-1=-2$. מה נכון?
+    choices:
+      - text: 'האינטגרל מתבדר: $0$ נקודה בעייתית פנימית, ו-$\int_0^1\frac{dx}{x^2}$ מתבדר'
+        correct: true
+        feedback: >-
+          נכון. $\frac{1}{x^2}$ אינה חסומה ליד $0$, ולכן נוסחת ניוטון-לייבניץ לא חלה על $[-1,1]$. מפצלים ב-$0$, ו-$\int_\varepsilon^1\frac{dx}{x^2}=\frac1\varepsilon-1\to\infty$.
+      - text: 'החישוב נכון, והאינטגרל $-2$'
+        feedback: >-
+          אינטגרל של פונקציה חיובית לא יכול להיות שלילי. ניוטון-לייבניץ דורש פונקציה אינטגרבילית בכל הקטע, ו-$\frac{1}{x^2}$
+          אינה חסומה ליד $0$.
+        misconception: MC-c1-nl-across-singularity
+      - text: 'האינטגרל $0$, כי הפונקציה סימטרית'
+        feedback: >-
+          $\frac1{x^2}$ זוגית, לא אי-זוגית, וחיובית בכל מקום. וגם לפונקציה אי-זוגית סימטריה לא מחליפה את ההגדרה: כל חלק צריך להתכנס בנפרד.
+        misconception: MC-c3-symmetric-limit
+      - text: 'האינטגרל $2$: הסימן השלילי בא מטעות בהצבה'
+        feedback: >-
+          ההצבה עצמה נכונה. הבעיה היא שמותר להציב רק כשאין נקודה בעייתית בקטע. כאן יש, והאינטגרל מתבדר.
+        misconception: MC-c1-nl-across-singularity
+
+  - id: Q-3.1-arctan
+    type: numeric
+    objectives: [OBJ-3.1-1]
+    level: mid
+    prompt: >-
+      חשבו את $\int_{-\infty}^{\infty}\frac{dx}{1+x^2}$. תשובה מדויקת (אפשר לכתוב, למשל, pi/3).
+    answer: 3.14159265358979
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\pi$. מפצלים ב-$0$: $\int_0^R\frac{dx}{1+x^2}=\arctan R\to\frac\pi2$ ו-$\int_{-R}^0\frac{dx}{1+x^2}=\arctan R\to\frac\pi2$.
+      שני החלקים מתכנסים, והסכום $\pi$.
+    wrongFeedback: >-
+      יש שתי נקודות בעייתיות, $\pm\infty$. פצלו ב-$0$, חשבו כל חלק בעזרת $\arctan$, ובדקו שכל אחד מתכנס.
+    commonWrong:
+      - value: 1.5707963267949
+        feedback: >-
+          $\frac\pi2$ הוא רק $\int_0^\infty$. לאינטגרל על כל הישר יש שני חלקים, וצריך לחבר את שניהם.
+        misconception: MC-c3-one-endpoint-enough
+
+  - id: Q-3.1-odd
+    type: twotier
+    objectives: [OBJ-3.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\int_{-\infty}^{\infty}\frac{x}{1+x^2}\,dx=0$, כי הפונקציה אי-זוגית.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. האינטגרל מתבדר: $\int_0^R\frac{x\,dx}{1+x^2}=\frac12\ln\left(1+R^2\right)\to\infty$.
+      - text: נכון
+        feedback: >-
+          $\int_{-R}^{R}\frac{x\,dx}{1+x^2}=0$ לכל $R$, אבל זו לא ההגדרה. לפי ההגדרה כל חצי צריך להתכנס בנפרד, וחצי
+          אחד מתבדר.
+        misconception: MC-c3-symmetric-limit
+    reasons:
+      - text: '$\int_{-\infty}^\infty f$ מתכנס רק אם $\int_0^\infty f$ ו-$\int_{-\infty}^0 f$ מתכנסים כל אחד, וכאן $\int_0^\infty f$ מתבדר'
+        correct: true
+        feedback: >-
+          בדיוק. גבולות $R_1\to\infty$ ו-$R_2\to\infty$ נפרדים: $\int_{-R_2}^{R_1}\frac{x\,dx}{1+x^2}=\frac12\ln\frac{1+R_1^2}{1+R_2^2}$,
+          ועם $R_1=2R_2$ זה שואף ל-$\ln2$, לא ל-$0$.
+      - text: 'האינטגרלים על $[-R,R]$ כולם $0$, ולכן גבולם $0$'
+        feedback: >-
+          זה נכון לקטעים סימטריים בלבד. ההגדרה מאפשרת ל-$R_1$ ול-$R_2$ לשאוף לאינסוף בנפרד, ואז הגבול לא קיים.
+        misconception: MC-c3-symmetric-limit
+      - text: '$\frac{x}{1+x^2}\to0$ בשני הכיוונים, ולכן האינטגרל מתכנס'
+        feedback: >-
+          שאיפה לאפס לא מספיקה, והקצב כאן כמו $\frac1x$: $\int_1^R\frac{x\,dx}{1+x^2}\to\infty$.
+        misconception: MC-c3-integrand-to-zero-enough
+
+  - id: Q-3.1-never-both
+    type: twotier
+    objectives: [OBJ-3.1-2, OBJ-3.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: יש $p$ ממשי שעבורו $\int_0^\infty\frac{dx}{x^p}$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. לכל $p$ לפחות אחד משני החלקים מתבדר.
+      - text: 'נכון, עם $p=1$'
+        feedback: >-
+          עם $p=1$ שני החלקים מתבדרים: $\int_1^R\frac{dx}{x}=\ln R$ ו-$\int_\varepsilon^1\frac{dx}{x}=-\ln\varepsilon$.
+        misconception: MC-c3-borderline-p-one
+      - text: 'נכון, עם כל $p>1$'
+        feedback: >-
+          עם $p>1$ החלק $\int_1^\infty$ מתכנס, אבל ליד $0$ צריך $p<1$, ו-$\int_0^1\frac{dx}{x^p}$ מתבדר.
+        misconception: MC-c3-one-endpoint-enough
+    reasons:
+      - text: 'מפצלים ב-$1$: $\int_1^\infty$ מתכנס רק כש-$p>1$, $\int_0^1$ רק כש-$p<1$, ושני התנאים לא מתקיימים יחד'
+        correct: true
+        feedback: >-
+          בדיוק. האינטגרל מתכנס רק אם כל החלקים מתכנסים.
+      - text: 'מספיק לבדוק את הנקודה הבעייתית באינסוף, כי שם התחום אינסופי'
+        feedback: >-
+          כל נקודה בעייתית נבדקת בנפרד. ב-$p=2$ הקרן מתכנסת, ו-$\int_0^1\frac{dx}{x^2}$ מתבדר.
+        misconception: MC-c3-one-endpoint-enough
+      - text: 'כש-$p=1$ שני החלקים "על הגבול", ולכן מתכנסים'
+        feedback: >-
+          במקרה הגבולי שניהם מתבדרים, כמו בטור ההרמוני.
+        misconception: MC-c3-borderline-p-one
+
+  - id: Q-3.1-spikes
+    type: twotier
+    objectives: [OBJ-3.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $f$ רציפה ואי-שלילית ב-$[1,\infty)$ ו-$\int_1^\infty f(x)\,dx$ מתכנס, אז $f(x)\to0$
+      כש-$x\to\infty$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. לטורים "האיבר הכללי שואף לאפס" הוא תנאי הכרחי; לאינטגרלים אין מקבילה כזו, גם לא לפונקציה רציפה וחיובית.
+      - text: נכון
+        feedback: >-
+          זה נכון לטורים, לא לאינטגרלים. פונקציה יכולה לחזור לגובה $1$ שוב ושוב, בקוצים צרים יותר ויותר, ולתחום
+          שטח סופי.
+        misconception: MC-c3-integrand-to-zero-needed
+    reasons:
+      - text: >-
+          סביב כל $n\ge2$ קוץ משולש בגובה $1$ ובבסיס $\frac{2}{n^2}$ (ו-$f=0$ מחוץ לקוצים): $f(n)=1$, ו-$\int_1^R f$ עולה וחסום
+          על ידי $\sum_{n=2}^{\infty}\frac1{n^2}<1$
+        correct: true
+        feedback: >-
+          בדיוק. שטח הקוץ ה-$n$ הוא $\frac12\cdot\frac{2}{n^2}\cdot1=\frac{1}{n^2}$, ו-$\sum_{n=2}^{\infty}\frac1{n^2}\le\sum_{n=2}^{\infty}\frac{1}{n(n-1)}=1$
+          (טור טלסקופי, אינפי 1). הקוצים זרים כי $\frac{1}{n^2}\le\frac14$.
+          $f\ge0$, ולכן $R\mapsto\int_1^R f$ מונוטונית, וחסומה, ולכן מתכנסת. ובכל זאת $f(n)=1$ לכל $n$.
+      - text: 'אם $f$ לא שואפת לאפס, יש $\varepsilon$ שמעליו $f$ נמצאת לאינסוף $x$, ולכן השטח אינסופי'
+        feedback: >-
+          "לאינסוף $x$" יכול להיות קבוצה של קטעים שאורכיהם הולכים וקטנים, כמו בסיסי הקוצים, וסכום האורכים סופי.
+        misconception: MC-c3-integrand-to-zero-needed
+      - text: 'לפי קריטריון קושי $|f(x)|<\varepsilon$ לכל $x$ גדול מספיק'
+        feedback: >-
+          קריטריון קושי מדבר על האינטגרלים $\int_{R_1}^{R_2}f$, לא על ערכי $f$. קוץ צר וגבוה תורם אינטגרל קטן.
+        misconception: MC-c3-integrand-to-zero-needed
+
+  - id: Q-3.1-limit-zero
+    type: twotier
+    objectives: [OBJ-3.1-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $f$ רציפה ב-$[1,\infty)$, $\int_1^\infty f(x)\,dx$ מתכנס, והגבול $L=\lim_{x\to\infty}f(x)$ **קיים**. האם בהכרח $L=0$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: >-
+          נכון. מה שהקוצים מראים הוא ש-$f$ יכולה שלא להתכנס; אם היא מתכנסת, הגבול חייב להיות $0$.
+      - text: לא, למשל פונקציה עם קוצים
+        feedback: >-
+          לפונקציה עם הקוצים אין גבול באינסוף ($f(n)=1$ ו-$f\left(n+\frac12\right)=0$). כאן נתון שהגבול קיים.
+        misconception: MC-c3-integrand-to-zero-needed
+    reasons:
+      - text: >-
+          אם $L>0$, יש $M$ כך ש-$f(x)>\frac L2$ לכל $x>M$, ואז $\int_M^R f\ge\frac L2(R-M)\to\infty$, בסתירה
+          לקריטריון קושי; $L<0$ באותו אופן עם $-f$
+        correct: true
+        feedback: >-
+          בדיוק. מגדרת הגבול עם $\varepsilon=\frac{L}{2}$, ואז השטח בחלונות הארוכים $[M,R]$ לא קטן. עבור $L<0$ מפעילים
+          את אותו טיעון על $-f$, שגם האינטגרל שלה מתכנס.
+      - text: 'כל אינטגרל מוכלל מתכנס מחייב $f\to0$, ולכן גם כאן'
+        feedback: >-
+          הטענה הכללית לא נכונה (פונקציית הקוצים). צריך להשתמש בכך שהגבול קיים.
+        misconception: MC-c3-integrand-to-zero-needed
+      - text: 'מהתכנסות האינטגרל נובע ש-$f$ יורדת מנקודה מסוימת, ופונקציה יורדת עם אינטגרל מתכנס שואפת ל-$0$'
+        feedback: >-
+          התכנסות האינטגרל לא אומרת דבר על מונוטוניות: פונקציית הקוצים עולה ויורדת בלי סוף, והאינטגרל שלה מתכנס. צריך
+          להשתמש רק בכך שהגבול קיים.
+        misconception: MC-c3-integrand-to-zero-needed
+
+  - id: Q-3.1-cauchy-proof
+    type: rank
+    objectives: [OBJ-3.1-3]
+    level: exam
+    prompt: >-
+      הוכחת הכיוון הראשון של קריטריון קושי: אם $\int_a^\infty f$ מתכנס, אז לכל $\varepsilon>0$ יש $M$ כך
+      ש-$\left|\int_{R_1}^{R_2}f\right|<\varepsilon$ לכל $R_2>R_1>M$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: def
+        label: 'נסמן $F(R)=\int_a^R f$ ו-$L=\int_a^\infty f$; לפי ההנחה $F(R)\to L$ כש-$R\to\infty$.'
+      - id: eps
+        label: 'יהי $\varepsilon>0$.'
+      - id: M
+        label: 'מהגדרת הגבול באינסוף יש $M$ כך ש-$|F(R)-L|<\frac\varepsilon2$ לכל $R>M$.'
+      - id: add
+        label: 'לכל $R_2>R_1>M$, מהאדיטיביות של האינטגרל (שיעור 1.4): $\int_{R_1}^{R_2}f=F(R_2)-F(R_1)$.'
+      - id: tri
+        label: 'לפי אי-שוויון המשולש: $|F(R_2)-F(R_1)|\le|F(R_2)-L|+|L-F(R_1)|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$.'
+    order: [def, eps, M, add, tri]
+    correctFeedback: >-
+      נכון. זו אותה הוכחה כמו "סדרה מתכנסת היא סדרת קושי", עם $F(R)$ במקום $a_n$. הכיוון ההפוך משתמש בשלמות:
+      מתנאי קושי והיינה, $F(R_n)$ סדרת קושי לכל $R_n\to\infty$.
+    wrongFeedback: >-
+      התחילו מהגבול של $F$, בחרו $\varepsilon$ ו-$M$, ורק אז כתבו את $\int_{R_1}^{R_2}f$ כהפרש וחסמו אותו.

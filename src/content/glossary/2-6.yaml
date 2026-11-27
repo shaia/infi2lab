@@ -1,0 +1,19 @@
+# Terms first defined in lesson 2.6 (Wallis and Stirling, enrichment).
+- id: wallis-product
+  term: מכפלת וואליס
+  en: Wallis product
+  symbol: '\frac{\pi}{2}=\lim_{n\to\infty}\prod_{k=1}^{n}\frac{(2k)^2}{(2k-1)(2k+1)}'
+  definition: >-
+    $\lim_{n\to\infty}\frac21\cdot\frac23\cdot\frac43\cdot\frac45\cdots\frac{2n}{2n-1}\cdot\frac{2n}{2n+1}=\frac\pi2$.
+    מוכיחים מנוסחת הנסיגה של $W_n=\int_0^{\pi/2}\sin^nx\,dx$ ומהמונוטוניות של $W_n$.
+  reject: []
+  lesson: '2.6'
+- id: stirling-formula
+  term: נוסחת סטירלינג
+  en: Stirling's formula
+  symbol: 'n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n'
+  definition: >-
+    $\lim_{n\to\infty}\frac{n!}{\sqrt{2\pi n}\,(n/e)^n}=1$. השקילות היא של מנה: השגיאה היחסית שואפת לאפס, וההפרש
+    עצמו שואף לאינסוף.
+  reject: []
+  lesson: '2.6'

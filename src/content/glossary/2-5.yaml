@@ -1,0 +1,20 @@
+# Terms first defined in lesson 2.5 (area, arc length and volume).
+- id: arc-length
+  term: אורך עקומה
+  en: arc length
+  symbol: 'L=\int_a^b\sqrt{1+f''(x)^2}\,dx'
+  definition: >-
+    אורך הגרף של $f$ ב-$[a,b]$ הוא הסופרמום של אורכי הקווים השבורים שקודקודיהם על הגרף, בנקודות של חלוקה. כש-$f$
+    גזירה ברציפות הוא שווה $\int_a^b\sqrt{1+f'(x)^2}\,dx$.
+  reject: []
+  lesson: '2.5'
+- id: solid-of-revolution
+  term: גוף סיבוב
+  en: solid of revolution
+  symbol: 'V=\pi\int_a^b f(x)^2\,dx'
+  definition: >-
+    הגוף שמתקבל מסיבוב התחום שמתחת לגרף של $f\ge0$ ב-$[a,b]$ סביב ציר ה-$x$. החתך שלו ב-$x$ הוא עיגול ברדיוס
+    $f(x)$, ולכן (שיטת הדיסקות) נפחו $\pi\int_a^bf(x)^2\,dx$; לתחום שבין $g\le f$ החתך טבעת והנפח
+    $\pi\int_a^b\left(f^2-g^2\right)$.
+  reject: []
+  lesson: '2.5'

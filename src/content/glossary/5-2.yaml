@@ -1,0 +1,25 @@
+# Terms first defined in lesson 5.2 (the uniform Dirichlet and Abel tests).
+- id: uniformly-bounded
+  term: חסומה במשותף
+  en: uniformly bounded
+  definition: >-
+    סדרת פונקציות $g_n$ בתחום $I$ חסומה במשותף אם יש קבוע אחד $M$ כך ש-$|g_n(x)|\le M$ לכל $n$ ולכל $x\in I$. חסם לכל $x$
+    לחוד, שתלוי ב-$x$, אינו מספיק.
+  reject: []
+  lesson: '5.2'
+- id: uniform-dirichlet-test
+  term: מבחן דיריכלה להתכנסות במידה שווה
+  en: uniform Dirichlet test
+  definition: >-
+    אם הסכומים החלקיים $G_n(x)=\sum_{k=1}^ng_k(x)$ חסומים במשותף ב-$I$, לכל $x$ הסדרה $f_n(x)$ מונוטונית ב-$n$, ו-$f_n\to0$
+    במידה שווה ב-$I$, אז $\sum f_ng_n$ מתכנס במידה שווה ב-$I$.
+  reject: []
+  lesson: '5.2'
+- id: uniform-abel-test
+  term: מבחן אבל להתכנסות במידה שווה
+  en: uniform Abel test
+  definition: >-
+    אם $\sum g_n$ מתכנס במידה שווה ב-$I$, לכל $x$ הסדרה $f_n(x)$ מונוטונית ב-$n$, והפונקציות $f_n$ חסומות במשותף ב-$I$, אז
+    $\sum f_ng_n$ מתכנס במידה שווה ב-$I$.
+  reject: []
+  lesson: '5.2'

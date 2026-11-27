@@ -1,0 +1,354 @@
+# Lesson 1.2 — the Riemann criterion and Riemann sums.
+# Objectives (src/course.ts):
+#   OBJ-1.2-1  state and prove the Riemann criterion (for every ε a partition with U − L < ε)
+#   OBJ-1.2-2  define a Riemann sum and the mesh; Darboux integrability ⇔ convergence of Riemann sums
+#   OBJ-1.2-3  compute an integral as a limit of Riemann sums, and limits of sums by an integral
+# No Newton–Leibniz yet (lesson 1.5): the integrals used here are computed from sums (x, x², eˣ).
+# Keys recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1.2-criterion-statement
+    type: mc
+    objectives: [OBJ-1.2-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f$ חסומה על $[a,b]$. מהו תנאי רימן לאינטגרביליות של $f$?
+    choices:
+      - text: 'לכל $\varepsilon>0$ קיימת חלוקה $P$ עם $U(f,P)-L(f,P)<\varepsilon$'
+        correct: true
+        feedback: >-
+          נכון. ההפרש הוא השטח "הלא ודאי" בין המלבנים העליונים לתחתונים, ותנאי רימן אומר שאפשר להקטין אותו כרצוננו.
+      - text: 'קיים $\varepsilon>0$ וקיימת חלוקה $P$ עם $U(f,P)-L(f,P)<\varepsilon$'
+        feedback: >-
+          כל פונקציה חסומה מקיימת זאת: אם $|f|\le M$, אז עם $\varepsilon=2M(b-a)+1$ כל חלוקה מתאימה. גם פונקציית
+          דיריכלה. הכמת על אפסילון חייב להיות "לכל".
+        misconception: MC-c1-criterion-quantifiers
+      - text: 'לכל $\varepsilon>0$ ולכל חלוקה $P$ מתקיים $U(f,P)-L(f,P)<\varepsilon$'
+        feedback: >-
+          זה נכשל כבר ל-$f(x)=x$ על $[0,1]$: בחלוקה $\{0,1\}$ ההפרש $1$. התנאי דורש חלוקה **אחת** טובה לכל
+          אפסילון, לא שכל החלוקות טובות.
+        misconception: MC-c1-criterion-quantifiers
+      - text: 'קיימת חלוקה $P$ עם $U(f,P)=L(f,P)$'
+        feedback: >-
+          שוויון בחלוקה אחת קורה רק לפונקציה קבועה (שיעור 1.1). התנאי מסתפק בהפרש קטן כרצוננו.
+
+  - id: Q-1.2-linear-gap
+    type: numeric
+    objectives: [OBJ-1.2-1]
+    level: basic
+    prompt: >-
+      תהי $f(x)=3x$ על $[0,2]$, ו-$P_n$ החלוקה האחידה של $[0,2]$ ל-$n$ קטעים. מהו ה-$n$ הקטן ביותר שעבורו
+      $U(f,P_n)-L(f,P_n)<0.01$?
+    answer: 1201
+    tolerance: 0.0001
+    correctFeedback: >-
+      נכון. $f$ עולה, ולכן בכל קטע $M_k-m_k=f(x_k)-f(x_{k-1})$, ו-$\Delta x_k=\frac2n$. הסכום טלסקופי:
+      $U-L=\frac2n\,(f(2)-f(0))=\frac{12}{n}$, ו-$\frac{12}{n}<0.01$ פירושו $n>1200$.
+    wrongFeedback: >-
+      כתבו $U(f,P_n)-L(f,P_n)=\sum_k (M_k-m_k)\Delta x_k$, השתמשו בכך ש-$f$ עולה, ושימו לב שהסכום טלסקופי.
+    commonWrong:
+      - value: 601
+        feedback: >-
+          לקחתם רוחב $\frac1n$, אבל הקטע $[0,2]$ באורך $2$, ולכן כל קטע באורך $\frac2n$ וההפרש $\frac{12}{n}$, לא
+          $\frac6n$.
+        misconception: MC-c1-riemann-sum-wrong-width
+      - value: 1200
+        feedback: >-
+          עם $n=1200$ ההפרש בדיוק $0.01$, והשאלה מבקשת קטן **ממש** מ-$0.01$.
+
+  - id: Q-1.2-mesh
+    type: numeric
+    objectives: [OBJ-1.2-2]
+    level: basic
+    prompt: >-
+      חשבו את הפרמטר $\lambda(P)$ של החלוקה $P=\{0,\,0.1,\,0.5,\,0.6,\,1\}$ של $[0,1]$.
+    answer: 0.4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. אורכי הקטעים $0.1,\,0.4,\,0.1,\,0.4$, והפרמטר הוא האורך הגדול ביותר, $0.4$.
+    wrongFeedback: >-
+      חשבו את אורכי ארבעת הקטעים וקחו את הגדול ביותר.
+    commonWrong:
+      - value: 0.25
+        feedback: >-
+          $\frac14$ הוא האורך הממוצע, $\frac{b-a}{n}$. הוא שווה לפרמטר רק בחלוקה אחידה. הפרמטר הוא האורך המקסימלי.
+        misconception: MC-c1-mesh-is-average
+      - value: 0.1
+        feedback: >-
+          זה הקטע הקצר ביותר. הפרמטר מודד את הקטע הארוך ביותר: $\lambda(P)\to0$ צריך להבטיח שכל הקטעים מתקצרים.
+        misconception: MC-c1-mesh-is-average
+
+  - id: Q-1.2-sum-between
+    type: twotier
+    objectives: [OBJ-1.2-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f$ חסומה על $[a,b]$ ו-$P$ חלוקה. נכון או לא נכון: לכל בחירה של נקודות $\xi_k\in[x_{k-1},x_k]$ מתקיים
+      $L(f,P)\le S(f,P,\xi)\le U(f,P)$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. זו הסיבה שאינטגרביליות לפי דרבו גוררת התכנסות של סכומי רימן: הם כלואים בין הסכומים.
+      - text: לא נכון; זה נכון רק כשבוחרים את הנקודות בקצוות
+        feedback: >-
+          הנקודה $\xi_k$ יכולה להיות בכל מקום בקטע, ובכל מקום $m_k\le f(\xi_k)\le M_k$.
+        misconception: MC-c1-darboux-endpoint-values
+    reasons:
+      - text: '$m_k\le f(\xi_k)\le M_k$ לכל $k$, כי $\xi_k$ בקטע $[x_{k-1},x_k]$; כופלים ב-$\Delta x_k>0$ וסוכמים'
+        correct: true
+        feedback: >-
+          בדיוק: אינפימום הוא חסם מלרע וסופרמום חסם מלעיל של כל הערכים בקטע.
+      - text: 'סכום רימן הוא הממוצע של $L(f,P)$ ו-$U(f,P)$'
+        feedback: >-
+          לא בהכרח: עם $\xi_k$ בנקודות המקסימום מקבלים בדיוק $U(f,P)$ (כשהמקסימום מתקבל). סכום רימן תלוי בבחירה.
+      - text: 'הסופרמום והאינפימום מתקבלים בקצוות הקטע, וכל נקודה פנימית ביניהם'
+        feedback: >-
+          הם לא בהכרח בקצוות: ל-$x^2$ על $[-1,1]$ המינימום באמצע. והנימוק הנכון לא צריך לדעת איפה הם מתקבלים.
+        misconception: MC-c1-darboux-endpoint-values
+
+  - id: Q-1.2-k-over-n2
+    type: numeric
+    objectives: [OBJ-1.2-3]
+    level: basic
+    prompt: >-
+      חשבו את $\lim_{n\to\infty}\sum_{k=1}^{n}\frac{k}{n^2}$. תשובה מדויקת.
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac12$. $\sum_{k=1}^n\frac{k}{n^2}=\sum_{k=1}^n\frac kn\cdot\frac1n$ הוא סכום רימן של $f(x)=x$ על
+      $[0,1]$ עם הקצוות הימניים. ישירות: $\frac{1}{n^2}\cdot\frac{n(n+1)}{2}=\frac{n+1}{2n}\to\frac12$.
+    wrongFeedback: >-
+      כתבו את המחובר בצורה $f\left(\frac kn\right)\cdot\frac1n$ וזהו את $f$ ואת הקטע.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          כל מחובר אכן שואף ל-$0$, אבל מספר המחוברים $n$ גדל. גבול של סכום הוא סכום הגבולות רק כשמספר המחוברים קבוע.
+        misconception: MC-c1-vanishing-terms-sum
+      - value: 1
+        feedback: >-
+          $\sum_{k=1}^n\frac kn$ (בלי $\frac1n$ נוסף) שואף לאינסוף, ו-$\frac{n(n+1)}{2}\cdot\frac1{n^2}$ שואף ל-$\frac12$, לא ל-$1$.
+          בדקו את הנוסחה לסכום $1+2+\dots+n$.
+
+  - id: Q-1.2-sequence-criterion
+    type: twotier
+    objectives: [OBJ-1.2-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f$ חסומה על $[a,b]$, ו-$P_n$ סדרת חלוקות (לא בהכרח עידונים זו של זו, ולא בהכרח עם פרמטר ששואף לאפס) כך
+      ש-$U(f,P_n)-L(f,P_n)\to0$. נכון או לא נכון: $f$ אינטגרבילית ו-$\int_a^b f=\lim_{n\to\infty}U(f,P_n)$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. זו הדרך המעשית להפעיל את תנאי רימן: מוצאים סדרה אחת של חלוקות שבה הפער נסגר.
+      - text: 'לא נכון; צריך גם שהפרמטר $\lambda(P_n)$ ישאף לאפס'
+        feedback: >-
+          תנאי רימן לא מזכיר את הפרמטר: מספיק שלכל אפסילון יש חלוקה טובה. למשל ל-$f$ קבועה ב-$[0,\frac12]$ וקבועה
+          ב-$(\frac12,1]$ החלוקה $\{0,\frac12-\frac1n,\frac12+\frac1n,1\}$ סוגרת את הפער, והפרמטר שלה לא שואף לאפס.
+    reasons:
+      - text: 'לכל $\varepsilon$ יש $n$ עם $U(f,P_n)-L(f,P_n)<\varepsilon$, ולכן תנאי רימן מתקיים; ו-$L(f,P_n)\le\int_a^b f\le U(f,P_n)$, כך ש-$U(f,P_n)\to\int_a^b f$'
+        correct: true
+        feedback: >-
+          בדיוק: תנאי רימן נותן אינטגרביליות, והאינטגרל כלוא בין הסכומים, שהמרחק ביניהם שואף לאפס.
+      - text: 'סדרת הסכומים העליונים יורדת, ולכן מתכנסת לאינטגרל'
+        feedback: >-
+          הסכומים העליונים יורדים רק לאורך עידונים, ואין כאן הנחה כזו. ההוכחה לא צריכה מונוטוניות: היא צריכה את הכליאה
+          בין $L$ ל-$U$.
+        misconception: MC-c1-sums-different-partitions
+      - text: 'כל סדרה של חלוקות עם פער ששואף לאפס היא סדרה של עידונים'
+        feedback: >-
+          לא: $P_n$ האחידות עם $n$ קטעים אינן עידונים זו של זו ($\frac12\notin P_3$), ובכל זאת הפער של $f(x)=x$
+          עליהן $\frac1n\to0$.
+        misconception: MC-c1-refinement-more-points
+
+  - id: Q-1.2-criterion-proof
+    type: rank
+    objectives: [OBJ-1.2-1]
+    level: mid
+    prompt: >-
+      הוכחה של הכיוון "תנאי רימן גורר אינטגרביליות": $f$ חסומה על $[a,b]$, ולכל $\varepsilon>0$ יש חלוקה $P$
+      עם $U(f,P)-L(f,P)<\varepsilon$. צריך להוכיח ש-$\underline{\int_a^b} f=\overline{\int_a^b} f$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: chain
+        label: 'לכל חלוקה $P$: $L(f,P)\le\underline{\int_a^b} f\le\overline{\int_a^b} f\le U(f,P)$, כי כל סכום תחתון קטן מכל סכום עליון (שיעור 1.1).'
+      - id: eps
+        label: 'יהי $\varepsilon>0$, ותהי $P$ חלוקה עם $U(f,P)-L(f,P)<\varepsilon$.'
+      - id: squeeze
+        label: 'מהשרשרת: $0\le\overline{\int_a^b} f-\underline{\int_a^b} f\le U(f,P)-L(f,P)<\varepsilon$.'
+      - id: zero
+        label: 'מספר אי-שלילי שקטן מכל $\varepsilon>0$ הוא $0$, ולכן האינטגרלים העליון והתחתון שווים: $f$ אינטגרבילית.'
+    order: [chain, eps, squeeze, zero]
+    correctFeedback: >-
+      נכון. שימו לב שהשרשרת נכונה לכל $P$, ורק אחר כך בוחרים את ה-$P$ שמתאים ל-$\varepsilon$. בכיוון השני בוחרים
+      $P_1$ עם $U(f,P_1)$ קרוב לאינטגרל ו-$P_2$ עם $L(f,P_2)$ קרוב אליו, ועוברים לעידון המשותף.
+    wrongFeedback: >-
+      קודם עובדה שנכונה לכל חלוקה, אחר כך אפסילון והחלוקה שלו, ובסוף המסקנה ש"קטן מכל אפסילון" פירושו אפס.
+
+  - id: Q-1.2-refine-mesh
+    type: twotier
+    objectives: [OBJ-1.2-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $P_1\subseteq P_2\subseteq P_3\subseteq\dots$ חלוקות של $[0,1]$, וכל $P_{n+1}$ מכילה ממש יותר נקודות מ-$P_n$.
+      נכון או לא נכון: $\lambda(P_n)\to0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון: עידון לא מגדיל את הפרמטר, אבל לא חייב להקטין אותו.
+      - text: נכון
+        feedback: >-
+          אפשר להוסיף את כל הנקודות החדשות באותו מקום ולהשאיר קטע ארוך אחד בלי שינוי.
+        misconception: MC-c1-refine-mesh-to-zero
+    reasons:
+      - text: '$P_n=\{0,2^{-n},2^{-n+1},\dots,\frac14,\frac12,1\}$: כל אחת עידון של הקודמת, ו-$\lambda(P_n)=\frac12$ לכל $n$'
+        correct: true
+        feedback: >-
+          בדיוק. הנקודות החדשות נכנסות רק ליד $0$, והקטע $[\frac12,1]$ לא מתחלק לעולם.
+      - text: 'בכל שלב נוספת נקודה, ולכן אורך הקטע הארוך ביותר קטן'
+        feedback: >-
+          הנקודה החדשה יכולה להיכנס לקטע קצר, ואז הקטע הארוך לא משתנה. בדוגמה $P_n=\{0,2^{-n},\dots,\frac12,1\}$
+          הפרמטר נשאר $\frac12$.
+        misconception: MC-c1-refine-mesh-to-zero
+      - text: 'הפרמטר הוא $\frac1n$ כשיש $n$ קטעים'
+        feedback: >-
+          זה רק בחלוקה אחידה. הפרמטר הוא האורך של הקטע **הארוך** ביותר.
+        misconception: MC-c1-mesh-is-average
+
+  - id: Q-1.2-which-integral
+    type: mc
+    objectives: [OBJ-1.2-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      לאיזה ביטוי שווה $\lim_{n\to\infty}\sum_{k=1}^{n}\frac{k^2}{n^3}$?
+    choices:
+      - text: '$\int_0^1 x^2\,dx$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{k^2}{n^3}=\left(\frac kn\right)^2\cdot\frac1n$: סכום רימן של $x^2$ על $[0,1]$ בחלוקה האחידה עם
+          הקצוות הימניים, והגבול $\frac13$ (שיעור 1.1).
+      - text: '$\int_0^1 x^3\,dx$'
+        feedback: >-
+          את החזקה של $x$ קובעת החזקה של $\frac kn$, לא החזקה של $n$ במכנה. אחד מה-$n$-ים הוא הרוחב $\frac1n$.
+        misconception: MC-c1-riemann-sum-wrong-width
+      - text: '$\int_0^n x^2\,dx$'
+        feedback: >-
+          הנקודות $\frac kn$ רצות מ-$\frac1n$ עד $1$, ולכן הקטע $[0,1]$. הקטע של אינטגרל לא יכול להיות תלוי ב-$n$ אחרי
+          שעברנו לגבול.
+        misconception: MC-c1-riemann-sum-wrong-width
+      - text: '$0$, כי כל מחובר שואף ל-$0$'
+        feedback: >-
+          מספר המחוברים גדל עם $n$. הסכום $\frac{n(n+1)(2n+1)}{6n^3}\to\frac13\ne0$.
+        misconception: MC-c1-vanishing-terms-sum
+
+  - id: Q-1.2-x2-on-02
+    type: numeric
+    objectives: [OBJ-1.2-3]
+    level: mid
+    prompt: >-
+      חשבו את $\int_0^2 x^2\,dx$ כגבול של סכומי רימן עם החלוקה האחידה ל-$n$ קטעים והקצוות הימניים. תשובה מדויקת.
+    answer: 2.66666666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac83$. $S_n=\sum_{k=1}^n\left(\frac{2k}{n}\right)^2\cdot\frac2n=\frac{8}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}\to\frac{8\cdot2}{6}=\frac83$.
+      ($x^2$ עולה ב-$[0,2]$, ולכן $S_n=U(f,P_n)$, ו-$U-L=\frac2n\cdot4\to0$: הפונקציה אינטגרבילית, והגבול הוא האינטגרל.)
+    wrongFeedback: >-
+      בחלוקה האחידה של $[0,2]$ הנקודות $x_k=\frac{2k}{n}$ והרוחב $\frac2n$. הציבו ב-$\sum f(x_k)\Delta x_k$ והשתמשו
+      בנוסחה $\sum_{k=1}^n k^2=\frac{n(n+1)(2n+1)}{6}$.
+    commonWrong:
+      - value: 1.33333333333333
+        feedback: >-
+          לקחתם רוחב $\frac1n$ במקום $\frac2n$. בקטע באורך $2$ כל קטע של החלוקה האחידה באורך $\frac2n$.
+        misconception: MC-c1-riemann-sum-wrong-width
+      - value: 0.333333333333333
+        feedback: >-
+          זה $\int_0^1 x^2\,dx$. כאן הקטע $[0,2]$: הנקודות $\frac{2k}{n}$ והרוחב $\frac2n$.
+        misconception: MC-c1-riemann-sum-wrong-width
+
+  - id: Q-1.2-sum-2n
+    type: numeric
+    objectives: [OBJ-1.2-3]
+    level: mid
+    prompt: >-
+      חשבו את $\lim_{n\to\infty}\sum_{k=1}^{2n}\frac{k}{n^2}$.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\sum_{k=1}^{2n}\frac kn\cdot\frac1n$ הוא סכום רימן של $x$ על $[0,2]$ ($2n$ קטעים ברוחב $\frac1n$), והגבול
+      $\int_0^2 x\,dx=2$. ישירות: $\frac{2n(2n+1)}{2n^2}\to2$.
+    wrongFeedback: >-
+      הנקודות $\frac kn$ רצות מ-$\frac1n$ עד $\frac{2n}{n}=2$. על איזה קטע זה סכום רימן?
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          זה הגבול של $\sum_{k=1}^{n}\frac{k}{n^2}$. כאן האינדקס רץ עד $2n$, והנקודות $\frac kn$ מגיעות עד $2$: הקטע
+          $[0,2]$.
+        misconception: MC-c1-riemann-sum-wrong-width
+      - value: 0
+        feedback: >-
+          כל מחובר שואף ל-$0$, אבל יש $2n$ מחוברים. סכום של יותר ויותר מחוברים קטנים יכול לשאוף לכל מספר.
+        misconception: MC-c1-vanishing-terms-sum
+
+  - id: Q-1.2-dirichlet-tags
+    type: twotier
+    objectives: [OBJ-1.2-2]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f$ חסומה על $[0,1]$, ו-$S_n=\frac1n\sum_{k=1}^{n}f\left(\frac{k-1}{n}\right)$ (סכומי רימן על החלוקות האחידות עם
+      הקצוות השמאליים) מתכנסת. נכון או לא נכון: $f$ אינטגרבילית ב-$[0,1]$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. בחירה אחת של חלוקות ונקודות לא מספיקה כדי **להוכיח** אינטגרביליות.
+      - text: נכון
+        feedback: >-
+          המשפט דורש שכל סכומי רימן, עם כל בחירה של נקודות, יתקרבו לאותו מספר כש-$\lambda(P)\to0$. כאן נבדקה
+          בחירה אחת.
+        misconception: MC-c1-one-tag-choice-enough
+    reasons:
+      - text: 'לפונקציית דיריכלה הנקודות $\frac{k-1}{n}$ רציונליות, ולכן $S_n=1$ לכל $n$; והיא אינה אינטגרבילית'
+        correct: true
+        feedback: >-
+          בדיוק. עם נקודות אי-רציונליות באותן חלוקות הסכומים $0$: סכומי רימן אינם מתכנסים לגבול אחד.
+      - text: '$S_n$ כלוא בין $L(f,P_n)$ ל-$U(f,P_n)$, ולכן גבולו הוא האינטגרל'
+        feedback: >-
+          הכליאה נכונה, אבל היא עוזרת רק כש-$U(f,P_n)-L(f,P_n)\to0$. בפונקציית דיריכלה ההפרש $1$ תמיד.
+        misconception: MC-c1-one-tag-choice-enough
+      - text: 'הפרמטר של החלוקות האחידות $\frac1n\to0$, וזה מה שהמשפט על סכומי רימן דורש'
+        feedback: >-
+          המשפט דורש $\lambda(P)\to0$ **ו**התכנסות לכל בחירה של נקודות. כשכבר ידוע ש-$f$ אינטגרבילית, בחירה אחת
+          מספיקה כדי לחשב את האינטגרל.
+        misconception: MC-c1-one-tag-choice-enough
+
+  - id: Q-1.2-exp
+    type: numeric
+    objectives: [OBJ-1.2-3, OBJ-1.2-1]
+    level: exam
+    prompt: >-
+      חשבו את $\int_0^1 e^x\,dx$ כגבול של סכומי רימן: החלוקה האחידה ל-$n$ קטעים והקצוות הימניים,
+      $S_n=\frac1n\sum_{k=1}^n e^{k/n}$. (רמז: סכום של טור הנדסי סופי, והגבול $\frac{e^h-1}{h}\to1$.) תשובה מדויקת.
+    answer: 1.71828182845905
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $e-1$. עם $q=e^{1/n}$: $\sum_{k=1}^n q^k=\frac{q(q^n-1)}{q-1}$, ולכן
+      $S_n=(e-1)\,e^{1/n}\cdot\frac{1/n}{e^{1/n}-1}\to(e-1)\cdot1\cdot1$. $e^x$ עולה, ולכן $S_n=U(f,P_n)$ ו-$U-L=\frac{e-1}{n}\to0$:
+      תנאי רימן מתקיים, והגבול הוא האינטגרל.
+    wrongFeedback: >-
+      סכמו את הטור ההנדסי עם המנה $e^{1/n}$, ואז השתמשו בכך ש-$\frac{e^h-1}{h}\to1$ כש-$h\to0$ (הנגזרת של $e^x$ ב-$0$).
+    commonWrong:
+      - value: 2.71828182845905
+        feedback: >-
+          בסכום ההנדסי $q+q^2+\dots+q^n=\frac{q(q^n-1)}{q-1}$ מופיע $q^n-1=e-1$, לא $q^n=e$.
+      - value: 0
+        feedback: >-
+          כל מחובר $\frac{e^{k/n}}{n}$ שואף ל-$0$, אבל יש $n$ מחוברים.
+        misconception: MC-c1-vanishing-terms-sum

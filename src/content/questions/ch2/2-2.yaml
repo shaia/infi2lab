@@ -1,0 +1,471 @@
+# Lesson 2.2 — integration by parts and reduction formulas.
+# Objectives (src/course.ts):
+#   OBJ-2.2-1  prove the integration-by-parts formula and apply it, also when the integral returns
+#   OBJ-2.2-2  derive the reduction formula for powers of sine and compute with it
+#   OBJ-2.2-3  deduce Taylor's formula with integral remainder from integration by parts
+# W_n denotes the integral of sin^n over [0, pi/2] throughout.
+# Keys recomputed in screens/tools/recompute-ch2.py.
+chapter: 2
+questions:
+  - id: Q-2.2-xex
+    type: expr
+    objectives: [OBJ-2.2-1]
+    level: basic
+    prompt: 'חשבו פונקציה קדומה של $x e^x$ (במשתנה x).'
+    answer: 'x*exp(x) - exp(x)'
+    answerTex: '$\int xe^x\,dx=(x-1)e^x+C$'
+    variables: [x]
+    domain: [-2, 2]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $u=x$, $v'=e^x$: $\int xe^x\,dx=xe^x-\int e^x\,dx=(x-1)e^x+C$. בדיקה: $\left((x-1)e^x\right)'=e^x+(x-1)e^x=xe^x$.
+    wrongFeedback: 'בחרו $u=x$ (הנגזרת שלו פשוטה) ו-$v''=e^x$, והפעילו $\int uv''=uv-\int u''v$.'
+    commonWrong:
+      - expr: 'x*exp(x)'
+        feedback: 'שכחתם את $-\int e^x\,dx$ שנשאר אחרי האינטגרציה בחלקים. גזרו: $(xe^x)''=e^x+xe^x$.'
+        misconception: MC-c2-parts-drop-integral
+      - expr: 'x*exp(x) + exp(x)'
+        feedback: 'הנוסחה היא $uv\,{-}\int u''v$, עם מינוס. גזירה של $(x+1)e^x$ נותנת $(x+2)e^x$.'
+        misconception: MC-c2-parts-sign
+    hints: ['$u=x$, $v''=e^x$.']
+
+  - id: Q-2.2-choose-u
+    type: mc
+    objectives: [OBJ-2.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      רוצים לחשב $\int x^2\cos x\,dx$ באינטגרציה בחלקים, $\int uv'=uv-\int u'v$. איזו בחירה מקדמת את החישוב?
+    choices:
+      - text: '$u=x^2$, $v''=\cos x$'
+        correct: true
+        feedback: >-
+          נכון. הגזירה מורידה את החזקה: נשאר $\int 2x\sin x\,dx$, ועוד אינטגרציה בחלקים אחת מסיימת. התוצאה
+          $x^2\sin x+2x\cos x-2\sin x+C$.
+      - text: '$u=\cos x$, $v''=x^2$'
+        feedback: >-
+          הבחירה חוקית אבל מעלה את החזקה: נשאר $\int\frac{x^3}{3}\sin x\,dx$, קשה יותר מההתחלה. הבחירה של $u$
+          קובעת אם החישוב מתקדם.
+        misconception: MC-c2-parts-choice-indifferent
+      - text: '$u=x^2\cos x$, $v''=1$'
+        feedback: >-
+          נשאר $\int x\left(2x\cos x-x^2\sin x\right)dx$, מסובך יותר. $v'=1$ עוזר כשהנגזרת של $u$ פשוטה מ-$u$
+          עצמו, כמו ב-$\ln x$ או ב-$\arctan x$.
+        misconception: MC-c2-parts-choice-indifferent
+      - text: 'לא אינטגרציה בחלקים: מציבים $t=x^2$'
+        feedback: >-
+          $dt=2x\,dx$, ובאינטגרל אין $x$ בודד שיתאים, וגם $\cos x=\cos\sqrt t$. הצבה עובדת כשהנגזרת הפנימית
+          מופיעה כגורם.
+        misconception: MC-c2-subst-no-du
+    hints: ['מה נעשה פשוט יותר כשגוזרים אותו?']
+
+  - id: Q-2.2-lnx
+    type: expr
+    objectives: [OBJ-2.2-1]
+    level: basic
+    prompt: 'חשבו פונקציה קדומה של $\ln x$ בקרן $x>0$ (במשתנה x).'
+    answer: 'x*log(x) - x'
+    answerTex: '$\int\ln x\,dx=x\ln x-x+C$'
+    variables: [x]
+    domain: [0.5, 3]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $u=\ln x$, $v'=1$: $\int\ln x\,dx=x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x+C$.
+    wrongFeedback: 'כתבו $\ln x=1\cdot\ln x$ ובחרו $u=\ln x$, $v''=1$.'
+    commonWrong:
+      - expr: 'x*log(x)'
+        feedback: 'שכחתם את $-\int x\cdot\frac1x\,dx=-x$. גזרו: $(x\ln x)''=\ln x+1$.'
+        misconception: MC-c2-parts-drop-integral
+      - expr: 'log(x)^2/2'
+        feedback: >-
+          זו פונקציה קדומה של $\frac{\ln x}{x}$, לא של $\ln x$: כלל החזקה דורש את הנגזרת הפנימית $\frac1x$
+          כגורם.
+        misconception: MC-c2-power-rule-on-composite
+    hints: ['$u=\ln x$, $v''=1$.']
+
+  - id: Q-2.2-w4
+    type: numeric
+    objectives: [OBJ-2.2-2]
+    level: basic
+    prompt: >-
+      לפי נוסחת הנסיגה $W_n=\frac{n-1}{n}W_{n-2}$, כאשר $W_n=\int_0^{\pi/2}\sin^nx\,dx$, חשבו את $W_4$. תשובה
+      מדויקת (למשל 3pi/16).
+    answer: 0.589048622548
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $W_4=\frac34\cdot\frac12\cdot W_0=\frac34\cdot\frac12\cdot\frac{\pi}{2}=\frac{3\pi}{16}$.
+    wrongFeedback: >-
+      הפעילו את הנוסחה פעמיים: $W_4=\frac34W_2$, $W_2=\frac12W_0$, ו-$W_0=\int_0^{\pi/2}1\,dx=\frac{\pi}{2}$.
+    commonWrong:
+      - value: 4.188790204786
+        feedback: >-
+          $\frac{4\pi}{3}=\frac43\cdot\frac21\cdot\frac\pi2$: הפכתם את המקדם. הנוסחה היא $\frac{n-1}{n}$, ולכן
+          $W_n<W_{n-2}$, כמו שצריך כש-$0\le\sin x\le1$.
+        misconception: MC-c2-reduction-factor-flipped
+      - value: 0.2
+        feedback: >-
+          $\frac15=\left[\frac{\sin^5x}{5}\right]_0^{\pi/2}$: כלל החזקה לא חל על $\sin^4x$, כי חסר הגורם
+          $\cos x$ (הנגזרת הפנימית).
+        misconception: MC-c2-power-rule-on-composite
+    hints: ['$W_0=\frac\pi2$.']
+
+  - id: Q-2.2-remainder-form
+    type: mc
+    objectives: [OBJ-2.2-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f^{(n+1)}$ רציפה בקטע שבין $a$ ל-$x$, ו-$T_n$ פולינום טיילור מסדר $n$ של $f$ סביב $a$. מהי השארית
+      $f(x)-T_n(x)$ בצורה האינטגרלית?
+    choices:
+      - text: '$\frac{1}{n!}\int_a^x f^{(n+1)}(t)\,(x-t)^n\,dt$'
+        correct: true
+        feedback: >-
+          נכון. ב-$n=0$ זו ניוטון-לייבניץ: $f(x)-f(a)=\int_a^xf'(t)\,dt$. כל אינטגרציה בחלקים נוספת מוציאה איבר
+          של פולינום טיילור ומעלה את החזקה של $(x-t)$ באחד.
+      - text: '$\frac{1}{(n+1)!}\int_a^x f^{(n+1)}(t)\,(x-t)^{n+1}\,dt$'
+        feedback: >-
+          ב-$n=0$ היה יוצא $\int_a^xf'(t)(x-t)\,dt$, ולא $f(x)-f(a)$. המעריך של $(x-t)$ הוא $n$ והעצרת $n!$;
+          $(n+1)!$ מופיעה בצורת לגרנז', אחרי שמחשבים $\int_a^x(x-t)^n\,dt$.
+        misconception: MC-c2-integral-remainder-form
+      - text: '$\frac{1}{n!}\int_a^x f^{(n+1)}(t)\,(t-a)^n\,dt$'
+        feedback: >-
+          הגורם הוא $(x-t)^n$, שמתאפס בקצה $t=x$. הוא בא מ-$v=-\frac{(x-t)^{n}}{n!}$ באינטגרציה בחלקים, שנגזרתה
+          לפי $t$ היא $\frac{(x-t)^{n-1}}{(n-1)!}$.
+        misconception: MC-c2-integral-remainder-form
+      - text: '$\frac{1}{n!}\int_a^x f^{(n)}(t)\,(x-t)^n\,dt$'
+        feedback: >-
+          השארית אחרי פולינום מסדר $n$ תלויה בנגזרת ה-$(n+1)$: ב-$n=0$ היא $\int_a^xf'$, לא $\int_a^xf$.
+        misconception: MC-c2-integral-remainder-form
+
+  - id: Q-2.2-exsin
+    type: expr
+    objectives: [OBJ-2.2-1]
+    level: mid
+    prompt: 'חשבו $\int e^x\sin x\,dx$ (במשתנה x).'
+    answer: 'exp(x)*(sin(x) - cos(x))/2'
+    answerTex: '$\int e^x\sin x\,dx=\frac{e^x(\sin x-\cos x)}{2}+C$'
+    variables: [x]
+    domain: [-2, 2]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. שתי אינטגרציות בחלקים (בשתיהן $v'=e^x$) נותנות $I=e^x\sin x-e^x\cos x-I$, ולכן
+      $2I=e^x(\sin x-\cos x)$.
+    wrongFeedback: >-
+      בצעו אינטגרציה בחלקים פעמיים, בשתיהן עם $v'=e^x$. האינטגרל המקורי יחזור: זו משוואה בו.
+    commonWrong:
+      - expr: 'exp(x)*(sin(x) - cos(x))'
+        feedback: >-
+          הגעתם ל-$I=e^x(\sin x-\cos x)-I$ ולא פתרתם את המשוואה: $2I=e^x(\sin x-\cos x)$. גזירה של התשובה שלכם
+          נותנת $2e^x\sin x$.
+        misconception: MC-c2-recurring-integral
+      - expr: 'exp(x)*(sin(x) + cos(x))/2'
+        feedback: >-
+          זו פונקציה קדומה של $e^x\cos x$. טעות סימן באחת משתי האינטגרציות בחלקים: $\int e^x\cos x=e^x\cos x+\int e^x\sin x$.
+        misconception: MC-c2-parts-sign
+    hints: ['$u=\sin x$, $v''=e^x$, ואחר כך $u=\cos x$, $v''=e^x$.']
+
+  - id: Q-2.2-circular
+    type: twotier
+    objectives: [OBJ-2.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      סטודנטית ביצעה שתי אינטגרציות בחלקים ב-$I(x)=\int_0^xe^t\cos t\,dt$ וקיבלה
+      $I(x)=e^x\cos x+e^x\sin x-1-I(x)$. היא כתבה: "הגעתי לאותו אינטגרל, השיטה נכשלה." האם היא צודקת?
+    choices:
+      - text: לא, החישוב כבר נותן את התשובה
+        correct: true
+        feedback: >-
+          נכון. $I(x)$ הוא מספר לכל $x$, והשוויון הוא משוואה בו: $I(x)=\frac{e^x(\cos x+\sin x)-1}{2}$.
+      - text: כן, צריך לנסות בחירה אחרת של $u$
+        feedback: >-
+          בחירה אחרת הייתה נותנת שוויון דומה. אין כאן מעגל: מה שחוזר הוא אותו מספר $I(x)$, ומעבירים אותו לאגף
+          שמאל.
+        misconception: MC-c2-recurring-integral
+    reasons:
+      - text: '$I(x)$ מופיע בשני האגפים עם מקדמים שונים ($1$ ו-$-1$), ולכן אפשר לבודד אותו'
+        correct: true
+        feedback: >-
+          בדיוק. השיטה נכשלת רק אם המקדמים שווים, כי אז $I$ מתבטל. זה קורה, למשל, אם באינטגרציה השנייה
+          בוחרים הפוך מהראשונה ($v'=\sin t$ אחרי $v'=e^t$): אז מקבלים $I=I$.
+      - text: 'האינטגרל חזר, ולכן אין ל-$e^t\cos t$ פונקציה קדומה אלמנטרית'
+        feedback: >-
+          יש: $\frac{e^x(\cos x+\sin x)}{2}$. גזרו ובדקו. חזרת האינטגרל היא דרך לחשב אותו, לא סימן שהוא לא
+          קיים.
+        misconception: MC-c2-elementary-antiderivative-exists
+      - text: 'אפשר להשמיט את $I(x)$ שבאגף ימין כי הוא "אותו דבר"'
+        feedback: >-
+          השמטה נותנת תשובה כפולה: $e^x(\cos x+\sin x)-1$, שנגזרתה $2e^x\cos x$. מעבירים אגף, לא מוחקים.
+        misconception: MC-c2-recurring-integral
+
+  - id: Q-2.2-parts-proof
+    type: rank
+    objectives: [OBJ-2.2-1]
+    level: mid
+    prompt: >-
+      הוכחה: אם $u,v$ גזירות ברציפות ב-$[a,b]$, אז $\int_a^bu\,v'=\big[uv\big]_a^b-\int_a^bu'\,v$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: product
+        label: 'לפי כלל המכפלה $(uv)''=u''v+uv''$ בכל נקודה של $[a,b]$.'
+      - id: integrable
+        label: '$u''v$ ו-$uv''$ רציפות ב-$[a,b]$, ולכן אינטגרביליות, וגם הסכום שלהן.'
+      - id: nl
+        label: '$uv$ היא פונקציה קדומה של $u''v+uv''$, ולפי ניוטון-לייבניץ $\int_a^b(u''v+uv'')=u(b)v(b)-u(a)v(a)$.'
+      - id: linear
+        label: 'לפי לינאריות האינטגרל $\int_a^bu''v+\int_a^buv''=\big[uv\big]_a^b$.'
+      - id: done
+        label: 'מעבירים אגף: $\int_a^buv''=\big[uv\big]_a^b-\int_a^bu''v$.'
+    order: [product, integrable, nl, linear, done]
+    correctFeedback: >-
+      נכון. האינטגרציה בחלקים היא כלל המכפלה, קרוא מימין לשמאל דרך ניוטון-לייבניץ. הרציפות של $u'$ ו-$v'$
+      נדרשת כדי שכל אחד משני האינטגרלים יהיה קיים בנפרד.
+    wrongFeedback: >-
+      מתחילים מכלל המכפלה לגזירה, מוודאים שהאינטגרלים קיימים, מפעילים ניוטון-לייבניץ, ורק אז מפרקים בלינאריות
+      ומעבירים אגף.
+
+  - id: Q-2.2-arctan
+    type: numeric
+    objectives: [OBJ-2.2-1]
+    level: mid
+    prompt: >-
+      חשבו את $\int_0^1\arctan x\,dx$. תשובה מדויקת (למשל pi/4 - ln(2)/2).
+    answer: 0.438824573117
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac\pi4-\frac{\ln2}{2}$. $u=\arctan x$, $v'=1$:
+      $\big[x\arctan x\big]_0^1-\int_0^1\frac{x}{1+x^2}dx=\frac\pi4-\frac12\ln2$.
+    wrongFeedback: 'בחרו $u=\arctan x$, $v''=1$; את האינטגרל שנשאר פותרים בהצבה $w=1+x^2$.'
+    commonWrong:
+      - value: 0.785398163397
+        feedback: >-
+          $\frac\pi4=\big[x\arctan x\big]_0^1$ בלבד: שכחתם את $-\int_0^1\frac{x}{1+x^2}dx$.
+        misconception: MC-c2-parts-drop-integral
+      - value: 1.131971753677
+        feedback: >-
+          $\frac\pi4+\frac{\ln2}{2}$: סימן הפוך. הנוסחה היא $uv\,{-}\int u'v$.
+        misconception: MC-c2-parts-sign
+    hints: ['$u=\arctan x$, $v''=1$.']
+
+  - id: Q-2.2-sin3
+    type: expr
+    objectives: [OBJ-2.2-2]
+    level: mid
+    prompt: >-
+      נוסחת הנסיגה: $\int\sin^nx\,dx=-\frac{\sin^{n-1}x\cos x}{n}+\frac{n-1}{n}\int\sin^{n-2}x\,dx$. חשבו בעזרתה
+      את $\int\sin^3x\,dx$ (במשתנה x).
+    answer: '-sin(x)^2*cos(x)/3 - 2*cos(x)/3'
+    answerTex: '$\int\sin^3x\,dx=-\frac{\sin^2x\cos x}{3}-\frac{2\cos x}{3}+C=\frac{\cos^3x}{3}-\cos x+C$'
+    variables: [x]
+    domain: [-3, 3]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $n=3$: $-\frac{\sin^2x\cos x}{3}+\frac23\int\sin x\,dx=-\frac{\sin^2x\cos x}{3}-\frac23\cos x+C$. עם
+      $\sin^2x=1-\cos^2x$ זה $\frac{\cos^3x}{3}-\cos x+C$, אותה פונקציה.
+    wrongFeedback: 'הציבו $n=3$ בנוסחה. האינטגרל שנשאר הוא $\int\sin x\,dx=-\cos x$.'
+    commonWrong:
+      - expr: 'sin(x)^4/4'
+        feedback: >-
+          כלל החזקה דורש את הנגזרת הפנימית: $\left(\frac{\sin^4x}{4}\right)'=\sin^3x\cos x$, לא $\sin^3x$.
+        misconception: MC-c2-power-rule-on-composite
+      - expr: '-sin(x)^2*cos(x)/3 - 3*cos(x)/2'
+        feedback: >-
+          המקדם הוא $\frac{n-1}{n}=\frac23$, לא $\frac{n}{n-1}=\frac32$.
+        misconception: MC-c2-reduction-factor-flipped
+    hints: ['$\int\sin x\,dx=-\cos x$.']
+
+  - id: Q-2.2-w-decreasing
+    type: twotier
+    objectives: [OBJ-2.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $W_{n+1}<W_n$ לכל $n\ge0$, כאשר $W_n=\int_0^{\pi/2}\sin^nx\,dx$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. למשל $W_0=\frac\pi2$, $W_1=1$, $W_2=\frac\pi4$, $W_3=\frac23$: יורדת. העובדה הזו היא אחד משני
+          הצעדים בהוכחת נוסחת וואליס.
+      - text: לא נכון
+        feedback: >-
+          $W_0=\frac\pi2\approx1.571$, $W_1=1$, $W_2=\frac\pi4\approx0.785$, $W_3=\frac23$: יורדת, ומההשוואה של
+          האינטגרנדים היא יורדת תמיד.
+        misconception: MC-c2-reduction-chain
+    reasons:
+      - text: 'ב-$\left(0,\frac\pi2\right)$ מתקיים $0<\sin x<1$, ולכן $\sin^{n+1}x<\sin^nx$, והאינטגרל של פונקציה רציפה וחיובית ממש בקטע חיובי ממש'
+        correct: true
+        feedback: >-
+          בדיוק. מונוטוניות האינטגרל נותנת $\le$, והחיוביות של $\sin^nx-\sin^{n+1}x$ הרציפה (ולא אפס זהותית)
+          נותנת $<$.
+      - text: 'מנוסחת הנסיגה: $W_n=\frac{n-1}{n}W_{n-2}$ ו-$\frac{n-1}{n}<1$'
+        feedback: >-
+          הנוסחה משווה את $W_n$ ל-$W_{n-2}$, שני מקומות אחורה, ולא ל-$W_{n-1}$. ממנה לבד לא נובע ש-$W_3<W_2$.
+        misconception: MC-c2-reduction-chain
+      - text: '$W_n=\left[\frac{\sin^{n+1}x}{n+1}\right]_0^{\pi/2}=\frac{1}{n+1}$, וזו סדרה יורדת'
+        feedback: >-
+          $\frac{\sin^{n+1}x}{n+1}$ אינה פונקציה קדומה של $\sin^nx$ (חסר הגורם $\cos x$), ו-$W_2=\frac\pi4\ne\frac13$.
+        misconception: MC-c2-power-rule-on-composite
+
+  - id: Q-2.2-reduction-derive
+    type: rank
+    objectives: [OBJ-2.2-2]
+    level: mid
+    prompt: >-
+      גזירת נוסחת הנסיגה $I_n=-\frac{\sin^{n-1}x\cos x}{n}+\frac{n-1}{n}I_{n-2}$ עבור $I_n=\int\sin^nx\,dx$,
+      $n\ge2$.
+    help: 'סדרו את השלבים לפי הסדר הנכון.'
+    items:
+      - id: split
+        label: 'כותבים $\sin^nx=\sin^{n-1}x\cdot\sin x$ ובוחרים $u=\sin^{n-1}x$, $v''=\sin x$, $v=-\cos x$.'
+      - id: parts
+        label: '$I_n=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\cos^2x\,dx$.'
+      - id: identity
+        label: 'מציבים $\cos^2x=1-\sin^2x$: $I_n=-\sin^{n-1}x\cos x+(n-1)I_{n-2}-(n-1)I_n$.'
+      - id: solve
+        label: 'מעבירים אגף: $nI_n=-\sin^{n-1}x\cos x+(n-1)I_{n-2}$, ומחלקים ב-$n$.'
+    order: [split, parts, identity, solve]
+    correctFeedback: >-
+      נכון. שימו לב לשלב השלישי: $I_n$ חוזר באגף ימין, ופותרים בשבילו, כמו ב-$\int e^x\sin x\,dx$.
+    wrongFeedback: >-
+      קודם מפצלים חזקה אחת ומבצעים אינטגרציה בחלקים, אחר כך הופכים את $\cos^2$ ל-$1-\sin^2$, ובסוף פותרים
+      את המשוואה ב-$I_n$.
+
+  - id: Q-2.2-w5
+    type: numeric
+    objectives: [OBJ-2.2-2]
+    level: mid
+    prompt: >-
+      חשבו את $W_5=\int_0^{\pi/2}\sin^5x\,dx$. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.533333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $W_5=\frac45\cdot\frac23\cdot W_1=\frac{8}{15}$, כי $W_1=\int_0^{\pi/2}\sin x\,dx=1$. לחזקה אי-זוגית
+      התשובה רציונלית, ולזוגית היא כפולה רציונלית של $\pi$.
+    wrongFeedback: >-
+      $W_5=\frac45W_3$, $W_3=\frac23W_1$. הנוסחה יורדת בשני מקומות בכל צעד, ולכן מחזקה אי-זוגית מגיעים ל-$W_1$.
+    commonWrong:
+      - value: 0.837758040957
+        feedback: >-
+          $\frac{4\pi}{15}=\frac45\cdot\frac23\cdot\frac\pi2$: סיימתם ב-$W_0=\frac\pi2$. מחזקה אי-זוגית השרשרת
+          מגיעה ל-$W_1=1$.
+        misconception: MC-c2-reduction-chain
+      - value: 0.166666666667
+        feedback: >-
+          $\frac16=\left[\frac{\sin^6x}{6}\right]_0^{\pi/2}$: כלל החזקה בלי הנגזרת הפנימית $\cos x$.
+        misconception: MC-c2-power-rule-on-composite
+    hints: ['$W_1=1$.']
+
+  - id: Q-2.2-remainder-e
+    type: numeric
+    objectives: [OBJ-2.2-3]
+    level: mid
+    prompt: >-
+      ל-$f(x)=e^x$, $a=0$, $n=1$ ו-$x=1$, חשבו את השארית האינטגרלית $\frac{1}{1!}\int_0^1f''(t)\,(1-t)\,dt$.
+      תשובה מדויקת (למשל e-2).
+    answer: 0.718281828459
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $e-2$. אפשר לחשב ישירות ($u=1-t$, $v'=e^t$: $\big[(1-t)e^t\big]_0^1+\int_0^1e^t\,dt=-1+e-1$), או לשים
+      לב שזו $f(1)-T_1(1)=e-(1+1)$.
+    wrongFeedback: >-
+      $f''(t)=e^t$. חשבו את $\int_0^1e^t(1-t)\,dt$ בחלקים, או השוו ל-$f(1)-T_1(1)$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $1=\int_0^1e^t\,t\,dt$: הגורם הוא $(x-t)=(1-t)$, לא $(t-a)=t$.
+        misconception: MC-c2-integral-remainder-form
+      - value: 0.218281828459
+        feedback: >-
+          $e-\frac52=f(1)-T_2(1)$, השארית אחרי פולינום מסדר $2$. כאן $n=1$: $T_1(1)=2$.
+        misconception: MC-c2-integral-remainder-form
+    hints: ['$T_1(x)=1+x$.']
+
+  - id: Q-2.2-remainder-hypothesis
+    type: twotier
+    objectives: [OBJ-2.2-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $f$ גזירה $n+1$ פעמים בקטע $[a,x]$, אז
+      $f(x)-T_n(x)=\frac{1}{n!}\int_a^xf^{(n+1)}(t)\,(x-t)^n\,dt$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. כבר ב-$n=0$, $a=0$, $x=1$: $f(t)=t^2\sin\frac{1}{t^2}$, $f(0)=0$, גזירה בכל $[0,1]$, אבל
+          $f'(t)=2t\sin\frac{1}{t^2}-\frac2t\cos\frac{1}{t^2}$ אינה חסומה ליד $0$ (בנקודות $t_k=\frac{1}{\sqrt{2\pi k}}$
+          היא $-2\sqrt{2\pi k}$), ולכן אינה אינטגרבילית רימן, ואגף ימין לא מוגדר.
+      - text: נכון
+        feedback: >-
+          צורת לגרנז' אכן צריכה רק גזירות, אבל הצורה האינטגרלית צריכה שהאינטגרל יהיה קיים. ב-$n=0$ עם
+          $f(t)=t^2\sin\frac{1}{t^2}$ הנגזרת קיימת בכל $[0,1]$ ואינה חסומה, ולכן $\int_0^1f'$ אינו מוגדר.
+        misconception: MC-c1-antiderivative-implies-integrable
+    reasons:
+      - text: 'צריך גם ש-$f^{(n+1)}$ תהיה אינטגרבילית (למשל רציפה); נגזרת יכולה להיות לא חסומה בקטע סגור'
+        correct: true
+        feedback: >-
+          בדיוק. ההוכחה היא אינטגרציה בחלקים חוזרת, והיא מניחה ש-$f^{(n+1)}$ אינטגרבילית (בשיעור: רציפה). זו
+          הנחה אמיתית, לא טכנית.
+      - text: 'כל נגזרת אינטגרבילית, כי יש לה פונקציה קדומה'
+        feedback: >-
+          פונקציה קדומה אינה מבטיחה אינטגרביליות רימן: $f'$ של $t^2\sin\frac{1}{t^2}$ היא בעלת פונקציה קדומה
+          ($f$ עצמה) ואינה חסומה. ניוטון-לייבניץ דורש **גם** אינטגרביליות.
+        misconception: MC-c1-antiderivative-implies-integrable
+      - text: 'הצורה האינטגרלית שקולה לצורת לגרנז'', שדורשת רק גזירות'
+        feedback: >-
+          המעבר מהצורה האינטגרלית לצורת לגרנז' (בעזרת משפט הערך הממוצע האינטגרלי) דורש עוד יותר: רציפות של
+          $f^{(n+1)}$. ההפך אינו נכון בלי אינטגרביליות.
+        misconception: MC-c1-antiderivative-implies-integrable
+
+  - id: Q-2.2-exsin-definite
+    type: numeric
+    objectives: [OBJ-2.2-1]
+    level: exam
+    prompt: >-
+      חשבו את $\int_0^{\pi}e^x\sin x\,dx$. תשובה מדויקת (למשל (e^pi+1)/2).
+    answer: 12.070346316389
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{e^\pi+1}{2}$. שתי אינטגרציות בחלקים: $I=\big[e^x\sin x\big]_0^\pi-\big[e^x\cos x\big]_0^\pi-I
+      =0-(-e^\pi-1)-I$, ולכן $2I=e^\pi+1$.
+    wrongFeedback: >-
+      בצעו אינטגרציה בחלקים פעמיים עם $v'=e^x$, הציבו את הגבולות בכל שלב, ופתרו את המשוואה ב-$I$.
+    commonWrong:
+      - value: 24.140692632779
+        feedback: >-
+          $e^\pi+1$ הוא $2I$: האינטגרל המקורי חזר, וצריך עוד לחלק ב-$2$.
+        misconception: MC-c2-recurring-integral
+      - value: 11.070346316389
+        feedback: >-
+          $\frac{e^\pi-1}{2}$: טעות סימן ב-$\cos0=1$ בהצבת הגבול התחתון: $-\big[e^x\cos x\big]_0^\pi=e^\pi+1$. המינוס
+          שלפני הסוגריים מכפיל את שני האיברים.
+        misconception: MC-c2-parts-sign
+    hints: ['$\cos\pi=-1$.']
+
+  - id: Q-2.2-remainder-trick
+    type: numeric
+    objectives: [OBJ-2.2-3]
+    level: exam
+    prompt: >-
+      בלי לבצע אינטגרציה בחלקים, אלא מנוסחת טיילור עם שארית אינטגרלית של $e^x$ סביב $0$, חשבו את
+      $\int_0^1e^t(1-t)^2\,dt$. תשובה מדויקת.
+    answer: 0.436563656918
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $2e-5$. עם $n=2$, $x=1$: $e=1+1+\frac12+\frac{1}{2!}\int_0^1e^t(1-t)^2\,dt$, ולכן
+      $\int_0^1e^t(1-t)^2\,dt=2\left(e-\frac52\right)=2e-5$.
+    wrongFeedback: >-
+      איזה $n$ נותן גורם $(1-t)^2$? כתבו את הנוסחה עם $n=2$ ו-$x=1$ ובודדו את האינטגרל. אל תשכחו את
+      $\frac{1}{n!}$.
+    commonWrong:
+      - value: 0.218281828459
+        feedback: >-
+          $e-\frac52$ הוא $\frac{1}{2!}\int_0^1e^t(1-t)^2\,dt$, השארית עצמה. האינטגרל גדול ממנה פי $2!$.
+        misconception: MC-c2-integral-remainder-form
+      - value: 0.718281828459
+        feedback: >-
+          $e-2$ היא השארית מסדר $1$, עם הגורם $(1-t)$ בחזקה הראשונה. כאן החזקה $2$, כלומר $n=2$.
+        misconception: MC-c2-integral-remainder-form
+    hints: ['$n=2$, $x=1$, $f^{(3)}=e^t$.']

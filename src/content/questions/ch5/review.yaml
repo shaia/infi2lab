@@ -1,0 +1,361 @@
+# Chapter 5 — review questions over the core lessons 5.1–5.3 (5.4 is enrichment), easy to hard.
+# Each names the lesson to go back to. Numbers: screens/tools/recompute-ch5.py.
+chapter: 5
+questions:
+  - id: Q-5-review-01
+    type: numeric
+    objectives: [OBJ-5.1-2]
+    level: basic
+    prompt: >-
+      $f_n(x)=\frac{\sin nx}{2^n}$. חשבו את $\sum_{n=1}^\infty M_n$, כאשר $M_n=\sup_{x\in\mathbb{R}}|f_n(x)|$.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $M_n=\frac1{2^n}$ (מתקבל ב-$x=\frac{\pi}{2n}$), ו-$\sum_{n\ge1}\frac1{2^n}=1$. לפי מבחן ה-M הטור מתכנס במידה שווה
+      ובהחלט בכל הישר.
+    wrongFeedback: >-
+      $|\sin nx|\le1$ עם שוויון בנקודות מתאימות; סכמו טור הנדסי מ-$n=1$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2=\sum_{n\ge0}\frac{1}{2^n}$. הטור מתחיל ב-$n=1$.
+    hints:
+      - 'חזרו לשיעור 5.1: מבחן ה-M עם $M_n$ הסופרמום.'
+
+  - id: Q-5-review-02
+    type: mc
+    objectives: [OBJ-5.1-3]
+    level: basic
+    qualitative: true
+    prompt: >-
+      איזה מהטורים מתכנס בהחלט בכל נקודה של $(0,1)$, אבל **לא** במידה שווה ב-$(0,1)$?
+    choices:
+      - text: '$\sum_{n=0}^\infty x^n$'
+        correct: true
+        feedback: >-
+          נכון. בכל $x\in(0,1)$ זה טור הנדסי חיובי מתכנס, אבל $\sup_{(0,1)}x^n=1$: האיבר הכללי לא שואף לאפס במידה שווה.
+      - text: '$\sum_{n=1}^\infty\frac{x^n}{n^2}$'
+        feedback: >-
+          $\left|\frac{x^n}{n^2}\right|\le\frac1{n^2}$: מבחן ה-M נותן מידה שווה.
+        misconception: MC-c5-absolute-implies-uniform
+      - text: '$\sum_{n=1}^\infty\frac{(-1)^n}{n+x}$'
+        feedback: >-
+          זה ההפך: מתכנס במידה שווה (אומדן לייבניץ $\frac{1}{N+1}$) ולא בהחלט באף נקודה.
+        misconception: MC-c5-m-test-necessary
+      - text: '$\sum_{n=1}^\infty\frac{\sin nx}{n^2}$'
+        feedback: >-
+          מבחן ה-M עם $\frac1{n^2}$: מידה שווה ובהחלט.
+    hints:
+      - 'חזרו לשיעור 5.1: בהחלט בכל נקודה מול במידה שווה.'
+
+  - id: Q-5-review-03
+    type: twotier
+    objectives: [OBJ-5.3-1, OBJ-4.3-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $S(x)=\sum_{n=1}^\infty\frac{x^2}{(1+x^2)^n}$ שווה ל-$1$ לכל $x\ne0$ ול-$0$ ב-$x=0$. האם הטור מתכנס במידה שווה
+      ב-$[-1,1]$?
+    choices:
+      - text: לא
+        correct: true
+        feedback: >-
+          נכון. כל איבר רציף והסכום אינו רציף ב-$0$; סכום של טור במידה שווה של רציפות היה רציף.
+      - text: כן
+        feedback: >-
+          האיברים אי-שליליים והטור מתכנס בכל נקודה, אבל הסכום קופץ ב-$0$: זה בלתי אפשרי במידה שווה.
+        misconception: MC-c5-absolute-implies-uniform
+    reasons:
+      - text: 'סכום במידה שווה של פונקציות רציפות רציף, ו-$S$ קופצת ב-$0$'
+        correct: true
+        feedback: >-
+          בדיוק: המשפט של שיעור 4.3 על הסכומים החלקיים.
+      - text: 'מבחן ה-M נכשל, ולכן אין מידה שווה'
+        feedback: >-
+          כשל של מבחן ה-M אינו מוכיח דבר. כאן הנימוק הנכון הוא אי-הרציפות.
+        misconception: MC-c5-m-test-necessary
+      - text: 'הסכום אינו רציף, כי לא כל האיברים רציפים'
+        feedback: >-
+          כל האיברים $\frac{x^2}{(1+x^2)^n}$ רציפים. הקפיצה נוצרת רק בגבול.
+        misconception: MC-c4-pointwise-keeps-continuity
+    hints:
+      - 'חזרו לשיעור 5.3 (רציפות הסכום) ולשיעור 4.3.'
+
+  - id: Q-5-review-04
+    type: numeric
+    objectives: [OBJ-5.3-3]
+    level: mid
+    prompt: >-
+      חשבו את $\sum_{n=1}^\infty\frac{n^2}{2^n}$. רמז: הפעילו $x\frac{d}{dx}$ פעמיים על $\sum x^n$.
+    answer: 6
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\sum nx^n=\frac{x}{(1-x)^2}$, ופעם נוספת: $\sum n^2x^n=x\frac{d}{dx}\frac{x}{(1-x)^2}=\frac{x(1+x)}{(1-x)^3}$. ב-$x=\frac12$:
+      $\frac{3/4}{1/8}=6$. כל גזירה מוצדקת במבחן ה-M בקטע $[-a,a]$ עם $a<1$.
+    wrongFeedback: >-
+      גזרו את $\frac{x}{(1-x)^2}=\sum nx^n$, כפלו ב-$x$, והציבו $x=\frac12$.
+    commonWrong:
+      - value: 12
+        feedback: >-
+          $\frac{1+x}{(1-x)^3}$ הוא $\sum n^2x^{n-1}$. כפלו ב-$x=\frac12$.
+        misconception: MC-c5-index-shift
+      - value: 2
+        feedback: >-
+          $2=\sum\frac{n}{2^n}$, עם $n$ ולא $n^2$.
+    hints:
+      - 'חזרו לשיעור 5.3: גזירה איבר-איבר של הטור ההנדסי.'
+
+  - id: Q-5-review-05
+    type: expr
+    objectives: [OBJ-5.3-2]
+    level: mid
+    prompt: >-
+      מצאו את $\sum_{n=1}^\infty\frac{x^n}{n}$ עבור $|x|<1$ (במשתנה x; כתבו ln כ-log), בעזרת אינטגרציה איבר-איבר של
+      $\sum_{n=1}^\infty t^{n-1}$ על הקטע שבין $0$ ל-$x$.
+    answer: '-log(1-x)'
+    answerTex: '$\sum_{n=1}^\infty\frac{x^n}{n}=\int_0^x\frac{dt}{1-t}=-\ln(1-x)$'
+    variables: [x]
+    domain: [-0.6, 0.6]
+    correctFeedback: >-
+      נכון. על הקטע שבין $0$ ל-$x$ (שמוכל ב-$[-|x|,|x|]$) $\sum t^{n-1}$ מתכנס במידה שווה (מבחן ה-M), ולכן מותר לבצע
+      אינטגרציה איבר-איבר.
+    wrongFeedback: >-
+      $\int_0^xt^{n-1}dt=\frac{x^n}{n}$, ו-$\int_0^x\frac{dt}{1-t}=-\ln(1-x)$.
+    commonWrong:
+      - expr: 'log(1-x)'
+        feedback: >-
+          הפונקציה הקדומה של $\frac{1}{1-t}$ היא $-\ln(1-t)$: גזירה של $\ln(1-t)$ נותנת $-\frac{1}{1-t}$. בדיקה: ב-$x=\frac12$
+          הסכום חיובי.
+      - expr: 'log(1+x)'
+        feedback: >-
+          $\ln(1+x)$ שייך לטור המתחלף $\sum\frac{(-1)^{n+1}x^n}{n}$. כאן כל האיברים עם אותו סימן כמו $x^n$.
+    hints:
+      - 'חזרו לשיעור 5.3: אינטגרציה איבר-איבר.'
+
+  - id: Q-5-review-06
+    type: twotier
+    objectives: [OBJ-5.2-3, OBJ-5.3-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: $S(x)=\sum_{n=1}^\infty\frac{\sin nx}{n}$ רציפה בכל הקטע הפתוח $(0,2\pi)$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. לכל $x_0\in(0,2\pi)$ יש $\delta$ עם $x_0\in(\delta,2\pi-\delta)$, ושם ההתכנסות במידה שווה (דיריכלה), ולכן $S$
+          רציפה ב-$x_0$.
+      - text: לא נכון
+        feedback: >-
+          ההתכנסות אכן אינה במידה שווה בכל $(0,2\pi)$, אבל לרציפות בנקודה מספיקה מידה שווה בסביבה שלה.
+        misconception: MC-c4-continuity-needs-global-uniform
+    reasons:
+      - text: 'רציפות היא מקומית, ובכל $[\delta,2\pi-\delta]$ ההתכנסות במידה שווה'
+        correct: true
+        feedback: >-
+          בדיוק. אין צורך לדעת את הסכום עצמו: רציפות באה מהמידה השווה המקומית.
+      - text: 'ההתכנסות במידה שווה בכל $(0,2\pi)$'
+        feedback: >-
+          לא: ב-$x=\frac{\pi}{4n}$ הבלוק $\sum_{k=n+1}^{2n}\frac{\sin kx}{k}\ge\frac{\sqrt2}{4}$.
+        misconception: MC-c4-uniform-on-pieces
+      - text: 'כל איבר רציף, ולכן הסכום רציף'
+        feedback: >-
+          זה לא נכון באופן כללי ($\sum x^n(1-x)$ ב-$[0,1]$). צריך מידה שווה, לפחות מקומית.
+        misconception: MC-c4-pointwise-keeps-continuity
+    hints:
+      - 'חזרו לשיעור 5.2 (דיריכלה בקטעים) ולשיעור 4.3 (רציפות היא מקומית).'
+
+  - id: Q-5-review-07
+    type: numeric
+    objectives: [OBJ-5.3-2, OBJ-5.1-2]
+    level: mid
+    prompt: >-
+      חשבו את $\int_0^1\left(\sum_{n=1}^\infty\frac{nx^{n-1}}{2^n}\right)dx$.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. ב-$[0,1]$: $\left|\frac{nx^{n-1}}{2^n}\right|\le\frac{n}{2^n}$, וזה סכים (מבחן המנה): מבחן ה-M מתיר אינטגרציה
+      איבר-איבר, ו-$\sum\int_0^1\frac{nx^{n-1}}{2^n}dx=\sum\frac{1}{2^n}=1$.
+    wrongFeedback: >-
+      הצדיקו אינטגרציה איבר-איבר (מבחן ה-M ב-$[0,1]$) ושימו לב ש-$\int_0^1nx^{n-1}dx=1$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $\sum_{n\ge1}\frac{n}{2^n}=2$ הוא סכום החסמים $M_n$, לא האינטגרל. $\int_0^1nx^{n-1}dx=1$, לא $n$.
+    hints:
+      - 'חזרו לשיעור 5.3 (אינטגרציה איבר-איבר) ולשיעור 5.1 (מבחן ה-M).'
+
+  - id: Q-5-review-08
+    type: multi
+    objectives: [OBJ-5.1-2, OBJ-5.1-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      סמנו את כל הטענות הנכונות על מבחן ה-M של ויירשטראס.
+    choices:
+      - text: 'כשהוא חל, הטור מתכנס גם במידה שווה וגם בהחלט'
+        correct: true
+        feedback: >-
+          נכון: אותו חישוב עם $|f_n|$ נותן גם את $\sum|f_n|$ במידה שווה.
+      - text: 'החסמים הכי טובים הם $M_n=\sup_{x\in I}|f_n(x)|$, ואם $\sum$ שלהם מתבדר אין חסמים סכימים אחרים'
+        correct: true
+        feedback: >-
+          נכון: כל חסם חוקי גדול מהסופרמום או שווה לו, ולכן אם $\sum\sup|f_n|=\infty$ גם כל $\sum M_n=\infty$.
+      - text: 'אם $\sum\sup|f_n|=\infty$, הטור אינו מתכנס במידה שווה'
+        feedback: >-
+          $\sum\frac{(-1)^n}{n+x^2}$ מתכנס במידה שווה בישר ו-$\sum\frac1n=\infty$. מבחן ה-M אינו הכרחי.
+        misconception: MC-c5-m-test-necessary
+      - text: 'אם $f_n\ge0$ והטור מתכנס במידה שווה, מבחן ה-M חל'
+        feedback: >-
+          גבעות זרות בגובה $\frac1n$: אי-שליליות, הטור מתכנס במידה שווה, ו-$\sum\sup f_n=\sum\frac1n=\infty$.
+        misconception: MC-c5-m-test-necessary
+      - text: 'מותר לבחור $M_n$ שתלוי ב-$x$, כל עוד הטור שלהם מתכנס בכל נקודה'
+        feedback: >-
+          $M_n$ הם מספרים. עם חסמים שתלויים ב-$x$ מקבלים רק התכנסות נקודתית.
+        misconception: MC-c5-m-depends-on-x
+    hints:
+      - 'חזרו לשיעור 5.1: הניסוח המדויק של מבחן ה-M, ומה הוא לא אומר.'
+
+  - id: Q-5-review-09
+    type: numeric
+    objectives: [OBJ-5.1-1, OBJ-1.2-3]
+    level: mid
+    prompt: >-
+      ב-$[0,1)$: $\sup_x\sum_{k=n+1}^{2n}\frac{x^k}{k}=\sum_{k=n+1}^{2n}\frac{1}{k}$. חשבו את
+      $\lim_{n\to\infty}\sum_{k=n+1}^{2n}\frac1k$ בעזרת סכום רימן. תשובה מדויקת (אפשר לכתוב ln).
+    answer: 0.69314718056
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\sum_{k=n+1}^{2n}\frac1k=\sum_{j=1}^{n}\frac1n\cdot\frac{1}{1+j/n}$, סכום רימן של $\frac{1}{1+t}$ ב-$[0,1]$, ולכן
+      הגבול $\ln2$. הבלוק לא שואף לאפס, ולכן $\sum\frac{x^n}{n}$ אינו מתכנס במידה שווה ב-$[0,1)$.
+    wrongFeedback: >-
+      כתבו $\frac1k=\frac1n\cdot\frac{1}{k/n}$ עם $k=n+j$: זה סכום רימן על חלוקה שווה של $[0,1]$ (או של $[1,2]$).
+    commonWrong:
+      - value: 0
+        feedback: >-
+          כל איבר שואף לאפס, אבל יש $n$ איברים: צורה $\infty\cdot0$. הסכום שואף ל-$\ln 2$.
+        misconception: MC-c4-indeterminate-form
+      - value: 0.5
+        feedback: >-
+          $\frac12$ הוא החסם מלרע $n\cdot\frac{1}{2n}$, לא הגבול.
+    hints:
+      - 'חזרו לשיעור 5.1 (קריטריון קושי לטורים) ולשיעור 1.2 (גבול של סכום בעזרת אינטגרל).'
+
+  - id: Q-5-review-10
+    type: twotier
+    objectives: [OBJ-5.1-1, OBJ-4.2-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f_n$ רציפות ב-$[0,1]$, והטור $\sum f_n$ מתכנס במידה שווה בקטע הפתוח $(0,1)$. נכון או לא נכון: הטור מתכנס במידה שווה
+      בכל $[0,1]$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. הסכומים החלקיים רציפים ב-$[0,1]$, וחסם קושי עליהם ב-$(0,1)$ עובר לקצוות ברציפות.
+      - text: לא נכון
+        feedback: >-
+          $\sum x^n(1-x)$ אינו דוגמה נגדית: גם ב-$(0,1)$ הוא אינו מתכנס במידה שווה (הזנב $x^{N+1}$, הסופרמום $1$).
+        misconception: MC-c4-uniform-on-pieces
+    reasons:
+      - text: '$|S_m(0)-S_n(0)|=\lim_{x\to0^+}|S_m(x)-S_n(x)|\le\sup_{(0,1)}|S_m-S_n|$, וכך ב-$1$; לכן קריטריון קושי מתקיים ב-$[0,1]$'
+        correct: true
+        feedback: >-
+          בדיוק: אותו טיעון כמו בשיעור 4.2, מוחל על הסכומים החלקיים.
+      - text: 'בקבוצה הסופית $\{0,1\}$ כל התכנסות היא במידה שווה'
+        feedback: >-
+          צריך קודם לדעת שהטור **מתכנס** ב-$0$ וב-$1$, וזה נובע רק מהרציפות. בלי רציפות: $f_n(0)=1$ ו-$f_n(x)=0$ ל-$x\ne0$,
+          לכל $n$. הטור מתכנס במידה שווה ב-$(0,1)$ (כל האיברים שם $0$) ומתבדר ב-$0$.
+      - text: 'הסכום רציף ב-$(0,1)$, ולכן במידה שווה'
+        feedback: >-
+          סכום רציף אינו מבטיח מידה שווה.
+        misconception: MC-c5-sum-continuous-means-uniform
+    hints:
+      - 'חזרו לשיעור 5.1 (טור כסדרת סכומים חלקיים) ולשיעור 4.2 (קריטריון קושי).'
+
+  - id: Q-5-review-11
+    type: numeric
+    objectives: [OBJ-5.3-2]
+    level: exam
+    prompt: >-
+      $f(x)=\sum_{n=1}^\infty\frac{e^{-nx}}{n}$ עבור $x>0$. חשבו את $f'(\ln 2)$.
+    answer: -1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. בכל $[a,\infty)$ עם $a>0$ טור הנגזרות $-\sum e^{-nx}$ מתכנס במידה שווה (מבחן ה-M עם $e^{-na}$), והטור עצמו מתכנס,
+      ולכן $f'(x)=-\sum e^{-nx}=-\frac{1}{e^x-1}$. ב-$x=\ln2$: $-1$.
+    wrongFeedback: >-
+      גזרו איבר-איבר (הצדיקו בקרן $[a,\infty)$), סכמו את הטור ההנדסי $\sum e^{-nx}$, והציבו $x=\ln2$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          הנגזרת של $\frac{e^{-nx}}{n}$ היא $-e^{-nx}$: סימן מינוס.
+      - value: -2
+        feedback: >-
+          $\sum_{n\ge1}e^{-nx}=\frac{e^{-x}}{1-e^{-x}}=\frac{1}{e^x-1}$, ולא $\frac{1}{1-e^{-x}}$ (זה הסכום מ-$n=0$).
+        misconception: MC-c5-index-shift
+    hints:
+      - 'חזרו לשיעור 5.3: גזירה איבר-איבר וההצדקה שלה בקרן $[a,\infty)$.'
+
+  - id: Q-5-review-12
+    type: twotier
+    objectives: [OBJ-5.3-2, OBJ-4.4-2]
+    level: exam
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם $f_n$ גזירות ב-$[-1,1]$ ו-$\sum f_n$ מתכנס שם במידה שווה לפונקציה **גזירה** $S$, אז $\sum f_n'$
+      מתכנס ל-$S'$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $f_1(x)=\sin x$ ו-$f_n(x)=\frac{\sin nx}{n}-\frac{\sin(n-1)x}{n-1}$ ל-$n\ge2$: הסכומים החלקיים $S_N=\frac{\sin Nx}{N}\to0$ במידה
+          שווה, $S=0$ גזירה, ו-$\sum_{n\le N}f_n'(0)=S_N'(0)=1$ לכל $N$.
+      - text: נכון
+        feedback: >-
+          גזירות של הסכום לא מבטיחה שטור הנגזרות מתכנס אליה. בדוגמה הטלסקופית $S_N=\frac{\sin Nx}{N}$ הנגזרות ב-$0$ הן $1$.
+        misconception: MC-c4-uniform-allows-derivative
+    reasons:
+      - text: 'גזירה איבר-איבר דורשת מידה שווה של $\sum f_n''$; ב-$S_N=\frac{\sin Nx}{N}$ הנגזרות $\cos Nx$ לא מתכנסות ל-$0$ ב-$x=0$'
+        correct: true
+        feedback: >-
+          בדיוק. כל דוגמה לסדרת פונקציות היא גם דוגמה לטור (טור טלסקופי של ההפרשים).
+      - text: 'הסכום $S$ גזיר, ולכן $S''=\sum f_n''$'
+        feedback: >-
+          זה מניח את מה שצריך להוכיח. גזירות של הגבול לא קושרת אותו לגבול הנגזרות.
+        misconception: MC-c4-limit-derivative-swap
+      - text: 'התכנסות במידה שווה של $\sum f_n$ מספיקה לגזירה איבר-איבר'
+        feedback: >-
+          לא מספיקה: הדוגמה הטלסקופית מראה זאת.
+        misconception: MC-c4-uniform-allows-derivative
+    hints:
+      - 'חזרו לשיעור 5.3 (גזירה איבר-איבר של טור) ולשיעור 4.4.'
+
+  - id: Q-5-review-13
+    type: mc
+    objectives: [OBJ-5.2-3, OBJ-5.3-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      ידוע ש-$\sum_{n=1}^\infty\frac{\sin nx}{n}=\frac{\pi-x}{2}$ לכל $x\in(0,2\pi)$. מהי הדרך הקצרה להוכיח שהטור אינו מתכנס
+      במידה שווה ב-$[0,\pi]$?
+    choices:
+      - text: 'הסכום הוא $0$ ב-$x=0$ ושואף ל-$\frac\pi2$ כש-$x\to0^+$: סכום לא רציף של פונקציות רציפות'
+        correct: true
+        feedback: >-
+          נכון. אילו ההתכנסות הייתה במידה שווה ב-$[0,\pi]$, הסכום היה רציף ב-$0$.
+      - text: 'האיבר הכללי אינו שואף לאפס במידה שווה'
+        feedback: >-
+          $\sup\left|\frac{\sin nx}{n}\right|\le\frac1n\to0$: הוא כן שואף לאפס במידה שווה. התנאי ההכרחי מתקיים, והוא לא מספיק.
+        misconception: MC-c5-terms-uniform-zero-enough
+      - text: 'הטור אינו מתכנס בהחלט, ולכן אינו מתכנס במידה שווה'
+        feedback: >-
+          ב-$\left[\frac\pi3,\frac{5\pi}3\right]$ הוא מתכנס במידה שווה ולא בהחלט. אין קשר בין שתי התכונות.
+        misconception: MC-c5-uniform-needs-absolute
+      - text: 'מבחן ה-M נכשל ($\sum\frac1n=\infty$)'
+        feedback: >-
+          כשל של מבחן ה-M אינו מוכיח דבר: בקטעים $[\delta,2\pi-\delta]$ הוא נכשל באותו אופן, וההתכנסות שם במידה שווה.
+        misconception: MC-c5-m-test-necessary
+    hints:
+      - 'חזרו לשיעור 5.3 (רציפות הסכום) ולשיעור 5.2.'

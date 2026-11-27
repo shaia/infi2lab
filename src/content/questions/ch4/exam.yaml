@@ -1,0 +1,341 @@
+# Chapter 4 — exam questions in the style of an 80132 final (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Numbers recomputed by screens/tools/recompute-ch4.py.
+chapter: 4
+questions:
+  - id: Q-4-exam-1
+    type: exam
+    title: גבעה שנודדת אל אפס
+    prompt: >-
+      לכל $n\in\mathbb{N}$ נגדיר בקרן $[0,\infty)$ את הפונקציה $f_n(x)=nxe^{-nx}$.
+    parts:
+      - label: א
+        points: 5
+        type: numeric
+        objectives: [OBJ-4.2-1]
+        prompt: >-
+          חשבו את $\sup_{x\ge0}f_n(x)$ (התשובה אינה תלויה ב-$n$). תשובה מדויקת (אפשר לכתוב e).
+        answer: 0.367879441171
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. $f_n'(x)=ne^{-nx}(1-nx)$: $f_n$ עולה ב-$\left[0,\frac1n\right]$ ויורדת ב-$\left[\frac1n,\infty\right)$, והמקסימום
+          $f_n\left(\frac1n\right)=e^{-1}$.
+        wrongFeedback: >-
+          גזרו לפי $x$, מצאו את נקודת המקסימום והציבו אותה.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              בכל נקודה קבועה $f_n(x)\to0$, אבל הסופרמום מחושב ב-$n$ קבוע, בנקודה $\frac1n$, ושם הערך $e^{-1}$ לכל $n$.
+            misconception: MC-c4-pointwise-is-uniform
+          - value: 1
+            feedback: >-
+              $1=\frac1n\cdot n$ הוא רק הגורם $nx$ בנקודת המקסימום; שכחתם את $e^{-nx}=e^{-1}$.
+
+      - label: ב
+        points: 12
+        type: open
+        objectives: [OBJ-4.1-1, OBJ-4.2-1, OBJ-4.2-2]
+        prompt: >-
+          הוכיחו ש-$f_n\to0$ נקודתית בקרן $[0,\infty)$, שלכל $a>0$ ההתכנסות במידה שווה בקרן $[a,\infty)$, ושההתכנסות
+          אינה במידה שווה בקרן $(0,\infty)$.
+        solution:
+          - kind: given
+            text: '$f_n(x)=nxe^{-nx}$ לכל $x\ge0$.'
+          - kind: goal
+            text: '(1) $f_n(x)\to0$ לכל $x\ge0$; (2) לכל $a>0$: $\sup_{x\ge a}f_n(x)\to0$; (3) $\sup_{x>0}f_n(x)\not\to0$.'
+          - kind: idea
+            text: >-
+              הגבעה של $f_n$ נמצאת ב-$x=\frac1n$ ובגובה קבוע $e^{-1}$. מכל קרן $[a,\infty)$ היא יוצאת כש-$\frac1n<a$, ואז הסופרמום
+              שם הוא הערך בקצה $a$; בקרן $(0,\infty)$ היא נשארת תמיד.
+          - kind: step
+            text: >-
+              (1) ב-$x=0$: $f_n(0)=0$ לכל $n$. ל-$x>0$: $e^{nx}\ge\frac{(nx)^2}{2}$ (טיילור עם שארית לגרנז' מאינפי 1: $e^t\ge1+t+\frac{t^2}{2}$ ל-$t\ge0$, עם
+              $t=nx>0$), ולכן $0<f_n(x)=\frac{nx}{e^{nx}}\le\frac{2}{nx}\to0$.
+          - kind: computation
+            text: >-
+              $f_n'(x)=ne^{-nx}(1-nx)$, ולכן $f_n$ עולה ב-$\left[0,\frac1n\right]$ ויורדת ב-$\left[\frac1n,\infty\right)$.
+          - kind: step
+            text: >-
+              (2) יהי $a>0$. לכל $n>\frac1a$ מתקיים $\frac1n<a$, ולכן $f_n$ יורדת ב-$[a,\infty)$ ו-$\sup_{x\ge a}f_n(x)=f_n(a)$.
+              לפי (1) $f_n(a)\le\frac{2}{na}\to0$. לכן $f_n\to0$ במידה שווה ב-$[a,\infty)$.
+          - kind: step
+            text: >-
+              (3) הנקודות $x_n=\frac1n$ שייכות ל-$(0,\infty)$, ו-$f_n(x_n)=e^{-1}$ לכל $n$. לכן
+              $\sup_{x>0}f_n(x)\ge e^{-1}$ לכל $n$, והסופרמום אינו שואף ל-$0$.
+          - kind: result
+            text: >-
+              $f_n\to0$ נקודתית ב-$[0,\infty)$ ובמידה שווה בכל $[a,\infty)$ עם $a>0$, אבל לא במידה שווה ב-$(0,\infty)$ (ולכן גם
+              לא ב-$[0,\infty)$).
+        rubric:
+          - text: מוכיחים התכנסות נקודתית, כולל הנקודה 0 לחוד, עם חסם מפורש ולא רק "אקספוננט מנצח"
+            weight: 2
+          - text: מוצאים בגזירה את תחומי העלייה והירידה של f_n
+            weight: 2
+          - text: מסבירים שמ-n גדול מאחד חלקי a הסופרמום בקרן מ-a הוא הערך בקצה, ומראים שהוא שואף לאפס
+            weight: 3
+          - text: בוחרים סדרת נקודות שזזה עם n (כמו אחד חלקי n) שבה הערך אינו שואף לאפס, ומסיקים שאין התכנסות במידה שווה
+            weight: 3
+
+      - label: ג
+        points: 8
+        type: twotier
+        objectives: [OBJ-4.4-3, OBJ-4.4-1]
+        prompt: >-
+          נכון או לא נכון: $\lim_{n\to\infty}\int_0^1f_n(x)\,dx=\int_0^1\lim_{n\to\infty}f_n(x)\,dx$.
+        choices:
+          - text: נכון
+            correct: true
+            feedback: >-
+              נכון. באינטגרציה בחלקים $\int_0^1nxe^{-nx}dx=\frac{1-(n+1)e^{-n}}{n}\to0$, וזה האינטגרל של הגבול.
+          - text: לא נכון
+            feedback: >-
+              ההתכנסות ב-$[0,1]$ אינה במידה שווה ($x_n=\frac1n\in[0,1]$), אבל זה לא אומר שההחלפה נכשלת: משפט ההחלפה נותן
+              תנאי מספיק בלבד. החישוב הישיר נותן $0=0$.
+            misconception: MC-c4-interchange-converse
+        reasons:
+          - text: 'חישוב ישיר: $\int_0^1f_n=\frac{1-(n+1)e^{-n}}{n}\to0$, אף שההתכנסות ב-$[0,1]$ אינה במידה שווה'
+            correct: true
+            feedback: >-
+              בדיוק. הגבעה בגובה קבוע $e^{-1}$ נעשית צרה (רוחבה בסדר גודל $\frac1n$), ולכן השטח שלה נעלם.
+          - text: 'ההתכנסות ב-$[0,1]$ במידה שווה, ולכן מותר להחליף'
+            feedback: >-
+              ההתכנסות ב-$[0,1]$ **אינה** במידה שווה: $f_n\left(\frac1n\right)=e^{-1}$. התשובה נכונה מסיבה אחרת.
+            misconception: MC-c4-pointwise-is-uniform
+          - text: 'לפי סעיף ב ההתכנסות במידה שווה בכל $[a,1]$, ולכן גם ב-$[0,1]$'
+            feedback: >-
+              מידה שווה בכל $[a,1]$ לא עוברת ל-$[0,1]$: הגבעה נמצאת ליד $0$.
+            misconception: MC-c4-uniform-on-pieces
+
+  - id: Q-4-exam-2
+    type: exam
+    title: משפט דיני והלוגריתם
+    prompt: >-
+      לכל $n\in\mathbb{N}$ ולכל $x>0$ נגדיר $f_n(x)=n\left(x^{1/n}-1\right)$.
+    parts:
+      - label: א
+        points: 12
+        type: open
+        objectives: [OBJ-4.1-1, OBJ-4.3-2]
+        prompt: >-
+          הוכיחו ש-$f_n(x)\to\ln x$ לכל $x>0$, ושההתכנסות במידה שווה בקטע $[1,2]$.
+        solution:
+          - kind: given
+            text: '$f_n(x)=n\left(x^{1/n}-1\right)$ ל-$x>0$.'
+          - kind: goal
+            text: '$f_n(x)\to\ln x$ לכל $x>0$, ו-$\sup_{x\in[1,2]}|f_n(x)-\ln x|\to0$.'
+          - kind: idea
+            text: >-
+              נכתוב $f_n(x)=\varphi_x\left(\frac1n\right)$ עם $\varphi_x(t)=\frac{e^{tL}-1}{t}$, $L=\ln x$. הגבול ב-$t\to0^+$ הוא
+              נגזרת, ומונוטוניות של $\varphi_x$ ב-$t$ נותנת מונוטוניות ב-$n$. אז משפט דיני מסיים.
+          - kind: step
+            text: >-
+              גבול נקודתי: $x^{1/n}=e^{L/n}$, ולכן $f_n(x)=\varphi_x\left(\frac1n\right)$. מכיוון ש-$\frac{d}{dt}e^{tL}\big|_{t=0}=L$,
+              מתקיים $\varphi_x(t)=\frac{e^{tL}-e^{0}}{t-0}\to L$ כש-$t\to0^+$, ולפי היינה $f_n(x)\to L=\ln x$.
+          - kind: computation
+            text: >-
+              $\varphi_x'(t)=\frac{h(t)}{t^2}$ עם $h(t)=tLe^{tL}-e^{tL}+1$. $h(0)=0$ ו-$h'(t)=tL^2e^{tL}\ge0$ ל-$t\ge0$, ולכן
+              $h(t)\ge0$ ל-$t\ge0$, ו-$\varphi_x$ לא יורדת ב-$(0,\infty)$.
+          - kind: step
+            text: >-
+              $\frac1{n+1}<\frac1n$, ולכן $f_{n+1}(x)=\varphi_x\left(\frac1{n+1}\right)\le\varphi_x\left(\frac1n\right)=f_n(x)$:
+              לכל $x>0$ הסדרה $f_n(x)$ יורדת.
+          - kind: theorem
+            text: >-
+              בקטע הסגור והחסום $[1,2]$: כל $f_n$ רציפה (הרכבה של $e^t$ ו-$\ln x$), הגבול $\ln x$ רציף, וההתכנסות מונוטונית
+              יורדת. לפי משפט דיני ההתכנסות במידה שווה ב-$[1,2]$.
+          - kind: result
+            text: '$f_n(x)\to\ln x$ לכל $x>0$, ובמידה שווה בקטע $[1,2]$.'
+        rubric:
+          - text: מחשבים את הגבול הנקודתי נכון, בלי לטעון ש"הסוגריים שואפים לאפס ולכן הכול לאפס"
+            weight: 2
+          - text: מוכיחים מונוטוניות ב-n בכל נקודה, עם נימוק (גזירה של פונקציית העזר או קמירות), לא רק בבדיקה מספרית
+            weight: 4
+          - text: בודקים במפורש את כל ארבע ההנחות של משפט דיני (קטע סגור וחסום, f_n רציפות, הגבול רציף, מונוטוניות)
+            weight: 3
+          - text: מסיקים התכנסות במידה שווה בקטע מ-1 עד 2
+            weight: 1
+
+      - label: ב
+        points: 6
+        type: numeric
+        objectives: [OBJ-4.4-1]
+        standalone: false
+        prompt: >-
+          חשבו את $\lim_{n\to\infty}\int_1^2f_n(x)\,dx$. תשובה מדויקת (אפשר לכתוב ln).
+        answer: 0.386294361120
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. לפי סעיף א ההתכנסות במידה שווה בקטע סגור, ולכן מותר להחליף:
+          $\int_1^2\ln x\,dx=\left[x\ln x-x\right]_1^2=2\ln2-1$.
+        wrongFeedback: >-
+          החליפו גבול ואינטגרל (סעיף א) וחשבו את $\int_1^2\ln x\,dx$ באינטגרציה בחלקים.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              $f_n$ לא שואפות ל-$0$: $n\left(x^{1/n}-1\right)$ היא צורה $\infty\cdot0$, והגבול $\ln x$.
+            misconception: MC-c4-indeterminate-form
+          - value: 0.693147180560
+            feedback: >-
+              $\ln 2$ הוא ערך הגבול בנקודה $2$, לא האינטגרל. $\int_1^2\ln x\,dx=2\ln2-1$.
+          - value: 1.38629436112
+            feedback: >-
+              $2\ln 2=[x\ln x]_1^2$ בלבד: הפונקציה הקדומה של $\ln x$ היא $x\ln x-x$.
+
+      - label: ג
+        points: 7
+        type: twotier
+        objectives: [OBJ-4.2-1, OBJ-4.3-3]
+        prompt: >-
+          האם $f_n\to\ln x$ במידה שווה בקטע $(0,1]$?
+        choices:
+          - text: לא
+            correct: true
+            feedback: >-
+              נכון. לכל $n$: $f_n(x)\to-n$ כש-$x\to0^+$, ואילו $\ln x\to-\infty$; לכן
+              $\sup_{x\in(0,1]}|f_n(x)-\ln x|=\infty$ לכל $n$.
+          - text: כן
+            feedback: >-
+              ההפרש $|f_n(x)-\ln x|$ אינו חסום ליד $0$ לאף $n$: $f_n$ חסומה (בין $-n$ ל-$0$) ו-$\ln x$ לא.
+            misconception: MC-c4-dini-any-interval
+        reasons:
+          - text: 'כל $f_n$ חסומה ב-$(0,1]$ ($-n\le f_n\le0$), ו-$\ln x$ אינה חסומה שם; גבול במידה שווה של פונקציות חסומות הוא חסום'
+            correct: true
+            feedback: >-
+              בדיוק: אם $\sup|f_N-f|\le1$ אז $|f|\le|f_N|+1$, ולכן $f$ חסומה. $\ln x$ אינה חסומה ב-$(0,1]$.
+          - text: 'לפי משפט דיני, כמו בסעיף א, ההתכנסות במידה שווה'
+            feedback: >-
+              דיני דורש קטע סגור וחסום, ו-$(0,1]$ אינו סגור. וכאן אי אפשר אפילו להרחיב את הגבול ל-$0$: $\ln x\to-\infty$.
+            misconception: MC-c4-dini-any-interval
+          - text: 'ההתכנסות במידה שווה בכל $[a,1]$ עם $a>0$, ולכן גם ב-$(0,1]$'
+            feedback: >-
+              ההתכנסות אכן במידה שווה בכל $[a,1]$ (דיני), אבל זה לא עובר לאיחוד של כל הקטעים.
+            misconception: MC-c4-uniform-on-pieces
+
+  - id: Q-4-exam-3
+    type: exam
+    title: כשההחלפה מצליחה בלי ההנחות
+    prompt: >-
+      לכל $n\in\mathbb{N}$ נגדיר בקטע $[-1,1]$ את הפונקציה $f_n(x)=\frac{\ln\left(1+n^2x^2\right)}{n}$.
+    parts:
+      - label: א
+        points: 5
+        type: expr
+        objectives: [OBJ-4.2-1]
+        prompt: >-
+          מצאו את $\sup_{x\in[-1,1]}|f_n(x)|$ כביטוי ב-$n$ (במשתנה n; כתבו ln כ-log).
+        answer: 'log(1+n^2)/n'
+        answerTex: '$\sup_{[-1,1]}|f_n|=f_n(1)=\frac{\ln(1+n^2)}{n}$'
+        variables: [n]
+        domain: [1, 30]
+        correctFeedback: >-
+          נכון. $f_n\ge0$, זוגית ועולה ב-$[0,1]$ (הרכבה של פונקציות עולות), ולכן המקסימום בקצה $x=\pm1$.
+        wrongFeedback: >-
+          בדקו איפה $f_n$ עולה: $\ln(1+n^2x^2)$ עולה ב-$|x|$.
+        commonWrong:
+          - expr: 'log(2)/n'
+            feedback: >-
+              זה הערך ב-$x=\frac1n$, נקודת המקסימום של **הנגזרת**. $f_n$ עצמה עולה עד הקצה.
+            misconception: MC-c4-sup-at-wrong-point
+          - expr: 'log(1+n^2)'
+            feedback: >-
+              שכחתם לחלק ב-$n$.
+
+      - label: ב
+        points: 5
+        type: numeric
+        objectives: [OBJ-4.2-1]
+        prompt: >-
+          חשבו את $\sup_{x\in[-1,1]}|f_n'(x)|$ (התשובה אינה תלויה ב-$n$).
+        answer: 1
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. $f_n'(x)=\frac{2nx}{1+n^2x^2}$; עם $u=nx$ זה $\frac{2u}{1+u^2}$, וערכו המוחלט לכל היותר $1$ (כי
+          $1+u^2\ge2|u|$), בשוויון ב-$u=\pm1$, כלומר $x=\pm\frac1n$.
+        wrongFeedback: >-
+          גזרו את $f_n$ והציבו $u=nx$: מה המקסימום של $\frac{2|u|}{1+u^2}$?
+        commonWrong:
+          - value: 0
+            feedback: >-
+              בכל נקודה קבועה $f_n'(x)\to0$, אבל הסופרמום ב-$n$ קבוע מתקבל ב-$x=\frac1n$ ושווה ל-$1$.
+            misconception: MC-c4-pointwise-is-uniform
+          - value: 2
+            feedback: >-
+              $\frac{2u}{1+u^2}$ ולא $2u$: ב-$u=1$ הערך $\frac{2}{2}=1$.
+
+      - label: ג
+        points: 10
+        type: open
+        objectives: [OBJ-4.4-3, OBJ-4.4-2, OBJ-4.2-2]
+        prompt: >-
+          הוכיחו: (1) $f_n\to0$ במידה שווה ב-$[-1,1]$; (2) $f_n'(x)\to0$ לכל $x\in[-1,1]$, אבל לא במידה שווה; (3) בכל
+          זאת $f'(x)=\lim_{n\to\infty}f_n'(x)$ לכל $x$, כאשר $f=\lim f_n$. הסבירו מה זה אומר על המשפט על גזירה
+          איבר-איבר.
+        solution:
+          - kind: given
+            text: '$f_n(x)=\frac{\ln(1+n^2x^2)}{n}$ ב-$[-1,1]$; $f_n''(x)=\frac{2nx}{1+n^2x^2}$.'
+          - kind: idea
+            text: >-
+              את $f_n$ שולטים דרך הקצה $x=1$; את $f_n'$ בודקים נקודה-נקודה, ואת הכשל של המידה השווה רואים בנקודות $x=\frac1n$
+              שזזות עם $n$.
+          - kind: step
+            text: >-
+              (1) לפי סעיף א, $\sup_{[-1,1]}|f_n|=\frac{\ln(1+n^2)}{n}\le\frac{\ln(2n^2)}{n}=\frac{\ln2}{n}+2\cdot\frac{\ln n}{n}$,
+              ושני המחוברים שואפים ל-$0$ (כי $\frac{\ln n}{n}\to0$). לכן $f_n\to0$ במידה שווה, ו-$f=0$.
+          - kind: step
+            text: >-
+              (2) ב-$x=0$: $f_n'(0)=0$ לכל $n$. ל-$x\ne0$: $|f_n'(x)|=\frac{2n|x|}{1+n^2x^2}\le\frac{2n|x|}{n^2x^2}=\frac{2}{n|x|}\to0$.
+              לכן $f_n'\to0$ נקודתית.
+          - kind: step
+            text: >-
+              הנקודות $x_n=\frac1n\in[-1,1]$ נותנות $f_n'(x_n)=\frac{2}{2}=1$ לכל $n$, ולכן $\sup_{[-1,1]}|f_n'|\ge1$ (ולפי סעיף ב
+              שווה ל-$1$): ההתכנסות של הנגזרות אינה במידה שווה.
+          - kind: step
+            text: >-
+              (3) $f=0$, ולכן $f'(x)=0=\lim f_n'(x)$ לכל $x\in[-1,1]$.
+          - kind: check
+            text: >-
+              המשפט על גזירה איבר-איבר דורש התכנסות במידה שווה של $f_n'$, וההנחה הזאת נכשלת כאן, ובכל זאת המסקנה נכונה. אין
+              כאן סתירה: ההנחה מספיקה ואינה הכרחית.
+          - kind: result
+            text: >-
+              $f_n\to0$ במידה שווה, $f_n'\to0$ נקודתית ולא במידה שווה, ו-$f'=\lim f_n'$ בכל נקודה: התנאי של המשפט על גזירה
+              איבר-איבר מספיק ואינו הכרחי.
+        rubric:
+          - text: מוכיחים ש-f_n שואפות לאפס במידה שווה בעזרת הסופרמום בקצה וחסם על הלוגריתם
+            weight: 3
+          - text: מוכיחים התכנסות נקודתית של הנגזרות לאפס, כולל הנקודה 0 לחוד
+            weight: 2
+          - text: מראים בסדרת הנקודות אחד חלקי n שההתכנסות של הנגזרות אינה במידה שווה
+            weight: 3
+          - text: מסבירים שהמסקנה מתקיימת אף שההנחה נכשלת, ושזה לא סותר את המשפט (תנאי מספיק, לא הכרחי)
+            weight: 2
+
+      - label: ד
+        points: 5
+        type: twotier
+        objectives: [OBJ-4.4-2]
+        prompt: >-
+          נכון או לא נכון: אם $f_n$ גזירות ברציפות ב-$[a,b]$, $f_n\to f$ במידה שווה, $f$ גזירה ו-$f'(x)=\lim f_n'(x)$ לכל $x$, אז
+          $f_n'\to f'$ במידה שווה.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. $\frac{\ln(1+n^2x^2)}{n}$ ב-$[-1,1]$ מקיימת את כל ההנחות, ו-$\sup|f_n'|=1$ לכל $n$.
+          - text: נכון
+            feedback: >-
+              זה ההיפוך של המשפט על גזירה איבר-איבר. הדוגמה של השאלה מראה שהוא לא נכון.
+            misconception: MC-c4-interchange-converse
+        reasons:
+          - text: 'ב-$f_n=\frac{\ln(1+n^2x^2)}{n}$: $f_n''\to0=f''$ בכל נקודה, ו-$f_n''\left(\frac1n\right)=1$'
+            correct: true
+            feedback: >-
+              בדיוק. התכנסות במידה שווה של הנגזרות היא תנאי מספיק לגזירה איבר-איבר, לא הכרחי.
+          - text: 'המשפט על גזירה איבר-איבר הוא "אם ורק אם"'
+            feedback: >-
+              המשפט נותן כיוון אחד בלבד. סעיף ג הוא דוגמה נגדית לכיוון השני.
+            misconception: MC-c4-interchange-converse
+          - text: 'אם $f_n\to f$ במידה שווה, גם $f_n''\to f''$ במידה שווה'
+            feedback: >-
+              מידה שווה של הפונקציות לא עוברת לנגזרות: $\frac{\sin nx}{n}\to0$ במידה שווה, ו-$f_n'(0)=1$ לכל $n$.
+            misconception: MC-c4-uniform-allows-derivative

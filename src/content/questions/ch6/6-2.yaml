@@ -1,0 +1,340 @@
+# Lesson 6.2 — uniform convergence, differentiation and integration of power series.
+# Objectives (src/course.ts):
+#   OBJ-6.2-1  a power series converges uniformly on every closed interval contained in the open interval (-R,R)
+#   OBJ-6.2-2  the derived series has the same radius; the sum is infinitely differentiable inside
+#   OBJ-6.2-3  expand functions by differentiating and integrating the geometric series term by term
+# Keys recomputed in screens/tools/recompute-ch6.py.
+chapter: 6
+questions:
+  - id: Q-6.2-where-uniform
+    type: mc
+    objectives: [OBJ-6.2-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      באיזו מהקבוצות הבאות הטור $\sum_{n=0}^{\infty}x^n$ מתכנס במידה שווה?
+    choices:
+      - text: '$[-0.9,\,0.9]$'
+        correct: true
+        feedback: >-
+          נכון. $|x^n|\le0.9^n$ שם, ו-$\sum0.9^n$ מתכנס: מבחן ה-M של ויירשטראס (שיעור 5.1). זה המשפט של השיעור
+          במקרה פרטי: קטע סגור בתוך $(-1,1)$.
+      - text: '$(-1,1)$'
+        feedback: >-
+          $\sup_{|x|<1}|x^n|=1$ לכל $n$, ולכן האיבר הכללי אינו שואף לאפס במידה שווה, והטור אינו מתכנס שם במידה
+          שווה (שיעור 5.1).
+        misconception: MC-c6-uniform-on-open-interval
+      - text: '$[0,1)$'
+        feedback: >-
+          גם כאן $\sup_{0\le x<1}x^n=1$: ככל ש-$x$ מתקרב ל-$1$ צריך יותר איברים. הטור מתכנס בכל נקודה, לא במידה
+          שווה.
+        misconception: MC-c6-uniform-on-open-interval
+      - text: '$[-1,1]$'
+        feedback: >-
+          בנקודות $\pm1$ הטור כלל אינו מתכנס: האיבר הכללי $(\pm1)^n$ אינו שואף לאפס. התכנסות במידה שווה בקבוצה
+          דורשת קודם כל התכנסות בכל נקודה שלה.
+
+  - id: Q-6.2-same-radius
+    type: mc
+    objectives: [OBJ-6.2-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      לטור $\sum_{n=0}^{\infty}a_nx^n$ רדיוס התכנסות $R=2$. מהו רדיוס ההתכנסות של טור הנגזרות $\sum_{n=1}^{\infty}na_nx^{n-1}$?
+    choices:
+      - text: '$2$'
+        correct: true
+        feedback: >-
+          נכון. $\sqrt[n]{n}\to1$, ולכן $\limsup\sqrt[n]{n|a_n|}=\limsup\sqrt[n]{|a_n|}=\frac12$: אותו רדיוס.
+      - text: '$1$'
+        feedback: >-
+          הגורם $n$ גדל לאט מדי כדי לשנות רדיוס: $\sqrt[n]{n}\to1$. הרדיוס תלוי רק בקצב המעריכי של המקדמים.
+      - text: 'אי אפשר לדעת בלי לדעת את $a_n$'
+        feedback: >-
+          הרדיוס של טור הנגזרות נקבע לגמרי על ידי הרדיוס של הטור המקורי: לפי קושי-הדמר הם שווים תמיד.
+      - text: 'לפחות $2$, אולי יותר'
+        feedback: >-
+          גם הכיוון ההפוך נכון: הטור המקורי הוא האינטגרל של טור הנגזרות, ושניהם בעלי אותו $\limsup\sqrt[n]{\cdot}$.
+          אז הרדיוס בדיוק $2$.
+
+  - id: Q-6.2-sum-n-over-2n
+    type: numeric
+    objectives: [OBJ-6.2-3]
+    level: basic
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{n}{2^n}$ בעזרת גזירה של הטור ההנדסי.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. גזירת $\sum_{n\ge0}x^n=\frac1{1-x}$ ב-$(-1,1)$ נותנת $\sum_{n\ge1}nx^{n-1}=\frac1{(1-x)^2}$, ולכן
+      $\sum nx^n=\frac{x}{(1-x)^2}$. ב-$x=\frac12$: $\frac{1/2}{1/4}=2$.
+    wrongFeedback: >-
+      כתבו $\sum nx^n=x\sum nx^{n-1}$, ומצאו את $\sum nx^{n-1}$ בגזירה של $\frac{1}{1-x}$.
+    commonWrong:
+      - value: 4
+        feedback: >-
+          $\frac1{(1-x)^2}$ ב-$x=\frac12$ הוא $\sum nx^{n-1}$, לא $\sum nx^n$. חסר הגורם $x=\frac12$.
+        misconception: MC-c6-derivative-index-shift
+      - value: 1
+        feedback: >-
+          $1=\sum\frac1{2^n}$, בלי הגורם $n$. כאן כל איבר מוכפל ב-$n$.
+
+  - id: Q-6.2-closed-form-n
+    type: expr
+    objectives: [OBJ-6.2-3]
+    level: basic
+    prompt: >-
+      מצאו נוסחה סגורה ל-$\sum_{n=1}^{\infty}nx^n$ בקטע $(-1,1)$ (במשתנה x).
+    answer: 'x/(1-x)^2'
+    answerTex: '$\sum_{n=1}^{\infty}nx^n=\frac{x}{(1-x)^2}$'
+    variables: [x]
+    domain: [-0.9, 0.9]
+    correctFeedback: >-
+      נכון. גזירה איבר-איבר של $\frac1{1-x}=\sum x^n$ (מותר בפנים הקטע) נותנת $\frac1{(1-x)^2}=\sum nx^{n-1}$,
+      ואז כופלים ב-$x$.
+    wrongFeedback: >-
+      גזרו את $\frac1{1-x}=\sum_{n\ge0}x^n$ איבר-איבר, ותקנו את החזקה בכפל ב-$x$.
+    commonWrong:
+      - expr: '1/(1-x)^2'
+        feedback: >-
+          זה $\sum nx^{n-1}$. הטור המבוקש $\sum nx^n$ גדול פי $x$.
+        misconception: MC-c6-derivative-index-shift
+      - expr: 'x/(1-x)'
+        feedback: >-
+          $\frac{x}{1-x}=\sum_{n\ge1}x^n$, בלי המקדמים $n$. את ה-$n$ מקבלים מגזירה.
+
+  - id: Q-6.2-not-uniform-open
+    type: twotier
+    objectives: [OBJ-6.2-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      לטור החזקות $\sum a_nx^n$ רדיוס $R=1$. נכון או לא נכון: הוא בהכרח מתכנס במידה שווה בכל קטע $[a,b]\subset(-1,1)$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. זה המשפט המרכזי של השיעור, והוא חל על כל קטע סגור בתוך הקטע הפתוח, קרוב לקצוות ככל שנרצה.
+      - text: לא נכון
+        feedback: >-
+          ייתכן שחשבתם על $(-1,1)$ כולו, ושם זה אכן נכשל ל-$\sum x^n$. אבל קטע סגור $[a,b]\subset(-1,1)$ רחוק
+          מהקצוות במרחק חיובי, וזה מספיק.
+        misconception: MC-c6-uniform-on-open-interval
+    reasons:
+      - text: '$r=\max(|a|,|b|)<1$, $|a_nx^n|\le|a_n|r^n$ על $[a,b]$, ו-$\sum|a_n|r^n$ מתכנס; מבחן ה-M'
+        correct: true
+        feedback: >-
+          בדיוק. $\sum|a_n|r^n$ מתכנס כי $r<R$ וטור חזקות מתכנס בהחלט בפנים הקטע (שיעור 6.1).
+      - text: 'הטור מתכנס בהחלט בכל נקודה של $[a,b]$'
+        feedback: >-
+          התכנסות בהחלט בכל נקודה אינה התכנסות במידה שווה: $\sum x^n$ מתכנס בהחלט בכל נקודה של $[0,1)$, ושם
+          ההתכנסות אינה במידה שווה. צריך מספר אחד, $\sum|a_n|r^n$, ששולט בכל הנקודות יחד.
+        misconception: MC-c6-uniform-on-open-interval
+      - text: 'הסכום רציף בקטע הסגור $[a,b]$, ולכן לפי קנטור ההתכנסות במידה שווה'
+        feedback: >-
+          משפט קנטור עוסק ברציפות במידה שווה של פונקציה אחת, לא בהתכנסות של סדרה. הסכום של $\sum x^n$ רציף
+          ב-$[0,1)$ וההתכנסות שם אינה במידה שווה.
+
+  - id: Q-6.2-proof-uniform
+    type: rank
+    objectives: [OBJ-6.2-1]
+    level: mid
+    prompt: >-
+      סדרו את ההוכחה: טור חזקות $\sum a_nx^n$ עם רדיוס $R>0$ מתכנס במידה שווה בכל קטע $[-r,r]$ עם $0<r<R$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: take
+        label: 'יהי $0<r<R$. הנקודה $x=r$ בפנים קטע ההתכנסות.'
+      - id: bound
+        label: 'לכל $x\in[-r,r]$ ולכל $n$: $|a_nx^n|\le|a_n|r^n=:M_n$.'
+      - id: abs
+        label: 'בפנים הקטע הטור מתכנס בהחלט, ובפרט ב-$x=r$, ולכן $\sum M_n=\sum|a_n|r^n$ מתכנס.'
+      - id: mtest
+        label: 'לפי מבחן ה-M של ויירשטראס הטור מתכנס במידה שווה ב-$[-r,r]$.'
+    order: [take, bound, abs, mtest]
+    correctFeedback: >-
+      נכון. כל קטע סגור $[a,b]\subset(-R,R)$ מוכל ב-$[-r,r]$ עם $r=\max(|a|,|b|)<R$, ולכן מתכנס עליו במידה שווה.
+    wrongFeedback: >-
+      מבחן ה-M דורש קודם סדרת מספרים $M_n$ עם טור מתכנס וחסם $|a_nx^n|\le M_n$. בנו אותם לפני שמפעילים את המבחן.
+
+  - id: Q-6.2-endpoint-lost
+    type: twotier
+    objectives: [OBJ-6.2-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: לטור הנגזרות של טור חזקות יש אותו **קטע** התכנסות כמו לטור המקורי, כולל הקצוות.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\sum_{n\ge1}\frac{x^n}{n^2}$ מתכנס בכל $[-1,1]$, וטור הנגזרות שלו $\sum_{n\ge1}\frac{x^{n-1}}{n}$
+          מתבדר ב-$x=1$ (הטור ההרמוני).
+      - text: נכון
+        feedback: >-
+          הרדיוס נשמר, לא הקצוות. ב-$\sum\frac{x^n}{n^2}$ הקטע $[-1,1]$, ולטור הנגזרות $[-1,1)$.
+        misconception: MC-c6-derivative-keeps-endpoints
+    reasons:
+      - text: 'גזירה מכפילה את המקדם ב-$n$; זה לא משנה את $\limsup\sqrt[n]{|a_n|}$, אבל יכול להפוך טור מספרי מתכנס בקצה לטור מתבדר'
+        correct: true
+        feedback: >-
+          בדיוק. בקצה מתקבל טור מספרי, וגורם $n$ במקדם משנה את ההתכנסות שלו: $\frac1{n^2}$ מול $\frac1n$.
+      - text: 'גזירה איבר-איבר מותרת רק בקטעים סגורים בתוך קטע ההתכנסות, ולכן בקצה הנגזרת לא קיימת'
+        feedback: >-
+          זה מסביר למה אין מידע על הנגזרת בקצה, לא שטור הנגזרות מתבדר שם. ההתבדרות נקבעת בדוגמה עצמה.
+      - text: 'הרדיוס נשמר, ולכן גם הקצוות'
+        feedback: >-
+          הרדיוס קובע רק את הפנים. הקצוות הם טורים מספריים שנבדקים לבד (שיעור 6.1).
+        misconception: MC-c6-derivative-keeps-endpoints
+
+  - id: Q-6.2-third-derivative
+    type: numeric
+    objectives: [OBJ-6.2-2]
+    level: mid
+    prompt: >-
+      תהי $f(x)=\sum_{n=1}^{\infty}\frac{n}{2^n}x^n$ ב-$(-2,2)$. חשבו את $f'''(0)$. תשובה מדויקת (שבר מותר).
+    answer: 2.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac94$. סכום של טור חזקות גזיר אינסוף פעמים איבר-איבר, ובהצבת $0$ נשאר רק האיבר עם $x^3$:
+      $f'''(0)=3!\,a_3=6\cdot\frac{3}{8}=\frac94$.
+    wrongFeedback: >-
+      גזרו שלוש פעמים איבר-איבר והציבו $x=0$: כל איבר עם $x^n$, $n\ne3$, נעלם. נשאר $3!\,a_3$.
+    commonWrong:
+      - value: 0.375
+        feedback: >-
+          $\frac38=a_3$ הוא המקדם. הנגזרת השלישית באפס היא $3!\,a_3$: גזירת $x^3$ שלוש פעמים נותנת $6$.
+        misconception: MC-c6-coef-is-derivative
+      - value: 0.75
+        feedback: >-
+          $\frac{3!}{8}$: שכחתם את הגורם $n=3$ שבמונה של המקדם, $a_3=\frac{3}{2^3}$.
+
+  - id: Q-6.2-arctan-coef
+    type: numeric
+    objectives: [OBJ-6.2-3]
+    level: mid
+    prompt: >-
+      פתחו את $\arctan x$ לטור חזקות סביב $0$ בעזרת אינטגרציה איבר-איבר של טור הנדסי. מהו המקדם של $x^7$?
+      תשובה מדויקת (שבר מותר).
+    answer: -0.142857142857
+    tolerance: 0.0005
+    correctFeedback: >-
+      נכון, $-\frac17$. $\frac1{1+t^2}=\sum_{k\ge0}(-1)^kt^{2k}$ ב-$(-1,1)$; אינטגרציה איבר-איבר מ-$0$ עד $x$
+      (מותרת, כי ההתכנסות במידה שווה ב-$[0,x]$) נותנת $\arctan x=\sum_{k\ge0}\frac{(-1)^kx^{2k+1}}{2k+1}$. ל-$x^7$:
+      $k=3$, המקדם $\frac{(-1)^3}{7}$.
+    wrongFeedback: >-
+      הציבו $-t^2$ בטור ההנדסי, בצעו אינטגרציה מ-$0$ עד $x$, ומצאו את $k$ שבו $2k+1=7$.
+    commonWrong:
+      - value: 0.142857142857
+        feedback: >-
+          הסימן: $\frac1{1+t^2}=1-t^2+t^4-t^6+\dots$, והאיבר $-t^6$ נותן $-\frac{x^7}{7}$.
+      - value: -1
+        feedback: >-
+          $-1$ הוא המקדם של $t^6$ ב-$\frac1{1+t^2}$. אינטגרציה של $t^6$ מחלקת ב-$7$.
+
+  - id: Q-6.2-log-expansion
+    type: expr
+    objectives: [OBJ-6.2-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      ב-$(-1,1)$ מתקיים $\sum_{n=0}^{\infty}\frac{x^{n+1}}{n+1}=g(x)$. מצאו את $g$ (במשתנה x). רמז: גזרו את הטור.
+    answer: '-log(1-x)'
+    answerTex: '$\sum_{n=0}^{\infty}\frac{x^{n+1}}{n+1}=-\ln(1-x)$'
+    variables: [x]
+    domain: [-0.9, 0.9]
+    correctFeedback: >-
+      נכון. גזירה איבר-איבר נותנת $\sum x^n=\frac1{1-x}$, כך ש-$g'(x)=\frac1{1-x}$ ו-$g(0)=0$; לכן
+      $g(x)=\int_0^x\frac{dt}{1-t}=-\ln(1-x)$.
+    wrongFeedback: >-
+      $g'(x)=\sum_{n\ge0}x^n=\frac1{1-x}$ ו-$g(0)=0$. איזו פונקציה מקיימת את שני התנאים?
+    commonWrong:
+      - expr: 'log(1-x)'
+        feedback: >-
+          הנגזרת של $\ln(1-x)$ היא $-\frac1{1-x}$, בגלל הנגזרת הפנימית $-1$. הסימן הפוך.
+      - expr: 'log(1+x)'
+        feedback: >-
+          $\ln(1+x)=\sum\frac{(-1)^nx^{n+1}}{n+1}$, עם סימנים מתחלפים. כאן כל המקדמים חיוביים.
+
+  - id: Q-6.2-uniform-closed-endpoints
+    type: twotier
+    objectives: [OBJ-6.2-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: הטור $\sum_{n=1}^{\infty}\frac{x^n}{n^2}$ מתכנס במידה שווה בכל הקטע הסגור $[-1,1]$, כולל
+      הקצוות.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. המשפט של השיעור מבטיח במידה שווה בקטעים סגורים בפנים, אבל הוא תנאי מספיק; כאן אפשר להגיע עד
+          הקצוות.
+      - text: לא נכון, טור חזקות מתכנס במידה שווה רק בקטעים סגורים בתוך הקטע הפתוח
+        feedback: >-
+          המשפט אינו אומר שמחוץ לקטעים האלה ההתכנסות אינה במידה שווה. כאן $\left|\frac{x^n}{n^2}\right|\le\frac1{n^2}$
+          בכל $[-1,1]$.
+    reasons:
+      - text: '$\left|\frac{x^n}{n^2}\right|\le\frac1{n^2}$ לכל $|x|\le1$, ו-$\sum\frac1{n^2}$ מתכנס: מבחן ה-M'
+        correct: true
+        feedback: >-
+          בדיוק. בכלל, טור שמתכנס בהחלט בקצה $R$ מתכנס במידה שווה בכל $[-R,R]$, באותו נימוק.
+      - text: 'הטור מתכנס בכל נקודה של $[-1,1]$'
+        feedback: >-
+          התכנסות נקודתית לא מספיקה. $\sum\frac{x^n}{n}$ מתכנס בכל נקודה של $[-1,0]$ ואת ההתכנסות במידה שווה שם
+          צריך להוכיח בכלי אחר (מבחן אבל במידה שווה).
+        misconception: MC-c6-uniform-on-open-interval
+      - text: 'הסכום רציף ב-$[-1,1]$'
+        feedback: >-
+          רציפות הגבול אינה גוררת התכנסות במידה שווה: $x^n$ ב-$[0,1)$ שואפת לפונקציה הרציפה $0$, לא במידה שווה.
+          (ולגבי הסכום כאן, את הרציפות שלו בקצוות מוכיחים דווקא **מתוך** ההתכנסות במידה שווה.)
+
+  - id: Q-6.2-smooth-why
+    type: rank
+    objectives: [OBJ-6.2-2]
+    level: exam
+    prompt: >-
+      סדרו את ההוכחה שהסכום $f(x)=\sum a_nx^n$ של טור חזקות עם רדיוס $R>0$ גזיר ב-$(-R,R)$ ו-$f'(x)=\sum na_nx^{n-1}$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: radius
+        label: 'לטור הנגזרות אותו רדיוס $R$, כי $\sqrt[n]{n}\to1$ ולכן $\limsup\sqrt[n]{n|a_n|}=\limsup\sqrt[n]{|a_n|}$.'
+      - id: point
+        label: 'יהי $x_0\in(-R,R)$, ונבחר $r$ עם $|x_0|<r<R$; הקטע $[-r,r]$ סגור ומוכל בקטע $(-R,R)$ של **שני** הטורים.'
+      - id: uniform
+        label: 'לכן טור הנגזרות מתכנס במידה שווה ב-$[-r,r]$, וגם הטור עצמו מתכנס בנקודה $0$.'
+      - id: theorem
+        label: 'לפי משפט הגזירה איבר-איבר (שיעור 5.3), $f$ גזירה ב-$(-r,r)$ ו-$f''=\sum na_nx^{n-1}$ שם, ובפרט ב-$x_0$.'
+      - id: induct
+        label: '$f''$ היא שוב סכום של טור חזקות עם רדיוס $R$, ובאינדוקציה $f$ גזירה אינסוף פעמים.'
+    order: [radius, point, uniform, theorem, induct]
+    correctFeedback: >-
+      נכון. שימו לב לבחירת $r$: היא מאפשרת להשתמש בהתכנסות במידה שווה שמתקבלת רק בקטעים סגורים בפנים.
+    wrongFeedback: >-
+      משפט הגזירה איבר-איבר דורש התכנסות במידה שווה של טור הנגזרות. קודם צריך את הרדיוס שלו, אחר כך בוחרים
+      נקודה וקטע סגור סביבה שמוכל בקטע ההתכנסות של שני הטורים, ורק אז מפעילים את המשפט.
+
+  - id: Q-6.2-sum-n2
+    type: expr
+    objectives: [OBJ-6.2-2, OBJ-6.2-3]
+    level: exam
+    prompt: >-
+      מצאו נוסחה סגורה ל-$\sum_{n=1}^{\infty}n^2x^n$ בקטע $(-1,1)$ (במשתנה x).
+    answer: 'x*(1+x)/(1-x)^3'
+    answerTex: '$\sum_{n=1}^{\infty}n^2x^n=\frac{x(1+x)}{(1-x)^3}$'
+    variables: [x]
+    domain: [-0.9, 0.9]
+    correctFeedback: >-
+      נכון. $\sum n^2x^n=x\frac{d}{dx}\sum nx^n=x\frac{d}{dx}\frac{x}{(1-x)^2}=x\cdot\frac{1+x}{(1-x)^3}$. כל גזירה
+      מותרת בפנים הקטע, כי לטור הנגזרות אותו רדיוס $1$. בדיקה: ב-$x=\frac12$ מתקבל $6=\sum\frac{n^2}{2^n}$.
+    wrongFeedback: >-
+      הפעילו פעמיים את הפעולה "גזרו ואז כפלו ב-$x$" על $\frac{1}{1-x}$.
+    commonWrong:
+      - expr: '(1+x)/(1-x)^3'
+        feedback: >-
+          זה $\sum n^2x^{n-1}$: אחרי הגזירה השנייה צריך שוב לכפול ב-$x$.
+        misconception: MC-c6-derivative-index-shift
+      - expr: '2/(1-x)^3'
+        feedback: >-
+          $\frac{2}{(1-x)^3}$ הוא הנגזרת השנייה של $\frac{1}{1-x}$, כלומר $\sum n(n-1)x^{n-2}$, לא $\sum n^2x^n$.
+        misconception: MC-c6-derivative-index-shift

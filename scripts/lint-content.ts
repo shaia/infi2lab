@@ -365,7 +365,9 @@ for (const c of chapters.filter((c) => bankChapters.has(c.n))) {
   for (const level of ['basic', 'mid', 'exam']) {
     if (review.length && !review.some((q) => (q.level ?? 'basic') === level)) fail(where, `chapter ${c.n} has no ${level} review question`, true);
   }
-  for (const l of c.lessons) {
+  // the core review leaves enrichment lessons out (a core question never relies on one), except in a beyondSyllabus
+  // chapter, whose lessons are all outside the core anyway
+  for (const l of c.lessons.filter((l) => c.beyondSyllabus || !l.enrichment)) {
     if (review.length && !review.some((q) => q.objectives.some((o) => o.startsWith(`OBJ-${l.id}-`)))) fail(where, `no review question of chapter ${c.n} touches lesson ${l.id}`, true);
   }
   if (review.length && !review.some((q) => new Set(q.objectives.map((o) => o.match(/^OBJ-(\d+\.\d+)-/)?.[1])).size > 1)) {

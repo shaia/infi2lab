@@ -1,0 +1,105 @@
+# Misconceptions first detected in lesson 3.1 (improper integrals: definition and basic examples).
+- id: MC-c3-integrand-to-zero-needed
+  title: חושבים שאם אינטגרל מוכלל על קרן מתכנס, הפונקציה שואפת לאפס
+  belief: >-
+    אם $\int_a^\infty f(x)\,dx$ מתכנס, אז $f(x)\to0$ כש-$x\to\infty$, כמו שהאיבר הכללי של טור מתכנס שואף לאפס.
+  truth: >-
+    לטורים זה נכון, לאינטגרלים לא. פונקציה רציפה ואי-שלילית עם "קוצים" משולשים בגובה $1$ סביב כל $n\ge2$, שרוחב הבסיס
+    של הקוץ ה-$n$ הוא $\frac{2}{n^2}$, מקיימת $f(n)=1$ לכל $n$, והאינטגרל שלה הוא סכום שטחי הקוצים,
+    $\sum_{n=2}^{\infty}\frac{1}{n^2}\le\sum_{n=2}^{\infty}\frac{1}{n(n-1)}=1$. מה שכן נכון: אם הגבול של $f$ באינסוף **קיים**, הוא חייב
+    להיות $0$.
+  remedy: { lesson: '3.1', label: 'למה התכנסות האינטגרל לא מחייבת שהפונקציה תשאף לאפס' }
+
+- id: MC-c3-integrand-to-zero-enough
+  title: חושבים שאם הפונקציה שואפת לאפס באינסוף, האינטגרל על הקרן מתכנס
+  belief: >-
+    אם $f(x)\to0$ כש-$x\to\infty$, אז $\int_a^\infty f(x)\,dx$ מתכנס.
+  truth: >-
+    השאיפה לאפס לא מספיקה: $\frac1x\to0$, ובכל זאת $\int_1^R\frac{dx}{x}=\ln R\to\infty$. מה שקובע הוא **כמה מהר**
+    הפונקציה שואפת לאפס: $\frac{1}{x^p}$ עם $p>1$ כן, עם $p\le1$ לא.
+  remedy: { lesson: '3.1', label: 'האינטגרלים של אחד חלקי x בחזקת p' }
+
+- id: MC-c3-p-test-reversed
+  title: מחליפים בין התנאי באינסוף לתנאי ליד אפס באינטגרל של אחד חלקי x בחזקת p
+  belief: >-
+    $\int_0^1\frac{dx}{x^p}$ מתכנס כש-$p>1$, כמו $\int_1^\infty\frac{dx}{x^p}$; או שמשתמשים בנוסחה $\frac{1}{p-1}$ של
+    הקרן גם בקטע $(0,1]$.
+  truth: >-
+    באינסוף צריך דעיכה מהירה: $\int_1^\infty\frac{dx}{x^p}=\frac{1}{p-1}$ כש-$p>1$. ליד $0$ צריך פיצוץ איטי:
+    $\int_0^1\frac{dx}{x^p}=\frac{1}{1-p}$ כש-$p<1$. בשני המקרים $p=1$ מתבדר.
+  remedy: { lesson: '3.1', label: 'שני האינטגרלים של אחד חלקי x בחזקת p, זה ליד זה' }
+
+- id: MC-c3-borderline-p-one
+  title: חושבים שבמקרה הגבולי p שווה אחת האינטגרל מתכנס, לאט
+  belief: >-
+    $\int_1^\infty\frac{dx}{x}$ (או $\int_0^1\frac{dx}{x}$) מתכנס, כי הוא "על הגבול" בין המקרים המתכנסים.
+  truth: >-
+    $\int_1^R\frac{dx}{x}=\ln R\to\infty$ ו-$\int_\varepsilon^1\frac{dx}{x}=-\ln\varepsilon\to\infty$: במקרה $p=1$ שני
+    האינטגרלים מתבדרים. התחומים הם $p>1$ באינסוף ו-$p<1$ ליד $0$, עם אי-שוויון ממש.
+  remedy: { lesson: '3.1', label: 'המקרה p שווה אחת' }
+
+- id: MC-c3-one-endpoint-enough
+  title: כשיש כמה נקודות בעייתיות, בודקים רק אחת מהן
+  belief: >-
+    באינטגרל כמו $\int_0^\infty\frac{dx}{x^2}$ או $\int_{-\infty}^\infty f$ מספיק לבדוק נקודה בעייתית אחת, או לחשב רק
+    חצי.
+  truth: >-
+    מפצלים בנקודה פנימית לאינטגרלים שבכל אחד נקודה בעייתית אחת, והאינטגרל המקורי מתכנס רק אם **כל** החלקים
+    מתכנסים, וערכו סכום החלקים. $\int_0^\infty\frac{dx}{x^p}$ מתבדר לכל $p$: הקרן דורשת $p>1$ והאפס דורש $p<1$.
+  remedy: { lesson: '3.1', label: 'כמה נקודות בעייתיות: מפצלים ובודקים כל חלק' }
+
+- id: MC-c3-symmetric-limit
+  title: מגדירים אינטגרל על כל הישר כגבול של אינטגרלים על קטעים סימטריים
+  belief: >-
+    $\int_{-\infty}^{\infty}f=\lim_{R\to\infty}\int_{-R}^{R}f$, ולכן האינטגרל של כל פונקציה אי-זוגית על הישר הוא $0$.
+  truth: >-
+    לפי ההגדרה $\int_{-\infty}^{\infty}f$ מתכנס רק אם $\int_{-\infty}^{0}f$ ו-$\int_{0}^{\infty}f$ מתכנסים **כל אחד
+    בנפרד**. ב-$\frac{x}{1+x^2}$ האינטגרל הסימטרי $0$ לכל $R$, אבל $\int_0^R\frac{x\,dx}{1+x^2}=\frac12\ln(1+R^2)\to\infty$,
+    והאינטגרל מתבדר.
+  remedy: { lesson: '3.1', label: 'אינטגרל על כל הישר: שני גבולות נפרדים' }
+
+- id: MC-c3-integer-limits-enough
+  title: חושבים שמספיק לבדוק את האינטגרלים עד המספרים הטבעיים
+  belief: >-
+    אם הסדרה $\int_a^n f$ מתכנסת כש-$n\to\infty$ על המספרים הטבעיים, אז $\int_a^\infty f$ מתכנס.
+  truth: >-
+    ההגדרה דורשת גבול כש-$R\to\infty$ על כל הממשיים. $\int_0^n\sin(2\pi x)\,dx=0$ לכל $n$ טבעי, ואילו
+    $\int_0^{n+\frac12}\sin(2\pi x)\,dx=\frac1\pi$, ולכן $\int_0^R\sin(2\pi x)\,dx$ אינו מתכנס. (לפונקציה אי-שלילית
+    הסדרה כן מספיקה, כי $\int_a^R f$ מונוטונית ב-$R$.)
+  remedy: { lesson: '3.1', label: 'ההגדרה: גבול כש-R שואף לאינסוף על כל הממשיים' }
+
+- id: MC-c3-cauchy-fixed-window
+  title: חושבים שבקריטריון קושי לאינטגרלים מספיק שהאינטגרל על חלון ברוחב קבוע יהיה קטן
+  belief: >-
+    אם $\int_M^{M+1}f\to0$ כש-$M\to\infty$, האינטגרל על הקרן מתכנס.
+  truth: >-
+    קריטריון קושי דורש $\left|\int_{R_1}^{R_2}f\right|<\varepsilon$ לכל $R_2>R_1>M$, כלומר חלונות ברוחב **כלשהו**.
+    $\int_M^{M+1}\frac{dx}{x}=\ln\left(1+\frac1M\right)\to0$, ובכל זאת $\int_1^\infty\frac{dx}{x}$ מתבדר.
+  remedy: { lesson: '3.1', label: 'קריטריון קושי לאינטגרל מוכלל' }
+
+- id: MC-c3-antiderivative-at-infinity
+  title: מחשבים אינטגרל על קרן כגבול של הפונקציה הקדומה בלבד ושוכחים את הגבול התחתון
+  belief: >-
+    $\int_1^\infty\frac{dx}{x^3}=\lim_{R\to\infty}\left(-\frac{1}{2R^2}\right)=0$.
+  truth: >-
+    $\int_a^\infty f=\lim_{R\to\infty}\left(F(R)-F(a)\right)$. כאן $F(R)-F(1)=\frac12-\frac{1}{2R^2}\to\frac12$. אינטגרל
+    של פונקציה חיובית אינו יכול להיות $0$.
+  remedy: { lesson: '3.1', label: 'חישוב אינטגרל מוכלל: ניוטון-לייבניץ ואז גבול' }
+
+- id: MC-c3-bounded-partial-integrals
+  title: חושבים שאם האינטגרלים על הקטעים חסומים, האינטגרל המוכלל מתכנס
+  belief: >-
+    אם יש $C$ כך ש-$\left|\int_a^R f\right|\le C$ לכל $R$, אז $\int_a^\infty f$ מתכנס.
+  truth: >-
+    חסימות מספיקה רק לפונקציה אי-שלילית, שבה $R\mapsto\int_a^R f$ מונוטונית. $\int_0^R\sin x\,dx=1-\cos R$ חסום בין
+    $0$ ל-$2$, ואין לו גבול כש-$R\to\infty$. (בטורים: סכומים חלקיים חסומים של $(-1)^n$.)
+  remedy: { lesson: '3.1', label: 'ההגדרה: גבול, לא רק חסימות' }
+
+- id: MC-c3-unbounded-means-divergent
+  title: חושבים שאם הפונקציה לא חסומה ליד נקודה, האינטגרל שם מתבדר
+  belief: >-
+    $\frac{1}{\sqrt x}\to\infty$ כש-$x\to0^+$, ולכן $\int_0^1\frac{dx}{\sqrt x}$ מתבדר.
+  truth: >-
+    פונקציה לא חסומה יכולה לתחום שטח סופי: $\int_\varepsilon^1\frac{dx}{\sqrt x}=2-2\sqrt\varepsilon\to2$. מה שקובע הוא
+    קצב הפיצוץ: $\frac{1}{x^p}$ ליד $0$ עם $p<1$ מתכנס.
+  remedy: { lesson: '3.1', label: 'אינטגרל של פונקציה לא חסומה ליד נקודה' }

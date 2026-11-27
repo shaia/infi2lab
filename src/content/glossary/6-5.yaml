@@ -1,0 +1,12 @@
+# Terms first defined in lesson 6.5.
+- id: binomial-series
+  term: הטור הבינומי
+  en: binomial series
+  symbol: '\sum_{k=0}^{\infty}\binom{\alpha}{k}x^k'
+  definition: >-
+    לכל $\alpha$ ממשי, הטור $\sum_{k=0}^{\infty}\binom{\alpha}{k}x^k$ עם המקדם הבינומי המוכלל
+    $\binom{\alpha}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$ (ו-$\binom{\alpha}{0}=1$). אם $\alpha$ אינו
+    מספר טבעי או אפס, רדיוס ההתכנסות שלו $1$, וב-$(-1,1)$ סכומו $(1+x)^\alpha$. אם $\alpha$ טבעי, הטור הוא
+    פולינום, הבינום של ניוטון.
+  reject: []
+  lesson: '6.5'

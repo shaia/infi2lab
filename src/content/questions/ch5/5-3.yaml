@@ -1,0 +1,321 @@
+# Lesson 5.3 — continuity, integration and differentiation of series.
+# Objectives (src/course.ts):
+#   OBJ-5.3-1  the sum of a uniformly convergent series of continuous functions is continuous
+#   OBJ-5.3-2  integrate and differentiate a series term by term, checking the hypotheses
+#   OBJ-5.3-3  compute sums of numerical series by integrating or differentiating a series of functions
+# Geometric series are differentiated on [-a,a] with a<1 via the M-test, not via power-series theorems (chapter 6).
+# Numbers: screens/tools/recompute-ch5.py.
+chapter: 5
+questions:
+  - id: Q-5.3-continuity
+    type: twotier
+    objectives: [OBJ-5.3-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      האם הפונקציה $f(x)=\sum_{n=1}^\infty\frac{\sin nx}{n^2}$ רציפה בכל הישר?
+    choices:
+      - text: כן
+        correct: true
+        feedback: >-
+          נכון. הטור מתכנס במידה שווה בישר (מבחן ה-M עם $M_n=\frac1{n^2}$), וכל איבר רציף.
+      - text: לא בהכרח
+        feedback: >-
+          כל הסכומים החלקיים רציפים, וההתכנסות במידה שווה: לפי המשפט הסכום רציף.
+        misconception: MC-c4-pointwise-keeps-continuity
+    reasons:
+      - text: 'הסכומים החלקיים רציפים ומתכנסים במידה שווה (מבחן ה-M), וגבול במידה שווה של רציפות הוא רציף'
+        correct: true
+        feedback: >-
+          בדיוק: המשפט של שיעור 4.3, מוחל על סדרת הסכומים החלקיים.
+      - text: 'כל איבר רציף, וסכום של פונקציות רציפות רציף'
+        feedback: >-
+          זה נכון לסכום **סופי**. סכום של טור הוא גבול, וגבול נקודתי של רציפות יכול להיות לא רציף (למשל
+          $\sum_{n\ge1}x^n(1-x)$ ב-$[0,1]$).
+        misconception: MC-c4-pointwise-keeps-continuity
+      - text: 'הטור מתכנס בהחלט בכל נקודה'
+        feedback: >-
+          התכנסות בהחלט בכל נקודה לא מבטיחה רציפות: $\sum_{n\ge1}\frac{x^2}{(1+x^2)^n}$ מתכנס בהחלט, וסכומו קופץ ב-$0$.
+        misconception: MC-c5-absolute-implies-uniform
+
+  - id: Q-5.3-discontinuous-sum
+    type: mc
+    objectives: [OBJ-5.3-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $S(x)=\sum_{n=1}^\infty x^n(1-x)$ בקטע $[0,1]$. מה נכון?
+    choices:
+      - text: '$S=x$ ב-$[0,1)$ ו-$S(1)=0$; לכן ההתכנסות ב-$[0,1]$ אינה במידה שווה'
+        correct: true
+        feedback: >-
+          נכון. טור הנדסי: $(1-x)\cdot\frac{x}{1-x}=x$ ל-$x<1$, וב-$1$ כל האיברים $0$. הסכום אינו רציף ב-$1$ וכל איבר רציף,
+          ולכן ההתכנסות אינה במידה שווה.
+      - text: '$S=x$ ב-$[0,1]$, וההתכנסות במידה שווה'
+        feedback: >-
+          ב-$x=1$ כל איבר הוא $1^n\cdot0=0$, ולכן $S(1)=0\ne1$.
+        misconception: MC-c4-limit-ignores-endpoint
+      - text: 'ההתכנסות במידה שווה, כי $\sup_{[0,1]}x^n(1-x)=\frac{n^n}{(n+1)^{n+1}}\to0$'
+        feedback: >-
+          האיבר הכללי אכן שואף לאפס במידה שווה, אבל זה תנאי הכרחי בלבד. הסכום הלא-רציף מוכיח שאין מידה שווה.
+        misconception: MC-c5-terms-uniform-zero-enough
+      - text: 'הסכום רציף, כי כל איבר רציף ואי-שלילי'
+        feedback: >-
+          אי-שליליות לא שומרת על רציפות: הסכום קופץ מ-$1$ (משמאל) ל-$0$ בנקודה $1$.
+        misconception: MC-c4-pointwise-keeps-continuity
+
+  - id: Q-5.3-n-over-2n
+    type: numeric
+    objectives: [OBJ-5.3-3]
+    level: basic
+    prompt: >-
+      חשבו את $\sum_{n=1}^\infty\frac{n}{2^n}$ בעזרת גזירה איבר-איבר של $\sum_{n=0}^\infty x^n=\frac{1}{1-x}$.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. ב-$\left[-\frac34,\frac34\right]$ טור הנגזרות $\sum nx^{n-1}$ מתכנס במידה שווה (מבחן ה-M עם $n\left(\frac34\right)^{n-1}$),
+      ולכן $\sum_{n\ge1}nx^{n-1}=\frac{1}{(1-x)^2}$ שם. כפל ב-$x$ ו-$x=\frac12$: $\frac{1/2}{1/4}=2$.
+    wrongFeedback: >-
+      גזרו: $\sum nx^{n-1}=\frac{1}{(1-x)^2}$. כפלו ב-$x$ כדי לקבל $\sum nx^n$, והציבו $x=\frac12$.
+    commonWrong:
+      - value: 4
+        feedback: >-
+          $\frac{1}{(1-x)^2}$ ב-$x=\frac12$ הוא $\sum nx^{n-1}$, לא $\sum nx^n$. כפלו ב-$x=\frac12$.
+        misconception: MC-c5-index-shift
+      - value: 1
+        feedback: >-
+          $1=\sum_{n\ge1}\frac{1}{2^n}$, בלי המקדם $n$.
+
+  - id: Q-5.3-nxn-expr
+    type: expr
+    objectives: [OBJ-5.3-2]
+    level: mid
+    prompt: >-
+      מצאו את הסכום $\sum_{n=1}^\infty nx^n$ עבור $|x|<1$ (במשתנה x).
+    answer: 'x/(1-x)^2'
+    answerTex: '$\sum_{n=1}^\infty nx^n=x\cdot\frac{d}{dx}\frac{1}{1-x}=\frac{x}{(1-x)^2}$'
+    variables: [x]
+    domain: [-0.6, 0.6]
+    correctFeedback: >-
+      נכון. לכל $a<1$, ב-$[-a,a]$ הטור $\sum x^n$ מתכנס ב-$0$ וטור הנגזרות $\sum nx^{n-1}$ מתכנס במידה שווה (מבחן ה-M עם
+      $na^{n-1}$, סכים לפי מבחן המנה). לכן מותר לגזור איבר-איבר, וכל $x$ עם $|x|<1$ שייך לאיזה $[-a,a]$.
+    wrongFeedback: >-
+      גזרו את $\sum_{n=0}^\infty x^n=\frac{1}{1-x}$ איבר-איבר, ואז כפלו ב-$x$.
+    commonWrong:
+      - expr: '1/(1-x)^2'
+        feedback: >-
+          זה $\sum nx^{n-1}$, טור הנגזרות. כדי לקבל $\sum nx^n$ כופלים ב-$x$.
+        misconception: MC-c5-index-shift
+      - expr: 'x/(1-x)'
+        feedback: >-
+          זה $\sum_{n\ge1}x^n$, בלי המקדם $n$. המקדם בא מגזירה.
+
+  - id: Q-5.3-ln2
+    type: numeric
+    objectives: [OBJ-5.3-3, OBJ-5.3-2]
+    level: mid
+    prompt: >-
+      חשבו את $\sum_{n=1}^\infty\frac{1}{n2^n}$ באינטגרציה איבר-איבר של $\sum_{n=1}^\infty t^{n-1}=\frac{1}{1-t}$ בקטע
+      $\left[0,\frac12\right]$. תשובה מדויקת (אפשר לכתוב ln).
+    answer: 0.69314718056
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. ב-$\left[0,\frac12\right]$ הטור מתכנס במידה שווה (מבחן ה-M עם $2^{1-n}$), ולכן
+      $\sum_{n\ge1}\int_0^{1/2}t^{n-1}dt=\sum\frac{1}{n2^n}=\int_0^{1/2}\frac{dt}{1-t}=\ln2$.
+    wrongFeedback: >-
+      $\int_0^{1/2}t^{n-1}dt=\frac{1}{n2^n}$, ו-$\int_0^{1/2}\frac{dt}{1-t}=-\ln\left(1-\frac12\right)$.
+    commonWrong:
+      - value: 0.405465108108
+        feedback: >-
+          $\ln\frac32=\ln\left(1+\frac12\right)$: הפונקציה הקדומה של $\frac{1}{1-t}$ היא $-\ln(1-t)$, לא $\ln(1+t)$.
+      - value: 1
+        feedback: >-
+          $1=\sum\frac{1}{2^n}$, בלי החלוקה ב-$n$ שהאינטגרציה מוסיפה.
+
+  - id: Q-5.3-sin-n2-derivative
+    type: twotier
+    objectives: [OBJ-5.3-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f(x)=\sum_{n=1}^\infty\frac{\sin nx}{n^2}$ מתכנס במידה שווה בישר. נכון או לא נכון: לכן $f'(x)=\sum_{n=1}^\infty\frac{\cos nx}{n}$
+      לכל $x\in\mathbb{R}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. ב-$x=0$ אגף ימין הוא $\sum\frac1n$, שמתבדר: הנוסחה לא יכולה להיות נכונה שם. התכנסות במידה שווה של הטור עצמו
+          לא מתירה לגזור איבר-איבר.
+      - text: נכון
+        feedback: >-
+          המשפט על גזירה איבר-איבר דורש התכנסות במידה שווה של **טור הנגזרות** $\sum\frac{\cos nx}{n}$, והוא אפילו לא מתכנס
+          ב-$x=0$.
+        misconception: MC-c4-uniform-allows-derivative
+    reasons:
+      - text: 'גזירה איבר-איבר דורשת התכנסות במידה שווה של $\sum\frac{\cos nx}{n}$, וב-$x=0$ הוא הטור ההרמוני'
+        correct: true
+        feedback: >-
+          בדיוק. בכל $[\delta,2\pi-\delta]$ טור הנגזרות כן מתכנס במידה שווה (דיריכלה, שיעור 5.2), ושם הנוסחה נכונה.
+      - text: 'הטור $\sum\frac{\sin nx}{n^2}$ מתכנס במידה שווה, וזה מספיק לגזירה איבר-איבר'
+        feedback: >-
+          לא מספיק: גם $\sum\frac{\sin(n^3x)}{n^2}$ מתכנס במידה שווה, וטור הנגזרות שלו $\sum n\cos(n^3x)$ מתבדר ב-$x=0$, שם האיברים הם $n$.
+        misconception: MC-c4-uniform-allows-derivative
+      - text: 'הנוסחה נכונה בכל נקודה שבה טור הנגזרות מתכנס, ולכן "לכל $x$" נכון בערך'
+        feedback: >-
+          התכנסות נקודתית של טור הנגזרות אינה מספיקה; צריך התכנסות במידה שווה בסביבה. ובכל מקרה ב-$x=0$ הוא מתבדר.
+        misconception: MC-c4-limit-derivative-swap
+
+  - id: Q-5.3-sin-n3
+    type: mc
+    objectives: [OBJ-5.3-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $g(x)=\sum_{n=1}^\infty\frac{\sin nx}{n^3}$. מה הנימוק הנכון לכך ש-$g$ גזירה בכל הישר ו-$g'(x)=\sum\frac{\cos nx}{n^2}$?
+    choices:
+      - text: 'הטור מתכנס ב-$x=0$, וטור הנגזרות $\sum\frac{\cos nx}{n^2}$ מתכנס במידה שווה בישר (מבחן ה-M עם $\frac{1}{n^2}$)'
+        correct: true
+        feedback: >-
+          נכון: אלה בדיוק ההנחות של המשפט על גזירה איבר-איבר, מוחלות על הסכומים החלקיים בכל קטע $[a,b]$.
+      - text: 'הטור עצמו מתכנס במידה שווה (מבחן ה-M עם $\frac{1}{n^3}$)'
+        feedback: >-
+          זה נכון אבל לא מספיק לגזירה: המשפט דורש מידה שווה של טור **הנגזרות**.
+        misconception: MC-c4-uniform-allows-derivative
+      - text: 'כל איבר גזיר, ולכן גם הסכום'
+        feedback: >-
+          לטור (אינסופי) זה לא נכון: הנגזרות של הסכומים החלקיים צריכות להתכנס במידה שווה. למשל
+          $\sum\frac{\sin(n^3x)}{n^2}$ מתכנס במידה שווה, כל איבר גזיר, וטור הנגזרות שלו מתבדר ב-$x=0$.
+        misconception: MC-c4-limit-derivative-swap
+      - text: 'טור הנגזרות מתכנס בכל נקודה'
+        feedback: >-
+          התכנסות נקודתית של טור הנגזרות לא מספיקה (סדרה כמו $\frac{x}{1+nx^2}$ בשיעור 4.1). צריך מידה שווה, וכאן היא
+          קיימת.
+        misconception: MC-c4-limit-derivative-swap
+
+  - id: Q-5.3-which-step
+    type: mc
+    objectives: [OBJ-5.3-3, OBJ-5.3-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      בחישוב $\sum_{n=1}^\infty\frac{n}{3^n}=\frac34$ גוזרים את $\sum_{n=0}^\infty x^n=\frac{1}{1-x}$ איבר-איבר ומציבים
+      $x=\frac13$. איזה שלב דורש הצדקה, ובאיזה כלי?
+    choices:
+      - text: 'הגזירה איבר-איבר: בוחרים קטע $[-a,a]$ עם $\frac13<a<1$ ומראים במבחן ה-M שטור הנגזרות מתכנס בו במידה שווה'
+        correct: true
+        feedback: >-
+          נכון. $|nx^{n-1}|\le na^{n-1}$ ו-$\sum na^{n-1}<\infty$ (מבחן המנה). עם ההתכנסות של $\sum x^n$ ב-$0$, המשפט על גזירה
+          איבר-איבר חל בקטע, שמכיל את $\frac13$.
+      - text: 'שום שלב: טור מתכנס תמיד אפשר לגזור איבר-איבר'
+        feedback: >-
+          $\sum\frac{\sin nx}{n^2}$ מתכנס, וטור הנגזרות שלו מתבדר ב-$0$. גזירה איבר-איבר היא משפט עם הנחות.
+        misconception: MC-c4-uniform-allows-derivative
+      - text: 'ההצבה $x=\frac13$: צריך לבדוק שהטור מתכנס במידה שווה ב-$(-1,1)$'
+        feedback: >-
+          הטור **אינו** מתכנס במידה שווה ב-$(-1,1)$ ($\sup|x^n|=1$), וגם אין צורך: מספיק קטע סגור סביב $\frac13$.
+        misconception: MC-c4-uniform-on-pieces
+      - text: 'הנוסחה $\sum x^n=\frac{1}{1-x}$: היא נכונה רק במידה שווה'
+        feedback: >-
+          הנוסחה לטור הנדסי נכונה בכל נקודה עם $|x|<1$ (מאינפי 1). ההצדקה נדרשת לגזירה.
+        misconception: MC-c4-pointwise-is-uniform
+
+  - id: Q-5.3-integrate-sin
+    type: numeric
+    objectives: [OBJ-5.3-2, OBJ-5.3-3]
+    level: mid
+    prompt: >-
+      חשבו את $\int_0^\pi\left(\sum_{n=1}^\infty\frac{\sin nx}{2^n}\right)dx$. תשובה מדויקת (אפשר לכתוב ln). רמז: לאחר
+      האינטגרציה מופיע $\sum_{n\text{ odd}}\frac{2}{n2^n}$, והשתמשו ב-$\sum_{n\ge1}\frac{t^n}{n}=-\ln(1-t)$.
+    answer: 1.09861228867
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. מבחן ה-M ($\frac1{2^n}$) מתיר אינטגרציה איבר-איבר: $\int_0^\pi\sin nx\,dx=\frac{1-(-1)^n}{n}$, שהוא $\frac2n$
+      ל-$n$ אי-זוגי ו-$0$ לזוגי. לכן הסכום $\sum_{n\text{ odd}}\frac{2}{n2^n}=-\ln\left(1-\tfrac12\right)+\ln\left(1+\tfrac12\right)=\ln3$.
+    wrongFeedback: >-
+      אחרי אינטגרציה איבר-איבר נשארים רק האיברים האי-זוגיים: $\sum_{n\text{ odd}}\frac{t^n}{n}=\frac12\left[-\ln(1-t)+\ln(1+t)\right]$ עם $t=\frac12$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $\int_0^\pi\sin nx\,dx$ אינו $0$ ל-$n$ אי-זוגי: הוא $\frac2n$. (על $[0,2\pi]$ כל האינטגרלים היו $0$.)
+      - value: 0.69314718056
+        feedback: >-
+          $\ln 2=\sum\frac{1}{n2^n}$ על כל ה-$n$. כאן רק האי-זוגיים נשארים, כל אחד פעמיים.
+
+  - id: Q-5.3-nonneg-dini
+    type: twotier
+    objectives: [OBJ-5.3-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f_n\ge0$ רציפות בקטע $[a,b]$, והטור $\sum f_n$ מתכנס בכל נקודה לפונקציה **רציפה** $S$. נכון או לא נכון: ההתכנסות
+      במידה שווה ב-$[a,b]$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון: משפט דיני על הסכומים החלקיים. $S_N$ רציפות, עולות ב-$N$ (כי $f_n\ge0$), מתכנסות לגבול רציף בקטע סגור.
+      - text: לא נכון
+        feedback: >-
+          הדוגמה $\sum x^n(1-x)$ ב-$[0,1]$ אינה מתאימה: הסכום שלה **לא** רציף ב-$1$. כאן כל ההנחות של דיני מתקיימות.
+        misconception: MC-c4-dini-drop-hypothesis
+    reasons:
+      - text: 'הסכומים החלקיים רציפים ועולים ב-$N$, הגבול רציף והקטע סגור: משפט דיני (שיעור 4.3)'
+        correct: true
+        feedback: >-
+          בדיוק. אי-השליליות היא שנותנת את המונוטוניות; בלעדיה הטענה נכשלת.
+      - text: 'סכום רציף של טור פונקציות רציפות מבטיח התכנסות במידה שווה'
+        feedback: >-
+          בלי אי-שליליות זה לא נכון: $\sum\frac{\sin nx}{n}$ ב-$\left(0,\pi\right]$ סכומו רציף וההתכנסות אינה במידה שווה.
+        misconception: MC-c5-sum-continuous-means-uniform
+      - text: 'האיברים אי-שליליים, ולכן הטור מתכנס בהחלט, ולכן במידה שווה'
+        feedback: >-
+          התכנסות בהחלט בכל נקודה לא גוררת מידה שווה ($\sum\frac{x^2}{(1+x^2)^n}$). מה שעובד כאן הוא דיני.
+        misconception: MC-c5-absolute-implies-uniform
+
+  - id: Q-5.3-exp-integral
+    type: numeric
+    objectives: [OBJ-5.3-2, OBJ-5.3-3]
+    level: exam
+    prompt: >-
+      $S(x)=\sum_{n=1}^\infty e^{-nx}$ עבור $x>0$. חשבו את $\int_1^2S(x)\,dx$ פעמיים: כטור (אינטגרציה איבר-איבר) וכאינטגרל של
+      הסכום הסגור. מה הערך? תשובה מדויקת (אפשר לכתוב ln ו-e).
+    answer: 0.313261687518
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\ln\left(1+\frac1e\right)$. ב-$[1,2]$ מבחן ה-M עם $e^{-n}$ מתיר אינטגרציה איבר-איבר:
+      $\sum\frac{e^{-n}-e^{-2n}}{n}=-\ln\left(1-e^{-1}\right)+\ln\left(1-e^{-2}\right)=\ln\left(1+e^{-1}\right)$. ובדרך השנייה
+      $S(x)=\frac{1}{e^x-1}$ ו-$\int_1^2\frac{dx}{e^x-1}=\left[\ln\left(1-e^{-x}\right)\right]_1^2$, אותו ערך.
+    wrongFeedback: >-
+      $\int_1^2e^{-nx}dx=\frac{e^{-n}-e^{-2n}}{n}$, והשתמשו ב-$\sum\frac{t^n}{n}=-\ln(1-t)$ פעמיים.
+    commonWrong:
+      - value: 0.458675145387
+        feedback: >-
+          זה $-\ln\left(1-e^{-1}\right)$ בלבד: שכחתם את התרומה של הגבול העליון, $-\sum\frac{e^{-2n}}{n}=\ln\left(1-e^{-2}\right)$.
+      - value: -0.313261687518
+        feedback: >-
+          הסימן הפוך: $S>0$, ולכן גם האינטגרל חיובי.
+
+  - id: Q-5.3-termwise-int-proof
+    type: rank
+    objectives: [OBJ-5.3-2]
+    level: exam
+    prompt: >-
+      הוכחה: אם $f_n$ רציפות ב-$[a,b]$ ו-$\sum f_n$ מתכנס במידה שווה ב-$[a,b]$ לסכום $S$, אז
+      $\int_a^bS=\sum_{n=1}^\infty\int_a^bf_n$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: partial
+        label: 'נסמן $S_N=\sum_{n=1}^Nf_n$. כל $S_N$ רציפה, ו-$S_N\to S$ במידה שווה ב-$[a,b]$.'
+      - id: cont
+        label: '$S$ רציפה (שיעור 4.3), ולכן אינטגרבילית ב-$[a,b]$.'
+      - id: swap
+        label: 'לפי החלפת גבול ואינטגרל (שיעור 4.4): $\int_a^bS_N\to\int_a^bS$.'
+      - id: linear
+        label: 'מלינאריות האינטגרל (סכום סופי) ומהשלב הקודם: $\sum_{n=1}^N\int_a^bf_n=\int_a^bS_N\to\int_a^bS$.'
+      - id: done
+        label: 'כלומר הסכומים החלקיים של הטור $\sum\int_a^bf_n$ שואפים ל-$\int_a^bS$: $\sum_{n=1}^\infty\int_a^bf_n=\int_a^bS$.'
+    order: [partial, cont, swap, linear, done]
+    correctFeedback: >-
+      נכון. כל הטענה היא המשפט של שיעור 4.4 על סדרת הסכומים החלקיים, ועוד לינאריות לסכום סופי.
+    wrongFeedback: >-
+      עוברים לסכומים החלקיים, מוודאים שהגבול אינטגרבילי, מחליפים גבול ואינטגרל, ורק בסוף מפרקים את $\int S_N$ לסכום סופי.

@@ -1,0 +1,286 @@
+# Chapter 2 — exam questions in the style of an 80132 final (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Every number recomputed in screens/tools/recompute-ch2.py.
+chapter: 2
+questions:
+  - id: Q-2-exam-1
+    type: exam
+    title: הצבה שמשקפת את הקטע
+    prompt: >-
+      תהי $f$ פונקציה רציפה בקטע $[0,1]$.
+    parts:
+      - label: א
+        points: 11
+        type: open
+        objectives: [OBJ-2.1-2]
+        prompt: >-
+          הוכיחו ש-$\int_0^{\pi}x\,f(\sin x)\,dx=\frac{\pi}{2}\int_0^{\pi}f(\sin x)\,dx$.
+        solution:
+          - kind: given
+            text: '$f$ רציפה ב-$[0,1]$, ולכל $x\in[0,\pi]$ מתקיים $\sin x\in[0,1]$.'
+          - kind: goal
+            text: '$I=\frac\pi2J$, כאשר $I=\int_0^\pi x\,f(\sin x)\,dx$ ו-$J=\int_0^\pi f(\sin x)\,dx$.'
+          - kind: idea
+            text: >-
+              ההצבה $x=\pi-t$ מעבירה את $[0,\pi]$ לעצמו, משאירה את $\sin x$ כמו שהוא ומחליפה את $x$ ב-$\pi-t$. האינטגרל
+              $I$ חוזר עם סימן מינוס, ומקבלים משוואה ב-$I$.
+          - kind: step
+            text: >-
+              $h(x)=x\,f(\sin x)$ ו-$f(\sin x)$ רציפות ב-$[0,\pi]$ (הרכבה ומכפלה של רציפות), ולכן אינטגרביליות, ו-$I$, $J$
+              מוגדרים.
+          - kind: theorem
+            text: >-
+              כלל ההצבה לאינטגרל מסוים עם $\varphi(t)=\pi-t$, שגזירה ברציפות ב-$[0,\pi]$, $\varphi'(t)=-1$, $\varphi(0)=\pi$,
+              $\varphi(\pi)=0$, ו-$h$ רציפה בקטע $[0,\pi]$ שמכיל את התמונה של $\varphi$:
+              $\int_{\varphi(0)}^{\varphi(\pi)}h(x)\,dx=\int_0^\pi h(\varphi(t))\,\varphi'(t)\,dt$.
+          - kind: computation
+            text: >-
+              האגף השמאלי הוא $\int_\pi^0h=-I$. באגף הימני $h(\pi-t)=(\pi-t)\,f(\sin(\pi-t))=(\pi-t)\,f(\sin t)$, כי
+              $\sin(\pi-t)=\sin t$. לכן $-I=-\int_0^\pi(\pi-t)\,f(\sin t)\,dt$.
+          - kind: step
+            text: >-
+              מלינאריות האינטגרל: $I=\pi\int_0^\pi f(\sin t)\,dt-\int_0^\pi t\,f(\sin t)\,dt=\pi J-I$.
+          - kind: result
+            text: '$2I=\pi J$, כלומר $\int_0^{\pi}x\,f(\sin x)\,dx=\frac{\pi}{2}\int_0^{\pi}f(\sin x)\,dx$.'
+        rubric:
+          - text: מבחינים שהאינטגרלים קיימים (רציפות של האינטגרנדים)
+            weight: 1
+          - text: בוחרים את ההצבה x = π − t ומפעילים את כלל ההצבה עם הגבולות הנכונים והסימן של הנגזרת
+            weight: 3
+          - text: משתמשים בזהות sin(π − t) = sin t כדי לקבל שוב את f(sin t)
+            weight: 2
+          - text: מפרקים בלינאריות ופותרים את המשוואה ב-I
+            weight: 3
+
+      - label: ב
+        points: 8
+        type: numeric
+        standalone: false
+        objectives: [OBJ-2.1-2, OBJ-2.4-1]
+        prompt: >-
+          חשבו בעזרת סעיף א את $\int_0^{\pi}x\sin^3x\,dx$. תשובה מדויקת (למשל 2pi/3).
+        answer: 2.094395102393
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac{2\pi}{3}$. עם $f(s)=s^3$: $\frac\pi2\int_0^\pi\sin^3x\,dx$, ו-$\int_0^\pi\sin^3x\,dx=\Big[-\cos x+\frac{\cos^3x}{3}\Big]_0^\pi=\frac43$.
+        wrongFeedback: >-
+          לפי סעיף א מספיק לחשב את $\int_0^\pi\sin^3x\,dx$: כתבו $\sin^3x=(1-\cos^2x)\sin x$ והציבו $u=\cos x$.
+        commonWrong:
+          - value: 4.188790204786
+            feedback: >-
+              $\frac{4\pi}{3}=\pi\cdot\frac43$: לא חילקתם ב-$2$. בסעיף א $2I=\pi J$.
+            misconception: MC-c2-recurring-integral
+          - value: 0.666666666667
+            feedback: >-
+              $\frac23=\frac12\cdot\frac43$: הגורם הוא $\frac\pi2$, לא $\frac12$.
+
+      - label: ג
+        points: 6
+        type: twotier
+        objectives: [OBJ-2.1-2]
+        prompt: >-
+          נכון או לא נכון: לכל $g$ רציפה ב-$[0,\pi]$ מתקיים $\int_0^\pi x\,g(x)\,dx=\frac\pi2\int_0^\pi g(x)\,dx$.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. $g(x)=x$: אגף שמאל $\int_0^\pi x^2\,dx=\frac{\pi^3}{3}$, ואגף ימין $\frac\pi2\cdot\frac{\pi^2}{2}=\frac{\pi^3}{4}$.
+          - text: נכון
+            feedback: >-
+              בדקו את $g(x)=x$: $\frac{\pi^3}{3}\ne\frac{\pi^3}{4}$. בסעיף א השתמשנו בזהות $\sin(\pi-t)=\sin t$.
+            misconception: MC-c2-symmetry-assumed
+        reasons:
+          - text: 'ההוכחה של סעיף א צריכה ש-$g(\pi-x)=g(x)$, ו-$g(x)=x$ אינה מקיימת זאת'
+            correct: true
+            feedback: >-
+              בדיוק. כל $g$ סימטרית סביב $\frac\pi2$ מקיימת את הזהות, למשל $g(x)=f(\sin x)$ או $g(x)=\cos^2x$.
+          - text: 'ההצבה $x=\pi-t$ מעבירה את $[0,\pi]$ לעצמו, ולכן אינה משנה את האינטגרנד'
+            feedback: >-
+              הקטע עובר לעצמו, אבל האינטגרנד הופך ל-$(\pi-t)\,g(\pi-t)$. רק כש-$g(\pi-t)=g(t)$ חוזר אותו $g$.
+            misconception: MC-c2-symmetry-assumed
+
+  - id: Q-2-exam-2
+    type: exam
+    title: נוסחת נסיגה וגבול
+    prompt: >-
+      לכל $n\ge0$ שלם נגדיר $I_n=\int_0^1x^ne^x\,dx$.
+    parts:
+      - label: א
+        points: 12
+        type: open
+        objectives: [OBJ-2.2-1]
+        prompt: >-
+          הוכיחו ש-$I_n=e-nI_{n-1}$ לכל $n\ge1$, ושאם $n\ge0$ אז $0<I_n<\frac{e}{n+1}$. הסיקו ש-$I_n\to0$.
+        solution:
+          - kind: given
+            text: '$I_n=\int_0^1x^ne^x\,dx$; האינטגרנד רציף ב-$[0,1]$, ולכן האינטגרל קיים.'
+          - kind: goal
+            text: 'נוסחת הנסיגה, החסמים $0<I_n<\frac{e}{n+1}$, ו-$\lim I_n=0$.'
+          - kind: idea
+            text: >-
+              אינטגרציה בחלקים עם $u=x^n$ מורידה את החזקה באחד. את החסמים נותנים $1\le e^x\le e$ ומונוטוניות האינטגרל.
+          - kind: theorem
+            text: >-
+              אינטגרציה בחלקים עם $u=x^n$, $v'=e^x$ (שתיהן גזירות ברציפות ב-$[0,1]$), $u'=nx^{n-1}$, $v=e^x$:
+              $I_n=\big[x^ne^x\big]_0^1-n\int_0^1x^{n-1}e^x\,dx$.
+          - kind: computation
+            text: >-
+              $\big[x^ne^x\big]_0^1=1\cdot e-0^n\cdot1=e$, כי $n\ge1$. לכן $I_n=e-nI_{n-1}$.
+          - kind: step
+            text: >-
+              לכל $x\in[0,1]$: $0\le x^ne^x\le e\,x^n$. ממונוטוניות האינטגרל $0\le I_n\le e\int_0^1x^n\,dx=\frac{e}{n+1}$.
+          - kind: step
+            text: >-
+              אי-השוויונות חזקים: $g_1(x)=x^ne^x$ ו-$g_2(x)=e\,x^n-x^ne^x=x^n(e-e^x)$ רציפות ואי-שליליות ב-$[0,1]$,
+              וב-$x_0=\frac12$ שתיהן חיוביות ממש. מרציפות יש $0<\delta\le\frac12$ כך ש-$g_i>\frac{g_i(x_0)}{2}$
+              ב-$[x_0-\delta,x_0+\delta]\subseteq[0,1]$. מאדיטיביות ומונוטוניות האינטגרל (ו-$g_i\ge0$ מחוץ לקטע הזה)
+              $\int_0^1g_i\ge\int_{x_0-\delta}^{x_0+\delta}g_i\ge2\delta\cdot\frac{g_i(x_0)}{2}>0$. מכאן $I_n>0$
+              ו-$\frac{e}{n+1}-I_n>0$.
+          - kind: step
+            text: >-
+              $\frac{e}{n+1}\to0$, ולפי כלל הסנדוויץ' $I_n\to0$.
+          - kind: result
+            text: '$I_n=e-nI_{n-1}$ לכל $n\ge1$, $0<I_n<\frac{e}{n+1}$ לכל $n\ge0$, ו-$\lim_{n\to\infty}I_n=0$.'
+        rubric:
+          - text: בוחרים u = x בחזקת n ומפעילים אינטגרציה בחלקים נכון, כולל האיבר שבגבולות (0 בחזקת n שווה 0 כי n ≥ 1)
+            weight: 4
+          - text: חוסמים את האינטגרנד בין 0 ל-e כפול x בחזקת n ומשתמשים במונוטוניות האינטגרל
+            weight: 3
+          - text: מנמקים את אי-השוויונות החזקים (פונקציה רציפה חיובית בנקודה)
+            weight: 2
+          - text: מסיקים את הגבול בסנדוויץ'
+            weight: 1
+
+      - label: ב
+        points: 6
+        type: numeric
+        standalone: false
+        objectives: [OBJ-2.2-1]
+        prompt: >-
+          חשבו את $I_3$. תשובה מדויקת (למשל 6-2e).
+        answer: 0.563436343082
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $6-2e$. $I_0=e-1$, $I_1=e-(e-1)=1$, $I_2=e-2$, $I_3=e-3(e-2)=6-2e$. בדיקה מול החסם: $0<0.563<\frac e4\approx0.680$.
+        wrongFeedback: 'התחילו מ-$I_0=\int_0^1e^x\,dx=e-1$ והפעילו את הנסיגה שלוש פעמים.'
+        commonWrong:
+          - value: 37.49250925534
+            feedback: >-
+              $16e-6$ מתקבל מ-$I_n=e+nI_{n-1}$: סימן הפוך באינטגרציה בחלקים. ובכל מקרה הוא מפר את החסם $I_3<\frac e4$.
+            misconception: MC-c2-parts-sign
+
+      - label: ג
+        points: 7
+        type: numeric
+        standalone: false
+        objectives: [OBJ-2.2-1]
+        prompt: >-
+          חשבו את $\lim_{n\to\infty}nI_n$. תשובה מדויקת (למשל e).
+        answer: 2.718281828459
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $e$. מהנסיגה $(n+1)I_n=e-I_{n+1}\to e$, כי $I_{n+1}\to0$. לכן $nI_n=\frac{n}{n+1}\cdot(n+1)I_n\to1\cdot e$.
+        wrongFeedback: >-
+          כתבו את הנסיגה עבור $n+1$: $I_{n+1}=e-(n+1)I_n$, ובודדו את $(n+1)I_n$.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              $I_n\to0$, אבל מוכפלת ב-$n\to\infty$. החסם $I_n<\frac{e}{n+1}$ מראה ש-$nI_n$ חסומה, לא שהיא שואפת
+              ל-$0$; הנסיגה נותנת את הגבול המדויק.
+            misconception: MC-c2-both-to-zero-ratio-one
+          - value: 1
+            feedback: >-
+              $I_1=1$, אבל הגבול נקבע ב-$n\to\infty$: $(n+1)I_n=e-I_{n+1}$.
+
+  - id: Q-2-exam-3
+    type: exam
+    title: השרשרת התלויה, ואורך מול מיתר
+    prompt: >-
+      נסמן $\cosh x=\frac{e^x+e^{-x}}{2}$ ו-$\sinh x=\frac{e^x-e^{-x}}{2}$; אז $(\cosh x)'=\sinh x$, $(\sinh x)'=\cosh x$
+      ו-$\cosh^2x-\sinh^2x=1$. נתבונן בגרף של $y=\cosh x$ בקטע $[0,\ln2]$.
+    parts:
+      - label: א
+        points: 6
+        type: numeric
+        objectives: [OBJ-2.5-2]
+        prompt: >-
+          חשבו את אורך הגרף. תשובה מדויקת (אפשר לכתוב שבר).
+        answer: 0.75
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac34$. $\sqrt{1+\sinh^2x}=\cosh x$, ולכן האורך $\int_0^{\ln2}\cosh x\,dx=\sinh(\ln2)=\frac{2-\frac12}{2}$.
+        wrongFeedback: 'השתמשו ב-$1+\sinh^2x=\cosh^2x$, ו-$e^{\ln2}=2$.'
+        commonWrong:
+          - value: 0.81532359028
+            feedback: >-
+              $\frac{\ln2}{2}+\frac{15}{32}=\int_0^{\ln2}\left(1+\sinh^2x\right)dx$: חסר השורש.
+            misconception: MC-c2-arclength-formula
+          - value: 1.25
+            feedback: >-
+              $\frac54=\cosh(\ln2)$: זה הגובה של הגרף בקצה, לא האורך. $\int\cosh x\,dx=\sinh x$, ו-$\sinh0=0$.
+
+      - label: ב
+        points: 7
+        type: numeric
+        objectives: [OBJ-2.5-3]
+        prompt: >-
+          מסובבים את התחום שמתחת לגרף סביב ציר ה-$x$. חשבו את הנפח. תשובה מדויקת (למשל pi(ln(2)/2+15/32)).
+        answer: 2.561414601522
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\pi\left(\frac{\ln2}{2}+\frac{15}{32}\right)$. $\cosh^2x=\frac{1+\cosh2x}{2}$, ולכן
+          $\pi\int_0^{\ln2}\cosh^2x\,dx=\pi\Big[\frac x2+\frac{\sinh2x}{4}\Big]_0^{\ln2}$, ו-$\sinh(2\ln2)=\frac{4-\frac14}{2}=\frac{15}{8}$.
+        wrongFeedback: 'הנפח $\pi\int_0^{\ln2}\cosh^2x\,dx$; השתמשו ב-$\cosh^2x=\frac{1+\cosh2x}{2}$.'
+        commonWrong:
+          - value: 2.356194490192
+            feedback: '$\frac{3\pi}{4}=\pi\int_0^{\ln2}\cosh x\,dx$: הרדיוס לא הועלה בריבוע.'
+            misconception: MC-c2-disc-radius-not-squared
+
+      - label: ג
+        points: 12
+        type: open
+        objectives: [OBJ-2.5-2]
+        prompt: >-
+          תהי $f$ גזירה ברציפות בקטע $[a,b]$, $a<b$, ויהי $L$ אורך הגרף שלה. הוכיחו ש-$L\ge\sqrt{(b-a)^2+(f(b)-f(a))^2}$:
+          הגרף ארוך לפחות כמו הקטע הישר בין קצותיו.
+        solution:
+          - kind: given
+            text: '$f$ גזירה ברציפות ב-$[a,b]$, $a<b$, ו-$L=\int_a^b\sqrt{1+f''(x)^2}\,dx$.'
+          - kind: goal
+            text: '$L\ge D$, כאשר $D=\sqrt{(b-a)^2+(f(b)-f(a))^2}$.'
+          - kind: idea
+            text: >-
+              נחסום את $\sqrt{1+s^2}$ מלמטה בפונקציה לינארית $p+qs$, כאשר $(p,q)$ הוא וקטור יחידה בכיוון המיתר; את
+              הפונקציה הלינארית ב-$s=f'(x)$ יודעים לבצע לה אינטגרציה בעזרת ניוטון-לייבניץ.
+          - kind: definition
+            text: >-
+              $D\ge b-a>0$. נגדיר $p=\frac{b-a}{D}$ ו-$q=\frac{f(b)-f(a)}{D}$; אז $p^2+q^2=1$.
+          - kind: step
+            text: >-
+              לכל $s$ ממשי: $(1+s^2)(p^2+q^2)-(p+qs)^2=p^2s^2-2pqs+q^2=(ps-q)^2\ge0$. לכן $1+s^2\ge(p+qs)^2$,
+              ו-$\sqrt{1+s^2}\ge|p+qs|\ge p+qs$.
+          - kind: step
+            text: >-
+              עם $s=f'(x)$: לכל $x\in[a,b]$ מתקיים $\sqrt{1+f'(x)^2}\ge p+q\,f'(x)$. שתי הפונקציות רציפות, ולפי מונוטוניות
+              האינטגרל $L\ge p(b-a)+q\int_a^bf'(x)\,dx$.
+          - kind: theorem
+            text: >-
+              $f'$ רציפה ולכן אינטגרבילית, ו-$f$ פונקציה קדומה שלה; לפי ניוטון-לייבניץ $\int_a^bf'(x)\,dx=f(b)-f(a)$.
+          - kind: computation
+            text: >-
+              $L\ge\frac{(b-a)^2}{D}+\frac{(f(b)-f(a))^2}{D}=\frac{D^2}{D}=D$.
+          - kind: check
+            text: >-
+              לגרף של סעיף א: $L=\frac34$ ו-$D=\sqrt{\ln^22+\frac{1}{16}}\approx0.7369<0.75$. ולפונקציה לינארית יש שוויון,
+              כי שם $ps-q=0$ לכל $x$.
+          - kind: result
+            text: '$L\ge\sqrt{(b-a)^2+(f(b)-f(a))^2}$ לכל $f$ גזירה ברציפות ב-$[a,b]$.'
+        rubric:
+          - text: מגדירים את וקטור היחידה בכיוון המיתר ומנסחים את החסם הלינארי מלמטה לשורש
+            weight: 3
+          - text: מוכיחים את אי-השוויון האלגברי (ריבוע של הפרש), כולל המעבר מריבועים לשורש
+            weight: 3
+          - text: מבצעים אינטגרציה לאי-השוויון במונוטוניות ומשתמשים בניוטון-לייבניץ ל-f'
+            weight: 4
+          - text: מצמצמים את הביטוי ל-D ומסיקים את הטענה
+            weight: 2

@@ -1,0 +1,426 @@
+# Lesson 1.5 — the fundamental theorem of calculus.
+# Objectives (src/course.ts):
+#   OBJ-1.5-1  the accumulation function of an integrable f is continuous, and differentiable with F' = f at every continuity point of f
+#   OBJ-1.5-2  state and prove the Newton–Leibniz formula for an integrable function that has an antiderivative
+#   OBJ-1.5-3  differentiate integrals with variable limits; an integrable function without an antiderivative
+# Antiderivatives used here are only those known from derivatives (polynomials, exp, sin, cos, 1/x); techniques come in chapter 2.
+# Keys recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1.5-F-sgn
+    type: expr
+    objectives: [OBJ-1.5-1]
+    level: basic
+    prompt: >-
+      תהי $f(x)=\operatorname{sgn}x$ על $[-1,1]$ (כלומר $-1$ ל-$x<0$, $0$ ב-$0$, $1$ ל-$x>0$), ו-$F(x)=\int_{-1}^x f(t)\,dt$.
+      כתבו נוסחה ל-$F(x)$ לכל $x\in[-1,1]$ (אפשר להשתמש ב-abs).
+    answer: 'abs(x) - 1'
+    answerTex: '$F(x)=|x|-1$'
+    variables: [x]
+    domain: [-1, 1]
+    correctFeedback: >-
+      נכון. ל-$x\le0$: $F(x)=\int_{-1}^x(-1)\,dt=-(x+1)=-x-1$. ל-$x>0$: $F(x)=F(0)+\int_0^x1\,dt=-1+x$. ביחד $|x|-1$:
+      רציפה, עם "פינה" ב-$0$ במקום שבו $f$ קופצת.
+    wrongFeedback: >-
+      התחילו מ-$F(-1)=0$. חשבו את $F$ בנפרד ל-$x\le0$ ול-$x>0$ בעזרת אדיטיביות.
+    commonWrong:
+      - expr: 'abs(x)'
+        feedback: >-
+          $|x|$ היא פונקציה שנגזרתה $\operatorname{sgn}x$ (חוץ מב-$0$), אבל הפונקציה הצוברת מתחילה מ-$F(-1)=\int_{-1}^{-1}f=0$,
+          ו-$|{-1}|=1\ne0$. צריך $|x|-1$.
+        misconception: MC-c1-accumulation-any-antiderivative
+      - expr: 'x + 1'
+        feedback: >-
+          זה נכון רק ל-$x\le0$ עם סימן הפוך: שם $f=-1$, ולכן $F(x)=-(x+1)$. אחרי $0$ $F$ עולה שוב.
+
+  - id: Q-1.5-F-continuous
+    type: twotier
+    objectives: [OBJ-1.5-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f$ אינטגרבילית ב-$[a,b]$ (אולי עם הרבה נקודות אי-רציפות), ו-$F(x)=\int_a^x f$. נכון או לא נכון: $F$ רציפה
+      בכל $[a,b]$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. אינטגרציה "מחליקה": $F$ רציפה תמיד, גם כש-$f$ קופצת.
+      - text: לא נכון; $F$ קופצת בכל נקודה שבה $f$ קופצת
+        feedback: >-
+          קפיצה של $f$ יוצרת ב-$F$ שינוי שיפוע, לא קפיצה: ל-$\operatorname{sgn}$ על $[-1,1]$, $F(x)=|x|-1$ רציפה.
+        misconception: MC-c1-F-inherits-discontinuity
+    reasons:
+      - text: 'אם $|f|\le M$ אז $|F(x)-F(y)|=\left|\int_y^x f\right|\le M|x-y|$'
+        correct: true
+        feedback: >-
+          בדיוק: $F$ אפילו ליפשיצית. משתמשים באדיטיביות ובאי-שוויון $\left|\int g\right|\le\int|g|$ (שיעור 1.4).
+      - text: '$F$ גזירה בכל נקודה ו-$F''=f$, ופונקציה גזירה רציפה'
+        feedback: >-
+          $F$ גזירה עם $F'(x_0)=f(x_0)$ רק בנקודות רציפות של $f$. ל-$\operatorname{sgn}$, $F=|x|-1$ אינה גזירה ב-$0$, ובכל
+          זאת רציפה שם.
+        misconception: MC-c1-F-derivative-always-f
+
+  - id: Q-1.5-nl-sin
+    type: numeric
+    objectives: [OBJ-1.5-2]
+    level: basic
+    prompt: >-
+      חשבו את $\int_0^{\pi}\sin x\,dx$ בנוסחת ניוטון-לייבניץ.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $(-\cos x)'=\sin x$, ולכן $\int_0^\pi\sin x\,dx=-\cos\pi-(-\cos0)=1+1=2$. (חיובי, כמו שצריך: $\sin\ge0$
+      ב-$[0,\pi]$.)
+    wrongFeedback: >-
+      מצאו $F$ עם $F'=\sin x$ ובדקו בגזירה, ואז $F(\pi)-F(0)$.
+    commonWrong:
+      - value: -2
+        feedback: >-
+          השתמשתם ב-$\cos x$ כפונקציה קדומה, אבל $(\cos x)'=-\sin x$. הקדומה היא $-\cos x$. התוצאה השלילית לאינטגרל של
+          פונקציה אי-שלילית היא סימן אזהרה.
+        misconception: MC-c1-antiderivative-vs-derivative
+      - value: 0
+        feedback: >-
+          $\sin\pi-\sin0=0$: הצבתם את $\sin$ עצמה במקום פונקציה קדומה שלה.
+        misconception: MC-c1-antiderivative-vs-derivative
+
+  - id: Q-1.5-nl-mixed
+    type: numeric
+    objectives: [OBJ-1.5-2]
+    level: basic
+    prompt: >-
+      חשבו את $\int_1^2\left(3x^2+\frac1x\right)dx$. תשובה מדויקת (אפשר לכתוב $\ln$).
+    answer: 7.69314718055995
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $7+\ln2$. $F(x)=x^3+\ln x$ מקיימת $F'=3x^2+\frac1x$ ב-$[1,2]$, ולכן $F(2)-F(1)=8+\ln2-1=7+\ln2$.
+    wrongFeedback: >-
+      פונקציה קדומה של $3x^2$ היא $x^3$, ושל $\frac1x$ (ל-$x>0$) היא $\ln x$. בדקו בגזירה.
+    commonWrong:
+      - value: 7.75
+        feedback: >-
+          לקחתם $-\frac1{x^2}$ בתור קדומה של $\frac1x$, אבל $-\frac1{x^2}$ היא ה**נגזרת** של $\frac1x$. הקדומה היא $\ln x$.
+        misconception: MC-c1-antiderivative-vs-derivative
+      - value: 8.69314718055995
+        feedback: >-
+          זה $F(2)=8+\ln2$ לבדו. $F(2)-F(1)=(8+\ln2)-(1+\ln1)$, ו-$\ln1=0$: לא לשכוח להחסיר את $F(1)=1$.
+
+  - id: Q-1.5-var-upper
+    type: expr
+    objectives: [OBJ-1.5-3]
+    level: basic
+    prompt: >-
+      תהי $G(x)=\int_0^x\sqrt{1+t^3}\,dt$ ל-$x\ge0$. חשבו את $G'(x)$ (במשתנה x).
+    answer: 'sqrt(1 + x^3)'
+    answerTex: '$G''(x)=\sqrt{1+x^3}$'
+    variables: [x]
+    domain: [0, 2]
+    correctFeedback: >-
+      נכון. $\sqrt{1+t^3}$ רציפה, ולכן לפי המשפט היסודי $G'(x)$ הוא ערך הפונקציה בגבול העליון. לא צריך (ואי אפשר
+      בנוסחה אלמנטרית) לחשב את האינטגרל עצמו.
+    wrongFeedback: >-
+      המשפט היסודי: בכל נקודת רציפות של הפונקציה שמתחת לאינטגרל, הנגזרת של $\int_0^x$ שלה היא הערך שלה ב-$x$.
+    commonWrong:
+      - expr: '3*x^2/(2*sqrt(1 + x^3))'
+        feedback: >-
+          גזרתם את הפונקציה שמתחת לאינטגרל. הנגזרת של האינטגרל היא הפונקציה עצמה, לא הנגזרת שלה.
+        misconception: MC-c1-antiderivative-vs-derivative
+
+  - id: Q-1.5-F-corner
+    type: mc
+    objectives: [OBJ-1.5-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      תהי $f=\operatorname{sgn}$ על $[-1,1]$ ו-$F(x)=\int_{-1}^x f$. מה נכון?
+    choices:
+      - text: '$F$ רציפה בכל הקטע, גזירה בכל $x\ne0$ עם $F''(x)=\operatorname{sgn}x$, ואינה גזירה ב-$0$'
+        correct: true
+        feedback: >-
+          נכון. $F=|x|-1$. בנקודות $x\ne0$ הפונקציה $\operatorname{sgn}$ רציפה, והמשפט היסודי נותן $F'=f$; ב-$0$, נקודת
+          האי-רציפות, הנגזרות החד-צדדיות $\pm1$ שונות.
+      - text: '$F$ קופצת ב-$0$, כמו $f$'
+        feedback: >-
+          $F$ ליפשיצית עם קבוע $1$ ($|f|\le1$), ולכן רציפה. הקפיצה של $f$ הופכת ב-$F$ לפינה.
+        misconception: MC-c1-F-inherits-discontinuity
+      - text: '$F$ גזירה גם ב-$0$, ו-$F''(0)=\operatorname{sgn}0=0$'
+        feedback: >-
+          המשפט היסודי מבטיח $F'(x_0)=f(x_0)$ רק כש-$f$ רציפה ב-$x_0$. כאן $\frac{F(h)-F(0)}{h}=\frac{|h|}{h}$ אין לו גבול.
+        misconception: MC-c1-F-derivative-always-f
+
+  - id: Q-1.5-nl-singularity
+    type: twotier
+    objectives: [OBJ-1.5-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      סטודנט כתב: $\int_{-1}^{1}\frac{dx}{x^2}=\left[-\frac1x\right]_{-1}^{1}=-1-1=-2$. נכון או לא נכון?
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. פונקציה חיובית עם "אינטגרל" שלילי: משהו נשבר.
+      - text: נכון
+        feedback: >-
+          $\left(-\frac1x\right)'=\frac1{x^2}$ רק ל-$x\ne0$. ההנחות של הנוסחה לא מתקיימות בקטע שמכיל את $0$.
+        misconception: MC-c1-nl-across-singularity
+    reasons:
+      - text: '$\frac1{x^2}$ אינה חסומה ליד $0$, ולכן אינה אינטגרבילית רימן ב-$[-1,1]$; וגם $-\frac1x$ אינה מוגדרת ב-$0$, ולכן אינה פונקציה קדומה בכל הקטע'
+        correct: true
+        feedback: >-
+          בדיוק: שתי ההנחות של ניוטון-לייבניץ נכשלות. (בפרק 3 נראה שגם כאינטגרל מוכלל הוא מתבדר.)
+      - text: 'הנוסחה נכונה, אבל הקדומה צריכה להיות $\frac1x$'
+        feedback: >-
+          $\left(\frac1x\right)'=-\frac1{x^2}$, ולכן $-\frac1x$ היא אכן קדומה של $\frac1{x^2}$, בכל קטע שלא מכיל את $0$.
+          הבעיה היא הקטע, לא הקדומה.
+        misconception: MC-c1-antiderivative-vs-derivative
+      - text: 'החישוב נכון, כי $-\frac1x$ גזירה בכל נקודה שבה $\frac1{x^2}$ מוגדרת'
+        feedback: >-
+          הנוסחה דורשת פונקציה קדומה בכל הקטע $[a,b]$ ופונקציה אינטגרבילית בו. נקודה אחת שבה הפונקציה מתפוצצת מספיקה כדי
+          לשבור את שתיהן.
+        misconception: MC-c1-nl-across-singularity
+
+  - id: Q-1.5-var-chain
+    type: expr
+    objectives: [OBJ-1.5-3]
+    level: mid
+    prompt: >-
+      תהי $G(x)=\int_0^{x^2}\sin\left(t^2\right)dt$. חשבו את $G'(x)$ (במשתנה x).
+    answer: '2*x*sin(x^4)'
+    answerTex: '$G''(x)=2x\sin\left(x^4\right)$'
+    variables: [x]
+    domain: [-1.5, 1.5]
+    correctFeedback: >-
+      נכון. $G(x)=H(x^2)$ עם $H(u)=\int_0^u\sin(t^2)\,dt$ ו-$H'(u)=\sin(u^2)$. לפי כלל השרשרת
+      $G'(x)=\sin\left((x^2)^2\right)\cdot2x$.
+    wrongFeedback: >-
+      כתבו $G$ כהרכבה $H(x^2)$, גזרו את $H$ לפי המשפט היסודי, והכפילו בנגזרת הפנימית.
+    commonWrong:
+      - expr: 'sin(x^4)'
+        feedback: >-
+          חסרה הנגזרת הפנימית $2x$: הגבול העליון הוא $x^2$, לא $x$.
+        misconception: MC-c1-var-limit-chain
+      - expr: 'sin(x^2)'
+        feedback: >-
+          הצבתם $x$ במקום הגבול העליון $x^2$, ושכחתם את הנגזרת הפנימית. מציבים את הגבול העליון בפונקציה ומכפילים בנגזרתו.
+        misconception: MC-c1-var-limit-chain
+      - expr: '2*x*sin(x^2)'
+        feedback: >-
+          את הגבול העליון $x^2$ מציבים במקום $t$: $\sin\left((x^2)^2\right)=\sin(x^4)$.
+        misconception: MC-c1-var-limit-chain
+
+  - id: Q-1.5-sgn-no-antiderivative
+    type: twotier
+    objectives: [OBJ-1.5-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $\operatorname{sgn}$ אינטגרבילית ב-$[-1,1]$. נכון או לא נכון: יש לה פונקציה קדומה בקטע, כלומר $F$ גזירה בכל
+      $[-1,1]$ עם $F'=\operatorname{sgn}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. אינטגרביליות ופונקציה קדומה הן שתי תכונות שונות.
+      - text: 'נכון, $F(x)=|x|$'
+        feedback: >-
+          $|x|$ אינה גזירה ב-$0$. היא "כמעט" קדומה, אבל פונקציה קדומה צריכה $F'(x)=f(x)$ בכל נקודה בקטע.
+        misconception: MC-c1-F-derivative-always-f
+    reasons:
+      - text: 'אם $F''=\operatorname{sgn}$, אז מלגרנז'' $F=x+c_1$ ב-$(0,1]$ ו-$F=-x+c_2$ ב-$[-1,0)$; מרציפות ב-$0$, $F=|x|+F(0)$, שאינה גזירה ב-$0$: סתירה'
+        correct: true
+        feedback: >-
+          בדיוק. אותו טיעון מראה שנגזרת לא יכולה לקפוץ קפיצה רגילה.
+      - text: 'רק לפונקציה רציפה יש פונקציה קדומה'
+        feedback: >-
+          לא נכון: $F(x)=x^2\sin\frac1x$ ($F(0)=0$) גזירה בכל מקום, ונגזרתה $2x\sin\frac1x-\cos\frac1x$ (ו-$0$ ב-$0$) אינה
+          רציפה ב-$0$. לפונקציה הזו יש קדומה. הסיבה ש-$\operatorname{sgn}$ נכשלת היא דווקא הקפיצה.
+        misconception: MC-c1-antiderivative-needs-continuity
+
+  - id: Q-1.5-ftc-proof
+    type: rank
+    objectives: [OBJ-1.5-1]
+    level: mid
+    prompt: >-
+      הוכחה של המשפט היסודי: $f$ אינטגרבילית ב-$[a,b]$ ורציפה ב-$x_0\in(a,b)$, ו-$F(x)=\int_a^x f$. צריך להוכיח
+      $F'(x_0)=f(x_0)$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: rewrite
+        label: 'ל-$h\ne0$ קטן: $\frac{F(x_0+h)-F(x_0)}{h}-f(x_0)=\frac1h\int_{x_0}^{x_0+h}\left(f(t)-f(x_0)\right)dt$, מאדיטיביות ומהאינטגרל של קבוע.'
+      - id: eps
+        label: 'יהי $\varepsilon>0$. מרציפות ב-$x_0$ יש $\delta>0$ כך ש-$|t-x_0|<\delta$ גורר $|f(t)-f(x_0)|<\varepsilon$.'
+      - id: bound
+        label: 'ל-$0<|h|<\delta$: $\left|\frac1h\int_{x_0}^{x_0+h}(f(t)-f(x_0))\,dt\right|\le\frac1{|h|}\cdot\varepsilon|h|=\varepsilon$.'
+      - id: done
+        label: 'זו הגדרת הגבול: $\frac{F(x_0+h)-F(x_0)}{h}\to f(x_0)$, כלומר $F''(x_0)=f(x_0)$.'
+    order: [rewrite, eps, bound, done]
+    correctFeedback: >-
+      נכון. ההערכה בשלב השלישי משתמשת ב-$\left|\int g\right|\le\int|g|$ ובמונוטוניות (שיעור 1.4). הרציפות ב-$x_0$ נכנסת
+      רק שם, וזו הסיבה שבלי רציפות המסקנה עלולה להיכשל.
+    wrongFeedback: >-
+      קודם כותבים את מנת ההפרשים פחות $f(x_0)$ כאינטגרל אחד, אחר כך אפסילון ודלתא מהרציפות, ואז ההערכה.
+
+  - id: Q-1.5-F-derivative-point
+    type: twotier
+    objectives: [OBJ-1.5-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f$ אינטגרבילית ב-$[-1,1]$, $F(x)=\int_{-1}^x f$, ו-$F$ גזירה ב-$0$. נכון או לא נכון: $F'(0)=f(0)$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. גזירות של $F$ לא מספיקה; המשפט צריך רציפות של $f$.
+      - text: נכון, לפי המשפט היסודי
+        feedback: >-
+          המשפט היסודי מניח ש-$f$ **רציפה** ב-$0$. גזירות של $F$ ב-$0$ לא גוררת רציפות של $f$ שם.
+        misconception: MC-c1-F-derivative-always-f
+    reasons:
+      - text: '$f(0)=1$ ו-$f(x)=0$ לכל $x\ne0$: $F\equiv0$, גזירה בכל מקום, ו-$F''(0)=0\ne1=f(0)$'
+        correct: true
+        feedback: >-
+          בדיוק. שינוי בנקודה אחת לא משנה אף אינטגרל (שיעור 1.3), ולכן $F$ "לא רואה" את הערך $f(0)$.
+      - text: 'אם $F$ גזירה ב-$0$, אז $f$ רציפה ב-$0$'
+        feedback: >-
+          בדוגמה $f(0)=1$, $f=0$ בשאר: $F\equiv0$ גזירה, ו-$f$ לא רציפה ב-$0$.
+        misconception: MC-c1-F-derivative-always-f
+      - text: '$F$ רציפה ב-$0$, ולכן $f$ רציפה ב-$0$'
+        feedback: >-
+          $F$ רציפה **תמיד** (ליפשיצית), גם כש-$f$ קופצת. רציפות של $F$ לא אומרת דבר על רציפות של $f$.
+        misconception: MC-c1-F-inherits-discontinuity
+
+  - id: Q-1.5-nl-proof
+    type: rank
+    objectives: [OBJ-1.5-2]
+    level: exam
+    prompt: >-
+      הוכחה של נוסחת ניוטון-לייבניץ: $f$ אינטגרבילית ב-$[a,b]$, ו-$F$ גזירה ב-$[a,b]$ עם $F'=f$. צריך להוכיח
+      $\int_a^b f=F(b)-F(a)$. (שימו לב: אין הנחה ש-$f$ רציפה.)
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: partition
+        label: 'תהי $P=\{x_0<\dots<x_n\}$ חלוקה כלשהי של $[a,b]$.'
+      - id: lagrange
+        label: 'לפי משפט לגרנז'' על $F$ בכל $[x_{k-1},x_k]$ יש $\xi_k$ עם $F(x_k)-F(x_{k-1})=f(\xi_k)\Delta x_k$.'
+      - id: tele
+        label: 'סוכמים (סכום טלסקופי): $F(b)-F(a)=\sum_{k=1}^n f(\xi_k)\Delta x_k$.'
+      - id: between
+        label: 'זה סכום רימן, ולכן $L(f,P)\le F(b)-F(a)\le U(f,P)$.'
+      - id: done
+        label: 'החלוקה הייתה כלשהי, ולכן $\underline{\int_a^b} f\le F(b)-F(a)\le\overline{\int_a^b} f$; $f$ אינטגרבילית, ושני הקצוות שווים ל-$\int_a^b f$.'
+    order: [partition, lagrange, tele, between, done]
+    correctFeedback: >-
+      נכון. לגרנז' בוחר בכל קטע נקודה שבה סכום רימן שווה **בדיוק** ל-$F(b)-F(a)$. רציפות של $f$ לא נדרשת, אבל
+      אינטגרביליות כן: בלעדיה השלב האחרון לא סוגר.
+    wrongFeedback: >-
+      חלוקה כלשהי, לגרנז' בכל קטע, סכום טלסקופי, כליאה בין הסכומים של דרבו, ובסוף מעבר לסופרמום ולאינפימום.
+
+  - id: Q-1.5-antiderivative-not-integrable
+    type: twotier
+    objectives: [OBJ-1.5-2]
+    level: exam
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם ל-$f$ יש פונקציה קדומה בקטע $[a,b]$, אז $f$ אינטגרבילית רימן ב-$[a,b]$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. נגזרת יכולה להיות לא חסומה, ופונקציה לא חסומה אינה אינטגרבילית רימן.
+      - text: נכון
+        feedback: >-
+          ניוטון-לייבניץ מניח את שני הדברים בנפרד: אינטגרביליות **וגם** פונקציה קדומה. אחד לא נותן את השני.
+        misconception: MC-c1-antiderivative-implies-integrable
+    reasons:
+      - text: '$F(x)=x^2\sin\frac1{x^2}$, $F(0)=0$, גזירה בכל $[-1,1]$; $F''(x)=2x\sin\frac1{x^2}-\frac2x\cos\frac1{x^2}$ ל-$x\ne0$, ובנקודות $x_m=\frac1{\sqrt{2\pi m}}$ היא $-2\sqrt{2\pi m}\to-\infty$'
+        correct: true
+        feedback: >-
+          בדיוק. $F'(0)=\lim\frac{h^2\sin(1/h^2)}{h}=0$, ולכן $F$ גזירה בכל מקום, אבל $F'$ אינה חסומה ליד $0$.
+      - text: 'לפי ניוטון-לייבניץ $\int_a^b f=F(b)-F(a)$, ולכן האינטגרל קיים'
+        feedback: >-
+          זה מעגלי: הנוסחה מניחה ש-$f$ אינטגרבילית. היא לא מוכיחה זאת.
+        misconception: MC-c1-antiderivative-implies-integrable
+      - text: 'נגזרת היא תמיד פונקציה רציפה, ולכן אינטגרבילית'
+        feedback: >-
+          נגזרת לא חייבת להיות רציפה: הנגזרת של $x^2\sin\frac1x$ אינה רציפה ב-$0$, ולא חייבת להיות חסומה.
+        misconception: MC-c1-antiderivative-needs-continuity
+
+  - id: Q-1.5-var-both
+    type: expr
+    objectives: [OBJ-1.5-3]
+    level: exam
+    prompt: >-
+      תהי $G(x)=\int_x^{2x}e^{-t^2}\,dt$. חשבו את $G'(x)$ (במשתנה x).
+    answer: '2*exp(-4*x^2) - exp(-x^2)'
+    answerTex: '$G''(x)=2e^{-4x^2}-e^{-x^2}$'
+    variables: [x]
+    domain: [-1.5, 1.5]
+    correctFeedback: >-
+      נכון. עם $H(u)=\int_0^u e^{-t^2}dt$: $G(x)=H(2x)-H(x)$, ולכן $G'(x)=2H'(2x)-H'(x)=2e^{-4x^2}-e^{-x^2}$.
+    wrongFeedback: >-
+      פצלו ב-$0$: $\int_x^{2x}=\int_0^{2x}-\int_0^x$. גזרו כל חלק לפי המשפט היסודי וכלל השרשרת.
+    commonWrong:
+      - expr: '2*exp(-4*x^2) + exp(-x^2)'
+        feedback: >-
+          הגבול התחתון נכנס עם מינוס: $\int_x^{2x}=H(2x)-H(x)$.
+        misconception: MC-c1-var-limit-lower
+      - expr: 'exp(-4*x^2) - exp(-x^2)'
+        feedback: >-
+          חסרה הנגזרת הפנימית $2$ של הגבול העליון $2x$.
+        misconception: MC-c1-var-limit-chain
+
+  - id: Q-1.5-limit-quotient
+    type: numeric
+    objectives: [OBJ-1.5-3, OBJ-1.5-1]
+    level: exam
+    prompt: >-
+      חשבו את $\lim_{x\to0}\frac{1}{x^3}\int_0^x\sin\left(t^2\right)dt$. תשובה מדויקת.
+    answer: 0.333333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac13$. המונה והמכנה שואפים ל-$0$ (המונה רציף לפי שיעור 1.5), והמונה גזיר עם נגזרת $\sin(x^2)$ לפי המשפט
+      היסודי. לפי כלל לופיטל (מאינפי 1) הגבול הוא $\lim\frac{\sin(x^2)}{3x^2}=\frac13$.
+    wrongFeedback: >-
+      זו צורה של אפס חלקי אפס. גזרו את המונה לפי המשפט היסודי ואת המכנה כרגיל, והשתמשו ב-$\frac{\sin u}{u}\to1$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          הנגזרת של $x^3$ היא $3x^2$, לא $x^2$. $\frac{\sin(x^2)}{3x^2}\to\frac13$.
+      - value: 0
+        feedback: >-
+          $\int_0^x\sin(t^2)\,dt$ אכן קטן, אבל מסדר גודל $\frac{x^3}{3}$, כמו המכנה. צריך לחשב את היחס, לא רק לראות
+          שהמונה שואף ל-$0$.
+
+  - id: Q-1.5-which-antiderivative
+    type: multi
+    objectives: [OBJ-1.5-3, OBJ-1.5-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      לאילו מהפונקציות הבאות יש פונקציה קדומה בקטע $[-1,1]$ (פונקציה $F$ גזירה בכל הקטע עם $F'=f$)? סמנו את כולן.
+    choices:
+      - text: '$f(x)=e^{x^2}$'
+        correct: true
+        feedback: >-
+          נכון: $f$ רציפה, ולפי המשפט היסודי $F(x)=\int_{-1}^x e^{t^2}dt$ היא קדומה, אף שאין לה נוסחה אלמנטרית.
+      - text: '$f(x)=|x|$'
+        correct: true
+        feedback: >-
+          נכון: רציפה. במפורש $F(x)=\frac{x|x|}{2}$.
+      - text: '$f(x)=2x\sin\frac1x-\cos\frac1x$ ל-$x\ne0$, ו-$f(0)=0$'
+        correct: true
+        feedback: >-
+          נכון, אף שהיא לא רציפה ב-$0$: היא הנגזרת של $x^2\sin\frac1x$ (עם $0$ ב-$0$). נגזרת יכולה להיות לא רציפה.
+      - text: '$f(x)=\operatorname{sgn}x$'
+        feedback: >-
+          לא: מלגרנז' על כל צד, קדומה הייתה צריכה להיות $|x|+c$, שאינה גזירה ב-$0$. הפונקציה הצוברת $|x|-1$ אינה
+          קדומה, כי $F'(0)$ לא קיים.
+        misconception: MC-c1-F-derivative-always-f
+      - text: '$f(x)=\lfloor 2x\rfloor$'
+        feedback: >-
+          לא: גם לה קפיצות רגילות (ב-$-\frac12$, $0$, $\frac12$), ונגזרת לא קופצת קפיצה רגילה. היא אינטגרבילית (מונוטונית),
+          אבל בלי קדומה.
+        misconception: MC-c1-F-derivative-always-f

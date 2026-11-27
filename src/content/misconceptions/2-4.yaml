@@ -1,0 +1,37 @@
+# Misconceptions first detected in lesson 2.4 (trigonometric substitutions and roots).
+- id: MC-c2-weierstrass-dx
+  title: בהצבת טנגנס חצי הזווית שוכחים את הגורם 2 ב-dx
+  belief: >-
+    עם $t=\tan\frac x2$ מתקיים $dx=\frac{dt}{1+t^2}$, כמו ב-$t=\tan x$.
+  truth: >-
+    $x=2\arctan t$, ולכן $dx=\frac{2\,dt}{1+t^2}$. יחד עם $\sin x=\frac{2t}{1+t^2}$ ו-$\cos x=\frac{1-t^2}{1+t^2}$
+    אלה שלוש הנוסחאות של ההצבה.
+  remedy: { lesson: '2.4', label: 'הצבת טנגנס חצי הזווית' }
+
+- id: MC-c2-weierstrass-across-pi
+  title: מציבים טנגנס של חצי הזווית באינטגרל מסוים על קטע שמכיל את פאי
+  belief: >-
+    $\int_0^{2\pi}\frac{dx}{2+\cos x}=\int_0^0\frac{2\,dt}{3+t^2}=0$, כי $\tan0=\tan\pi=0$.
+  truth: >-
+    $t=\tan\frac x2$ אינה מוגדרת ב-$x=\pi$, וכלל ההצבה לאינטגרל מסוים דורש פונקציה גזירה ברציפות בכל הקטע.
+    מפצלים את הקטע, מחשבים עד $a<\pi$ ומשתמשים ברציפות הפונקציה הצוברת: התשובה $\frac{2\pi}{\sqrt3}$.
+  remedy: { lesson: '2.4', label: 'מתי מותר להציב באינטגרל מסוים' }
+
+- id: MC-c2-trig-sub-mismatch
+  title: מתאימים לשורש של ביטוי ריבועי את ההצבה הלא נכונה
+  belief: >-
+    ל-$\sqrt{1-x^2}$ מציבים $x=\tan\theta$, ול-$\frac{1}{\sqrt{x^2+1}}$ הפונקציה הקדומה $\arctan x$ או $\arcsin x$.
+  truth: >-
+    ההצבה נבחרת לפי הזהות שהופכת את מה שתחת השורש לריבוע: $\sqrt{1-x^2}$ עם $x=\sin\theta$
+    ($1-\sin^2=\cos^2$); $\sqrt{1+x^2}$ עם $x=\tan\theta$ או $x=\sinh t$ ($1+\sinh^2=\cosh^2$); $\sqrt{x^2-1}$
+    עם $x=\cosh t$.
+  remedy: { lesson: '2.4', label: 'שורש של ביטוי ריבועי' }
+
+- id: MC-c2-sqrt-square-sign
+  title: מוציאים שורש מריבוע בלי ערך מוחלט
+  belief: >-
+    עם $x=\sin\theta$ תמיד $\sqrt{1-x^2}=\cos\theta$.
+  truth: >-
+    $\sqrt{\cos^2\theta}=|\cos\theta|$. השוויון $\sqrt{1-x^2}=\cos\theta$ נכון רק כש-$\cos\theta\ge0$, ולכן בוחרים
+    $\theta\in\left[-\frac\pi2,\frac\pi2\right]$; בקטע אחר צריך את הסימן הנכון.
+  remedy: { lesson: '2.4', label: 'הצבה טריגונומטרית: הטווח של הזווית' }

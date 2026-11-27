@@ -1,0 +1,397 @@
+# Lesson 2.3 — rational functions and partial fractions.
+# Objectives (src/course.ts):
+#   OBJ-2.3-1  decompose a rational function into partial fractions, with quadratic and repeated factors
+#   OBJ-2.3-2  integrate each type of partial fraction
+#   OBJ-2.3-3  integrate any rational function in stages: division, decomposition, integration
+# Keys recomputed in screens/tools/recompute-ch2.py.
+chapter: 2
+questions:
+  - id: Q-2.3-form
+    type: mc
+    objectives: [OBJ-2.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מהי הצורה הנכונה של הפירוק לשברים חלקיים מעל הממשיים של $\frac{x+2}{(x-1)^2(x^2+1)}$?
+    choices:
+      - text: '$\frac{A}{x-1}+\frac{B}{(x-1)^2}+\frac{Cx+D}{x^2+1}$'
+        correct: true
+        feedback: >-
+          נכון. גורם חוזר $(x-1)^2$ נותן שני שברים, אחד לכל חזקה עד $2$; גורם ריבועי אי-פריק נותן מונה
+          ממעלה ראשונה. ארבעה נעלמים, כמו המעלה של המכנה.
+      - text: '$\frac{B}{(x-1)^2}+\frac{Cx+D}{x^2+1}$'
+        feedback: >-
+          חסר $\frac{A}{x-1}$. בפירוק האמיתי $A=-1\ne0$, ולכן אין $B,C,D$ שמקיימים את השוויון: שלושה נעלמים לא
+          מספיקים למונה ממעלה $3$.
+        misconception: MC-c2-pf-repeated-factor
+      - text: '$\frac{A}{x-1}+\frac{B}{(x-1)^2}+\frac{C}{x^2+1}$'
+        feedback: >-
+          מעל גורם ריבועי אי-פריק המונה הוא $Cx+D$, לא קבוע. בפירוק האמיתי המונה הוא $x-\frac12$.
+        misconception: MC-c2-pf-quadratic-numerator
+      - text: '$\frac{A}{x-1}+\frac{B}{(x-1)^2}+\frac{C}{x-i}+\frac{D}{x+i}$'
+        feedback: >-
+          בקורס מפרקים מעל הממשיים: $x^2+1$ אין לו שורשים ממשיים, והוא נשאר גורם ריבועי עם מונה $Cx+D$.
+        misconception: MC-c2-pf-quadratic-numerator
+
+  - id: Q-2.3-atan-types
+    type: multi
+    objectives: [OBJ-2.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בפונקציה הקדומה של אילו מהבאות מופיע ארקטנגנס? סמנו את כולם.
+    choices:
+      - text: '$\frac{1}{x^2+2x+5}$'
+        correct: true
+        feedback: >-
+          נכון. $x^2+2x+5=(x+1)^2+4$, ולכן הפונקציה הקדומה $\frac12\arctan\frac{x+1}{2}$.
+      - text: '$\frac{2x}{x^2+2x+5}$'
+        correct: true
+        feedback: >-
+          נכון. $2x=(2x+2)-2$: החלק $\frac{2x+2}{x^2+2x+5}$ נותן $\ln(x^2+2x+5)$, והחלק $\frac{-2}{x^2+2x+5}$ נותן
+          $-\arctan\frac{x+1}{2}$.
+      - text: '$\frac{x+1}{x^2+2x+5}$'
+        feedback: >-
+          כאן המונה הוא בדיוק חצי הנגזרת של המכנה: הפונקציה הקדומה $\frac12\ln(x^2+2x+5)$, בלי ארקטנגנס.
+        misconception: MC-c2-quadratic-always-atan
+      - text: '$\frac{1}{x^2-4}$'
+        feedback: >-
+          $x^2-4=(x-2)(x+2)$ פריק: $\frac14\left(\frac{1}{x-2}-\frac{1}{x+2}\right)$, והפונקציה הקדומה
+          $\frac14\ln\left|\frac{x-2}{x+2}\right|$. ארקטנגנס בא רק מגורם ריבועי **אי-פריק**.
+        misconception: MC-c2-quadratic-always-atan
+
+  - id: Q-2.3-linear
+    type: expr
+    objectives: [OBJ-2.3-2]
+    level: basic
+    prompt: 'חשבו $\int\frac{3}{2x+1}\,dx$ בקרן $x>-\frac12$ (במשתנה x).'
+    answer: '3*log(2*x+1)/2'
+    answerTex: '$\int\frac{3\,dx}{2x+1}=\frac32\ln(2x+1)+C$'
+    variables: [x]
+    domain: [0, 2]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $u=2x+1$, $du=2\,dx$: $\frac32\int\frac{du}{u}=\frac32\ln|2x+1|+C$, ובקרן הזו $2x+1>0$.
+    wrongFeedback: 'גזרו את התשובה שלכם: הנגזרת הפנימית של $\ln(2x+1)$ היא $2$.'
+    commonWrong:
+      - expr: '3*log(2*x+1)'
+        feedback: >-
+          $\left(3\ln(2x+1)\right)'=\frac{6}{2x+1}$, פי 2 מהנדרש. מחלקים בנגזרת הפנימית $2$.
+        misconception: MC-c2-subst-forget-factor
+    hints: ['$u=2x+1$.']
+
+  - id: Q-2.3-complete-square
+    type: expr
+    objectives: [OBJ-2.3-2]
+    level: basic
+    prompt: 'חשבו $\int\frac{dx}{x^2+4x+5}$ (במשתנה x).'
+    answer: 'atan(x+2)'
+    answerTex: '$\int\frac{dx}{x^2+4x+5}=\arctan(x+2)+C$'
+    variables: [x]
+    domain: [-4, 2]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. השלמה לריבוע: $x^2+4x+5=(x+2)^2+1$, ועם $u=x+2$: $\int\frac{du}{u^2+1}=\arctan u+C$.
+    wrongFeedback: 'השלימו לריבוע: $x^2+4x+5=(x+2)^2+1$.'
+    commonWrong:
+      - expr: 'log(x^2+4*x+5)'
+        feedback: >-
+          $\left(\ln(x^2+4x+5)\right)'=\frac{2x+4}{x^2+4x+5}$: הלוגריתם מתאים כשהמונה הוא נגזרת המכנה, וכאן המונה $1$.
+        misconception: MC-c2-numerator-not-derivative
+    hints: ['$(x+2)^2+1$.']
+
+  - id: Q-2.3-repeated-linear
+    type: expr
+    objectives: [OBJ-2.3-2]
+    level: basic
+    prompt: 'חשבו $\int\frac{dx}{(x-1)^3}$ בקרן $x>1$ (במשתנה x).'
+    answer: '-1/(2*(x-1)^2)'
+    answerTex: '$\int\frac{dx}{(x-1)^3}=-\frac{1}{2(x-1)^2}+C$'
+    variables: [x]
+    domain: [1.5, 3]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $\int(x-1)^{-3}dx=\frac{(x-1)^{-2}}{-2}+C$: כלל החזקה, כי הנגזרת הפנימית $1$. לוגריתם מופיע רק
+      בחזקה $-1$.
+    wrongFeedback: 'כתבו $(x-1)^{-3}$ והפעילו את כלל החזקה.'
+    commonWrong:
+      - expr: 'log(abs((x-1)^3))'
+        feedback: >-
+          $\left(\ln|x-1|^3\right)'=\frac{3}{x-1}$. לוגריתם של המכנה מתאים רק כשהמונה הוא נגזרת המכנה.
+        misconception: MC-c2-numerator-not-derivative
+      - expr: '-1/(4*(x-1)^4)'
+        feedback: >-
+          בכלל החזקה המעריך **עולה** באחד: מ-$-3$ ל-$-2$, לא יורד ל-$-4$. גזרו את מה שכתבתם: מתקבל $(x-1)^{-5}$.
+    hints: ['$(x-1)^{-3}$.']
+
+  - id: Q-2.3-cover-up
+    type: numeric
+    objectives: [OBJ-2.3-1]
+    level: mid
+    prompt: >-
+      בפירוק $\frac{x+2}{(x-1)^2(x^2+1)}=\frac{A}{x-1}+\frac{B}{(x-1)^2}+\frac{Cx+D}{x^2+1}$, חשבו את $A$.
+    answer: -1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $A=-1$. כיסוי נותן רק את $B=\frac{1+2}{1^2+1}=\frac32$. אחר כך משווים מקדמים: אחרי כפל במכנה, המקדם
+      של $x^3$ הוא $A+C=0$, ומהצבת $x=0$: $2=-A+B+D$. יחד עם עוד משוואה מתקבל $A=-1$, $C=1$, $D=-\frac12$.
+    wrongFeedback: >-
+      כפלו במכנה המשותף: $x+2=A(x-1)(x^2+1)+B(x^2+1)+(Cx+D)(x-1)^2$. הציבו $x=1$ לקבלת $B$, והשוו מקדמים לשאר.
+    commonWrong:
+      - value: 1.5
+        feedback: >-
+          $\frac32$ הוא $B$, המקדם של $\frac{1}{(x-1)^2}$. "כיסוי" של $(x-1)^2$ והצבת $x=1$ נותנים רק את המקדם
+          של החזקה הגבוהה; את $A$ מוצאים מהשוואת מקדמים.
+        misconception: MC-c2-pf-cover-up-repeated
+    hints: ['השוו את המקדם של $x^3$ אחרי כפל במכנה.']
+
+  - id: Q-2.3-improper
+    type: twotier
+    objectives: [OBJ-2.3-1, OBJ-2.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: יש קבועים $A,B$ כך ש-$\frac{x^3}{x^2-1}=\frac{A}{x-1}+\frac{B}{x+1}$ לכל $x\ne\pm1$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. אגף ימין שואף ל-$0$ כש-$x\to\infty$, ואגף שמאל שואף ל-$\infty$. קודם מחלקים:
+          $\frac{x^3}{x^2-1}=x+\frac{x}{x^2-1}$, ורק את השארית מפרקים.
+      - text: נכון
+        feedback: >-
+          ב-$x\to\infty$ אגף ימין שואף ל-$0$ ואגף שמאל ל-$\infty$. פירוק לשברים חלקיים בלבד קיים רק כשמעלת
+          המונה קטנה ממעלת המכנה.
+        misconception: MC-c2-pf-improper
+    reasons:
+      - text: 'מעלת המונה אינה קטנה ממעלת המכנה, וסכום של שברים חלקיים תמיד "אמיתי" (שואף ל-$0$ באינסוף)'
+        correct: true
+        feedback: >-
+          בדיוק. לכן השלב הראשון הוא חילוק פולינומים עם שארית: מנה פולינומית ועוד שבר אמיתי.
+      - text: 'כי המכנה $x^2-1$ אי-פריק'
+        feedback: >-
+          $x^2-1=(x-1)(x+1)$ פריק. אילו המונה היה ממעלה קטנה מ-$2$, הפירוק היה קיים, למשל
+          $\frac{x}{x^2-1}=\frac{1/2}{x-1}+\frac{1/2}{x+1}$.
+        misconception: MC-c2-quadratic-always-atan
+      - text: 'כי צריך גם איבר $\frac{C}{(x-1)^2}$'
+        feedback: >-
+          אין כאן גורם חוזר. הבעיה במעלה של המונה, לא בצורת הגורמים.
+        misconception: MC-c2-pf-repeated-factor
+
+  - id: Q-2.3-quadratic-numerator
+    type: twotier
+    objectives: [OBJ-2.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: יש קבועים $A,B$ כך ש-$\frac{1}{x(x^2+1)}=\frac{A}{x}+\frac{B}{x^2+1}$ לכל $x\ne0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. אחרי כפל: $1=A(x^2+1)+Bx$. השוואת מקדמים: $A=0$ (מקדם $x^2$) ו-$A=1$ (המקדם החופשי), סתירה.
+          הפירוק הנכון: $\frac1x-\frac{x}{x^2+1}$.
+      - text: נכון
+        feedback: >-
+          נסו למצוא את $A,B$: מ-$1=A(x^2+1)+Bx$ המקדם של $x^2$ נותן $A=0$ והמקדם החופשי $A=1$. אין פתרון.
+        misconception: MC-c2-pf-quadratic-numerator
+    reasons:
+      - text: 'מעל גורם ריבועי אי-פריק צריך מונה ממעלה ראשונה, $Bx+C$'
+        correct: true
+        feedback: >-
+          בדיוק: מספר הנעלמים בפירוק שווה למעלת המכנה, כאן $3$. עם $\frac{Bx+C}{x^2+1}$ מתקבל $A=1$, $B=-1$, $C=0$.
+      - text: 'כי הפירוק לשברים חלקיים קיים רק כשכל הגורמים לינאריים'
+        feedback: >-
+          הפירוק קיים לכל פונקציה רציונלית אמיתית מעל הממשיים, גם עם גורמים ריבועיים: צריך רק את המונה הנכון.
+        misconception: MC-c2-pf-quadratic-numerator
+
+  - id: Q-2.3-mixed
+    type: expr
+    objectives: [OBJ-2.3-2]
+    level: mid
+    prompt: 'חשבו $\int\frac{2x+3}{x^2+1}\,dx$ (במשתנה x).'
+    answer: 'log(x^2+1) + 3*atan(x)'
+    answerTex: '$\int\frac{2x+3}{x^2+1}\,dx=\ln(x^2+1)+3\arctan x+C$'
+    variables: [x]
+    domain: [-2, 2]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. מפצלים: $\frac{2x}{x^2+1}$ (המונה הוא נגזרת המכנה: לוגריתם) ועוד $\frac{3}{x^2+1}$ (ארקטנגנס).
+    wrongFeedback: 'פצלו את המונה: $\frac{2x}{x^2+1}+\frac{3}{x^2+1}$, וטפלו בכל חלק בנפרד.'
+    commonWrong:
+      - expr: '4*log(x^2+1)'
+        feedback: >-
+          $\ln(x^2+1)$ מתאים רק לחלק $\frac{2x}{x^2+1}$. בחלק $\frac{3}{x^2+1}$ המונה אינו נגזרת המכנה, והוא נותן
+          $3\arctan x$.
+        misconception: MC-c2-numerator-not-derivative
+      - expr: 'log(x^2+1)/2 + 3*atan(x)'
+        feedback: >-
+          $\frac{2x}{x^2+1}$ הוא בדיוק $\frac{(x^2+1)'}{x^2+1}$, ולכן $\ln(x^2+1)$ בלי חצי. החצי מופיע
+          ב-$\int\frac{x}{x^2+1}$.
+        misconception: MC-c2-subst-forget-factor
+    hints: ['$(x^2+1)''=2x$.']
+
+  - id: Q-2.3-steps
+    type: rank
+    objectives: [OBJ-2.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      האלגוריתם לחישוב $\int\frac{p(x)}{q(x)}\,dx$ לפולינומים ממשיים $p,q$.
+    help: 'סדרו את השלבים לפי הסדר הנכון.'
+    items:
+      - id: divide
+        label: 'אם $\deg p\ge\deg q$, מחלקים עם שארית: $\frac pq=s+\frac rq$ עם $\deg r<\deg q$.'
+      - id: factor
+        label: 'מפרקים את $q$ למכפלה של גורמים לינאריים וגורמים ריבועיים אי-פריקים, עם החזקות שלהם.'
+      - id: form
+        label: 'כותבים את צורת הפירוק של $\frac rq$: לכל גורם חוזר שבר לכל חזקה, ומונה $Bx+C$ מעל כל גורם ריבועי.'
+      - id: coeff
+        label: 'מוצאים את המקדמים: כפל במכנה, הצבת שורשים והשוואת מקדמים.'
+      - id: integrate
+        label: 'מבצעים אינטגרציה לכל איבר: הפולינום, לוגריתמים, חזקות, וארקטנגנס אחרי השלמה לריבוע.'
+    order: [divide, factor, form, coeff, integrate]
+    correctFeedback: >-
+      נכון. כל שלב מוכן לבא אחריו: בלי החילוק הפירוק לא קיים, ובלי הפירוק של $q$ אי אפשר לכתוב את צורת הפירוק.
+    wrongFeedback: >-
+      התחילו ממה שהופך את השבר לאמיתי, אחר כך פרקו את המכנה, ורק אז כתבו את הצורה, מצאו מקדמים ובצעו
+      אינטגרציה.
+
+  - id: Q-2.3-divide-first
+    type: expr
+    objectives: [OBJ-2.3-3]
+    level: mid
+    prompt: 'חשבו $\int\frac{x^3}{x^2-1}\,dx$ בקרן $x>1$ (במשתנה x).'
+    answer: 'x^2/2 + log(x^2-1)/2'
+    answerTex: '$\int\frac{x^3}{x^2-1}\,dx=\frac{x^2}{2}+\frac12\ln\left(x^2-1\right)+C$'
+    variables: [x]
+    domain: [1.5, 3]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. חילוק: $\frac{x^3}{x^2-1}=x+\frac{x}{x^2-1}$, ו-$\int\frac{x}{x^2-1}dx=\frac12\ln|x^2-1|$ (המונה חצי
+      נגזרת המכנה; או בשברים חלקיים $\frac12\ln|x-1|+\frac12\ln|x+1|$, אותה פונקציה).
+    wrongFeedback: 'מעלת המונה גדולה ממעלת המכנה: חלקו קודם.'
+    commonWrong:
+      - expr: 'log(x-1)/2 + log(x+1)/2'
+        feedback: >-
+          זה רק $\int\frac{x}{x^2-1}dx$: חסר החלק הפולינומי $x$ שיוצא מהחילוק, ולכן חסר $\frac{x^2}{2}$.
+        misconception: MC-c2-pf-improper
+      - expr: 'x^2/2 + log(x^2-1)'
+        feedback: >-
+          $\left(\ln(x^2-1)\right)'=\frac{2x}{x^2-1}$, פי 2 מהנדרש.
+        misconception: MC-c2-subst-forget-factor
+    hints: ['$x^3=x(x^2-1)+x$.']
+
+  - id: Q-2.3-log-ratio
+    type: numeric
+    objectives: [OBJ-2.3-2, OBJ-2.3-3]
+    level: mid
+    prompt: >-
+      חשבו את $\int_2^3\frac{dx}{x^2-1}$. תשובה מדויקת (למשל ln(3/2)/2).
+    answer: 0.202732554054
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac12\ln\frac32$. $\frac{1}{x^2-1}=\frac12\left(\frac{1}{x-1}-\frac{1}{x+1}\right)$, ולכן
+      $\frac12\Big[\ln\frac{x-1}{x+1}\Big]_2^3=\frac12\left(\ln\frac12-\ln\frac13\right)$.
+    wrongFeedback: 'פרקו: $\frac{1}{x^2-1}=\frac{A}{x-1}+\frac{B}{x+1}$ עם $A=\frac12$, $B=-\frac12$.'
+    commonWrong:
+      - value: 0.980829253012
+        feedback: >-
+          $\ln\frac83=\big[\ln(x^2-1)\big]_2^3$: לוגריתם של המכנה, אבל המונה $1$ אינו נגזרת המכנה $2x$.
+        misconception: MC-c2-numerator-not-derivative
+      - value: 0.405465108108
+        feedback: >-
+          $\ln\frac32$ בלי החצי: המקדמים בפירוק הם $\pm\frac12$, לא $\pm1$. בדקו: $\frac{1}{x-1}-\frac{1}{x+1}=\frac{2}{x^2-1}$.
+    hints: ['$\frac{1}{x-1}-\frac{1}{x+1}=\frac{2}{x^2-1}$.']
+
+  - id: Q-2.3-square-of-quadratic
+    type: expr
+    objectives: [OBJ-2.3-2]
+    level: exam
+    prompt: >-
+      חשבו $\int\frac{dx}{(x^2+1)^2}$ (במשתנה x). רמז: גזרו את $\frac{x}{x^2+1}$, או הציבו $x=\tan\theta$.
+    answer: 'x/(2*(x^2+1)) + atan(x)/2'
+    answerTex: '$\int\frac{dx}{(x^2+1)^2}=\frac{x}{2(x^2+1)}+\frac12\arctan x+C$'
+    variables: [x]
+    domain: [-2, 2]
+    upToConstant: true
+    correctFeedback: >-
+      נכון. $\left(\frac{x}{x^2+1}\right)'=\frac{1-x^2}{(x^2+1)^2}=\frac{2}{(x^2+1)^2}-\frac{1}{x^2+1}$, ולכן
+      $\frac{1}{(x^2+1)^2}=\frac12\left(\frac{x}{x^2+1}\right)'+\frac12\cdot\frac{1}{x^2+1}$. בהצבה $x=\tan\theta$
+      מקבלים $\int\cos^2\theta\,d\theta=\frac\theta2+\frac{\sin2\theta}{4}$, אותה תשובה.
+    wrongFeedback: >-
+      כתבו $1=(x^2+1)-x^2$ ופצלו, או הציבו $x=\tan\theta$: $dx=(1+\tan^2\theta)\,d\theta$.
+    commonWrong:
+      - expr: '-1/(2*(x^2+1))'
+        feedback: >-
+          זו פונקציה קדומה של $\frac{x}{(x^2+1)^2}$: היא מניחה שבמונה יש $x$, חצי הנגזרת של $x^2+1$. כאן המונה $1$.
+        misconception: MC-c2-numerator-not-derivative
+      - expr: 'atan(x)^2/2'
+        feedback: >-
+          $\left(\frac{\arctan^2x}{2}\right)'=\frac{\arctan x}{1+x^2}$. ריבוע של המכנה אינו ריבוע של הפונקציה
+          הקדומה.
+        misconception: MC-c2-power-rule-on-composite
+    hints: ['$\frac{1}{(x^2+1)^2}=\frac{1}{x^2+1}-\frac{x^2}{(x^2+1)^2}$.']
+
+  - id: Q-2.3-cube-plus-one
+    type: numeric
+    objectives: [OBJ-2.3-3]
+    level: exam
+    prompt: >-
+      חשבו את $\int_0^1\frac{dx}{x^3+1}$. תשובה מדויקת (למשל ln(2)/3 + pi/(3*sqrt(3))).
+    answer: 0.835648848265
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{\ln2}{3}+\frac{\pi}{3\sqrt3}$. $x^3+1=(x+1)(x^2-x+1)$ ו-
+      $\frac{1}{x^3+1}=\frac{1}{3(x+1)}-\frac{x-2}{3(x^2-x+1)}$. החלק השני: $x-2=\frac12(2x-1)-\frac32$, ולכן הוא
+      נותן $-\frac16\ln(x^2-x+1)+\frac{1}{\sqrt3}\arctan\frac{2x-1}{\sqrt3}$. בין $0$ ל-$1$:
+      $\frac{\ln2}{3}-0+\frac{1}{\sqrt3}\left(\frac\pi6+\frac\pi6\right)$.
+    wrongFeedback: >-
+      פרקו את $x^3+1=(x+1)(x^2-x+1)$, מצאו את המקדמים (כיסוי נותן $\frac13$ מעל $x+1$), ופצלו את המונה מעל הגורם
+      הריבועי לחלק "נגזרת המכנה" ולקבוע.
+    commonWrong:
+      - value: 0.69314718056
+        feedback: >-
+          $\ln2=\big[\ln(x^3+1)\big]_0^1$: לוגריתם של המכנה, אבל הנגזרת שלו $\frac{3x^2}{x^3+1}$, לא $\frac{1}{x^3+1}$.
+        misconception: MC-c2-numerator-not-derivative
+      - value: 0.231049060187
+        feedback: >-
+          $\frac{\ln2}{3}$ הוא רק החלק של $\frac{1}{3(x+1)}$. החלק הריבועי תורם עוד $\frac{\pi}{3\sqrt3}$ (הלוגריתם
+          שלו מתאפס בשני הקצוות, כי $x^2-x+1=1$ ב-$0$ וב-$1$).
+        misconception: MC-c2-pf-quadratic-numerator
+    hints: ['$x^3+1=(x+1)(x^2-x+1)$.']
+
+  - id: Q-2.3-elementary
+    type: twotier
+    objectives: [OBJ-2.3-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: לכל פונקציה רציונלית יש, בכל קטע שבו המכנה אינו מתאפס, פונקציה קדומה שנבנית מפונקציות
+      רציונליות, לוגריתמים וארקטנגנסים.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. זה מה שהאלגוריתם של השיעור מוכיח: חילוק, פירוק ואינטגרציה של כל סוג שבר.
+      - text: לא נכון
+        feedback: >-
+          זה נכון לפונקציות רציונליות, בניגוד ל-$e^{x^2}$ או $\frac{\sin x}{x}$. כל סוג של שבר חלקי נותן פונקציה
+          רציונלית, לוגריתם או ארקטנגנס (לחזקות של גורם ריבועי דרך נוסחת נסיגה).
+        misconception: MC-c2-elementary-antiderivative-exists
+    reasons:
+      - text: 'כל פולינום ממשי מתפרק לגורמים לינאריים וריבועיים אי-פריקים, ולכל סוג של שבר חלקי יש פונקציה קדומה כזו'
+        correct: true
+        feedback: >-
+          בדיוק. הפירוק לגורמים נובע מהמשפט היסודי של האלגברה, עובדה מאלגברה שמצטטים בלי הוכחה: לכל פולינום
+          ממשי לא קבוע יש שורש מרוכב, והשורשים הלא ממשיים של פולינום ממשי באים בזוגות צמודים, שכל זוג מהם נותן
+          גורם ריבועי אי-פריק. המשפט על הפירוק לשברים חלקיים והאינטגרציה של כל סוג משלימים את ההוכחה.
+      - text: 'לכל פונקציה רציפה יש פונקציה קדומה, ולכן גם נוסחה לפונקציה הקדומה'
+        feedback: >-
+          קיום פונקציה קדומה (המשפט היסודי) אינו נותן נוסחה: ל-$e^{x^2}$ יש פונקציה קדומה ואין לה נוסחה
+          אלמנטרית. כאן הנוסחה באה מהמבנה המיוחד של פונקציה רציונלית.
+        misconception: MC-c2-elementary-antiderivative-exists
+      - text: 'כל שבר חלקי $\frac{A}{(x-a)^k}$ נותן לוגריתם'
+        feedback: >-
+          רק $k=1$ נותן לוגריתם. ל-$k\ge2$ כלל החזקה נותן פונקציה רציונלית: $\int\frac{dx}{(x-a)^2}=-\frac{1}{x-a}+C$.
+        misconception: MC-c2-numerator-not-derivative

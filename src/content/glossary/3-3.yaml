@@ -1,0 +1,14 @@
+# Terms first defined in lesson 3.3 (absolute and conditional convergence of improper integrals).
+- id: absolutely-convergent-integral
+  term: אינטגרל מתכנס בהחלט
+  en: absolutely convergent improper integral
+  definition: >-
+    אינטגרל מוכלל $\int_a^\infty f$ מתכנס בהחלט אם $\int_a^\infty|f|$ מתכנס. אינטגרל שמתכנס בהחלט מתכנס.
+  lesson: '3.3'
+- id: conditionally-convergent-integral
+  term: אינטגרל מתכנס בתנאי
+  en: conditionally convergent improper integral
+  definition: >-
+    אינטגרל מוכלל מתכנס בתנאי אם $\int_a^\infty f$ מתכנס ו-$\int_a^\infty|f|$ מתבדר, כמו
+    $\int_1^\infty\frac{\sin x}{x}\,dx$.
+  lesson: '3.3'

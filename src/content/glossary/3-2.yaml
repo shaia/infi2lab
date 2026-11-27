@@ -1,0 +1,8 @@
+# Terms first defined in lesson 3.2 (comparison tests and the integral test).
+- id: integral-test
+  term: מבחן האינטגרל
+  en: integral test
+  definition: >-
+    אם $f$ חיובית ויורדת ב-$[1,\infty)$, אז הטור $\sum_{n=1}^{\infty}f(n)$ מתכנס אם ורק אם $\int_1^\infty f$ מתכנס.
+    בנוסף, הזנב $R_N=\sum_{n=N+1}^{\infty}f(n)$ מקיים $\int_{N+1}^{\infty}f\le R_N\le\int_{N}^{\infty}f$.
+  lesson: '3.2'

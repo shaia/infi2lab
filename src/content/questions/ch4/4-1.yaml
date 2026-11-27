@@ -1,0 +1,397 @@
+# Lesson 4.1 — pointwise convergence and what it does not preserve.
+# Objectives (src/course.ts):
+#   OBJ-4.1-1  define pointwise convergence and find the limit function
+#   OBJ-4.1-2  pointwise limits of continuous functions need not be continuous; lim of integrals need not be the integral of the limit
+#   OBJ-4.1-3  the limit of the derivatives need not be the derivative of the limit
+# Uniform convergence is not available here (it is defined in 4.2): the questions speak of "one N for all x" in words.
+# Numbers recomputed by screens/tools/recompute-ch4.py.
+chapter: 4
+questions:
+  - id: Q-4.1-xn-limit
+    type: mc
+    objectives: [OBJ-4.1-1]
+    level: basic
+    prompt: >-
+      מהי פונקציית הגבול של $f_n(x)=x^n$ בקטע $[0,1]$?
+    choices:
+      - text: '$f(x)=0$ לכל $x\in[0,1)$, ו-$f(1)=1$'
+        correct: true
+        feedback: >-
+          נכון. לכל $x\in[0,1)$ קבוע $x^n\to0$ (סדרה הנדסית עם מנה $|x|<1$), וב-$x=1$ הסדרה $1^n=1$ קבועה.
+      - text: '$f(x)=0$ לכל $x\in[0,1]$'
+        feedback: >-
+          בנקודה $x=1$ הסדרה היא $1,1,1,\dots$ והגבול שלה $1$. פונקציית הגבול מחושבת בכל נקודה לחוד, והקצה הוא
+          בדיוק המקום שבו היא שונה.
+        misconception: MC-c4-limit-ignores-endpoint
+      - text: לסדרה אין פונקציית גבול, כי היא לא מתקרבת לאותה פונקציה רציפה
+        feedback: >-
+          פונקציית גבול לא חייבת להיות רציפה. בכל נקודה של $[0,1]$ סדרת המספרים $x^n$ מתכנסת, ולכן יש פונקציית
+          גבול; היא פשוט אינה רציפה ב-$1$.
+        misconception: MC-c4-pointwise-keeps-continuity
+      - text: '$f(x)=x$, כי $f_1(x)=x$ וכל החזקות מתנהגות כמוה'
+        feedback: >-
+          פונקציית הגבול היא הגבול כש-$n\to\infty$, לא האיבר הראשון. למשל ב-$x=\frac12$:
+          $\left(\frac12\right)^n\to0\ne\frac12$.
+
+  - id: Q-4.1-definition
+    type: mc
+    objectives: [OBJ-4.1-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      איזה מהניסוחים הבאים הוא ההגדרה של "$f_n\to f$ נקודתית בתחום $I$"?
+    choices:
+      - text: 'לכל $x\in I$ ולכל $\varepsilon>0$ קיים $N$ כך שלכל $n>N$ מתקיים $|f_n(x)-f(x)|<\varepsilon$'
+        correct: true
+        feedback: >-
+          נכון. $N$ נבחר אחרי $x$ ואחרי $\varepsilon$, ולכן מותר לו להיות תלוי בשניהם. זה פשוט "לכל $x$ הסדרה
+          $f_n(x)$ שואפת ל-$f(x)$".
+      - text: 'לכל $\varepsilon>0$ קיים $N$ כך שלכל $n>N$ ולכל $x\in I$ מתקיים $|f_n(x)-f(x)|<\varepsilon$'
+        feedback: >-
+          כאן $N$ נבחר לפני $x$, אחד לכל הנקודות: זה תנאי חזק יותר. $x^n$ ב-$[0,1)$ מתכנסת נקודתית ל-$0$ ואינה
+          מקיימת אותו: ל-$\varepsilon=\frac12$ ולכל $n$ יש $x$ קרוב ל-$1$ עם $x^n>\frac12$.
+        misconception: MC-c4-pointwise-one-N
+      - text: 'קיים $x\in I$ כך ש-$f_n(x)\to f(x)$'
+        feedback: >-
+          התכנסות בנקודה אחת אינה התכנסות בתחום: צריך שסדרת המספרים $f_n(x)$ תתכנס ל-$f(x)$ **בכל** נקודה של $I$.
+      - text: 'לכל $\varepsilon>0$ קיים $N$ כך ש-$|f_N(x)-f(x)|<\varepsilon$ לכל $x\in I$'
+        feedback: >-
+          תנאי על איבר אחד $f_N$ אינו אומר דבר על האיברים שאחריו. בהגדרת גבול צריך שכל ה-$n>N$ יקיימו את
+          אי-השוויון.
+
+  - id: Q-4.1-convergence-set
+    type: mc
+    objectives: [OBJ-4.1-1]
+    level: basic
+    prompt: >-
+      מהי קבוצת הנקודות $x\in\mathbb{R}$ שבהן סדרת המספרים $f_n(x)=x^n$ מתכנסת?
+    choices:
+      - text: '$(-1,1]$'
+        correct: true
+        feedback: >-
+          נכון. ל-$|x|<1$ הגבול $0$; ב-$x=1$ הסדרה קבועה $1$; ב-$x=-1$ היא $(-1)^n$ ומתבדרת; ול-$|x|>1$ היא לא
+          חסומה.
+      - text: '$[-1,1]$'
+        feedback: >-
+          ב-$x=-1$ הסדרה $(-1)^n$ מתחלפת בין $1$ ל-$-1$ ואין לה גבול. חסומה אינה מתכנסת.
+      - text: '$(-1,1)$'
+        feedback: >-
+          ב-$x=1$ הסדרה $1,1,1,\dots$ מתכנסת ל-$1$. קצה הקטע הוא נקודה ככל הנקודות: בודקים אותו לחוד.
+        misconception: MC-c4-limit-ignores-endpoint
+      - text: '$[0,1]$'
+        feedback: >-
+          גם ל-$x\in(-1,0)$ הסדרה מתכנסת: $|x^n|=|x|^n\to0$. הסימן המתחלף לא מפריע כשהערך המוחלט שואף ל-$0$.
+
+  - id: Q-4.1-exp-limit
+    type: expr
+    objectives: [OBJ-4.1-1]
+    level: basic
+    prompt: >-
+      מצאו את פונקציית הגבול של $f_n(x)=\left(1+\frac{x}{n}\right)^n$ בישר (במשתנה x).
+    answer: 'exp(x)'
+    answerTex: '$\lim_{n\to\infty}\left(1+\frac{x}{n}\right)^n=e^x$'
+    variables: [x]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. ב-$x$ קבוע זה הגבול המוכר מאינפי 1: $n\ln\left(1+\frac xn\right)\to x$, ולכן $f_n(x)\to e^x$.
+    wrongFeedback: >-
+      קבעו $x$, כתבו $f_n(x)=e^{n\ln(1+x/n)}$ וחשבו את הגבול של המעריך.
+    commonWrong:
+      - expr: '1'
+        feedback: >-
+          הבסיס $1+\frac xn$ שואף ל-$1$, אבל המעריך שואף לאינסוף: זו צורה לא מוגדרת. החשבון במעריך נותן
+          $n\ln\left(1+\frac xn\right)\to x$.
+        misconception: MC-c4-indeterminate-form
+      - expr: 'exp(1)'
+        feedback: >-
+          $e$ הוא הגבול ב-$x=1$ בלבד. ב-$x$ כללי הגבול הוא $e^x$.
+
+  - id: Q-4.1-ratio-limit
+    type: mc
+    objectives: [OBJ-4.1-1]
+    level: mid
+    prompt: >-
+      מהי פונקציית הגבול של $f_n(x)=\frac{x^n}{1+x^n}$ בקרן $[0,\infty)$?
+    choices:
+      - text: '$f=0$ ב-$[0,1)$, $f(1)=\frac12$, ו-$f=1$ ב-$(1,\infty)$'
+        correct: true
+        feedback: >-
+          נכון. ל-$x<1$ המונה שואף ל-$0$ והמכנה ל-$1$. ב-$x=1$ כל האיברים $\frac12$. ל-$x>1$ מחלקים ב-$x^n$:
+          $f_n(x)=\frac{1}{x^{-n}+1}\to1$.
+      - text: '$f=0$ ב-$[0,1]$, ו-$f=1$ ב-$(1,\infty)$'
+        feedback: >-
+          ב-$x=1$ הסדרה היא $\frac{1}{1+1}=\frac12$ לכל $n$. הנקודה שבה ההתנהגות מתחלפת דורשת חישוב משלה.
+        misconception: MC-c4-limit-ignores-endpoint
+      - text: '$f=0$ ב-$[0,1)$, $f(1)=\frac12$, וב-$(1,\infty)$ אין גבול כי $x^n\to\infty$'
+        feedback: >-
+          גם המונה וגם המכנה שואפים לאינסוף: זו צורה לא מוגדרת, לא התבדרות. מחלקים מונה ומכנה ב-$x^n$ ומקבלים
+          $\frac{1}{x^{-n}+1}\to1$.
+        misconception: MC-c4-indeterminate-form
+      - text: '$f(x)=\frac12$ לכל $x$, כי $x^n$ ו-$1+x^n$ גדלים באותו קצב'
+        feedback: >-
+          זה נכון רק ב-$x=1$. ב-$x=\frac12$ למשל המונה שואף ל-$0$ והמכנה ל-$1$, ולכן $f\left(\frac12\right)=0$.
+
+  - id: Q-4.1-log-limit
+    type: expr
+    objectives: [OBJ-4.1-1]
+    level: mid
+    prompt: >-
+      מצאו את פונקציית הגבול של $f_n(x)=n\left(x^{1/n}-1\right)$ בקרן $(0,\infty)$ (במשתנה x).
+    answer: 'log(x)'
+    answerTex: '$\lim_{n\to\infty}n\left(x^{1/n}-1\right)=\ln x$'
+    variables: [x]
+    domain: [0.2, 5]
+    correctFeedback: >-
+      נכון. $x^{1/n}=e^{(\ln x)/n}$, ולכן $f_n(x)=\frac{e^{t_n}-1}{t_n}\cdot\ln x$ עם $t_n=\frac{\ln x}{n}\to0$ (כש-$x\ne1$), והגורם
+      הראשון שואף ל-$1$. ב-$x=1$ כל האיברים $0=\ln1$.
+    wrongFeedback: >-
+      כתבו $x^{1/n}=e^{(\ln x)/n}$ והשתמשו בגבול $\frac{e^t-1}{t}\to1$ כש-$t\to0$.
+    commonWrong:
+      - expr: '0'
+        feedback: >-
+          $x^{1/n}-1\to0$, אבל הוא מוכפל ב-$n\to\infty$: צורה לא מוגדרת. הסוגריים קטנים בערך כמו $\frac{\ln x}{n}$, והמכפלה
+          שואפת ל-$\ln x$.
+        misconception: MC-c4-indeterminate-form
+      - expr: 'x - 1'
+        feedback: >-
+          זה $f_1(x)$, האיבר הראשון, לא הגבול. ב-$x=e$ למשל $f_n(e)\to1$, ואילו $e-1\approx1.718$.
+
+  - id: Q-4.1-continuity-claim
+    type: twotier
+    objectives: [OBJ-4.1-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם כל $f_n$ רציפה בקטע $[0,1]$ ו-$f_n\to f$ נקודתית ב-$[0,1]$, אז $f$ רציפה ב-$[0,1]$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $f_n(x)=x^n$ רציפות, והגבול הוא $0$ ב-$[0,1)$ ו-$1$ ב-$1$: קפיצה בנקודה $1$.
+      - text: נכון
+        feedback: >-
+          זה נשמע כמו "גבול של רציפות הוא רציף", אבל אין משפט כזה להתכנסות נקודתית. $x^n$ רציפות וגבולן קופץ
+          ב-$x=1$ מ-$0$ ל-$1$.
+        misconception: MC-c4-pointwise-keeps-continuity
+    reasons:
+      - text: 'ב-$x^n$: $\lim_{x\to1^-}f(x)=0$ ואילו $f(1)=1$, אף שכל $f_n$ רציפה ב-$1$'
+        correct: true
+        feedback: >-
+          בדיוק. רציפות של $f$ ב-$1$ דורשת להחליף שני גבולות, $\lim_{x\to1}\lim_{n\to\infty}x^n$ מול
+          $\lim_{n\to\infty}\lim_{x\to1}x^n$, וכאן הם $0$ ו-$1$.
+      - text: 'גבול של סכום, מכפלה ומנה של פונקציות רציפות הוא רציף, ולכן גם גבול של סדרת פונקציות רציפות'
+        feedback: >-
+          המשפטים האלה עוסקים בגבול של $x\to x_0$ עבור פונקציה אחת, לא בגבול של $n\to\infty$ של סדרת פונקציות.
+          $x^n$ מראה שהגבול השני יכול לשבור רציפות.
+        misconception: MC-c4-pointwise-keeps-continuity
+      - text: 'כל $f_n$ רציפה בקטע סגור ולכן חסומה, ולכן גם $f$ חסומה ורציפה'
+        feedback: >-
+          חסימות אינה רציפות: הגבול של $x^n$ חסום על ידי $1$ ואינו רציף ב-$1$.
+        misconception: MC-c4-pointwise-keeps-continuity
+
+  - id: Q-4.1-gauss-integral
+    type: numeric
+    objectives: [OBJ-4.1-2]
+    level: mid
+    prompt: >-
+      $f_n(x)=nxe^{-nx^2}$ שואפות ל-$0$ בכל נקודה של $[0,1]$. חשבו את
+      $\lim_{n\to\infty}\int_0^1 f_n(x)\,dx$. תשובה מדויקת (אפשר שבר).
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. בהצבה $u=nx^2$: $\int_0^1 nxe^{-nx^2}dx=\frac{1-e^{-n}}{2}\to\frac12$. אבל $\int_0^1\lim f_n=\int_0^1 0=0$:
+      הגבול של האינטגרלים אינו האינטגרל של הגבול.
+    wrongFeedback: >-
+      חשבו קודם את האינטגרל ב-$n$ קבוע (הצבה $u=nx^2$), ורק אחר כך שלחו את $n$ לאינסוף.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $0$ הוא האינטגרל של פונקציית הגבול, לא הגבול של האינטגרלים. ב-$n$ קבוע
+          $\int_0^1 f_n=\frac{1-e^{-n}}{2}$, וזה שואף ל-$\frac12$: הגבעה נעשית צרה וגבוהה ושומרת על השטח.
+        misconception: MC-c4-limit-integral-swap
+      - value: 1
+        feedback: >-
+          בהצבה $u=nx^2$ מתקיים $du=2nx\,dx$, ולכן $nx\,dx=\frac{du}{2}$: שכחתם את החצי.
+
+  - id: Q-4.1-tent
+    type: multi
+    objectives: [OBJ-4.1-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      לכל $n\ge2$ תהי $g_n$ ה"גבעה" הרציפה ב-$[0,1]$: $g_n(x)=n^2x$ ב-$\left[0,\frac1n\right]$,
+      $g_n(x)=2n-n^2x$ ב-$\left[\frac1n,\frac2n\right]$, ו-$g_n(x)=0$ ב-$\left[\frac2n,1\right]$. סמנו את כל
+      הטענות הנכונות.
+    choices:
+      - text: '$g_n(x)\to0$ לכל $x\in[0,1]$'
+        correct: true
+        feedback: >-
+          נכון. $g_n(0)=0$ לכל $n$, ול-$x>0$ קבוע, ברגע ש-$\frac2n<x$ מתקיים $g_n(x)=0$.
+      - text: '$\int_0^1 g_n(x)\,dx=1$ לכל $n\ge2$'
+        correct: true
+        feedback: >-
+          נכון. זה שטח משולש עם בסיס $\frac2n$ וגובה $n$: $\frac12\cdot\frac2n\cdot n=1$.
+      - text: '$\lim_{n\to\infty}\int_0^1g_n=\int_0^1\lim_{n\to\infty}g_n$'
+        feedback: >-
+          אגף שמאל $1$ ואגף ימין $\int_0^1 0=0$. התכנסות נקודתית לא מאפשרת להחליף גבול ואינטגרל.
+        misconception: MC-c4-limit-integral-swap
+      - text: 'פונקציית הגבול אינה רציפה, ולכן ההחלפה נכשלת'
+        feedback: >-
+          פונקציית הגבול היא $0$, רציפה לגמרי, וההחלפה נכשלת בכל זאת. רציפות הגבול אינה מה שמציל את ההחלפה.
+        misconception: MC-c4-continuous-limit-enough
+
+  - id: Q-4.1-sin-derivative
+    type: twotier
+    objectives: [OBJ-4.1-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f_n(x)=\frac{\sin nx}{n}$ שואפות ל-$f=0$ בכל נקודה של הישר. נכון או לא נכון: $f_n'(x)\to f'(x)$ לכל $x$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $f_n'(x)=\cos nx$, וב-$x=0$ הסדרה היא $1,1,1,\dots\to1$, ואילו $f'(0)=0$.
+      - text: נכון
+        feedback: >-
+          ערכים קטנים לא אומרים שיפועים קטנים: $f_n$ מתנודדת בגובה $\frac1n$ אבל בתדירות $n$, ולכן השיפוע שלה
+          ב-$0$ הוא $1$ לכל $n$.
+        misconception: MC-c4-limit-derivative-swap
+    reasons:
+      - text: '$f_n''(0)=\cos 0=1$ לכל $n$, ו-$f''(0)=0$'
+        correct: true
+        feedback: >-
+          בדיוק. ובנקודה $x=\pi$ הסדרה $f_n'(\pi)=\cos n\pi=(-1)^n$ אפילו לא מתכנסת.
+      - text: '$|f_n(x)|\le\frac1n$, ולכן גם הנגזרות קטנות'
+        feedback: >-
+          חסם על הערכים אינו חסם על הנגזרות: $|f_n|\le\frac1n$ ובכל זאת $f_n'(0)=1$.
+        misconception: MC-c4-limit-derivative-swap
+      - text: 'הנגזרות אינן מוגדרות בגבול, כי $\sin nx$ מתנודדת'
+        feedback: >-
+          כל $f_n$ גזירה בכל נקודה, ונגזרתה $\cos nx$. השאלה היא אם סדרת הנגזרות מתכנסת לנגזרת של הגבול, ובנקודה
+          $0$ היא מתכנסת ל-$1$, לא ל-$0$.
+
+  - id: Q-4.1-derivative-at-1
+    type: numeric
+    objectives: [OBJ-4.1-3]
+    level: basic
+    prompt: >-
+      $f_n(x)=\frac{x^n}{n}$ שואפות ל-$f=0$ בכל נקודה של $[0,1]$. חשבו את $\lim_{n\to\infty}f_n'(1)$ (נגזרת
+      חד-צדדית בקצה).
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f_n'(x)=x^{n-1}$, ולכן $f_n'(1)=1$ לכל $n$. הגבול $1$ שונה מ-$f'(1)=0$: גבול הנגזרות אינו הנגזרת של
+      הגבול.
+    wrongFeedback: >-
+      גזרו את $f_n$ ב-$n$ קבוע, הציבו $x=1$, ורק אחר כך עברו לגבול.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $0$ הוא $f'(1)$, הנגזרת של פונקציית הגבול. השאלה היא על הגבול של $f_n'(1)=1^{n-1}=1$.
+        misconception: MC-c4-limit-derivative-swap
+
+  - id: Q-4.1-abs-limit
+    type: expr
+    objectives: [OBJ-4.1-1, OBJ-4.1-3]
+    level: mid
+    prompt: >-
+      מצאו את פונקציית הגבול של $f_n(x)=\sqrt{x^2+\frac1n}$ בישר (במשתנה x). (כתבו $|x|$ כ-abs(x).) שימו לב:
+      כל $f_n$ גזירה בכל הישר.
+    answer: 'abs(x)'
+    answerTex: '$\lim_{n\to\infty}\sqrt{x^2+\tfrac1n}=\sqrt{x^2}=|x|$'
+    variables: [x]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. השורש רציף, ולכן $\sqrt{x^2+\frac1n}\to\sqrt{x^2}=|x|$. כל $f_n$ גזירה בכל נקודה
+      ($f_n'(x)=\frac{x}{\sqrt{x^2+1/n}}$), והגבול $|x|$ אינו גזיר ב-$0$: גבול של פונקציות גזירות לא חייב להיות
+      גזיר.
+    wrongFeedback: >-
+      קבעו $x$; הביטוי שבתוך השורש שואף ל-$x^2$. מהו $\sqrt{x^2}$ כש-$x<0$?
+    commonWrong:
+      - expr: 'x'
+        feedback: >-
+          $\sqrt{x^2}=|x|$, לא $x$: ב-$x=-1$ האיברים $\sqrt{1+\frac1n}$ חיוביים ושואפים ל-$1$, לא ל-$-1$.
+
+  - id: Q-4.1-proof-discontinuous
+    type: rank
+    objectives: [OBJ-4.1-2]
+    level: mid
+    prompt: >-
+      הוכחה שפונקציית הגבול של $f_n(x)=x^n$ ב-$[0,1]$ אינה רציפה, אף שכל $f_n$ רציפה.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: inside
+        label: 'יהי $x\in[0,1)$ קבוע. $0\le x<1$, ולכן $x^n\to0$ (סדרה הנדסית), כלומר $f(x)=0$.'
+      - id: end
+        label: 'ובקצה $x=1$: $f_n(1)=1$ לכל $n$, ולכן $f(1)=1$. פונקציית הגבול ידועה עכשיו בכל $[0,1]$.'
+      - id: left
+        label: 'מכיוון ש-$f=0$ בכל $[0,1)$: $\lim_{x\to1^-}f(x)=\lim_{x\to1^-}0=0$.'
+      - id: jump
+        label: '$\lim_{x\to1^-}f(x)=0\ne1=f(1)$, ולכן $f$ אינה רציפה ב-$1$.'
+      - id: each
+        label: 'וכל $f_n(x)=x^n$ היא פולינום, ולכן רציפה בכל $[0,1]$: גבול נקודתי של רציפות אינו בהכרח רציף.'
+    order: [inside, end, left, jump, each]
+    correctFeedback: >-
+      נכון. שימו לב שפונקציית הגבול חושבה נקודה-נקודה, ורק אחריה נבדק הגבול החד-צדדי ב-$1$.
+    wrongFeedback: >-
+      קודם מוצאים את פונקציית הגבול בכל נקודה (פנים הקטע, ואז הקצה), אחר כך מחשבים את הגבול משמאל ב-$1$, ורק
+      אז משווים ל-$f(1)$.
+
+  - id: Q-4.1-beta-integral
+    type: numeric
+    objectives: [OBJ-4.1-2]
+    level: exam
+    prompt: >-
+      יהי $f_n(x)=n^2x(1-x)^n$ בקטע $[0,1]$. הראו ש-$f_n(x)\to0$ לכל $x\in[0,1]$, וחשבו את
+      $\lim_{n\to\infty}\int_0^1 f_n(x)\,dx$. תשובה מדויקת.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. ב-$x=0$ ו-$x=1$ כל האיברים $0$; ל-$x\in(0,1)$ מתקיים $n^2q^n\to0$ עם $q=1-x\in(0,1)$. בהצבה
+      $t=1-x$: $\int_0^1 x(1-x)^n\,dx=\int_0^1(1-t)t^n\,dt=\frac1{n+1}-\frac1{n+2}=\frac{1}{(n+1)(n+2)}$, ולכן
+      $\int_0^1f_n=\frac{n^2}{(n+1)(n+2)}\to1$, ואילו $\int_0^1\lim f_n=0$.
+    wrongFeedback: >-
+      הציבו $t=1-x$, חשבו את האינטגרל ב-$n$ קבוע, ורק אחר כך שלחו את $n$ לאינסוף.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $0$ הוא האינטגרל של פונקציית הגבול. ב-$n$ קבוע $\int_0^1 f_n=\frac{n^2}{(n+1)(n+2)}$, ששואף ל-$1$.
+        misconception: MC-c4-limit-integral-swap
+      - value: 0.1666666667
+        feedback: >-
+          $\frac16$ הוא $\int_0^1 f_1$, האינטגרל ב-$n=1$. השאלה היא על הגבול כש-$n\to\infty$.
+
+  - id: Q-4.1-derivatives-converge
+    type: twotier
+    objectives: [OBJ-4.1-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם $f_n$ גזירות בישר, $f_n\to f$ נקודתית, $f$ גזירה, **וגם** $f_n'\to g$ נקודתית לפונקציה
+      כלשהי $g$, אז $g=f'$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $f_n(x)=\frac{x}{1+nx^2}$: $f_n\to0$ בכל נקודה, ו-$f_n'(x)=\frac{1-nx^2}{(1+nx^2)^2}$ שואפת ל-$0$
+          לכל $x\ne0$ ול-$1$ ב-$x=0$. הנגזרות מתכנסות, אבל ל-$g$ עם $g(0)=1\ne0=f'(0)$.
+      - text: נכון
+        feedback: >-
+          ההתכנסות של הנגזרות לא מבטיחה שהגבול שלהן הוא הנגזרת של הגבול. ב-$\frac{x}{1+nx^2}$ הנגזרות מתכנסות
+          בכל נקודה, ובנקודה $0$ הגבול שלהן $1$ בעוד $f'(0)=0$.
+        misconception: MC-c4-limit-derivative-swap
+    reasons:
+      - text: 'ב-$f_n(x)=\frac{x}{1+nx^2}$: $f_n''(0)=1$ לכל $n$, ו-$f=0$'
+        correct: true
+        feedback: >-
+          בדיוק. ובשאר הנקודות $f_n'(x)\to0=f'(x)$: הכשל הוא בנקודה אחת, וגם היא מספיקה כדי להפריך.
+      - text: 'אם שני הגבולות קיימים, הם חייבים להיות שווים, כי לסדרה יש גבול אחד'
+        feedback: >-
+          $\lim f_n'$ ו-$f'=\left(\lim f_n\right)'$ הם שני גבולות של **סדרות שונות**: האחד של סדרת המספרים
+          $f_n'(x)$, והשני של מנות ההפרשים של $f$. אין סיבה שיהיו שווים.
+        misconception: MC-c4-limit-derivative-swap
+      - text: 'ב-$f_n(x)=\frac{\sin nx}{n}$ הנגזרות לא מתכנסות'
+        feedback: >-
+          זה נכון, אבל לא עונה על הטענה: הטענה מניחה שהנגזרות **מתכנסות**. צריך דוגמה שבה $f_n'$ מתכנסות, ולגבול
+          אחר מ-$f'$.

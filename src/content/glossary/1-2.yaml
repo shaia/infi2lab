@@ -1,0 +1,27 @@
+# Terms first defined in lesson 1.2 (the Riemann criterion and Riemann sums).
+- id: riemann-criterion
+  term: תנאי רימן
+  en: Riemann criterion
+  definition: >-
+    פונקציה חסומה $f$ על $[a,b]$ אינטגרבילית אם ורק אם לכל $\varepsilon>0$ קיימת חלוקה $P$ של $[a,b]$ עם
+    $U(f,P)-L(f,P)<\varepsilon$.
+  reject: []
+  lesson: '1.2'
+- id: mesh
+  term: הפרמטר של החלוקה
+  en: mesh
+  symbol: '\lambda(P)'
+  definition: >-
+    $\lambda(P)=\max_{1\le k\le n}(x_k-x_{k-1})$: האורך של הקטע הארוך ביותר בחלוקה $P$.
+  reject: [קוטר החלוקה]
+  lesson: '1.2'
+- id: riemann-sum
+  term: סכום רימן
+  en: Riemann sum
+  symbol: 'S(f,P,\xi)'
+  definition: >-
+    לחלוקה $P$ של $[a,b]$ ולבחירה של נקודות $\xi_k\in[x_{k-1},x_k]$:
+    $S(f,P,\xi)=\sum_{k=1}^n f(\xi_k)\,\Delta x_k$. לכל בחירה $L(f,P)\le S(f,P,\xi)\le U(f,P)$. $f$ אינטגרבילית
+    אם ורק אם סכומי רימן מתכנסים לגבול אחד כש-$\lambda(P)\to0$, לכל בחירה של נקודות, והגבול הוא האינטגרל.
+  reject: []
+  lesson: '1.2'

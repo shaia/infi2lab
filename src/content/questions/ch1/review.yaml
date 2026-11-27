@@ -1,0 +1,372 @@
+# Chapter 1 (the Riemann integral) — review questions over the whole chapter, easy to hard. Each names the lesson
+# to go back to. Infi 1 (limits, L'Hôpital, monotone sequences) may be used; nothing from later chapters.
+# Keys recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1-review-01
+    type: numeric
+    objectives: [OBJ-1.1-1]
+    level: basic
+    prompt: >-
+      תהי $f(x)=1-x$ על $[0,1]$ ו-$P=\{0,\frac12,1\}$. חשבו את $U(f,P)$. תשובה מדויקת.
+    answer: 0.75
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f$ יורדת, ולכן בכל קטע הסופרמום בקצה **השמאלי**: $U(f,P)=\frac12\cdot1+\frac12\cdot\frac12=\frac34$.
+    wrongFeedback: >-
+      בכל קטע מצאו את הסופרמום של $f$ על כל הקטע. שימו לב שהפונקציה יורדת.
+    commonWrong:
+      - value: 0.25
+        feedback: >-
+          לקחתם את הערכים בקצה הימני ($\frac12$ ו-$0$). לפונקציה יורדת אלה האינפימומים: יצא לכם $L(f,P)$.
+        misconception: MC-c1-darboux-endpoint-values
+    hints:
+      - 'חזרו לשיעור 1.1: סכומי דרבו לוקחים סופרמום ואינפימום על כל קטע.'
+
+  - id: Q-1-review-02
+    type: mc
+    objectives: [OBJ-1.2-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f$ חסומה על $[a,b]$. לפי תנאי רימן, $f$ **אינה** אינטגרבילית אם ורק אם:
+    choices:
+      - text: 'קיים $\varepsilon_0>0$ כך שלכל חלוקה $P$: $U(f,P)-L(f,P)\ge\varepsilon_0$'
+        correct: true
+        feedback: >-
+          נכון: השלילה של "לכל $\varepsilon$ קיימת $P$ עם פער קטן מ-$\varepsilon$" מחליפה את שני הכמתים. בפונקציית דיריכלה
+          על $[0,1]$ מתאים $\varepsilon_0=1$.
+      - text: 'לכל $\varepsilon>0$ קיימת חלוקה $P$ עם $U(f,P)-L(f,P)\ge\varepsilon$'
+        feedback: >-
+          לא השלילה, ואף פונקציה חסומה לא מקיימת אותה: אם $|f|\le M$ אז $U(f,P)-L(f,P)\le2M(b-a)$ לכל $P$, ולכן
+          ל-$\varepsilon$ גדול אין חלוקה כזו (גם לפונקציית דיריכלה, עם $\varepsilon=2$). ולכל $\varepsilon$ קטן היא נכונה
+          גם ל-$f(x)=x$ האינטגרבילית ($P=\{0,1\}$, $\varepsilon\le1$). בשלילה הכמתים מתחלפים: אפסילון **אחד** שאף חלוקה
+          לא עוברת.
+        misconception: MC-c1-criterion-quantifiers
+      - text: 'קיימת חלוקה $P$ עם $U(f,P)-L(f,P)\ge1$'
+        feedback: >-
+          חלוקה גסה אחת עם פער גדול לא אומרת כלום: ל-$f(x)=2x$ על $[0,1]$ והחלוקה $\{0,1\}$ הפער $2$, והיא אינטגרבילית.
+        misconception: MC-c1-criterion-quantifiers
+    hints:
+      - 'חזרו לשיעור 1.2: תנאי רימן, ולשלילת טענה עם שני כמתים.'
+
+  - id: Q-1-review-03
+    type: numeric
+    objectives: [OBJ-1.5-2]
+    level: basic
+    prompt: >-
+      חשבו את $\int_0^1\left(x^2+e^x\right)dx$. תשובה מדויקת.
+    answer: 2.05161516179238
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $e-\frac23$. קדומה: $F(x)=\frac{x^3}{3}+e^x$, ו-$F(1)-F(0)=\frac13+e-1$.
+    wrongFeedback: >-
+      מצאו קדומה (בדקו בגזירה) והציבו את שני הגבולות. שימו לב ש-$e^0=1$.
+    commonWrong:
+      - value: 3.05161516179238
+        feedback: >-
+          שכחתם ש-$F(0)=e^0=1$, לא $0$: $F(1)-F(0)=\frac13+e-1$.
+      - value: 2.71828182845905
+        feedback: >-
+          לקחתם $2x$ בתור קדומה של $x^2$ (וקיבלתם $1+e-1=e$), אבל $2x$ היא הנגזרת. הקדומה $\frac{x^3}{3}$.
+        misconception: MC-c1-antiderivative-vs-derivative
+    hints:
+      - 'חזרו לשיעור 1.5: נוסחת ניוטון-לייבניץ.'
+
+  - id: Q-1-review-04
+    type: twotier
+    objectives: [OBJ-1.3-3, OBJ-1.2-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f$ חסומה על $[0,1]$ ורציפה בכל נקודה חוץ מהנקודות $0$ ו-$\frac1m$, $m\in\mathbb N$. (אין הנחה שהיא מונוטונית.)
+      נכון או לא נכון: $f$ אינטגרבילית ב-$[0,1]$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. אינסוף נקודות האי-רציפות מצטופפות ליד $0$, ושם "מבודדים" אותן בקטע קצר אחד.
+      - text: לא נכון
+        feedback: >-
+          המשפט על מספר סופי של נקודות אי-רציפות הוא תנאי מספיק, לא הכרחי. כאן מפעילים אותו על חלק מהקטע.
+        misconception: MC-c1-many-discontinuities
+    reasons:
+      - text: 'יהי $|f|\le M$ ו-$\varepsilon>0$. ב-$[0,\delta]$ עם $\delta=\frac{\varepsilon}{4M}$ התרומה לפער לכל היותר $2M\delta=\frac\varepsilon2$; ב-$[\delta,1]$ יש מספר סופי של נקודות אי-רציפות, ולכן יש חלוקה עם פער קטן מ-$\frac\varepsilon2$'
+        correct: true
+        feedback: >-
+          בדיוק, ואז איחוד שתי החלוקות נותן פער קטן מ-$\varepsilon$: תנאי רימן.
+      - text: 'יש אינסוף נקודות אי-רציפות, ולכן המשפט לא חל והיא אינה אינטגרבילית'
+        feedback: >-
+          "המשפט לא חל" לא אומר "הטענה לא נכונה". פונקציית רימן, עם אינסוף נקודות אי-רציפות, אינטגרבילית.
+        misconception: MC-c1-many-discontinuities
+    hints:
+      - 'חזרו לשיעור 1.3 (מספר סופי של נקודות אי-רציפות) ולשיעור 1.2 (תנאי רימן).'
+
+  - id: Q-1-review-05
+    type: numeric
+    objectives: [OBJ-1.2-3, OBJ-1.5-2]
+    level: mid
+    prompt: >-
+      חשבו את $\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{n+k}$. תשובה מדויקת.
+    answer: 0.693147180559945
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\ln2$. $\frac1{n+k}=\frac{1}{1+\frac kn}\cdot\frac1n$: סכום רימן של $\frac1{1+x}$ על $[0,1]$ (רציפה, ולכן
+      אינטגרבילית), והגבול $\int_0^1\frac{dx}{1+x}=\ln2-\ln1=\ln2$.
+    wrongFeedback: >-
+      הוציאו $\frac1n$ מכל מחובר וכתבו אותו כ-$f\left(\frac kn\right)\cdot\frac1n$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          כל מחובר קטן מ-$\frac1n$, אבל יש $n$ מחוברים. הסכום בין $\frac12$ ל-$1$ לכל $n$.
+        misconception: MC-c1-vanishing-terms-sum
+      - value: 1
+        feedback: >-
+          אם כל מחובר היה בערך $\frac1n$ הסכום היה $1$, אבל המחוברים יורדים מ-$\frac1{n+1}$ עד $\frac1{2n}$. הגבול הוא
+          אינטגרל, לא ספירה.
+    hints:
+      - 'חזרו לשיעור 1.2 (גבולות של סכומים בעזרת אינטגרל) ולשיעור 1.5 (ניוטון-לייבניץ).'
+
+  - id: Q-1-review-06
+    type: numeric
+    objectives: [OBJ-1.2-3, OBJ-1.5-2]
+    level: mid
+    prompt: >-
+      חשבו את $\lim_{n\to\infty}\frac1n\sum_{k=1}^{n}\sin\frac{k\pi}{n}$. תשובה מדויקת.
+    answer: 0.636619772367581
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac2\pi$. עם $x_k=\frac{k\pi}{n}$ ורוחב $\frac\pi n$: $\frac1n\sum\sin x_k=\frac1\pi\sum\sin x_k\cdot\frac\pi n\to\frac1\pi\int_0^\pi\sin x\,dx=\frac2\pi$.
+    wrongFeedback: >-
+      הנקודות $\frac{k\pi}{n}$ רצות עד $\pi$, ולכן הקטע $[0,\pi]$ והרוחב $\frac\pi n$. מה צריך לעשות עם ה-$\frac1n$ שבשאלה?
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2=\int_0^\pi\sin x\,dx$, אבל הרוחב בסכום הוא $\frac1n$ ולא $\frac\pi n$: צריך לחלק ב-$\pi$.
+        misconception: MC-c1-riemann-sum-wrong-width
+      - value: 0
+        feedback: >-
+          כל מחובר $\frac1n\sin\frac{k\pi}{n}$ שואף ל-$0$, אבל יש $n$ מחוברים. זה ממוצע של ערכי $\sin$, והוא חיובי.
+        misconception: MC-c1-vanishing-terms-sum
+    hints:
+      - 'חזרו לשיעור 1.2: זיהוי הקטע והרוחב בסכום רימן.'
+
+  - id: Q-1-review-07
+    type: numeric
+    objectives: [OBJ-1.4-3, OBJ-1.5-2]
+    level: mid
+    prompt: >-
+      מצאו את הנקודה $c\in[0,1]$ שמשפט הערך הממוצע האינטגרלי נותן ל-$f(x)=e^x$, כלומר $\int_0^1 e^x\,dx=e^c$. תשובה
+      מדויקת.
+    answer: 0.541324854612918
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $c=\ln(e-1)\approx0.5413$. $\int_0^1e^x\,dx=e-1$, ו-$e^c=e-1$ בקטע $[0,1]$ (כי $1\le e-1\le e$).
+    wrongFeedback: >-
+      חשבו את האינטגרל בניוטון-לייבניץ, השוו ל-$e^c$ ופתרו.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          אמצע הקטע: $e^{1/2}\approx1.649\ne e-1\approx1.718$. המשפט לא אומר איפה $c$.
+        misconception: MC-c1-mvt-midpoint
+      - value: 1.71828182845905
+        feedback: >-
+          $e-1$ הוא הערך הממוצע $f(c)$, לא הנקודה $c$.
+    hints:
+      - 'חזרו לשיעור 1.4 (משפט הערך הממוצע האינטגרלי).'
+
+  - id: Q-1-review-08
+    type: mc
+    objectives: [OBJ-1.3-3, OBJ-1.5-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      תהי $R$ פונקציית רימן על $[0,1]$, ו-$F(x)=\int_0^x R(t)\,dt$. מה נכון?
+    choices:
+      - text: '$F\equiv0$; לכן $F''(x)=0$ לכל $x$, שווה ל-$R(x)$ בכל אי-רציונלי ושונה ממנו בכל רציונלי'
+        correct: true
+        feedback: >-
+          נכון. $R\ge0$ ו-$\int_0^x R=0$ לכל $x$ (אותה הוכחה כמו על $[0,1]$). באי-רציונליים $R$ רציפה, והמשפט היסודי מתקיים;
+          ברציונליים $R$ לא רציפה, ו-$F'=0\ne R$.
+      - text: '$F''=R$ בכל $[0,1]$, לפי המשפט היסודי'
+        feedback: >-
+          המשפט נותן $F'(x_0)=R(x_0)$ רק בנקודות רציפות. ב-$x_0=\frac12$: $F'(\frac12)=0$ ואילו $R(\frac12)=\frac12$.
+        misconception: MC-c1-F-derivative-always-f
+      - text: '$F$ אינה גזירה בנקודות הרציונליות, שם $R$ לא רציפה'
+        feedback: >-
+          $F$ קבועה, ולכן גזירה בכל מקום. אי-רציפות של $f$ לא מבטיחה "פינה" ב-$F$; היא רק מבטלת את הערובה ש-$F'=f$.
+        misconception: MC-c1-F-inherits-discontinuity
+      - text: '$F$ לא מוגדרת, כי $R$ לא רציפה באינסוף נקודות'
+        feedback: >-
+          $R$ אינטגרבילית בכל קטע $[0,x]$ (שיעור 1.3), ולכן $F$ מוגדרת היטב.
+        misconception: MC-c1-many-discontinuities
+    hints:
+      - 'חזרו לשיעור 1.3 (פונקציית רימן) ולשיעור 1.5 (המשפט היסודי: נקודות רציפות).'
+
+  - id: Q-1-review-09
+    type: twotier
+    objectives: [OBJ-1.1-3, OBJ-1.4-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: יש פונקציות $f,g$ על $[0,1]$, ששתיהן **אינן** אינטגרביליות, שהמכפלה שלהן $fg$ אינטגרבילית.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. המשפט על מכפלה הולך בכיוון אחד בלבד.
+      - text: לא נכון
+        feedback: >-
+          אם $fg$ אינטגרבילית, לא נובע ש-$f$ או $g$ אינטגרבילית: הכפל יכול לבטל בדיוק את חוסר הסדר.
+        misconception: MC-c1-abs-integrable-implies
+    reasons:
+      - text: '$f=g$, ששווה $1$ ברציונליים ו-$-1$ באי-רציונליים: כל אחת אינה אינטגרבילית (פער $2$ בכל חלוקה), ו-$fg\equiv1$'
+        correct: true
+        feedback: >-
+          בדיוק. זו אותה דוגמה שמראה ש-$|f|$ אינטגרבילית לא גוררת $f$ אינטגרבילית.
+      - text: 'מכפלה של פונקציות אינטגרביליות אינטגרבילית, ולכן גם הכיוון ההפוך'
+        feedback: >-
+          משפט לא נותן את ההפוך שלו. בדוגמה עם $\pm1$, $f^2\equiv1$ אינטגרבילית ו-$f$ לא.
+        misconception: MC-c1-abs-integrable-implies
+    hints:
+      - 'חזרו לשיעור 1.1 (פונקציית דיריכלה) ולשיעור 1.4 (מכפלה וערך מוחלט).'
+
+  - id: Q-1-review-10
+    type: numeric
+    objectives: [OBJ-1.2-3, OBJ-1.5-2]
+    level: mid
+    prompt: >-
+      חשבו את $\lim_{n\to\infty}\sum_{k=1}^{n}\frac{n}{(n+k)^2}$. תשובה מדויקת.
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{n}{(n+k)^2}=\frac{1}{\left(1+\frac kn\right)^2}\cdot\frac1n$, סכום רימן של $\frac1{(1+x)^2}$ על $[0,1]$,
+      והגבול $\left[-\frac1{1+x}\right]_0^1=-\frac12+1=\frac12$.
+    wrongFeedback: >-
+      חלקו מונה ומכנה ב-$n^2$ כדי לקבל $f\left(\frac kn\right)\cdot\frac1n$. קדומה של $\frac1{(1+x)^2}$: גזרו את
+      $\frac1{1+x}$ וראו מה יוצא.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          כל מחובר קטן מ-$\frac1n$, אבל יש $n$ מהם. זה סכום רימן, לא סכום של אפסים.
+        misconception: MC-c1-vanishing-terms-sum
+      - value: -0.5
+        feedback: >-
+          לקחתם $\frac1{1+x}$ בתור קדומה, אבל נגזרתה $-\frac1{(1+x)^2}$. הקדומה $-\frac1{1+x}$.
+        misconception: MC-c1-antiderivative-vs-derivative
+    hints:
+      - 'חזרו לשיעור 1.2 (סכומי רימן) ולשיעור 1.5 (ניוטון-לייבניץ).'
+
+  - id: Q-1-review-11
+    type: multi
+    objectives: [OBJ-1.4-2, OBJ-1.3-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f$ אינטגרבילית ב-$[0,1]$ ו-$f(x)>0$ לכל $x$. אילו מהפונקציות הבאות בהכרח אינטגרביליות ב-$[0,1]$? סמנו את כולן.
+    choices:
+      - text: '$f^2$'
+        correct: true
+        feedback: >-
+          נכון: $\varphi(t)=t^2$ רציפה, ו-$f^2=\varphi\circ f$.
+      - text: '$e^{f}$'
+        correct: true
+        feedback: >-
+          נכון: $e^t$ רציפה.
+      - text: '$\sqrt{f}$'
+        correct: true
+        feedback: >-
+          נכון: $\sqrt t$ רציפה על $[0,M]$, שם נמצאים ערכי $f$.
+      - text: '$\frac1f$'
+        feedback: >-
+          $f>0$ אבל $\inf f$ יכול להיות $0$, ואז $\frac1f$ לא חסומה. למשל $f(x)=x$ ל-$x>0$ ו-$f(0)=1$: $\frac1f$ לא
+          חסומה ליד $0$, ולכן אינה אינטגרבילית. (אם $f\ge m>0$, אז $\frac1t$ רציפה על $[m,M]$ והמשפט חל.)
+        misconception: MC-c1-unbounded-integrable
+      - text: '$\psi\circ f$, כאשר $\psi(t)=1$ ל-$t$ רציונלי ו-$\psi(t)=2$ ל-$t$ אי-רציונלי'
+        feedback: >-
+          $\psi$ לא רציפה, והמשפט לא חל. עם $f=1$ (קבועה) זה אמנם אינטגרבילי, אבל עם $f(x)=x+1$ מקבלים פונקציה שהיא $1$
+          ברציונליים ו-$2$ באי-רציונליים, שאינה אינטגרבילית.
+        misconception: MC-c1-composition-any-order
+    hints:
+      - 'חזרו לשיעור 1.4: הרכבה של פונקציה רציפה על פונקציה אינטגרבילית, ולשיעור 1.3 על חסימות.'
+
+  - id: Q-1-review-12
+    type: numeric
+    objectives: [OBJ-1.5-1, OBJ-1.5-3]
+    level: exam
+    prompt: >-
+      חשבו את $\lim_{x\to0}\frac{\int_0^x e^{t^2}dt-x}{x^3}$. תשובה מדויקת.
+    answer: 0.333333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac13$. אפס חלקי אפס; לפי המשפט היסודי נגזרת המונה $e^{x^2}-1$, ולפי לופיטל (מאינפי 1) הגבול
+      $\lim\frac{e^{x^2}-1}{3x^2}=\frac13$, כי $\frac{e^u-1}{u}\to1$.
+    wrongFeedback: >-
+      גזרו את המונה בעזרת המשפט היסודי ($e^{t^2}$ רציפה), והפעילו את כלל לופיטל.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          הנגזרת של $x^3$ היא $3x^2$: $\frac{e^{x^2}-1}{3x^2}\to\frac13$.
+      - value: 0
+        feedback: >-
+          המונה אכן שואף ל-$0$, אבל בקצב $\frac{x^3}{3}$, כמו המכנה. צריך להשוות קצבים.
+    hints:
+      - 'חזרו לשיעור 1.5: גזירת הפונקציה הצוברת, ושילוב עם כלל לופיטל מאינפי 1.'
+
+  - id: Q-1-review-13
+    type: numeric
+    objectives: [OBJ-1.4-3, OBJ-1.5-2]
+    level: exam
+    prompt: >-
+      יהי $H_n=\sum_{k=1}^n\frac1k$. חשבו את $\lim_{n\to\infty}\frac{H_n}{\ln n}$.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. מהשוואה בין סכום לאינטגרל (שיעור 1.4) $H_n-1\le\int_1^n\frac{dx}{x}\le H_{n-1}$, ולפי ניוטון-לייבניץ
+      $\int_1^n\frac{dx}x=\ln n$. לכן $\ln n\le H_n\le1+\ln n$, ו-$\frac{H_n}{\ln n}\to1$ לפי כלל הסנדוויץ'.
+    wrongFeedback: >-
+      חסמו את $H_n$ מלמעלה ומלמטה באינטגרל של $\frac1x$, וחלקו ב-$\ln n$.
+    commonWrong:
+      - value: 0.577215664901533
+        feedback: >-
+          זה קבוע אוילר, הגבול של ההפרש $H_n-\ln n$. השאלה שואלת על המנה, ולמנה הגבול $1$.
+      - value: 0
+        feedback: >-
+          $H_n$ אכן שואף לאינסוף לאט, אבל באותו קצב כמו $\ln n$: ההפרש ביניהם חסום.
+    hints:
+      - 'חזרו לשיעור 1.4 (הערכת סכומים בעזרת אינטגרל) ולשיעור 1.5.'
+
+  - id: Q-1-review-14
+    type: twotier
+    objectives: [OBJ-1.3-2, OBJ-1.2-2]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f$ רציפה ב-$[0,1]$, ו-$\xi_k^{(n)}\in\left[\frac{k-1}{n},\frac kn\right]$ נקודות **כלשהן**. נכון או לא נכון:
+      $\frac1n\sum_{k=1}^n f\left(\xi_k^{(n)}\right)\to\int_0^1 f$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. לפונקציה אינטגרבילית כל בחירה של נקודות מתאימה כשהפרמטר שואף לאפס.
+      - text: 'לא נכון; זה נכון רק לבחירה מסוימת, כמו הקצוות הימניים'
+        feedback: >-
+          לפונקציה אינטגרבילית כל סכומי רימן כלואים בין $L(f,P)$ ל-$U(f,P)$, ושניהם שואפים לאינטגרל כש-$\lambda(P)\to0$.
+          הבחירה לא משנה.
+    reasons:
+      - text: '$f$ רציפה ולכן אינטגרבילית (שיעור 1.3); לפונקציה אינטגרבילית סכומי רימן מתכנסים לאינטגרל כש-$\lambda(P)\to0$, לכל בחירה של נקודות (שיעור 1.2), ו-$\lambda(P_n)=\frac1n$'
+        correct: true
+        feedback: >-
+          בדיוק: שני משפטים, אחד מכל שיעור. ורק בגלל האינטגרביליות מותר לבחור את הנקודות כרצוננו.
+      - text: 'לכל פונקציה חסומה סכומי רימן על החלוקות האחידות מתכנסים, ולכן גם כאן'
+        feedback: >-
+          לא לכל פונקציה חסומה: לפונקציית דיריכלה, עם נקודות רציונליות הסכומים $1$ ועם אי-רציונליות $0$. מה שעובד כאן
+          הוא הרציפות.
+        misconception: MC-c1-one-tag-choice-enough
+      - text: 'בגלל הרציפות $f(\xi_k^{(n)})=f(\frac kn)$'
+        feedback: >-
+          רציפות לא נותנת שוויון בין ערכים בנקודות שונות. היא נותנת (דרך קנטור) שהם קרובים כשהנקודות קרובות, וזה בדיוק מה
+          שההוכחה של שיעור 1.3 מנצלת.
+        misconception: MC-c1-pointwise-delta-enough
+    hints:
+      - 'חזרו לשיעור 1.3 (פונקציה רציפה אינטגרבילית) ולשיעור 1.2 (סכומי רימן).'

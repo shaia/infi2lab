@@ -1,0 +1,366 @@
+# Chapter 3 (improper integrals) — review questions over the core lessons 3.1–3.3 (3.4 is enrichment and is
+# left out), easy to hard. They reach back to chapter 1 (the Riemann integral) and chapter 2 (techniques), and cite
+# series, L'Hôpital and uniform continuity as Infi 1 knowledge. Each names the lesson to go back to.
+# Keys recomputed in screens/tools/recompute-improper.py.
+chapter: 3
+questions:
+  - id: Q-3-review-01
+    type: numeric
+    objectives: [OBJ-3.1-1, OBJ-2.1-2]
+    level: basic
+    prompt: >-
+      חשבו את $\int_0^\infty xe^{-x^2}\,dx$. תשובה מדויקת.
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac12$. הצבה $u=x^2$: $\int_0^R xe^{-x^2}\,dx=\frac12\left(1-e^{-R^2}\right)\to\frac12$.
+    wrongFeedback: >-
+      הציבו $u=x^2$ (אז $x\,dx=\frac{du}{2}$), חשבו את $\int_0^R$ ושלחו $R\to\infty$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          חסר הגורם $\frac12$: $du=2x\,dx$, ולכן $x\,dx=\frac{du}{2}$.
+        misconception: MC-c2-subst-forget-factor
+      - value: 0
+        feedback: >-
+          $-\frac12e^{-R^2}\to0$ הוא רק הגבול של הפונקציה הקדומה. צריך להחסיר את ערכה ב-$0$, שהוא $-\frac12$.
+        misconception: MC-c3-antiderivative-at-infinity
+    hints:
+      - 'חזרו לשיעור 3.1 (הגדרה: ניוטון-לייבניץ על $[0,R]$ ואז גבול) ולשיעור 2.1 (הצבה).'
+
+  - id: Q-3-review-02
+    type: mc
+    objectives: [OBJ-3.1-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      מה נכון לגבי $I_1=\int_1^\infty\frac{dx}{x^{0.9}}$ ו-$I_2=\int_0^1\frac{dx}{x^{0.9}}$?
+    choices:
+      - text: '$I_1$ מתבדר ו-$I_2$ מתכנס (ושווה $10$)'
+        correct: true
+        feedback: >-
+          נכון. $p=0.9<1$: באינסוף זה לא מספיק ($\int_1^R=10R^{0.1}-10\to\infty$), וליד $0$ זה מספיק ($\frac{1}{1-0.9}=10$).
+      - text: '$I_1$ מתכנס ו-$I_2$ מתבדר'
+        feedback: >-
+          התנאים הפוכים: באינסוף צריך $p>1$, ליד $0$ צריך $p<1$.
+        misconception: MC-c3-p-test-reversed
+      - text: 'שניהם מתבדרים: $p$ קרוב ל-$1$'
+        feedback: >-
+          רק $p=1$ עצמו מתבדר בשני המקומות. עם $p=0.9$ ליד $0$: $\int_\varepsilon^1x^{-0.9}\,dx=10-10\varepsilon^{0.1}\to10$.
+        misconception: MC-c3-borderline-p-one
+    hints:
+      - 'חזרו לשיעור 3.1: שני האינטגרלים של אחד חלקי x בחזקת p.'
+
+  - id: Q-3-review-03
+    type: twotier
+    objectives: [OBJ-1.5-1, OBJ-3.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      תהי $F(x)=\int_1^xe^{-t^2}\,dt$ עבור $x\ge1$. נכון או לא נכון: ל-$F(x)$ יש גבול סופי כש-$x\to\infty$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. הגבול הוא בדיוק $\int_1^\infty e^{-t^2}\,dt$, ואין צורך בנוסחה לפונקציה קדומה כדי לדעת שהוא קיים.
+      - text: 'לא נכון: ל-$e^{-t^2}$ אין פונקציה קדומה אלמנטרית, ולכן אי אפשר לדעת'
+        feedback: >-
+          קיום הגבול מוכרע במבחן השוואה, בלי לחשב. (ופונקציה קדומה יש: $F$ עצמה, לפי המשפט היסודי.)
+        misconception: MC-c2-elementary-antiderivative-exists
+    reasons:
+      - text: '$F$ עולה (כי $F''(x)=e^{-x^2}>0$, שיעור 1.5), ו-$0\le e^{-t^2}\le e^{-t}$ ל-$t\ge1$ נותן $F(x)\le e^{-1}$'
+        correct: true
+        feedback: >-
+          בדיוק. פונקציה עולה וחסומה מלעיל מתכנסת באינסוף. זה מבחן ההשוואה של שיעור 3.2.
+      - text: '$F''(x)=e^{-x^2}\to0$, ולכן $F$ מתייצבת'
+        feedback: >-
+          נגזרת ששואפת לאפס לא מספיקה: $\ln x$ מקיימת $(\ln x)'=\frac1x\to0$ ושואפת לאינסוף.
+        misconception: MC-c3-integrand-to-zero-enough
+      - text: '$e^{-t^2}\le1$, ולכן $F(x)\le x-1$'
+        feedback: >-
+          זה חסם שגדל לאינסוף, ולכן לא אומר דבר. צריך חסם מלעיל עם אינטגרל מתכנס.
+        misconception: MC-c3-comparison-wrong-direction
+    hints:
+      - 'חזרו לשיעור 3.2 (מבחן ההשוואה) ולשיעור 1.5 (הפונקציה הצוברת).'
+
+  - id: Q-3-review-04
+    type: mc
+    objectives: [OBJ-3.2-1, OBJ-3.3-2]
+    level: basic
+    prompt: >-
+      מה נכון לגבי $\int_1^\infty\frac{2+\sin x}{x}\,dx$?
+    choices:
+      - text: 'מתבדר: $\frac{2+\sin x}{x}\ge\frac1x\ge0$, ו-$\int_1^\infty\frac{dx}{x}$ מתבדר'
+        correct: true
+        feedback: >-
+          נכון. חסם מלרע אי-שלילי עם אינטגרל מתבדר. (או: $\int\frac{\sin x}{x}$ מתכנס ו-$\int\frac2x$ מתבדר, והסכום מתבדר.)
+      - text: 'מתכנס: $\frac{2+\sin x}{x}\le\frac3x$'
+        feedback: >-
+          $\int_1^\infty\frac{3}{x}\,dx$ מתבדר, וחסם מלעיל מתבדר לא אומר דבר.
+        misconception: MC-c3-comparison-wrong-direction
+      - text: 'מתכנס לפי דיריכלה, כי $\frac1x$ יורדת ל-$0$'
+        feedback: >-
+          דיריכלה דורש ש-$\int_1^R(2+\sin x)\,dx$ יהיה חסום, והוא $2(R-1)+\cos1-\cos R\to\infty$. הפונקציה $2+\sin x$
+          חסומה, אבל זה לא התנאי.
+        misconception: MC-c3-dirichlet-bounded-f-enough
+    hints:
+      - 'חזרו לשיעור 3.2: מבחן ההשוואה מעביר התבדרות מלמטה למעלה.'
+
+  - id: Q-3-review-05
+    type: numeric
+    objectives: [OBJ-3.1-1, OBJ-2.3-3]
+    level: mid
+    prompt: >-
+      חשבו את $\int_0^\infty\frac{dx}{x^2+4x+3}$. תשובה מדויקת (אפשר לכתוב קבועים כמו $\ln 5$).
+    answer: 0.549306144334
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{\ln3}{2}$. $\frac{1}{(x+1)(x+3)}=\frac12\left(\frac{1}{x+1}-\frac{1}{x+3}\right)$, ולכן
+      $\int_0^R=\frac12\ln\frac{R+1}{R+3}+\frac12\ln3\to\frac12\ln3$.
+    wrongFeedback: >-
+      פרקו לשברים חלקיים, חשבו את $\int_0^R$ כלוגריתם של מנה, ורק אז שלחו $R\to\infty$: כל לוגריתם לבדו שואף לאינסוף.
+    commonWrong:
+      - value: 1.09861228867
+        feedback: >-
+          $\ln3$: חסר המקדם $\frac12$ של הפירוק. בדקו: $\frac{1}{x+1}-\frac{1}{x+3}=\frac{2}{(x+1)(x+3)}$.
+    hints:
+      - 'חזרו לשיעור 2.3 (שברים חלקיים) ולשיעור 3.1 (חישוב לפי ההגדרה).'
+
+  - id: Q-3-review-06
+    type: numeric
+    objectives: [OBJ-3.1-1, OBJ-2.2-1]
+    level: mid
+    prompt: >-
+      חשבו את $\int_0^1\ln x\,dx$ (הפונקציה לא חסומה ליד $0$).
+    answer: -1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. בחלקים: $\int_\varepsilon^1\ln x\,dx=\left[x\ln x-x\right]_\varepsilon^1=-1-\varepsilon\ln\varepsilon+\varepsilon\to-1$,
+      כי $\varepsilon\ln\varepsilon\to0$ (לופיטל, אינפי 1).
+    wrongFeedback: >-
+      בחלקים עם $u=\ln x$, $v'=1$, על הקטע $[\varepsilon,1]$; ואז הגבול של $\varepsilon\ln\varepsilon$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          הפונקציה הקדומה היא $x\ln x-x$, והסימן התהפך. $\ln x<0$ ב-$(0,1)$, ולכן האינטגרל שלילי.
+        misconception: MC-c1-antiderivative-vs-derivative
+    hints:
+      - 'חזרו לשיעור 2.2 (אינטגרציה בחלקים) ולשיעור 3.1 (פונקציה לא חסומה ליד נקודה).'
+
+  - id: Q-3-review-07
+    type: twotier
+    objectives: [OBJ-3.2-2]
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\sum_{n=2}^{\infty}\frac{1}{n\ln^2n}$ מתכנס.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. ריבוע של הלוגריתם כבר מספיק, בניגוד ל-$\frac{1}{n\ln n}$.
+      - text: לא נכון
+        feedback: >-
+          גורם $\ln n$ אחד לא מספיק, אבל $\ln^2n$ כן: $\int_2^\infty\frac{dx}{x\ln^2x}=\frac1{\ln2}$.
+        misconception: MC-c3-log-beats-power
+    reasons:
+      - text: '$\frac{1}{x\ln^2x}$ חיובית ויורדת ב-$[2,\infty)$, ו-$\int_2^R\frac{dx}{x\ln^2x}=\frac{1}{\ln2}-\frac{1}{\ln R}\to\frac1{\ln2}$; מבחן האינטגרל'
+        correct: true
+        feedback: >-
+          בדיוק. (בקורס הטורים באינפי 1 אותה מסקנה באה ממבחן העיבוי.)
+      - text: 'הסכום שווה ל-$\int_2^\infty\frac{dx}{x\ln^2x}=\frac{1}{\ln2}$'
+        feedback: >-
+          המבחן נותן שהטור מתכנס, לא את סכומו. ($\sum_{n\ge2}\frac{1}{n\ln^2n}$ גדול מהאינטגרל: האיבר הראשון לבדו כ-$1.04$.)
+        misconception: MC-c3-sum-equals-integral
+      - text: '$\frac{1}{n\ln^2n}\le\frac1n$'
+        feedback: >-
+          חסם מלעיל מתבדר לא מוכיח התכנסות.
+        misconception: MC-c3-comparison-wrong-direction
+    hints:
+      - 'חזרו לשיעור 3.2: מבחן האינטגרל.'
+
+  - id: Q-3-review-08
+    type: numeric
+    objectives: [OBJ-3.2-2]
+    level: mid
+    prompt: >-
+      נסמן $R_{10}=\sum_{n=11}^{\infty}\frac1{n^3}$. מהו החסם **התחתון** על $R_{10}$ שנותן מבחן האינטגרל? תשובה מדויקת
+      (שבר).
+    answer: 0.00413223140496
+    tolerance: 0.0001
+    correctFeedback: >-
+      נכון, $\int_{11}^\infty\frac{dx}{x^3}=\frac{1}{242}$. לכל $n$: $\frac1{n^3}\ge\int_n^{n+1}\frac{dx}{x^3}$, וסכימה על
+      $n\ge11$. ובאמת $\frac1{242}\approx0.00413\le R_{10}\approx0.00452\le\frac1{200}$.
+    wrongFeedback: >-
+      החסם התחתון בא מהשוואת $\frac{1}{n^3}$ לאינטגרל על $[n,n+1]$, שם הפונקציה קטנה ממנו. סכמו מ-$n=11$.
+    commonWrong:
+      - value: 0.005
+        feedback: >-
+          $\frac{1}{200}=\int_{10}^\infty\frac{dx}{x^3}$ הוא החסם העליון.
+        misconception: MC-c3-tail-wrong-bounds
+    hints:
+      - 'חזרו לשיעור 3.2: הערכת הזנב של טור.'
+
+  - id: Q-3-review-09
+    type: multi
+    objectives: [OBJ-3.2-3, OBJ-3.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אילו מהאינטגרלים המוכללים הבאים מתכנסים? סמנו את כולם.
+    choices:
+      - text: '$\int_0^1\frac{1-\cos x}{x^{5/2}}\,dx$'
+        correct: true
+        feedback: >-
+          נכון. $1-\cos x=\frac{x^2}{2}+o\left(x^2\right)$ (טיילור, אינפי 1), ולכן הפונקציה כמו $\frac12x^{-1/2}$ ליד $0$.
+      - text: '$\int_{-1}^{1}\frac{dx}{\sqrt[3]{x^2}}$'
+        correct: true
+        feedback: >-
+          נכון. נקודה בעייתית פנימית ב-$0$; בכל צד $p=\frac23<1$, ושני החלקים מתכנסים (הערך $6$).
+      - text: '$\int_1^\infty\frac{dx}{x\sqrt{x+1}}$'
+        correct: true
+        feedback: 'נכון: כמו $x^{-3/2}$ באינסוף.'
+      - text: '$\int_{-1}^{1}\frac{dx}{x^3}$'
+        feedback: >-
+          הפונקציה אי-זוגית, אבל $\int_0^1\frac{dx}{x^3}$ מתבדר, ולכן האינטגרל מתבדר. סימטריה לא מצילה חלק מתבדר.
+        misconception: MC-c3-symmetric-limit
+      - text: '$\int_0^1\frac{dx}{x-x^2}$'
+        feedback: >-
+          $\frac{1}{x(1-x)}$ מתנהגת כמו $\frac1x$ ליד $0$ וכמו $\frac{1}{1-x}$ ליד $1$: המקרה הגבולי $p=1$ בשני הקצוות.
+        misconception: MC-c3-borderline-p-one
+    hints:
+      - 'חזרו לשיעור 3.2: סדר הגודל ליד כל נקודה בעייתית; ולשיעור 3.1: נקודה בעייתית פנימית.'
+
+  - id: Q-3-review-10
+    type: twotier
+    objectives: [OBJ-3.3-1, OBJ-3.3-2]
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\int_1^\infty\frac{\cos x}{x}\,dx$ מתכנס בתנאי.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון: מתכנס, ולא בהחלט.
+      - text: 'לא נכון: הוא מתכנס בהחלט'
+        feedback: >-
+          $\frac{|\cos x|}{x}\ge\frac{\cos^2x}{x}=\frac{1}{2x}+\frac{\cos2x}{2x}$, ואגף ימין מתבדר.
+        misconception: MC-c3-dirichlet-gives-absolute
+    reasons:
+      - text: 'דיריכלה ($\left|\int_1^R\cos x\right|\le2$, ו-$\frac1x$ יורדת ל-$0$) נותן התכנסות, ו-$|\cos x|\ge\cos^2x$ מראה שאין התכנסות בהחלט'
+        correct: true
+        feedback: >-
+          בדיוק. $\int\frac{\cos2x}{2x}$ מתכנס (דיריכלה) ו-$\int\frac{1}{2x}$ מתבדר, ולכן $\int\frac{\cos^2x}{x}$ מתבדר.
+      - text: '$\left|\frac{\cos x}{x}\right|\le\frac1x$, ולכן מתכנס בהחלט'
+        feedback: >-
+          $\int\frac{dx}{x}$ מתבדר, וחסם מלעיל מתבדר לא אומר דבר.
+        misconception: MC-c3-comparison-wrong-direction
+      - text: 'הפונקציה מתנהגת כמו $\frac1x$, ולכן מתבדר'
+        feedback: >-
+          השוואה לפי סדר גודל רק לפונקציות אי-שליליות. הסימן מתחלף והשטחים מתבטלים.
+        misconception: MC-c3-comparison-needs-nonneg
+    hints:
+      - 'חזרו לשיעור 3.3: דיריכלה, ומה מבדיל בין בהחלט לבתנאי.'
+
+  - id: Q-3-review-11
+    type: rank
+    objectives: [OBJ-3.3-3, OBJ-2.2-1]
+    level: mid
+    prompt: >-
+      הוכחה שנייה, בלי מבחן דיריכלה, ש-$\int_1^\infty\frac{\sin x}{x}\,dx$ מתכנס.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: parts
+        label: 'לכל $R>1$, בחלקים עם $u=\frac1x$ ו-$v=-\cos x$: $\int_1^R\frac{\sin x}{x}\,dx=\cos1-\frac{\cos R}{R}-\int_1^R\frac{\cos x}{x^2}\,dx$.'
+      - id: boundary
+        label: '$\left|\frac{\cos R}{R}\right|\le\frac1R\to0$.'
+      - id: abs
+        label: '$\left|\frac{\cos x}{x^2}\right|\le\frac{1}{x^2}$, ולכן $\int_1^\infty\frac{\cos x}{x^2}\,dx$ מתכנס בהחלט, ובפרט מתכנס.'
+      - id: done
+        label: 'כל איבר באגף ימין מתכנס כש-$R\to\infty$, ולכן גם אגף שמאל: $\int_1^\infty\frac{\sin x}{x}\,dx=\cos1-\int_1^\infty\frac{\cos x}{x^2}\,dx$.'
+    order: [parts, boundary, abs, done]
+    correctFeedback: >-
+      נכון. האינטגרציה בחלקים "מעבירה" נגזרת ל-$\frac1x$ והופכת אותה ל-$\frac1{x^2}$, שמתכנסת בהחלט. זו בדיוק ההוכחה
+      של מבחן דיריכלה, במקרה פרטי.
+    wrongFeedback: >-
+      אינטגרציה בחלקים בקטע סגור, אחר כך כל איבר בנפרד, ורק אז הגבול.
+    hints:
+      - 'חזרו לשיעור 3.3 (האינטגרל של סינוס x חלקי x) ולשיעור 2.2 (אינטגרציה בחלקים).'
+
+  - id: Q-3-review-12
+    type: mc
+    objectives: [OBJ-3.2-3, OBJ-3.3-2]
+    level: exam
+    prompt: >-
+      לאילו ערכים של $a$ האינטגרל $\int_0^\infty\frac{\sin x}{x^a}\,dx$ מתכנס **בתנאי**?
+    choices:
+      - text: '$0<a\le1$'
+        correct: true
+        feedback: >-
+          נכון. ליד $0$: $\frac{\sin x}{x^a}$ כמו $x^{1-a}$, ומתכנס (אפילו בהחלט) כש-$a<2$. באינסוף: כש-$a>0$ מתכנס
+          (דיריכלה), וכש-$a>1$ גם בהחלט ($\le x^{-a}$); כש-$0<a\le1$, $\frac{|\sin x|}{x^a}\ge\frac{|\sin x|}{x}$ ל-$x\ge1$,
+          ולכן לא בהחלט. כש-$a\le0$ מתבדר. סיכום: בהחלט ב-$1<a<2$, בתנאי ב-$0<a\le1$.
+      - text: '$1<a<2$'
+        feedback: >-
+          שם ההתכנסות היא בהחלט: ב-$[1,\infty)$ $\left|\frac{\sin x}{x^a}\right|\le\frac{1}{x^a}$ עם $a>1$, וליד $0$ כמו
+          $x^{1-a}$ עם $a-1<1$.
+        misconception: MC-c3-dirichlet-gives-absolute
+      - text: '$a>0$'
+        feedback: >-
+          זה רק התנאי באינסוף. כש-$a\ge2$ החלק ליד $0$ מתבדר: $\frac{\sin x}{x^a}$ כמו $\frac{1}{x^{a-1}}$ עם $a-1\ge1$.
+        misconception: MC-c3-one-endpoint-enough
+    hints:
+      - 'חזרו לשיעור 3.2 (כל נקודה בעייתית בנפרד) ולשיעור 3.3 (דיריכלה, בהחלט ובתנאי).'
+
+  - id: Q-3-review-13
+    type: numeric
+    objectives: [OBJ-3.2-2, OBJ-1.4-3]
+    level: exam
+    prompt: >-
+      נסמן $H_n=\sum_{k=1}^{n}\frac1k$. השתמשו באי-השוויונות של מבחן האינטגרל עבור $f(x)=\frac1x$ כדי לחשב את
+      $\lim_{n\to\infty}\frac{H_n}{\ln n}$.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\int_1^{n+1}\frac{dx}{x}\le H_n\le1+\int_1^n\frac{dx}{x}$, כלומר $\ln(n+1)\le H_n\le1+\ln n$. מחלקים
+      ב-$\ln n$: שני הצדדים שואפים ל-$1$, ולפי כלל הסנדוויץ' הגבול $1$.
+    wrongFeedback: >-
+      כתבו את $H_n$ בין שני אינטגרלים של $\frac1x$ (מלבנים מעל ומתחת לגרף), חלקו ב-$\ln n$ והפעילו סנדוויץ'.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $H_n$ לא חסום: $H_n\ge\ln(n+1)\to\infty$, באותו קצב כמו $\ln n$.
+    hints:
+      - 'חזרו לשיעור 3.2 (החסמים של מבחן האינטגרל) ולשיעור 1.4 (הערכת סכומים באינטגרל).'
+
+  - id: Q-3-review-14
+    type: twotier
+    objectives: [OBJ-3.2-2, OBJ-3.1-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $f$ רציפה ואי-שלילית ב-$[1,\infty)$ ו-$\int_1^\infty f$ מתכנס, אז $\sum_{n=1}^{\infty}f(n)$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. בלי מונוטוניות הערכים בנקודות הטבעיות יכולים להיות דווקא הגבוהים.
+      - text: נכון, לפי מבחן האינטגרל
+        feedback: >-
+          מבחן האינטגרל דורש ש-$f$ יורדת.
+        misconception: MC-c3-integral-test-no-monotone
+    reasons:
+      - text: 'פונקציית הקוצים: קוץ משולש בגובה $1$ ובבסיס $\frac{2}{n^2}$ סביב כל $n\ge2$; האינטגרל $\sum_{n=2}^{\infty}\frac1{n^2}<1$, ו-$f(n)=1$ לכל $n\ge2$'
+        correct: true
+        feedback: >-
+          בדיוק. הטור $\sum f(n)$ מתבדר כי האיברים לא שואפים לאפס, והאינטגרל מתכנס. אותה פונקציה מראה שהתכנסות האינטגרל לא
+          מחייבת $f\to0$ (שיעור 3.1).
+      - text: 'בהוכחת מבחן האינטגרל משתמשים רק בכך ש-$f\ge0$'
+        feedback: >-
+          ההשוואה $f(k+1)\le\int_k^{k+1}f\le f(k)$ דורשת ש-$f$ יורדת.
+        misconception: MC-c3-integral-test-no-monotone
+      - text: '$\sum_{n=1}^{\infty}f(n)$ שווה בערך ל-$\int_1^\infty f$, ולכן סופי'
+        feedback: >-
+          גם לפונקציות יורדות אין שוויון, ובלי מונוטוניות אין אפילו קשר: בפונקציית הקוצים הסכום אינסופי.
+        misconception: MC-c3-sum-equals-integral
+    hints:
+      - 'חזרו לשיעור 3.2 (ההנחות של מבחן האינטגרל) ולשיעור 3.1 (פונקציית הקוצים).'

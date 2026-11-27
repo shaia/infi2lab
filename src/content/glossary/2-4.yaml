@@ -1,0 +1,22 @@
+# Terms first defined in lesson 2.4 (trigonometric substitutions and roots).
+- id: weierstrass-substitution
+  term: הצבת טנגנס חצי הזווית
+  en: Weierstrass substitution (tangent half-angle substitution)
+  symbol: 't=\tan\frac x2'
+  definition: >-
+    בקטע $(-\pi,\pi)$ ההצבה $t=\tan\frac x2$ נותנת $\sin x=\frac{2t}{1+t^2}$, $\cos x=\frac{1-t^2}{1+t^2}$ ו-$dx=\frac{2\,dt}{1+t^2}$,
+    והופכת כל אינטגרל של פונקציה רציונלית ב-$\sin x$ וב-$\cos x$ לאינטגרל של פונקציה רציונלית ב-$t$. היא אינה
+    מוגדרת ב-$x=\pi$.
+  reject: []
+  lesson: '2.4'
+- id: hyperbolic-functions
+  term: פונקציות היפרבוליות
+  en: hyperbolic functions (sinh, cosh)
+  symbol: '\sinh x=\frac{e^x-e^{-x}}{2},\ \cosh x=\frac{e^x+e^{-x}}{2}'
+  definition: >-
+    הסינוס ההיפרבולי $\sinh x=\frac{e^x-e^{-x}}{2}$ והקוסינוס ההיפרבולי $\cosh x=\frac{e^x+e^{-x}}{2}$. מתקיים
+    $\cosh^2x-\sinh^2x=1$, $(\sinh x)'=\cosh x$, $(\cosh x)'=\sinh x$, $\cosh^2x=\frac{1+\cosh2x}{2}$ ו-$\sinh2x=2\sinh x\cosh x$.
+    $\cosh x\ge1$, ו-$\sinh$ עולה ממש ועל $\mathbb{R}$, עם ההפכית $\sinh^{-1}x=\ln\left(x+\sqrt{x^2+1}\right)$. לכן
+    $x=\sinh t$ מתאימה ל-$\sqrt{x^2+1}$, ו-$x=\cosh t$ (עם $t\ge0$) ל-$\sqrt{x^2-1}$ כש-$x\ge1$.
+  reject: []
+  lesson: '2.4'
