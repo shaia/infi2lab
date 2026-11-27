@@ -1,9 +1,55 @@
 # Terms first defined in lesson 1.4 (properties of the integral).
+- id: integral-linearity
+  term: לינאריות של האינטגרל
+  en: linearity of the integral
+  definition: >-
+    אם $f,g$ אינטגרביליות ב-$[a,b]$ ו-$c\in\mathbb{R}$, אז $f+g$ ו-$cf$ אינטגרביליות, ו-$\int_a^b(f+g)=\int_a^b f+\int_a^b g$,
+    $\int_a^b cf=c\int_a^b f$ (משפט 1.4.1).
+  reject: []
+  lesson: '1.4'
+
+- id: integral-monotonicity
+  term: מונוטוניות של האינטגרל
+  en: monotonicity of the integral
+  definition: >-
+    אם $f,g$ אינטגרביליות ב-$[a,b]$ ו-$f(x)\le g(x)$ לכל $x$, אז $\int_a^b f\le\int_a^b g$; בפרט $f\ge0$ גורר
+    $\int_a^b f\ge0$ (משפט 1.4.2). ההפך אינו נכון.
+  reject: []
+  lesson: '1.4'
+
+- id: integral-additivity
+  term: אדיטיביות של האינטגרל
+  en: additivity of the integral over intervals
+  definition: >-
+    עבור $a<c<b$: $f$ אינטגרבילית ב-$[a,b]$ אם ורק אם היא אינטגרבילית ב-$[a,c]$ וב-$[c,b]$, ואז
+    $\int_a^b f=\int_a^c f+\int_c^b f$ (משפט 1.4.3).
+  reject: []
+  lesson: '1.4'
+
+- id: oscillation
+  term: תנודה
+  en: oscillation (of a function on an interval)
+  definition: >-
+    התנודה של פונקציה חסומה $f$ בקטע $I$ היא $\omega_I(f)=\sup_I f-\inf_I f$, ההפרש הגדול ביותר בין שני ערכים
+    של $f$ ב-$I$. לכל חלוקה $U(f,P)-L(f,P)=\sum_i \omega_i\,\Delta x_i$, כאשר $\omega_i$ התנודה בקטע ה-$i$.
+  symbol: '\omega_I(f)'
+  reject: []
+  lesson: '1.4'
+
 - id: integral-mean-value-theorem
   term: משפט הערך הממוצע האינטגרלי
   en: mean value theorem for integrals
   definition: >-
     אם $f$ רציפה ב-$[a,b]$, קיימת נקודה $c\in[a,b]$ עם $\int_a^b f=f(c)(b-a)$. המספר
     $\frac{1}{b-a}\int_a^b f$ נקרא הערך הממוצע של $f$ בקטע.
+  reject: []
+  lesson: '1.4'
+
+- id: weighted-mean-value-theorem
+  term: משפט הערך הממוצע המשוקלל
+  en: weighted mean value theorem for integrals
+  definition: >-
+    אם $f$ רציפה ב-$[a,b]$ ו-$g\ge0$ אינטגרבילית שם, קיימת נקודה $c\in[a,b]$ עם
+    $\int_a^b f(x)g(x)\,dx=f(c)\int_a^b g$ (מסקנה 1.4.8).
   reject: []
   lesson: '1.4'

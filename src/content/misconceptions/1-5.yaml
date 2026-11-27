@@ -6,7 +6,7 @@
   truth: >-
     $F(a)=\int_a^a f=0$, ולכן הקבוע נקבע. ל-$f=\operatorname{sgn}$ על $[-1,1]$:
     $F(x)=\int_{-1}^x\operatorname{sgn}=|x|-1$, ולא $|x|$.
-  remedy: { lesson: '1.5', label: 'הפונקציה הצוברת' }
+  remedy: { lesson: '1.5', anchor: accumulation, label: 'הפונקציה הצוברת' }
 
 - id: MC-c1-F-inherits-discontinuity
   title: חושבים שהפונקציה הצוברת לא רציפה איפה ש-f לא רציפה
@@ -15,7 +15,7 @@
   truth: >-
     $F$ רציפה תמיד, ואפילו ליפשיצית: $|F(x)-F(y)|\le M|x-y|$ כאשר $|f|\le M$. בנקודת קפיצה של $f$ הפונקציה $F$
     רציפה ולא גזירה (נוצרת "פינה"), כמו $|x|-1$ ב-$0$.
-  remedy: { lesson: '1.5', label: 'רציפות הפונקציה הצוברת' }
+  remedy: { lesson: '1.5', anchor: lipschitz, label: 'רציפות הפונקציה הצוברת' }
 
 - id: MC-c1-F-derivative-always-f
   title: חושבים שנגזרת הפונקציה הצוברת שווה ל-f בכל נקודה
@@ -24,7 +24,7 @@
   truth: >-
     המשפט היסודי מבטיח $F'(x_0)=f(x_0)$ רק בנקודת רציפות של $f$. ל-$f(0)=1$ ו-$f(x)=0$ לכל $x\ne0$:
     $F\equiv0$, גזירה בכל מקום, ו-$F'(0)=0\ne1=f(0)$.
-  remedy: { lesson: '1.5', label: 'המשפט היסודי: נקודות רציפות' }
+  remedy: { lesson: '1.5', anchor: ftc-hypothesis, label: 'המשפט היסודי: נקודות רציפות' }
 
 - id: MC-c1-var-limit-chain
   title: שוכחים את כלל השרשרת כשגוזרים אינטגרל עם גבול משתנה
@@ -32,7 +32,7 @@
     $\frac{d}{dx}\int_0^{x^2} g(t)\,dt=g(x^2)$, או $g(x)$.
   truth: >-
     $\int_0^{x^2}g=G(x^2)$ כאשר $G(u)=\int_0^u g$, ולפי כלל השרשרת הנגזרת $G'(x^2)\cdot 2x=2x\,g(x^2)$.
-  remedy: { lesson: '1.5', label: 'גזירת אינטגרל עם גבולות משתנים' }
+  remedy: { lesson: '1.5', anchor: variable-limits, label: 'גזירת אינטגרל עם גבולות משתנים' }
 
 - id: MC-c1-var-limit-lower
   title: מחברים במקום לחסר את התרומה של הגבול התחתון
@@ -40,7 +40,7 @@
     $\frac{d}{dx}\int_{a(x)}^{b(x)} g=g(b(x))b'(x)+g(a(x))a'(x)$.
   truth: >-
     $\int_{a(x)}^{b(x)} g=G(b(x))-G(a(x))$, ולכן הנגזרת $g(b(x))b'(x)-g(a(x))a'(x)$: הגבול התחתון נכנס עם מינוס.
-  remedy: { lesson: '1.5', label: 'גזירת אינטגרל עם גבולות משתנים' }
+  remedy: { lesson: '1.5', anchor: variable-limits, label: 'גזירת אינטגרל עם גבולות משתנים' }
 
 - id: MC-c1-antiderivative-vs-derivative
   title: מבלבלים בין פונקציה קדומה לנגזרת או טועים בסימן
@@ -49,7 +49,7 @@
   truth: >-
     פונקציה קדומה היא $F$ עם $F'=f$: בודקים בגזירה. $(-\cos x)'=\sin x$ ו-$(\ln x)'=\frac1x$, ואילו $-\frac1{x^2}$
     היא ה**נגזרת** של $\frac1x$.
-  remedy: { lesson: '1.5', label: 'נוסחת ניוטון-לייבניץ' }
+  remedy: { lesson: '1.5', anchor: antiderivative-table, label: 'נוסחת ניוטון-לייבניץ' }
 
 - id: MC-c1-nl-across-singularity
   title: מפעילים את נוסחת ניוטון-לייבניץ מעל נקודה שבה הפונקציה לא חסומה
@@ -59,7 +59,7 @@
     הנוסחה דורשת ש-$f$ אינטגרבילית ב-$[a,b]$ ושיש לה פונקציה קדומה בכל הקטע. $\frac1{x^2}$ לא חסומה ליד $0$,
     ולכן אינה אינטגרבילית רימן ב-$[-1,1]$, ו-$-\frac1x$ אינה מוגדרת ב-$0$. התוצאה השלילית לאינטגרל של פונקציה
     חיובית היא הסימן לכך.
-  remedy: { lesson: '1.5', label: 'ההנחות של נוסחת ניוטון-לייבניץ' }
+  remedy: { lesson: '1.5', anchor: nl-hypotheses, label: 'ההנחות של נוסחת ניוטון-לייבניץ' }
 
 - id: MC-c1-antiderivative-implies-integrable
   title: חושבים שלכל פונקציה שיש לה פונקציה קדומה יש אינטגרל רימן
@@ -69,7 +69,7 @@
     נגזרת יכולה להיות לא חסומה. $F(x)=x^2\sin\frac1{x^2}$, $F(0)=0$, גזירה בכל $[-1,1]$, ונגזרתה
     $2x\sin\frac1{x^2}-\frac2x\cos\frac1{x^2}$ (ו-$0$ ב-$0$) אינה חסומה, ולכן אינה אינטגרבילית רימן. ניוטון-לייבניץ
     מניח את שני הדברים: אינטגרביליות **וגם** פונקציה קדומה.
-  remedy: { lesson: '1.5', label: 'ההנחות של נוסחת ניוטון-לייבניץ' }
+  remedy: { lesson: '1.5', anchor: both-fail, label: 'פונקציה קדומה בלי אינטגרביליות' }
 
 - id: MC-c1-antiderivative-needs-continuity
   title: חושבים שרק לפונקציה רציפה יש פונקציה קדומה
@@ -79,4 +79,4 @@
     לנגזרת מותר להיות לא רציפה: $F(x)=x^2\sin\frac1x$ ($F(0)=0$) גזירה בכל מקום, ונגזרתה $2x\sin\frac1x-\cos\frac1x$
     (ו-$0$ ב-$0$) לא רציפה ב-$0$. ל-$\operatorname{sgn}$ אין פונקציה קדומה מסיבה אחרת: נגזרת לא יכולה לקפוץ
     קפיצה רגילה (מלגרנז' על כל צד).
-  remedy: { lesson: '1.5', label: 'פונקציה אינטגרבילית בלי פונקציה קדומה' }
+  remedy: { lesson: '1.5', anchor: both-fail, label: 'פונקציה אינטגרבילית בלי פונקציה קדומה' }

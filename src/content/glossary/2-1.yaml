@@ -1,13 +1,5 @@
-# Terms first defined in lesson 2.1 (antiderivative and substitution).
-- id: antiderivative
-  term: פונקציה קדומה
-  en: antiderivative (primitive)
-  definition: >-
-    $F$ היא פונקציה קדומה של $f$ בקטע $I$ אם $F$ גזירה בכל נקודה של $I$ ו-$F'(x)=f(x)$ לכל $x\in I$. שתי פונקציות
-    קדומות של אותה $f$ בקטע נבדלות בקבוע; בתחום שאינו קטע, כמו $\mathbb{R}\setminus\{0\}$, הקבוע יכול להשתנות
-    מקטע לקטע.
-  reject: []
-  lesson: '2.1'
+# Terms first defined in lesson 2.1 (indefinite integral and substitution). The term "antiderivative" (id
+# antiderivative) is defined in lesson 1.5 (glossary/1-5.yaml), where Newton–Leibniz first needs it; 2.1 recalls it.
 - id: indefinite-integral
   term: אינטגרל לא מסוים
   en: indefinite integral

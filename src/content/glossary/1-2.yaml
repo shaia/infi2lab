@@ -12,16 +12,25 @@
   en: mesh
   symbol: '\lambda(P)'
   definition: >-
-    $\lambda(P)=\max_{1\le k\le n}(x_k-x_{k-1})$: האורך של הקטע הארוך ביותר בחלוקה $P$.
+    $\lambda(P)=\max_{1\le i\le n}(x_i-x_{i-1})$: האורך של הקטע הארוך ביותר בחלוקה $P$. עידון אינו מגדיל אותו.
   reject: [קוטר החלוקה]
+  lesson: '1.2'
+- id: sample-points
+  term: נקודות דגימה
+  en: tags (sample points)
+  symbol: '\xi=(\xi_1,\dots,\xi_n)'
+  definition: >-
+    לחלוקה $P=\{x_0<x_1<\dots<x_n\}$: בחירה של נקודה אחת $\xi_i\in[x_{i-1},x_i]$ בכל אחד מהקטעים. בחירות מיוחדות:
+    הקצוות השמאליים ($\xi_i=x_{i-1}$), הקצוות הימניים ($\xi_i=x_i$) והאמצעים.
+  reject: []
   lesson: '1.2'
 - id: riemann-sum
   term: סכום רימן
   en: Riemann sum
   symbol: 'S(f,P,\xi)'
   definition: >-
-    לחלוקה $P$ של $[a,b]$ ולבחירה של נקודות $\xi_k\in[x_{k-1},x_k]$:
-    $S(f,P,\xi)=\sum_{k=1}^n f(\xi_k)\,\Delta x_k$. לכל בחירה $L(f,P)\le S(f,P,\xi)\le U(f,P)$. $f$ אינטגרבילית
-    אם ורק אם סכומי רימן מתכנסים לגבול אחד כש-$\lambda(P)\to0$, לכל בחירה של נקודות, והגבול הוא האינטגרל.
+    לחלוקה $P$ של $[a,b]$ ולנקודות דגימה $\xi_i\in[x_{i-1},x_i]$:
+    $S(f,P,\xi)=\sum_{i=1}^n f(\xi_i)\,\Delta x_i$. לכל בחירה $L(f,P)\le S(f,P,\xi)\le U(f,P)$. $f$ אינטגרבילית
+    אם ורק אם סכומי רימן מתקרבים למספר אחד כש-$\lambda(P)\to0$, לכל בחירה של נקודות דגימה, והמספר הוא האינטגרל.
   reject: []
   lesson: '1.2'

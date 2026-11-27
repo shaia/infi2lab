@@ -1,0 +1,512 @@
+# Workbook of lesson 1.2 — the Riemann criterion and Riemann sums.
+# Objectives (src/course.ts):
+#   OBJ-1.2-1  state and prove the Riemann criterion
+#   OBJ-1.2-2  Riemann sums and the mesh; Darboux integrability ⇔ convergence of Riemann sums
+#   OBJ-1.2-3  an integral as a limit of Riemann sums, and limits of sums by an integral
+# Every number below was recomputed with sympy (scratch script wb12.py of the writing session).
+lesson: '1.2'
+practice:
+  - id: W-1.2-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.2-1]
+    prompt: >-
+      תהי $f(x)=x^2$ על $[-1,1]$.
+
+      (א) כתבו את תנאי רימן עבור $f$ ואת השלילה שלו, עם כל הכמתים.
+
+      (ב) חשבו את $U(f,P)-L(f,P)$ עבור $P=\{-1,1\}$. האם זה סותר את האינטגרביליות של $f$? הסבירו בעזרת הכמתים.
+
+      (ג) הוכיחו שבחלוקה האחידה $P_n$ עם $n$ **זוגי** מתקיים $U(f,P_n)-L(f,P_n)=\frac4n$, ומצאו את ה-$n$ הזוגי הקטן
+      ביותר שבו הפער קטן מ-$0.01$.
+    answer: >-
+      (א) לכל $\varepsilon>0$ קיימת $P$ עם $U-L<\varepsilon$; השלילה: קיים $\varepsilon_0>0$ שלכל $P$ מתקיים
+      $U-L\ge\varepsilon_0$. (ב) הפער $2$, ואין סתירה: התנאי מבקש חלוקה **אחת** טובה, לא שכל חלוקה טובה. (ג) $n=402$.
+    solution:
+      - kind: definition
+        text: >-
+          (א) תנאי רימן (משפט 1.2.1): $\forall\varepsilon>0\ \exists P:\ U(f,P)-L(f,P)<\varepsilon$. השלילה מחליפה את
+          הכמתים ושוללת את אי-השוויון: $\exists\varepsilon_0>0\ \forall P:\ U(f,P)-L(f,P)\ge\varepsilon_0$.
+      - kind: computation
+        text: >-
+          (ב) ב-$P=\{-1,1\}$ יש קטע אחד, $[-1,1]$. שם $M=\max x^2=1$ ו-$m=\min x^2=0$ (ב-$x=0$), ולכן
+          $U(f,P)-L(f,P)=(1-0)\cdot2=2$.
+      - kind: step
+        text: >-
+          זה לא סותר: תנאי רימן לא אומר שכל חלוקה נותנת פער קטן, אלא שלכל $\varepsilon$ **קיימת** אחת כזו. חלוקה גסה עם
+          פער גדול לא שוללת אותו. כדי לשלול צריך $\varepsilon_0$ אחד ש**כל** החלוקות נכשלות בו.
+      - kind: idea
+        text: >-
+          (ג) כש-$n$ זוגי, $0$ היא נקודת חלוקה. על $[0,1]$ הפונקציה עולה ועל $[-1,0]$ יורדת, ולכן בכל קטע הקיצון הוא
+          בקצוות, והפער טלסקופי בכל חצי.
+      - kind: computation
+        text: >-
+          רוחב כל קטע $\frac2n$. בקטעים שבתוך $[0,1]$: $M_i-m_i=x_i^2-x_{i-1}^2$, והסכום טלסקופי:
+          $\frac2n\,(1^2-0^2)=\frac2n$. בקטעים שבתוך $[-1,0]$: $M_i-m_i=x_{i-1}^2-x_i^2$, והסכום
+          $\frac2n\,\big((-1)^2-0^2\big)=\frac2n$. יחד: $U(f,P_n)-L(f,P_n)=\frac4n$.
+      - kind: computation
+        text: >-
+          $\frac4n<0.01$ שקול ל-$n>400$. עם $n=400$ הפער בדיוק $0.01$, שאינו קטן ממש. ה-$n$ הזוגי הבא הוא $402$, עם
+          פער $\frac{2}{201}\approx0.00995$.
+      - kind: result
+        text: >-
+          (א) כמו בשלב הראשון. (ב) הפער $2$, ואין סתירה. (ג) $U-L=\frac4n$, וה-$n$ הזוגי הקטן ביותר הוא $402$.
+
+  - id: W-1.2-02
+    level: basic
+    objectives: [OBJ-1.2-2]
+    prompt: >-
+      תהי $f(x)=\frac1x$ על $[1,3]$ ו-$P=\{1,\ 1.5,\ 2,\ 3\}$. חשבו את $\lambda(P)$, את $L(f,P)$, את $U(f,P)$ ואת סכום
+      רימן $S(f,P,\xi)$ עם נקודות האמצע, ובדקו ש-$L(f,P)\le S(f,P,\xi)\le U(f,P)$. תשובות מדויקות.
+    answer: >-
+      $\lambda(P)=1$, $L(f,P)=\frac{11}{12}$, $U(f,P)=\frac43$, $S(f,P,\xi)=\frac{38}{35}$.
+    solution:
+      - kind: given
+        text: '$f(x)=\frac1x$, יורדת על $[1,3]$; אורכי הקטעים $0.5,\ 0.5,\ 1$.'
+      - kind: computation
+        text: '$\lambda(P)=\max(0.5,\,0.5,\,1)=1$: האורך של הקטע הארוך ביותר, לא הממוצע $\frac23$.'
+      - kind: idea
+        text: >-
+          $f$ יורדת, ולכן בכל קטע הסופרמום בקצה השמאלי והאינפימום בימני: $M_i=f(x_{i-1})$, $m_i=f(x_i)$.
+      - kind: computation
+        text: >-
+          $$U(f,P)=1\cdot\tfrac12+\tfrac23\cdot\tfrac12+\tfrac12\cdot1=\tfrac12+\tfrac13+\tfrac12=\tfrac43$$
+
+          $$L(f,P)=\tfrac23\cdot\tfrac12+\tfrac12\cdot\tfrac12+\tfrac13\cdot1=\tfrac13+\tfrac14+\tfrac13=\tfrac{11}{12}$$
+      - kind: computation
+        text: >-
+          נקודות האמצע $1.25,\ 1.75,\ 2.5$, והערכים $\frac45,\ \frac47,\ \frac25$:
+
+          $$S(f,P,\xi)=\tfrac45\cdot\tfrac12+\tfrac47\cdot\tfrac12+\tfrac25\cdot1=\tfrac25+\tfrac27+\tfrac25=\tfrac{38}{35}$$
+      - kind: check
+        text: >-
+          $\frac{11}{12}\approx0.9167\le\frac{38}{35}\approx1.0857\le\frac43\approx1.3333$, כמו בטענה 1.2.5 (א). (את
+          $\int_1^3\frac{dx}x\approx1.0986$ נחשב בשיעור 1.5; הוא בין $L$ ל-$U$, כמו שמשפט 1.2.1 (ב) מבטיח: $\frac1x$ יורדת ולכן אינטגרבילית ב-$[1,3]$, באותו טלסקופ של דוגמה 3 (א).)
+      - kind: result
+        text: '$\lambda(P)=1$, $L=\frac{11}{12}$, $U=\frac43$, $S=\frac{38}{35}$.'
+
+  - id: W-1.2-03
+    level: basic
+    objectives: [OBJ-1.2-3]
+    prompt: >-
+      חשבו את $\lim_{n\to\infty}\frac{1^2+2^2+\dots+(3n)^2}{n^3}$ בעזרת סכום רימן: זהו את הפונקציה, את הקטע ואת הרוחב.
+      בדקו את התשובה בנוסחה לסכום הריבועים.
+    answer: '$9=\int_0^3x^2\,dx$.'
+    solution:
+      - kind: idea
+        text: >-
+          כותבים כל מחובר בצורה $f(x_k)\Delta x$: $\frac{k^2}{n^3}=\left(\frac kn\right)^2\cdot\frac1n$.
+      - kind: step
+        text: >-
+          $k$ רץ מ-$1$ עד $3n$, ולכן $x_k=\frac kn$ רץ מ-$\frac1n$ עד $3$. יש $3n$ קטעים ברוחב $\frac1n=\frac{3-0}{3n}$:
+          זה סכום רימן של $f(x)=x^2$ על $[0,3]$, בחלוקה האחידה ל-$3n$ קטעים, עם הקצוות הימניים.
+      - kind: theorem
+        text: >-
+          $x^2$ אינטגרבילית על $[0,3]$ ו-$\int_0^3x^2\,dx=\frac{3^3}3=9$ (מסקנה 1.2.2). לפי מסקנה 1.2.7 סכומי רימן על
+          החלוקות האחידות ל-$m$ קטעים שואפים ל-$9$, והסכום שלנו הוא תת-הסדרה $m=3n$, ששואפת לאותו גבול (משפט 2.9.3
+          באינפי 1).
+      - kind: check
+        text: >-
+          $\sum_{k=1}^{3n}k^2=\frac{3n(3n+1)(6n+1)}6$, ולכן הביטוי הוא $\frac{3n(3n+1)(6n+1)}{6n^3}\to\frac{3\cdot3\cdot6}6=9$.
+      - kind: result
+        text: 'הגבול $9$.'
+
+  - id: W-1.2-04
+    level: mid
+    objectives: [OBJ-1.2-1, OBJ-1.2-2]
+    prompt: >-
+      תהי $f$ חסומה על $[a,b]$, $\varepsilon>0$, ו-$P$ חלוקה עם $U(f,P)-L(f,P)<\varepsilon$. הוכיחו:
+
+      (א) לכל עידון $Q$ של $P$ גם $U(f,Q)-L(f,Q)<\varepsilon$.
+
+      (ב) לכל שתי בחירות של נקודות דגימה $\xi,\eta$ ל-$P$: $|S(f,P,\xi)-S(f,P,\eta)|<\varepsilon$.
+
+      (ג) אם $f$ אינטגרבילית, אז $\left|S(f,P,\xi)-\int_a^b f\right|<\varepsilon$ לכל $\xi$.
+    answer: >-
+      (א) למה 1.1.5. (ב) שני הסכומים ב-$[L(f,P),U(f,P)]$. (ג) גם האינטגרל באותו קטע (משפט 1.2.1 (ב)).
+    solution:
+      - kind: idea
+        text: >-
+          הכל נובע מכך שהמספרים הנדונים נמצאים בקטע $[L(f,P),U(f,P)]$, שאורכו קטן מ-$\varepsilon$: שני מספרים בקטע
+          רחוקים זה מזה לכל היותר באורך שלו.
+      - kind: step
+        text: >-
+          (א) לפי למה 1.1.5, $L(f,P)\le L(f,Q)$ ו-$U(f,Q)\le U(f,P)$. לכן
+          $U(f,Q)-L(f,Q)\le U(f,P)-L(f,P)<\varepsilon$.
+      - kind: step
+        text: >-
+          (ב) לפי טענה 1.2.5 (א), $S(f,P,\xi)$ ו-$S(f,P,\eta)$ שניהם ב-$[L(f,P),U(f,P)]$. אם $L\le s,t\le U$, אז
+          $s-t\le U-L$ וגם $t-s\le U-L$, ולכן $|s-t|\le U(f,P)-L(f,P)<\varepsilon$.
+      - kind: step
+        text: >-
+          (ג) לפי משפט 1.2.1 (ב), $L(f,P)\le\int_a^b f\le U(f,P)$. גם $S(f,P,\xi)$ בקטע הזה, ולפי החשבון של (ב)
+          $\left|S(f,P,\xi)-\int_a^b f\right|\le U(f,P)-L(f,P)<\varepsilon$.
+      - kind: check
+        text: >-
+          ההנחה היא על חלוקה **אחת**, $P$, וכל עידון שלה. היא לא אומרת דבר על חלוקות אחרות עם פרמטר קטן יותר שאינן
+          עידונים של $P$ (דוגמה 2 (ג) בשיעור); את זה נותנת למה 1.2.6א.
+      - kind: result
+        text: '(א), (ב) ו-(ג) נכונים, כולם מהכליאה בקטע $[L(f,P),U(f,P)]$.'
+
+  - id: W-1.2-05
+    level: mid
+    objectives: [OBJ-1.2-1, OBJ-1.2-3]
+    prompt: >-
+      (א) הוכיחו באינדוקציה ש-$\sum_{k=1}^nk^3=\frac{n^2(n+1)^2}4$ לכל $n\in\mathbb{N}$.
+
+      (ב) יהי $b>0$. הוכיחו בעזרת מסקנה 1.2.2 ש-$x^3$ אינטגרבילית על $[0,b]$ ו-$\int_0^bx^3\,dx=\frac{b^4}4$.
+    answer: >-
+      (ב) בחלוקה האחידה $U=\frac{b^4(n+1)^2}{4n^2}$, $L=\frac{b^4(n-1)^2}{4n^2}$, $U-L=\frac{b^4}n\to0$, והגבול
+      $\frac{b^4}4$.
+    solution:
+      - kind: step
+        text: >-
+          (א) בסיס: $1^3=1=\frac{1\cdot4}4$. צעד: נניח את הנוסחה עבור $n$. אז
+
+          $$\sum_{k=1}^{n+1}k^3=\frac{n^2(n+1)^2}4+(n+1)^3=\frac{(n+1)^2\big(n^2+4n+4\big)}4=\frac{(n+1)^2(n+2)^2}4 ,$$
+
+          זו הנוסחה עבור $n+1$. לפי עקרון האינדוקציה (מסקנה 0.5.2 באינפי 1) היא נכונה לכל $n$.
+      - kind: idea
+        text: >-
+          (ב) $x^3$ עולה על $[0,b]$, ולכן בחלוקה האחידה $x_i=\frac{ib}n$ האינפימום בכל קטע בקצה השמאלי והסופרמום בימני.
+          מחשבים $U$ ו-$L$ בנוסחה של (א), ומפעילים את מסקנה 1.2.2.
+      - kind: computation
+        text: >-
+          $$U(f,P_n)=\frac bn\sum_{i=1}^n\frac{i^3b^3}{n^3}=\frac{b^4}{n^4}\cdot\frac{n^2(n+1)^2}4=\frac{b^4(n+1)^2}{4n^2}$$
+
+          ב-$L$ הסכום רץ על $i-1=0,\dots,n-1$, כלומר הנוסחה עם $n-1$: $L(f,P_n)=\frac{b^4}{n^4}\cdot\frac{(n-1)^2n^2}4=\frac{b^4(n-1)^2}{4n^2}$.
+      - kind: computation
+        text: >-
+          $U-L=\frac{b^4}{4n^2}\big((n+1)^2-(n-1)^2\big)=\frac{b^4\cdot4n}{4n^2}=\frac{b^4}n\to0$. וגם
+          $U(f,P_n)=\frac{b^4}4\left(1+\frac1n\right)^2\to\frac{b^4}4$ (חשבון גבולות, משפט 2.4.2 באינפי 1).
+      - kind: theorem
+        text: >-
+          לפי מסקנה 1.2.2, $x^3$ אינטגרבילית על $[0,b]$ ו-$\int_0^bx^3\,dx=\lim U(f,P_n)=\frac{b^4}4$.
+      - kind: check
+        text: >-
+          עם $b=1$ ו-$n=2$: $U=\frac{9}{16}$, $L=\frac1{16}$, ו-$\frac14$ ביניהם. ישירות: $U=\frac12\left(\frac18+1\right)=\frac9{16}$.
+      - kind: result
+        text: '$\int_0^bx^3\,dx=\frac{b^4}4$.'
+
+  - id: W-1.2-06
+    level: mid
+    objectives: [OBJ-1.2-3]
+    prompt: >-
+      חשבו את הגבולות, בעזרת סכומי רימן ותרגיל 5.
+
+      (א) $\lim_{n\to\infty}\sum_{k=1}^{n}\frac{k^3}{n^4}$
+
+      (ב) $\lim_{n\to\infty}\sum_{k=1}^{2n}\frac{k^3}{n^4}$
+
+      (ג) $\lim_{n\to\infty}\sum_{k=1}^{n}\frac{k^2+kn}{n^3}$
+    answer: '(א) $\frac14$; (ב) $4$; (ג) $\frac56$.'
+    solution:
+      - kind: idea
+        text: >-
+          בכל סעיף כותבים את המחובר בצורה $f(x_k)\cdot\Delta x$ ומזהים את הקטע לפי הטווח של $x_k$. ב-(ג) מפרקים קודם את
+          הסכום הסופי לשני סכומים.
+      - kind: step
+        text: >-
+          (א) $\frac{k^3}{n^4}=\left(\frac kn\right)^3\cdot\frac1n$, $x_k=\frac kn$ מ-$\frac1n$ עד $1$: סכום רימן של
+          $x^3$ על $[0,1]$. לפי מסקנה 1.2.7 ותרגיל 5 עם $b=1$, הגבול $\frac14$.
+      - kind: step
+        text: >-
+          (ב) אותו מחובר, אבל $x_k$ רץ עד $\frac{2n}n=2$: $2n$ קטעים ברוחב $\frac1n$, סכום רימן של $x^3$ על $[0,2]$
+          בחלוקה האחידה ל-$2n$ קטעים. זו תת-סדרה של סכומי רימן על $[0,2]$, ולפי מסקנה 1.2.7 ומשפט 2.9.3 באינפי 1 הגבול
+          $\int_0^2x^3\,dx=\frac{2^4}4=4$.
+      - kind: step
+        text: >-
+          (ג) לכל $n$, $\sum_{k=1}^n\frac{k^2+kn}{n^3}=\sum_{k=1}^n\frac{k^2}{n^3}+\sum_{k=1}^n\frac{k}{n^2}$ (סכום
+          סופי). הראשון סכום רימן של $x^2$ על $[0,1]$ ושואף ל-$\frac13$, השני של $x$ ושואף ל-$\frac12$ (מסקנה 1.2.7
+          ומסקנה 1.2.2). לפי משפט 2.4.1 באינפי 1 הגבול $\frac13+\frac12=\frac56$.
+      - kind: check
+        text: >-
+          (א) $\frac{n^2(n+1)^2}{4n^4}\to\frac14$; (ב) $\frac{(2n)^2(2n+1)^2}{4n^4}\to\frac{4\cdot4}{4}=4$; (ג)
+          $\frac{(n+1)(2n+1)}{6n^2}+\frac{n+1}{2n}\to\frac13+\frac12$.
+      - kind: result
+        text: '(א) $\frac14$; (ב) $4$; (ג) $\frac56$.'
+
+  - id: W-1.2-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-1.2-2]
+    prompt: >-
+      $f$ חסומה על $[a,b]$ ו-$P_n$ סדרה של חלוקות של $[a,b]$. הוכיחו או הפריכו.
+
+      (א) אם $f$ אינטגרבילית ו-$\lambda(P_n)\to0$, אז $L(f,P_n)\to\int_a^b f$.
+
+      (ב) גם בלי להניח ש-$f$ אינטגרבילית: אם $\lambda(P_n)\to0$, אז $U(f,P_n)\to\overline{\int_a^b} f$.
+
+      (ג) אם $U(f,P_n)-L(f,P_n)\to0$, אז $\lambda(P_n)\to0$.
+    answer: '(א) נכון; (ב) נכון; (ג) לא נכון (פונקציה קבועה עם $P_n=\{a,b\}$).'
+    solution:
+      - kind: idea
+        text: >-
+          (א) ו-(ב) הם למה 1.2.6א בשפה של סדרות: $\delta$ של הלמה הופך ל-$N$ שאחריו $\lambda(P_n)<\delta$. (ג) הפוך: פער
+          קטן לא דורש קטעים קצרים, כשהפונקציה לא משתנה בקטע הארוך.
+      - kind: step
+        text: >-
+          (ב) יהי $\varepsilon>0$, ו-$\delta$ מלמה 1.2.6א. כיוון ש-$\lambda(P_n)\to0$, יש $N$ כך ש-$\lambda(P_n)<\delta$
+          לכל $n>N$, ולכן $U(f,P_n)<\overline{\int_a^b} f+\varepsilon$. מצד שני $\overline{\int_a^b} f\le U(f,P_n)$ לכל
+          $n$ (הוא האינפימום של הסכומים העליונים). לכן $0\le U(f,P_n)-\overline{\int_a^b} f<\varepsilon$ לכל $n>N$.
+      - kind: step
+        text: >-
+          (א) אותו טיעון עם החצי השני של למה 1.2.6א נותן $L(f,P_n)\to\underline{\int_a^b} f$, וכש-$f$ אינטגרבילית
+          $\underline{\int_a^b} f=\int_a^b f$.
+      - kind: step
+        text: >-
+          (ג) הפרכה: $f=5$ על $[0,1]$ ו-$P_n=\{0,1\}$ לכל $n$. אז $U(f,P_n)=L(f,P_n)=5$, הפער $0\to0$, אבל
+          $\lambda(P_n)=1$. דוגמה פחות טריוויאלית מהשיעור: פונקציית המדרגה עם $P_n=\{0,\frac12-\frac1n,\frac12+\frac1n,1\}$,
+          פער $\frac2n$ ו-$\lambda(P_n)\to\frac12$.
+      - kind: check
+        text: >-
+          (ב) אומר שלכל פונקציה חסומה, גם לפונקציית דיריכלה, הסכומים העליונים מתכנסים לאינטגרל העליון כשהפרמטר שואף
+          לאפס: שם $U(D,P_n)=1=\overline{\int_0^1} D$ לכל $n$, ו-$L(D,P_n)=0=\underline{\int_0^1} D$.
+      - kind: result
+        text: '(א) נכון; (ב) נכון; (ג) לא נכון.'
+
+  - id: W-1.2-08
+    level: exam
+    objectives: [OBJ-1.2-1, OBJ-1.2-2]
+    prompt: >-
+      תהי $f$ חסומה על $[a,b]$. הוכיחו ש-$f$ אינטגרבילית אם ורק אם לכל $\varepsilon>0$ קיים $\delta>0$ כך שלכל חלוקה
+      $P$ עם $\lambda(P)<\delta$ מתקיים $U(f,P)-L(f,P)<\varepsilon$. הסיקו שאם $f$ אינטגרבילית, אז
+      $U(f,P_n)-L(f,P_n)\to0$ לכל סדרת חלוקות עם $\lambda(P_n)\to0$.
+    answer: >-
+      $\Leftarrow$: חלוקה אחת עם $\lambda<\delta$ ותנאי רימן. $\Rightarrow$: למה 1.2.6א עם $\frac\varepsilon2$ לשני
+      הסכומים.
+    solution:
+      - kind: idea
+        text: >-
+          התנאי כאן חזק מתנאי רימן: הוא דורש שכל חלוקה עם פרמטר קטן תהיה טובה, ולא רק אחת. כיוון אחד מיידי, והשני הוא
+          בדיוק מה שלמה 1.2.6א נותנת.
+      - kind: step
+        text: >-
+          ($\Leftarrow$) יהי $\varepsilon>0$ ו-$\delta$ מהתנאי. לפי תכונת ארכימדס יש $n$ עם $\frac{b-a}n<\delta$, ולחלוקה
+          האחידה $\lambda(P_n)<\delta$, ולכן $U(f,P_n)-L(f,P_n)<\varepsilon$. לפי משפט 1.2.1, $f$ אינטגרבילית.
+      - kind: step
+        text: >-
+          ($\Rightarrow$) נניח ש-$f$ אינטגרבילית, $I=\int_a^b f=\underline{\int_a^b} f=\overline{\int_a^b} f$. יהי
+          $\varepsilon>0$. לפי למה 1.2.6א עם $\frac\varepsilon2$ יש $\delta>0$ כך שלכל $P$ עם $\lambda(P)<\delta$:
+          $U(f,P)<I+\frac\varepsilon2$ ו-$L(f,P)>I-\frac\varepsilon2$.
+      - kind: computation
+        text: '$U(f,P)-L(f,P)<\left(I+\frac\varepsilon2\right)-\left(I-\frac\varepsilon2\right)=\varepsilon$.'
+      - kind: step
+        text: >-
+          המסקנה: תהי $\lambda(P_n)\to0$ ויהי $\varepsilon>0$, ו-$\delta$ מהכיוון $\Rightarrow$. יש $N$ כך ש-$\lambda(P_n)<\delta$
+          לכל $n>N$, ולכן $0\le U(f,P_n)-L(f,P_n)<\varepsilon$ לכל $n>N$: הפער שואף ל-$0$.
+      - kind: check
+        text: >-
+          בלי אינטגרביליות הכיוון $\Rightarrow$ נכשל: לפונקציית דיריכלה $U-L=1$ בכל חלוקה, מכל פרמטר. ולעומת זאת,
+          במסקנה 1.2.2 די בסדרה אחת של חלוקות עם פער ששואף ל-$0$; כאן מקבלים את זה לכל סדרה עם פרמטר ששואף ל-$0$.
+      - kind: result
+        text: >-
+          $f$ אינטגרבילית אם ורק אם לכל $\varepsilon$ יש $\delta$ שכל חלוקה עם $\lambda(P)<\delta$ נותנת פער קטן
+          מ-$\varepsilon$; ואז הפער שואף ל-$0$ לאורך כל סדרה עם $\lambda(P_n)\to0$.
+
+  - id: W-1.2-09
+    level: exam
+    objectives: [OBJ-1.2-3]
+    prompt: >-
+      הוכיחו ומצאו את הגבולות.
+
+      (א) $\lim_{n\to\infty}\sum_{k=1}^{n}\sin\frac{k}{n^2}$
+
+      (ב) $\lim_{n\to\infty}\sum_{k=1}^{n}\sin\frac{k^2}{n^3}$
+
+      (רמז: $x-\frac{x^3}6\le\sin x\le x$ לכל $x\ge0$, טענה 7.4.4 (ד) באינפי 1.)
+    answer: '(א) $\frac12$; (ב) $\frac13$.'
+    solution:
+      - kind: idea
+        text: >-
+          $\sin\frac k{n^2}$ אינו מהצורה $f(x_k)\Delta x$, אבל הוא קרוב מאוד ל-$\frac k{n^2}$, שהוא כן: $\frac kn\cdot\frac1n$.
+          מראים שסכום ההפרשים שואף ל-$0$, ומחשבים את הגבול של סכום רימן בעזרת אינטגרל.
+      - kind: step
+        text: >-
+          (א) לכל $1\le k\le n$, $x_k=\frac k{n^2}\in\left(0,\frac1n\right]$. לפי הרמז, $0\le x_k-\sin x_k\le\frac{x_k^3}6\le\frac1{6n^3}$.
+          סוכמים על $n$ המחוברים:
+
+          $$0\le\sum_{k=1}^n\frac k{n^2}-\sum_{k=1}^n\sin\frac k{n^2}\le\frac{n}{6n^3}=\frac1{6n^2}\to0 .$$
+      - kind: theorem
+        text: >-
+          $\sum_{k=1}^n\frac k{n^2}=\sum_{k=1}^n\frac kn\cdot\frac1n$ הוא סכום רימן של $f(x)=x$ על $[0,1]$ עם הקצוות
+          הימניים, ולפי מסקנה 1.2.7 ומסקנה 1.2.2 הוא שואף ל-$\int_0^1x\,dx=\frac12$.
+      - kind: step
+        text: >-
+          נסמן $A_n=\sum\frac k{n^2}$ ו-$B_n=\sum\sin\frac k{n^2}$. לפי השלב הראשון, $A_n-\frac1{6n^2}\le B_n\le A_n$, ושני
+          החסמים שואפים ל-$\frac12$ (משפט 2.4.1 באינפי 1). לפי כלל הסנדוויץ' (משפט 2.5.3 באינפי 1), $B_n\to\frac12$.
+      - kind: step
+        text: >-
+          (ב) אותה דרך עם $y_k=\frac{k^2}{n^3}\in\left(0,\frac1n\right]$: $0\le y_k-\sin y_k\le\frac{y_k^3}6\le\frac1{6n^3}$,
+          ולכן ההפרש בין $\sum y_k$ ל-$\sum\sin y_k$ לכל היותר $\frac1{6n^2}$. $\sum_{k=1}^n\frac{k^2}{n^3}=\sum\left(\frac kn\right)^2\frac1n$
+          הוא סכום רימן של $x^2$ על $[0,1]$, ושואף ל-$\int_0^1x^2\,dx=\frac13$. שוב לפי כלל הסנדוויץ', הגבול $\frac13$.
+      - kind: check
+        text: >-
+          המלכודת: לכתוב "$\sin\frac k{n^2}\approx\frac k{n^2}$" בלי לחסום את **סכום** השגיאות. כאן יש $n$ שגיאות, כל אחת
+          לכל היותר $\frac1{6n^3}$, והסכום שואף ל-$0$. עם שגיאה בגודל $\frac1{n^2}$ לכל מחובר, הסכום היה רק $\frac1n$, עדיין
+          טוב; עם שגיאה בגודל $\frac1n$ לכל מחובר הוא כבר לא היה שואף ל-$0$.
+      - kind: result
+        text: '(א) $\frac12$; (ב) $\frac13$.'
+
+  - id: W-1.2-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-1.2-1, OBJ-1.2-2]
+    prompt: >-
+      $f$ חסומה על $[a,b]$. הוכיחו או הפריכו.
+
+      (א) אם לכל $\varepsilon>0$ קיימות חלוקה $P$ ושתי בחירות $\xi,\eta$ של נקודות דגימה עם
+      $|S(f,P,\xi)-S(f,P,\eta)|<\varepsilon$, אז $f$ אינטגרבילית.
+
+      (ב) אם לכל $\varepsilon>0$ קיימת חלוקה $P$ כך ש**לכל** שתי בחירות $\xi,\eta$:
+      $|S(f,P,\xi)-S(f,P,\eta)|<\varepsilon$, אז $f$ אינטגרבילית.
+    answer: '(א) לא נכון (דיריכלה, שתי בחירות רציונליות); (ב) נכון: $U-L=\sup S-\inf S\le\frac\varepsilon2$.'
+    solution:
+      - kind: idea
+        text: >-
+          לפי טענה 1.2.5 (ב), $U(f,P)-L(f,P)$ הוא המרחק בין הסכום הגדול ביותר (בסופרמום) לקטן ביותר. לכן תנאי על **כל**
+          הזוגות הוא תנאי רימן, ותנאי על זוג **אחד** אינו אומר דבר.
+      - kind: step
+        text: >-
+          (א) הפרכה: פונקציית דיריכלה $D$ על $[0,1]$, $P=\{0,1\}$, ו-$\xi_1=\eta_1=\frac12$. אז $S(D,P,\xi)=S(D,P,\eta)=1$
+          וההפרש $0<\varepsilon$ לכל $\varepsilon$. אבל $D$ אינה אינטגרבילית (טענה 1.1.11).
+      - kind: step
+        text: >-
+          (ב) יהי $\varepsilon>0$, ו-$P$ מההנחה עם $\frac\varepsilon2$. תהי $\eta$ בחירה כלשהי. לכל $\xi$:
+          $S(f,P,\xi)<S(f,P,\eta)+\frac\varepsilon2$, ולכן $S(f,P,\eta)+\frac\varepsilon2$ חסם מלעיל של כל הסכומים,
+          והסופרמום שלהם, $U(f,P)$ (טענה 1.2.5 (ב)), מקיים $U(f,P)\le S(f,P,\eta)+\frac\varepsilon2$.
+      - kind: step
+        text: >-
+          כלומר $U(f,P)-\frac\varepsilon2\le S(f,P,\eta)$ לכל $\eta$: $U(f,P)-\frac\varepsilon2$ חסם מלרע של הסכומים,
+          ולכן הוא לכל היותר האינפימום שלהם, $L(f,P)$. לכן $U(f,P)-L(f,P)\le\frac\varepsilon2<\varepsilon$, ולפי משפט
+          1.2.1 $f$ אינטגרבילית.
+      - kind: check
+        text: >-
+          ההבדל בין (א) ל-(ב) הוא סדר הכמתים: "קיימות $P,\xi,\eta$" מול "קיימת $P$ ולכל $\xi,\eta$". בדיריכלה, בכל
+          חלוקה יש זוג בחירות שההפרש ביניהן $1$ (רציונליות מול אי-רציונליות), ולכן (ב) לא מתקיים, כמו שצריך.
+      - kind: result
+        text: '(א) לא נכון; (ב) נכון.'
+
+challenge:
+  - id: W-1.2-c1
+    stars: 1
+    objectives: [OBJ-1.2-1]
+    prompt: >-
+      יהיו $f,g$ חסומות על $[a,b]$.
+
+      (א) הוכיחו: $\overline{\int_a^b}(f+g)\le\overline{\int_a^b}f+\overline{\int_a^b}g$ ו-$\underline{\int_a^b}(f+g)\ge\underline{\int_a^b}f+\underline{\int_a^b}g$.
+
+      (ב) מצאו דוגמה שבה אי-השוויון הראשון חזק.
+
+      (ג) הוכיחו בעזרת תנאי רימן: אם $f$ ו-$g$ אינטגרביליות, גם $f+g$ אינטגרבילית.
+    answer: >-
+      (א) $U(f+g,P)\le U(f,P)+U(g,P)$ ועידון משותף. (ב) $f=D$, $g=1-D$ על $[0,1]$: $1<1+1$. (ג) הפער של $f+g$ קטן או שווה
+      לסכום הפערים.
+    solution:
+      - kind: idea
+        text: >-
+          בכל קטע, הסופרמום של סכום קטן או שווה לסכום הסופרמומים: ייתכן ש-$f$ ו-$g$ "מגיעות לשיא" בנקודות שונות. לכן הסכום
+          העליון של $f+g$ קטן או שווה לסכום הסכומים העליונים, ובעידון משותף שני האחרונים קרובים לאינטגרלים העליונים.
+      - kind: step
+        text: >-
+          (א) **1.** תהי $P$ חלוקה ו-$[x_{i-1},x_i]$ קטע שלה. לכל $x$ בקטע $f(x)+g(x)\le M_i(f)+M_i(g)$, ולכן
+          $M_i(f+g)\le M_i(f)+M_i(g)$. כופלים ב-$\Delta x_i$ וסוכמים: $U(f+g,P)\le U(f,P)+U(g,P)$.
+      - kind: step
+        text: >-
+          **2.** יהי $\varepsilon>0$. לפי משפט 1.4.8 (ב) באינפי 1 יש $P_1$ עם $U(f,P_1)<\overline{\int_a^b}f+\frac\varepsilon2$
+          ו-$P_2$ עם $U(g,P_2)<\overline{\int_a^b}g+\frac\varepsilon2$. עבור $Q=P_1\cup P_2$, לפי שלב 1 ולמה 1.1.5:
+
+          $$\overline{\int_a^b}(f+g)\le U(f+g,Q)\le U(f,Q)+U(g,Q)\le U(f,P_1)+U(g,P_2)<\overline{\int_a^b}f+\overline{\int_a^b}g+\varepsilon .$$
+
+          זה לכל $\varepsilon>0$, ולכן מתקיים אי-השוויון החלש.
+      - kind: step
+        text: >-
+          **3.** לאינטגרל התחתון: לפי טענה 1.4.10 באינפי 1, $\underline{\int_a^b}h=-\overline{\int_a^b}(-h)$ לכל $h$ חסומה
+          (כמו בשלב 7 של למה 1.2.6א). מפעילים את שלב 2 על $(-f)$ ו-$(-g)$ וכופלים ב-$(-1)$.
+      - kind: step
+        text: >-
+          (ב) $f=D$ (פונקציית דיריכלה) ו-$g=1-D$ על $[0,1]$. אז $f+g=1$, ו-$\overline{\int_0^1}(f+g)=1$. בכל קטע של כל
+          חלוקה יש רציונליים ואי-רציונליים, ולכן $M_i(f)=M_i(g)=1$ ו-$U(f,P)=U(g,P)=1$ לכל $P$:
+          $\overline{\int_0^1}f+\overline{\int_0^1}g=2>1$.
+      - kind: step
+        text: >-
+          (ג) משלב 1, ובאותה דרך $m_i(f+g)\ge m_i(f)+m_i(g)$, מקבלים לכל $P$:
+          $U(f+g,P)-L(f+g,P)\le\big(U(f,P)-L(f,P)\big)+\big(U(g,P)-L(g,P)\big)$. יהי $\varepsilon>0$; לפי משפט 1.2.1 יש
+          $P_1$ ו-$P_2$ עם פערים קטנים מ-$\frac\varepsilon2$ ל-$f$ ול-$g$, ובעידון המשותף שלהן שני הפערים עוד קטנים מ-$\frac\varepsilon2$
+          (למה 1.1.5). לכן הפער של $f+g$ שם קטן מ-$\varepsilon$, ולפי משפט 1.2.1 $f+g$ אינטגרבילית.
+      - kind: check
+        text: >-
+          ב-(ב) $f$ ו-$g$ אינן אינטגרביליות, וזה הכרחי: כשהן אינטגרביליות, (א) נותן
+          $\int f+\int g\le\underline{\int}(f+g)\le\overline{\int}(f+g)\le\int f+\int g$, שוויון. את הליניאריות המלאה נוכיח
+          בשיעור 1.4.
+      - kind: result
+        text: '(א) תת-אדיטיביות של האינטגרל העליון ועל-אדיטיביות של התחתון; (ב) $D$ ו-$1-D$; (ג) $f+g$ אינטגרבילית.'
+    source:
+      name: Jiří Lebl, Basic Analysis I (Introduction to Real Analysis, Volume I), version 6.3
+      year: 2026
+      problem: Exercise 5.2.16
+      url: https://www.jirka.org/ra/html/sec_rintprop.html
+      verified: 2026-11-27
+      adapted: true
+
+  - id: W-1.2-c2
+    stars: 1
+    objectives: [OBJ-1.2-1]
+    prompt: >-
+      לכל $k\in\mathbb{N}$ נסמן $s_k=1-2^{-(k-1)}$, כך ש-$s_1=0$, $s_2=\frac12$, $s_3=\frac34,\dots$ ו-$s_k\to1$. נגדיר
+      $f:[0,1]\to[0,1]$ כך: $f(x)=\frac{x-s_k}{s_{k+1}-s_k}$ כש-$x\in[s_k,s_{k+1})$, ו-$f(1)=0$. (על כל קטע הגרף עולה
+      בקו ישר מ-$0$ לכמעט $1$, ונופל חזרה ל-$0$.)
+
+      (א) הוכיחו ש-$f$ אינטגרבילית על $[0,1]$, אף שיש לה אינסוף נקודות קפיצה בגודל $1$.
+
+      (ב) הוכיחו ש-$\int_0^1 f=\frac12$.
+    answer: >-
+      (א) עם $N$ קטעים ראשונים, כל אחד מחולק ל-$m$ חלקים שווים, ועוד הקטע $[s_{N+1},1]$: $U-L<\frac2m+2^{-N}$.
+      (ב) הסכומים התחתונים והעליונים של החלוקות האלה שואפים ל-$\frac12$.
+    solution:
+      - kind: idea
+        text: >-
+          כל הקפיצות מלבד מספר סופי נמצאות בקטע הקצר $[s_{N+1},1]$, שאורכו $2^{-N}$, ושם הפער לכל היותר $1$ כפול
+          האורך. בכל אחד מ-$N$ הקטעים הראשונים $f$ ליניארית, ובחלוקה עדינה שלו הפער קטן, למעט החלק האחרון, שבו
+          $f$ קופצת.
+      - kind: definition
+        text: >-
+          נסמן $\Delta_k=s_{k+1}-s_k=2^{-k}$. יהיו $N,m\in\mathbb{N}$. החלוקה $P_{N,m}$: לכל $k\le N$ מחלקים את
+          $[s_k,s_{k+1}]$ ל-$m$ חלקים שווים ברוחב $h_k=\frac{\Delta_k}m$, ומוסיפים את הקטע $[s_{N+1},1]$.
+      - kind: computation
+        text: >-
+          על החלק ה-$j$ של $[s_k,s_{k+1}]$, עם $j<m$: הוא בתוך $[s_k,s_{k+1})$, ושם $f$ עולה מ-$\frac{j-1}m$ ל-$\frac jm$,
+          ולכן $m_j=\frac{j-1}m$, $M_j=\frac jm$. על החלק האחרון, $[s_{k+1}-h_k,\ s_{k+1}]$: הערכים ב-$[\frac{m-1}m,1)$,
+          ועוד $f(s_{k+1})=0$; לכן $m_m=0$ ו-$M_m=1$ (סופרמום שאינו מתקבל).
+      - kind: computation
+        text: >-
+          הפער על $[s_k,s_{k+1}]$: $h_k\left((m-1)\cdot\frac1m+1\right)=\frac{\Delta_k(2m-1)}{m^2}<\frac{2\Delta_k}m$.
+          על $[s_{N+1},1]$: בכל קטע $[s_j,s_{j+1})$ עם $j>N$ יש ערכים קרובים ל-$1$ כרצוננו, ו-$f\ge0$ עם $f(1)=0$; לכן
+          $M=1$, $m=0$, והפער $1-s_{N+1}=2^{-N}$.
+      - kind: step
+        text: >-
+          (א) סוכמים: $U-L<\frac2m\sum_{k=1}^N\Delta_k+2^{-N}=\frac2m(1-2^{-N})+2^{-N}<\frac2m+2^{-N}$. יהי $\varepsilon>0$:
+          בוחרים $N$ עם $2^{-N}<\frac\varepsilon2$ ו-$m>\frac4\varepsilon$. אז $U(f,P_{N,m})-L(f,P_{N,m})<\varepsilon$,
+          ולפי משפט 1.2.1 $f$ אינטגרבילית.
+      - kind: computation
+        text: >-
+          (ב) הסכום התחתון: על $[s_k,s_{k+1}]$, $h_k\sum_{j=1}^{m-1}\frac{j-1}m=\Delta_k\frac{(m-1)(m-2)}{2m^2}$, ועל
+          $[s_{N+1},1]$ התרומה $0$. לכן $L(f,P_{N,m})=(1-2^{-N})\frac{(m-1)(m-2)}{2m^2}$.
+      - kind: step
+        text: >-
+          עם $N=m=n$: $L(f,P_{n,n})=(1-2^{-n})\frac{(n-1)(n-2)}{2n^2}\to\frac12$, והפער $<\frac2n+2^{-n}\to0$. לפי מסקנה
+          1.2.2, $\int_0^1 f=\lim L(f,P_{n,n})=\frac12$.
+      - kind: check
+        text: >-
+          על כל $[s_k,s_{k+1}]$ "השטח" של משולש עם בסיס $\Delta_k$ וגובה $1$ הוא $\frac{\Delta_k}2$, והסכום של כולם
+          $\frac12\sum_k2^{-k}=\frac12$. אינסוף נקודות אי-רציפות לא מונע אינטגרביליות; בשיעור 1.3 נראה עוד דוגמה, פונקציית
+          רימן.
+      - kind: result
+        text: '(א) $f$ אינטגרבילית; (ב) $\int_0^1 f=\frac12$.'
+    source:
+      name: George M. Bergman, Supplements to the Exercises in Chapters 1-7 of Walter Rudin's Principles of Mathematical Analysis
+      year: 2006
+      problem: Exercise 6.4:7 (Integrable functions can have infinitely many big jumps)
+      url: https://math.berkeley.edu/~gbergman/ug.hndts/m104_Rudin_exs.pdf
+      verified: 2026-11-27
+      adapted: true

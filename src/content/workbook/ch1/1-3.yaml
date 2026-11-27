@@ -1,0 +1,571 @@
+# Workbook of lesson 1.3 — which functions are integrable.
+# Objectives (src/course.ts):
+#   OBJ-1.3-1  a monotone function on a closed interval is integrable
+#   OBJ-1.3-2  a continuous function on a closed interval is integrable (Cantor)
+#   OBJ-1.3-3  bounded with finitely many discontinuities is integrable; Riemann's function is integrable
+# Every number below was recomputed (exact fractions in Python, src/math/riemann.ts for the Riemann sums).
+lesson: '1.3'
+practice:
+  - id: W-1.3-01
+    level: basic
+    objectives: [OBJ-1.3-1]
+    prompt: >-
+      תהי $f(x)=\sqrt x$ על $[0,4]$. מצאו את ה-$n$ הקטן ביותר שעבורו $U(f,P_n)-L(f,P_n)<0.05$, כאשר $P_n$ החלוקה
+      האחידה ל-$n$ קטעים.
+    answer: '$n=161$'
+    solution:
+      - kind: given
+        text: '$f(x)=\sqrt x$ על $[0,4]$, $f(0)=0$, $f(4)=2$.'
+      - kind: idea
+        text: >-
+          $\sqrt x$ עולה, ולכן משפט 1.3.1 (ב) נותן את הפער בחלוקה האחידה בנוסחה מדויקת, בלי לחשב אף סופרמום.
+      - kind: step
+        text: >-
+          $\sqrt x$ עולה ב-$[0,4]$: אם $0\le x<y$ אז $\sqrt x<\sqrt y$ (אינפי 1). לכן בקטע $[x_{i-1},x_i]$:
+          $m_i=\sqrt{x_{i-1}}$ ו-$M_i=\sqrt{x_i}$.
+      - kind: computation
+        text: >-
+          לפי משפט 1.3.1 (ב):
+
+          $$U(f,P_n)-L(f,P_n)=\frac{(4-0)\,|2-0|}{n}=\frac8n .$$
+      - kind: computation
+        text: >-
+          $\frac8n<0.05$ שקול ל-$n>\frac{8}{0.05}=160$. הטבעי הקטן ביותר שגדול ממש מ-$160$ הוא $161$.
+      - kind: check
+        text: >-
+          עבור $n=160$ הפער $\frac{8}{160}=0.05$ בדיוק, שאינו קטן ממש מ-$0.05$; עבור $n=161$ הוא
+          $\frac{8}{161}\approx0.0497$.
+      - kind: result
+        text: '$n=161$.'
+
+  - id: W-1.3-02
+    level: basic
+    objectives: [OBJ-1.3-3]
+    prompt: >-
+      תהי $R$ פונקציית רימן על $[0,1]$. חשבו את $U(R,P)$ ואת $L(R,P)$ עבור
+      $P=\left\{0,\frac15,\frac25,\frac35,\frac45,1\right\}$. תשובה מדויקת.
+    answer: '$U(R,P)=\frac{19}{30}$, $L(R,P)=0$.'
+    solution:
+      - kind: given
+        text: 'החלוקה ל-$5$ קטעים שווים באורך $\frac15$.'
+      - kind: theorem
+        text: >-
+          לפי טענה 1.3.5 (א), בכל קטע $[c,d]$ האינפימום $0$ והסופרמום $\frac1{q^*}$, כאשר $q^*$ הוא המכנה הקטן ביותר של
+          שבר $\frac pq$ שנמצא בקטע.
+      - kind: computation
+        text: >-
+          $\left[0,\frac15\right]$: מכיל את $0=\frac01$, לכן $q^*=1$ ו-$M_1=1$.
+
+          $\left[\frac15,\frac25\right]$: אין שלם, ואין חצי ($\frac12=0.5$ בחוץ); יש $\frac13\approx0.333$. לכן $M_2=\frac13$.
+
+          $\left[\frac25,\frac35\right]$: מכיל את $\frac12$, לכן $M_3=\frac12$.
+
+          $\left[\frac35,\frac45\right]$: אין שלם ואין חצי; יש $\frac23\approx0.667$. לכן $M_4=\frac13$.
+
+          $\left[\frac45,1\right]$: מכיל את $1$, לכן $M_5=1$.
+      - kind: computation
+        text: >-
+          $$U(R,P)=\frac15\left(1+\frac13+\frac12+\frac13+1\right)=\frac15\cdot\frac{19}6=\frac{19}{30}.$$
+
+          $L(R,P)=0$, כי בכל קטע $m_i=0$.
+      - kind: check
+        text: >-
+          $\frac{19}{30}\approx0.633$, קטן מ-$\frac34$ של החלוקה לרבעים וגדול מ-$\frac{25}{48}\approx0.52$ של החלוקה
+          לשמיניות, כמו באיור 1.3א. האינטגרל $0$, והסכומים העליונים יורדים אליו לאט.
+      - kind: result
+        text: '$U(R,P)=\frac{19}{30}$, $L(R,P)=0$.'
+
+  - id: W-1.3-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.3-1, OBJ-1.3-2]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) אם $f$ יורדת ב-$[0,1]$, אז $f$ אינטגרבילית בכל קטע $[c,d]\subseteq[0,1]$ עם $c<d$.
+
+      (ב) אם $f$ יורדת ב-$(0,1]$, אז לכל ערך שנבחר ל-$f(0)$ הפונקציה אינטגרבילית ב-$[0,1]$.
+
+      (ג) אם $f$ רציפה ב-$[0,1]$, אז $f$ אינטגרבילית ב-$\left[0,\frac12\right]$.
+    answer: '(א) נכון; (ב) לא נכון, למשל $\frac1x$; (ג) נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          מונוטוניות ורציפות עוברות לתת-קטע, ולכן משפטים 1.3.1 ו-1.3.2 חלים גם עליו. אבל מונוטוניות רק בקטע חצי פתוח לא
+          נותנת חסימות.
+      - kind: step
+        text: >-
+          (א) נכון. אם $c\le x<y\le d$ אז $f(x)\ge f(y)$, כי זה נכון לכל $x<y$ ב-$[0,1]$. לכן $f$ יורדת בקטע הסגור
+          $[c,d]$, ולפי משפט 1.3.1 אינטגרבילית בו.
+      - kind: step
+        text: >-
+          (ב) לא נכון. $f(x)=\frac1x$ יורדת ב-$(0,1]$. לכל ערך $f(0)$, ולכל $M>0$, הנקודה $x=\frac1{M+1}$ נותנת
+          $f(x)=M+1>M$: $f$ אינה חסומה ב-$[0,1]$. לכן אין לה סכומי דרבו (הגדרה 1.1.3), והיא אינה אינטגרבילית.
+      - kind: step
+        text: >-
+          (ג) נכון. הצמצום של $f$ ל-$\left[0,\frac12\right]$ רציף בכל נקודה שלו (טענה 5.1.1א באינפי 1), וזה קטע סגור,
+          ולכן לפי משפט 1.3.2 $f$ אינטגרבילית בו.
+      - kind: check
+        text: >-
+          ב-(ב), השלב שנכשל בהוכחה של משפט 1.3.1 הוא הראשון: $f(b)\le f(x)\le f(a)$ דורש ש-$a=0$ יהיה בקטע שבו $f$
+          יורדת. עם $f(0)$ כלשהו, $f(0)\ge f(x)$ לכל $x$ היה נותן חסם, וזה בלתי אפשרי.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון; (ג) נכון.'
+
+  - id: W-1.3-04
+    level: mid
+    objectives: [OBJ-1.3-1]
+    prompt: >-
+      (א) תהי $a<c<b$, ותהי $f$ מונוטונית ב-$[a,c]$ ומונוטונית ב-$[c,b]$ (לא בהכרח באותו כיוון). הוכיחו שלכל חלוקה
+      $P$ של $[a,b]$ שמכילה את $c$:
+
+      $$U(f,P)-L(f,P)\le\lambda(P)\Big(|f(c)-f(a)|+|f(b)-f(c)|\Big),$$
+
+      והסיקו ש-$f$ אינטגרבילית ב-$[a,b]$.
+
+      (ב) עבור $f(x)=\frac1{1+x^2}$ על $[-1,2]$, מצאו $n$ כך שהחלוקה $P=P_n\cup\{0\}$ מקיימת $U(f,P)-L(f,P)<0.01$.
+    answer: '(ב) $n=391$ מתאים: $U-L\le\frac{3.9}{n}<0.01$.'
+    solution:
+      - kind: idea
+        text: >-
+          כש-$c$ נקודת חלוקה, כל קטע של $P$ נמצא כולו ב-$[a,c]$ או כולו ב-$[c,b]$. על כל חצי, שלבים 2–4 בהוכחה של משפט
+          1.3.1 נותנים סכום טלסקופי.
+      - kind: step
+        text: >-
+          (א) נחלק את קטעי $P$ לאלה שב-$[a,c]$ ולאלה שב-$[c,b]$. נקודות $P$ שב-$[a,c]$ הן חלוקה של $[a,c]$, ו-$f$
+          מונוטונית שם; לפי שלב 3 בהוכחה של משפט 1.3.1, סכום ה-$M_i-m_i$ על קטעים אלה הוא $|f(c)-f(a)|$. באותו נימוק,
+          על קטעי $[c,b]$ הסכום הוא $|f(b)-f(c)|$.
+      - kind: computation
+        text: >-
+          כל $\Delta x_i\le\lambda(P)$, ולכן
+
+          $$U(f,P)-L(f,P)=\sum_i(M_i-m_i)\Delta x_i\le\lambda(P)\sum_i(M_i-m_i)=\lambda(P)\Big(|f(c)-f(a)|+|f(b)-f(c)|\Big).$$
+      - kind: step
+        text: >-
+          $f$ חסומה: בכל חצי היא בין ערכי הקצוות. יהי $\varepsilon>0$, ונסמן $V=|f(c)-f(a)|+|f(b)-f(c)|$. לפי תכונת
+          ארכימדס יש $n$ עם $\frac{(b-a)V}{n}<\varepsilon$, והחלוקה $P=P_n\cup\{c\}$ מקיימת
+          $\lambda(P)\le\frac{b-a}n$, ולכן $U-L<\varepsilon$. לפי תנאי רימן $f$ אינטגרבילית.
+      - kind: step
+        text: >-
+          (ב) $1+x^2$ יורדת ב-$[-1,0]$ ועולה ב-$[0,2]$ ($x^2$ כך), ולכן $f$ עולה ב-$[-1,0]$ ויורדת ב-$[0,2]$. כאן
+          $c=0$, $f(-1)=\frac12$, $f(0)=1$, $f(2)=\frac15$.
+      - kind: computation
+        text: >-
+          $V=\left|1-\frac12\right|+\left|\frac15-1\right|=\frac12+\frac45=1.3$, ו-$\lambda(P)\le\frac3n$. לכן
+          $U(f,P)-L(f,P)\le\frac{3\cdot1.3}{n}=\frac{3.9}{n}$, וזה קטן מ-$0.01$ כש-$n>390$, למשל $n=391$.
+      - kind: check
+        text: >-
+          החלוקה האחידה עם $n=390$ כבר מכילה את $0$ ($x_{130}=-1+\frac{3\cdot130}{390}=0$), והחסם שם $0.01$ בדיוק, לא
+          קטן ממש. את הערך $\int_{-1}^2\frac{dx}{1+x^2}=\arctan2+\frac\pi4$ נחשב בשיעור 1.5.
+      - kind: result
+        text: '(א) הוכח; (ב) $n=391$.'
+
+  - id: W-1.3-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-1.3-2, OBJ-1.3-3]
+    prompt: >-
+      תהי $f(x)=\sin\frac1x$ ל-$x\in(0,1]$ ו-$f(0)=0$.
+
+      (א) הוכיחו שלכל חלוקה $P$ של $[0,1]$, בקטע הראשון $[0,x_1]$ מתקיים $M_1-m_1=2$.
+
+      (ב) הסבירו מדוע ההוכחה של משפט 1.3.2 נכשלת עבור $f$ על $[0,1]$.
+
+      (ג) הוכיחו בכל זאת, ישירות מתנאי רימן, ש-$f$ אינטגרבילית ב-$[0,1]$.
+    answer: '(א) בקטע הראשון יש נקודות עם ערך $1$ ועם ערך $(-1)$. (ג) הקטע $\left[0,\frac\varepsilon4\right]$ תורם לכל היותר $\frac\varepsilon2$.'
+    solution:
+      - kind: idea
+        text: >-
+          ליד $0$ הפונקציה מגיעה ל-$1$ ול-$(-1)$ בכל קטע קצר, ולכן אי אפשר לעשות את כל הפערים $M_i-m_i$ קטנים, וזה מה
+          שמשפט 1.3.2 עושה. אבל אפשר לעשות קטן את **התרומה** של הקטע הראשון, כי הוא קצר.
+      - kind: step
+        text: >-
+          (א) יהי $x_1>0$. לפי תכונת ארכימדס יש $k\in\mathbb{N}$ עם $2\pi k>\frac1{x_1}$. הנקודות
+          $u=\frac1{\pi/2+2\pi k}$ ו-$v=\frac1{3\pi/2+2\pi k}$ חיוביות וקטנות מ-$\frac1{2\pi k}<x_1$, ולכן ב-$[0,x_1]$.
+          $f(u)=\sin\left(\frac\pi2+2\pi k\right)=1$ ו-$f(v)=\sin\left(\frac{3\pi}2+2\pi k\right)=-1$. כיוון ש-$(-1)\le f\le1$,
+          $M_1=1$ ו-$m_1=-1$, ו-$M_1-m_1=2$.
+      - kind: step
+        text: >-
+          (ב) ההוכחה של משפט 1.3.2 מראה שלכל $\varepsilon$, בחלוקה עדינה מספיק **כל** $M_i-m_i$ קטן מ-$\frac{\varepsilon}{b-a}$.
+          לפי (א), עם $\varepsilon<2$ זה בלתי אפשרי בקטע הראשון. הסיבה: $f$ אינה רציפה ב-$0$, ולכן משפט קנטור לא חל
+          על $[0,1]$; וגם על $(0,1)$ היא אינה רציפה במידה שווה (טענה 7.1.5 (ד) באינפי 1).
+      - kind: step
+        text: >-
+          (ג) יהי $0<\varepsilon<4$ (אם הפער קטן מ-$\varepsilon$ קטן, הוא קטן גם מכל $\varepsilon$ גדול יותר). על
+          $\left[\frac\varepsilon4,1\right]$ $f$ רציפה (הרכבה, משפט 5.1.7 באינפי 1), ולפי משפט 1.3.2 ותנאי רימן יש
+          חלוקה $Q$ שלו עם $U(f,Q)-L(f,Q)<\frac\varepsilon2$.
+      - kind: computation
+        text: >-
+          החלוקה $P=\{0\}\cup Q$ של $[0,1]$: הקטע הראשון $\left[0,\frac\varepsilon4\right]$, ושאר הקטעים של $Q$. לפי (א)
+          ולפי $(-1)\le f\le1$:
+
+          $$U(f,P)-L(f,P)=2\cdot\frac\varepsilon4+\big(U(f,Q)-L(f,Q)\big)<\frac\varepsilon2+\frac\varepsilon2=\varepsilon .$$
+
+          לפי תנאי רימן $f$ אינטגרבילית.
+      - kind: check
+        text: >-
+          זו ההוכחה של משפט 1.3.4 עם נקודה רעה אחת, $c_1=0$. באיור 1.3א, עם $64$ קטעים, הקטע הראשון לבדו תורם
+          $2\cdot\frac1{64}\approx0.03$ מתוך פער של בערך $0.26$.
+      - kind: result
+        text: '(א) $M_1-m_1=2$ בכל חלוקה; (ב) אין $\delta$ אחד; (ג) $f$ אינטגרבילית.'
+
+  - id: W-1.3-06
+    level: mid
+    objectives: [OBJ-1.3-3]
+    prompt: >-
+      תהי $f$ אינטגרבילית ב-$[a,b]$, $c\in[a,b]$, ותהי $g(x)=f(x)$ לכל $x\ne c$ ו-$g(c)=f(c)+1$.
+
+      (א) הוכיחו שלכל חלוקה $P$: $0\le U(g,P)-U(f,P)\le2\lambda(P)$ ו-$0\le L(g,P)-L(f,P)\le2\lambda(P)$.
+
+      (ב) הסיקו מ-(א), בלי לצטט את טענה 1.3.3, ש-$g$ אינטגרבילית ו-$\int_a^bg=\int_a^bf$.
+    answer: '(א) רק שני קטעים לכל היותר מכילים את $c$, ובכל אחד הסופרמום והאינפימום עולים ב-$0$ עד $1$.'
+    solution:
+      - kind: idea
+        text: >-
+          $g\ge f$ ו-$g\le f+1$, ושתיהן שוות מחוץ ל-$c$. בקטע שמכיל את $c$ הסופרמום והאינפימום של $g$ גדולים או שווים
+          לאלה של $f$, ולכל היותר ב-$1$.
+      - kind: step
+        text: >-
+          (א) קטע של $P$ שאינו מכיל את $c$: שם $g=f$, ולכן אותם $m_i$, $M_i$. הנקודה $c$ נמצאת לכל היותר בשני
+          קטעים.
+      - kind: step
+        text: >-
+          בקטע $I$ שמכיל את $c$: נסמן $s=\sup_{I\setminus\{c\}}f$ (הקטע לא מנוון, ולכן $I\setminus\{c\}$ לא ריקה).
+          אז $M_I(f)=\max\big(s,f(c)\big)$ ו-$M_I(g)=\max\big(s,f(c)+1\big)$. הגדלת אחד הארגומנטים של $\max$
+          ב-$1$ מגדילה את ה-$\max$ ב-$0$ עד $1$, ולכן $0\le M_I(g)-M_I(f)\le1$. באותה דרך עם $\min$ ו-$\inf$:
+          $0\le m_I(g)-m_I(f)\le1$.
+      - kind: computation
+        text: >-
+          לכן $U(g,P)-U(f,P)=\sum_{I\ni c}\big(M_I(g)-M_I(f)\big)|I|$, סכום של לכל היותר שני מחוברים, כל אחד בין $0$
+          ל-$\lambda(P)$: $0\le U(g,P)-U(f,P)\le2\lambda(P)$. ובאותו אופן $0\le L(g,P)-L(f,P)\le2\lambda(P)$.
+      - kind: step
+        text: >-
+          (ב) יהי $\varepsilon>0$. לפי תנאי רימן יש $P_0$ עם $U(f,P_0)-L(f,P_0)<\frac\varepsilon2$, ולפי תכונת ארכימדס
+          יש $n$ עם $\frac{2(b-a)}n<\frac\varepsilon2$. החלוקה $P=P_0\cup P_n$ מקיימת $U(f,P)-L(f,P)<\frac\varepsilon2$
+          (למה 1.1.5) ו-$2\lambda(P)\le\frac{2(b-a)}{n}<\frac\varepsilon2$.
+      - kind: computation
+        text: >-
+          לפי (א): $U(g,P)-L(g,P)\le\big(U(f,P)+2\lambda(P)\big)-L(f,P)<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$.
+          לפי תנאי רימן $g$ אינטגרבילית.
+      - kind: step
+        text: >-
+          הערך: $\int_a^bf$ ו-$\int_a^bg$ נמצאים שניהם ב-$\big[L(f,P),\ U(f,P)+2\lambda(P)\big]$ (כי
+          $L(g,P)\ge L(f,P)$ ו-$U(g,P)\le U(f,P)+2\lambda(P)$), קטע שאורכו קטן מ-$\varepsilon$. לכן
+          $\left|\int_a^bg-\int_a^bf\right|<\varepsilon$ לכל $\varepsilon>0$, והם שווים.
+      - kind: check
+        text: >-
+          עם $f=0$ על $[0,1]$, $c=\frac12$ ו-$P_n$ עם $n$ זוגי: $\frac12$ נקודת חלוקה, ושני הקטעים שנוגעים בה תורמים
+          ל-$U(g,P_n)$ בדיוק $\frac2n=2\lambda(P_n)$, ו-$L(g,P_n)=0$. החסם של (א) מושג.
+      - kind: result
+        text: '$g$ אינטגרבילית ו-$\int_a^bg=\int_a^bf$.'
+
+  - id: W-1.3-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-1.3-3]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) הפונקציה $f(x)=\sin\frac1x+\lfloor3x\rfloor$ ל-$x\in(0,1]$, עם $f(0)=0$, אינטגרבילית ב-$[0,1]$.
+
+      (ב) הפונקציה $h$ ששווה לפונקציית רימן $R$ על $\left[0,\frac12\right]$ ולפונקציית דיריכלה $D$ על
+      $\left(\frac12,1\right]$ אינטגרבילית ב-$[0,1]$, כי היא שווה ל-$0$ בכל אי-רציונלי.
+    answer: '(א) נכון (משפט 1.3.4); (ב) לא נכון: בכל חלוקה $U-L\ge\frac12$.'
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) סופרים נקודות אי-רציפות ובודקים חסימות. ב-(ב) החצי הימני מתנהג כמו $D$, ותורם פער $\frac12$ לכל חלוקה,
+          מה שקורה בחצי השמאלי לא משנה.
+      - kind: step
+        text: >-
+          (א) נכון. $|f|\le1+3=4$ על $[0,1]$, כי $0\le\lfloor3x\rfloor\le3$. $\sin\frac1x$ רציפה בכל $x\in(0,1]$
+          (הרכבה), ו-$\lfloor3x\rfloor$ קבועה, ולכן רציפה, בסביבה של כל נקודה של $(0,1)$ פרט ל-$\frac13,\frac23$. לפי משפט
+          5.1.6 באינפי 1, $f$ רציפה בכל נקודה של $[0,1]$ פרט אולי ל-$0,\frac13,\frac23,1$. מספר סופי, ו-$f$ חסומה; לפי
+          משפט 1.3.4 $f$ אינטגרבילית.
+      - kind: step
+        text: >-
+          (ב) לא נכון. $0\le h\le1$, כלומר $h$ חסומה. תהי $P$ חלוקה כלשהי, ו-$P'=P\cup\left\{\frac12\right\}$. לפי למה
+          1.1.5, $U(h,P)-L(h,P)\ge U(h,P')-L(h,P')$.
+      - kind: step
+        text: >-
+          כל קטע $[x_{i-1},x_i]$ של $P'$ עם $x_{i-1}\ge\frac12$: הקטע הפתוח $(x_{i-1},x_i)\subseteq\left(\frac12,1\right]$
+          מכיל רציונלי (שם $h=1$) ואי-רציונלי (שם $h=0$), לפי משפטים 1.6.7 ו-1.6.9 באינפי 1. לכן $M_i=1$ ו-$m_i=0$.
+          הקטעים האלה מכסים את $\left[\frac12,1\right]$, ואורכם הכולל $\frac12$.
+      - kind: computation
+        text: >-
+          כל המחוברים $(M_i-m_i)\Delta x_i$ אי-שליליים, ולכן
+          $U(h,P)-L(h,P)\ge U(h,P')-L(h,P')\ge1\cdot\frac12=\frac12$ לכל $P$. עם $\varepsilon=\frac12$ תנאי רימן נכשל,
+          ו-$h$ אינה אינטגרבילית.
+      - kind: check
+        text: >-
+          ההבדל בין $R$ ל-$D$ אינו ברציונליים עצמם (שתיהן חיוביות בכולם) אלא ב**גובה**: ל-$R$, לכל סף, רק מספר סופי
+          של נקודות מעליו (טענה 4.2.15 (ב) באינפי 1); ל-$D$, כל הרציונליים בגובה $1$.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון.'
+
+  - id: W-1.3-08
+    level: exam
+    objectives: [OBJ-1.3-3]
+    prompt: >-
+      נגדיר על $[0,1]$: $f(x)=0$ לכל $x$ אי-רציונלי, ו-$f\left(\frac pq\right)=\frac{(-1)^p}{q}$ לכל שבר מצומצם
+      $\frac pq$ עם $q\in\mathbb{N}$, $p\in\{0,1,\dots,q\}$ (בפרט $f(0)=1$, $f(1)=-1$, $f\left(\frac12\right)=-\frac12$).
+      הוכיחו ש-$f$ אינטגרבילית ב-$[0,1]$ ו-$\int_0^1f=0$.
+    answer: '$|f|=R$, ולכן מעל כל סף יש רק מספר סופי של נקודות; $L(f,P_n)$ ו-$U(f,P_n)$ שניהם שואפים ל-$0$.'
+    solution:
+      - kind: given
+        text: >-
+          $|f(x)|=R(x)$ לכל $x\in[0,1]$, כאשר $R$ פונקציית רימן; $f$ חסומה ב-$1$, אבל, בניגוד ל-$R$, מקבלת גם ערכים
+          שליליים.
+      - kind: goal
+        text: 'לכל $\varepsilon>0$ חלוקה עם $U(f,P)-L(f,P)<\varepsilon$, ו-$\int_0^1f=0$.'
+      - kind: idea
+        text: >-
+          כמו בטענה 1.3.5, אבל עכשיו גם הסכום התחתון אינו $0$, ולכן חוסמים את **שני** הסכומים: מחוץ למספר סופי של
+          נקודות $|f|$ קטן, ולכן שני הסכומים קרובים ל-$0$.
+      - kind: step
+        text: >-
+          יהי $0<\varepsilon\le1$. הקבוצה $A=\left\{x\in[0,1]:\ |f(x)|\ge\frac\varepsilon4\right\}=\left\{x:\ R(x)\ge\frac\varepsilon4\right\}$
+          סופית לפי טענה 4.2.15 (ב) באינפי 1; נסמן $K$ את מספר איבריה ($K\ge1$, כי $0\in A$).
+      - kind: step
+        text: >-
+          תהי $P$ חלוקה. לכל היותר $2K$ קטעים שלה מכילים נקודה של $A$; בהם $(-1)\le m_i\le M_i\le1$. בכל קטע אחר
+          $|f(x)|<\frac\varepsilon4$ בכל נקודה, ולכן $m_i$ ו-$M_i$ בקטע $\left[-\frac\varepsilon4,\ \frac\varepsilon4\right]$.
+      - kind: computation
+        text: >-
+          לכן
+
+          $$U(f,P)\le2K\lambda(P)+\frac\varepsilon4,\qquad L(f,P)\ge-2K\lambda(P)-\frac\varepsilon4 .$$
+      - kind: computation
+        text: >-
+          לפי תכונת ארכימדס נבחר $n>\frac{8K}{\varepsilon}$. עם $P_n$, $2K\lambda(P_n)=\frac{2K}n<\frac\varepsilon4$, ולכן
+          $U(f,P_n)<\frac\varepsilon2$ ו-$L(f,P_n)>-\frac\varepsilon2$. מכאן $U(f,P_n)-L(f,P_n)<\varepsilon$, ולפי תנאי
+          רימן $f$ אינטגרבילית.
+      - kind: step
+        text: >-
+          הערך: $L(f,P_n)\le\int_0^1f\le U(f,P_n)$, ולכן $\left|\int_0^1f\right|<\frac\varepsilon2$. זה נכון לכל
+          $0<\varepsilon\le1$, ולכן $\int_0^1f=0$.
+      - kind: check
+        text: >-
+          כאן לא מספיק לחשב סכום תחתון אחד: כל קטע מכיל אי-רציונלי (ערך $0$) וגם שבר עם מונה אי-זוגי (ערך שלילי), ולכן
+          $m_i<0$ בכל קטע. למשל בחלוקה $\left\{0,\frac12,1\right\}$: $m_1=-\frac12$ (ב-$\frac12$) ו-$m_2=-1$ (ב-$1$),
+          ו-$L=-\frac34$.
+      - kind: result
+        text: '$f$ אינטגרבילית ב-$[0,1]$ ו-$\int_0^1f=0$.'
+
+  - id: W-1.3-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-1.3-2]
+    prompt: >-
+      (א) תהי $f$ רציפה ב-$[a,b]$. הוכיחו בעזרת משפט קנטור: לכל $\varepsilon>0$ יש $\delta>0$ כך שלכל חלוקה $P$ עם
+      $\lambda(P)<\delta$ ולכל שתי בחירות של נקודות $\xi_i,\eta_i\in[x_{i-1},x_i]$ מתקיים
+      $\big|S(f,P,\xi)-S(f,P,\eta)\big|<\varepsilon$.
+
+      (ב) הראו שהמסקנה של (א) נכשלת לפונקציית דיריכלה על $[0,1]$.
+
+      (ג) הראו שהמסקנה של (א) מתקיימת ל-$\sin\frac1x$ (עם $f(0)=0$) על $[0,1]$, אף שהיא אינה רציפה במידה שווה
+      ב-$(0,1)$. מה זה אומר על התפקיד של משפט קנטור?
+    answer: '(א) $\delta$ של רציפות במידה שווה עם $\frac{\varepsilon}{b-a}$; (ב) בחירה רציונלית ואי-רציונלית נותנות $1$ ו-$0$; (ג) לפי משפטים 1.3.4 ו-1.2.6.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) הוא אותו טיעון כמו במשפט 1.3.2, עם שתי נקודות בכל קטע במקום הסופרמום והאינפימום. (ג) מראה שהמסקנה
+          נכונה לכל פונקציה אינטגרבילית; רציפות במידה שווה היא רק דרך אחת להגיע אליה.
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$. לפי משפט קנטור 7.1.8 באינפי 1, $f$ רציפה במידה שווה ב-$[a,b]$: יש $\delta>0$ כך
+          ש-$|x-y|<\delta$ גורר $|f(x)-f(y)|<\frac{\varepsilon}{b-a}$. תהי $P$ עם $\lambda(P)<\delta$ ונקודות
+          $\xi_i,\eta_i$ כנדרש. אז $|\xi_i-\eta_i|\le\Delta x_i<\delta$, ולכן $|f(\xi_i)-f(\eta_i)|<\frac{\varepsilon}{b-a}$.
+      - kind: computation
+        text: >-
+          לפי אי-שוויון המשולש:
+
+          $$\big|S(f,P,\xi)-S(f,P,\eta)\big|\le\sum_i\big|f(\xi_i)-f(\eta_i)\big|\Delta x_i<\frac{\varepsilon}{b-a}\sum_i\Delta x_i=\varepsilon .$$
+      - kind: step
+        text: >-
+          (ב) יהי $\delta>0$ ו-$P$ חלוקה כלשהי של $[0,1]$ עם $\lambda(P)<\delta$. לפי משפטים 1.6.7 ו-1.6.9 באינפי 1 יש
+          בכל קטע $\xi_i$ רציונלי ו-$\eta_i$ אי-רציונלי. אז $S(D,P,\xi)=\sum\Delta x_i=1$ ו-$S(D,P,\eta)=0$: ההפרש $1$,
+          ולכן עם $\varepsilon=1$ אף $\delta$ לא מתאים.
+      - kind: step
+        text: >-
+          (ג) לפי משפט 1.3.4, $f$ אינטגרבילית ב-$[0,1]$; נסמן $I=\int_0^1f$. יהי $\varepsilon>0$. לפי משפט 1.2.6
+          ((א)⇒(ב)) יש $\delta>0$ כך שלכל $P$ עם $\lambda(P)<\delta$ ולכל בחירת נקודות $|S(f,P,\xi)-I|<\frac\varepsilon2$.
+          לכן לשתי בחירות $\xi,\eta$:
+          $|S(f,P,\xi)-S(f,P,\eta)|\le|S(f,P,\xi)-I|+|I-S(f,P,\eta)|<\varepsilon$.
+      - kind: check
+        text: >-
+          בקטע הראשון $[0,x_1]$ של כל חלוקה יש $\xi_1$ עם $f(\xi_1)=1$ ו-$\eta_1$ עם $f(\eta_1)=-1$ (תרגיל W-1.3-05 (א)),
+          ולכן ההפרש בין שני סכומי הרימן כולל את המחובר $2\Delta x_1$. הוא קטן רק כי $\Delta x_1\le\lambda(P)$ קטן; לא
+          כל $|f(\xi_i)-f(\eta_i)|$ קטן, כמו ב-(א).
+      - kind: result
+        text: >-
+          (א) הוכח; (ב) נכשל עם $\varepsilon=1$; (ג) מתקיים. משפט קנטור הוא הכלי שמוכיח את המסקנה לפונקציות רציפות, לא
+          תנאי הכרחי לה.
+
+  - id: W-1.3-10
+    level: exam
+    objectives: [OBJ-1.3-1]
+    prompt: >-
+      נגדיר על $[0,1]$: $f(0)=0$, ו-$f(x)=2^{-m}$ לכל $x\in\left(2^{-(m+1)},\ 2^{-m}\right]$, $m=0,1,2,\dots$
+
+      (א) הוכיחו ש-$f$ אינטגרבילית ב-$[0,1]$, ומצאו את $U(f,P_n)-L(f,P_n)$ בחלוקה האחידה.
+
+      (ב) לכל $N\in\mathbb{N}$ תהי $Q_N=\left\{0,\ 2^{-N},\ 2^{-N+1},\ \dots,\ \frac14,\ \frac12,\ 1\right\}$. חשבו את
+      $U(f,Q_N)-L(f,Q_N)$, והראו שהוא אינו שואף ל-$0$.
+
+      (ג) האם (ב) סותר את (א)? נמקו.
+    answer: '(א) $\frac1n$; (ב) $\frac13+\frac23\cdot4^{-N}\to\frac13$; (ג) לא: תנאי רימן דורש חלוקה אחת טובה, ו-$\lambda(Q_N)=\frac12$.'
+    solution:
+      - kind: idea
+        text: >-
+          $f$ פונקציית מדרגות עולה עם אינסוף קפיצות, ב-$2^{-m}$. משפט 1.3.1 לא סופר קפיצות. החלוקות $Q_N$ מתעקשות לשים
+          כל קפיצה בקצה של קטע ארוך יחסית, ולכן לא סוגרות את הפער.
+      - kind: step
+        text: >-
+          (א) כל $x\in(0,1]$ נמצא בדיוק בקטע אחד $\left(2^{-(m+1)},2^{-m}\right]$. אם $0\le x<y\le1$: אם $x=0$, אז
+          $f(x)=0<f(y)$; אחרת $y$ נמצא בקטע עם $m$ קטן או שווה לזה של $x$, ולכן $f(y)\ge f(x)$. כלומר $f$ עולה. לפי
+          משפט 1.3.1 היא אינטגרבילית, ולפי (ב) שלו $U(f,P_n)-L(f,P_n)=\frac{(1-0)(1-0)}{n}=\frac1n$.
+      - kind: step
+        text: >-
+          (ב) הקטעים של $Q_N$: $\left[2^{-(m+1)},2^{-m}\right]$ עבור $m=0,\dots,N-1$, ו-$[0,2^{-N}]$. בקטע
+          $\left[2^{-(m+1)},2^{-m}\right]$ הקצה השמאלי שייך לקטע הבא, $f\left(2^{-(m+1)}\right)=2^{-(m+1)}$, ובשאר הנקודות
+          $f=2^{-m}$. לכן $M-m=2^{-m}-2^{-(m+1)}=2^{-(m+1)}$, והאורך $2^{-(m+1)}$. בקטע $[0,2^{-N}]$: $m=0$ ו-$M=2^{-N}$.
+      - kind: computation
+        text: >-
+          $$U(f,Q_N)-L(f,Q_N)=\sum_{m=0}^{N-1}4^{-(m+1)}+4^{-N}=\frac13\left(1-4^{-N}\right)+4^{-N}=\frac13+\frac23\cdot4^{-N}.$$
+
+          זה גדול מ-$\frac13$ לכל $N$, ושואף ל-$\frac13$, לא ל-$0$.
+      - kind: step
+        text: >-
+          (ג) אין סתירה. תנאי רימן (משפט 1.2.1) אומר שלכל $\varepsilon$ **קיימת** חלוקה עם פער קטן מ-$\varepsilon$, ולא
+          שכל סדרת חלוקות סוגרת את הפער. כאן $\lambda(Q_N)=\frac12$ לכל $N$: הקטע $\left[\frac12,1\right]$ לא מתקצר
+          לעולם, והוא לבדו תורם $\frac14$. החלוקות האחידות, שבהן $\lambda\to0$, סוגרות את הפער לפי (א).
+      - kind: check
+        text: >-
+          $N=2$: $Q_2=\left\{0,\frac14,\frac12,1\right\}$. ב-$\left[\frac12,1\right]$: $M=1$, $m=\frac12$, תרומה
+          $\frac14$; ב-$\left[\frac14,\frac12\right]$: $M=\frac12$, $m=\frac14$, תרומה $\frac1{16}$; ב-$\left[0,\frac14\right]$:
+          תרומה $\frac1{16}$. סך הכול $\frac38=\frac13+\frac23\cdot\frac1{16}$.
+      - kind: result
+        text: '(א) $U(f,P_n)-L(f,P_n)=\frac1n$; (ב) $\frac13+\frac23\cdot4^{-N}$; (ג) אין סתירה.'
+
+challenge:
+  - id: W-1.3-c1
+    stars: 1
+    objectives: [OBJ-1.3-3]
+    prompt: >-
+      תהי $f:[0,1]\to\mathbb{R}$ כך שלכל $\varepsilon>0$ הקבוצה $A_\varepsilon=\{x\in[0,1]:\ |f(x)|\ge\varepsilon\}$
+      סופית.
+
+      (א) הוכיחו ש-$f$ חסומה, אינטגרבילית ב-$[0,1]$, ו-$\int_0^1f=0$.
+
+      (ב) הוכיחו ש-$f$ רציפה בכל נקודה $x_0$ שבה $f(x_0)=0$.
+
+      (ג) הסיקו מ-(א) ומ-(ב) שוב את טענה 1.3.5 (ג), ואת הרציפות של פונקציית רימן בכל אי-רציונלי.
+    answer: '(א) מחוץ ל-$A_{\varepsilon/4}$ הערכים קטנים מ-$\frac\varepsilon4$, ו-$A_{\varepsilon/4}$ נוגעת לכל היותר ב-$2K$ קטעים; (ב) $\delta$ קטן מהמרחקים מ-$x_0$ לנקודות של $A_\varepsilon$.'
+    solution:
+      - kind: idea
+        text: >-
+          זו התכונה שעשתה את פונקציית רימן אינטגרבילית, בלי שום פרט נוסף עליה: לכל סף, רק מספר סופי של ערכים גבוהים
+          ממנו בערך מוחלט. אותה ספירה של "קטעים מיוחדים" חוסמת את שני הסכומים, ומאותה סיבה $f$ קרובה ל-$0$ ליד כל
+          אפס שלה.
+      - kind: step
+        text: >-
+          (א) חסימות: $A_1$ סופית. מחוץ לה $|f|<1$, ובה יש ל-$|f|$ ערך גדול ביותר (אם אינה ריקה). לכן $|f|$ חסומה
+          במקסימום של $1$ ושל הערך הזה.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$, ויהי $K$ מספר האיברים של $A_{\varepsilon/4}$ (ייתכן $K=0$). נסמן $B=\sup|f|$. בכל חלוקה
+          $P$, לכל היותר $2K$ קטעים מכילים נקודה של $A_{\varepsilon/4}$, ובהם $|m_i|,|M_i|\le B$. בכל קטע אחר
+          $|f(x)|<\frac\varepsilon4$ בכל נקודה, ולכן $m_i,M_i\in\left[-\frac\varepsilon4,\ \frac\varepsilon4\right]$.
+      - kind: computation
+        text: >-
+          לכן
+
+          $$U(f,P)\le2KB\,\lambda(P)+\frac\varepsilon4,\qquad L(f,P)\ge-2KB\,\lambda(P)-\frac\varepsilon4 .$$
+
+          לפי תכונת ארכימדס נבחר $n$ עם $\frac{2KB}{n}<\frac\varepsilon4$ (כל $n$ מתאים אם $KB=0$). עם $P_n$:
+          $U(f,P_n)<\frac\varepsilon2$ ו-$L(f,P_n)>-\frac\varepsilon2$, ולכן $U(f,P_n)-L(f,P_n)<\varepsilon$, ולפי תנאי
+          רימן $f$ אינטגרבילית. וגם $\left|\int_0^1f\right|<\frac\varepsilon2$ לכל $\varepsilon>0$, ולכן $\int_0^1f=0$.
+      - kind: step
+        text: >-
+          (ב) תהי $x_0$ עם $f(x_0)=0$, ויהי $\varepsilon>0$. $x_0\notin A_\varepsilon$, ו-$A_\varepsilon$ סופית, ולכן
+          המרחקים מ-$x_0$ לנקודות שלה הם מספר סופי של מספרים חיוביים. נבחר $\delta>0$ קטן מכולם ($\delta=1$ אם
+          $A_\varepsilon$ ריקה). לכל $x\in[0,1]$ עם $|x-x_0|<\delta$, $x\notin A_\varepsilon$, כלומר
+          $|f(x)-f(x_0)|=|f(x)|<\varepsilon$. זו רציפות ב-$x_0$ (הגדרה 5.1.1 באינפי 1).
+      - kind: step
+        text: >-
+          (ג) לפי טענה 4.2.15 (ב) באינפי 1, ל-$R$ על $[0,1]$ הקבוצה $\{x:\ R(x)\ge\varepsilon\}$ סופית לכל
+          $\varepsilon>0$, ו-$R\ge0$. לכן לפי (א) $R$ אינטגרבילית ו-$\int_0^1R=0$, ולפי (ב) היא רציפה בכל אי-רציונלי
+          (שם $R=0$): החלק הראשון של משפט 5.2.6 באינפי 1.
+      - kind: check
+        text: >-
+          ההנחה "לכל $\varepsilon$" נחוצה: לפונקציית דיריכלה $A_\varepsilon$ סופית רק כש-$\varepsilon>1$ (אז היא ריקה);
+          עם $\varepsilon\le1$ היא כל הרציונליים, ו-$D$ אינה אינטגרבילית. ולפונקציה $f$ של תרגיל W-1.3-08, עם
+          $|f|=R$, התכונה מתקיימת, ו-(א) נותן שוב את $\int_0^1f=0$.
+      - kind: result
+        text: '(א) $f$ אינטגרבילית ו-$\int_0^1f=0$; (ב) $f$ רציפה בכל אפס שלה; (ג) $\int_0^1R=0$, ו-$R$ רציפה באי-רציונליים.'
+    source:
+      name: "George M. Bergman, Supplements to the Exercises in Chapters 1-7 of Walter Rudin's Principles of Mathematical Analysis"
+      year: 2006
+      problem: 'Exercise 6.3:2 (b), with the integrator alpha(x) = x'
+      url: 'https://math.berkeley.edu/~gbergman/ug.hndts/m104_Rudin_exs.pdf'
+      verified: '2026-11-27'
+      adapted: true
+
+  - id: W-1.3-c2
+    stars: 1
+    objectives: [OBJ-1.3-3]
+    prompt: >-
+      נגדיר על $[0,1]$:
+      $f(x)=1$ אם $x=\frac1n$ לאיזה $n\in\mathbb{N}$, ו-$f(x)=0$ אחרת; $g(x)=n$ אם $x=\frac1n$ לאיזה
+      $n\in\mathbb{N}$, ו-$g(x)=0$ אחרת.
+
+      (א) הוכיחו ישירות מתנאי רימן ש-$f$ אינטגרבילית ו-$\int_0^1f=0$.
+
+      (ב) הוכיחו ש-$g$ אינה אינטגרבילית.
+    answer: '(א) $L(f,P)=0$, ו-$U(f,P_m)\le\frac\varepsilon2+\frac{2N_0+1}{m}$; (ב) $g$ אינה חסומה.'
+    solution:
+      - kind: idea
+        text: >-
+          לנקודות $\frac1n$ יש נקודת הצטברות אחת, $0$. כל מה שליד $0$ נבלע בקטע קצר אחד, ומחוצה לו נשארות רק מספר סופי
+          של נקודות, כמו בטענה 1.3.5.
+      - kind: step
+        text: >-
+          (א) $0\le f\le1$. בכל קטע יש אי-רציונלי (משפט 1.6.9 באינפי 1), שאינו מהצורה $\frac1n$, ושם $f=0$. לכן
+          $m_i=0$ ו-$L(f,P)=0$ לכל $P$.
+      - kind: step
+        text: >-
+          יהי $0<\varepsilon<1$, ויהי $N_0=\left\lfloor\frac2\varepsilon\right\rfloor$, מספר הנקודות $\frac1n$ עם
+          $\frac1n\ge\frac\varepsilon2$. תהי $P_m$ החלוקה האחידה. שלושה סוגי קטעים:
+      - kind: step
+        text: >-
+          קטעים עם קצה שמאלי קטן מ-$\frac\varepsilon2$: הם רצופים מ-$0$, וכולם בתוך
+          $\left[0,\frac\varepsilon2+\frac1m\right]$, ולכן אורכם הכולל לכל היותר $\frac\varepsilon2+\frac1m$, ובהם
+          $M_i\le1$.
+      - kind: step
+        text: >-
+          שאר הקטעים נמצאים ב-$\left[\frac\varepsilon2,1\right]$. אלה שמכילים נקודה $\frac1n$ (עם $\frac1n\ge\frac\varepsilon2$)
+          הם לכל היותר $2N_0$, ובהם $M_i\le1$. בכל השאר אין נקודה כזו, ו-$M_i=0$.
+      - kind: computation
+        text: >-
+          $$U(f,P_m)\le\left(\frac\varepsilon2+\frac1m\right)+\frac{2N_0}m=\frac\varepsilon2+\frac{2N_0+1}m .$$
+
+          עם $m>\frac{2(2N_0+1)}{\varepsilon}$ (תכונת ארכימדס) מקבלים $U(f,P_m)-L(f,P_m)=U(f,P_m)<\varepsilon$. לפי
+          תנאי רימן $f$ אינטגרבילית, ו-$\int_0^1f=\sup_PL(f,P)=0$.
+      - kind: step
+        text: >-
+          (ב) לכל $M>0$, לפי תכונת ארכימדס יש $n\in\mathbb{N}$ עם $n>M$, ו-$g\left(\frac1n\right)=n>M$. לכן $g$ אינה
+          חסומה ב-$[0,1]$, אין לה סכומי דרבו (הגדרה 1.1.3), והיא אינה אינטגרבילית.
+      - kind: check
+        text: >-
+          (ב) מראה שהחסימות לא באה "בחינם": ל-$f$ ול-$g$ אותן נקודות אי-רציפות ($0$ וכל $\frac1n$), ואותו ערך $0$
+          מחוץ להן. ב-(א) אפשר גם לקצר בעזרת דוגמה 6 בשיעור (נקודה רעה בקצה) וטענה 1.3.3 על כל $[c,1]$.
+      - kind: result
+        text: '(א) $f$ אינטגרבילית ו-$\int_0^1f=0$; (ב) $g$ אינה אינטגרבילית.'
+    source:
+      name: 'MIT OpenCourseWare 18.100B Analysis I (Fall 2010), Homework 10'
+      year: 2010
+      problem: 'Problem 1'
+      url: 'https://live.ocw.mit.edu/courses/18-100b-analysis-i-fall-2010/cffc65b2caa541b5596eaf75bc2729d9_MIT18_100BF10_pset10.pdf'
+      verified: '2026-11-27'
+      adapted: true

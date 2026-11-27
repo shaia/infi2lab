@@ -1,0 +1,29 @@
+# Videos of lesson 1.5 (the fundamental theorem). Each id verified by YouTube oEmbed on 2026-11-27 (HTTP 200,
+# title and channel as below); lengths from the watch page's lengthSeconds, chapters from the description.
+# No Hebrew lecture on the theorem was found by search in this session.
+- id: v-1-5-3b1b
+  youtubeId: rfG8ce4nNh0
+  title: Integration and the fundamental theorem of calculus | Chapter 8, Essence of calculus
+  channel: 3Blue1Brown
+  lang: en
+  captions: [he]
+  start: 0
+  minutes: 21
+  why: >-
+    לפי תיאור הסרטון: אינטואיציה לאינטגרל, ולמה הוא הפוך לנגזרת. לפי פרקי הסרטון, דוגמת המכונית עד 8:20, שטח
+    מתחת לגרף מ-8:20, המשפט היסודי מ-11:18 ושטח שלילי מ-17:45. שימו לב לרצועה הצרה שמתווספת לשטח כש-$x$ זז
+    מעט: זה הרעיון של ההוכחה של משפט 1.5.3, וזה מה שאיור 1.5א מראה. בתיאור יש תודה למתרגם לעברית.
+  verified: 2026-11-27
+- id: v-1-5-peyam
+  youtubeId: vf5f_SuZ6XE
+  title: Proof of the Fundamental Theorem of Calculus
+  channel: Dr Peyam
+  lang: en
+  captions: []
+  start: 0
+  minutes: 19
+  why: >-
+    לפי תיאור הסרטון: הוכחה של המשפט היסודי בגרסה עם פונקציה קדומה, כלומר של נוסחת ניוטון-לייבניץ, יחד עם חזרה
+    על הגדרת האינטגרל שההוכחה נשענת עליה. השוו את הצעדים להוכחה של משפט 1.5.5 בשיעור, ובדקו אילו הנחות על
+    הפונקציה כל אחת מההוכחות צריכה.
+  verified: 2026-11-27

@@ -5,7 +5,16 @@
   symbol: 'P=\{x_0<x_1<\dots<x_n\}'
   definition: >-
     חלוקה של הקטע $[a,b]$ היא קבוצה סופית של נקודות $P=\{x_0<x_1<\dots<x_n\}$ עם $x_0=a$ ו-$x_n=b$. היא מחלקת
-    את הקטע ל-$n$ קטעים $[x_{k-1},x_k]$, שאורכיהם $\Delta x_k=x_k-x_{k-1}$.
+    את הקטע ל-$n$ קטעים $[x_{i-1},x_i]$, שאורכיהם $\Delta x_i=x_i-x_{i-1}$.
+  reject: []
+  lesson: '1.1'
+- id: uniform-partition
+  term: חלוקה אחידה
+  en: uniform partition
+  symbol: 'P_n'
+  definition: >-
+    החלוקה של $[a,b]$ ל-$n$ קטעים שווים: $x_i=a+i\cdot\frac{b-a}{n}$ לכל $i=0,1,\dots,n$, וכל
+    $\Delta x_i=\frac{b-a}{n}$.
   reject: []
   lesson: '1.1'
 - id: refinement
@@ -21,8 +30,8 @@
   en: lower Darboux sum
   symbol: 'L(f,P)'
   definition: >-
-    לפונקציה חסומה $f$ על $[a,b]$ ולחלוקה $P$: $L(f,P)=\sum_{k=1}^n m_k\,\Delta x_k$, כאשר
-    $m_k=\inf\{f(x): x\in[x_{k-1},x_k]\}$.
+    לפונקציה חסומה $f$ על $[a,b]$ ולחלוקה $P$: $L(f,P)=\sum_{i=1}^n m_i\,\Delta x_i$, כאשר
+    $m_i=\inf\{f(x): x\in[x_{i-1},x_i]\}$.
   reject: [דארבו]
   lesson: '1.1'
 - id: upper-darboux-sum
@@ -30,8 +39,8 @@
   en: upper Darboux sum
   symbol: 'U(f,P)'
   definition: >-
-    לפונקציה חסומה $f$ על $[a,b]$ ולחלוקה $P$: $U(f,P)=\sum_{k=1}^n M_k\,\Delta x_k$, כאשר
-    $M_k=\sup\{f(x): x\in[x_{k-1},x_k]\}$.
+    לפונקציה חסומה $f$ על $[a,b]$ ולחלוקה $P$: $U(f,P)=\sum_{i=1}^n M_i\,\Delta x_i$, כאשר
+    $M_i=\sup\{f(x): x\in[x_{i-1},x_i]\}$.
   reject: []
   lesson: '1.1'
 - id: lower-integral
@@ -60,4 +69,13 @@
     פונקציה חסומה $f$ על $[a,b]$ היא אינטגרבילית (רימן, או לפי דרבו) אם $\underline{\int_a^b} f=\overline{\int_a^b} f$.
     הערך המשותף הוא האינטגרל $\int_a^b f$, או $\int_a^b f(x)\,dx$.
   reject: [ריימן]
+  lesson: '1.1'
+- id: dirichlet-function
+  term: פונקציית דיריכלה
+  en: Dirichlet function
+  symbol: 'D(x)'
+  definition: >-
+    $D(x)=1$ לכל $x$ רציונלי ו-$D(x)=0$ לכל $x$ אי-רציונלי (הגדרה 4.2.12 באינפי 1). בכל קטע של כל חלוקה יש
+    רציונליים ואי-רציונליים, ולכן $L(D,P)=0$ ו-$U(D,P)=b-a$: היא אינה אינטגרבילית באף קטע $[a,b]$.
+  reject: []
   lesson: '1.1'

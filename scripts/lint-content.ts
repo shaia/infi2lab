@@ -608,9 +608,12 @@ for (const { file, data } of workbooks) {
       // both used Lebl's Exercise 2.2.7): a dotted exercise number names one exercise of one book, so key it on the
       // author (the name up to its first comma) and the year
       const author = item.source.name.split(',')[0].toLowerCase().replace(/[^a-z0-9]/g, '');
-      for (const m of item.source.problem.matchAll(/\bexercises?\s+(\d+(?:\.\d+)+[a-z]?)/gi)) keys.push(`%${author} ${item.source.year} ${m[1].toLowerCase()}`);
-      // a web page usually holds one problem, so a shared page URL is the same problem; a PDF holds a whole paper
-      if (!/\.pdf$/i.test(item.source.url)) keys.push(`@${item.source.url}`);
+      const dotted = [...item.source.problem.matchAll(/\bexercises?\s+(\d+(?:\.\d+)+(?::\d+)?[a-z]?)/gi)];
+      for (const m of dotted) keys.push(`%${author} ${item.source.year} ${m[1].toLowerCase()}`);
+      // a web page usually holds one problem, so a shared page URL is the same problem; a PDF holds a whole paper, and so
+      // does a book's section page (Lebl, Trench): when the problem names a dotted exercise, the key above already
+      // identifies it, and the page URL would wrongly merge two exercises of one section (lessons 1.2 and 1.3)
+      if (!/\.pdf$/i.test(item.source.url) && !dotted.length) keys.push(`@${item.source.url.replace(/^https?:\/\/(www\.)?/i, '')}`);
       const other = keys.map((k) => seenSource.get(k)).find(Boolean);
       if (other) fail(w, `the same source problem as ${other}; a challenge problem is used once in the course`);
       for (const k of keys) seenSource.set(k, item.id);
