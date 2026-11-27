@@ -11,7 +11,7 @@ import './SimShell.css';
 
 export interface TaskDef {
   id: string;
-  label: string;
+  label: ComponentChildren;
 }
 
 interface Props {
@@ -117,6 +117,36 @@ export function Slider(p: {
   return (
     <label class="slider">
       <span class="slider-label">{p.label}</span>
+      <input
+        type="range"
+        dir="ltr"
+        min={p.min}
+        max={p.max}
+        step={p.step}
+        value={p.value}
+        aria-valuetext={p.format(p.value)}
+        onInput={(e) => p.onChange(Number((e.target as HTMLInputElement).value))}
+      />
+      <output class="q">{p.format(p.value)}</output>
+    </label>
+  );
+}
+
+/** A slider whose label has a line of its own (the shared Slider squeezes the range input at 390 px). */
+export function WideSlider(p: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  format: (v: number) => string;
+  onChange: (v: number) => void;
+}) {
+  return (
+    <label class="slider" style={{ gridTemplateColumns: 'minmax(0, 1fr) auto', rowGap: '2px' }}>
+      <span class="slider-label" style={{ gridColumn: '1 / -1', whiteSpace: 'normal' }}>
+        {p.label}
+      </span>
       <input
         type="range"
         dir="ltr"

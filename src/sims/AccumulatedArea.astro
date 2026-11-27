@@ -1,0 +1,7 @@
+---
+/** Lesson-1.4–1.5 figure: <Spread figure={AccumulatedArea} figureProps={{…}}>. The API is in the header of AccumulatedArea.tsx. */
+import AccumulatedArea, { type AccumulatedAreaProps } from './AccumulatedArea';
+type Props = AccumulatedAreaProps;
+---
+
+<AccumulatedArea client:visible {...Astro.props} />

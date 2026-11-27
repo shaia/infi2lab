@@ -1,0 +1,89 @@
+---
+/**
+ * Test-only page: mounts the two chapter-1 figures (DarbouxSums, AccumulatedArea) outside any lesson, so the e2e specs
+ * and the visual check can drive them before lessons exist. It is linked from nowhere (not the contents, not the nav);
+ * the site has no sitemap. The text steps are wired only with ?steps in the URL. Figure ids: fig-dev-d-<preset> (DarbouxSums) and fig-dev-a-<preset> (AccumulatedArea).
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import DarbouxSums from '~/sims/DarbouxSums.astro';
+import AccumulatedArea from '~/sims/AccumulatedArea.astro';
+import { PRESET_IDS, PRESETS } from '~/math/riemann';
+import '~/styles/lesson.css';
+
+const darboux: Record<string, Record<string, unknown>> = {
+  x2: { n: 4, show: 'both', allowRefine: true, target: 0.1, tasks: ['refine-up', 'gap-below'] },
+  sqrt: { n: 6, show: 'upper' },
+  step: { n: 5, show: 'both', allowRefine: true },
+  dirichlet: { n: 8, show: 'both', tasks: ['dirichlet-gap'] },
+  riemann: { n: 16, show: 'both' },
+  sinrecip: { n: 10, show: 'both' },
+  sgn: { n: 6, show: 'both' },
+  exp: { n: 8, show: 'riemann', tag: 'mid', target: 0.05, tasks: ['tags-agree'] },
+  sin: { n: 5, show: 'both' },
+  removable: { n: 6, show: 'both' },
+};
+const area: Record<string, Record<string, unknown>> = {
+  x2: { x: 0.6, showTangent: true, meanRect: true, presets: ['x2', 'step', 'sgn', 'removable'], tasks: ['drag-x', 'corner', 'mean-point'] },
+  sqrt: { x: 0.5, meanRect: true },
+  step: { x: 0.5, showTangent: true },
+  sgn: { x: 0, showTangent: true },
+  exp: { x: 0.7, showTangent: true, meanRect: true },
+  sin: { x: 2.2, showTangent: true, meanRect: true },
+  removable: { x: 1, showTangent: true },
+};
+const areaIds = PRESET_IDS.filter((id) => PRESETS[id].F);
+---
+
+<BaseLayout title="איורי פרק 1 (בדיקה)" description="דף בדיקה של איורי פרק 1">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 1: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את שני האיורים של פרק 1 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      PRESET_IDS.map((id) => (
+        <Spread
+          fig={`fig-dev-d-${id}`}
+          n={`ד-${id}`}
+          caption={`סכומי דרבו של הפונקציה ${PRESETS[id].label}. הנקודות המצוירות הן דגימה סופית; סכום רימן הוא בדיקה אחת, לא האינטגרל.`}
+          figure={DarbouxSums}
+          figureProps={{ preset: id, ...darboux[id] }}
+        >
+          <h2>סכומי דרבו: {PRESETS[id].label}</h2>
+          <Step fig={`fig-dev-d-${id}`} set={{ n: 8, show: 'upper' }}>
+            שלב א: שמונה קטעים, המלבנים העליונים בלבד.
+          </Step>
+          <Step fig={`fig-dev-d-${id}`} set={{ n: 3, show: 'both', refine: [0.25] }}>
+            שלב ב: שלושה קטעים, עם נקודה מוסיפה בשליש הראשון.
+          </Step>
+        </Spread>
+      ))
+    }
+
+    {
+      areaIds.map((id) => (
+        <Spread
+          fig={`fig-dev-a-${id}`}
+          n={`צ-${id}`}
+          caption={`השטח הנצבר מ-a עד x של הפונקציה ${PRESETS[id].label}, והגרף של F. מנות ההפרשים הן בדיקה, לא הוכחה.`}
+          figure={AccumulatedArea}
+          figureProps={{ preset: id, ...area[id] }}
+        >
+          <h2>שטח נצבר: {PRESETS[id].label}</h2>
+          <Step fig={`fig-dev-a-${id}`} set={{ x: PRESETS[id].a + (PRESETS[id].b - PRESETS[id].a) * 0.25, showTangent: true }}>
+            שלב א: x ברבע הקטע, עם משיק.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

@@ -1,0 +1,7 @@
+---
+/** Lesson-1.1–1.3 figure: <Spread figure={DarbouxSums} figureProps={{…}}>. The API is in the header of DarbouxSums.tsx. */
+import DarbouxSums, { type DarbouxSumsProps } from './DarbouxSums';
+type Props = DarbouxSumsProps;
+---
+
+<DarbouxSums client:visible {...Astro.props} />
