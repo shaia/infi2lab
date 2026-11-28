@@ -1,8 +1,10 @@
 # Lesson 6.4 — Taylor series: when a function equals its series.
 # Objectives (src/course.ts):
 #   OBJ-6.4-1  define the Taylor series; a power series equal to f is its Taylor series
-#   OBJ-6.4-2  exp(-1/x^2), extended by 0, is infinitely differentiable and its Taylor series at 0 is 0
-#   OBJ-6.4-3  f equals its Taylor series when the remainder tends to 0, e.g. with uniformly bounded derivatives
+#   OBJ-6.4-2  exp(-1/x^2), extended by 0: its derivatives at 0 vanish (proved in Infi 1), so its Taylor series at 0
+#              converges everywhere and equals it only at 0
+#   OBJ-6.4-3  f equals its Taylor series when the remainder tends to 0, e.g. with uniformly bounded derivatives;
+#              e^x, sin, cos equal their Maclaurin series on the whole line (moved here from Infi 1)
 # Keys recomputed in screens/tools/recompute-ch6.py.
 chapter: 6
 questions:
