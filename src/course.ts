@@ -9,8 +9,8 @@
  * Learning outcome: prove and apply the theorems of the course.
  *
  * The user's decision (2026-11-27): parts 1 and 2 live in the Infi 1 course (the sister course
- * infilab, after its renumbering of 2026-11-27): its chapter 3 is lim sup and series of numbers, its
- * chapter 7 the other completions (uniform continuity, L'Hôpital, Taylor). This course assumes all of infilab, with no refresher chapter, and
+ * infilab, after its renumbering of 2026-11-27): its chapter 3 is lim sup and series of numbers; since 2026-11-28 uniform
+ * continuity is its lesson 5.7, L'Hôpital its 6.11, and its chapter 7 Taylor polynomials (no Taylor series). This course assumes all of infilab, with no refresher chapter, and
  * starts at part 3: chapters 1–3 (the Riemann integral, technique and applications, improper
  * integrals), part 4 = chapters 4–6 (sequences of functions, series of functions, power series).
  * Chapter 7 is the bridge to Advanced Infi 1 (80315, the sister course advinfilab), whose chapter 0

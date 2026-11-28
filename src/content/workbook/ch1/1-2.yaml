@@ -314,7 +314,7 @@ practice:
 
       (ב) $\lim_{n\to\infty}\sum_{k=1}^{n}\sin\frac{k^2}{n^3}$
 
-      (רמז: $x-\frac{x^3}6\le\sin x\le x$ לכל $x\ge0$, טענה 7.4.4 (ד) באינפי 1.)
+      (רמז: $x-\frac{x^3}6\le\sin x\le x$ לכל $x\ge0$, טענה 7.2.4 (ד) באינפי 1.)
     answer: '(א) $\frac12$; (ב) $\frac13$.'
     solution:
       - kind: idea
