@@ -131,7 +131,7 @@ questions:
     objectives: [OBJ-2.4-1]
     level: mid
     prompt: >-
-      חשבו את $\int_0^{\pi}\sin^2x\cos^2x\,dx$. תשובה מדויקת (למשל pi/8).
+      חשבו את $\int_0^{\pi}\sin^2x\cos^2x\,dx$. תשובה מדויקת (למשל 3pi/16).
     answer: 0.392699081699
     tolerance: 0.001
     correctFeedback: >-
@@ -171,7 +171,7 @@ questions:
       - text: 'ההצבה $x=\pi-t$ נותנת $\cos(\pi-t)=-\cos t$, ולכן האינטגרל $I$ מקיים $I=-I$'
         correct: true
         feedback: >-
-          בדיוק. החזקה האי-זוגית שומרת את הסימן: $\cos^{2k+1}(\pi-t)=-\cos^{2k+1}t$, והקטע $[0,\pi]$ עובר לעצמו.
+          בדיוק. החזקה האי-זוגית שומרת את הסימן: $\cos^{2k+1}(\pi-t)=-\cos^{2k+1}t$, והקטע $[0,\pi]$ עובר לעצמו. זו טענה 2.4.2 (ד).
       - text: '$\int\cos^{2k+1}x\,dx=\frac{\cos^{2k+2}x}{2k+2}$, וזה שווה בשני הקצוות'
         feedback: >-
           זו אינה פונקציה קדומה (חסרה הנגזרת הפנימית $-\sin x$), והתוצאה הנכונה במקרה. לחזקה זוגית אותו "נימוק"
@@ -376,7 +376,7 @@ questions:
     objectives: [OBJ-2.4-2]
     level: exam
     prompt: >-
-      חשבו את $\int_0^{2\pi}\frac{dx}{2+\cos x}$. תשובה מדויקת (למשל 2pi/sqrt(3)).
+      חשבו את $\int_0^{2\pi}\frac{dx}{2+\cos x}$. תשובה מדויקת (למשל pi/sqrt(2)).
     answer: 3.627598728468
     tolerance: 0.001
     correctFeedback: >-
@@ -397,14 +397,14 @@ questions:
           $\frac{\pi}{\sqrt3}$ הוא חצי מהתשובה. או שחסר הגורם $2$ ב-$dx=\frac{2\,dt}{1+t^2}$, או שחישבתם רק את
           $\int_0^\pi$ ולא הכפלתם ב-$2$ בשביל $\int_\pi^{2\pi}$.
         misconception: MC-c2-weierstrass-dx
-    hints: ['על $[-a,a]$ עם $a<\pi$ ההצבה מותרת; הפונקציה הצוברת רציפה.']
+    hints: ['על $[-a,a]$ עם $a<\pi$ ההצבה מותרת; הפונקציה הצוברת רציפה. שיעור 2.4, טענה 2.4.5.']
 
   - id: Q-2.4-x2-sqrt
     type: numeric
     objectives: [OBJ-2.4-3]
     level: exam
     prompt: >-
-      חשבו את $\int_0^1\frac{x^2}{\sqrt{4-x^2}}\,dx$. תשובה מדויקת (למשל pi/3 - sqrt(3)/2).
+      חשבו את $\int_0^1\frac{x^2}{\sqrt{4-x^2}}\,dx$. תשובה מדויקת (למשל pi/4 - sqrt(2)/3).
     answer: 0.181172147412
     tolerance: 0.001
     correctFeedback: >-

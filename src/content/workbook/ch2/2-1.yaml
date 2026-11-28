@@ -1,0 +1,502 @@
+# Workbook of lesson 2.1 — antiderivative and substitution.
+# Objectives (src/course.ts):
+#   OBJ-2.1-1  define antiderivative and indefinite integral; prove two antiderivatives on an interval differ by a constant
+#   OBJ-2.1-2  prove the substitution rule (indefinite and definite) and apply it
+#   OBJ-2.1-3  choose a suitable substitution and check the result by differentiation
+# Every antiderivative below was differentiated and every number evaluated with sympy (screens/tools/cas.py and a
+# scratch script) on 2026-11-28. Challenge sources opened in this session: the Putnam archive pages cited below.
+lesson: '2.1'
+practice:
+  - id: W-2.1-01
+    level: basic
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      חשבו, ציינו את הקטע, ובדקו כל תשובה בגזירה:
+
+      (א) $\int x^2\left(1+x^3\right)^4dx$
+
+      (ב) $\int\frac{e^x}{1+e^{2x}}\,dx$
+
+      (ג) $\int\frac{\cos\sqrt x}{\sqrt x}\,dx$
+    answer: >-
+      (א) $\frac{(1+x^3)^5}{15}+C$ בכל הישר; (ב) $\arctan(e^x)+C$ בכל הישר; (ג) $2\sin\sqrt x+C$ בקרן $x>0$.
+    solution:
+      - kind: idea
+        text: >-
+          בכל סעיף מחפשים ביטוי פנימי שהנגזרת שלו, עד כדי קבוע, היא גורם באינטגרנד: $x^3$ (נגזרת $3x^2$), $e^x$
+          (נגזרת $e^x$, ו-$e^{2x}=(e^x)^2$), $\sqrt x$ (נגזרת $\frac{1}{2\sqrt x}$).
+      - kind: computation
+        text: >-
+          (א) $u=1+x^3$, $du=3x^2\,dx$, ולכן $x^2dx=\frac{du}3$: $\frac13\int u^4\,du=\frac{u^5}{15}+C$. במונחי משפט 2.1.4:
+          $I=J=\mathbb{R}$, $\varphi(x)=1+x^3$, $F(u)=\frac{u^5}{15}$ פונקציה קדומה של $\frac{u^4}3$ (טענות 2.1.3 ו-2.1.3א).
+      - kind: computation
+        text: >-
+          (ב) $u=e^x$, $du=e^x\,dx$: $\int\frac{du}{1+u^2}=\arctan u+C=\arctan(e^x)+C$, עם $J=\mathbb{R}$ ושורת ה-$\arctan$
+          בטבלה.
+      - kind: computation
+        text: >-
+          (ג) הקרן $x>0$, כי $\sqrt x$ גזירה רק שם. $u=\sqrt x$, $du=\frac{dx}{2\sqrt x}$, ולכן $\frac{dx}{\sqrt x}=2\,du$:
+          $2\int\cos u\,du=2\sin u+C=2\sin\sqrt x+C$.
+      - kind: check
+        text: >-
+          (א) $\left(\frac{(1+x^3)^5}{15}\right)'=\frac{5(1+x^3)^4\cdot3x^2}{15}=x^2(1+x^3)^4$. (ב)
+          $\left(\arctan e^x\right)'=\frac{e^x}{1+e^{2x}}$. (ג) $\left(2\sin\sqrt x\right)'=2\cos\sqrt x\cdot\frac1{2\sqrt x}$.
+      - kind: result
+        text: '(א) $\frac{(1+x^3)^5}{15}+C$; (ב) $\arctan(e^x)+C$; (ג) $2\sin\sqrt x+C$ בקרן $x>0$.'
+
+  - id: W-2.1-02
+    level: basic
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      חשבו בכלל ההצבה לאינטגרל מסוים, עם החלפת הגבולות (תשובות מדויקות):
+
+      (א) $\int_0^{\pi/2}\frac{\sin x}{1+\cos x}\,dx$
+
+      (ב) $\int_0^1x\,e^{-x^2}dx$
+
+      (ג) $\int_0^{\pi}\cos x\,\sin^4x\,dx$
+    answer: '(א) $\ln2$; (ב) $\frac{1-e^{-1}}{2}$; (ג) $0$.'
+    solution:
+      - kind: theorem
+        text: >-
+          משפט 2.1.5: אם $f$ רציפה בקטע $J$ ו-$\varphi:[a,b]\to J$ גזירה עם $\varphi'$ רציפה, אז
+          $\int_a^bf(\varphi(x))\varphi'(x)\,dx=\int_{\varphi(a)}^{\varphi(b)}f(u)\,du$. בכל סעיף צריך לזהות את $\varphi$, את $f$
+          ואת הגבולות החדשים.
+      - kind: computation
+        text: >-
+          (א) $\varphi(x)=1+\cos x$ על $\left[0,\frac\pi2\right]$, $\varphi'(x)=-\sin x$, ו-$f(u)=-\frac1u$ רציפה ב-$J=[1,2]$.
+          $\varphi(0)=2$ ו-$\varphi\left(\frac\pi2\right)=1$:
+          $\int_0^{\pi/2}\frac{\sin x}{1+\cos x}dx=\int_2^1\left(-\frac1u\right)du=\int_1^2\frac{du}u=\ln2$.
+      - kind: computation
+        text: >-
+          (ב) $\varphi(x)=x^2$ על $[0,1]$, $\varphi'=2x$, ו-$x\,e^{-x^2}=\frac12e^{-\varphi(x)}\varphi'(x)$, כלומר
+          $f(u)=\frac12e^{-u}$. הגבולות $0$ ו-$1$: $\frac12\int_0^1e^{-u}du=\frac12\left[-e^{-u}\right]_0^1=\frac{1-e^{-1}}{2}$
+          (פונקציה קדומה של $e^{-u}$ לפי מסקנה 2.1.4א (א) עם $a=-1$).
+      - kind: computation
+        text: >-
+          (ג) $\varphi(x)=\sin x$ על $[0,\pi]$, $\varphi'=\cos$, $f(u)=u^4$. $\varphi(0)=\varphi(\pi)=0$, ולכן האגף הימני
+          $\int_0^0u^4\,du=0$. $\sin$ אינה חד-חד-ערכית ב-$[0,\pi]$, ומשפט 2.1.5 אינו דורש זאת.
+      - kind: check
+        text: >-
+          (א) האינטגרנד חיובי ב-$\left(0,\frac\pi2\right)$, ו-$\ln2>0$. (ב) $\frac{1-e^{-1}}2\approx0.316$, בין $0$ ל-$\frac12=\int_0^1x\,dx$,
+          כי $0<e^{-x^2}\le1$. (ג) בדרך אחרת: $\frac{\sin^5x}{5}$ פונקציה קדומה בכל הישר (משפט 2.1.4), ו-$\frac{\sin^5\pi-\sin^50}{5}=0$.
+          ובגרף: על $\left[0,\frac\pi2\right]$ האינטגרנד חיובי, ועל $\left[\frac\pi2,\pi\right]$ הוא הנגדי שלו בשיקוף, ולכן
+          הם מתקזזים.
+      - kind: result
+        text: '(א) $\ln2$; (ב) $\frac{1-e^{-1}}{2}$; (ג) $0$.'
+
+  - id: W-2.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      תהיינה $F(x)=\arctan x$ ו-$G(x)=-\arctan\frac1x$ בתחום $x\ne0$.
+
+      (א) הוכיחו ששתיהן פונקציות קדומות של $\frac1{1+x^2}$ בקרן $x>0$, ומצאו את הקבוע $C$ שבו $F=G+C$ שם.
+
+      (ב) מצאו את הקבוע בקרן $x<0$.
+
+      (ג) הפריכו: $\arctan x+\arctan\frac1x$ קבועה בתחום $x\ne0$.
+    answer: >-
+      (א) $C=\frac\pi2$; (ב) $C=-\frac\pi2$; (ג) לא נכון: הערכים $\frac\pi2$ בקרן החיובית ו-$-\frac\pi2$ בשלילית.
+    solution:
+      - kind: idea
+        text: >-
+          גוזרים את $G$ ומקבלים את אותה נגזרת. בקטע, טענה 2.1.2 (א) נותנת קבוע אחד, ומוצאים אותו מהצבה של נקודה
+          אחת. התחום $x\ne0$ אינו קטע, ולכן יכולים להיות שני קבועים.
+      - kind: computation
+        text: >-
+          לכל $x\ne0$, לפי כלל השרשרת ומשפט 6.3.5 (ג) באינפי 1:
+          $G'(x)=-\frac{1}{1+1/x^2}\cdot\left(-\frac1{x^2}\right)=\frac{1}{x^2+1}$. גם $F'(x)=\frac{1}{1+x^2}$.
+      - kind: theorem
+        text: >-
+          (א) הקרן $(0,\infty)$ היא קטע, ולפי טענה 2.1.2 (א) יש $C$ עם $F=G+C$ בה. ב-$x=1$:
+          $C=F(1)-G(1)=\frac\pi4+\frac\pi4=\frac\pi2$.
+      - kind: step
+        text: >-
+          (ב) אותו נימוק בקטע $(-\infty,0)$, עם $x=-1$: $C=\arctan(-1)+\arctan(-1)=-\frac\pi2$.
+      - kind: step
+        text: >-
+          (ג) $F-G=\arctan x+\arctan\frac1x$, ולפי (א) ו-(ב) הוא $\frac\pi2$ ב-$x=1$ ו-$-\frac\pi2$ ב-$x=-1$: אינו קבוע.
+          אין סתירה לטענה 2.1.2 (א): התחום אינו קטע, וזה המצב של טענה 2.1.2 (ב)–(ג).
+      - kind: check
+        text: >-
+          מספרית: $\arctan2+\arctan\frac12\approx1.1071+0.4636=1.5708\approx\frac\pi2$. ובגאומטריה: ל-$x>0$, הזוויות
+          $\arctan x$ ו-$\arctan\frac1x$ הן שתי הזוויות החדות במשולש ישר זווית עם ניצבים $1$ ו-$x$.
+      - kind: result
+        text: >-
+          $\arctan x+\arctan\frac1x=\frac\pi2$ ל-$x>0$ ו-$-\frac\pi2$ ל-$x<0$; הטענה של (ג) לא נכונה.
+
+  - id: W-2.1-04
+    level: mid
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      (א) הוכיחו שלכל $m,n\ge0$ שלמים, $\int_0^1x^m(1-x)^n\,dx=\int_0^1x^n(1-x)^m\,dx$.
+
+      (ב) חשבו את $\int_0^1x^2(1-x)^{10}\,dx$ (תשובה מדויקת).
+    answer: '(א) טענה 2.1.8 עם $a=0$, $b=1$. (ב) $\frac{1}{858}$.'
+    solution:
+      - kind: idea
+        text: >-
+          השיקוף $x\mapsto1-x$ של $[0,1]$ מחליף בין $x$ ל-$1-x$. ב-(ב) זה מעביר את החזקה הגבוהה לגורם $x$, שאותו
+          לא צריך לפתוח, ופותחים רק $(1-x)^2$.
+      - kind: theorem
+        text: >-
+          (א) $f(x)=x^m(1-x)^n$ פולינום, ולכן רציפה ואינטגרבילית ב-$[0,1]$. לפי טענה 2.1.8 עם $a+b=1$:
+          $\int_0^1f(x)\,dx=\int_0^1f(1-x)\,dx=\int_0^1(1-x)^m\,x^n\,dx$.
+      - kind: computation
+        text: >-
+          (ב) לפי (א) עם $m=2$, $n=10$:
+          $\int_0^1x^2(1-x)^{10}dx=\int_0^1x^{10}(1-x)^2dx=\int_0^1\left(x^{10}-2x^{11}+x^{12}\right)dx=\frac1{11}-\frac2{12}+\frac1{13}$.
+      - kind: computation
+        text: >-
+          המכנה המשותף הוא $858=2\cdot3\cdot11\cdot13$: $\frac{78}{858}-\frac{143}{858}+\frac{66}{858}=\frac{1}{858}$.
+      - kind: check
+        text: >-
+          החישוב הישיר היה דורש פתיחה של $(1-x)^{10}$ ל-11 מחוברים; sympy נותן את אותו $\frac1{858}$. וגודל: האינטגרנד
+          קטן מאוד על רוב הקטע ($x^2$ קטן ליד $0$, $(1-x)^{10}$ קטן ליד $1$), ולכן מספר קטן מתאים.
+      - kind: result
+        text: '$\int_0^1x^2(1-x)^{10}\,dx=\frac{1}{858}$.'
+
+  - id: W-2.1-05
+    level: mid
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      תהי $f$ רציפה בכל הישר, ו-$F(x)=\int_0^xf(t)\,dt$.
+
+      (א) הוכיחו: אם $f$ אי-זוגית, אז $F$ זוגית.
+
+      (ב) הוכיחו: אם $f$ זוגית, אז $F$ אי-זוגית.
+
+      (ג) חשבו את $\int_{-\pi/2}^{\pi/2}\left(\sin^3x\cos^2x+\cos x\right)dx$.
+    answer: '(א), (ב) בהצבה $t=-s$. (ג) $2$.'
+    solution:
+      - kind: idea
+        text: >-
+          $F(-x)$ הוא אינטגרל מ-$0$ עד $-x$; ההצבה $\varphi(s)=-s$ מעבירה אותו לאינטגרל מ-$0$ עד $x$, עם $f(-s)$ במקום
+          $f(s)$ ועם הסימן של $\varphi'=-1$.
+      - kind: theorem
+        text: >-
+          יהי $x>0$. לפי משפט 2.1.5 עם $\varphi(s)=-s$ על $[0,x]$ ($\varphi'=-1$ רציפה) ו-$f$ רציפה ב-$J=\mathbb{R}$:
+          $\int_0^xf(-s)\cdot(-1)\,ds=\int_{0}^{-x}f(u)\,du=F(-x)$.
+      - kind: step
+        text: >-
+          (א) אם $f$ אי-זוגית, $f(-s)\cdot(-1)=f(s)$, והאגף השמאלי הוא $\int_0^xf=F(x)$. לכן $F(-x)=F(x)$.
+          (ב) אם $f$ זוגית, $f(-s)\cdot(-1)=-f(s)$, והאגף השמאלי הוא $-F(x)$; לכן $F(-x)=-F(x)$.
+      - kind: step
+        text: >-
+          ל-$x<0$ מפעילים את משפט 2.1.5 על $[x,0]$: $\int_x^0f(-s)(-1)\,ds=\int_{-x}^0f(u)\,du=-F(-x)$, והאגף השמאלי
+          הוא $\int_x^0f(s)\,ds=-F(x)$ במקרה (א) ו-$F(x)$ במקרה (ב) (הגדרה 1.4.4). שוב $F(-x)=F(x)$ או $F(-x)=-F(x)$.
+          וב-$x=0$, $F(0)=0$ מקיימת את שתיהן.
+      - kind: computation
+        text: >-
+          (ג) $\sin^3x\cos^2x$ אי-זוגית, כי $\sin(-x)=-\sin x$ ו-$\cos(-x)=\cos x$; $\cos x$ זוגית. לפי טענה 2.1.7 ומשפט
+          1.4.1: $0+2\int_0^{\pi/2}\cos x\,dx=2\big[\sin x\big]_0^{\pi/2}=2$.
+      - kind: check
+        text: >-
+          דוגמה ל-(א): $f(t)=t$ אי-זוגית ו-$F(x)=\frac{x^2}2$ זוגית; ל-(ב): $f=\cos$ זוגית ו-$F=\sin$ אי-זוגית. ב-(ג)
+          sympy נותן גם הוא $2$.
+      - kind: result
+        text: >-
+          (א) $F$ זוגית; (ב) $F$ אי-זוגית; (ג) $\int_{-\pi/2}^{\pi/2}\left(\sin^3x\cos^2x+\cos x\right)dx=2$.
+
+  - id: W-2.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-1, OBJ-2.1-3]
+    prompt: >-
+      שני סטודנטים מחשבים את $\int\frac{\sin x}{\cos^3x}\,dx$ בקטע $\left(-\frac\pi2,\frac\pi2\right)$. הראשון כותב את
+      האינטגרנד כ-$\tan x\cdot\frac{1}{\cos^2x}$, מציב $u=\tan x$ ומקבל $\frac{\tan^2x}{2}+C$. השני מציב $u=\cos x$ ומקבל
+      $\frac{1}{2\cos^2x}+C$. הוכיחו ששתי התשובות נכונות, והסבירו למה אין סתירה.
+    answer: >-
+      שתיהן פונקציות קדומות בקטע (בדיקה בגזירה), וההפרש ביניהן הוא הקבוע $\frac12$, כפי שטענה 2.1.2 (א) מחייבת.
+    solution:
+      - kind: computation
+        text: >-
+          הראשון: לפי מסקנה 6.2.4 (ד) באינפי 1, $(\tan x)'=\frac1{\cos^2x}$, ולכן עם $u=\tan x$ האינטגרנד הוא $u\,du$,
+          ו-$\int u\,du=\frac{u^2}2$. משפט 2.1.4 עם $I=\left(-\frac\pi2,\frac\pi2\right)$ ו-$J=\mathbb{R}$.
+      - kind: computation
+        text: >-
+          השני: $u=\cos x$, $du=-\sin x\,dx$, ובקטע $\cos x>0$ (טענה 4.2.5 (ז) באינפי 1), כלומר $J=(0,\infty)$.
+          $-\int u^{-3}du=-\frac{u^{-2}}{-2}=\frac{1}{2u^2}$ (שורת $m=-3$ בטבלה, בקרן $u>0$).
+      - kind: check
+        text: >-
+          בגזירה: $\left(\frac{\tan^2x}2\right)'=\tan x\cdot\frac1{\cos^2x}=\frac{\sin x}{\cos^3x}$, ו-
+          $\left(\frac12\cos^{-2}x\right)'=\frac12\cdot(-2)\cos^{-3}x\cdot(-\sin x)=\frac{\sin x}{\cos^3x}$.
+      - kind: computation
+        text: >-
+          ההפרש: $\frac{1}{2\cos^2x}-\frac{\sin^2x}{2\cos^2x}=\frac{1-\sin^2x}{2\cos^2x}=\frac{\cos^2x}{2\cos^2x}=\frac12$.
+      - kind: step
+        text: >-
+          אין סתירה: לפי טענה 2.1.2 (א), בקטע $\left(-\frac\pi2,\frac\pi2\right)$ כל שתי פונקציות קדומות נבדלות בקבוע,
+          והקבוע $\frac12$ נבלע ב-$+C$. "תשובות שונות" לאינטגרל לא מסוים פירושן תשובות שנבדלות בקבוע, וכך בודקים
+          אם שתיהן נכונות: גוזרים, או מחשבים את ההפרש.
+      - kind: result
+        text: >-
+          $\frac{\tan^2x}2+C$ ו-$\frac1{2\cos^2x}+C$ שתיהן נכונות בקטע $\left(-\frac\pi2,\frac\pi2\right)$; ההפרש ביניהן
+          הוא $\frac12$.
+
+  - id: W-2.1-07
+    level: mid
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      (א) הראו שההצבה $x=t^2+1$, $t>0$, מקיימת את ההנחות של משפט 2.1.6 עבור הקרן $x>1$, ובעזרתה חשבו
+      $\int\frac{dx}{x\sqrt{x-1}}$ בקרן $x>1$.
+
+      (ב) הוכיחו בגזירה שהתשובה נכונה.
+
+      (ג) חשבו את $\int_2^5\frac{dx}{x\sqrt{x-1}}$ (תשובה מדויקת).
+    answer: '(א), (ב) $2\arctan\sqrt{x-1}+C$; (ג) $2\arctan2-\frac\pi2$.'
+    solution:
+      - kind: idea
+        text: >-
+          השורש $\sqrt{x-1}$ הוא הבעיה, ולכן הופכים אותו למשתנה: $t=\sqrt{x-1}$, כלומר $x=t^2+1$. אחרי ההצבה האינטגרנד
+          רציונלי, ומופיע $\frac{1}{1+t^2}$.
+      - kind: step
+        text: >-
+          (א) $\varphi(t)=t^2+1$ ב-$I=(0,\infty)$: גזירה, $\varphi'(t)=2t\ne0$ לכל $t>0$, והיא עולה ממש עם
+          $\varphi(I)=(1,\infty)=J$ (לכל $x>1$ יש $t=\sqrt{x-1}>0$). ההפוכה $\varphi^{-1}(x)=\sqrt{x-1}$.
+      - kind: computation
+        text: >-
+          במשתנה $t$, עם $\sqrt{t^2}=t$ כי $t>0$: $f(\varphi(t))\varphi'(t)=\frac{2t}{(t^2+1)\,t}=\frac{2}{1+t^2}$, ו-$H(t)=2\arctan t$
+          (טענות 2.1.3 ו-2.1.3א). לפי משפט 2.1.6: $\int\frac{dx}{x\sqrt{x-1}}=2\arctan\sqrt{x-1}+C$ בקרן $x>1$.
+      - kind: check
+        text: >-
+          (ב) לפי כלל השרשרת: $\left(2\arctan\sqrt{x-1}\right)'=\frac{2}{1+(x-1)}\cdot\frac{1}{2\sqrt{x-1}}=\frac{1}{x\sqrt{x-1}}$.
+      - kind: computation
+        text: >-
+          (ג) הפונקציה רציפה ב-$[2,5]$, ולפי ניוטון-לייבניץ (משפט 1.5.5):
+          $2\arctan\sqrt4-2\arctan\sqrt1=2\arctan2-\frac\pi2\approx0.6435$.
+      - kind: check
+        text: >-
+          האינטגרנד יורד ב-$[2,5]$, מ-$\frac12$ ל-$\frac1{10}$, ולכן לפי משפט 1.4.7 האינטגרל בין $3\cdot\frac1{10}=0.3$
+          ל-$3\cdot\frac12=1.5$. $0.6435$ אכן שם.
+      - kind: result
+        text: '$\int\frac{dx}{x\sqrt{x-1}}=2\arctan\sqrt{x-1}+C$ בקרן $x>1$, ו-$\int_2^5\frac{dx}{x\sqrt{x-1}}=2\arctan2-\frac\pi2$.'
+
+  - id: W-2.1-08
+    level: exam
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      (א) הוכיחו שלכל $a>0$: $\int_{1/a}^{a}\frac{\ln x}{1+x^2}\,dx=0$.
+
+      (ב) הוכיחו ש-$\int_{1/2}^{2}\frac{\arctan x}{x}\,dx=\frac\pi2\ln2$.
+    answer: >-
+      (א) ההצבה $x=\frac1t$ מחזירה את האינטגרל עם סימן הפוך. (ב) אותה הצבה ו-$\arctan\frac1t=\frac\pi2-\arctan t$ ל-$t>0$
+      נותנות, עבור האינטגרל $K$ של (ב), את $K=\pi\ln2-K$.
+    solution:
+      - kind: idea
+        text: >-
+          $x\mapsto\frac1x$ מעבירה את הקטע $\left[\frac1a,a\right]$ לעצמו, הופכת את הכיוון, ו-$\ln\frac1x=-\ln x$. אחרי ההצבה
+          חוזר אותו אינטגרל, עם סימן, ומקבלים משוואה.
+      - kind: step
+        text: >-
+          (א) אם $a=1$ הקטע מנוון והאינטגרל $0$. החלפת $a$ ב-$\frac1a$ רק הופכת את סדר הגבולות, כלומר את סימן האינטגרל
+          (הגדרה 1.4.4), ולכן מספיק להוכיח ל-$a>1$. נסמן $f(x)=\frac{\ln x}{1+x^2}$, רציפה ב-$J=(0,\infty)$, ו-$I$ את
+          האינטגרל.
+      - kind: theorem
+        text: >-
+          $\varphi(t)=\frac1t$ על $\left[\frac1a,a\right]$: גזירה, $\varphi'(t)=-\frac1{t^2}$ רציפה שם, וערכיה ב-$J$.
+          $\varphi\left(\frac1a\right)=a$, $\varphi(a)=\frac1a$. לפי משפט 2.1.5:
+          $\int_{1/a}^{a}f\left(\frac1t\right)\left(-\frac1{t^2}\right)dt=\int_a^{1/a}f(x)\,dx=-I$.
+      - kind: computation
+        text: >-
+          $f\left(\frac1t\right)\cdot\left(-\frac1{t^2}\right)=\frac{-\ln t}{1+t^{-2}}\cdot\left(-\frac1{t^2}\right)=\frac{\ln t}{t^2+1}=f(t)$.
+          לכן האגף השמאלי הוא $I$, ו-$I=-I$, כלומר $I=0$.
+      - kind: step
+        text: >-
+          (ב) נסמן $g(x)=\frac{\arctan x}{x}$, רציפה ב-$(0,\infty)$, ו-$K=\int_{1/2}^2g$. אותה הצבה $\varphi(t)=\frac1t$ על
+          $\left[\frac12,2\right]$ נותנת $\int_{1/2}^{2}g\left(\frac1t\right)\left(-\frac1{t^2}\right)dt=\int_2^{1/2}g=-K$, ו-
+          $g\left(\frac1t\right)\left(-\frac1{t^2}\right)=t\arctan\frac1t\cdot\left(-\frac1{t^2}\right)=-\frac{\arctan(1/t)}{t}$.
+          לכן $K=\int_{1/2}^2\frac{\arctan(1/t)}{t}\,dt$.
+      - kind: theorem
+        text: >-
+          ל-$t>0$: $\arctan\frac1t=\frac\pi2-\arctan t$. הנגזרת של $\arctan t+\arctan\frac1t$ בקרן $t>0$ היא
+          $\frac{1}{1+t^2}-\frac{1}{1+t^2}=0$, ולפי טענה 2.1.2 (א) הסכום קבוע בקרן; ב-$t=1$ הוא $\frac\pi4+\frac\pi4=\frac\pi2$.
+      - kind: computation
+        text: >-
+          לכן, לפי משפט 1.4.1, $K=\frac\pi2\int_{1/2}^2\frac{dt}t-\int_{1/2}^2\frac{\arctan t}{t}\,dt=\frac\pi2\left(\ln2-\ln\frac12\right)-K=\pi\ln2-K$.
+          מכאן $2K=\pi\ln2$, ו-$K=\frac\pi2\ln2$.
+      - kind: check
+        text: >-
+          מספרית, $\frac\pi2\ln2\approx1.0888$, וחישוב נומרי של האינטגרל נותן אותו מספר. ב-(א), ל-$a=2$ האינטגרנד שלילי
+          על $\left[\frac12,1\right)$ וחיובי על $(1,2]$, והשטחים מתקזזים, כמו שההוכחה מראה. לאף אחד מהאינטגרנדים אין
+          פונקציה קדומה אלמנטרית שנוכל למצוא בכלים של השיעור, וההצבה עקפה את הצורך בה.
+      - kind: result
+        text: '(א) $\int_{1/a}^{a}\frac{\ln x}{1+x^2}dx=0$ לכל $a>0$; (ב) $\int_{1/2}^{2}\frac{\arctan x}{x}dx=\frac\pi2\ln2$.'
+
+  - id: W-2.1-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      תהי $f$ רציפה בכל הישר, ויהיו $F,G$ גזירות בתחום $x\ne0$ עם $F'(x)=G'(x)=f(x)$ לכל $x\ne0$.
+
+      (א) הוכיחו שיש קבועים $C_1,C_2$ כך ש-$F-G=C_1$ בקרן $x>0$ ו-$F-G=C_2$ בקרן $x<0$.
+
+      (ב) נניח בנוסף ש-$F$ ו-$G$ מוגדרות ורציפות גם ב-$0$, ו-$F(0)=G(0)$. הוכיחו ש-$F=G$ בכל הישר.
+
+      (ג) הפריכו את (ב) בלי ההנחה ש-$F$ ו-$G$ רציפות ב-$0$.
+
+      (ד) הוכיחו שבתנאים של (ב), $F$ גזירה גם ב-$0$, ולכן היא פונקציה קדומה של $f$ בכל הישר.
+    answer: >-
+      (א) טענה 2.1.2 בכל קרן. (ב) הרציפות ב-$0$ מחייבת $C_1=C_2=0$. (ג) $f\equiv1$, $F(x)=x$, ו-$G(x)=x+1$ ל-$x>0$,
+      $G(x)=x$ ל-$x\le0$. (ד) משפט גבול הנגזרת.
+    solution:
+      - kind: theorem
+        text: >-
+          (א) הקרן $(0,\infty)$ היא קטע, ו-$F$, $G$ פונקציות קדומות של $f$ בה. לפי טענה 2.1.2 (א) יש $C_1$ עם $F=G+C_1$
+          שם. אותו נימוק בקרן $(-\infty,0)$ נותן $C_2$.
+      - kind: step
+        text: >-
+          (ב) $F-G$ רציפה ב-$0$ (הפרש של רציפות), ולכן $\lim_{x\to0^+}(F-G)(x)=(F-G)(0)=0$. אבל בקרן $x>0$ הפונקציה
+          $F-G$ קבועה ושווה $C_1$, ולכן הגבול מימין הוא $C_1$. מכאן $C_1=0$; אותו נימוק משמאל נותן $C_2=0$. יחד עם
+          $F(0)=G(0)$: $F=G$ בכל הישר.
+      - kind: step
+        text: >-
+          (ג) $f\equiv1$, $F(x)=x$ בכל הישר, ו-$G(x)=x+1$ ל-$x>0$, $G(x)=x$ ל-$x\le0$. שתיהן גזירות ב-$x\ne0$ עם נגזרת
+          $1$ (מקומיות הנגזרת, טענה 6.2.5 (א) באינפי 1), ו-$F(0)=G(0)=0$. אבל $F(1)=1\ne2=G(1)$. כאן $G$ אינה רציפה
+          ב-$0$: $\lim_{x\to0^+}G(x)=1\ne0=G(0)$.
+      - kind: theorem
+        text: >-
+          (ד) $F$ רציפה ב-$0$ וגזירה בסביבה מנוקבת שלו, ו-$\lim_{x\to0}F'(x)=\lim_{x\to0}f(x)=f(0)$, כי $f$ רציפה. לפי
+          משפט 6.6.6 (א) באינפי 1 (גבול הנגזרת), $F$ גזירה ב-$0$ ו-$F'(0)=f(0)$. לכן $F'=f$ בכל הישר.
+      - kind: check
+        text: >-
+          (ב) אומר שבקטע $\mathbb{R}$ יש רק קבוע אחד, גם אם את הגזירות ב-$0$ לא הנחנו: הרציפות "מדביקה" את שני הקבועים.
+          ב-(ג) הקפיצה של $G$ היא שמאפשרת שני קבועים, כמו ב-$\ln|x|$, שאינה מוגדרת ב-$0$ בכלל.
+      - kind: result
+        text: >-
+          (א) קבוע לכל קרן; (ב) עם רציפות ב-$0$ ו-$F(0)=G(0)$, $F=G$; (ג) בלי רציפות זה נכשל; (ד) $F$ פונקציה קדומה של
+          $f$ בכל הישר.
+
+  - id: W-2.1-10
+    level: exam
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      (א) חשבו את $\int_0^1x^3\sqrt{1+x^2}\,dx$ (תשובה מדויקת).
+
+      (ב) הוכיחו שלכל $n\ge0$ שלם יש מספרים רציונליים $p,q$ כך ש-$\int_0^1x^{2n+1}\sqrt{1+x^2}\,dx=p+q\sqrt2$.
+    answer: '(א) $\frac{2+2\sqrt2}{15}$; (ב) ההצבה $u=1+x^2$ ופיתוח הבינום.'
+    solution:
+      - kind: idea
+        text: >-
+          $u=1+x^2$: הגורם $x\,dx$ הוא $\frac{du}2$, וכל שאר החזקות של $x$ זוגיות, כלומר חזקות של $x^2=u-1$. נשאר
+          אינטגרל של צירוף של חזקות $u^{k+1/2}$ על $[1,2]$, ושם $u^{1/2}$ ב-$u=2$ נותן את $\sqrt2$.
+      - kind: theorem
+        text: >-
+          $\varphi(x)=1+x^2$ על $[0,1]$, $\varphi'(x)=2x$ רציפה, $\varphi(0)=1$, $\varphi(1)=2$. לכל $n\ge0$:
+          $x^{2n+1}\sqrt{1+x^2}=f_n(\varphi(x))\,\varphi'(x)$ עם $f_n(u)=\frac12(u-1)^n\sqrt u$, רציפה ב-$J=[1,2]$. לפי משפט
+          2.1.5: $\int_0^1x^{2n+1}\sqrt{1+x^2}\,dx=\frac12\int_1^2(u-1)^n\sqrt u\,du$.
+      - kind: computation
+        text: >-
+          (א) $n=1$: $\frac12\int_1^2\left(u^{3/2}-u^{1/2}\right)du=\frac12\left[\frac25u^{5/2}-\frac23u^{3/2}\right]_1^2$. ב-$u=2$:
+          $\frac25\cdot4\sqrt2-\frac23\cdot2\sqrt2=\frac{24\sqrt2-20\sqrt2}{15}=\frac{4\sqrt2}{15}$. ב-$u=1$: $\frac25-\frac23=-\frac4{15}$.
+          לכן האינטגרל $\frac12\left(\frac{4\sqrt2}{15}+\frac4{15}\right)=\frac{2+2\sqrt2}{15}$.
+      - kind: step
+        text: >-
+          (ב) לפי הבינום, $(u-1)^n=\sum_{k=0}^{n}\binom nk(-1)^{n-k}u^k$, עם מקדמים שלמים $c_k=\binom nk(-1)^{n-k}$. לפי
+          משפט 1.4.1: $\frac12\int_1^2(u-1)^n\sqrt u\,du=\frac12\sum_{k=0}^nc_k\int_1^2u^{k+1/2}\,du$.
+      - kind: computation
+        text: >-
+          לכל $k$, לפי טענה 2.1.3 וניוטון-לייבניץ:
+          $\int_1^2u^{k+1/2}du=\frac{2^{k+3/2}-1}{k+3/2}=\frac{2\cdot2^{k+1}}{2k+3}\sqrt2-\frac{2}{2k+3}$, כי
+          $2^{k+3/2}=2^{k+1}\sqrt2$. זה $r_k+s_k\sqrt2$ עם $r_k,s_k$ רציונליים.
+      - kind: step
+        text: >-
+          סכום סופי של מספרים מהצורה $r+s\sqrt2$ ($r,s$ רציונליים) כפול רציונליים הוא שוב מהצורה הזו. לכן האינטגרל
+          הוא $p+q\sqrt2$ עם $p=\frac12\sum c_kr_k$ ו-$q=\frac12\sum c_ks_k$ רציונליים.
+      - kind: check
+        text: >-
+          ל-$n=1$ הנוסחה נותנת $p=q=\frac2{15}$, כמו ב-(א). ל-$n=0$: $\frac12\cdot\frac{2^{3/2}-1}{3/2}=\frac{2\sqrt2-1}{3}$;
+          ול-$n=2$ sympy נותן $-\frac8{105}+\frac{22\sqrt2}{105}$. מספרית (א) הוא $0.3219$, בין $0$ ל-$\sqrt2\int_0^1x^3dx\approx0.354$.
+      - kind: result
+        text: '(א) $\frac{2+2\sqrt2}{15}$; (ב) לכל $n$ האינטגרל הוא $p+q\sqrt2$ עם $p,q$ רציונליים.'
+
+challenge:
+  - id: W-2.1-c1
+    stars: 2
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      חשבו את
+
+      $$\int_2^4\frac{\sqrt{\ln(9-x)}}{\sqrt{\ln(9-x)}+\sqrt{\ln(x+3)}}\,dx .$$
+    answer: '$1$.'
+    solution:
+      - kind: given
+        text: >-
+          ב-$[2,4]$: $9-x\in[5,7]$ ו-$x+3\in[5,7]$, ולכן שני הלוגריתמים לפחות $\ln5>0$. האינטגרנד $f$ רציף (הרכבות של
+          רציפות, ומכנה חיובי), ולכן אינטגרבילי.
+      - kind: idea
+        text: >-
+          לפונקציה הזו אין פונקציה קדומה שאפשר לחשב. אבל השיקוף $x\mapsto6-x$ של $[2,4]$ מחליף בין $9-x$ ל-$x+3$, ולכן
+          מחליף בין המונה לביטוי השני במכנה. סכום האינטגרנד והשיקוף שלו הוא $1$.
+      - kind: computation
+        text: >-
+          $9-(6-x)=x+3$ ו-$(6-x)+3=9-x$. לכן $f(6-x)=\frac{\sqrt{\ln(x+3)}}{\sqrt{\ln(x+3)}+\sqrt{\ln(9-x)}}$, ו-$f(x)+f(6-x)=1$
+          לכל $x\in[2,4]$.
+      - kind: theorem
+        text: >-
+          לפי טענה 2.1.8 עם $a+b=6$: $I=\int_2^4f(x)\,dx=\int_2^4f(6-x)\,dx$. לפי משפט 1.4.1:
+          $2I=\int_2^4\big(f(x)+f(6-x)\big)dx=\int_2^41\,dx=2$.
+      - kind: check
+        text: >-
+          חישוב נומרי של האינטגרל נותן $1.0000000$. וסימטריה: באמצע הקטע, $x=3$, שני הלוגריתמים שווים ו-$f(3)=\frac12$,
+          כצפוי מפונקציה ש"ממוצעה" $\frac12$.
+      - kind: result
+        text: '$I=1$.'
+    source:
+      name: The 48th William Lowell Putnam Mathematical Competition (John Scholes archive)
+      year: 1987
+      problem: B1
+      url: https://prase.cz/kalva/putnam/putn87.html
+      verified: 2026-11-28
+      adapted: false
+
+  - id: W-2.1-c2
+    stars: 2
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      חשבו את $\int_0^1\frac{\ln(1+x)}{1+x^2}\,dx$.
+
+      (רמז: התחילו בהצבה $x=\tan\theta$.)
+    answer: '$\frac{\pi}{8}\ln2$.'
+    solution:
+      - kind: idea
+        text: >-
+          המכנה $1+x^2$ מזמין את $x=\tan\theta$, כי $1+\tan^2\theta=\frac1{\cos^2\theta}$ מבטל את $\frac{dx}{d\theta}$. מתקבל
+          $\int_0^{\pi/4}\ln(1+\tan\theta)\,d\theta$, ועליו שיקוף הקטע $\theta\mapsto\frac\pi4-\theta$ הופך את $1+\tan\theta$
+          ל-$\frac{2}{1+\tan\theta}$.
+      - kind: theorem
+        text: >-
+          $f(x)=\frac{\ln(1+x)}{1+x^2}$ רציפה ב-$J=[0,1]$. $\varphi(\theta)=\tan\theta$ על $\left[0,\frac\pi4\right]$: גזירה עם
+          $\varphi'=\frac1{\cos^2\theta}$ רציפה, $\varphi(0)=0$, $\varphi\left(\frac\pi4\right)=1$, וערכיה ב-$[0,1]$. לפי משפט
+          2.1.5 מימין לשמאל: $I=\int_0^1f=\int_0^{\pi/4}f(\tan\theta)\frac{d\theta}{\cos^2\theta}$.
+      - kind: computation
+        text: >-
+          $1+\tan^2\theta=\frac{\cos^2\theta+\sin^2\theta}{\cos^2\theta}=\frac1{\cos^2\theta}$, ולכן
+          $f(\tan\theta)\frac1{\cos^2\theta}=\ln(1+\tan\theta)$, ו-$I=\int_0^{\pi/4}\ln(1+\tan\theta)\,d\theta$.
+      - kind: computation
+        text: >-
+          לפי נוסחאות החיבור, ו-$\sin\frac\pi4=\cos\frac\pi4$:
+          $\tan\left(\frac\pi4-\theta\right)=\frac{\cos\theta-\sin\theta}{\cos\theta+\sin\theta}=\frac{1-\tan\theta}{1+\tan\theta}$
+          ל-$\theta\in\left[0,\frac\pi4\right]$, ולכן $1+\tan\left(\frac\pi4-\theta\right)=\frac{2}{1+\tan\theta}$.
+      - kind: theorem
+        text: >-
+          לפי טענה 2.1.8 עם $a=0$, $b=\frac\pi4$, ומשפט 1.4.1:
+          $I=\int_0^{\pi/4}\ln\frac{2}{1+\tan\theta}\,d\theta=\frac\pi4\ln2-\int_0^{\pi/4}\ln(1+\tan\theta)\,d\theta=\frac\pi4\ln2-I$.
+      - kind: step
+        text: 'מכאן $2I=\frac\pi4\ln2$, כלומר $I=\frac\pi8\ln2$.'
+      - kind: check
+        text: >-
+          מספרית $\frac\pi8\ln2\approx0.27220$, וחישוב נומרי של האינטגרל נותן $0.27220$. גודל: האינטגרנד בין $0$
+          ל-$\ln2\approx0.69$, ולכן האינטגרל בין $0$ ל-$0.69$.
+      - kind: result
+        text: '$\int_0^1\frac{\ln(1+x)}{1+x^2}\,dx=\frac{\pi}{8}\ln2$.'
+    source:
+      name: The 66th William Lowell Putnam Mathematical Competition (Kiran Kedlaya's Putnam archive)
+      year: 2005
+      problem: A5
+      url: https://kskedlaya.org/putnam-archive/2005.pdf
+      verified: 2026-11-28
+      adapted: true

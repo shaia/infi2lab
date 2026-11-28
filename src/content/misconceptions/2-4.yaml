@@ -6,7 +6,7 @@
   truth: >-
     $x=2\arctan t$, ולכן $dx=\frac{2\,dt}{1+t^2}$. יחד עם $\sin x=\frac{2t}{1+t^2}$ ו-$\cos x=\frac{1-t^2}{1+t^2}$
     אלה שלוש הנוסחאות של ההצבה.
-  remedy: { lesson: '2.4', label: 'הצבת טנגנס חצי הזווית' }
+  remedy: { lesson: '2.4', anchor: 'half-angle', label: 'טענה 2.4.3: הצבת טנגנס חצי הזווית' }
 
 - id: MC-c2-weierstrass-across-pi
   title: מציבים טנגנס של חצי הזווית באינטגרל מסוים על קטע שמכיל את פאי
@@ -15,7 +15,7 @@
   truth: >-
     $t=\tan\frac x2$ אינה מוגדרת ב-$x=\pi$, וכלל ההצבה לאינטגרל מסוים דורש פונקציה גזירה ברציפות בכל הקטע.
     מפצלים את הקטע, מחשבים עד $a<\pi$ ומשתמשים ברציפות הפונקציה הצוברת: התשובה $\frac{2\pi}{\sqrt3}$.
-  remedy: { lesson: '2.4', label: 'מתי מותר להציב באינטגרל מסוים' }
+  remedy: { lesson: '2.4', anchor: 'across-pi', label: 'טענה 2.4.5: מעבר דרך פאי' }
 
 - id: MC-c2-trig-sub-mismatch
   title: מתאימים לשורש של ביטוי ריבועי את ההצבה הלא נכונה
@@ -25,7 +25,7 @@
     ההצבה נבחרת לפי הזהות שהופכת את מה שתחת השורש לריבוע: $\sqrt{1-x^2}$ עם $x=\sin\theta$
     ($1-\sin^2=\cos^2$); $\sqrt{1+x^2}$ עם $x=\tan\theta$ או $x=\sinh t$ ($1+\sinh^2=\cosh^2$); $\sqrt{x^2-1}$
     עם $x=\cosh t$.
-  remedy: { lesson: '2.4', label: 'שורש של ביטוי ריבועי' }
+  remedy: { lesson: '2.4', anchor: 'three-substitutions', label: 'טענה 2.4.8: שלוש ההצבות לשורש של ביטוי ריבועי' }
 
 - id: MC-c2-sqrt-square-sign
   title: מוציאים שורש מריבוע בלי ערך מוחלט
@@ -34,4 +34,4 @@
   truth: >-
     $\sqrt{\cos^2\theta}=|\cos\theta|$. השוויון $\sqrt{1-x^2}=\cos\theta$ נכון רק כש-$\cos\theta\ge0$, ולכן בוחרים
     $\theta\in\left[-\frac\pi2,\frac\pi2\right]$; בקטע אחר צריך את הסימן הנכון.
-  remedy: { lesson: '2.4', label: 'הצבה טריגונומטרית: הטווח של הזווית' }
+  remedy: { lesson: '2.4', anchor: 'sqrt-sign', label: 'הסימן של מה שיוצא מהשורש' }

@@ -1,0 +1,28 @@
+# Videos of lesson 2.2 (integration by parts, reduction formulas, Taylor with integral remainder). Each id verified by
+# YouTube oEmbed on 2026-11-28 (HTTP 200, title and channel as below); lengths from the watch page's lengthSeconds,
+# lecturers from the description. Found through a YouTube search in this session.
+- id: v-2-2-technion
+  youtubeId: xKPP9coaUCc
+  title: אינטגרציה בחלקים - משפט
+  channel: הטכניון מלמדים - TECHNION TEACHES
+  lang: he
+  captions: []
+  start: 0
+  minutes: 5
+  why: >-
+    לפי הכותרת והתיאור: סרטון מקורס ההכנה במתמטיקה של הטכניון, בפרק האינטגרלים, על משפט האינטגרציה בחלקים
+    (מרצה: ד״ר אביב צנזור). השוו את הניסוח להנחות של משפט 2.2.1, ובדקו אם מופיעה גם הגרסה של האינטגרל המסוים.
+  verified: 2026-11-28
+- id: v-2-2-mit-reduction
+  youtubeId: hV5af_07ToE
+  title: Integrating sin^n(x) Using Reduction | MIT 18.01SC Single Variable Calculus, Fall 2010
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 17
+  why: >-
+    לפי הכותרת והתיאור: תרגול מהקורס 18.01SC של MIT (מתרגלת: Christine Breiner) על חישוב האינטגרל של חזקות של
+    סינוס בעזרת נוסחת נסיגה. השוו את הדרך שלה להוכחה של טענה 2.2.3: איזה פירוק של $\sin^nx$ היא בוחרת, והאם
+    גם אצלה האינטגרל המקורי חוזר באגף ימין.
+  verified: 2026-11-28

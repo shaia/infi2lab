@@ -6,7 +6,7 @@
   truth: >-
     $\int uv'=uv-\int u'v$: האיבר $-\int u'v$ הוא חלק מהנוסחה, והוא מה שנשאר לחשב. $\int xe^x\,dx=xe^x-\int e^x\,dx=(x-1)e^x+C$.
     גזירה של התשובה תופסת את ההשמטה מיד.
-  remedy: { lesson: '2.2', label: 'נוסחת האינטגרציה בחלקים' }
+  remedy: { lesson: '2.2', anchor: parts-examples, label: 'נוסחת האינטגרציה בחלקים' }
 
 - id: MC-c2-parts-sign
   title: טועים בסימן שבנוסחת האינטגרציה בחלקים
@@ -15,7 +15,7 @@
   truth: >-
     הנוסחה באה מכלל המכפלה $(uv)'=u'v+uv'$: $\int uv'=uv-\int u'v$. באינטגרציה שנייה המינוס החיצוני מכפיל את
     כל הסוגריים.
-  remedy: { lesson: '2.2', label: 'ההוכחה מכלל המכפלה' }
+  remedy: { lesson: '2.2', anchor: parts-theorem, label: 'ההוכחה מכלל המכפלה' }
 
 - id: MC-c2-parts-choice-indifferent
   title: חושבים שהבחירה של u ושל v' באינטגרציה בחלקים לא משנה
@@ -24,7 +24,7 @@
   truth: >-
     כל בחירה נותנת שוויון נכון, אבל רק חלקן מקדמות: בוחרים $u$ שנעשה פשוט יותר בגזירה ($x^n$, $\ln x$,
     $\arctan x$) ו-$v'$ שיודעים לבצע לו אינטגרציה. הבחירה ההפוכה מעלה את החזקה.
-  remedy: { lesson: '2.2', label: 'איך בוחרים את u' }
+  remedy: { lesson: '2.2', anchor: choose-u, label: 'איך בוחרים את u' }
 
 - id: MC-c2-power-rule-on-composite
   title: מפעילים את כלל החזקה על חזקה של פונקציה בלי הנגזרת הפנימית
@@ -33,7 +33,7 @@
   truth: >-
     $\int g(x)^n\,g'(x)\,dx=\frac{g(x)^{n+1}}{n+1}+C$: הנגזרת הפנימית $g'$ חייבת להופיע כגורם. ל-$\sin^nx$
     בלי $\cos x$ צריך נוסחת נסיגה או זהויות טריגונומטריות.
-  remedy: { lesson: '2.2', label: 'נוסחת הנסיגה לחזקות של סינוס' }
+  remedy: { lesson: '2.2', anchor: reduction, label: 'נוסחת הנסיגה לחזקות של סינוס' }
 
 - id: MC-c2-reduction-factor-flipped
   title: הופכים את המקדם בנוסחת הנסיגה של חזקות סינוס
@@ -42,7 +42,7 @@
   truth: >-
     $W_n=\frac{n-1}{n}W_{n-2}$. בדיקת שפיות: $0\le\sin x\le1$, ולכן $W_n\le W_{n-2}$, והמקדם חייב להיות קטן
     מ-$1$.
-  remedy: { lesson: '2.2', label: 'גזירת נוסחת הנסיגה' }
+  remedy: { lesson: '2.2', anchor: reduction, label: 'גזירת נוסחת הנסיגה' }
 
 - id: MC-c2-reduction-chain
   title: מסיימים את שרשרת הנסיגה בנקודת התחלה הלא נכונה, או חושבים שהיא מקשרת מקומות סמוכים
@@ -51,7 +51,7 @@
   truth: >-
     הנוסחה יורדת שני מקומות בכל צעד ושומרת על הזוגיות: חזקה זוגית מגיעה ל-$W_0=\frac\pi2$, ואי-זוגית
     ל-$W_1=1$. היא אינה משווה בין $W_n$ ל-$W_{n-1}$; את זה נותנת ההשוואה $\sin^nx\le\sin^{n-1}x$.
-  remedy: { lesson: '2.2', label: 'חישוב בנוסחת הנסיגה' }
+  remedy: { lesson: '2.2', anchor: wallis-integrals, label: 'חישוב בנוסחת הנסיגה' }
 
 - id: MC-c2-integral-remainder-form
   title: טועים בצורה של השארית האינטגרלית בנוסחת טיילור
@@ -60,4 +60,4 @@
   truth: >-
     $f(x)-T_n(x)=\frac{1}{n!}\int_a^xf^{(n+1)}(t)\,(x-t)^n\,dt$. בדיקה ב-$n=0$: זו ניוטון-לייבניץ,
     $f(x)-f(a)=\int_a^xf'(t)\,dt$.
-  remedy: { lesson: '2.2', label: 'טיילור עם שארית אינטגרלית' }
+  remedy: { lesson: '2.2', anchor: taylor-integral, label: 'טיילור עם שארית אינטגרלית' }

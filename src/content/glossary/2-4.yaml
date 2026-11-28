@@ -6,7 +6,8 @@
   definition: >-
     בקטע $(-\pi,\pi)$ ההצבה $t=\tan\frac x2$ נותנת $\sin x=\frac{2t}{1+t^2}$, $\cos x=\frac{1-t^2}{1+t^2}$ ו-$dx=\frac{2\,dt}{1+t^2}$,
     והופכת כל אינטגרל של פונקציה רציונלית ב-$\sin x$ וב-$\cos x$ לאינטגרל של פונקציה רציונלית ב-$t$. היא אינה
-    מוגדרת ב-$x=\pi$.
+    מוגדרת ב-$x=\pi$, ולכן באינטגרל מסוים על קטע שמכיל כפולה אי-זוגית של $\pi$ מפצלים את הקטע ומדביקים (טענה 2.4.5).
+    בקורסים רבים בארץ היא נקראת גם "ההצבה האוניברסלית".
   reject: []
   lesson: '2.4'
 - id: hyperbolic-functions
@@ -14,9 +15,21 @@
   en: hyperbolic functions (sinh, cosh)
   symbol: '\sinh x=\frac{e^x-e^{-x}}{2},\ \cosh x=\frac{e^x+e^{-x}}{2}'
   definition: >-
-    הסינוס ההיפרבולי $\sinh x=\frac{e^x-e^{-x}}{2}$ והקוסינוס ההיפרבולי $\cosh x=\frac{e^x+e^{-x}}{2}$. מתקיים
-    $\cosh^2x-\sinh^2x=1$, $(\sinh x)'=\cosh x$, $(\cosh x)'=\sinh x$, $\cosh^2x=\frac{1+\cosh2x}{2}$ ו-$\sinh2x=2\sinh x\cosh x$.
-    $\cosh x\ge1$, ו-$\sinh$ עולה ממש ועל $\mathbb{R}$, עם ההפכית $\sinh^{-1}x=\ln\left(x+\sqrt{x^2+1}\right)$. לכן
-    $x=\sinh t$ מתאימה ל-$\sqrt{x^2+1}$, ו-$x=\cosh t$ (עם $t\ge0$) ל-$\sqrt{x^2-1}$ כש-$x\ge1$.
+    הסינוס ההיפרבולי $\sinh x=\frac{e^x-e^{-x}}{2}$ והקוסינוס ההיפרבולי $\cosh x=\frac{e^x+e^{-x}}{2}$ (הגדרה 2.4.6). מתקיים
+    $\cosh^2x-\sinh^2x=1$, $(\sinh x)'=\cosh x$, $(\cosh x)'=\sinh x$, $\sinh2x=2\sinh x\cosh x$ ו-$\cosh^2x=\frac{1+\cosh2x}{2}$.
+    $\cosh x\ge1$; $\sinh$ עולה ממש ועל $\mathbb{R}$, עם ההפוכה $\operatorname{arsinh}y=\ln\left(y+\sqrt{y^2+1}\right)$; והצמצום
+    של $\cosh$ ל-$[0,\infty)$ עולה ממש ועל $[1,\infty)$, עם ההפוכה $\operatorname{arcosh}y=\ln\left(y+\sqrt{y^2-1}\right)$. לכן
+    $x=\sinh t$ מתאימה ל-$\sqrt{x^2+1}$, ו-$x=\cosh t$ עם $t>0$ ל-$\sqrt{x^2-1}$ כש-$x>1$ (טענות 2.4.7 ו-2.4.8).
+  reject: []
+  lesson: '2.4'
+- id: trig-substitution
+  term: הצבה טריגונומטרית
+  en: trigonometric substitution
+  symbol: 'x=a\sin\theta'
+  definition: >-
+    הצבה הפוכה (משפט 2.1.6) שבה $x$ הוא פונקציה טריגונומטרית או היפרבולית של משתנה חדש, כך שהביטוי שתחת השורש הופך
+    לריבוע: $x=a\sin\theta$ עם $\theta\in\left(-\frac\pi2,\frac\pi2\right)$ ל-$\sqrt{a^2-x^2}$; $x=a\sinh t$ (או $x=a\tan\theta$)
+    ל-$\sqrt{x^2+a^2}$; $x=a\cosh t$ עם $t>0$ ל-$\sqrt{x^2-a^2}$ כש-$x>a$. הקטע של המשתנה החדש נבחר כך שההצבה הפיכה
+    ושהסימן של מה שיוצא מהשורש ידוע, כי $\sqrt{c^2}=|c|$.
   reject: []
   lesson: '2.4'

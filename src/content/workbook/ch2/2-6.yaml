@@ -1,0 +1,470 @@
+# Workbook of lesson 2.6 — Wallis and Stirling (enrichment).
+# Objectives (src/course.ts):
+#   OBJ-2.6-1  prove Wallis' product formula from the reduction formula for powers of sine
+#   OBJ-2.6-2  state Stirling's formula and use it to compute limits with factorials
+#   OBJ-2.6-3  compare a sum with an integral to estimate the logarithm of n factorial
+# Every number below was recomputed with sympy on 2026-11-28 (W_n, P_n, the limits and their probes at n = 10…1000,
+# the Taylor bound of the lesson, the two challenge problems). W_n = ∫₀^{π/2} sinⁿ x dx as in lesson 2.2.
+lesson: '2.6'
+practice:
+  - id: W-2.6-01
+    level: basic
+    objectives: [OBJ-2.6-1]
+    prompt: >-
+      (א) חשבו את $W_6$ ואת $W_7$ בעזרת נוסחת הנסיגה (מסקנה 2.2.4 (א)), ובדקו את טענה 2.6.1 עבור $n=7$.
+
+      (ב) חשבו את $P_3=\prod_{k=1}^{3}\frac{(2k)^2}{(2k-1)(2k+1)}$ ובדקו ש-$P_3=\frac\pi2\cdot\frac{W_7}{W_6}$.
+
+      תשובות מדויקות.
+    answer: '(א) $W_6=\frac{5\pi}{32}$, $W_7=\frac{16}{35}$, ו-$7W_7W_6=\frac\pi2$. (ב) $P_3=\frac{256}{175}$.'
+    solution:
+      - kind: theorem
+        text: >-
+          לפי מסקנה 2.2.4 (א): $W_0=\frac\pi2$, $W_1=1$, ו-$W_n=\frac{n-1}{n}W_{n-2}$ לכל $n\ge2$. מחזקה זוגית יורדים
+          עד $W_0$, ומחזקה אי-זוגית עד $W_1$.
+      - kind: computation
+        text: >-
+          (א) $W_6=\frac56\cdot\frac34\cdot\frac12\cdot\frac\pi2=\frac{15}{48}\cdot\frac\pi2=\frac{5\pi}{32}$, ו-$W_7=\frac67\cdot\frac45\cdot\frac23\cdot1=\frac{48}{105}=\frac{16}{35}$.
+      - kind: check
+        text: '$7\,W_7\,W_6=7\cdot\frac{16}{35}\cdot\frac{5\pi}{32}=\frac{560\pi}{1120}=\frac\pi2$, כמו שטענה 2.6.1 אומרת.'
+      - kind: computation
+        text: >-
+          (ב) $P_3=\frac{4}{3}\cdot\frac{16}{15}\cdot\frac{36}{35}=\frac{2304}{1575}=\frac{256}{175}$. ומהצד השני
+          $\frac\pi2\cdot\frac{W_7}{W_6}=\frac\pi2\cdot\frac{16}{35}\cdot\frac{32}{5\pi}=\frac{512}{350}=\frac{256}{175}$.
+      - kind: result
+        text: >-
+          $W_6=\frac{5\pi}{32}$, $W_7=\frac{16}{35}$, $7W_7W_6=\frac\pi2$, ו-$P_3=\frac{256}{175}\approx1.463$, בדיוק
+          $\frac\pi2\cdot\frac{W_7}{W_6}$, כמו בשלב 2 של משפט 2.6.3.
+
+  - id: W-2.6-02
+    level: basic
+    objectives: [OBJ-2.6-3]
+    prompt: >-
+      הוכיחו, בלי לחשב את $e^4$ במספרים, ש-$24\le\frac{5^5}{e^4}\le120$.
+    answer: 'זו טענה 2.6.5 עם $n=5$, אחרי העלאה בחזקת $e$.'
+    solution:
+      - kind: idea
+        text: >-
+          $\frac{5^5}{e^4}=e^{5\ln5-4}$, ו-$5\ln5-4=\int_1^5\ln x\,dx$. השוואה של האינטגרל לסכומי הלוגריתמים נותנת
+          $\ln4!$ מלמטה ו-$\ln5!$ מלמעלה.
+      - kind: theorem
+        text: 'לפי טענה 2.6.5 עם $n=5$: $\ln4!\le5\ln5-5+1\le\ln5!$, כלומר $\ln24\le5\ln5-4\le\ln120$.'
+      - kind: step
+        text: >-
+          הפונקציה $e^x$ עולה ממש (משפט 5.6.3 (א) באינפי 1), ולכן היא שומרת על אי-שוויונות:
+          $24=e^{\ln24}\le e^{5\ln5-4}\le e^{\ln120}=120$.
+      - kind: computation
+        text: '$e^{5\ln5-4}=\frac{e^{5\ln5}}{e^4}=\frac{5^5}{e^4}$ (חוקי החזקות, משפט 5.6.2 באינפי 1).'
+      - kind: check
+        text: '$\frac{5^5}{e^4}=\frac{3125}{e^4}\approx57.24$, אכן בין $24$ ל-$120$.'
+      - kind: result
+        text: '$24\le\frac{5^5}{e^4}\le120$.'
+
+  - id: W-2.6-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.6-2]
+    prompt: >-
+      הוכיחו או הפריכו: כל אחת מהסדרות הבאות שקולה אסימפטוטית ל-$n!$ (כלומר $\frac{n!}{b_n}\to1$).
+
+      (א) $b_n=\sqrt{2\pi(n+1)}\left(\frac ne\right)^n$.
+
+      (ב) $b_n=\sqrt{2\pi n}\left(\frac{n+1}{e}\right)^n$.
+
+      (ג) $b_n=\sqrt{2\pi n}\left(\frac ne\right)^n+\left(\frac ne\right)^n$.
+    answer: '(א) נכון; (ב) לא נכון: $\frac{n!}{b_n}\to\frac1e$; (ג) נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          נשווה כל $b_n$ ל-$s_n=\sqrt{2\pi n}\left(\frac ne\right)^n$, שעליה יודעים $\frac{n!}{s_n}\to1$ (משפט 2.6.7).
+          אז $\frac{n!}{b_n}=\frac{n!}{s_n}\cdot\frac{s_n}{b_n}$, ונשאר לחשב את הגבול של $\frac{s_n}{b_n}$.
+      - kind: step
+        text: >-
+          (א) $\frac{s_n}{b_n}=\sqrt{\frac{n}{n+1}}\to1$ (שורש של סדרה מתכנסת, טענה 2.4.6 באינפי 1), ולכן
+          $\frac{n!}{b_n}\to1\cdot1=1$.
+      - kind: step
+        text: >-
+          (ב) $\frac{s_n}{b_n}=\left(\frac{n}{n+1}\right)^n=\frac{1}{\left(1+\frac1n\right)^n}\to\frac1e$ (הגדרה 2.7.5
+          באינפי 1). לכן $\frac{n!}{b_n}\to\frac1e\ne1$. הגורם $\left(1+\frac1n\right)^n$ אינו שואף ל-$1$, אף שבסיס
+          החזקה שואף ל-$1$.
+      - kind: step
+        text: >-
+          (ג) $\frac{b_n}{s_n}=1+\frac{1}{\sqrt{2\pi n}}\to1$, ולכן $\frac{n!}{b_n}=\frac{n!}{s_n}\cdot\frac{s_n}{b_n}\to1$.
+          המחובר $\left(\frac ne\right)^n$ אינו קטן כשלעצמו (הוא שואף לאינסוף), אבל הוא קטן **ביחס** ל-$s_n$.
+      - kind: check
+        text: >-
+          ב-$n=10$: $\frac{10!}{b_{10}}$ הוא בערך $0.961$ ב-(א), $0.389$ ב-(ב) (ו-$\frac1e\approx0.368$), ו-$0.895$
+          ב-(ג). ב-(א) וב-(ג) המנה מתקרבת ל-$1$ לאט: ב-(ג) הגורם המפריע הוא $1+\frac{1}{\sqrt{2\pi n}}$.
+      - kind: result
+        text: '(א) שקולה; (ב) אינה שקולה; (ג) שקולה.'
+
+  - id: W-2.6-04
+    level: mid
+    objectives: [OBJ-2.6-2]
+    prompt: >-
+      חשבו את $\displaystyle\lim_{n\to\infty}\sqrt n\left(\frac{4}{27}\right)^n\binom{3n}{n}$. תשובה מדויקת.
+    answer: '$\frac{\sqrt3}{2\sqrt\pi}=\sqrt{\frac{3}{4\pi}}\approx0.4886$.'
+    solution:
+      - kind: idea
+        text: >-
+          $\binom{3n}{n}=\frac{(3n)!}{n!\,(2n)!}$. מפעילים את סטירלינג על כל אחת משלוש העצרות, ובכל אחת מחליפים את
+          $n$ בכל מקום בנוסחה: מכפלות ומנות של שקילויות הן שקילויות.
+      - kind: theorem
+        text: >-
+          לפי משפט 2.6.7 ותת-סדרות (משפט 2.9.3 באינפי 1): $(3n)!\sim\sqrt{6\pi n}\left(\frac{3n}{e}\right)^{3n}$,
+          $(2n)!\sim\sqrt{4\pi n}\left(\frac{2n}{e}\right)^{2n}$, $n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n$.
+      - kind: computation
+        text: >-
+          החזקות: $\frac{(3n)^{3n}e^{-3n}}{(2n)^{2n}e^{-2n}\,n^ne^{-n}}=\frac{27^n}{4^n}$. השורשים:
+          $\frac{\sqrt{6\pi n}}{\sqrt{4\pi n}\sqrt{2\pi n}}=\frac{\sqrt6}{\sqrt8\,\sqrt{\pi n}}=\frac{\sqrt3}{2\sqrt{\pi n}}$.
+          לכן
+
+          $$\binom{3n}{n}\sim\frac{\sqrt3}{2\sqrt{\pi n}}\left(\frac{27}{4}\right)^n .$$
+      - kind: step
+        text: >-
+          כופלים ב-$\sqrt n\left(\frac4{27}\right)^n$: המנה בין הביטוי לבין $\frac{\sqrt3}{2\sqrt\pi}$ שואפת ל-$1$, ולכן
+          הגבול הוא $\frac{\sqrt3}{2\sqrt\pi}$.
+      - kind: check
+        text: >-
+          בדיקה מספרית: ב-$n=10$ הביטוי $0.48388$, ב-$n=1000$ הוא $0.48856$, ו-$\frac{\sqrt3}{2\sqrt\pi}\approx0.48860$.
+          טעות נפוצה: לכתוב $\sqrt{2\pi n}$ לכל שלוש העצרות; אז יוצא $\frac{1}{\sqrt{2\pi}}\approx0.399$.
+      - kind: result
+        text: '$\displaystyle\lim_{n\to\infty}\sqrt n\left(\frac{4}{27}\right)^n\binom{3n}{n}=\frac{\sqrt3}{2\sqrt\pi}$.'
+
+  - id: W-2.6-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.6-1]
+    prompt: >-
+      הוכיחו או הפריכו, בעזרת טענה 2.6.1 והמונוטוניות של $W_n$ (טענה 2.2.5):
+
+      (א) הטור $\sum_{n=1}^{\infty}W_n$ מתכנס.
+
+      (ב) הטור $\sum_{n=1}^{\infty}W_n^3$ מתכנס.
+    answer: '(א) לא נכון: $W_n\ge\frac{\sqrt\pi}{2\sqrt n}$, והטור מתבדר. (ב) נכון: $W_n^3<\left(\frac{\pi}{2n}\right)^{3/2}$.'
+    solution:
+      - kind: idea
+        text: >-
+          $W_n^2$ כלוא בין שתי מכפלות של שכנים, $W_nW_{n+1}<W_n^2<W_nW_{n-1}$, ושתיהן ידועות במדויק מטענה 2.6.1. כך
+          מקבלים ש-$W_n$ מתנהגת כמו $\frac{1}{\sqrt n}$, בלי שום גבול.
+      - kind: step
+        text: >-
+          לכל $n\ge1$: $W_{n+1}<W_n<W_{n-1}$ ו-$W_n>0$ (טענה 2.2.5). כופלים ב-$W_n$:
+          $W_nW_{n+1}<W_n^2<W_nW_{n-1}$.
+      - kind: theorem
+        text: >-
+          לפי טענה 2.6.1 (עם $n+1$ ועם $n$): $W_{n+1}W_n=\frac{\pi}{2(n+1)}$ ו-$W_nW_{n-1}=\frac{\pi}{2n}$. לכן
+          $\frac{\pi}{2(n+1)}<W_n^2<\frac{\pi}{2n}$.
+      - kind: step
+        text: >-
+          (א) $n+1\le2n$, ולכן $W_n^2>\frac{\pi}{2(n+1)}\ge\frac{\pi}{4n}$, כלומר $W_n\ge\frac{\sqrt\pi}{2}\cdot\frac{1}{\sqrt n}$.
+          הטור $\sum\frac1{\sqrt n}$ מתבדר (מסקנה 3.5.2 באינפי 1), ולפי מבחן ההשוואה (משפט 3.4.2 באינפי 1) גם
+          $\sum W_n$ מתבדר.
+      - kind: step
+        text: >-
+          (ב) $W_n<\sqrt{\frac{\pi}{2n}}$, ולכן $W_n^3<\left(\frac\pi2\right)^{3/2}\frac{1}{n^{3/2}}$. הטור
+          $\sum\frac{1}{n^{3/2}}$ מתכנס (מסקנה 3.5.2 באינפי 1), ולפי מבחן ההשוואה גם $\sum W_n^3$.
+      - kind: check
+        text: >-
+          $n=4$: $W_4^2=\left(\frac{3\pi}{16}\right)^2\approx0.347$, בין $\frac{\pi}{10}\approx0.314$ ל-$\frac\pi8\approx0.393$.
+      - kind: result
+        text: '(א) לא נכון: $\sum W_n=\infty$. (ב) נכון: $\sum W_n^3<\infty$.'
+
+  - id: W-2.6-06
+    level: mid
+    objectives: [OBJ-2.6-3]
+    prompt: >-
+      הוכיחו שלכל $n\ge1$
+
+      $$e\left(\frac ne\right)^n\le n!\le e\,n\left(\frac ne\right)^n ,$$
+
+      והשוו לנוסחת סטירלינג: מה החסמים האלה אומרים על המנה $\frac{n!}{(n/e)^n}$, ומה סטירלינג מוסיף?
+    answer: >-
+      שני החסמים יוצאים מטענה 2.6.5. הם כולאים את $\frac{n!}{(n/e)^n}$ בין $e$ ל-$en$; סטירלינג אומר שהמנה
+      שקולה ל-$\sqrt{2\pi n}$, בערך באמצע (בסולם לוגריתמי).
+    solution:
+      - kind: idea
+        text: >-
+          טענה 2.6.5 כולאת את $n\ln n-n+1$ בין $\ln(n-1)!$ ל-$\ln n!$. אגף ימין נותן את החסם התחתון של $n!$; אגף שמאל,
+          אחרי הוספת $\ln n$, נותן את העליון.
+      - kind: step
+        text: 'ל-$n=1$ שלושת האגפים שווים ל-$1$: $e\cdot\frac1e=1=1!=e\cdot1\cdot\frac1e$.'
+      - kind: step
+        text: >-
+          ל-$n\ge2$, החסם התחתון: לפי טענה 2.6.5, $\ln n!\ge n\ln n-n+1$. מעלים בחזקת $e$ (פונקציה עולה):
+          $n!\ge e^{n\ln n-n+1}=e\cdot\frac{n^n}{e^n}=e\left(\frac ne\right)^n$.
+      - kind: step
+        text: >-
+          החסם העליון: לפי טענה 2.6.5, $\ln(n-1)!\le n\ln n-n+1$. מוסיפים $\ln n$: $\ln n!=\ln(n-1)!+\ln n\le n\ln n-n+1+\ln n$,
+          ולכן $n!\le e\cdot n\cdot\left(\frac ne\right)^n$.
+      - kind: step
+        text: >-
+          השוואה: מחלקים ב-$\left(\frac ne\right)^n$: $e\le\frac{n!}{(n/e)^n}\le en$. לפי משפט 2.6.7 המנה הזו שקולה
+          ל-$\sqrt{2\pi n}$, והחסמים לא מגלים זאת: יחס החסם העליון לתחתון הוא $n$, שאינו חסום. למה 2.6.6 מצמצמת את
+          הפער לקבוע, וּוואליס קובע את הקבוע.
+      - kind: check
+        text: >-
+          $n=10$: $\frac{10!}{(10/e)^{10}}\approx7.993$, בין $e\approx2.718$ ל-$10e\approx27.18$, ו-$\sqrt{20\pi}\approx7.927$.
+      - kind: result
+        text: '$e\left(\frac ne\right)^n\le n!\le e\,n\left(\frac ne\right)^n$ לכל $n\ge1$.'
+
+  - id: W-2.6-07
+    level: mid
+    objectives: [OBJ-2.6-3]
+    prompt: >-
+      הוכיחו ש-$\displaystyle\lim_{n\to\infty}\frac1n\sqrt[n]{(n+1)(n+2)\cdots(2n)}=\frac4e$.
+    answer: 'הלוגריתם של הביטוי הוא סכום רימן של $\ln$ על $[1,2]$, ששואף ל-$\int_1^2\ln x\,dx=2\ln2-1$.'
+    solution:
+      - kind: idea
+        text: >-
+          לוגריתם הופך את המכפלה לסכום. אחרי שמוציאים את $n$ מכל גורם, הסכום הוא סכום רימן, וכאן ההשוואה של סכום
+          לאינטגרל נותנת גבול מדויק ולא רק חסם.
+      - kind: computation
+        text: >-
+          נסמן $y_n=\frac1n\sqrt[n]{(n+1)\cdots(2n)}$. לפי חוקי הלוגריתם,
+
+          $$\ln y_n=\frac1n\sum_{k=1}^{n}\ln(n+k)-\ln n=\frac1n\sum_{k=1}^{n}\ln\left(1+\frac kn\right).$$
+      - kind: theorem
+        text: >-
+          זה סכום רימן של $\ln$ על $[1,2]$, בחלוקה האחידה ל-$n$ חלקים עם הקצוות הימניים $1+\frac kn$. $\ln$ רציפה
+          ב-$[1,2]$ ולכן אינטגרבילית (משפט 1.3.2), ולפי מסקנה 1.2.7 סכומי רימן כאלה שואפים לאינטגרל.
+      - kind: computation
+        text: '$\int_1^2\ln x\,dx=\big[x\ln x-x\big]_1^2=2\ln2-2+1=2\ln2-1$.'
+      - kind: step
+        text: >-
+          $\ln y_n\to2\ln2-1$, והפונקציה המעריכית רציפה (משפט 5.6.3 (ב) באינפי 1), ולכן
+          $y_n\to e^{2\ln2-1}=\frac{4}{e}$.
+      - kind: check
+        text: >-
+          $\frac4e\approx1.4715$; ב-$n=10$, $y_{10}\approx1.5228$, ב-$n=1000$, $y_{1000}\approx1.4720$. דרך אחרת:
+          $(n+1)\cdots(2n)=\frac{(2n)!}{n!}$, וסטירלינג נותן $\frac{(2n)!}{n!}\sim\sqrt2\left(\frac{4n}{e}\right)^n$, ושורש
+          $n$-י של $\sqrt2$ שואף ל-$1$.
+      - kind: result
+        text: '$\displaystyle\lim_{n\to\infty}\frac1n\sqrt[n]{(n+1)(n+2)\cdots(2n)}=\frac4e$.'
+
+  - id: W-2.6-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-2.6-2]
+    prompt: >-
+      הוכיחו ש-$\sqrt[n]{n!}\sim\frac ne$, ושבכל זאת $\sqrt[n]{n!}-\frac ne\to\infty$.
+    answer: >-
+      המנה שואפת ל-$1$ לפי מסקנה 2.6.5א; וההפרש גדול או שווה ל-$\frac1e\left(\ln r_n+\frac12\ln(2\pi n)\right)\to\infty$,
+      כאשר $r_n=\frac{n!}{\sqrt{2\pi n}(n/e)^n}$.
+    solution:
+      - kind: idea
+        text: >-
+          כותבים $\sqrt[n]{n!}=\frac ne\,e^{u_n}$ עם $u_n\to0$. השקילות היא $e^{u_n}\to1$; ההפרש הוא $\frac ne(e^{u_n}-1)$,
+          בערך $\frac ne\,u_n$, ו-$u_n$ שואף לאפס לאט מכדי לבטל את הגורם $n$.
+      - kind: theorem
+        text: 'השקילות: $\frac{\sqrt[n]{n!}}{n/e}=e\cdot\frac{\sqrt[n]{n!}}{n}\to e\cdot\frac1e=1$ (מסקנה 2.6.5א (ב)).'
+      - kind: step
+        text: >-
+          לפי משפט 2.6.7, $n!=r_n\sqrt{2\pi n}\left(\frac ne\right)^n$ עם $r_n\to1$. לכן $\sqrt[n]{n!}=\frac ne\,e^{u_n}$, עם
+          $u_n=\frac1n\ln\left(r_n\sqrt{2\pi n}\right)=\frac1n\left(\ln r_n+\frac12\ln(2\pi n)\right)$.
+      - kind: step
+        text: >-
+          לפי $e^t\ge1+t$ (משפט 5.6.8 (ב) באינפי 1):
+          $\sqrt[n]{n!}-\frac ne=\frac ne\left(e^{u_n}-1\right)\ge\frac ne\,u_n=\frac1e\left(\ln r_n+\frac12\ln(2\pi n)\right)$.
+      - kind: step
+        text: >-
+          $\ln r_n\to\ln1=0$ (רציפות $\ln$), ו-$\ln(2\pi n)\to\infty$ (למה 6.10.2א (ג) באינפי 1). לכן אגף ימין שואף
+          לאינסוף, וגם ההפרש. (אפשר גם בלי סטירלינג: לפי למה 2.6.6, $n!\ge e^{1-C_0}\sqrt n\left(\frac ne\right)^n$, ואותו
+          חשבון נותן חסם מלרע $\frac1e\left(1-C_0+\frac12\ln n\right)$.)
+      - kind: check
+        text: >-
+          ב-$n=100$: $\sqrt[100]{100!}-\frac{100}{e}\approx1.205$, והחסם $\frac1e\left(\ln r_{100}+\frac12\ln(200\pi)\right)\approx1.185$.
+          ב-$n=1000$: $1.612$ מול $1.609$. ההפרש גדל, אבל רק כמו $\ln n$.
+      - kind: result
+        text: '$\sqrt[n]{n!}\sim\frac ne$, ו-$\sqrt[n]{n!}-\frac ne\to\infty$: שקילות אסימפטוטית אינה הפרש קטן.'
+
+  - id: W-2.6-09
+    level: exam
+    objectives: [OBJ-2.6-1]
+    prompt: >-
+      בעזרת מסקנה 2.6.4 בלבד (בלי נוסחת סטירלינג), חשבו את
+      $\displaystyle\lim_{n\to\infty}\frac{\binom{4n}{2n}}{\sqrt n\,\binom{2n}{n}^2}$. תשובה מדויקת.
+    answer: '$\sqrt{\frac\pi2}\approx1.2533$.'
+    solution:
+      - kind: idea
+        text: >-
+          מסקנה 2.6.4 נכונה לכל אינדקס, ובפרט ל-$2n$: היא נותנת את $\binom{4n}{2n}$ עד כדי גורם ששואף ל-$1$. מבטאים את
+          הביטוי דרך שתי הסדרות של המסקנה.
+      - kind: definition
+        text: >-
+          $B_m=\frac{\sqrt m}{4^m}\binom{2m}{m}$. לפי מסקנה 2.6.4, $B_m\to\frac{1}{\sqrt\pi}$, ולפי משפט 2.9.3 באינפי 1
+          גם $A_n=B_{2n}=\frac{\sqrt{2n}}{16^n}\binom{4n}{2n}\to\frac1{\sqrt\pi}$.
+      - kind: computation
+        text: >-
+          $\binom{4n}{2n}=\frac{16^n}{\sqrt{2n}}A_n$ ו-$\binom{2n}{n}^2=\frac{16^n}{n}B_n^2$. לכן
+
+          $$\frac{\binom{4n}{2n}}{\sqrt n\,\binom{2n}{n}^2}=\frac{16^nA_n/\sqrt{2n}}{\sqrt n\cdot16^nB_n^2/n}=\frac{A_n}{\sqrt2\,B_n^2}.$$
+      - kind: step
+        text: >-
+          לפי אריתמטיקה של גבולות ($B_n^2\to\frac1\pi\ne0$):
+          $\frac{A_n}{\sqrt2B_n^2}\to\frac{1/\sqrt\pi}{\sqrt2/\pi}=\frac{\pi}{\sqrt2\sqrt\pi}=\sqrt{\frac\pi2}$.
+      - kind: check
+        text: >-
+          בדיקה מספרית: ב-$n=10$ הביטוי $1.2770$, ב-$n=200$ הוא $1.2545$, ו-$\sqrt{\frac\pi2}\approx1.2533$. ובדיקה
+          בסטירלינג: $\binom{4n}{2n}\sim\frac{16^n}{\sqrt{2\pi n}}$ ו-$\binom{2n}{n}^2\sim\frac{16^n}{\pi n}$, והמנה
+          $\frac{\pi n}{\sqrt{2\pi n}\sqrt n}=\sqrt{\frac\pi2}$.
+      - kind: result
+        text: '$\displaystyle\lim_{n\to\infty}\frac{\binom{4n}{2n}}{\sqrt n\,\binom{2n}{n}^2}=\sqrt{\frac\pi2}$.'
+
+  - id: W-2.6-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-2.6-3]
+    prompt: >-
+      נסמן $e_n=\ln n!-(n\ln n-n)$. הוכיחו או הפריכו, בעזרת למה 2.6.6 בלבד (בלי נוסחת סטירלינג):
+
+      (א) $e_n\to\infty$.
+
+      (ב) הסדרה $e_n-\frac12\ln n$ חסומה.
+
+      (ג) $\frac{e_n}{\ln n}\to1$.
+    answer: '(א) נכון; (ב) נכון, היא בין $1-C_0$ ל-$1$; (ג) לא נכון: $\frac{e_n}{\ln n}\to\frac12$.'
+    solution:
+      - kind: idea
+        text: >-
+          $e_n=d_n+\frac12\ln n$, כאשר $d_n$ של למה 2.6.6 יורדת וחסומה מלרע. כל שלוש השאלות הן על חלוקת $e_n$ לחלק
+          חסום ולחלק $\frac12\ln n$.
+      - kind: computation
+        text: '$d_n=\ln n!-\left(n+\frac12\right)\ln n+n=e_n-\frac12\ln n$.'
+      - kind: theorem
+        text: >-
+          לפי למה 2.6.6, $d_n$ יורדת, ולכן $d_n\le d_1=1$; ו-$d_n\ge1-C_0$ לכל $n\ge2$, עם $C_0=\frac32\ln\frac32-\frac12$.
+      - kind: step
+        text: '(ב) לכן $1-C_0\le e_n-\frac12\ln n\le1$ לכל $n\ge2$: הסדרה חסומה.'
+      - kind: step
+        text: '(א) $e_n\ge1-C_0+\frac12\ln n$, ו-$\ln n\to\infty$ (למה 6.10.2א (ג) באינפי 1), ולכן $e_n\to\infty$.'
+      - kind: step
+        text: >-
+          (ג) $\frac{e_n}{\ln n}=\frac12+\frac{d_n}{\ln n}$. $d_n$ חסומה ו-$\frac1{\ln n}\to0$, ולפי משפט 2.5.4 באינפי 1
+          (אפסה כפול חסומה) $\frac{d_n}{\ln n}\to0$. לכן הגבול $\frac12\ne1$.
+      - kind: check
+        text: >-
+          $n=1000$: $e_{1000}\approx4.373$, $e_{1000}-\frac12\ln1000\approx0.919$, ו-$\frac{e_{1000}}{\ln1000}\approx0.633$,
+          שיורד לאט אל $\frac12$.
+      - kind: result
+        text: '(א) נכון; (ב) נכון; (ג) לא נכון, הגבול $\frac12$.'
+
+challenge:
+  - id: W-2.6-c1
+    stars: 1
+    objectives: [OBJ-2.6-1]
+    prompt: >-
+      (א) הוכיחו ש-$1-x^2\le e^{-x^2}\le\frac{1}{1+x^2}$ לכל $x\in\mathbb{R}$.
+
+      (ב) הוכיחו שלכל $n\ge1$: $\int_0^1(1-x^2)^n\,dx=W_{2n+1}$ ו-$\int_0^1\frac{dx}{(1+x^2)^n}\le W_{2n-2}$.
+
+      (ג) הוכיחו ש-$\displaystyle\lim_{n\to\infty}\sqrt n\int_0^1e^{-nx^2}\,dx=\frac{\sqrt\pi}{2}$, ולכן
+      $\displaystyle\lim_{n\to\infty}\int_0^{\sqrt n}e^{-t^2}\,dt=\frac{\sqrt\pi}{2}$.
+    answer: >-
+      מכולאים $\sqrt n\int_0^1e^{-nx^2}dx$ בין $\sqrt n\,W_{2n+1}$ ל-$\sqrt n\,W_{2n-2}$, ושניהם שואפים ל-$\frac{\sqrt\pi}2$
+      כי $\sqrt m\,W_m\to\sqrt{\frac\pi2}$.
+    solution:
+      - kind: idea
+        text: >-
+          הפונקציה $e^{-nx^2}=\left(e^{-x^2}\right)^n$ כלואה בין $(1-x^2)^n$ ל-$(1+x^2)^{-n}$, ושני האינטגרלים האלה הם
+          אינטגרלי וואליס אחרי הצבה טריגונומטרית. מוואליס יודעים בדיוק כמה מהר $W_m$ קטנה.
+      - kind: step
+        text: >-
+          (א) לפי $e^t\ge1+t$ (משפט 5.6.8 (ב) באינפי 1): עם $t=-x^2$, $e^{-x^2}\ge1-x^2$; עם $t=x^2$, $e^{x^2}\ge1+x^2$,
+          כלומר $e^{-x^2}\le\frac{1}{1+x^2}$.
+      - kind: computation
+        text: >-
+          (ב) הצבה $x=\cos\theta$, $\theta\in\left[0,\frac\pi2\right]$ (משפט 2.1.5): $dx=-\sin\theta\,d\theta$,
+          $1-x^2=\sin^2\theta$, והגבולות $1,0$ הופכים ל-$0,\frac\pi2$:
+          $\int_0^1(1-x^2)^ndx=\int_{\pi/2}^{0}\sin^{2n}\theta\,(-\sin\theta)\,d\theta=\int_0^{\pi/2}\sin^{2n+1}\theta\,d\theta=W_{2n+1}$.
+      - kind: computation
+        text: >-
+          הצבה $x=\tan\theta$, $\theta\in\left[0,\frac\pi4\right]$: $dx=\frac{d\theta}{\cos^2\theta}$ ו-$1+\tan^2\theta=\frac{1}{\cos^2\theta}$,
+          ולכן $\int_0^1\frac{dx}{(1+x^2)^n}=\int_0^{\pi/4}\cos^{2n-2}\theta\,d\theta\le\int_0^{\pi/2}\cos^{2n-2}\theta\,d\theta=W_{2n-2}$
+          (הפונקציה אי-שלילית; אדיטיביות ומונוטוניות, משפטים 1.4.3 ו-1.4.2; ו-$\int_0^{\pi/2}\cos^m=W_m$ לפי מסקנה 2.2.4 (ג)).
+      - kind: step
+        text: >-
+          ב-$[0,1]$ כל אגפי (א) אי-שליליים, ולכן אפשר להעלות בחזקת $n$: $(1-x^2)^n\le e^{-nx^2}\le(1+x^2)^{-n}$. לפי
+          משפט 1.4.2 ו-(ב): $\sqrt n\,W_{2n+1}\le\sqrt n\int_0^1e^{-nx^2}dx\le\sqrt n\,W_{2n-2}$.
+      - kind: theorem
+        text: >-
+          $\sqrt m\,W_m\to\sqrt{\frac\pi2}$: לפי טענה 2.6.1, $mW_m^2=mW_mW_{m-1}\cdot\frac{W_m}{W_{m-1}}=\frac\pi2\cdot\frac{W_m}{W_{m-1}}$,
+          ולפי טענה 2.6.2 המנה שואפת ל-$1$. מוציאים שורש (טענה 2.4.6 באינפי 1).
+      - kind: step
+        text: >-
+          $\sqrt n\,W_{2n+1}=\sqrt{2n+1}\,W_{2n+1}\cdot\sqrt{\frac{n}{2n+1}}\to\sqrt{\frac\pi2}\cdot\frac{1}{\sqrt2}=\frac{\sqrt\pi}{2}$
+          (תת-סדרה, משפט 2.9.3 באינפי 1). באותו אופן, ל-$n\ge2$,
+          $\sqrt n\,W_{2n-2}=\sqrt{2n-2}\,W_{2n-2}\cdot\sqrt{\frac{n}{2n-2}}\to\frac{\sqrt\pi}{2}$. לפי כלל הסנדוויץ' האמצעי
+          שואף ל-$\frac{\sqrt\pi}2$.
+      - kind: computation
+        text: >-
+          הצבה $t=\sqrt n\,x$ (משפט 2.1.5): $\int_0^{\sqrt n}e^{-t^2}dt=\sqrt n\int_0^1e^{-nx^2}dx$. בפרק 3 זה יקבל שם:
+          $\int_0^\infty e^{-t^2}dt=\frac{\sqrt\pi}{2}$, כאינטגרל מוכלל.
+      - kind: check
+        text: >-
+          ב-$n=50$: $\sqrt{50}\,W_{101}\approx0.8796$, $\sqrt{50}\int_0^1e^{-50x^2}dx\approx0.88623$, $\sqrt{50}\,W_{98}\approx0.8929$,
+          ו-$\frac{\sqrt\pi}{2}\approx0.88623$.
+      - kind: result
+        text: '$\displaystyle\lim_{n\to\infty}\sqrt n\int_0^1e^{-nx^2}dx=\lim_{n\to\infty}\int_0^{\sqrt n}e^{-t^2}dt=\frac{\sqrt\pi}{2}$.'
+    source:
+      name: Shigeki Aida, lecture notes (University of Tokyo), section 1.5, Wallis の公式とその応用
+      year: 2009
+      problem: >-
+        Section 1.5, the outline (1)–(3) after Theorem 2: the integral of exp(-x^2) via the Wallis formula. Neither a
+        year nor the author is printed in the notes: the author is the owner of the ~aida pages (Shigeki Aida's
+        homepage), and 2009 is the PDF's creation date in its metadata (2009-11-23). The original bounds improper
+        integrals over [0, ∞); here everything is on [0, 1] and [0, π/4], and the limit over [0, √n] is a limit of
+        numbers.
+      url: https://www.ms.u-tokyo.ac.jp/~aida/lecture/21/11-24.pdf
+      verified: 2026-11-28
+      adapted: true
+
+  - id: W-2.6-c2
+    stars: 2
+    objectives: [OBJ-2.6-3]
+    prompt: >-
+      הוכיחו שלכל $n\ge1$
+
+      $$\left(\frac{2n-1}{e}\right)^{\frac{2n-1}{2}}<1\cdot3\cdot5\cdots(2n-1)<\left(\frac{2n+1}{e}\right)^{\frac{2n+1}{2}} .$$
+    answer: >-
+      משווים את $2\ln(2k-1)$ לאינטגרלים של $\ln$ על קטעים באורך $2$ משני צדי $2k-1$, וסוכמים:
+      $\int_1^{2n-1}\ln x\,dx<2\sum_{k=1}^n\ln(2k-1)<\int_3^{2n+1}\ln x\,dx$.
+    solution:
+      - kind: idea
+        text: >-
+          זו שיטת טענה 2.6.5 בצעדים באורך $2$: $\ln$ עולה, ולכן $2\ln(2k-1)$ (מלבן ברוחב $2$) גדול מהאינטגרל על הקטע
+          שמשמאל ל-$2k-1$ וקטן מהאינטגרל על הקטע שמימין לו.
+      - kind: definition
+        text: '$S_n=\ln\big(1\cdot3\cdots(2n-1)\big)=\sum_{k=1}^n\ln(2k-1)$. צריך להוכיח $\frac{2n-1}{2}\big(\ln(2n-1)-1\big)<S_n<\frac{2n+1}{2}\big(\ln(2n+1)-1\big)$, ואז להעלות בחזקת $e$.'
+      - kind: step
+        text: >-
+          $n=1$: $S_1=0$, אגף שמאל $\frac12(0-1)=-\frac12<0$, ואגף ימין $\frac32(\ln3-1)>0$ כי $3>e$. מכאן $n\ge2$.
+      - kind: step
+        text: >-
+          יהי $k\ge2$. ב-$[2k-3,2k-1]$, $\ln x\le\ln(2k-1)$, ושוויון רק בקצה הימני; הפונקציה $\ln(2k-1)-\ln x$ רציפה,
+          אי-שלילית וחיובית ב-$2k-3$, ולכן לפי טענה 1.4.2א, $\int_{2k-3}^{2k-1}\ln x\,dx<2\ln(2k-1)$. באותו אופן
+          $2\ln(2k-1)<\int_{2k-1}^{2k+1}\ln x\,dx$.
+      - kind: step
+        text: >-
+          סוכמים על $k=2,\dots,n$, עם $\ln1=0$ (כלומר $S_n=\sum_{k=2}^n\ln(2k-1)$) ואדיטיביות (משפט 1.4.3):
+          $\int_1^{2n-1}\ln x\,dx<2S_n<\int_3^{2n+1}\ln x\,dx$.
+      - kind: computation
+        text: >-
+          עם הפונקציה הקדומה $x\ln x-x$ (שיעור 2.2): $\int_1^{2n-1}\ln x\,dx=(2n-1)\big(\ln(2n-1)-1\big)+1>(2n-1)\big(\ln(2n-1)-1\big)$,
+          ו-$\int_3^{2n+1}\ln x\,dx=(2n+1)\big(\ln(2n+1)-1\big)-3(\ln3-1)<(2n+1)\big(\ln(2n+1)-1\big)$, כי $\ln3>1$.
+      - kind: step
+        text: >-
+          מחלקים ב-$2$ ומעלים בחזקת $e$ (עולה ממש): $e^{\frac{2n-1}{2}(\ln(2n-1)-1)}=\left(\frac{2n-1}{e}\right)^{\frac{2n-1}{2}}$,
+          ובאותו אופן באגף ימין.
+      - kind: check
+        text: >-
+          $n=2$: $\left(\frac3e\right)^{3/2}\approx1.159<3<\left(\frac5e\right)^{5/2}\approx4.589$. $n=10$: $1.05\cdot10^8<6.55\cdot10^8<2.10\cdot10^9$.
+      - kind: result
+        text: 'לכל $n\ge1$: $\left(\frac{2n-1}{e}\right)^{\frac{2n-1}{2}}<1\cdot3\cdots(2n-1)<\left(\frac{2n+1}{e}\right)^{\frac{2n+1}{2}}$.'
+    source:
+      name: The 57th William Lowell Putnam Mathematical Competition
+      year: 1996
+      problem: B2
+      url: https://kskedlaya.org/putnam-archive/1996.pdf
+      verified: 2026-11-28
+      adapted: true

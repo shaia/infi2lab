@@ -58,7 +58,7 @@ questions:
         standalone: false
         objectives: [OBJ-2.1-2, OBJ-2.4-1]
         prompt: >-
-          חשבו בעזרת סעיף א את $\int_0^{\pi}x\sin^3x\,dx$. תשובה מדויקת (למשל 2pi/3).
+          חשבו בעזרת סעיף א את $\int_0^{\pi}x\sin^3x\,dx$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
         answer: 2.094395102393
         tolerance: 0.001
         correctFeedback: >-
@@ -157,7 +157,7 @@ questions:
         standalone: false
         objectives: [OBJ-2.2-1]
         prompt: >-
-          חשבו את $I_3$. תשובה מדויקת (למשל 6-2e).
+          חשבו את $I_3$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
         answer: 0.563436343082
         tolerance: 0.001
         correctFeedback: >-
@@ -175,7 +175,7 @@ questions:
         standalone: false
         objectives: [OBJ-2.2-1]
         prompt: >-
-          חשבו את $\lim_{n\to\infty}nI_n$. תשובה מדויקת (למשל e).
+          חשבו את $\lim_{n\to\infty}nI_n$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
         answer: 2.718281828459
         tolerance: 0.001
         correctFeedback: >-
@@ -224,7 +224,7 @@ questions:
         type: numeric
         objectives: [OBJ-2.5-3]
         prompt: >-
-          מסובבים את התחום שמתחת לגרף סביב ציר ה-$x$. חשבו את הנפח. תשובה מדויקת (למשל pi(ln(2)/2+15/32)).
+          מסובבים את התחום שמתחת לגרף סביב ציר ה-$x$. חשבו את הנפח. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
         answer: 2.561414601522
         tolerance: 0.001
         correctFeedback: >-
@@ -242,7 +242,8 @@ questions:
         objectives: [OBJ-2.5-2]
         prompt: >-
           תהי $f$ גזירה ברציפות בקטע $[a,b]$, $a<b$, ויהי $L$ אורך הגרף שלה. הוכיחו ש-$L\ge\sqrt{(b-a)^2+(f(b)-f(a))^2}$:
-          הגרף ארוך לפחות כמו הקטע הישר בין קצותיו.
+          הגרף ארוך לפחות כמו הקטע הישר בין קצותיו. ההוכחה צריכה לצאת מהנוסחה $L=\int_a^b\sqrt{1+f'(x)^2}\,dx$ (משפט
+          2.5.6), ולא מהגדרת האורך כחסם עליון של אורכי קווים שבורים.
         solution:
           - kind: given
             text: '$f$ גזירה ברציפות ב-$[a,b]$, $a<b$, ו-$L=\int_a^b\sqrt{1+f''(x)^2}\,dx$.'

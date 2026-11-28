@@ -1,0 +1,29 @@
+# Videos of lesson 2.5 (area, arc length and volume). Each id verified by YouTube oEmbed on 2026-11-28 (HTTP 200,
+# title and channel as below); lengths from the watch page's lengthSeconds (2961 s and 381 s). The Technion
+# description names only the course (104010); the Khan Academy description is quoted in `why`.
+# No Hebrew lecture on arc length was found by search in this session.
+- id: v-2-5-technion-volume
+  youtubeId: lkhPejmWmz0
+  title: 'חדו"א 1מ  - הרצאה 39- הגדרת הנפח ונפח של גוף סיבוב.'
+  channel: הטכניון - מכון טכנולוגי לישראל
+  lang: he
+  captions: []
+  start: 0
+  minutes: 49
+  why: >-
+    הרצאה מוקלטת בטכניון (קורס 104010), שלפי הכותרת שלה מגדירה נפח ואז מחשבת נפח של גוף סיבוב. זה הסדר של
+    השיעור: קודם הגדרה, ואחריה הנוסחה. השוו את ההגדרה שבהרצאה להגדרה 2.5.8 ולהצדקה בגלילים בטענה 2.5.9.
+  verified: 2026-11-28
+- id: v-2-5-khan-arc-length
+  youtubeId: 8Y-snjheI9M
+  title: Arc length intro | Applications of definite integrals | AP Calculus BC | Khan Academy
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 6
+  why: >-
+    לפי תיאור הסרטון: איך אינטגרל מסוים נותן את אורך העקומה, עם אינטואיציה ללמה הנוסחה עובדת. זה הצד האינטואיטיבי
+    של משפט 2.5.6. השוו את ההסבר להוכחה שבשיעור: שם משפט לגרנז' הופך כל קטע של הקו השבור לאיבר של סכום רימן,
+    והאורך מוגדר כסופרמום ולא כגבול.
+  verified: 2026-11-28

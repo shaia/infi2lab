@@ -4,8 +4,9 @@
   en: integration by parts
   symbol: '\int_a^b u\,v''=\big[uv\big]_a^b-\int_a^b u''\,v'
   definition: >-
-    לפונקציות $u,v$ גזירות ברציפות ב-$[a,b]$: $\int_a^b u\,v'=\big[uv\big]_a^b-\int_a^b u'\,v$. זה כלל המכפלה
-    לגזירה, $(uv)'=u'v+uv'$, אחרי ניוטון-לייבניץ.
+    לפונקציות $u,v$ גזירות ב-$[a,b]$ עם נגזרות אינטגרביליות (למשל גזירות ברציפות):
+    $\int_a^b u\,v'=\big[uv\big]_a^b-\int_a^b u'\,v$. זה כלל המכפלה לגזירה, $(uv)'=u'v+uv'$, אחרי ניוטון-לייבניץ.
+    בצורה הלא מסוימת, על קטע פתוח: $\int u\,v'\,dx=uv-\int u'\,v\,dx$.
   reject: ['אינטגרציה לפי חלקים']
   lesson: '2.2'
 - id: reduction-formula
@@ -16,13 +17,31 @@
     $W_n=\frac{n-1}{n}W_{n-2}$, עם $W_0=\frac\pi2$ ו-$W_1=1$.
   reject: []
   lesson: '2.2'
+- id: double-factorial
+  term: עצרת כפולה
+  en: double factorial
+  symbol: '(2m)!!,\ (2m-1)!!'
+  definition: >-
+    המכפלה של כל המספרים הזוגיים, או של כל האי-זוגיים, עד המספר עצמו: $(2m)!!=2\cdot4\cdots(2m)$,
+    $(2m-1)!!=1\cdot3\cdots(2m-1)$, ו-$0!!=(-1)!!=1$. למשל $7!!=105$. מתקיים $(2m)!!=2^m\,m!$. זו אינה $(n!)!$.
+  reject: []
+  lesson: '2.2'
+- id: wallis-integrals
+  term: אינטגרלי וואליס
+  en: Wallis integrals
+  symbol: 'W_n=\int_0^{\pi/2}\sin^n x\,dx'
+  definition: >-
+    האינטגרלים $W_n=\int_0^{\pi/2}\sin^nx\,dx=\int_0^{\pi/2}\cos^nx\,dx$, $n\ge0$. לפי נוסחת הנסיגה
+    $W_{2m}=\frac{(2m-1)!!}{(2m)!!}\cdot\frac\pi2$ ו-$W_{2m+1}=\frac{(2m)!!}{(2m+1)!!}$; הסדרה חיובית ויורדת ממש.
+  reject: []
+  lesson: '2.2'
 - id: integral-remainder
   term: שארית אינטגרלית
   en: integral form of the remainder
   symbol: 'f(x)-T_n(x)=\frac{1}{n!}\int_a^x f^{(n+1)}(t)(x-t)^n\,dt'
   definition: >-
-    כש-$f^{(n+1)}$ רציפה בקטע שבין $a$ ל-$x$, ההפרש בין $f(x)$ לפולינום טיילור $T_n(x)$ סביב $a$ שווה
-    $\frac{1}{n!}\int_a^x f^{(n+1)}(t)(x-t)^n\,dt$. ב-$n=0$ זו נוסחת ניוטון-לייבניץ, וכל אינטגרציה בחלקים מעלה את
-    $n$ באחד.
+    כש-$f$ גזירה $n+1$ פעמים בקטע פתוח שמכיל את $a$ ואת $x$, ו-$f^{(n+1)}$ אינטגרבילית בקטע שביניהם, ההפרש בין
+    $f(x)$ לפולינום טיילור $T_n(x)$ סביב $a$ שווה $\frac{1}{n!}\int_a^x f^{(n+1)}(t)(x-t)^n\,dt$. ב-$n=0$ זו נוסחת
+    ניוטון-לייבניץ, וכל אינטגרציה בחלקים מעלה את $n$ באחד.
   reject: []
   lesson: '2.2'

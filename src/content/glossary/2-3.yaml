@@ -1,4 +1,45 @@
-# Terms first defined in lesson 2.3 (rational functions and partial fractions).
+# Terms first defined in lesson 2.3 (rational functions and partial fractions). Polynomial, degree, leading
+# coefficient and rational function are Infi 1 vocabulary (infilab 4.2.1) and are used without a glossary entry.
+- id: monic-polynomial
+  term: פולינום מתוקן
+  en: monic polynomial
+  definition: >-
+    פולינום שהמקדם המוביל שלו הוא $1$, למשל $x^2-x+1$. כל פולינום ששונה מאפס הוא קבוע כפול פולינום מתוקן יחיד.
+  reject: []
+  lesson: '2.3'
+- id: polynomial-divides
+  term: מחלק (פולינום שמחלק פולינום)
+  en: divides (for polynomials)
+  symbol: 'A\mid B'
+  definition: >-
+    הפולינום $A\ne0$ מחלק את הפולינום $B$, וכותבים $A\mid B$, אם יש פולינום $C$ כך ש-$B=AC$. למשל
+    $x-1\mid x^2-1$.
+  reject: []
+  lesson: '2.3'
+- id: proper-rational-function
+  term: פונקציה רציונלית אמיתית
+  en: proper rational function
+  definition: >-
+    פונקציה רציונלית $\frac pq$ שבה $p=0$ או שמעלת המונה $p$ קטנה ממעלת המכנה $q$. למשל $\frac{x}{x^2-1}$
+    אמיתית ו-$\frac{x^3}{x^2-1}$ אינה אמיתית. פונקציה רציונלית אמיתית שואפת לאפס באינסוף.
+  reject: []
+  lesson: '2.3'
+- id: division-with-remainder
+  term: חילוק עם שארית
+  en: polynomial division with remainder
+  definition: >-
+    לכל שני פולינומים $p$ ו-$q\ne0$ יש פולינומים יחידים $s$ (המנה) ו-$r$ (השארית) כך ש-$p=sq+r$, ו-$r=0$ או
+    שמעלת $r$ קטנה ממעלת $q$. לכן $\frac pq=s+\frac rq$, פולינום ועוד פונקציה רציונלית אמיתית.
+  reject: []
+  lesson: '2.3'
+- id: irreducible-factor
+  term: גורם אי-פריק
+  en: irreducible factor
+  definition: >-
+    פולינום מתוקן ממעלה ראשונה, $x-a$, או פולינום מתוקן ריבועי $x^2+bx+c$ עם $b^2-4c<0$ (ריבועי שאין לו
+    שורש ממשי). המחלקים שלו הם רק הקבועים ששונים מאפס והכפולות שלו בקבוע.
+  reject: []
+  lesson: '2.3'
 - id: partial-fractions
   term: שברים חלקיים
   en: partial fractions
@@ -6,5 +47,21 @@
     כל פונקציה רציונלית אמיתית $\frac{r}{q}$ (מעלת המונה קטנה ממעלת המכנה) היא סכום של שברים מהצורה
     $\frac{A}{(x-a)^k}$, לכל גורם לינארי $(x-a)^m$ של $q$ ולכל $k\le m$, ומהצורה $\frac{Bx+C}{(x^2+px+s)^k}$, לכל
     גורם ריבועי אי-פריק $(x^2+px+s)^m$ ולכל $k\le m$. כשהמעלה אינה קטנה, מחלקים קודם עם שארית.
+  reject: []
+  lesson: '2.3'
+- id: rational-pole
+  term: קוטב (של פונקציה רציונלית)
+  en: pole (of a rational function)
+  definition: >-
+    נקודה ממשית $a$ שבה המכנה של פונקציה רציונלית מתאפס והמונה אינו מתאפס, למשל $\pm1$ עבור
+    $\frac{1}{x^2-1}$. ליד קוטב הפונקציה אינה חסומה, ולכן היא אינה אינטגרבילית רימן בקטע סגור שמכיל אותו.
+  reject: []
+  lesson: '2.3'
+- id: cover-up-method
+  term: שיטת הכיסוי
+  en: cover-up (Heaviside) method
+  definition: >-
+    אם $q=(x-a)^kq_1$ עם $q_1(a)\ne0$, המקדם של $\frac{1}{(x-a)^k}$ בפירוק של $\frac pq$ הוא $\frac{p(a)}{q_1(a)}$:
+    "מכסים" את $(x-a)^k$ ומציבים $x=a$ במה שנשאר. כש-$k\ge2$ זה נותן רק את המקדם של החזקה הגבוהה.
   reject: []
   lesson: '2.3'

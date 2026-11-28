@@ -1,0 +1,18 @@
+# Videos of lesson 2.1 (antiderivative and substitution). Verified by YouTube oEmbed on 2026-11-28 (HTTP 200, title
+# and channel as below). The content and the length come from the English caption file that MIT OpenCourseWare
+# publishes with the clip (c8deecf0bd1038989722d6c8ec4a3126_C9luv3o6emw.srt, last caption at 9:37).
+# No Hebrew lecture on substitution was found by search in this session.
+- id: v-2-1-mit-definite
+  youtubeId: C9luv3o6emw
+  title: Definite Integral by Substitution | MIT 18.01SC Single Variable Calculus, Fall 2010
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 10
+  why: >-
+    לפי קובץ הכתוביות של הסרטון: מחשבים את $\int_{-2}^{2}x^2\cos\frac{x^3}{8}\,dx$ בהצבה $u=\frac{x^3}{8}$ בשתי
+    דרכים. בדרך הראשונה מוצאים פונקציה קדומה, חוזרים ל-$x$ ומציבים את הגבולות הישנים; בדרך השנייה (מ-5:55)
+    מחליפים את הגבולות ל-$u=-1$ ו-$u=1$ ולא חוזרים ל-$x$. שתי הדרכים נותנות $\frac{16}{3}\sin1$. השוו למשפט
+    2.1.4 (הדרך הראשונה) ולמשפט 2.1.5 (השנייה), ושימו לב שבשום שלב לא מערבבים גבולות של $x$ עם אינטגרנד ב-$u$.
+  verified: 2026-11-28

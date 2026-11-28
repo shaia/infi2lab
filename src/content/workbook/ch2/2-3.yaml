@@ -1,0 +1,477 @@
+# Workbook of lesson 2.3 — rational functions and partial fractions.
+# Objectives (src/course.ts):
+#   OBJ-2.3-1  decompose a rational function into partial fractions, with quadratic and repeated factors
+#   OBJ-2.3-2  integrate each type of partial fraction
+#   OBJ-2.3-3  integrate any rational function in stages: division, decomposition, integration
+# Every decomposition, antiderivative (diff(F) - f = 0) and number below was recomputed with sympy on 2026-11-28.
+lesson: '2.3'
+practice:
+  - id: W-2.3-01
+    level: basic
+    objectives: [OBJ-2.3-1]
+    prompt: >-
+      פרקו לשברים חלקיים, ובדקו כל פירוק בהצבה של נקודה אחת:
+
+      (א) $\frac{3x-1}{x^2-x-2}$
+
+      (ב) $\frac{x+5}{x(x-1)(x+2)}$
+    answer: >-
+      (א) $\frac{5}{3(x-2)}+\frac{4}{3(x+1)}$; (ב) $-\frac{5}{2x}+\frac{2}{x-1}+\frac{1}{2(x+2)}$.
+    solution:
+      - kind: given
+        text: >-
+          שתי הפונקציות אמיתיות (מונה ממעלה $1$, מכנה ממעלה $2$ ו-$3$). ב-(א) $x^2-x-2=(x-2)(x+1)$ (השורשים $2$ ו-$-1$).
+          בשני הסעיפים כל הגורמים לינאריים ושונים.
+      - kind: theorem
+        text: >-
+          לפי משפט 2.3.5 הצורה היא סכום של $\frac{A}{x-a}$, אחד לכל גורם, ולפי טענה 2.3.6 (כיסוי, $k=1$) המקדם של
+          $\frac{1}{x-a}$ הוא $\frac{p(a)}{q_1(a)}$, כאשר $q_1$ הוא המכנה בלי $x-a$.
+      - kind: computation
+        text: >-
+          (א) ב-$x-2$: $\frac{3\cdot2-1}{2+1}=\frac53$. ב-$x+1$: $\frac{3(-1)-1}{-1-2}=\frac{-4}{-3}=\frac43$.
+      - kind: computation
+        text: >-
+          (ב) ב-$x$: $\frac{0+5}{(0-1)(0+2)}=-\frac52$. ב-$x-1$: $\frac{1+5}{1\cdot3}=2$. ב-$x+2$:
+          $\frac{-2+5}{(-2)(-3)}=\frac12$.
+      - kind: check
+        text: >-
+          (א) ב-$x=0$: $\frac{-1}{-2}=\frac12$, ומהפירוק $\frac{5}{-6}+\frac43=\frac{-5+8}{6}=\frac12$. (ב) ב-$x=-1$:
+          $\frac{4}{(-1)(-2)(1)}=2$, ומהפירוק $\frac52-1+\frac12=2$.
+      - kind: result
+        text: >-
+          (א) $\frac{3x-1}{x^2-x-2}=\frac{5}{3(x-2)}+\frac{4}{3(x+1)}$; (ב)
+          $\frac{x+5}{x(x-1)(x+2)}=-\frac{5}{2x}+\frac{2}{x-1}+\frac{1}{2(x+2)}$.
+
+  - id: W-2.3-02
+    level: basic
+    objectives: [OBJ-2.3-2]
+    prompt: >-
+      חשבו, וציינו בכל סעיף את הקטע:
+
+      (א) $\int\frac{5\,dx}{(x+3)^4}$ בקרן $x>-3$
+
+      (ב) $\int\frac{2x-1}{x^2+4x+13}\,dx$
+
+      (ג) $\int\frac{dx}{x^2+6x+13}$
+    answer: >-
+      (א) $-\frac{5}{3(x+3)^3}+C$; (ב) $\ln\left(x^2+4x+13\right)-\frac53\arctan\frac{x+2}{3}+C$ על $\mathbb{R}$;
+      (ג) $\frac12\arctan\frac{x+3}{2}+C$ על $\mathbb{R}$.
+    solution:
+      - kind: theorem
+        text: >-
+          (א) טענה 2.3.7 (ב) עם $j=4$, $a=-3$: $\int\frac{A\,dx}{(x-a)^j}=-\frac{A}{(j-1)(x-a)^{j-1}}$. התוצאה:
+          $-\frac{5}{3(x+3)^3}$.
+      - kind: step
+        text: >-
+          (ב) $16-52<0$: $x^2+4x+13=(x+2)^2+9$ אי-פריק ואינו מתאפס, והתשובה תקפה על $\mathbb{R}$. נגזרת המכנה $2x+4$,
+          ומפצלים: $2x-1=(2x+4)-5$.
+      - kind: computation
+        text: >-
+          $\int\frac{2x+4}{x^2+4x+13}\,dx=\ln\left(x^2+4x+13\right)$ (מסקנה 2.1.4א (ב)). ו-
+          $\frac{5}{(x+2)^2+9}=\frac59\cdot\frac{1}{\left(\frac{x+2}{3}\right)^2+1}$, שפונקציה קדומה שלו היא
+          $\frac59\cdot3\arctan\frac{x+2}{3}=\frac53\arctan\frac{x+2}{3}$ (מסקנה 2.1.4א (א)).
+      - kind: computation
+        text: >-
+          (ג) $x^2+6x+13=(x+3)^2+4$, עם $\delta=2$: $\int\frac{dx}{(x+3)^2+4}=\frac14\cdot2\arctan\frac{x+3}{2}=\frac12\arctan\frac{x+3}{2}$.
+      - kind: check
+        text: >-
+          (ג) בגזירה: $\frac12\cdot\frac{1/2}{1+\frac{(x+3)^2}{4}}=\frac{1}{4+(x+3)^2}=\frac{1}{x^2+6x+13}$. (א) בגזירה:
+          $-\frac53\cdot(-3)(x+3)^{-4}=5(x+3)^{-4}$.
+      - kind: result
+        text: >-
+          (א) $-\frac{5}{3(x+3)^3}+C$ בקרן $x>-3$; (ב) $\ln(x^2+4x+13)-\frac53\arctan\frac{x+2}{3}+C$; (ג)
+          $\frac12\arctan\frac{x+3}{2}+C$, שתיהן על $\mathbb{R}$.
+
+  - id: W-2.3-03
+    level: basic
+    objectives: [OBJ-2.3-3]
+    prompt: >-
+      חשבו $\int\frac{2x^3+x^2+3}{x^2+1}\,dx$ על $\mathbb{R}$, ובדקו בגזירה.
+    answer: '$x^2+x-\ln\left(x^2+1\right)+2\arctan x+C$.'
+    solution:
+      - kind: idea
+        text: >-
+          מעלת המונה $3\ge2$: מחלקים קודם (טענה 2.3.2). השארית מעל $x^2+1$ היא כבר שבר חלקי (מונה ממעלה ראשונה),
+          ומפצלים אותה לחלק "נגזרת המכנה" ולקבוע.
+      - kind: computation
+        text: >-
+          חילוק: $2x^3+x^2+3-2x\left(x^2+1\right)=x^2-2x+3$, ו-$x^2-2x+3-\left(x^2+1\right)=-2x+2$. לכן
+          $2x^3+x^2+3=(2x+1)\left(x^2+1\right)+(2-2x)$, כלומר $\frac{2x^3+x^2+3}{x^2+1}=2x+1-\frac{2x}{x^2+1}+\frac{2}{x^2+1}$.
+      - kind: computation
+        text: >-
+          איבר איבר: $\int(2x+1)\,dx=x^2+x$; $\int\frac{2x}{x^2+1}\,dx=\ln\left(x^2+1\right)$ (מסקנה 2.1.4א (ב), $x^2+1>0$);
+          $\int\frac{2}{x^2+1}\,dx=2\arctan x$ (טענה 2.1.3).
+      - kind: check
+        text: >-
+          $\left(x^2+x-\ln(x^2+1)+2\arctan x\right)'=2x+1-\frac{2x}{x^2+1}+\frac{2}{x^2+1}$, ועם מכנה משותף:
+          $\frac{(2x+1)(x^2+1)-2x+2}{x^2+1}=\frac{2x^3+x^2+2x+1-2x+2}{x^2+1}=\frac{2x^3+x^2+3}{x^2+1}$.
+      - kind: result
+        text: '$\int\frac{2x^3+x^2+3}{x^2+1}\,dx=x^2+x-\ln\left(x^2+1\right)+2\arctan x+C$ על $\mathbb{R}$.'
+
+  - id: W-2.3-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.3-1]
+    prompt: >-
+      בלי לחשב מקדמים, כתבו את צורת הפירוק לשברים חלקיים, והוכיחו שכל גורם ריבועי שהשארתם במכנה אי-פריק:
+
+      (א) $\frac{x^3+1}{x\left(x^2-2x+5\right)^2}$
+
+      (ב) $\frac{1}{x^4-1}$
+
+      (ג) $\frac{1}{x^4+x^2+1}$
+    answer: >-
+      (א) $\frac Ax+\frac{Bx+C}{x^2-2x+5}+\frac{Dx+E}{(x^2-2x+5)^2}$; (ב) $\frac{A}{x-1}+\frac{B}{x+1}+\frac{Cx+D}{x^2+1}$;
+      (ג) $\frac{Ax+B}{x^2+x+1}+\frac{Cx+D}{x^2-x+1}$.
+    solution:
+      - kind: idea
+        text: >-
+          מפרקים את המכנה עד הסוף לגורמים אי-פריקים (משפט 2.3.3), ובודקים כל ריבועי בדיסקרימיננטה (טענה 2.3.3א). אחר
+          כך: לכל חזקה של גורם שבר משלה, ומעל גורם ריבועי מונה ממעלה ראשונה (משפט 2.3.5). בדיקה: מספר הנעלמים
+          שווה למעלת המכנה.
+      - kind: step
+        text: >-
+          (א) הפונקציה אמיתית ($3<5$). $x^2-2x+5$: $b^2-4c=4-20<0$, אי-פריק. הגורם $x$ בחזקה $1$, והריבועי בחזקה $2$:
+          $\frac Ax+\frac{Bx+C}{x^2-2x+5}+\frac{Dx+E}{(x^2-2x+5)^2}$. חמישה נעלמים, מעלת המכנה $1+4=5$.
+      - kind: step
+        text: >-
+          (ב) $x^4-1=(x^2-1)(x^2+1)=(x-1)(x+1)(x^2+1)$, ו-$x^2+1$ אי-פריק ($0-4<0$). ארבעה נעלמים, מעלה $4$.
+      - kind: step
+        text: >-
+          (ג) ל-$x^4+x^2+1\ge1$ אין שורש ממשי, ובכל זאת הוא מתפרק: הוא ממעלה $4$, וגורמים אי-פריקים הם ממעלה $1$ או $2$
+          בלבד (משפט 2.3.3). כדי למצוא את הפירוק משלימים לריבוע של $x^2$ (לא של $x$):
+          $x^4+x^2+1=\left(x^2+1\right)^2-x^2=\left(x^2+x+1\right)\left(x^2-x+1\right)$. לשני הגורמים $b^2-4c=1-4<0$,
+          והם שונים. ארבעה נעלמים.
+      - kind: check
+        text: >-
+          ב-(ג), בדיקת הכפל: $(x^2+1+x)(x^2+1-x)=(x^2+1)^2-x^2=x^4+2x^2+1-x^2=x^4+x^2+1$.
+      - kind: result
+        text: >-
+          (א) $\frac Ax+\frac{Bx+C}{x^2-2x+5}+\frac{Dx+E}{(x^2-2x+5)^2}$; (ב) $\frac{A}{x-1}+\frac{B}{x+1}+\frac{Cx+D}{x^2+1}$;
+          (ג) $\frac{Ax+B}{x^2+x+1}+\frac{Cx+D}{x^2-x+1}$. כל הגורמים הריבועיים אי-פריקים, כי הדיסקרימיננטה שלילית.
+
+  - id: W-2.3-05
+    level: mid
+    objectives: [OBJ-2.3-1, OBJ-2.3-2]
+    prompt: >-
+      פרקו את $\frac{x^2+3x}{(x+1)^3}$ לשברים חלקיים בלי מערכת משוואות, וחשבו את האינטגרל שלה בקרן $x>-1$.
+    answer: >-
+      $\frac{1}{x+1}+\frac{1}{(x+1)^2}-\frac{2}{(x+1)^3}$, ו-$\int=\ln(x+1)-\frac{1}{x+1}+\frac{1}{(x+1)^2}+C$.
+    solution:
+      - kind: idea
+        text: >-
+          המכנה הוא חזקה של גורם אחד, $P=x+1$. כמו בשלב (ii) של ההוכחה של משפט 2.3.5, כותבים את המונה "בבסיס $x+1$":
+          מציבים $u=x+1$, כלומר $x=u-1$.
+      - kind: computation
+        text: >-
+          $x^2+3x=(u-1)^2+3(u-1)=u^2-2u+1+3u-3=u^2+u-2$. לכן
+          $\frac{x^2+3x}{(x+1)^3}=\frac{u^2+u-2}{u^3}=\frac1u+\frac{1}{u^2}-\frac{2}{u^3}$.
+      - kind: computation
+        text: >-
+          לפי טענה 2.3.7 (א) ו-(ב), בקרן $x>-1$: $\int\frac{dx}{x+1}=\ln(x+1)$, $\int\frac{dx}{(x+1)^2}=-\frac{1}{x+1}$,
+          $\int\frac{-2\,dx}{(x+1)^3}=\frac{2}{2(x+1)^2}=\frac{1}{(x+1)^2}$.
+      - kind: check
+        text: >-
+          ב-$x=0$: $\frac{0}{1}=0$, ומהפירוק $1+1-2=0$. בכיסוי: המקדם של החזקה הגבוהה הוא הערך של המונה ב-$-1$:
+          $1-3=-2$, כמו שיצא.
+      - kind: result
+        text: >-
+          $\frac{x^2+3x}{(x+1)^3}=\frac{1}{x+1}+\frac{1}{(x+1)^2}-\frac{2}{(x+1)^3}$, ו-
+          $\int\frac{x^2+3x}{(x+1)^3}\,dx=\ln(x+1)-\frac{1}{x+1}+\frac{1}{(x+1)^2}+C$ בקרן $x>-1$.
+
+  - id: W-2.3-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.3-1]
+    prompt: >-
+      יהיו $p,q$ פולינומים עם $\deg p<\deg q$, ויהי $a$ שורש של $q$, כלומר $q=(x-a)q_1$ (טענה 4.2.2 באינפי 1).
+
+      (א) הוכיחו: $q'(a)=q_1(a)$. לכן $q'(a)\ne0$ אם ורק אם $a$ שורש פשוט ($q_1(a)\ne0$).
+
+      (ב) הוכיחו: אם $q'(a)\ne0$, המקדם של $\frac{1}{x-a}$ בפירוק של $\frac pq$ הוא $\frac{p(a)}{q'(a)}$.
+
+      (ג) השתמשו ב-(ב) כדי לפרק את $\frac{1}{x^3-x}$.
+    answer: '(ג) $\frac{1}{x^3-x}=-\frac1x+\frac{1}{2(x-1)}+\frac{1}{2(x+1)}$.'
+    solution:
+      - kind: idea
+        text: >-
+          כלל המכפלה נותן את $q'(a)$ בלי לחשב את $q_1$, ואז שיטת הכיסוי (טענה 2.3.6 עם $k=1$) מקבלת צורה שלא דורשת
+          לחלק את $q$ ב-$x-a$.
+      - kind: step
+        text: >-
+          (א) לפי כלל המכפלה (משפט 6.2.2 באינפי 1), $q'(x)=q_1(x)+(x-a)q_1'(x)$, ובהצבת $x=a$: $q'(a)=q_1(a)$.
+      - kind: step
+        text: >-
+          (ב) לפי (א), $q_1(a)=q'(a)\ne0$, ולכן מתקיימות ההנחות של טענה 2.3.6 עם $k=1$: המקדם של $\frac1{x-a}$ הוא
+          $\frac{p(a)}{q_1(a)}=\frac{p(a)}{q'(a)}$.
+      - kind: computation
+        text: >-
+          (ג) $x^3-x=x(x-1)(x+1)$, שלושה שורשים פשוטים, ו-$q'(x)=3x^2-1$: $q'(0)=-1$, $q'(1)=2$, $q'(-1)=2$. עם $p=1$
+          המקדמים $-1$, $\frac12$, $\frac12$.
+      - kind: check
+        text: >-
+          ב-$x=2$: $\frac{1}{8-2}=\frac16$, ומהפירוק $-\frac12+\frac12+\frac16=\frac16$.
+      - kind: result
+        text: >-
+          (א), (ב) הוכחו; (ג) $\frac{1}{x^3-x}=-\frac1x+\frac{1}{2(x-1)}+\frac{1}{2(x+1)}$.
+
+  - id: W-2.3-07
+    level: mid
+    objectives: [OBJ-2.3-2]
+    prompt: >-
+      חשבו פונקציה קדומה של $\frac{x+3}{\left(x^2+2x+2\right)^2}$ על $\mathbb{R}$, ואת $\int_{-1}^{0}\frac{x+3}{\left(x^2+2x+2\right)^2}\,dx$.
+      (תשובה מדויקת.)
+    answer: >-
+      $\frac{2x+1}{2(x^2+2x+2)}+\arctan(x+1)+C$; האינטגרל $\frac34+\frac\pi4$.
+    solution:
+      - kind: idea
+        text: >-
+          השלמה לריבוע, $x^2+2x+2=(x+1)^2+1$, ואז ההצבה הלינארית $t=x+1$ (טענה 2.3.7 (ג) עם $\delta=1$). המונה נהיה
+          $t+2$: החלק $t$ נותן חזקה (טענה 2.3.7 (ד)), והחלק $2$ נותן $2H_2$ (טענה 2.3.7 (ה)).
+      - kind: computation
+        text: >-
+          $\frac{x+3}{(x^2+2x+2)^2}=\frac{t}{(t^2+1)^2}+\frac{2}{(t^2+1)^2}$ עם $t=x+1$. לפי (ד), $G_2(t)=-\frac{1}{2(t^2+1)}$.
+          לפי (ה) עם $j=1$, $H_2(t)=\frac{t}{2(t^2+1)}+\frac12\arctan t$.
+      - kind: computation
+        text: >-
+          $G_2+2H_2=-\frac{1}{2(t^2+1)}+\frac{t}{t^2+1}+\arctan t=\frac{2t-1}{2(t^2+1)}+\arctan t$. עם $t=x+1$ (מסקנה 2.1.4א
+          (א), המקדם $1$): $F(x)=\frac{2x+1}{2(x^2+2x+2)}+\arctan(x+1)$.
+      - kind: computation
+        text: >-
+          $F(0)=\frac14+\frac\pi4$, $F(-1)=\frac{-1}{2}+0$. לפי ניוטון-לייבניץ, $\int_{-1}^0=\frac14+\frac\pi4+\frac12=\frac34+\frac\pi4$.
+      - kind: check
+        text: >-
+          בגזירה: $\left(\frac{2t-1}{2(t^2+1)}\right)'=\frac{2(t^2+1)-(2t-1)2t}{2(t^2+1)^2}=\frac{-t^2+t+1}{(t^2+1)^2}$, ו-
+          $(\arctan t)'=\frac{t^2+1}{(t^2+1)^2}$; הסכום $\frac{t+2}{(t^2+1)^2}$. ובמספרים: $\frac34+\frac\pi4\approx1.535$.
+          עם $t=x+1\in[0,1]$: $1\le(t^2+1)^2\le4$ ו-$2\le t+2\le3$, ולכן הפונקציה בין $\frac12$ ל-$3$, והאינטגרל על
+          קטע באורך $1$ בין $\frac12$ ל-$3$ (משפט 1.4.7).
+      - kind: result
+        text: >-
+          $\int\frac{x+3}{(x^2+2x+2)^2}\,dx=\frac{2x+1}{2(x^2+2x+2)}+\arctan(x+1)+C$, ו-$\int_{-1}^0=\frac34+\frac\pi4$.
+
+  - id: W-2.3-08
+    level: exam
+    objectives: [OBJ-2.3-1, OBJ-2.3-2, OBJ-2.3-3]
+    prompt: >-
+      (א) פרקו את $\frac{1}{x^4-1}$ לשברים חלקיים.
+
+      (ב) מצאו פונקציה קדומה $F$ שלה בקרן $x>1$.
+
+      (ג) הוכיחו שהגבול $\lim_{b\to\infty}\int_2^b\frac{dx}{x^4-1}$ קיים, וחשבו אותו. (תשובה מדויקת.)
+    answer: >-
+      (א) $\frac{1}{4(x-1)}-\frac{1}{4(x+1)}-\frac{1}{2(x^2+1)}$; (ב) $F(x)=\frac14\ln\frac{x-1}{x+1}-\frac12\arctan x$; (ג)
+      $\frac14\ln3+\frac12\arctan2-\frac\pi4$.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $x^4-1=(x-1)(x+1)(x^2+1)$. כיסוי: ב-$x-1$, $\frac{1}{(1+1)(1+1)}=\frac14$; ב-$x+1$,
+          $\frac{1}{(-2)(1+1)}=-\frac14$. לגורם הריבועי, $\frac{Cx+D}{x^2+1}$: כופלים ב-$x$ ומשאיפים $x\to\infty$:
+          $0=\frac14-\frac14+C$, ולכן $C=0$. ב-$x=0$: $-1=-\frac14-\frac14+D$, ולכן $D=-\frac12$.
+      - kind: computation
+        text: >-
+          (ב) לפי טענה 2.3.7 (א) וטענה 2.1.3, בקרן $x>1$:
+          $F(x)=\frac14\ln(x-1)-\frac14\ln(x+1)-\frac12\arctan x=\frac14\ln\frac{x-1}{x+1}-\frac12\arctan x$.
+      - kind: check
+        text: >-
+          בגזירה: $F'(x)=\frac{1}{4(x-1)}-\frac{1}{4(x+1)}-\frac{1}{2(x^2+1)}=\frac{1}{2(x^2-1)}-\frac{1}{2(x^2+1)}=\frac{(x^2+1)-(x^2-1)}{2(x^4-1)}=\frac{1}{x^4-1}$.
+      - kind: step
+        text: >-
+          (ג) לכל $b>2$, לפי ניוטון-לייבניץ, $\int_2^b\frac{dx}{x^4-1}=F(b)-F(2)$. כש-$b\to\infty$:
+          $\frac{b-1}{b+1}\to1$ ו-$\ln$ רציפה ב-$1$, ולכן $\frac14\ln\frac{b-1}{b+1}\to0$; ו-$\arctan b\to\frac\pi2$ (מסקנה 5.5.7
+          באינפי 1). לכן $F(b)\to-\frac\pi4$, והגבול קיים.
+      - kind: computation
+        text: >-
+          $F(2)=\frac14\ln\frac13-\frac12\arctan2$, ולכן הגבול הוא $-\frac\pi4-\frac14\ln\frac13+\frac12\arctan2=\frac14\ln3+\frac12\arctan2-\frac\pi4$.
+      - kind: check
+        text: >-
+          $\frac14\ln3+\frac12\arctan2-\frac\pi4\approx0.2747+0.5536-0.7854=0.0429>0$, כמו שצריך לאינטגרל של פונקציה
+          חיובית. וחסם מלעיל: ל-$x\ge2$, $x^4\ge16$, ולכן $x^4-1\ge\frac{15}{16}x^4$ ו-$\frac{1}{x^4-1}\le\frac{16}{15x^4}$;
+          לפי משפט 1.4.2, $\int_2^b\frac{dx}{x^4-1}\le\frac{16}{15}\cdot\frac13\left(\frac18-\frac{1}{b^3}\right)<\frac{16}{15}\cdot\frac{1}{24}\approx0.0444$.
+      - kind: result
+        text: >-
+          (א) $\frac{1}{x^4-1}=\frac{1}{4(x-1)}-\frac{1}{4(x+1)}-\frac{1}{2(x^2+1)}$; (ב)
+          $F(x)=\frac14\ln\frac{x-1}{x+1}-\frac12\arctan x+C$; (ג) הגבול $\frac14\ln3+\frac12\arctan2-\frac\pi4$.
+
+  - id: W-2.3-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-2.3-1, OBJ-2.3-3]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) אם לפולינום $q$ אין שורש ממשי, אז ל-$\frac pq$ יש פונקציה קדומה על כל $\mathbb{R}$.
+
+      (ב) אם ל-$q$ יש $n\ge2$ שורשים ממשיים פשוטים $a_1,\dots,a_n$ ואין לו גורמים אחרים ($q=\prod(x-a_i)$), ו-$\deg p\le n-2$, אז
+      סכום המקדמים בפירוק $\frac pq=\sum\frac{A_i}{x-a_i}$ הוא $0$.
+
+      (ג) אם $b^2<4c$, כל פונקציה קדומה של $\frac{1}{x^2+bx+c}$ על $\mathbb{R}$ חסומה.
+
+      (ד) אם $b^2>4c$ ו-$r$ גדול מהשורשים של $x^2+bx+c$, כל פונקציה קדומה של $\frac{1}{x^2+bx+c}$ בקרן $(r,\infty)$ חסומה.
+    answer: '(א) נכון; (ב) נכון; (ג) נכון; (ד) לא נכון.'
+    solution:
+      - kind: step
+        text: >-
+          (א) נכון. $q$ אינו מתאפס, ולכן $\frac pq$ רציפה על $\mathbb{R}$, ולפי מסקנה 2.3.8 עם $I=\mathbb{R}$ יש לה פונקציה
+          קדומה (אפילו אלמנטרית); גם מסקנה 1.5.4א על כל $[-n,n]$ נותנת קיום.
+      - kind: step
+        text: >-
+          (ב) נכון. כופלים את הפירוק ב-$x$: $\frac{x\,p(x)}{q(x)}=\sum_i\frac{A_ix}{x-a_i}$. באגף שמאל מעלת המונה $\le n-1<n$,
+          ולכן הוא שואף ל-$0$ כש-$x\to\infty$ (כמו בשלב (iii) של משפט 2.3.5). באגף ימין $\frac{A_ix}{x-a_i}\to A_i$.
+          לכן $\sum A_i=0$. בדיקה: $\frac{1}{(x-1)(x-2)(x-3)}=\frac{1}{2(x-1)}-\frac{1}{x-2}+\frac{1}{2(x-3)}$, ו-$\frac12-1+\frac12=0$.
+      - kind: step
+        text: >-
+          (ג) נכון. עם $\delta=\frac{\sqrt{4c-b^2}}{2}$, לפי טענה 2.3.7 (ג), $F(x)=\frac1\delta\arctan\frac{x+b/2}{\delta}$
+          פונקציה קדומה, ו-$|F|<\frac{\pi}{2\delta}$. כל פונקציה קדומה אחרת היא $F+C$ (טענה 2.1.2 (א)), וגם היא חסומה.
+      - kind: step
+        text: >-
+          (ד) לא נכון. דוגמה נגדית: $x^2-3x+2=(x-1)(x-2)$, $b^2-4c=1>0$, $r=2$. לפי כיסוי
+          $\frac{1}{(x-1)(x-2)}=\frac{1}{x-2}-\frac{1}{x-1}$, ובקרן $(2,\infty)$ פונקציה קדומה היא
+          $F(x)=\ln\frac{x-2}{x-1}$. כש-$x\to2^+$, $\frac{x-2}{x-1}\to0^+$ ו-$F(x)\to-\infty$, ולכן $F$ אינה חסומה, וגם
+          אף $F+C$.
+      - kind: check
+        text: >-
+          ההבדל בין (ג) ל-(ד) הוא בדיוק ההבדל בין ארקטנגנס (חסום) ללוגריתם של קוטב (לא חסום ליד הקוטב).
+      - kind: result
+        text: '(א) נכון; (ב) נכון; (ג) נכון; (ד) לא נכון, למשל $\frac{1}{(x-1)(x-2)}$ בקרן $(2,\infty)$.'
+
+  - id: W-2.3-10
+    level: exam
+    objectives: [OBJ-2.3-2]
+    prompt: >-
+      לכל $j\ge1$ תהי $H_j$ הפונקציה הקדומה של $\frac{1}{(t^2+1)^j}$ על $\mathbb{R}$ שמתקבלת מ-$H_1=\arctan$ ומנוסחת הנסיגה של
+      טענה 2.3.7 (ה).
+
+      (א) הוכיחו באינדוקציה שלכל $j\ge1$ יש פונקציה רציונלית $R_j$, מוגדרת על כל $\mathbb{R}$ ו-$R_j(0)=0$, כך ש-
+      $H_j=R_j+c_j\arctan$ עם $c_j=\frac{(2j-3)!!}{(2j-2)!!}$ (כאשר $(-1)!!=0!!=1$).
+
+      (ב) חשבו את $\int_0^1\frac{dt}{(t^2+1)^3}$. (תשובה מדויקת.)
+    answer: '(ב) $\frac14+\frac{3\pi}{32}$.'
+    solution:
+      - kind: idea
+        text: >-
+          נוסחת הנסיגה מוסיפה בכל צעד פונקציה רציונלית וכופלת את המקדם של $\arctan$ ב-$\frac{2j-1}{2j}$. מכפלת המנות האלה
+          היא מנה של עצרות כפולות.
+      - kind: step
+        text: >-
+          (א) **בסיס** $j=1$: $R_1=0$, $c_1=\frac{(-1)!!}{0!!}=1$. **צעד:** נניח $H_j=R_j+c_j\arctan$. לפי טענה 2.3.7 (ה),
+          $H_{j+1}=\frac{t}{2j(t^2+1)^j}+\frac{2j-1}{2j}R_j+\frac{2j-1}{2j}c_j\arctan$. לכן
+          $R_{j+1}=\frac{t}{2j(t^2+1)^j}+\frac{2j-1}{2j}R_j$, רציונלית, מוגדרת על $\mathbb{R}$ (המכנה $\ge1$) ו-$R_{j+1}(0)=0$.
+      - kind: computation
+        text: >-
+          $c_{j+1}=\frac{2j-1}{2j}\cdot\frac{(2j-3)!!}{(2j-2)!!}=\frac{(2j-1)!!}{(2j)!!}=\frac{(2(j+1)-3)!!}{(2(j+1)-2)!!}$,
+          כי $(2j-1)!!=(2j-1)\cdot(2j-3)!!$ ו-$(2j)!!=2j\cdot(2j-2)!!$.
+      - kind: computation
+        text: >-
+          (ב) $H_2=\frac{t}{2(t^2+1)}+\frac12\arctan t$, ו-$H_3=\frac{t}{4(t^2+1)^2}+\frac34H_2=\frac{t}{4(t^2+1)^2}+\frac{3t}{8(t^2+1)}+\frac38\arctan t$.
+          לפי ניוטון-לייבניץ: $H_3(1)-H_3(0)=\frac{1}{16}+\frac{3}{16}+\frac38\cdot\frac\pi4=\frac14+\frac{3\pi}{32}$.
+      - kind: check
+        text: >-
+          $c_3=\frac{3!!}{4!!}=\frac{3}{8}$, כמו המקדם של $\arctan$ ב-$H_3$. ובמספרים: $\frac14+\frac{3\pi}{32}\approx0.5445$,
+          והפונקציה ב-$[0,1]$ בין $\frac18$ ל-$1$.
+      - kind: result
+        text: >-
+          (א) $H_j=R_j+\frac{(2j-3)!!}{(2j-2)!!}\arctan$ עם $R_j$ רציונלית; (ב) $\int_0^1\frac{dt}{(t^2+1)^3}=\frac14+\frac{3\pi}{32}$.
+
+challenge:
+  - id: W-2.3-c1
+    stars: 1
+    objectives: [OBJ-2.3-1, OBJ-2.3-2]
+    prompt: >-
+      (א) פרקו את $\frac{1}{(x^2-1)^2}$ לשברים חלקיים. רמז: שיטת הכיסוי נותנת שניים מארבעת המקדמים.
+
+      (ב) הוכיחו שהפירוק שמצאתם מקיים את הסימטריה של הפונקציה: הצבת $-x$ מחליפה את האיברים זה בזה.
+
+      (ג) מצאו פונקציה קדומה בקרן $x>1$, וחשבו את $\int_2^3\frac{dx}{(x^2-1)^2}$. (תשובה מדויקת.)
+    answer: >-
+      (א) $-\frac{1}{4(x-1)}+\frac{1}{4(x-1)^2}+\frac{1}{4(x+1)}+\frac{1}{4(x+1)^2}$; (ג)
+      $\frac14\ln\frac{x+1}{x-1}-\frac{x}{2(x^2-1)}+C$, והאינטגרל $\frac{7}{48}-\frac14\ln\frac32$.
+    solution:
+      - kind: given
+        text: >-
+          $(x^2-1)^2=(x-1)^2(x+1)^2$: שני גורמים לינאריים, כל אחד בחזקה $2$. הצורה (משפט 2.3.5):
+          $\frac{A}{x-1}+\frac{B}{(x-1)^2}+\frac{C}{x+1}+\frac{D}{(x+1)^2}$.
+      - kind: computation
+        text: >-
+          (א) כיסוי (טענה 2.3.6, $k=2$): $B=\frac{1}{(1+1)^2}=\frac14$ ו-$D=\frac{1}{(-1-1)^2}=\frac14$. כופלים ב-$x$ ומשאיפים
+          $x\to\infty$: אגף שמאל שואף ל-$0$ (מעלה $1$ מול $4$), ובאגף ימין $A+C$. לכן $A+C=0$.
+      - kind: computation
+        text: >-
+          ב-$x=0$: $1=-A+B+C+D=-A+C+\frac12$, ולכן $C-A=\frac12$. עם $A+C=0$: $C=\frac14$, $A=-\frac14$.
+      - kind: step
+        text: >-
+          (ב) מציבים $-x$ בפירוק: $\frac{-1/4}{-x-1}+\frac{1/4}{(x+1)^2}+\frac{1/4}{-x+1}+\frac{1/4}{(x-1)^2}=\frac{1}{4(x+1)}+\frac{1}{4(x+1)^2}-\frac{1}{4(x-1)}+\frac{1}{4(x-1)^2}$:
+          אותם ארבעה איברים בסדר אחר. זו גם בדיקה של המקדמים, כי $\frac{1}{(x^2-1)^2}$ זוגית.
+      - kind: computation
+        text: >-
+          (ג) לפי טענה 2.3.7 (א) ו-(ב), בקרן $x>1$:
+          $-\frac14\ln(x-1)-\frac{1}{4(x-1)}+\frac14\ln(x+1)-\frac{1}{4(x+1)}=\frac14\ln\frac{x+1}{x-1}-\frac{x}{2(x^2-1)}$,
+          כי $\frac{1}{x-1}+\frac{1}{x+1}=\frac{2x}{x^2-1}$.
+      - kind: computation
+        text: >-
+          $F(3)=\frac14\ln2-\frac{3}{16}$ ו-$F(2)=\frac14\ln3-\frac13$. לכן $\int_2^3=\frac14\ln\frac23+\frac13-\frac{3}{16}=\frac{7}{48}-\frac14\ln\frac32$.
+      - kind: check
+        text: >-
+          ב-$x=2$ הפירוק נותן $-\frac14+\frac14+\frac{1}{12}+\frac{1}{36}=\frac19=\frac{1}{(4-1)^2}$. ובמספרים
+          $\frac{7}{48}-\frac14\ln\frac32\approx0.0445$, והפונקציה ב-$[2,3]$ בין $\frac{1}{64}$ ל-$\frac19$.
+      - kind: result
+        text: >-
+          (א) $\frac{1}{(x^2-1)^2}=-\frac{1}{4(x-1)}+\frac{1}{4(x-1)^2}+\frac{1}{4(x+1)}+\frac{1}{4(x+1)^2}$; (ג)
+          $\int_2^3\frac{dx}{(x^2-1)^2}=\frac{7}{48}-\frac14\ln\frac32$.
+    source:
+      name: MIT 18.01 Single Variable Calculus, Exam 5 (MIT OpenCourseWare)
+      year: 2003
+      problem: Problem 1
+      url: https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2005/d163624796018d7fe7dc6a6ac5c788f9_ocw01exam5.pdf
+      verified: 2026-11-28
+      adapted: true
+
+  - id: W-2.3-c2
+    stars: 2
+    objectives: [OBJ-2.3-3]
+    prompt: >-
+      (א) הוכיחו ש-$\int_0^1\frac{x^4(1-x)^4}{1+x^2}\,dx=\frac{22}{7}-\pi$.
+
+      (ב) הסיקו ש-$\pi<\frac{22}{7}$.
+    answer: '(א) חילוק נותן פולינום ועוד $-\frac{4}{1+x^2}$; (ב) האינטגרל של פונקציה רציפה וחיובית ב-$(0,1)$ חיובי.'
+    solution:
+      - kind: idea
+        text: >-
+          המונה ממעלה $8$ והמכנה ממעלה $2$: מחלקים (טענה 2.3.2). המכנה $1+x^2$ אי-פריק, והשארית קבועה, ולכן נשאר רק
+          ארקטנגנס, שב-$[0,1]$ נותן $\frac\pi4$.
+      - kind: computation
+        text: >-
+          $x^4(1-x)^4=x^8-4x^7+6x^6-4x^5+x^4$. חילוק ארוך ב-$x^2+1$ (טענה 2.3.2): בכל צעד מחסירים כפולה של
+          $x^2+1$ שמבטלת את החזקה הגבוהה, וכותבים מה שנשאר.
+
+          $$\begin{aligned}
+          &x^8-4x^7+6x^6-4x^5+x^4-x^6\left(x^2+1\right)=-4x^7+5x^6-4x^5+x^4,\\
+          &-4x^7+5x^6-4x^5+x^4+4x^5\left(x^2+1\right)=5x^6+x^4,\\
+          &5x^6+x^4-5x^4\left(x^2+1\right)=-4x^4,\\
+          &-4x^4+4x^2\left(x^2+1\right)=4x^2,\\
+          &4x^2-4\left(x^2+1\right)=-4 .
+          \end{aligned}$$
+
+          המנה היא סכום הכפולות שהחסרנו, $x^6-4x^5+5x^4-4x^2+4$, והשארית $-4$:
+          $x^8-4x^7+6x^6-4x^5+x^4=\left(x^6-4x^5+5x^4-4x^2+4\right)\left(x^2+1\right)-4$. (בדיקה: המכפלה היא
+          $x^8-4x^7+5x^6-4x^4+4x^2+x^6-4x^5+5x^4-4x^2+4=x^8-4x^7+6x^6-4x^5+x^4+4$.)
+      - kind: computation
+        text: >-
+          לכן $\int_0^1\frac{x^4(1-x)^4}{1+x^2}\,dx=\int_0^1\left(x^6-4x^5+5x^4-4x^2+4\right)dx-4\int_0^1\frac{dx}{1+x^2}$. הראשון
+          הוא $\frac17-\frac46+1-\frac43+4=\frac17+3=\frac{22}{7}$, והשני $4\arctan1=\pi$ (ניוטון-לייבניץ).
+      - kind: step
+        text: >-
+          (ב) $g(x)=\frac{x^4(1-x)^4}{1+x^2}$ רציפה ב-$[0,1]$, $g\ge0$, ו-$g>0$ ב-$(0,1)$. לפי טענה 1.4.2א, $\int_0^1g>0$,
+          כלומר $\frac{22}{7}-\pi>0$.
+      - kind: check
+        text: >-
+          $\frac{22}{7}-\pi\approx0.00126$: קטן מאוד, כי $g\le\frac{1}{256}$ ב-$[0,1]$ ($x(1-x)\le\frac14$). אכן
+          $0<\frac{22}{7}-\pi<\frac{1}{256}$.
+      - kind: result
+        text: '(א) $\int_0^1\frac{x^4(1-x)^4}{1+x^2}\,dx=\frac{22}{7}-\pi$; (ב) $\pi<\frac{22}{7}$.'
+    source:
+      name: William Lowell Putnam Mathematical Competition
+      year: 1968
+      problem: A1
+      url: https://prase.cz/kalva/putnam/putn68.html
+      verified: 2026-11-28
+      adapted: true

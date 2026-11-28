@@ -343,16 +343,16 @@ questions:
     objectives: [OBJ-2.1-2]
     level: exam
     prompt: >-
-      הוכחה של כלל ההצבה לאינטגרל מסוים: תהי $f$ רציפה בקטע $J$, ותהי $\varphi:[a,b]\to J$ גזירה ברציפות. אז
+      הוכחה של כלל ההצבה לאינטגרל מסוים: תהי $f$ רציפה בקטע פתוח $J$, ותהי $\varphi:[a,b]\to J$ גזירה ברציפות. אז
       $\int_a^b f(\varphi(x))\varphi'(x)\,dx=\int_{\varphi(a)}^{\varphi(b)}f(u)\,du$.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
       - id: F
         label: 'נקבע $c\in J$ ונגדיר $F(u)=\int_c^u f(t)\,dt$. $f$ רציפה, ולכן לפי המשפט היסודי $F''=f$ ב-$J$.'
       - id: chain
-        label: 'לפי כלל השרשרת $F\circ\varphi$ גזירה ב-$[a,b]$ ו-$(F\circ\varphi)''(x)=f(\varphi(x))\,\varphi''(x)$.'
+        label: 'לפי כלל השרשרת $F\circ\varphi$ גזירה ב-$(a,b)$ ו-$(F\circ\varphi)''(x)=f(\varphi(x))\,\varphi''(x)$; והיא רציפה ב-$[a,b]$ כהרכבה של רציפות.'
       - id: integrable
-        label: 'הפונקציה $f(\varphi(x))\varphi''(x)$ רציפה ב-$[a,b]$, ולכן אינטגרבילית, ו-$F\circ\varphi$ פונקציה קדומה שלה.'
+        label: 'הפונקציה $f(\varphi(x))\varphi''(x)$ רציפה ב-$[a,b]$, ולכן אינטגרבילית, ו-$F\circ\varphi$ פונקציה קדומה שלה ב-$(a,b)$.'
       - id: nl-left
         label: 'לפי ניוטון-לייבניץ האגף השמאלי שווה $F(\varphi(b))-F(\varphi(a))$.'
       - id: nl-right
@@ -360,7 +360,7 @@ questions:
     order: [F, chain, integrable, nl-left, nl-right]
     correctFeedback: >-
       נכון. שימו לב איפה נכנסה כל הנחה: רציפות $f$ נותנת פונקציה קדומה, רציפות $\varphi'$ נותנת
-      אינטגרביליות של האגף השמאלי, ואף שלב לא דורש ש-$\varphi$ תהיה חד-חד-ערכית.
+      אינטגרביליות של האגף השמאלי, ואף שלב לא דורש ש-$\varphi$ תהיה חד-חד-ערכית. כש-$J$ אינו פתוח מרחיבים קודם את $f$ לקטע פתוח (למה 2.1.5א), כדי שכלל השרשרת יחול גם כש-$\varphi(x)$ הוא קצה של $J$.
     wrongFeedback: >-
       ההוכחה עוברת דרך פונקציה קדומה: קודם בונים אותה, אחר כך גוזרים את ההרכבה, ורק אז מפעילים
       ניוטון-לייבניץ, פעם לכל אגף.
@@ -390,7 +390,7 @@ questions:
     objectives: [OBJ-2.1-2, OBJ-2.1-3]
     level: exam
     prompt: >-
-      חשבו את $I=\int_0^{\pi}\frac{x\sin x}{1+\cos^2x}\,dx$. תשובה מדויקת (למשל pi^2/4).
+      חשבו את $I=\int_0^{\pi}\frac{x\sin x}{1+\cos^2x}\,dx$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 2.467401100272
     tolerance: 0.001
     correctFeedback: >-

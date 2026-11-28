@@ -17,3 +17,22 @@
     עצמו שואף לאינסוף.
   reject: []
   lesson: '2.6'
+- id: asymptotic-equivalence
+  term: שקילות אסימפטוטית
+  en: asymptotic equivalence
+  symbol: 'a_n\sim b_n'
+  definition: >-
+    לסדרות חיוביות, $a_n\sim b_n$ פירושו $\lim_{n\to\infty}\frac{a_n}{b_n}=1$: השגיאה היחסית שואפת לאפס. ההפרש
+    $a_n-b_n$ אינו חייב לשאוף לאפס, ויכול לשאוף לאינסוף. למשל $n+1\sim n$, ו-$n^2+n\sim n^2$ אף שההפרש $n$.
+  reject: []
+  lesson: '2.6'
+- id: central-binomial-coefficient
+  term: המקדם הבינומי המרכזי
+  en: central binomial coefficient
+  symbol: '\binom{2n}{n}=\frac{(2n)!}{(n!)^2}'
+  definition: >-
+    המקדם $\binom{2n}{n}$ הוא מספר הדרכים לבחור $n$ מתוך $2n$, ולכן
+    $\frac{1}{4^n}\binom{2n}{n}$ היא ההסתברות לקבל בדיוק $n$ פעמים "עץ" ב-$2n$ הטלות של מטבע הוגן.
+    מנוסחת וואליס (מסקנה 2.6.4): $\frac{\sqrt n}{4^n}\binom{2n}{n}\to\frac{1}{\sqrt\pi}$.
+  reject: []
+  lesson: '2.6'

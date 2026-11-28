@@ -8,7 +8,7 @@
     פונקציה קדומה של $f$ בקטע היא $F$ גזירה עם $F'(x)=f(x)$ **בכל** נקודה. הפונקציה הצוברת היא כזו כש-$f$
     רציפה (המשפט היסודי), אבל לא תמיד: לפונקציית הסימן ב-$[-1,1]$ הפונקציה הצוברת $|x|-1$ אינה גזירה ב-$0$,
     ולפונקציית הסימן אין פונקציה קדומה כלל.
-  remedy: { lesson: '2.1', label: 'ההגדרה של פונקציה קדומה' }
+  remedy: { lesson: '2.1', anchor: 'antiderivative-recall', label: 'ההגדרה של פונקציה קדומה' }
 
 - id: MC-c2-antiderivative-is-unique
   title: חושבים שלפונקציה יש פונקציה קדומה אחת, ושוכחים את הקבוע
@@ -17,7 +17,7 @@
   truth: >-
     אם $F$ פונקציה קדומה אז גם $F+C$ לכל קבוע $C$, ובקטע אלה כל הפונקציות הקדומות. תנאי כמו $F(1)=5$ בוחר
     אחת מהן: $F(x)=x^3+2x+2$.
-  remedy: { lesson: '2.1', label: 'שתי פונקציות קדומות בקטע נבדלות בקבוע' }
+  remedy: { lesson: '2.1', anchor: 'differ-by-constant', label: 'שתי פונקציות קדומות בקטע נבדלות בקבוע' }
 
 - id: MC-c2-subst-forget-factor
   title: מחליפים את dx ב-du בלי הגורם הקבוע שבא מהנגזרת הפנימית
@@ -26,7 +26,7 @@
   truth: >-
     $du=u'(x)\,dx$ במלואו: $du=2x\,dx$, ולכן $x\,dx=\frac{du}{2}$; $du=-\sin x\,dx$, ולכן $\sin x\,dx=-du$.
     בדיקה בגזירה של התשובה מגלה כל גורם חסר.
-  remedy: { lesson: '2.1', label: 'כלל ההצבה: מה קורה ל-dx' }
+  remedy: { lesson: '2.1', anchor: 'du-bookkeeping', label: 'כלל ההצבה: מה קורה ל-dx' }
 
 - id: MC-c2-subst-no-du
   title: בוחרים הצבה שהנגזרת שלה אינה מופיעה באינטגרל, או משאירים את x אחרי ההצבה
@@ -36,7 +36,7 @@
   truth: >-
     ההצבה $u=\varphi(x)$ עובדת כשהאינטגרנד הוא $g(\varphi(x))\,\varphi'(x)$: הנגזרת $\varphi'$ מופיעה כגורם
     ונבלעת ב-$du$. אחרי ההצבה האינטגרל כולו ב-$u$; אם נשאר $x$, ההצבה לא בוצעה עד הסוף.
-  remedy: { lesson: '2.1', label: 'בחירת הצבה' }
+  remedy: { lesson: '2.1', anchor: 'choosing-substitution', label: 'בחירת הצבה' }
 
 - id: MC-c2-numerator-not-derivative
   title: לוקחים לוגריתם של המכנה גם כשהמונה אינו הנגזרת שלו
@@ -45,7 +45,7 @@
   truth: >-
     $\int\frac{u'(x)}{u(x)}dx=\ln|u(x)|+C$ רק כשהמונה הוא בדיוק הנגזרת של המכנה (עד קבוע). למשל
     $\left(\ln(1+x^2)\right)'=\frac{2x}{1+x^2}$, ולכן $\int\frac{dx}{1+x^2}=\arctan x+C$ ולא לוגריתם.
-  remedy: { lesson: '2.1', label: 'הצבה: מונה שהוא נגזרת המכנה' }
+  remedy: { lesson: '2.1', anchor: 'log-derivative', label: 'הצבה: מונה שהוא נגזרת המכנה' }
 
 - id: MC-c2-subst-limits-unchanged
   title: באינטגרל מסוים מחליפים את המשתנה ומשאירים את הגבולות הישנים
@@ -54,7 +54,7 @@
   truth: >-
     בכלל ההצבה הגבולות עוברים עם המשתנה: $\int_a^b f(\varphi(x))\varphi'(x)\,dx=\int_{\varphi(a)}^{\varphi(b)}f(u)\,du$.
     כאן $\int_0^1u^2\,du=\frac13$. אפשר גם לחזור ל-$x$ ולהציב את הגבולות הישנים, אבל לא לערבב.
-  remedy: { lesson: '2.1', label: 'כלל ההצבה לאינטגרל מסוים' }
+  remedy: { lesson: '2.1', anchor: 'limits-move', label: 'כלל ההצבה לאינטגרל מסוים' }
 
 - id: MC-c2-subst-needs-injective
   title: חושבים שבכלל ההצבה לאינטגרל מסוים הפונקציה המוצבת חייבת להיות חד-חד-ערכית
@@ -64,7 +64,7 @@
     ההוכחה עוברת דרך פונקציה קדומה $F$ של $f$: $(F\circ\varphi)'=f(\varphi)\varphi'$, ושני האגפים שווים
     $F(\varphi(b))-F(\varphi(a))$. היא דורשת רציפות של $f$ ושל $\varphi'$, לא הפיכות. הפיכות נדרשת כשמציבים
     $x=\psi(t)$ וצריך לבטא את $t$ דרך $x$.
-  remedy: { lesson: '2.1', label: 'ההוכחה של כלל ההצבה' }
+  remedy: { lesson: '2.1', anchor: 'not-injective', label: 'ההוכחה של כלל ההצבה' }
 
 - id: MC-c2-divide-by-inner-derivative
   title: מחלקים בנגזרת הפנימית גם כשהיא אינה קבועה
@@ -73,7 +73,7 @@
   truth: >-
     חלוקה בנגזרת הפנימית נכונה רק כשהיא קבוע, כלומר לביטוי פנימי לינארי $ax+b$. גזירה מראה את הטעות:
     $\left(\frac{e^{x^2}}{2x}\right)'=e^{x^2}\left(1-\frac{1}{2x^2}\right)$.
-  remedy: { lesson: '2.1', label: 'בדיקה בגזירה' }
+  remedy: { lesson: '2.1', anchor: 'check-by-differentiation', label: 'בדיקה בגזירה' }
 
 - id: MC-c2-elementary-antiderivative-exists
   title: מבלבלים בין קיום פונקציה קדומה לבין קיום נוסחה אלמנטרית שלה
@@ -84,7 +84,7 @@
     לכל פונקציה רציפה בקטע יש פונקציה קדומה, $\int_a^xf(t)\,dt$ (המשפט היסודי). לחלק מהן, כמו $e^{x^2}$, אין
     נוסחה בפונקציות האלמנטריות. לפונקציות רציונליות, לעומת זאת, תמיד יש: שברים חלקיים נותנים פונקציה
     רציונלית, לוגריתמים וארקטנגנסים.
-  remedy: { lesson: '2.1', label: 'פונקציה קדומה קיימת, נוסחה לא תמיד' }
+  remedy: { lesson: '2.1', anchor: 'non-elementary', label: 'פונקציה קדומה קיימת, נוסחה לא תמיד' }
 
 - id: MC-c2-recurring-integral
   title: כשהאינטגרל המקורי חוזר באמצע החישוב, חושבים שהחישוב נכשל או שוכחים לפתור בשבילו
@@ -93,7 +93,7 @@
   truth: >-
     $I=A-I$ היא משוואה ב-$I$: $I=\frac A2$. כך מחשבים $\int e^x\sin x\,dx$ (שתי אינטגרציות בחלקים), וכך
     $\int_0^\pi\frac{x\sin x}{1+\cos^2x}dx$ (ההצבה $x=\pi-t$).
-  remedy: { lesson: '2.2', label: 'כשהאינטגרל חוזר על עצמו' }
+  remedy: { lesson: '2.2', anchor: 'recurring', label: 'כשהאינטגרל חוזר על עצמו' }
 
 - id: MC-c2-one-constant-non-interval
   title: חושבים ששתי פונקציות קדומות נבדלות בקבוע אחד גם כשהתחום אינו קטע
@@ -103,7 +103,7 @@
   truth: >-
     ההוכחה מפעילה את משפט לגרנז' על קטע $[x,y]$ שמוכל בתחום, ולכן היא עובדת רק בקטע. בתחום שהוא איחוד של שני
     קטעים יש קבוע נפרד לכל קטע: $F=\ln x+C_1$ ל-$x>0$ ו-$F=\ln(-x)+C_2$ ל-$x<0$.
-  remedy: { lesson: '2.1', label: 'שתי פונקציות קדומות בקטע נבדלות בקבוע' }
+  remedy: { lesson: '2.1', anchor: 'differ-by-constant', label: 'שתי פונקציות קדומות בקטע נבדלות בקבוע' }
 
 - id: MC-c2-symmetry-assumed
   title: מניחים שהצבה ששולחת את הקטע לעצמו אינה משנה את האינטגרנד
@@ -113,4 +113,4 @@
   truth: >-
     אחרי ההצבה האינטגרנד הוא $(\pi-t)\,g(\pi-t)$. הזהות נכונה כש-$g(\pi-t)=g(t)$, למשל $g(x)=f(\sin x)$, ונכשלת
     ל-$g(x)=x$: $\frac{\pi^3}{3}\ne\frac{\pi^3}{4}$.
-  remedy: { lesson: '2.1', label: 'הצבה שמשקפת את הקטע' }
+  remedy: { lesson: '2.1', anchor: 'reflection', label: 'הצבה שמשקפת את הקטע' }

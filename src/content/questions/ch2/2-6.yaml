@@ -62,11 +62,12 @@ questions:
     objectives: [OBJ-2.6-2]
     level: basic
     prompt: >-
-      חשבו את $\lim_{n\to\infty}\frac{\sqrt[n]{n!}}{n}$. תשובה מדויקת (למשל 1/e).
+      חשבו את $\lim_{n\to\infty}\frac{\sqrt[n]{n!}}{n}$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 0.367879441171
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac1e$. לפי סטירלינג $\sqrt[n]{n!}=\left(\sqrt{2\pi n}\right)^{1/n}\frac ne\,(1+o(1))^{1/n}$, ו-$(2\pi n)^{1/(2n)}\to1$.
+      נכון, $\frac1e$ (מסקנה 2.6.5א). גם מסטירלינג: עם $r_n=\frac{n!}{\sqrt{2\pi n}\left(\frac ne\right)^n}\to1$,
+      $\frac{\sqrt[n]{n!}}{n}=\frac1e\left(\sqrt{2\pi n}\right)^{1/n}r_n^{1/n}$, ושני הגורמים האחרונים שואפים ל-$1$.
     wrongFeedback: 'הציבו את סטירלינג והוציאו שורש $n$-י מכל גורם.'
     commonWrong:
       - value: 1
@@ -83,7 +84,7 @@ questions:
     objectives: [OBJ-2.6-3]
     level: basic
     prompt: >-
-      חשבו את $\int_1^4\ln x\,dx$ (חסם תחתון ל-$\ln4!$). תשובה מדויקת (למשל 4ln(4)-3).
+      חשבו את $\int_1^4\ln x\,dx$ (חסם תחתון ל-$\ln4!$). תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 2.545177444479
     tolerance: 0.001
     correctFeedback: >-
@@ -134,7 +135,7 @@ questions:
     objectives: [OBJ-2.6-1]
     level: mid
     prompt: >-
-      חשבו את $5\,W_5\,W_4$. תשובה מדויקת (למשל pi/2).
+      חשבו את $5\,W_5\,W_4$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 1.570796326795
     tolerance: 0.001
     correctFeedback: >-
@@ -160,17 +161,18 @@ questions:
       - text: לא נכון
         correct: true
         feedback: >-
-          נכון. ההפרש שואף לאינסוף: הוא בערך $\frac{n!}{12n}$. ב-$n=10$ הוא כבר כ-$30{,}104$.
+          נכון. ההפרש חיובי ושואף לאינסוף (מסקנה 2.6.7א). ב-$n=10$ הוא כבר כ-$30{,}104$.
       - text: נכון
         feedback: >-
-          $a_n\sim b_n$ פירושו $\frac{a_n}{b_n}\to1$, כלומר $a_n-b_n=o(b_n)$, ו-$o$ של משהו ששואף לאינסוף יכול
-          לשאוף לאינסוף בעצמו. ב-$n=10$ ההפרש כ-$30{,}104$.
+          $a_n\sim b_n$ פירושו $\frac{a_n}{b_n}\to1$, כלומר $\frac{a_n-b_n}{b_n}\to0$: ההפרש קטן ביחס ל-$b_n$, ולא
+          בהכרח קטן בעצמו. כש-$b_n\to\infty$, ההפרש יכול לשאוף לאינסוף. ב-$n=10$ ההפרש כ-$30{,}104$.
         misconception: MC-c2-asymptotic-difference
     reasons:
       - text: 'מנה ששואפת ל-$1$ אומרת שההפרש קטן **ביחס** ל-$n!$, ו-$n!\to\infty$'
         correct: true
         feedback: >-
-          בדיוק. $n!-s_n=s_n\left(\frac{n!}{s_n}-1\right)$, ו-$s_n\to\infty$ גדל מהר יותר מש-$\frac{n!}{s_n}-1$ קטן.
+          בדיוק. $n!-s_n=s_n\left(\frac{n!}{s_n}-1\right)$, ו-$s_n\to\infty$ גדל מהר יותר מש-$\frac{n!}{s_n}-1$ קטן: לפי
+          מסקנה 2.6.7א, $n!-s_n\ge\frac{s_n}{24n^2}$ ל-$n\ge3$.
       - text: 'אם מנה של שתי סדרות שואפת ל-$1$, ההפרש שלהן שואף ל-$0$'
         feedback: >-
           $a_n=n+1$, $b_n=n$: המנה שואפת ל-$1$ וההפרש $1$. $a_n=n^2+n$, $b_n=n^2$: ההפרש $n\to\infty$.
@@ -181,7 +183,7 @@ questions:
     objectives: [OBJ-2.6-2]
     level: mid
     prompt: >-
-      חשבו את $\lim_{n\to\infty}\frac{\sqrt n}{4^n}\binom{2n}{n}$. תשובה מדויקת (למשל 1/sqrt(pi)).
+      חשבו את $\lim_{n\to\infty}\frac{\sqrt n}{4^n}\binom{2n}{n}$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 0.564189583548
     tolerance: 0.001
     correctFeedback: >-
@@ -207,7 +209,8 @@ questions:
       - text: נכון
         correct: true
         feedback: >-
-          נכון. לכן $n\ln n-n+1\le\ln n!\le(n+1)\ln(n+1)-n$, ומכאן $\ln n!=n\ln n-n+O(\ln n)$.
+          נכון. לכן $n\ln n-n+1\le\ln n!\le(n+1)\ln(n+1)-n$, ומכאן
+          $1\le\ln n!-(n\ln n-n)\le\ln(n+1)+1$ (כי $n\ln\left(1+\frac1n\right)\le1$).
       - text: לא נכון
         feedback: >-
           בדקו את $n=4$: $\int_1^4\ln x\,dx\approx2.545$, $\ln24\approx3.178$, $\int_1^5\ln x\,dx\approx4.047$. וזה
@@ -260,7 +263,7 @@ questions:
     level: exam
     prompt: >-
       בעזרת הזהות $nW_nW_{n-1}=\frac\pi2$ והגבול $\frac{W_n}{W_{n-1}}\to1$, חשבו את $\lim_{n\to\infty}\sqrt n\,W_n$.
-      תשובה מדויקת (למשל sqrt(pi/2)).
+      תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 1.253314137316
     tolerance: 0.001
     correctFeedback: >-

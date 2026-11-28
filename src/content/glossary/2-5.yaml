@@ -18,3 +18,56 @@
     $\pi\int_a^b\left(f^2-g^2\right)$.
   reject: []
   lesson: '2.5'
+- id: area-between-graphs
+  term: שטח בין גרפים
+  en: area between graphs
+  symbol: '\int_a^b\big(f(x)-g(x)\big)\,dx'
+  definition: >-
+    ל-$f,g$ אינטגרביליות ב-$[a,b]$ עם $g\le f$, השטח של התחום $\{(x,y):a\le x\le b,\ g(x)\le y\le f(x)\}$ מוגדר
+    כ-$\int_a^b(f-g)$. כשהגרפים נחתכים, השטח שביניהם הוא $\int_a^b|f-g|$. ההגדרה מוצדקת בסכומי דרבו: מלבנים בתוך
+    התחום ומלבנים שמכסים אותו כולאים את המספר הזה, ורק אותו.
+  reject: []
+  lesson: '2.5'
+- id: inscribed-polygon
+  term: קו שבור חסום
+  en: inscribed polygon (of a graph)
+  symbol: '\ell(f,P)=\sum_{i=1}^n\sqrt{\Delta x_i^2+\big(f(x_i)-f(x_{i-1})\big)^2}'
+  definition: >-
+    לחלוקה $P=\{x_0<\dots<x_n\}$ של $[a,b]$, הקו השבור שמחבר את הנקודות $(x_i,f(x_i))$ שעל הגרף, לפי הסדר. אורכו
+    $\ell(f,P)$ הוא סכום אורכי הקטעים הישרים שלו (לפי פיתגורס).
+  reject: []
+  lesson: '2.5'
+- id: rectifiable
+  term: גרף בעל אורך
+  en: rectifiable graph
+  definition: >-
+    הגרף של $f$ ב-$[a,b]$ הוא בעל אורך אם הסופרמום $L(f)$ של אורכי הקווים השבורים החסומים בו סופי. גרף של פונקציה
+    גזירה ברציפות הוא בעל אורך; הגרף של $x\sin\frac1x$ ב-$[0,1]$ רציף ואינו בעל אורך.
+  reject: []
+  lesson: '2.5'
+- id: disc-method
+  term: שיטת הדיסקות
+  en: disc method
+  symbol: 'V=\pi\int_a^b f(x)^2\,dx'
+  definition: >-
+    חישוב נפח של גוף סיבוב סביב ציר ה-$x$ כאינטגרל של שטחי החתכים: החתך ב-$x$ הוא עיגול ברדיוס $f(x)$, ששטחו
+    $\pi f(x)^2$. ההגדרה מוצדקת בגלילים חסומים וחוסמים, שנפחיהם הם $\pi$ כפול סכומי דרבו של $f^2$.
+  reject: []
+  lesson: '2.5'
+- id: washer-method
+  term: שיטת הטבעות
+  en: washer method
+  symbol: 'V=\pi\int_a^b\big(f(x)^2-g(x)^2\big)\,dx'
+  definition: >-
+    נפח הגוף שמתקבל מסיבוב התחום שבין $0\le g\le f$ סביב ציר ה-$x$: החתך ב-$x$ הוא טבעת, עיגול ברדיוס $f(x)$ בלי
+    עיגול ברדיוס $g(x)$, ששטחה $\pi\left(f(x)^2-g(x)^2\right)$, ולא $\pi\big(f(x)-g(x)\big)^2$.
+  reject: []
+  lesson: '2.5'
+- id: gabriels-horn
+  term: קרן גבריאל
+  en: Gabriel's horn (Torricelli's trumpet)
+  definition: >-
+    הגוף שמתקבל מסיבוב הגרף של $\frac1x$, $x\ge1$, סביב ציר ה-$x$. על $[1,b]$ נפחו $\pi\left(1-\frac1b\right)$, ששואף
+    ל-$\pi$, ואילו השטח שמתחת לגרף על $[1,b]$ הוא $\ln b$, ששואף לאינסוף. בפרק 3 זה יקבל שם: אינטגרל מוכלל.
+  reject: []
+  lesson: '2.5'

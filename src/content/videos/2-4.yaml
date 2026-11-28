@@ -1,0 +1,29 @@
+# Videos of lesson 2.4 (trigonometric substitutions and roots). Each id verified by YouTube oEmbed on 2026-11-28
+# (HTTP 200, title and channel as below); lengths from the watch page's lengthSeconds, descriptions from the watch page.
+# Neither video has chapters or captions listed on the watch page.
+- id: v-2-4-half-angle
+  youtubeId: 3l-4K1GrR9A
+  title: אינפי 1 - הצבה אוניברסלית - אלעד עטייא
+  channel: אלעד עטייא
+  lang: he
+  captions: []
+  start: 0
+  minutes: 16
+  why: >-
+    לפי תיאור הסרטון: מתי ואיך משתמשים בהצבה $t=\tan\frac x2$, שבקורסים רבים נקראת "ההצבה האוניברסלית", והיא
+    הצבת טנגנס חצי הזווית של טענה 2.4.3 ומשפט 2.4.4. השוו את הנוסחאות ל-$\sin x$, ל-$\cos x$ ול-$dx$ לטענה 2.4.3,
+    ובדקו בכל דוגמה באיזה קטע ההצבה מוגדרת: טענה 2.4.5 מראה מה קורה כשהקטע מכיל את $\pi$.
+  verified: 2026-11-28
+- id: v-2-4-roots
+  youtubeId: -nqY1_PoJOk
+  title: אינפי 1 - אינטגרציה של פונקציה אי רציונלית (יעני משהו עם שורש) - אלעד עטייא
+  channel: אלעד עטייא
+  lang: he
+  captions: []
+  start: 0
+  minutes: 19
+  why: >-
+    לפי תיאור הסרטון: מה מציבים כשנתקלים באינטגרלים פשוטים יחסית עם שורשים. השוו את ההצבות שבסרטון לשלוש
+    ההצבות של טענה 2.4.8, ובכל הצבה שאלו את השאלה של השיעור: באיזה קטע נבחר המשתנה החדש, ומה הסימן של מה
+    שיוצא מהשורש.
+  verified: 2026-11-28

@@ -60,7 +60,7 @@ questions:
     objectives: [OBJ-2.5-2]
     level: basic
     prompt: >-
-      חשבו את אורך הגרף של $f(x)=x^{3/2}$ בקטע $[0,4]$. תשובה מדויקת (למשל (8/27)(10sqrt(10)-1)).
+      חשבו את אורך הגרף של $f(x)=x^{3/2}$ בקטע $[0,4]$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 9.073415289387
     tolerance: 0.001
     correctFeedback: >-
@@ -110,7 +110,7 @@ questions:
     level: basic
     prompt: >-
       מסובבים את חצי העיגול $y=\sqrt{4-x^2}$, $-2\le x\le2$, סביב ציר ה-$x$ ומקבלים כדור ברדיוס $2$. חשבו את
-      נפחו בשיטת הדיסקות. תשובה מדויקת (למשל 32pi/3).
+      נפחו בשיטת הדיסקות. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 33.510321638291
     tolerance: 0.001
     correctFeedback: >-
@@ -129,7 +129,7 @@ questions:
     objectives: [OBJ-2.5-1]
     level: mid
     prompt: >-
-      חשבו את השטח של התחום שבין הגרפים של $\sin x$ ושל $\cos x$ בקטע $[0,\pi]$. תשובה מדויקת (למשל 2sqrt(2)).
+      חשבו את השטח של התחום שבין הגרפים של $\sin x$ ושל $\cos x$ בקטע $[0,\pi]$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 2.828427124746
     tolerance: 0.001
     correctFeedback: >-
@@ -199,7 +199,7 @@ questions:
     objectives: [OBJ-2.5-2]
     level: mid
     prompt: >-
-      חשבו את אורך הגרף של $f(x)=\ln(\cos x)$ בקטע $\left[0,\frac\pi4\right]$. תשובה מדויקת (למשל ln(1+sqrt(2))).
+      חשבו את אורך הגרף של $f(x)=\ln(\cos x)$ בקטע $\left[0,\frac\pi4\right]$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 0.88137358702
     tolerance: 0.001
     correctFeedback: >-
@@ -218,7 +218,7 @@ questions:
     objectives: [OBJ-2.5-2]
     level: mid
     prompt: >-
-      חשבו את אורך הגרף של $f(x)=\sqrt{1-x^2}$ בקטע $\left[0,\frac12\right]$. תשובה מדויקת (למשל pi/6).
+      חשבו את אורך הגרף של $f(x)=\sqrt{1-x^2}$ בקטע $\left[0,\frac12\right]$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 0.523598775598
     tolerance: 0.001
     correctFeedback: >-
@@ -238,7 +238,7 @@ questions:
     objectives: [OBJ-2.5-3]
     level: mid
     prompt: >-
-      מסובבים סביב ציר ה-$x$ את התחום שבין $y=x$ ל-$y=x^2$ בקטע $[0,1]$. חשבו את נפח הגוף. תשובה מדויקת (למשל 2pi/15).
+      מסובבים סביב ציר ה-$x$ את התחום שבין $y=x$ ל-$y=x^2$ בקטע $[0,1]$. חשבו את נפח הגוף. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 0.418879020479
     tolerance: 0.001
     correctFeedback: >-
@@ -261,7 +261,7 @@ questions:
     objectives: [OBJ-2.5-3]
     level: mid
     prompt: >-
-      מסובבים סביב ציר ה-$x$ את התחום שמתחת ל-$y=\sin x$, $0\le x\le\pi$. חשבו את הנפח. תשובה מדויקת (למשל pi^2/2).
+      מסובבים סביב ציר ה-$x$ את התחום שמתחת ל-$y=\sin x$, $0\le x\le\pi$. חשבו את הנפח. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 4.934802200545
     tolerance: 0.001
     correctFeedback: >-
@@ -364,7 +364,7 @@ questions:
     level: exam
     prompt: >-
       מסובבים את העיגול $x^2+(y-2)^2\le1$ סביב ציר ה-$x$ ומקבלים טורוס. חשבו את נפחו בשיטת הטבעות. תשובה
-      מדויקת (למשל 4pi^2).
+      מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 39.478417604357
     tolerance: 0.001
     correctFeedback: >-
@@ -383,3 +383,64 @@ questions:
           $2\pi^2=8\pi\cdot\frac\pi4$: לקחתם את $\int_{-1}^1\sqrt{1-x^2}\,dx$ כשטח רבע עיגול. על $[-1,1]$ זה שטח
           **חצי** עיגול היחידה, $\frac\pi2$, וכפול $8\pi$ זה $4\pi^2$.
     hints: ['$(2+s)^2-(2-s)^2=8s$.']
+
+  - id: Q-2.5-continuous-length
+    type: twotier
+    objectives: [OBJ-2.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $f$ רציפה בקטע הסגור $[a,b]$, אז הגרף שלה בעל אורך, כלומר $L(f)<\infty$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $f(x)=x\sin\frac1x$, $f(0)=0$, רציפה ב-$[0,1]$, ו-$L(f)=\infty$ (טענה 2.5.7).
+      - text: נכון
+        feedback: >-
+          רציפות אינה מספיקה. ל-$x\sin\frac1x$ (עם $0$ ב-$0$) יש אינסוף פסגות ושקעים ליד $0$, והקו השבור דרכם ארוך
+          כרצוננו.
+        misconception: MC-c2-continuous-has-length
+    reasons:
+      - text: 'קו שבור דרך הנקודות $\frac{1}{\frac\pi2+k\pi}$ ארוך לפחות כמו $\sum_k\frac{1}{\frac\pi2+k\pi}$, וזה מתבדר בהשוואה לטור ההרמוני'
+        correct: true
+        feedback: >-
+          בדיוק. בנקודות האלה $f=\pm\frac{1}{\frac\pi2+k\pi}$ בסימנים מתחלפים, וכל קטע של הקו השבור ארוך לפחות
+          כמו ההפרש האנכי שלו.
+      - text: 'פונקציה רציפה בקטע סגור חסומה, ולכן גם אורך הגרף שלה חסום'
+        feedback: >-
+          חסימות של הגובה אינה חוסמת את האורך: $x\sin\frac1x$ חסומה ב-$1$ בקטע, והגרף שלה עולה ויורד אינסוף פעמים.
+        misconception: MC-c2-continuous-has-length
+      - text: 'הנוסחה $\int_a^b\sqrt{1+f''^2}$ נותנת תמיד מספר סופי'
+        feedback: >-
+          הנוסחה דורשת ש-$f'$ קיימת ורציפה ב-$[a,b]$ (משפט 2.5.6). ל-$x\sin\frac1x$ אין נגזרת ב-$0$, והנגזרת שלה אינה
+          חסומה ליד $0$.
+        misconception: MC-c2-continuous-has-length
+
+  - id: Q-2.5-staircase
+    type: mc
+    objectives: [OBJ-2.5-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מדרגות עם $n$ צעדים מ-$(0,0)$ ל-$(1,1)$: כל צעד הוא $\frac1n$ ימינה ואחר כך $\frac1n$ למעלה. כש-$n$ גדל, כל נקודה של
+      המדרגות קרובה לאלכסון $y=x$ עד כדי $\frac1n$. מה נכון?
+    choices:
+      - text: 'אורך המדרגות $2$ לכל $n$, ואורך האלכסון $\sqrt2$: קרבה של עקומות אינה גוררת קרבה של אורכים'
+        correct: true
+        feedback: >-
+          נכון. לכן הגדרה 2.5.4 משתמשת בקווים שבורים שקודקודיהם **על** הגרף: הקטע מ-$(x_{i-1},x_{i-1})$ ל-$(x_i,x_i)$
+          באורך $\sqrt2\,\Delta x_i$, והסכום $\sqrt2$.
+      - text: 'אורך המדרגות שואף ל-$\sqrt2$, אורך האלכסון'
+        feedback: >-
+          כל מדרגה תורמת $\frac1n+\frac1n$, ויש $n$ מדרגות: האורך $2$ לכל $n$, ואינו משתנה.
+        misconception: MC-c2-length-of-approximations
+      - text: 'האלכסון באורך $2$, כי הוא הגבול של המדרגות'
+        feedback: >-
+          לפי פיתגורס האלכסון באורך $\sqrt2$. האורך אינו עובר לגבול כשעקומות מתקרבות זו לזו.
+        misconception: MC-c2-length-of-approximations
+      - text: 'אין לאלכסון אורך מוגדר, כי הקירובים נותנים מספר אחר'
+        feedback: >-
+          לאלכסון יש אורך לפי הגדרה 2.5.4: כל קו שבור חסום בו הוא האלכסון עצמו, באורך $\sqrt2$. המדרגות אינן קו שבור
+          חסום בגרף, כי הפינות שלהן אינן על האלכסון.
+        misconception: MC-c2-length-of-approximations

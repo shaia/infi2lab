@@ -1,0 +1,482 @@
+# Workbook of lesson 2.2 — integration by parts, reduction formulas, Taylor with integral remainder.
+# Objectives (src/course.ts):
+#   OBJ-2.2-1  prove the integration-by-parts formula and apply it, also when the integral returns
+#   OBJ-2.2-2  derive the reduction formula for powers of sine and compute with it
+#   OBJ-2.2-3  deduce Taylor's formula with integral remainder from integration by parts
+# Every number and antiderivative below was recomputed with sympy on 2026-11-28 (each antiderivative by
+# simplify(diff(F) - f) = 0); the Putnam limit was also probed with mpmath at r = 10, 100, 1000.
+lesson: '2.2'
+practice:
+  - id: W-2.2-01
+    level: basic
+    objectives: [OBJ-2.2-1]
+    prompt: >-
+      מצאו פונקציה קדומה, וציינו את הקטע שבו היא פונקציה קדומה. בדקו כל תשובה בגזירה.
+
+      (א) $x\ln x$.
+
+      (ב) $xe^{-2x}$.
+    answer: >-
+      (א) $\frac{x^2\ln x}{2}-\frac{x^2}{4}+C$ בקרן $x>0$. (ב) $-\frac{(2x+1)e^{-2x}}{4}+C$ על כל הישר.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) הגורם $\ln x$ נעשה פשוט בגזירה ($\frac1x$), ולכן $u=\ln x$ ו-$v'=x$. ב-(ב) החזקה $x$ יורדת בגזירה,
+          ולכן $u=x$ ו-$v'=e^{-2x}$.
+      - kind: computation
+        text: >-
+          (א) בקרן $x>0$: $u=\ln x$, $u'=\frac1x$, $v=\frac{x^2}{2}$. לפי משפט 2.2.1 (א),
+          $\int x\ln x\,dx=\frac{x^2}{2}\ln x-\int\frac{x^2}{2}\cdot\frac1x\,dx=\frac{x^2\ln x}{2}-\frac{x^2}{4}+C$.
+      - kind: check
+        text: >-
+          $\left(\frac{x^2\ln x}{2}-\frac{x^2}{4}\right)'=x\ln x+\frac{x^2}{2}\cdot\frac1x-\frac x2=x\ln x$.
+      - kind: computation
+        text: >-
+          (ב) על הישר: $u=x$, $v'=e^{-2x}$, $v=-\frac{e^{-2x}}{2}$ (מסקנה 2.1.4א (א)). לפי משפט 2.2.1 (א),
+          $\int xe^{-2x}\,dx=-\frac{xe^{-2x}}{2}+\int\frac{e^{-2x}}{2}\,dx=-\frac{xe^{-2x}}{2}-\frac{e^{-2x}}{4}+C$.
+      - kind: check
+        text: >-
+          $\left(-\frac{(2x+1)e^{-2x}}{4}\right)'=-\frac{2e^{-2x}}{4}+\frac{2(2x+1)e^{-2x}}{4}=\frac{4x\,e^{-2x}}{4}=xe^{-2x}$.
+      - kind: result
+        text: >-
+          (א) $\int x\ln x\,dx=\frac{x^2\ln x}{2}-\frac{x^2}{4}+C$ בקרן $x>0$; (ב)
+          $\int xe^{-2x}\,dx=-\frac{(2x+1)e^{-2x}}{4}+C$ על כל הישר.
+
+  - id: W-2.2-02
+    level: basic
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      חשבו בעזרת מסקנה 2.2.4 (תשובות מדויקות), ובדקו כל תשובה מול טענה 2.2.5:
+
+      (א) $\int_0^{\pi/2}\cos^9x\,dx$.
+
+      (ב) $\int_0^{\pi/2}\sin^{12}x\,dx$.
+    answer: '(א) $\frac{128}{315}$; (ב) $\frac{231\pi}{2048}$.'
+    solution:
+      - kind: theorem
+        text: >-
+          לפי מסקנה 2.2.4 (ג), $\int_0^{\pi/2}\cos^nx\,dx=W_n$; לפי (ב), $W_{2m+1}=\frac{(2m)!!}{(2m+1)!!}$ ו-
+          $W_{2m}=\frac{(2m-1)!!}{(2m)!!}\cdot\frac\pi2$.
+      - kind: computation
+        text: >-
+          (א) $m=4$: $W_9=\frac{8!!}{9!!}=\frac{8\cdot6\cdot4\cdot2}{9\cdot7\cdot5\cdot3\cdot1}=\frac{384}{945}=\frac{128}{315}\approx0.4063$.
+      - kind: computation
+        text: >-
+          (ב) $m=6$: $W_{12}=\frac{11!!}{12!!}\cdot\frac\pi2=\frac{10395}{46080}\cdot\frac\pi2=\frac{231}{1024}\cdot\frac\pi2=\frac{231\pi}{2048}\approx0.3544$.
+      - kind: check
+        text: >-
+          לפי טענה 2.2.5 הסדרה יורדת, ולכן צריך $W_{12}<W_9<W_0=\frac\pi2$: $0.3544<0.4063<1.571$. וגם, $W_{10}=\frac{63\pi}{512}\approx0.3866$
+          (מהשיעור) נמצא ביניהם, כמו שצריך.
+      - kind: result
+        text: '(א) $\frac{128}{315}$; (ב) $\frac{231\pi}{2048}$.'
+
+  - id: W-2.2-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.2-3]
+    prompt: >-
+      יהי $T_n(x)=\sum_{k=0}^n\frac{x^k}{k!}$ פולינום טיילור מסדר $n$ של $e^x$ סביב $0$. הוכיחו בעזרת משפט 2.2.6 ש-
+      $e^x>T_n(x)$ לכל $x>0$ ולכל $n\ge0$.
+    answer: 'השארית $\frac1{n!}\int_0^xe^t(x-t)^n\,dt$ היא אינטגרל של פונקציה רציפה, אי-שלילית וחיובית ב-$t=0$, ולכן חיובית.'
+    solution:
+      - kind: given
+        text: '$f=e^x$ גזירה כל מספר פעמים על הישר, וכל הנגזרות $e^x$, רציפות ולכן אינטגרביליות בכל קטע סגור.'
+      - kind: idea
+        text: >-
+          משפט 2.2.6 נותן את ההפרש $e^x-T_n(x)$ כאינטגרל. צריך רק לראות שהאינטגרנד אי-שלילי, וחיובי בנקודה אחת.
+      - kind: theorem
+        text: >-
+          לפי משפט 2.2.6 עם $J=\mathbb{R}$ ו-$a=0$: $e^x-T_n(x)=\frac1{n!}\int_0^xe^t(x-t)^n\,dt$.
+      - kind: step
+        text: >-
+          יהי $x>0$. על $[0,x]$ הפונקציה $g(t)=e^t(x-t)^n$ רציפה, $g(t)\ge0$ כי $x-t\ge0$, ו-$g(0)=x^n>0$. לפי טענה
+          1.4.2א (א), $\int_0^xg>0$.
+      - kind: check
+        text: >-
+          עם $n=1$ ו-$x=1$: $e\approx2.718>2=T_1(1)$. ועם $x<0$ הטענה יכולה להיכשל: $T_1(-1)=0<e^{-1}$, אבל
+          $T_2(-1)=\frac12>e^{-1}\approx0.368$. שם $(x-t)^n$ מחליף סימן עם $n$, ובדיוק לכן ההוכחה דרשה $x>0$.
+      - kind: result
+        text: 'לכל $x>0$ ולכל $n\ge0$: $e^x-T_n(x)=\frac1{n!}\int_0^xe^t(x-t)^n\,dt>0$.'
+
+  - id: W-2.2-04
+    level: mid
+    objectives: [OBJ-2.2-1]
+    prompt: >-
+      חשבו את $I(x)=\int_0^xe^{2t}\cos t\,dt$ לכל $x\in\mathbb{R}$ בעזרת שתי אינטגרציות בחלקים, והסיקו את
+      $\int_0^{\pi}e^{2x}\cos x\,dx$ (תשובה מדויקת). בדקו את הפונקציה הקדומה בגזירה.
+    answer: >-
+      $I(x)=\frac{e^{2x}(2\cos x+\sin x)-2}{5}$; $\int_0^\pi e^{2x}\cos x\,dx=-\frac{2\left(e^{2\pi}+1\right)}{5}$.
+    solution:
+      - kind: idea
+        text: >-
+          כמו בטענה 2.2.2: בשתי האינטגרציות $v'=e^{2t}$, והאינטגרל המקורי חוזר, הפעם עם מקדם $-\frac14$. כיוון
+          שעובדים עם $\int_0^x$, המשוואה היא בין מספרים.
+      - kind: computation
+        text: >-
+          נקבע $x$, ו-$K(x)=\int_0^xe^{2t}\sin t\,dt$. עם $u=\cos t$, $v=\frac{e^{2t}}2$ (משפט 2.2.1 (ב)):
+          $I(x)=\left[\frac{e^{2t}\cos t}{2}\right]_0^x+\frac12K(x)=\frac{e^{2x}\cos x-1}{2}+\frac12K(x)$.
+      - kind: computation
+        text: >-
+          עם $u=\sin t$, $v=\frac{e^{2t}}2$: $K(x)=\frac{e^{2x}\sin x}{2}-\frac12I(x)$ (האיבר שבגבולות ב-$0$ מתאפס).
+      - kind: step
+        text: >-
+          מציבים: $I(x)=\frac{e^{2x}\cos x-1}{2}+\frac{e^{2x}\sin x}{4}-\frac14I(x)$. מכפילים ב-$4$ ומעבירים אגף:
+          $5I(x)=e^{2x}(2\cos x+\sin x)-2$.
+      - kind: check
+        text: >-
+          $G(x)=\frac{e^{2x}(2\cos x+\sin x)}{5}$: $G'(x)=\frac{2e^{2x}(2\cos x+\sin x)+e^{2x}(-2\sin x+\cos x)}{5}=\frac{5e^{2x}\cos x}{5}=e^{2x}\cos x$.
+      - kind: computation
+        text: >-
+          עם $x=\pi$: $\cos\pi=-1$, $\sin\pi=0$, ולכן $I(\pi)=\frac{-2e^{2\pi}-2}{5}=-\frac{2(e^{2\pi}+1)}{5}\approx-214.6$.
+      - kind: check
+        text: >-
+          הסימן סביר: על $\left(\frac\pi2,\pi\right)$ האינטגרנד שלילי וגדול בהרבה (בגלל $e^{2x}$) מאשר על $\left(0,\frac\pi2\right)$,
+          שם הוא חיובי.
+      - kind: result
+        text: >-
+          $\int_0^xe^{2t}\cos t\,dt=\frac{e^{2x}(2\cos x+\sin x)-2}{5}$, ו-$\int_0^\pi e^{2x}\cos x\,dx=-\frac{2(e^{2\pi}+1)}{5}$.
+
+  - id: W-2.2-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.2-1]
+    prompt: >-
+      תהי $f$ גזירה פעמיים ב-$[a,b]$ עם $f''$ אינטגרבילית שם, ו-$f(a)=f(b)=0$.
+
+      (א) הוכיחו ש-$\int_a^bf\,f''=-\int_a^b\left(f'\right)^2$, ולכן $\int_a^bf\,f''\le0$.
+
+      (ב) הפריכו: "אם $f''\ge0$ ב-$[a,b]$, אז $\int_a^bf\,f''\ge0$." (רמז: מה הסימן של $f$ עצמה?)
+    answer: >-
+      (א) אינטגרציה בחלקים עם $u=f$, $v=f'$: האיבר שבגבולות מתאפס. (ב) $f(x)=x^2-x$ על $[0,1]$: $f''=2\ge0$
+      ו-$\int_0^1f\,f''=-\frac13<0$.
+    solution:
+      - kind: idea
+        text: >-
+          $f\,f''=u\,v'$ עם $u=f$ ו-$v=f'$; התנאים $f(a)=f(b)=0$ מוחקים את האיבר שבגבולות, ונשאר $-\int u'v=-\int(f')^2$.
+      - kind: step
+        text: >-
+          (א) $f$ גזירה ב-$[a,b]$, ו-$f'$ גזירה שם, ולכן רציפה (משפט 6.1.6 באינפי 1) ואינטגרבילית (משפט 1.3.2). כלומר
+          $u=f$ ו-$v=f'$ גזירות ב-$[a,b]$, ו-$u'=f'$, $v'=f''$ אינטגרביליות.
+      - kind: theorem
+        text: >-
+          לפי משפט 2.2.1 (ב): $\int_a^bf\,f''=\big[f\,f'\big]_a^b-\int_a^b\left(f'\right)^2=0-\int_a^b(f')^2$, כי $f(a)=f(b)=0$.
+      - kind: step
+        text: >-
+          $(f')^2\ge0$, ולפי משפט 1.4.2, $\int_a^b(f')^2\ge0$. לכן $\int_a^bf\,f''\le0$.
+      - kind: step
+        text: >-
+          (ב) הטענה סותרת את (א) לכל $f$ שאינה קבועה: $f(x)=x^2-x$ על $[0,1]$ מקיימת $f(0)=f(1)=0$ ו-$f''=2\ge0$.
+          אבל $\int_0^1(x^2-x)\cdot2\,dx=2\left(\frac13-\frac12\right)=-\frac13<0$. הסיבה: $f''\ge0$ אינו אומר דבר על הסימן
+          של $f$, וכאן $f\le0$ בכל הקטע.
+      - kind: check
+        text: >-
+          לפי (א): $-\int_0^1(2x-1)^2\,dx=-\left[\frac{(2x-1)^3}{6}\right]_0^1=-\frac13$. אותו מספר. ועם $f=\sin$ על $[0,\pi]$:
+          $\int_0^\pi\sin\cdot(-\sin)=-\frac\pi2=-\int_0^\pi\cos^2$.
+      - kind: result
+        text: >-
+          (א) $\int_a^bf\,f''=-\int_a^b(f')^2\le0$. (ב) לא נכון: $f(x)=x^2-x$ על $[0,1]$ נותנת $-\frac13$.
+
+  - id: W-2.2-06
+    level: mid
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      (א) הוכיחו לכל $n\ge2$ ולכל $x\in\mathbb{R}$:
+      $\int_0^x\cos^nt\,dt=\frac{\cos^{n-1}x\sin x}{n}+\frac{n-1}{n}\int_0^x\cos^{n-2}t\,dt$.
+
+      (ב) מצאו פונקציה קדומה של $\cos^4x$ על כל הישר, ובדקו אותה בגזירה.
+    answer: >-
+      (ב) $\int\cos^4x\,dx=\frac{\cos^3x\sin x}{4}+\frac{3\sin x\cos x}{8}+\frac{3x}{8}+C$.
+    solution:
+      - kind: idea
+        text: >-
+          כמו בטענה 2.2.3, עם התפקידים של סינוס וקוסינוס מוחלפים: $u=\cos^{n-1}t$, $v'=\cos t$, $v=\sin t$. אחרי
+          $\sin^2=1-\cos^2$ האינטגרל המקורי חוזר.
+      - kind: step
+        text: >-
+          (א) נסמן $C_k(x)=\int_0^x\cos^kt\,dt$. $u'(t)=-(n-1)\cos^{n-2}t\sin t$ (כלל השרשרת), וכל הפונקציות רציפות.
+          לפי משפט 2.2.1 (ב):
+          $C_n(x)=\big[\cos^{n-1}t\sin t\big]_0^x+(n-1)\int_0^x\cos^{n-2}t\sin^2t\,dt$, והאיבר שבגבולות הוא
+          $\cos^{n-1}x\sin x$, כי $\sin0=0$.
+      - kind: step
+        text: >-
+          לפי $\sin^2t=1-\cos^2t$ ומשפט 1.4.1: $\int_0^x\cos^{n-2}t\sin^2t\,dt=C_{n-2}(x)-C_n(x)$. מציבים ומעבירים אגף:
+          $nC_n(x)=\cos^{n-1}x\sin x+(n-1)C_{n-2}(x)$, שוויון בין מספרים, ומחלקים ב-$n$.
+      - kind: computation
+        text: >-
+          (ב) עם $n=2$: $C_2(x)=\frac{\cos x\sin x}{2}+\frac x2$. עם $n=4$:
+          $C_4(x)=\frac{\cos^3x\sin x}{4}+\frac34\left(\frac{\cos x\sin x}{2}+\frac x2\right)=\frac{\cos^3x\sin x}{4}+\frac{3\sin x\cos x}{8}+\frac{3x}{8}$.
+          $C_4$ היא פונקציה קדומה של $\cos^4$ (מסקנה 1.5.6), וכך כל $C_4+C$.
+      - kind: check
+        text: >-
+          גזירה, עם $\sin^2=1-\cos^2$: $\left(\frac{\cos^3x\sin x}{4}\right)'=\frac{-3\cos^2x\sin^2x+\cos^4x}{4}=\cos^4x-\frac34\cos^2x$,
+          ו-$\left(\frac{3\sin x\cos x}{8}+\frac{3x}{8}\right)'=\frac{3(\cos^2x-\sin^2x)}{8}+\frac38=\frac34\cos^2x$. הסכום הוא $\cos^4x$.
+          בדיקה נוספת: ב-$x=\frac\pi2$ מקבלים $\frac{3\pi}{16}=W_4$, כמו שמסקנה 2.2.4 (ג) דורשת.
+      - kind: result
+        text: >-
+          $\int_0^x\cos^n=\frac{\cos^{n-1}x\sin x}{n}+\frac{n-1}{n}\int_0^x\cos^{n-2}$, ו-
+          $\int\cos^4x\,dx=\frac{\cos^3x\sin x}{4}+\frac{3\sin x\cos x}{8}+\frac{3x}{8}+C$ על כל הישר.
+
+  - id: W-2.2-07
+    level: mid
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      (א) הוכיחו ש-$\int_0^{\pi}\sin^nx\,dx=2W_n$ לכל $n\ge0$, כאשר $W_n=\int_0^{\pi/2}\sin^nx\,dx$.
+
+      (ב) חשבו את $\int_0^{\pi}\sin^8x\,dx$ (תשובה מדויקת).
+    answer: '(ב) $\frac{35\pi}{128}$.'
+    solution:
+      - kind: idea
+        text: >-
+          מפצלים את $[0,\pi]$ בנקודה $\frac\pi2$. ההצבה $x=\pi-s$ מעבירה את החצי הימני לשמאלי, ו-$\sin(\pi-s)=\sin s$.
+      - kind: step
+        text: >-
+          (א) לפי משפט 1.4.3: $\int_0^\pi\sin^n=\int_0^{\pi/2}\sin^n+\int_{\pi/2}^{\pi}\sin^n$.
+      - kind: theorem
+        text: >-
+          $\varphi(s)=\pi-s$ גזירה ברציפות ב-$\left[0,\frac\pi2\right]$, $\varphi(0)=\pi$, $\varphi\left(\frac\pi2\right)=\frac\pi2$, ו-$\sin^n$ רציפה.
+          לפי משפט 2.1.5: $\int_0^{\pi/2}\sin^n(\pi-s)\cdot(-1)\,ds=\int_\pi^{\pi/2}\sin^nx\,dx=-\int_{\pi/2}^{\pi}\sin^nx\,dx$.
+      - kind: step
+        text: >-
+          לפי טענה 4.2.5 (ו) באינפי 1, $\sin(\pi-s)=\sin s$. לכן $\int_{\pi/2}^{\pi}\sin^nx\,dx=\int_0^{\pi/2}\sin^ns\,ds=W_n$,
+          והסכום הוא $2W_n$.
+      - kind: computation
+        text: >-
+          (ב) לפי מסקנה 2.2.4 (ב) עם $m=4$: $W_8=\frac{7!!}{8!!}\cdot\frac\pi2=\frac{105}{384}\cdot\frac\pi2=\frac{35\pi}{256}$. לכן
+          $\int_0^\pi\sin^8x\,dx=\frac{35\pi}{128}\approx0.859$.
+      - kind: check
+        text: >-
+          $0\le\sin^8\le1$ על $[0,\pi]$, ולכן התוצאה בין $0$ ל-$\pi$ (משפט 1.4.7 (א)). ועם $n=1$ הנוסחה נותנת
+          $\int_0^\pi\sin x\,dx=2W_1=2$, הערך המוכר.
+      - kind: result
+        text: '(א) $\int_0^\pi\sin^n=2W_n$; (ב) $\int_0^\pi\sin^8x\,dx=\frac{35\pi}{128}$.'
+
+  - id: W-2.2-08
+    level: exam
+    objectives: [OBJ-2.2-3]
+    prompt: >-
+      הוכיחו בעזרת משפט 2.2.6 ש-$\cos x\ge1-\frac{x^2}{2}$ לכל $x\in\mathbb{R}$.
+    answer: >-
+      ב-$[0,\pi]$ השארית $\frac12\int_0^x\sin t\,(x-t)^2\,dt\ge0$; מעבר ל-$\pi$ אגף ימין קטן מ-$-1$; והזוגיות מטפלת
+      ב-$x<0$.
+    solution:
+      - kind: given
+        text: '$f=\cos$ גזירה כל מספר פעמים על הישר; $f(0)=1$, $f''(0)=0$, $f''''(0)=-1$, $f''''''=\sin$ רציפה.'
+      - kind: idea
+        text: >-
+          $1-\frac{x^2}{2}$ הוא $T_2$ של $\cos$ סביב $0$, והשארית האינטגרלית מסדר $2$ היא אינטגרל של $\sin t\,(x-t)^2$.
+          כש-$0\le x\le\pi$ האינטגרנד אי-שלילי. מחוץ לקטע הזה מספיקה הערכה גסה.
+      - kind: theorem
+        text: >-
+          לפי משפט 2.2.6 עם $J=\mathbb{R}$, $a=0$, $n=2$: $\cos x=1-\frac{x^2}{2}+\frac12\int_0^x\sin t\,(x-t)^2\,dt$.
+      - kind: step
+        text: >-
+          $0\le x\le\pi$: על $[0,x]$, $\sin t\ge0$ (טענה 4.2.5 (ז) באינפי 1, ו-$\sin0=0$) ו-$(x-t)^2\ge0$. לפי משפט 1.4.2
+          האינטגרל אי-שלילי, ו-$\cos x\ge1-\frac{x^2}{2}$.
+      - kind: step
+        text: >-
+          $x>\pi$: $x^2>\pi^2>9$, ולכן $1-\frac{x^2}{2}<1-\frac92<-1\le\cos x$.
+      - kind: step
+        text: >-
+          $x<0$: שני האגפים זוגיים ($\cos(-x)=\cos x$), ו-$-x>0$ נופל לאחד המקרים הקודמים.
+      - kind: check
+        text: >-
+          ב-$x=1$: $\cos1\approx0.5403\ge0.5$. וההוכחה צריכה את שני המקרים: כש-$\pi<x<2\pi$, $\sin t$ שלילי בחלק
+          מהקטע, והאינטגרל לבד לא מראה את הסימן.
+      - kind: result
+        text: '$\cos x\ge1-\frac{x^2}{2}$ לכל $x$ ממשי.'
+
+  - id: W-2.2-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      יהי $W_n=\int_0^{\pi/2}\sin^nx\,dx$.
+
+      (א) הוכיחו ש-$W_n\to0$ כש-$n\to\infty$. (אל תשתמשו בנוסחה הסגורה; הסתכלו על הקטע $\left[0,\frac\pi2-\delta\right]$ ועל השאר בנפרד.)
+
+      (ב) הוכיחו ש-$W_n\ge\frac{\pi}{2(n+1)}$ לכל $n\ge0$. (רמז: הראו ש-$\frac{\sin x}{x}$ יורדת ב-$\left(0,\frac\pi2\right]$.)
+    answer: >-
+      (א) $W_n\le\frac\pi2\sin^n\left(\frac\pi2-\delta\right)+\delta$, והאיבר הראשון שואף ל-$0$. (ב) $\sin x\ge\frac{2x}{\pi}$
+      ב-$\left[0,\frac\pi2\right]$, ו-$\int_0^{\pi/2}\left(\frac{2x}\pi\right)^n\,dx=\frac{\pi}{2(n+1)}$.
+    solution:
+      - kind: idea
+        text: >-
+          ליד $\frac\pi2$ הפונקציה $\sin^n$ קרובה ל-$1$, אבל שם הקטע קצר; הרחק משם $\sin^n$ קטנה כמו חזקה של מספר קטן
+          מ-$1$. ב-(ב) מחליפים את $\sin x$ בפונקציה לינארית מתחתיה שאת החזקות שלה קל לבצע לה אינטגרציה.
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon\in(0,\pi)$, $\delta=\frac\varepsilon2$ ו-$b=\frac\pi2-\delta$. $\sin$ עולה ב-$\left[0,\frac\pi2\right]$, ולכן
+          $0\le\sin^nx\le\sin^nb$ על $[0,b]$, ו-$0\le\sin^nx\le1$ על $\left[b,\frac\pi2\right]$.
+      - kind: step
+        text: >-
+          לפי משפט 1.4.3 ומשפט 1.4.7 (א): $W_n\le b\sin^nb+\delta\le\frac\pi2\sin^nb+\frac\varepsilon2$.
+      - kind: step
+        text: >-
+          $0<\sin b<1$, ולכן $\sin^nb\to0$ (טענה 2.8.1 (א) באינפי 1): יש $N$ כך ש-$\frac\pi2\sin^nb<\frac\varepsilon2$ לכל $n>N$.
+          לכן $0<W_n<\varepsilon$ לכל $n>N$ (החיוביות מטענה 2.2.5), כלומר $W_n\to0$.
+      - kind: step
+        text: >-
+          (ב) $g(x)=\frac{\sin x}{x}$ ב-$\left(0,\frac\pi2\right]$: $g'(x)=\frac{x\cos x-\sin x}{x^2}$. לפי משפט 4.2.7 באינפי 1,
+          $x<\tan x$ ב-$\left(0,\frac\pi2\right)$, וכפל ב-$\cos x>0$ נותן $x\cos x<\sin x$. לכן $g'<0$ ב-$\left(0,\frac\pi2\right)$, ו-$g$, הרציפה ב-$\left(0,\frac\pi2\right]$,
+          יורדת שם כולל הקצה $\frac\pi2$ (טענה 6.7.2 (א) שם), ו-$g(x)\ge g\left(\frac\pi2\right)=\frac2\pi$. כלומר $\sin x\ge\frac{2x}{\pi}\ge0$ ב-$\left[0,\frac\pi2\right]$ (ב-$0$ בשוויון).
+      - kind: computation
+        text: >-
+          לכן $\sin^nx\ge\left(\frac{2x}{\pi}\right)^n$, ולפי משפט 1.4.2:
+          $W_n\ge\left(\frac2\pi\right)^n\int_0^{\pi/2}x^n\,dx=\left(\frac2\pi\right)^n\frac{(\pi/2)^{n+1}}{n+1}=\frac{\pi}{2(n+1)}$.
+      - kind: check
+        text: >-
+          $W_1=1\ge\frac\pi4\approx0.785$; $W_{10}=\frac{63\pi}{512}\approx0.387\ge\frac{\pi}{22}\approx0.143$. החסם התחתון שואף
+          ל-$0$ בקצב $\frac1n$, כך ש-(א) ו-(ב) אינם סותרים: $W_n\to0$, אבל לא מהר יותר מ-$\frac{\pi}{2(n+1)}$.
+      - kind: result
+        text: '(א) $W_n\to0$; (ב) $W_n\ge\frac{\pi}{2(n+1)}$ לכל $n\ge0$.'
+
+  - id: W-2.2-10
+    level: exam
+    objectives: [OBJ-2.2-1]
+    prompt: >-
+      תהי $f$ גזירה פעמיים ב-$[a,b]$ עם $f''$ אינטגרבילית שם.
+
+      (א) הוכיחו את נוסחת השגיאה של כלל הטרפז:
+      $\int_a^bf-\frac{(b-a)\big(f(a)+f(b)\big)}{2}=-\frac12\int_a^b(x-a)(b-x)\,f''(x)\,dx$.
+
+      (ב) הסיקו: אם $f''\ge0$ ב-$[a,b]$, שטח הטרפז שבין המיתר לציר גדול או שווה ל-$\int_a^bf$. בדקו את (א) עם $f(x)=x^2$ על $[0,1]$.
+    answer: >-
+      (א) שתי אינטגרציות בחלקים, הראשונה עם $u=(x-a)(b-x)$, $v=f'$. (ב) אגף ימין אי-חיובי; עם $x^2$ שני האגפים $-\frac16$.
+    solution:
+      - kind: idea
+        text: >-
+          המשקל $(x-a)(b-x)$ מתאפס בשני הקצוות, ולכן באינטגרציה הראשונה האיבר שבגבולות נעלם; הנגזרת של המשקל לינארית,
+          ובאינטגרציה השנייה האיבר שבגבולות הוא בדיוק שטח הטרפז.
+      - kind: step
+        text: >-
+          $f'$ גזירה ב-$[a,b]$, ולכן רציפה ואינטגרבילית (משפט 6.1.6 באינפי 1, משפט 1.3.2); גם $f$ רציפה. נסמן
+          $p(x)=(x-a)(b-x)$; $p'(x)=a+b-2x$.
+      - kind: theorem
+        text: >-
+          לפי משפט 2.2.1 (ב) עם $u=p$, $v=f'$ ($v'=f''$ אינטגרבילית):
+          $\int_a^bp\,f''=\big[p\,f'\big]_a^b-\int_a^b(a+b-2x)f'(x)\,dx=-\int_a^b(a+b-2x)f'(x)\,dx$, כי $p(a)=p(b)=0$.
+      - kind: theorem
+        text: >-
+          שוב, עם $u=a+b-2x$, $v=f$: $\int_a^b(a+b-2x)f'=\big[(a+b-2x)f\big]_a^b+2\int_a^bf=-(b-a)f(b)-(b-a)f(a)+2\int_a^bf$.
+      - kind: step
+        text: >-
+          מציבים: $\int_a^bp\,f''=(b-a)\big(f(a)+f(b)\big)-2\int_a^bf$. מחלקים ב-$(-2)$ ומקבלים את (א).
+      - kind: step
+        text: >-
+          (ב) אם $f''\ge0$, אז $p\,f''\ge0$ על $[a,b]$ (כי $p\ge0$ שם), ולפי משפט 1.4.2 אגף ימין של (א) קטן או שווה ל-$0$.
+          כלומר $\int_a^bf\le\frac{(b-a)(f(a)+f(b))}{2}$, שהוא שטח הטרפז.
+      - kind: check
+        text: >-
+          $f=x^2$ על $[0,1]$: אגף שמאל $\frac13-\frac12=-\frac16$; אגף ימין $-\frac12\int_0^1x(1-x)\cdot2\,dx=-\left(\frac12-\frac13\right)=-\frac16$.
+      - kind: result
+        text: >-
+          $\int_a^bf-\frac{(b-a)(f(a)+f(b))}{2}=-\frac12\int_a^b(x-a)(b-x)f''$; כש-$f''\ge0$ כלל הטרפז מעריך את האינטגרל
+          מלמעלה.
+
+challenge:
+  - id: W-2.2-c1
+    stars: 1
+    objectives: [OBJ-2.2-1, OBJ-2.2-3]
+    prompt: >-
+      תהי $f$ רציפה ב-$[a,b]$. נגדיר $F_1(x)=\int_a^xf$, ולכל $k\ge1$, $F_{k+1}(x)=\int_a^xF_k$, ל-$x\in[a,b]$.
+
+      (א) הוכיחו ש-$\int_a^b\left(\int_a^tf(s)\,ds\right)dt=\int_a^b(b-t)\,f(t)\,dt$: אינטגרל כפול נעשה אינטגרל אחד.
+
+      (ב) הוכיחו שלכל $n\ge1$: $F_n(b)=\frac1{(n-1)!}\int_a^b(b-t)^{n-1}f(t)\,dt$.
+    answer: >-
+      (א) אינטגרציה בחלקים עם $u=F_1$ ו-$v=t-b$. (ב) $F_n^{(k)}(a)=0$ ל-$k<n$ ו-$F_n^{(n)}=f$; משפט 2.2.6 מסדר $n-1$ סביב $a$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) כותבים את האינטגרנד החיצוני כ-$F_1\cdot1$ ובוחרים את הפונקציה הקדומה של $1$ שמתאפסת ב-$b$: $v=t-b$. ב-(ב)
+          $F_n$ היא פונקציה שכל הנגזרות שלה עד סדר $n-1$ מתאפסות ב-$a$, ולכן פולינום טיילור שלה שם הוא $0$, והכול
+          שארית.
+      - kind: step
+        text: >-
+          (א) $f$ רציפה, ולפי משפט 1.5.3 $F_1$ גזירה ב-$[a,b]$ (חד-צדדית בקצוות) עם $F_1'=f$ רציפה. $v(t)=t-b$, $v'=1$.
+          לפי משפט 2.2.1 (ב):
+          $\int_a^bF_1\cdot1\,dt=\big[F_1(t)(t-b)\big]_a^b-\int_a^bf(t)(t-b)\,dt=0-0+\int_a^b(b-t)f(t)\,dt$, כי $F_1(a)=0$ ו-$b-b=0$.
+      - kind: step
+        text: >-
+          (ב) נרחיב את $f$ לישר: $\tilde f=f$ על $[a,b]$, $\tilde f=f(a)$ משמאל ל-$a$ ו-$\tilde f=f(b)$ מימין ל-$b$ (כמו
+          בלמה 2.1.5א); $\tilde f$ רציפה על הישר. נגדיר $\tilde F_1(x)=\int_a^x\tilde f$ ו-$\tilde F_{k+1}(x)=\int_a^x\tilde F_k$ לכל
+          $x\in\mathbb{R}$. על $[a,b]$, $\tilde F_k=F_k$.
+      - kind: step
+        text: >-
+          לפי מסקנה 1.5.6 בקטע הפתוח $\mathbb{R}$, כל $\tilde F_k$ גזירה על הישר עם $\tilde F_{k+1}'=\tilde F_k$ ו-$\tilde F_1'=\tilde f$; כולן
+          רציפות. לכן $\tilde F_n$ גזירה $n$ פעמים, $\tilde F_n^{(j)}=\tilde F_{n-j}$ ל-$j<n$, ו-$\tilde F_n^{(n)}=\tilde f$ רציפה.
+      - kind: step
+        text: >-
+          לכל $j<n$, $\tilde F_n^{(j)}(a)=\tilde F_{n-j}(a)=\int_a^a=0$. לכן פולינום טיילור מסדר $n-1$ של $\tilde F_n$ סביב $a$ הוא
+          $0$.
+      - kind: theorem
+        text: >-
+          לפי משפט 2.2.6 עם $J=\mathbb{R}$, הסדר $n-1$ ו-$x=b$:
+          $F_n(b)=\tilde F_n(b)=0+\frac1{(n-1)!}\int_a^b\tilde f(t)(b-t)^{n-1}\,dt=\frac1{(n-1)!}\int_a^bf(t)(b-t)^{n-1}\,dt$.
+      - kind: check
+        text: >-
+          $n=2$ הוא (א). ובדיקה עם $f=\cos$ על $[0,1]$ ו-$n=3$: חישוב ישיר (sympy) של $F_3(1)$ מול
+          $\frac12\int_0^1(1-t)^2\cos t\,dt$ נותן הפרש $0$.
+      - kind: result
+        text: >-
+          (א) $\int_a^b\int_a^tf\,dt=\int_a^b(b-t)f(t)\,dt$; (ב) $F_n(b)=\frac1{(n-1)!}\int_a^b(b-t)^{n-1}f(t)\,dt$: אינטגרל חוזר
+          $n$ פעמים הוא אינטגרל אחד עם משקל.
+    source:
+      name: "George M. Bergman, Supplements to the Exercises in Chapters 1-7 of Walter Rudin's Principles of Mathematical Analysis"
+      year: 2006
+      problem: 'Exercise 6.6:2 (a) and (b) (Repeated integration reduces to a single integration)'
+      url: 'https://math.berkeley.edu/~gbergman/ug.hndts/m104_Rudin_exs.pdf'
+      verified: '2026-11-28'
+      adapted: true
+
+  - id: W-2.2-c2
+    stars: 2
+    objectives: [OBJ-2.2-1]
+    prompt: >-
+      לכל $r\ge1$ ממשי נגדיר $S(r)=\int_0^{\pi/2}x^r\sin x\,dx$ ו-$C(r)=\int_0^{\pi/2}x^r\cos x\,dx$. מצאו מספר ממשי $c$
+      ומספר חיובי $L$ כך ש-$\lim_{r\to\infty}\frac{r^c\,S(r)}{C(r)}=L$, והוכיחו.
+    answer: '$c=-1$ ו-$L=\frac2\pi$ (ובחירה אחרת של $c$ נותנת גבול $0$ או $\infty$).'
+    solution:
+      - kind: idea
+        text: >-
+          אינטגרציה בחלקים אחת מבטאת את $C(r)$ דרך $S(r+1)$, ואז השאלה היא על המנה $\frac{S(r+1)}{S(r)}$. כש-$r$ גדול,
+          $x^r$ מרוכזת ליד $\frac\pi2$, ולכן הכפלה נוספת ב-$x$ היא בערך הכפלה ב-$\frac\pi2$.
+      - kind: theorem
+        text: >-
+          לפי משפט 2.2.1 (ב) עם $u=\cos x$, $v=\frac{x^{r+1}}{r+1}$ ($v'=x^r$ רציפה):
+          $C(r)=\left[\frac{x^{r+1}\cos x}{r+1}\right]_0^{\pi/2}+\frac1{r+1}\int_0^{\pi/2}x^{r+1}\sin x\,dx=\frac{S(r+1)}{r+1}$, כי
+          $\cos\frac\pi2=0$. לכן $\frac{r^cS(r)}{C(r)}=r^c(r+1)\frac{S(r)}{S(r+1)}$.
+      - kind: step
+        text: >-
+          חסם עליון: על $\left[0,\frac\pi2\right]$, $x^{r+1}\sin x\le\frac\pi2x^r\sin x$ (כי $x^r\sin x\ge0$), ולפי משפט 1.4.2
+          $S(r+1)\le\frac\pi2S(r)$.
+      - kind: step
+        text: >-
+          חסם תחתון: יהי $0<\delta<\frac\pi2$, $b=\frac\pi2-\delta$. אז $S(r+1)\ge\int_b^{\pi/2}x^{r+1}\sin x\ge b\int_b^{\pi/2}x^r\sin x=b\left(S(r)-\int_0^bx^r\sin x\right)\ge b\left(S(r)-b^{r+1}\right)$,
+          כי $\int_0^bx^r\sin x\le\int_0^bx^r=\frac{b^{r+1}}{r+1}\le b^{r+1}$.
+      - kind: step
+        text: >-
+          מצד שני, עם $b'=\frac\pi2-\frac\delta2$: $S(r)\ge\int_{b'}^{\pi/2}x^r\sin x\ge\frac\delta2\,(b')^r\sin b'$, כי $x^r$ ו-$\sin$ עולות
+          שם. לכן $\frac{b^{r+1}}{S(r)}\le\frac{2b}{\delta\sin b'}\left(\frac{b}{b'}\right)^r\to0$ כש-$r\to\infty$, כי $0<\frac b{b'}<1$.
+      - kind: step
+        text: >-
+          מחלקים את החסם התחתון ב-$S(r)>0$: $\frac{S(r+1)}{S(r)}\ge b\left(1-\frac{b^{r+1}}{S(r)}\right)$, ולכן לכל $\delta$ יש $r_0$ כך
+          שלכל $r>r_0$, $\frac\pi2-2\delta\le\frac{S(r+1)}{S(r)}\le\frac\pi2$. כלומר $\frac{S(r+1)}{S(r)}\to\frac\pi2$.
+      - kind: computation
+        text: >-
+          לכן $\frac{r^cS(r)}{C(r)}=r^{c}(r+1)\cdot\frac{S(r)}{S(r+1)}$, והגורם האחרון שואף ל-$\frac2\pi$. עם $c=-1$,
+          $\frac{r+1}{r}\to1$ והגבול $\frac2\pi$. אם $c>-1$, $r^c(r+1)\to\infty$; אם $c<-1$, $r^c(r+1)\to0$. לכן $c=-1$ הוא
+          היחיד שנותן גבול חיובי סופי.
+      - kind: check
+        text: >-
+          בדיקה מספרית (mpmath): $\frac{S(r)}{r\,C(r)}$ שווה $0.7622$ ב-$r=10$, $0.6493$ ב-$r=100$ ו-$0.6379$ ב-$r=1000$,
+          ומתקרב ל-$\frac2\pi\approx0.6366$. בדיקה, לא הוכחה.
+      - kind: result
+        text: '$c=-1$, $L=\frac2\pi$.'
+    source:
+      name: The 72nd William Lowell Putnam Mathematical Competition (Kiran Kedlaya's Putnam archive)
+      year: 2011
+      problem: A3
+      url: https://kskedlaya.org/putnam-archive/2011.pdf
+      verified: '2026-11-28'
+      adapted: true

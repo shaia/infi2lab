@@ -30,7 +30,7 @@ questions:
     objectives: [OBJ-2.1-2]
     level: basic
     prompt: >-
-      חשבו את $\int_0^1\frac{x}{1+x^2}\,dx$. תשובה מדויקת (למשל ln(2)/2).
+      חשבו את $\int_0^1\frac{x}{1+x^2}\,dx$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 0.34657359028
     tolerance: 0.001
     correctFeedback: >-
@@ -73,7 +73,7 @@ questions:
     objectives: [OBJ-2.2-1]
     level: basic
     prompt: >-
-      חשבו את $\int_0^{\pi}x\sin x\,dx$. תשובה מדויקת (למשל pi).
+      חשבו את $\int_0^{\pi}x\sin x\,dx$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 3.14159265359
     tolerance: 0.001
     correctFeedback: >-
@@ -91,7 +91,7 @@ questions:
     objectives: [OBJ-1.2-3, OBJ-2.3-2]
     level: mid
     prompt: >-
-      חשבו את $\lim_{n\to\infty}\sum_{k=1}^n\frac{n}{n^2+k^2}$. תשובה מדויקת (למשל pi/4).
+      חשבו את $\lim_{n\to\infty}\sum_{k=1}^n\frac{n}{n^2+k^2}$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 0.785398163397
     tolerance: 0.001
     correctFeedback: >-
@@ -147,7 +147,7 @@ questions:
         feedback: >-
           $\frac\pi6=\int_0^{\pi/2}\sin^2x\,dx\cdot\int_0^{\pi/2}\cos^3x\,dx=\frac\pi4\cdot\frac23$: האינטגרל אינו כפלי.
         misconception: MC-c1-integral-multiplicative
-    hints: ['חזרו לשיעור 2.4: מכפלות של חזקות של סינוס וקוסינוס.']
+    hints: ['חזרו לשיעור 2.4: מכפלות של חזקות של סינוס וקוסינוס, טענה 2.4.1.']
 
   - id: Q-2-review-08
     type: expr
@@ -212,7 +212,7 @@ questions:
     objectives: [OBJ-2.5-1, OBJ-2.3-2]
     level: mid
     prompt: >-
-      חשבו את השטח של התחום הכלוא בין $y=\frac{1}{1+x^2}$ ל-$y=\frac{x^2}{2}$. תשובה מדויקת (למשל pi/2 - 1/3).
+      חשבו את השטח של התחום הכלוא בין $y=\frac{1}{1+x^2}$ ל-$y=\frac{x^2}{2}$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 1.237462993461
     tolerance: 0.001
     correctFeedback: >-
@@ -235,7 +235,7 @@ questions:
     objectives: [OBJ-2.5-2, OBJ-2.4-3]
     level: mid
     prompt: >-
-      חשבו את אורך הגרף של $y=\frac{x^2}{2}$ בקטע $[0,1]$. תשובה מדויקת (למשל (sqrt(2)+ln(1+sqrt(2)))/2).
+      חשבו את אורך הגרף של $y=\frac{x^2}{2}$ בקטע $[0,1]$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 1.147793574696
     tolerance: 0.001
     correctFeedback: >-
@@ -250,7 +250,7 @@ questions:
       - value: 1.333333333333
         feedback: '$\frac43=\int_0^1\left(1+x^2\right)dx$: חסר השורש.'
         misconception: MC-c2-arclength-formula
-    hints: ['חזרו לשיעור 2.5 (נוסחת האורך) ולשיעור 2.4 (שורש של ביטוי ריבועי).']
+    hints: ['חזרו לשיעור 2.5 (נוסחת האורך) ולשיעור 2.4 (שורש של ביטוי ריבועי, טענה 2.4.8 (ב)).']
 
   - id: Q-2-review-12
     type: numeric
@@ -314,7 +314,7 @@ questions:
     objectives: [OBJ-2.5-3, OBJ-2.2-1]
     level: exam
     prompt: >-
-      מסובבים סביב ציר ה-$x$ את התחום שמתחת ל-$y=\ln x$, $1\le x\le e$. חשבו את הנפח. תשובה מדויקת (למשל pi(e-2)).
+      מסובבים סביב ציר ה-$x$ את התחום שמתחת ל-$y=\ln x$, $1\le x\le e$. חשבו את הנפח. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 2.256548915494
     tolerance: 0.001
     correctFeedback: >-

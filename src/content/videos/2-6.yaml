@@ -1,0 +1,29 @@
+# Videos of lesson 2.6 (Wallis and Stirling, enrichment). Each id verified by YouTube oEmbed on 2026-11-28 (HTTP 200,
+# title and channel as below); lengths from the watch page's lengthSeconds, content only from the title and the
+# description (no chapters are listed in either).
+- id: v-2-6-stirling-he
+  youtubeId: v1qn7WexqKc
+  title: 2.2 פונקציה עצרת, נוסחת סטירלינג
+  channel: 'Igor DS: ИИ, Наука и Творчество'
+  lang: he
+  captions: []
+  start: 0
+  minutes: 12
+  why: >-
+    לפי תיאור הסרטון: הרצאה 2, חלק 2, בקורס מבוא להסתברות, על פונקציית העצרת, תכונותיה, ונוסחת סטירלינג כקירוב.
+    זו הרצאה מקורס בהסתברות, לא מקורס באינפי; השוו את הניסוח שם לניסוח המדויק של משפט 2.6.7 בשיעור, ושימו לב
+    שהקירוב הוא של מנה ששואפת ל-$1$, לא של הפרש.
+  verified: 2026-11-28
+- id: v-2-6-wallis-3b1b
+  youtubeId: 8GPy_UMV-08
+  title: The Wallis product for pi, proved geometrically
+  channel: 3Blue1Brown
+  lang: en
+  captions: []
+  start: 0
+  minutes: 26
+  why: >-
+    לפי תיאור הסרטון: הוכחה גאומטרית של מכפלת וואליס, בדרך אחרת לגמרי מזו של השיעור. התיאור עצמו מפנה למי
+    שרוצה להפוך את ההוכחה למדויקת. השוו: בשיעור כל הרעיון הוא שהמנה $\frac{W_{2n}}{W_{2n+1}}$ כלואה בין $1$
+    ל-$\frac{2n+1}{2n}$; חפשו מה ממלא את התפקיד הזה בהוכחה הגאומטרית.
+  verified: 2026-11-28

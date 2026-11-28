@@ -1,0 +1,515 @@
+# Workbook of lesson 2.4 — trigonometric substitutions and roots.
+# Objectives (src/course.ts):
+#   OBJ-2.4-1  integrate products of powers of sine and cosine
+#   OBJ-2.4-2  use the half-angle tangent substitution to turn a rational integral in sin, cos into a rational one
+#   OBJ-2.4-3  integrate with a square root of a quadratic by a trigonometric or hyperbolic substitution
+# Every antiderivative below was checked by differentiation and every number recomputed with sympy (2026-11-28;
+# scratchpad scripts check24.py, check24b.py, check24c.py). None repeats a worked example of the lesson, a bank question
+# (questions/ch2/2-4.yaml) or a review/exam question of chapter 2.
+lesson: '2.4'
+practice:
+  - id: W-2.4-01
+    level: basic
+    objectives: [OBJ-2.4-1]
+    prompt: >-
+      (א) חשבו את $\int\sin^5x\,dx$ על הישר.
+
+      (ב) חשבו את $\int_0^{\pi}\sin^5x\,dx$ (תשובה מדויקת), והשוו ל-$W_5$ של שיעור 2.2.
+    answer: >-
+      (א) $-\cos x+\frac23\cos^3x-\frac15\cos^5x+C$. (ב) $\frac{16}{15}=2W_5$.
+    solution:
+      - kind: idea
+        text: >-
+          החזקה של הסינוס אי-זוגית: לפי טענה 2.4.1 (ב) מפרידים $\sin x$ אחד, כותבים $\sin^4x=\left(1-\cos^2x\right)^2$,
+          ומציבים $u=\cos x$.
+      - kind: computation
+        text: >-
+          (א) $m=5=2\cdot2+1$, $n=0$: $q(u)=\left(1-u^2\right)^2=1-2u^2+u^4$, עם הפונקציה הקדומה
+          $Q(u)=u-\frac{2u^3}{3}+\frac{u^5}{5}$. לפי טענה 2.4.1 (ב), על הישר
+          $\int\sin^5x\,dx=-Q(\cos x)+C=-\cos x+\frac23\cos^3x-\frac15\cos^5x+C$.
+      - kind: check
+        text: >-
+          בגזירה: $\left(-\cos x+\frac23\cos^3x-\frac15\cos^5x\right)'=\sin x-2\cos^2x\sin x+\cos^4x\sin x
+          =\sin x\left(1-\cos^2x\right)^2=\sin^5x$.
+      - kind: computation
+        text: >-
+          (ב) לפי ניוטון-לייבניץ (משפט 1.5.5), עם $\cos\pi=-1$ ו-$\cos0=1$: $\int_0^\pi\sin^5x\,dx=-Q(-1)+Q(1)=2Q(1)$,
+          כי $Q$ אי-זוגית. $Q(1)=1-\frac23+\frac15=\frac{8}{15}$, ולכן האינטגרל $\frac{16}{15}$.
+      - kind: check
+        text: >-
+          $\sin(\pi-x)=\sin x$, ולכן לפי שיקוף הקטע (טענה 2.1.8) ואדיטיביות, $\int_0^\pi\sin^5=2\int_0^{\pi/2}\sin^5=2W_5$, ולפי
+          מסקנה 2.2.4 (ב), $W_5=\frac{4!!}{5!!}=\frac{8}{15}$. אותו מספר.
+      - kind: result
+        text: '(א) $-\cos x+\frac23\cos^3x-\frac15\cos^5x+C$ על הישר; (ב) $\frac{16}{15}$.'
+
+  - id: W-2.4-02
+    level: basic
+    objectives: [OBJ-2.4-1]
+    prompt: >-
+      ל-$\sin^3x\cos^3x$ שתי החזקות אי-זוגיות, ולכן יש שלוש דרכים: $u=\sin x$, $u=\cos x$, או לכתוב
+      $\sin^3x\cos^3x=\frac{\sin^32x}{8}$.
+
+      (א) חשבו בכל אחת משלוש הדרכים פונקציה קדומה על הישר.
+
+      (ב) שלוש התשובות נראות שונות. הוכיחו שכל שתיים מהן נבדלות בקבוע, ומצאו את הקבועים.
+    answer: >-
+      (א) $A=\frac{\sin^4x}4-\frac{\sin^6x}6$, $B=-\frac{\cos^4x}4+\frac{\cos^6x}6$,
+      $C=\frac{1}{16}\left(-\cos2x+\frac{\cos^32x}{3}\right)$. (ב) $A-B=\frac1{12}$, $A-C=\frac1{24}$, $B-C=-\frac1{24}$.
+    solution:
+      - kind: computation
+        text: >-
+          (א) לפי טענה 2.4.1 (א) עם $m=n=3$, $k=1$: $p(u)=u^3\left(1-u^2\right)=u^3-u^5$, ו-$A(x)=\frac{\sin^4x}4-\frac{\sin^6x}6$.
+          לפי (ב) של אותה טענה: $q(u)=\left(1-u^2\right)u^3$, אותו פולינום, ו-$B(x)=-\frac{\cos^4x}4+\frac{\cos^6x}6$.
+      - kind: computation
+        text: >-
+          הדרך השלישית: לפי טענה 2.4.2 (א), $\sin x\cos x=\frac{\sin2x}2$, ולכן $\sin^3x\cos^3x=\frac{\sin^32x}{8}$. לפי טענה 2.4.1 (ב)
+          עם $m=3$, $n=0$, $\int\sin^3u\,du=-\cos u+\frac{\cos^3u}{3}+C$, ולפי מסקנה 2.1.4א (א) עם $a=2$:
+          $C(x)=\frac18\cdot\frac12\left(-\cos2x+\frac{\cos^32x}3\right)$.
+      - kind: theorem
+        text: >-
+          (ב) שלושתן פונקציות קדומות של אותה פונקציה בקטע $\mathbb{R}$, ולכן לפי טענה 2.1.2 (א) כל שתיים נבדלות בקבוע. כדי
+          למצוא את הקבוע מספיק להציב נקודה אחת.
+      - kind: computation
+        text: >-
+          ב-$x=0$: $A(0)=0$, $B(0)=-\frac14+\frac16=-\frac1{12}$, $C(0)=\frac1{16}\left(-1+\frac13\right)=-\frac1{24}$. לכן
+          $A-B=\frac1{12}$, $A-C=\frac1{24}$ ו-$B-C=-\frac1{24}$.
+      - kind: check
+        text: >-
+          בדיקה ישירה של $A-B$: עם $s=\sin^2x$, $c=\cos^2x$, $s+c=1$, מתקיים $s^2+c^2=1-2sc$ ו-$s^3+c^3=1-3sc$, ולכן
+          $A-B=\frac{s^2+c^2}{4}-\frac{s^3+c^3}{6}=\frac{1-2sc}4-\frac{1-3sc}6=\frac1{12}$, בלי תלות ב-$x$.
+      - kind: result
+        text: >-
+          שלוש פונקציות קדומות שונות למראה, והפרשים קבועים: $A-B=\frac1{12}$, $A-C=\frac1{24}$. "התשובה בספר שונה משלי"
+          אינה טעות כל עוד ההפרש קבוע בקטע.
+
+  - id: W-2.4-03
+    level: basic
+    objectives: [OBJ-2.4-2]
+    prompt: >-
+      (א) חשבו את $\int\frac{dx}{1+\cos x}$ בקטע $(-\pi,\pi)$ בהצבת טנגנס חצי הזווית.
+
+      (ב) חשבו אותו שוב בעזרת הזהות $1+\cos x=2\cos^2\frac x2$, והשוו.
+
+      (ג) חשבו את $\int_{-\pi/2}^{\pi/2}\frac{dx}{1+\cos x}$.
+    answer: '(א) ו-(ב) $\tan\frac x2+C$; (ג) $2$.'
+    solution:
+      - kind: computation
+        text: >-
+          (א) $1+\cos x\ne0$ ב-$(-\pi,\pi)$, ו-$J^*=\mathbb{R}$. לפי טענה 2.4.3, $1+\cos x=\frac{2}{1+t^2}$, ולכן
+          $r(t)=\frac{1+t^2}{2}\cdot\frac{2}{1+t^2}=1$ ו-$H(t)=t$. לפי משפט 2.4.4, $\int\frac{dx}{1+\cos x}=\tan\frac x2+C$.
+      - kind: computation
+        text: >-
+          (ב) לפי טענה 4.2.5 (ג) באינפי 1, $\frac{1}{1+\cos x}=\frac12\cdot\frac{1}{\cos^2\frac x2}$. לפי טענה 2.1.3
+          ($\tan$ קדומה ל-$\frac1{\cos^2}$ ב-$\left(-\frac\pi2,\frac\pi2\right)$) ומסקנה 2.1.4א (א) עם $a=\frac12$:
+          $\int\frac{dx}{1+\cos x}=\frac12\cdot2\tan\frac x2+C=\tan\frac x2+C$. אותה תשובה בדיוק.
+      - kind: check
+        text: >-
+          בגזירה: $\left(\tan\frac x2\right)'=\frac{1}{2\cos^2\frac x2}=\frac{1}{1+\cos x}$.
+      - kind: computation
+        text: '(ג) לפי משפט 1.5.5: $\tan\frac\pi4-\tan\left(-\frac\pi4\right)=1-(-1)=2$.'
+      - kind: check
+        text: >-
+          ב-$\left[-\frac\pi2,\frac\pi2\right]$, $\frac12\le\frac{1}{1+\cos x}\le1$, ולכן לפי משפט 1.4.7 האינטגרל בין
+          $\frac\pi2$ ל-$\pi$; ו-$2$ ביניהם. ב-$x\to\pm\pi$ האינטגרנד לא חסום, ו-$\tan\frac x2\to\pm\infty$: כאן אין מה
+          להדביק (טענה 2.4.5 דורשת $f$ רציפה בכל הישר).
+      - kind: result
+        text: '$\int\frac{dx}{1+\cos x}=\tan\frac x2+C$ ב-$(-\pi,\pi)$, ו-$\int_{-\pi/2}^{\pi/2}\frac{dx}{1+\cos x}=2$.'
+
+  - id: W-2.4-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.4-1]
+    prompt: >-
+      יהיו $m,n\ge0$ שלמים. הוכיחו או הפריכו:
+
+      (א) אם $m$ אי-זוגי או $n$ אי-זוגי, אז $\int_0^{2\pi}\sin^mx\cos^nx\,dx=0$.
+
+      (ב) אם $m$ ו-$n$ שניהם זוגיים, אז $\int_0^{2\pi}\sin^mx\cos^nx\,dx>0$.
+
+      (ג) $\int_0^{2\pi}\sin^mx\cos^nx\,dx=0$ אם ורק אם $\int_0^{\pi}\sin^mx\cos^nx\,dx=0$.
+    answer: '(א) נכון; (ב) נכון; (ג) לא נכון: $m=1$, $n=0$.'
+    solution:
+      - kind: idea
+        text: >-
+          כל שיקוף שמעביר את הקטע לעצמו והופך את סימן האינטגרנד מאפס את האינטגרל, כמו בטענה 2.4.2 (ד). את השיקוף
+          בוחרים לפי החזקה האי-זוגית.
+      - kind: step
+        text: >-
+          (א), $m$ אי-זוגי. נסמן $g(x)=\sin^mx\cos^nx$. לפי (ט2) ו-(ט3) באינפי 1, $\sin(2\pi-x)=-\sin x$ ו-$\cos(2\pi-x)=\cos x$,
+          ולכן $g(2\pi-x)=(-1)^m g(x)=-g(x)$. לפי טענה 2.1.8 על $[0,2\pi]$, $I=\int_0^{2\pi}g(2\pi-x)\,dx=-I$, ולכן $I=0$.
+      - kind: step
+        text: >-
+          (א), $n$ אי-זוגי. לפי טענה 2.4.2 (ד), $\int_0^\pi g=0$. על $[\pi,2\pi]$ נשתמש בשיקוף $x\mapsto3\pi-x$, שמעביר את
+          הקטע לעצמו: לפי (ט3) וטענה 4.2.5 (ו) באינפי 1, $\sin(3\pi-x)=\sin(\pi-x)=\sin x$, ו-$\cos(3\pi-x)=\cos(\pi-x)=-\cos x$.
+          לכן $g(3\pi-x)=-g(x)$, ולפי טענה 2.1.8 עם $a=\pi$, $b=2\pi$, גם $\int_\pi^{2\pi}g=0$. לפי משפט 1.4.3 הסכום $0$.
+      - kind: step
+        text: >-
+          (ב) $g\ge0$, רציפה, ו-$g\left(\frac\pi4\right)=\left(\frac{\sqrt2}{2}\right)^{m+n}>0$. לפי טענה 1.4.2א, $\int_0^{2\pi}g>0$.
+          למשל $\int_0^{2\pi}\sin^4x\,dx=4W_4=\frac{3\pi}{4}$, לפי שיקופים כמו בשלבים הקודמים ומסקנה 2.2.4.
+      - kind: step
+        text: >-
+          (ג) לא נכון. $m=1$, $n=0$: $\int_0^{2\pi}\sin x\,dx=\big[-\cos x\big]_0^{2\pi}=0$, אבל
+          $\int_0^\pi\sin x\,dx=\big[-\cos x\big]_0^\pi=2\ne0$. הכיוון ההפוך נכון: אם שתי החזקות זוגיות, אז כמו ב-(ב) $g\ge0$,
+          $g$ רציפה ו-$g\left(\frac\pi4\right)>0$, ולפי טענה 1.4.2א $\int_0^\pi g>0$. לכן אם $\int_0^\pi g=0$, אחת
+          החזקות אי-זוגית, ולפי (א) האינטגרל על $[0,2\pi]$ הוא $0$.
+      - kind: result
+        text: >-
+          (א) נכון; (ב) נכון; (ג) לא נכון: $\sin x$ מתאפסת באינטגרל על $[0,2\pi]$ ולא על $[0,\pi]$.
+
+  - id: W-2.4-05
+    level: mid
+    objectives: [OBJ-2.4-3]
+    prompt: >-
+      (א) חשבו את $\int\sqrt{3-2x-x^2}\,dx$ בקטע $(-3,1)$.
+
+      (ב) חשבו את $\int_{-3}^{1}\sqrt{3-2x-x^2}\,dx$, והוכיחו שהתוצאה היא שטח של חצי עיגול: איזה עיגול?
+    answer: >-
+      (א) $\frac{(x+1)\sqrt{3-2x-x^2}+4\arcsin\frac{x+1}{2}}{2}+C$. (ב) $2\pi$, חצי עיגול ברדיוס $2$ סביב $(-1,0)$.
+    solution:
+      - kind: step
+        text: >-
+          השלמה לריבוע: $3-2x-x^2=4-(x+1)^2$. הביטוי חיובי בדיוק כש-$|x+1|<2$, כלומר ב-$(-3,1)$.
+      - kind: idea
+        text: >-
+          אחרי ההזזה $u=x+1$ זה $\sqrt{a^2-u^2}$ עם $a=2$, וטענה 2.4.8 (א) נותנת את ההצבה $u=2\sin\theta$,
+          $\theta\in\left(-\frac\pi2,\frac\pi2\right)$, עם $\sqrt{4-u^2}=2\cos\theta$.
+      - kind: computation
+        text: >-
+          לפי החישוב של חצי העיגול בשיעור (עם $a=2$), $\int\sqrt{4-u^2}\,du=\frac{u\sqrt{4-u^2}+4\arcsin\frac u2}{2}+C$ ב-$(-2,2)$.
+          לפי מסקנה 2.1.4א (א) עם $a=1$, $b=1$, מציבים $u=x+1$:
+          $\int\sqrt{3-2x-x^2}\,dx=\frac{(x+1)\sqrt{3-2x-x^2}+4\arcsin\frac{x+1}{2}}{2}+C$.
+      - kind: check
+        text: >-
+          בגזירה, עם $\rho=\sqrt{3-2x-x^2}$ ו-$\rho'=\frac{-1-x}{\rho}$: $\big((x+1)\rho\big)'=\rho-\frac{(x+1)^2}{\rho}$, ו-
+          $\left(4\arcsin\frac{x+1}2\right)'=\frac{4\cdot\frac12}{\sqrt{1-\frac{(x+1)^2}{4}}}=\frac{4}{\rho}$. הסכום
+          $\rho+\frac{4-(x+1)^2}{\rho}=2\rho$, וחצי ממנו $\rho$.
+      - kind: computation
+        text: >-
+          (ב) הפונקציה הקדומה $G$ רציפה ב-$[-3,1]$ (השורש ו-$\arcsin$ רציפים עד הקצוות), ולפי משפט 1.5.5:
+          $G(1)-G(-3)=\frac{0+4\cdot\frac\pi2}{2}-\frac{0+4\cdot\left(-\frac\pi2\right)}{2}=\pi+\pi=2\pi$.
+      - kind: step
+        text: >-
+          $y=\sqrt{4-(x+1)^2}$ אם ורק אם $y\ge0$ ו-$(x+1)^2+y^2=4$: הגרף הוא חצי המעגל העליון ברדיוס $2$ סביב $(-1,0)$, והשטח
+          של חצי העיגול הוא $\frac{\pi\cdot2^2}{2}=2\pi$ (החישוב של שטח העיגול בשיעור).
+      - kind: result
+        text: >-
+          (א) $\frac{(x+1)\sqrt{3-2x-x^2}+4\arcsin\frac{x+1}{2}}{2}+C$ ב-$(-3,1)$; (ב) $2\pi$, השטח של חצי עיגול ברדיוס $2$
+          סביב $(-1,0)$.
+
+  - id: W-2.4-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.4-3]
+    prompt: >-
+      בשיעור ראינו ש-$\ln\left(x+\sqrt{x^2-1}\right)$ היא פונקציה קדומה של $\frac{1}{\sqrt{x^2-1}}$ בקרן $(1,\infty)$. הוכיחו
+      או הפריכו:
+
+      (א) $\ln\left(x+\sqrt{x^2-1}\right)$ היא פונקציה קדומה של $\frac{1}{\sqrt{x^2-1}}$ גם בקרן $(-\infty,-1)$.
+
+      (ב) $\ln\left|x+\sqrt{x^2-1}\right|$ היא פונקציה קדומה של $\frac{1}{\sqrt{x^2-1}}$ בכל אחת משתי הקרניים.
+
+      (ג) ההצבה $x=-\cosh t$, $t>0$, נותנת בקרן $(-\infty,-1)$ את הפונקציה הקדומה של (ב), עד כדי קבוע.
+    answer: '(א) לא נכון: הביטוי בלוגריתם שלילי שם. (ב) נכון. (ג) נכון, והקבוע $0$.'
+    solution:
+      - kind: step
+        text: >-
+          (א) יהי $x<-1$. אז $\sqrt{x^2-1}<\sqrt{x^2}=|x|=-x$, ולכן $x+\sqrt{x^2-1}<0$, ו-$\ln$ אינו מוגדר שם. למשל ב-$x=-2$,
+          $-2+\sqrt3\approx-0.27$. הנוסחה אינה מגדירה פונקציה בקרן, ובפרט אינה פונקציה קדומה.
+      - kind: step
+        text: >-
+          (ב) ב-$(1,\infty)$ הביטוי חיובי, והערך המוחלט לא משנה דבר. ב-$(-\infty,-1)$, לפי (א),
+          $\left|x+\sqrt{x^2-1}\right|=-x-\rho$ עם $\rho=\sqrt{x^2-1}$, ו-$\rho'=\frac x\rho$. לפי כלל השרשרת:
+          $\big(\ln(-x-\rho)\big)'=\frac{-1-\frac x\rho}{-x-\rho}=\frac{1+\frac x\rho}{x+\rho}=\frac{\frac{\rho+x}{\rho}}{x+\rho}=\frac1\rho$.
+      - kind: step
+        text: >-
+          (ג) בקרן $(-\infty,-1)$ מציבים $x=\varphi(t)=-\cosh t$, $t\in(0,\infty)$: לפי טענה 2.4.7 (ד) זו העתקה יורדת ממש
+          ועל, $\varphi'(t)=-\sinh t\ne0$, ו-$\sqrt{x^2-1}=\sqrt{\cosh^2t-1}=\sinh t$ (כי $t>0$, טענה 2.4.7 (א)). האינטגרנד החדש
+          $\frac{-\sinh t}{\sinh t}=-1$, ו-$H(t)=-t$. לפי משפט 2.1.6, עם $t=\varphi^{-1}(x)=\operatorname{arcosh}(-x)$, הפונקציה
+          הקדומה היא $-\operatorname{arcosh}(-x)=-\ln\left(-x+\sqrt{x^2-1}\right)$.
+      - kind: computation
+        text: >-
+          $\left(-x+\sqrt{x^2-1}\right)\left(-x-\sqrt{x^2-1}\right)=x^2-\left(x^2-1\right)=1$, ולכן
+          $-\ln\left(-x+\sqrt{x^2-1}\right)=\ln\left(-x-\sqrt{x^2-1}\right)=\ln\left|x+\sqrt{x^2-1}\right|$. הקבוע $0$.
+      - kind: result
+        text: >-
+          (א) לא נכון; (ב) נכון: $\ln\left|x+\sqrt{x^2-1}\right|$ היא פונקציה קדומה בכל קרן, עם קבוע נפרד לכל קרן (טענה
+          2.1.2 (ב)); (ג) נכון.
+
+  - id: W-2.4-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.4-2]
+    prompt: >-
+      תהי $f$ רציפה על הישר ומחזורית עם מחזור $2\pi$.
+
+      (א) הוכיחו: יש ל-$f$ פונקציה קדומה על הישר שהיא מחזורית עם מחזור $2\pi$ אם ורק אם $\int_{-\pi}^{\pi}f=0$.
+
+      (ב) לאיזו מהפונקציות $\cos x$, $\sin^2x$, $\frac{1}{2+\cos x}$ יש פונקציה קדומה מחזורית עם מחזור $2\pi$?
+    answer: '(א) ראו הפתרון. (ב) רק ל-$\cos x$ (למשל $\sin x$).'
+    solution:
+      - kind: idea
+        text: >-
+          פונקציה קדומה מחזורית חוזרת לאותו ערך אחרי מחזור, ולכן האינטגרל על מחזור הוא $0$. ולהפך: הפונקציה הצוברת עולה
+          בכל מחזור בדיוק באינטגרל על מחזור. זה ה-$\Delta$ של טענה 2.4.5.
+      - kind: step
+        text: >-
+          (א) הכיוון הראשון: אם יש פונקציה קדומה מחזורית, האינטגרל אפס. נניח ש-$G$ פונקציה קדומה של $f$ על הישר, ו-$G(x+2\pi)=G(x)$.
+          $f$ רציפה ב-$[-\pi,\pi]$, ולפי ניוטון-לייבניץ (משפט 1.5.5), $\int_{-\pi}^\pi f=G(\pi)-G(-\pi)=G(\pi)-G(\pi-2\pi)=0$.
+      - kind: step
+        text: >-
+          הכיוון השני: נניח $\int_{-\pi}^\pi f=0$, ונגדיר $G(x)=\int_0^xf$ (עם גבולות הפוכים ל-$x<0$, הגדרה
+          1.4.4). $f$ רציפה בקטע הפתוח $\mathbb{R}$, ולפי מסקנה 1.5.6 (עם $u=0$, $v(x)=x$), $G'=f$ על הישר.
+      - kind: step
+        text: >-
+          נגדיר $D(x)=G(x+2\pi)-G(x)$. לפי כלל השרשרת והמחזוריות, $D'(x)=f(x+2\pi)-f(x)=0$, ולפי מסקנה 6.6.3 באינפי 1
+          $D$ קבועה על הישר. $D(-\pi)=G(\pi)-G(-\pi)=\int_{-\pi}^{\pi}f=0$ (מסקנה 1.4.4א). לכן $G(x+2\pi)=G(x)$ לכל $x$.
+      - kind: computation
+        text: >-
+          (ב) $\int_{-\pi}^{\pi}\cos x\,dx=\big[\sin x\big]_{-\pi}^{\pi}=0$, ואכן $\sin x$ קדומה ומחזורית.
+          $\int_{-\pi}^{\pi}\sin^2x\,dx=\Big[\frac x2-\frac{\sin2x}4\Big]_{-\pi}^{\pi}=\pi\ne0$ (טענה 2.4.2 (ב)). ול-$\frac{1}{2+\cos x}$,
+          האינטגרל על מחזור חיובי (פונקציה חיובית ורציפה, טענה 1.4.2א; לפי טענה 2.4.5 (ה) הוא $\frac{2\pi}{\sqrt3}$).
+      - kind: check
+        text: >-
+          ל-$\sin^2x$ כל פונקציה קדומה היא $\frac x2-\frac{\sin2x}4+C$, והאיבר $\frac x2$ גדל ב-$\pi$ בכל מחזור: בדיוק
+          $\int_{-\pi}^\pi\sin^2x\,dx$. ו-$G$ המודבקת של טענה 2.4.5 (ג) מקיימת $G(x+2\pi)=G(x)+\Delta$: היא מחזורית בדיוק כש-$\Delta=0$.
+      - kind: result
+        text: >-
+          (א) יש פונקציה קדומה מחזורית אם ורק אם $\int_{-\pi}^\pi f=0$; (ב) רק ל-$\cos x$.
+
+  - id: W-2.4-08
+    level: exam
+    objectives: [OBJ-2.4-2]
+    prompt: >-
+      (א) חשבו פונקציה קדומה של $f(x)=\frac{1}{\sin x\,(2+\cos x)}$ בקטע $(0,\pi)$.
+
+      (ב) חשבו את $\int_{\pi/3}^{\pi/2}f(x)\,dx$ (תשובה מדויקת).
+    answer: >-
+      (א) $\frac13\ln\left(\tan\frac x2\right)+\frac13\ln\left(\tan^2\frac x2+3\right)+C$. (ב) $\frac13\ln\frac{6\sqrt3}{5}$.
+    solution:
+      - kind: given
+        text: >-
+          $f=R(\sin x,\cos x)$ עם $R(u,v)=\frac{1}{u(2+v)}$. ב-$(0,\pi)$, $\sin x>0$ (טענה 4.2.5 (ז) באינפי 1) ו-$2+\cos x\ge1$,
+          ולכן המכנה אינו מתאפס.
+      - kind: idea
+        text: >-
+          משפט 2.4.4 עם $J=(0,\pi)$, $J^*=(0,\infty)$; יוצאת פונקציה רציונלית של $t$ עם מכנה מכפלה, ופירוק לשברים חלקיים
+          (שיעור 2.3) מסיים.
+      - kind: computation
+        text: >-
+          לפי טענה 2.4.3: $\sin x=\frac{2t}{1+t^2}$ ו-$2+\cos x=\frac{2(1+t^2)+1-t^2}{1+t^2}=\frac{3+t^2}{1+t^2}$. לכן
+          $r(t)=\frac{(1+t^2)^2}{2t\,(3+t^2)}\cdot\frac{2}{1+t^2}=\frac{1+t^2}{t\,(t^2+3)}$.
+      - kind: computation
+        text: >-
+          פירוק (משפט 2.3.5): $\frac{1+t^2}{t(t^2+3)}=\frac At+\frac{Bt+C}{t^2+3}$. לפי שיטת הכיסוי (טענה 2.3.6),
+          $A=\frac{1+0}{0+3}=\frac13$. אז $1+t^2=\frac13\left(t^2+3\right)+Bt^2+Ct$, ומהשוואת מקדמים $B=\frac23$, $C=0$.
+      - kind: computation
+        text: >-
+          ב-$(0,\infty)$: $\int\frac{dt}{3t}=\frac13\ln t$, ולפי מסקנה 2.1.4א (ב), $\int\frac{\frac23t}{t^2+3}\,dt=\frac13\ln\left(t^2+3\right)$.
+          לפי משפט 2.4.4 (ב), $F(x)=\frac13\ln\left(\tan\frac x2\right)+\frac13\ln\left(\tan^2\frac x2+3\right)$ ב-$(0,\pi)$.
+      - kind: check
+        text: >-
+          בגזירה, עם $w=\tan\frac x2$, $w'=\frac{1+w^2}{2}$: $F'=\frac{w'}{3w}+\frac{2ww'}{3(w^2+3)}=w'\cdot\frac{w^2+3+2w^2}{3w(w^2+3)}
+          =\frac{(1+w^2)(3+3w^2)}{6w(w^2+3)}=\frac{(1+w^2)^2}{2w(w^2+3)}$; ומצד שני
+          $\frac{1}{\sin x(2+\cos x)}=\frac{1+w^2}{2w}\cdot\frac{1+w^2}{3+w^2}$. שוויון.
+      - kind: computation
+        text: >-
+          (ב) $\tan\frac\pi4=1$ ו-$\tan\frac\pi6=\frac{1}{\sqrt3}$. לפי משפט 1.5.5:
+          $F\left(\frac\pi2\right)-F\left(\frac\pi3\right)=\frac13\left[\ln1+\ln4-\ln\frac{1}{\sqrt3}-\ln\frac{10}{3}\right]
+          =\frac13\ln\frac{4\cdot\sqrt3\cdot3}{10}=\frac13\ln\frac{6\sqrt3}{5}$.
+      - kind: check
+        text: >-
+          $\frac13\ln\frac{6\sqrt3}5\approx0.2439$. ב-$\left[\frac\pi3,\frac\pi2\right]$: $\sin x\ge\frac{\sqrt3}2$ ו-$2+\cos x\ge2$,
+          ולכן $f\le\frac{1}{\sqrt3}$; ו-$\sin x\le1$, $2+\cos x\le\frac52$, ולכן $f\ge\frac25$. אורך הקטע $\frac\pi6\approx0.524$,
+          ולפי משפט 1.4.7 האינטגרל בין $0.209$ ל-$0.302$.
+      - kind: result
+        text: >-
+          (א) $\frac13\ln\left(\tan\frac x2\right)+\frac13\ln\left(\tan^2\frac x2+3\right)+C$ ב-$(0,\pi)$; (ב) $\frac13\ln\frac{6\sqrt3}{5}$.
+
+  - id: W-2.4-09
+    level: exam
+    objectives: [OBJ-2.4-3]
+    prompt: >-
+      חשבו את $\int_0^{3/2}\frac{x^2}{\sqrt{x^2+4}}\,dx$ (תשובה מדויקת), בהצבה היפרבולית.
+    answer: '$\frac{15}{8}-2\ln2$.'
+    solution:
+      - kind: idea
+        text: >-
+          $\sqrt{x^2+4}$ מבקש $x=2\sinh t$ (טענה 2.4.8 (ב)). אחרי ההצבה נשאר $\sinh^2t$, ואותו מורידים במעלה בעזרת
+          $\cosh2t=1+2\sinh^2t$, כמו ש-$\sin^2$ יורד במעלה בטענה 2.4.2.
+      - kind: computation
+        text: >-
+          $x=2\sinh t$: $dx=2\cosh t\,dt$, $\sqrt{x^2+4}=2\cosh t$, ו-$x^2=4\sinh^2t$. האינטגרנד החדש
+          $\frac{4\sinh^2t\cdot2\cosh t}{2\cosh t}=4\sinh^2t=2\cosh2t-2$ (טענה 2.4.7 (א)).
+      - kind: computation
+        text: >-
+          $H(t)=\sinh2t-2t=2\sinh t\cosh t-2t$ (מסקנה 2.1.4א (א), טענה 2.4.7 (ב), (א)). חוזרים: $\sinh t=\frac x2$,
+          $\cosh t=\frac{\sqrt{x^2+4}}2$, $t=\operatorname{arsinh}\frac x2=\ln\frac{x+\sqrt{x^2+4}}{2}$. לכן
+          $F(x)=\frac{x\sqrt{x^2+4}}{2}-2\ln\frac{x+\sqrt{x^2+4}}{2}$ על הישר.
+      - kind: check
+        text: >-
+          בגזירה: $\left(\frac{x\sqrt{x^2+4}}2\right)'=\frac{\sqrt{x^2+4}}{2}+\frac{x^2}{2\sqrt{x^2+4}}=\frac{2x^2+4}{2\sqrt{x^2+4}}$,
+          ו-$\left(2\ln\frac{x+\sqrt{x^2+4}}{2}\right)'=\frac{2}{\sqrt{x^2+4}}$ (כמו בטענה 2.4.7 (ה)). ההפרש $\frac{2x^2+4-4}{2\sqrt{x^2+4}}=\frac{x^2}{\sqrt{x^2+4}}$.
+      - kind: computation
+        text: >-
+          ב-$x=\frac32$: $\sqrt{\frac94+4}=\frac52$, ולכן $F\left(\frac32\right)=\frac{\frac32\cdot\frac52}{2}-2\ln\frac{\frac32+\frac52}{2}=\frac{15}8-2\ln2$.
+          ב-$x=0$: $F(0)=0-2\ln1=0$. לפי משפט 1.5.5 האינטגרל $\frac{15}8-2\ln2$.
+      - kind: check
+        text: >-
+          $\frac{15}{8}-2\ln2\approx0.4887$. ב-$\left[0,\frac32\right]$, $2\le\sqrt{x^2+4}\le\frac52$, ולכן האינטגרל בין
+          $\frac25\int_0^{3/2}x^2\,dx=0.45$ ל-$\frac12\int_0^{3/2}x^2\,dx=0.5625$.
+      - kind: result
+        text: '$\int_0^{3/2}\frac{x^2}{\sqrt{x^2+4}}\,dx=\frac{15}{8}-2\ln2$.'
+
+  - id: W-2.4-10
+    level: exam
+    objectives: [OBJ-2.4-1]
+    prompt: >-
+      לכל $m,n\ge0$ שלמים נסמן $I_{m,n}=\int_0^{\pi/2}\sin^mx\cos^nx\,dx$.
+
+      (א) הוכיחו שלכל $m\ge0$ ו-$n\ge2$: $I_{m,n}=\frac{n-1}{m+n}\,I_{m,n-2}$.
+
+      (ב) חשבו את $I_{4,4}$ (תשובה מדויקת).
+    answer: '(א) ראו הפתרון; (ב) $I_{4,4}=\frac{3\pi}{256}$.'
+    solution:
+      - kind: idea
+        text: >-
+          אינטגרציה בחלקים (משפט 2.2.1 (ב)) שמעבירה חזקה אחת מהקוסינוס לסינוס, ואז $\sin^2=1-\cos^2$ מחזיר את האינטגרל
+          המקורי: אותו מהלך כמו בטענה 2.2.3, ופותרים משוואה לינארית במספר $I_{m,n}$.
+      - kind: step
+        text: >-
+          (א) נבחר $u=\cos^{n-1}x$ ו-$v=\frac{\sin^{m+1}x}{m+1}$, כך ש-$v'=\sin^mx\cos x$ ו-$u'=-(n-1)\cos^{n-2}x\sin x$. שתיהן גזירות
+          ברציפות ב-$\left[0,\frac\pi2\right]$, ולפי משפט 2.2.1 (ב):
+          $I_{m,n}=\int_0^{\pi/2}u\,v'=\big[uv\big]_0^{\pi/2}+\frac{n-1}{m+1}\int_0^{\pi/2}\sin^{m+2}x\cos^{n-2}x\,dx$.
+      - kind: step
+        text: >-
+          $\big[uv\big]_0^{\pi/2}=0$: ב-$\frac\pi2$ הגורם $\cos^{n-1}\frac\pi2=0$ (כי $n-1\ge1$), וב-$0$ הגורם $\sin^{m+1}0=0$.
+      - kind: step
+        text: >-
+          לפי (ט1), $\sin^{m+2}x\cos^{n-2}x=\sin^mx\cos^{n-2}x-\sin^mx\cos^nx$, ולכן לפי משפט 1.4.1 האינטגרל האחרון הוא
+          $I_{m,n-2}-I_{m,n}$. נקבל $I_{m,n}=\frac{n-1}{m+1}\left(I_{m,n-2}-I_{m,n}\right)$.
+      - kind: computation
+        text: >-
+          $I_{m,n}$ הוא מספר, ולכן מותר לפתור: $I_{m,n}\left(1+\frac{n-1}{m+1}\right)=\frac{n-1}{m+1}I_{m,n-2}$, כלומר
+          $I_{m,n}\cdot\frac{m+n}{m+1}=\frac{n-1}{m+1}I_{m,n-2}$, ו-$I_{m,n}=\frac{n-1}{m+n}I_{m,n-2}$.
+      - kind: computation
+        text: >-
+          (ב) $I_{4,4}=\frac38I_{4,2}=\frac38\cdot\frac16I_{4,0}$, ו-$I_{4,0}=W_4=\frac{3}{8}\cdot\frac\pi2=\frac{3\pi}{16}$ (מסקנה 2.2.4).
+          לכן $I_{4,4}=\frac{1}{16}\cdot\frac{3\pi}{16}=\frac{3\pi}{256}$.
+      - kind: check
+        text: >-
+          בדרך של טענה 2.4.2: $\sin^4x\cos^4x=\frac{\sin^42x}{16}$, ועם ההצבה $s=2x$ ושיקוף הקטע, $\int_0^{\pi/2}\sin^42x\,dx=\frac12\int_0^\pi\sin^4s\,ds=W_4$.
+          לכן $I_{4,4}=\frac{W_4}{16}=\frac{3\pi}{256}$. ובדרך אגב $I_{4,2}=\frac16\cdot\frac{3\pi}{16}=\frac{\pi}{32}$, כמו
+          בדוגמה 3 של השיעור (שם $I_{2,4}$, ולפי סעיף (א) שלה $I_{2,4}=I_{4,2}$).
+      - kind: result
+        text: '(א) $I_{m,n}=\frac{n-1}{m+n}I_{m,n-2}$ לכל $n\ge2$; (ב) $I_{4,4}=\frac{3\pi}{256}$.'
+
+challenge:
+  - id: W-2.4-c1
+    stars: 1
+    objectives: [OBJ-2.4-3]
+    prompt: >-
+      (א) חשבו פונקציה קדומה של $f(x)=\frac{\sqrt{8+2x-x^2}}{(1-x)^2}$ בכל אחד מהקטעים $(-2,1)$ ו-$(1,4)$, בהצבה טריגונומטרית.
+      (רמז: $1+\cot^2\theta=\frac{1}{\sin^2\theta}$.)
+
+      (ב) חשבו את $\int_{5/2}^{4}f(x)\,dx$ (תשובה מדויקת).
+    answer: >-
+      (א) $-\frac{\sqrt{8+2x-x^2}}{x-1}-\arcsin\frac{x-1}{3}+C$ בכל קטע (עם קבוע נפרד לכל קטע). (ב) $\sqrt3-\frac\pi3$.
+    solution:
+      - kind: given
+        text: >-
+          $8+2x-x^2=9-(x-1)^2$, ולכן השורש מוגדר ב-$[-2,4]$; המכנה מתאפס ב-$x=1$. $f$ רציפה בכל אחד מהקטעים $[-2,1)$, $(1,4]$.
+      - kind: idea
+        text: >-
+          $\sqrt{9-u^2}$ עם $u=x-1$: טענה 2.4.8 (א) עם $a=3$, $u=3\sin\theta$. המכנה $u^2=9\sin^2\theta$ מתאפס ב-$\theta=0$,
+          ולכן עובדים בכל קטע של $\theta$ לחוד: $\left(-\frac\pi2,0\right)$ ל-$x\in(-2,1)$ ו-$\left(0,\frac\pi2\right)$ ל-$x\in(1,4)$.
+      - kind: computation
+        text: >-
+          $x=1+3\sin\theta$: $dx=3\cos\theta\,d\theta$, $\sqrt{9-(x-1)^2}=3\cos\theta$ (כי $\cos\theta>0$), ו-$(1-x)^2=9\sin^2\theta$.
+          האינטגרנד החדש $\frac{3\cos\theta\cdot3\cos\theta}{9\sin^2\theta}=\frac{\cos^2\theta}{\sin^2\theta}=\frac{1}{\sin^2\theta}-1$.
+      - kind: computation
+        text: >-
+          $\left(\frac{\cos\theta}{\sin\theta}\right)'=\frac{-\sin^2\theta-\cos^2\theta}{\sin^2\theta}=-\frac{1}{\sin^2\theta}$ (כלל המנה ו-(ט1)),
+          ולכן $H(\theta)=-\frac{\cos\theta}{\sin\theta}-\theta$ בכל אחד משני הקטעים של $\theta$.
+      - kind: computation
+        text: >-
+          חוזרים (משפט 2.1.6): $\sin\theta=\frac{x-1}3$, $\cos\theta=\frac{\sqrt{8+2x-x^2}}3$, $\theta=\arcsin\frac{x-1}3$. לכן
+          $F(x)=-\frac{\sqrt{8+2x-x^2}}{x-1}-\arcsin\frac{x-1}3$, בכל אחד מהקטעים $(-2,1)$ ו-$(1,4)$.
+      - kind: check
+        text: >-
+          בגזירה, עם $\rho=\sqrt{8+2x-x^2}$, $\rho'=\frac{1-x}{\rho}$: $\left(-\frac{\rho}{x-1}\right)'=\frac{-\rho'(x-1)+\rho}{(x-1)^2}
+          =\frac{\frac{(x-1)^2}{\rho}+\rho}{(x-1)^2}=\frac{(x-1)^2+\rho^2}{\rho\,(x-1)^2}=\frac{9}{\rho\,(x-1)^2}$, ו-
+          $\left(\arcsin\frac{x-1}3\right)'=\frac{1}{\rho}$. ההפרש $\frac{9-(x-1)^2}{\rho(x-1)^2}=\frac{\rho^2}{\rho(x-1)^2}=f(x)$.
+      - kind: computation
+        text: >-
+          (ב) $F$ רציפה ב-$\left[\frac52,4\right]$ ($\rho(4)=0$). $F(4)=0-\arcsin1=-\frac\pi2$. ב-$x=\frac52$:
+          $\rho=\sqrt{8+5-\frac{25}4}=\frac{3\sqrt3}2$ ו-$x-1=\frac32$, ולכן $F\left(\frac52\right)=-\sqrt3-\arcsin\frac12=-\sqrt3-\frac\pi6$.
+          לפי משפט 1.5.5: $-\frac\pi2+\sqrt3+\frac\pi6=\sqrt3-\frac\pi3$.
+      - kind: check
+        text: >-
+          $\sqrt3-\frac\pi3\approx0.685>0$, כמו שצריך לפונקציה חיובית; ובדיקה מספרית של האינטגרל נותנת $0.68485$. שימו לב
+          שהאינטגרל על קטע שמכיל את $1$ אינו מוגדר כאינטגרל רימן: $f$ אינה חסומה ליד $1$ (פרק 3).
+      - kind: result
+        text: >-
+          (א) $-\frac{\sqrt{8+2x-x^2}}{x-1}-\arcsin\frac{x-1}{3}+C$, בכל אחד מהקטעים $(-2,1)$, $(1,4)$ עם קבוע משלו;
+          (ב) $\sqrt3-\frac\pi3$.
+    source:
+      name: MIT OpenCourseWare 18.01 Single Variable Calculus (Fall 2005, J. Starr), More Exam 5 Practice Problems
+      year: 2005
+      problem: II.5
+      url: https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2005/02c4f527d037ef3b0b9820a5311cbac1_ocw01f05exam5prac.pdf
+      verified: 2026-11-28
+      adapted: true
+
+  - id: W-2.4-c2
+    stars: 1
+    objectives: [OBJ-2.4-1, OBJ-2.4-3]
+    prompt: >-
+      בקטע $\left(-\frac\pi2,\frac\pi2\right)$ נסמן $\sec\theta=\frac{1}{\cos\theta}$.
+
+      (א) הוכיחו שלכל $n\ge2$ שלם: $\left(\sec^{n-2}\theta\tan\theta\right)'=(n-1)\sec^n\theta-(n-2)\sec^{n-2}\theta$, והסיקו את נוסחת
+      הנסיגה $\int\sec^n\theta\,d\theta=\frac{\sec^{n-2}\theta\tan\theta}{n-1}+\frac{n-2}{n-1}\int\sec^{n-2}\theta\,d\theta$.
+
+      (ב) הוכיחו ש-$\ln\left(\sec\theta+\tan\theta\right)$ שווה לפונקציה הקדומה של $\sec\theta$ שחישבנו בשיעור,
+      $\ln\frac{1+\tan\frac\theta2}{1-\tan\frac\theta2}$, וחשבו את $\int\sec^3\theta\,d\theta$.
+
+      (ג) בעזרת ההצבה $x=\tan\theta$, חשבו מחדש את $\int\sqrt{x^2+1}\,dx$, והשוו לתוצאה של ההצבה $x=\sinh t$ בשיעור.
+    answer: >-
+      (ב) $\int\sec^3\theta\,d\theta=\frac{\sec\theta\tan\theta}{2}+\frac12\ln(\sec\theta+\tan\theta)+C$.
+      (ג) $\frac{x\sqrt{x^2+1}+\ln\left(x+\sqrt{x^2+1}\right)}{2}+C$, אותה תוצאה.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $(\sec\theta)'=\frac{\sin\theta}{\cos^2\theta}=\sec\theta\tan\theta$ (כלל המנה), ו-$(\tan\theta)'=\sec^2\theta$. לפי כלל
+          המכפלה והשרשרת: $\left(\sec^{n-2}\theta\tan\theta\right)'=(n-2)\sec^{n-2}\theta\tan^2\theta+\sec^n\theta$. לפי (ט1) מחולקת
+          ב-$\cos^2\theta$, $\tan^2\theta=\sec^2\theta-1$, ולכן זה $(n-2)\sec^n\theta-(n-2)\sec^{n-2}\theta+\sec^n\theta=(n-1)\sec^n\theta-(n-2)\sec^{n-2}\theta$.
+      - kind: step
+        text: >-
+          תהי $S_{n-2}$ פונקציה קדומה של $\sec^{n-2}$ בקטע (קיימת: הפונקציה רציפה, מסקנה 1.5.4א). לפי החישוב וטענה 2.1.3א,
+          $\frac{1}{n-1}\left(\sec^{n-2}\theta\tan\theta+(n-2)S_{n-2}\right)$ היא פונקציה קדומה של $\sec^n\theta$. זו נוסחת הנסיגה.
+      - kind: computation
+        text: >-
+          (ב) עם $w=\tan\frac\theta2$, לפי טענה 2.4.3: $\sec\theta=\frac{1+w^2}{1-w^2}$ ו-$\tan\theta=\frac{2w}{1-w^2}$. לכן
+          $\sec\theta+\tan\theta=\frac{(1+w)^2}{(1-w)(1+w)}=\frac{1+w}{1-w}$, והשניים שווים, לא רק נבדלים בקבוע.
+      - kind: computation
+        text: >-
+          לפי (א) עם $n=3$ ולפי (ב): $\int\sec^3\theta\,d\theta=\frac{\sec\theta\tan\theta}2+\frac12\ln(\sec\theta+\tan\theta)+C$.
+      - kind: computation
+        text: >-
+          (ג) לפי טענה 2.4.8 (ב), $x=\tan\theta$: $\sqrt{x^2+1}=\sec\theta$ ו-$dx=\sec^2\theta\,d\theta$, והאינטגרנד החדש $\sec^3\theta$.
+          חוזרים: $\tan\theta=x$, $\sec\theta=\sqrt{x^2+1}$, ולכן
+          $\int\sqrt{x^2+1}\,dx=\frac{x\sqrt{x^2+1}}{2}+\frac12\ln\left(x+\sqrt{x^2+1}\right)+C$.
+      - kind: check
+        text: >-
+          בשיעור, $x=\sinh t$ נתן $\frac{x\sqrt{x^2+1}+\ln\left(x+\sqrt{x^2+1}\right)}{2}+C$: אותה פונקציה בדיוק, כי
+          $\operatorname{arsinh}x=\ln\left(x+\sqrt{x^2+1}\right)$ (טענה 2.4.7 (ג)). שתי ההצבות של טענה 2.4.8 (ב) מגיעות לאותו מקום.
+      - kind: result
+        text: >-
+          נוסחת הנסיגה של (א); $\int\sec^3\theta\,d\theta=\frac{\sec\theta\tan\theta+\ln(\sec\theta+\tan\theta)}{2}+C$; ו-
+          $\int\sqrt{x^2+1}\,dx=\frac{x\sqrt{x^2+1}+\ln\left(x+\sqrt{x^2+1}\right)}{2}+C$ בשתי הדרכים.
+    source:
+      name: MIT OpenCourseWare 18.01 Single Variable Calculus (Fall 2005 materials), Exam 5, November 20, 2003
+      year: 2003
+      problem: Problem 3
+      url: https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2005/d163624796018d7fe7dc6a6ac5c788f9_ocw01exam5.pdf
+      verified: 2026-11-28
+      adapted: true

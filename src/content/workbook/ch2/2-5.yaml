@@ -1,0 +1,419 @@
+# Workbook of lesson 2.5 — area, arc length and volume.
+# Objectives (src/course.ts):
+#   OBJ-2.5-1  area between graphs, justified by Darboux sums
+#   OBJ-2.5-2  derive and apply the length formula for a continuously differentiable function
+#   OBJ-2.5-3  volume of a solid of revolution by the disc method
+# Every number below was recomputed with sympy on 2026-11-28 (scratchpad scripts c25.py, c25b.py of the writing
+# session): e + 1/e − 2, π(e² − 1)/2, 4/3, e − 1, π(π + 2)/8 (with d/dx of the antiderivative = integrand), ln 3 − 1/2,
+# the lengths of xⁿ (n = 1, 2, 6, 10, 50: 1.4142, 1.4789, 1.6725, 1.7544, 1.9178), Putnam 1993 A1 (c = 4/9, both areas
+# 2√3/9 − 1/3).
+lesson: '2.5'
+practice:
+  - id: W-2.5-01
+    level: basic
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      חשבו את השטח של התחום החסום על ידי הגרפים של $y=e^x$ ו-$y=e^{-x}$ ועל ידי הישר $x=1$. תשובה מדויקת.
+    answer: '$e+\frac1e-2\approx1.0862$.'
+    solution:
+      - kind: given
+        text: '$f(x)=e^x$, $g(x)=e^{-x}$, והישר $x=1$.'
+      - kind: step
+        text: >-
+          נקודת החיתוך: $e^x=e^{-x}$ אם ורק אם $e^{2x}=1$, כלומר $x=0$. ל-$x\in[0,1]$, $e^x\ge1\ge e^{-x}$ (המעריכית
+          עולה), ולכן התחום הוא $\{0\le x\le1,\ e^{-x}\le y\le e^x\}$.
+      - kind: theorem
+        text: >-
+          שתי הפונקציות רציפות ולכן אינטגרביליות (משפט 1.3.2), ולפי הגדרה 2.5.1 השטח הוא $\int_0^1\left(e^x-e^{-x}\right)dx$.
+      - kind: computation
+        text: >-
+          $\left(e^x+e^{-x}\right)'=e^x-e^{-x}$ (כלל השרשרת), ולפי ניוטון-לייבניץ
+          $\Big[e^x+e^{-x}\Big]_0^1=e+\frac1e-2$.
+      - kind: check
+        text: >-
+          המספר חיובי ($e+\frac1e>2$ כי $(\sqrt e-\frac1{\sqrt e})^2>0$), וקטן מ-$e-\frac1e\approx2.35$, השטח של
+          המלבן $[0,1]\times[\frac1e,e]$ שמכסה את התחום.
+      - kind: result
+        text: 'השטח $e+\frac1e-2$.'
+
+  - id: W-2.5-02
+    level: basic
+    objectives: [OBJ-2.5-3]
+    prompt: >-
+      מסובבים סביב ציר ה-$x$ את התחום שמתחת לגרף של $y=e^x$, $0\le x\le1$. חשבו את נפח הגוף. תשובה מדויקת.
+    answer: '$\frac{\pi\left(e^2-1\right)}{2}\approx10.036$.'
+    solution:
+      - kind: given
+        text: '$f(x)=e^x>0$, רציפה ב-$[0,1]$.'
+      - kind: theorem
+        text: 'לפי הגדרה 2.5.8, $V=\pi\int_0^1\left(e^x\right)^2dx=\pi\int_0^1e^{2x}\,dx$.'
+      - kind: computation
+        text: >-
+          לפי מסקנה 2.1.4א (א), $\int e^{2x}dx=\frac{e^{2x}}{2}+C$ על הישר. לכן $V=\pi\Big[\frac{e^{2x}}{2}\Big]_0^1=\frac{\pi(e^2-1)}{2}$.
+      - kind: check
+        text: >-
+          הגוף בין הגליל ברדיוס $1$ (נפח $\pi$) לגליל ברדיוס $e$ (נפח $\pi e^2\approx23.2$), ואכן $\pi<10.04<23.2$.
+          טעות נפוצה: $\pi\int_0^1e^x\,dx=\pi(e-1)\approx5.40$, בלי הריבוע.
+      - kind: result
+        text: '$V=\frac{\pi(e^2-1)}{2}$.'
+
+  - id: W-2.5-03
+    level: basic
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      תהי $f(x)=\frac13\left(x^2+2\right)^{3/2}$. הוכיחו ש-$1+f'(x)^2$ הוא ריבוע של פולינום, וחשבו את אורך הגרף של
+      $f$ בקטע $[0,1]$.
+    answer: '$1+f''(x)^2=\left(x^2+1\right)^2$, והאורך $\frac43$.'
+    solution:
+      - kind: computation
+        text: >-
+          לפי כלל השרשרת ומשפט 6.3.4 באינפי 1, $f'(x)=\frac13\cdot\frac32\left(x^2+2\right)^{1/2}\cdot2x=x\sqrt{x^2+2}$,
+          רציפה על הישר.
+      - kind: step
+        text: >-
+          $1+f'(x)^2=1+x^2\left(x^2+2\right)=x^4+2x^2+1=\left(x^2+1\right)^2$.
+      - kind: theorem
+        text: >-
+          לפי משפט 2.5.6, $L=\int_0^1\sqrt{\left(x^2+1\right)^2}\,dx=\int_0^1\left(x^2+1\right)dx$, כי $x^2+1>0$.
+      - kind: computation
+        text: '$\Big[\frac{x^3}{3}+x\Big]_0^1=\frac43$.'
+      - kind: check
+        text: >-
+          המיתר: $f(0)=\frac{2\sqrt2}{3}\approx0.943$, $f(1)=\sqrt3\approx1.732$, ואורכו $\sqrt{1+0.789^2}\approx1.274<\frac43$,
+          כמו שטענה 2.5.5 (ב) דורשת.
+      - kind: result
+        text: 'אורך הגרף $\frac43$.'
+
+  - id: W-2.5-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) אם $f,g$ אינטגרביליות ב-$[a,b]$ ו-$\int_a^b(f-g)=0$, אז השטח שבין הגרפים שלהן ב-$[a,b]$ הוא $0$.
+
+      (ב) אם $f,g$ רציפות ב-$[a,b]$ והשטח שבין הגרפים הוא $0$, אז $f=g$ בכל $[a,b]$.
+
+      (ג) אם $f,g$ אינטגרביליות ב-$[a,b]$ והשטח שבין הגרפים הוא $0$, אז $f=g$ בכל $[a,b]$.
+    answer: '(א) לא נכון; (ב) נכון; (ג) לא נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          השטח הוא $\int_a^b|f-g|$ (מסקנה 2.5.3), לא $\int_a^b(f-g)$. אינטגרל של פונקציה רציפה ואי-שלילית מתאפס רק
+          כשהיא אפס; לפונקציה אינטגרבילית זה לא כך.
+      - kind: step
+        text: >-
+          (א) הפרכה: $f=\sin$, $g=0$ על $[0,2\pi]$. $\int_0^{2\pi}\sin x\,dx=\big[-\cos x\big]_0^{2\pi}=0$, אבל לפי מסקנה
+          2.5.3 והפיצול ב-$\pi$, השטח $\int_0^\pi\sin x\,dx+\int_\pi^{2\pi}(-\sin x)\,dx=2+2=4$.
+      - kind: theorem
+        text: >-
+          (ב) הוכחה: $h=|f-g|$ רציפה (משפט 5.1.6 באינפי 1) ואי-שלילית, ולפי מסקנה 2.5.3, $\int_a^bh=0$. לפי טענה 1.4.2א
+          (ב), $h(x)=0$ לכל $x$, כלומר $f=g$.
+      - kind: step
+        text: >-
+          (ג) הפרכה: $f\equiv0$ ו-$g$ ששווה ל-$0$ פרט ל-$g(\frac{a+b}{2})=1$. לפי טענה 1.3.3, $\int_a^b|f-g|=0$, אבל
+          $f\ne g$ בנקודה אחת.
+      - kind: check
+        text: >-
+          ב-(ג) $g$ אינה רציפה, ולכן אין סתירה ל-(ב): ההבדל בין (ב) ל-(ג) הוא בדיוק ההנחה של טענה 1.4.2א.
+      - kind: result
+        text: '(א) לא נכון ($\sin$ על $[0,2\pi]$, שטח $4$); (ב) נכון; (ג) לא נכון (שינוי בנקודה אחת).'
+
+  - id: W-2.5-05
+    level: mid
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      חשבו את השטח של התחום החסום על ידי ציר ה-$x$, ציר ה-$y$, הישר $y=1$ והגרף של $y=\ln x$, פעם באינטגרציה לפי
+      $y$ ופעם לפי $x$.
+    answer: '$e-1$ בשתי הדרכים.'
+    solution:
+      - kind: given
+        text: >-
+          התחום הוא $\{(x,y):\ 0\le y\le1,\ 0\le x\le e^y\}$: לכל $y\in[0,1]$, הגרף של $\ln$ עובר ב-$x=e^y$, והתחום
+          משמאל לו עד ציר ה-$y$.
+      - kind: computation
+        text: '(לפי $y$) לפי ההערה שאחרי מסקנה 2.5.3, השטח $\int_0^1e^y\,dy=e-1$.'
+      - kind: step
+        text: >-
+          (לפי $x$) ל-$x\in[0,1]$ החתך האנכי הוא $0\le y\le1$ כולו, כי $\ln x\le0$ שם; ל-$x\in[1,e]$ הוא
+          $\ln x\le y\le1$. שתי נוסחאות שונות לגבול התחתון, ולכן מפצלים ב-$1$.
+      - kind: computation
+        text: >-
+          $\int_0^11\,dx=1$. לפי אינטגרציה בחלקים (משפט 2.2.1), $\int\ln x\,dx=x\ln x-x+C$ על $(0,\infty)$ (בדיקה:
+          $(x\ln x-x)'=\ln x+1-1$). לכן $\int_1^e(1-\ln x)\,dx=(e-1)-\big[x\ln x-x\big]_1^e=(e-1)-\big(0-(-1)\big)=e-2$.
+      - kind: check
+        text: 'הסכום $1+(e-2)=e-1$, כמו לפי $y$. לפי $y$ זה אינטגרל אחד; לפי $x$ שניים ואינטגרציה בחלקים.'
+      - kind: result
+        text: 'השטח $e-1$.'
+
+  - id: W-2.5-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      תהי $f:[a,b]\to\mathbb{R}$ כלשהי (בלי הנחת גזירות), ו-$L(f)$ אורך הגרף לפי הגדרה 2.5.4. הוכיחו:
+
+      (א) לכל קבוע $c$, אורך הגרף של $f+c$ ואורך הגרף של $(-f)$ שווים ל-$L(f)$.
+
+      (ב) לכל $\lambda>0$, הפונקציה $F(x)=\lambda f\left(\frac x\lambda\right)$ על $[\lambda a,\lambda b]$ מקיימת $L(F)=\lambda L(f)$.
+    answer: '(א) כל קו שבור נשמר באורכו; (ב) כל קו שבור מוכפל ב-$\lambda$.'
+    solution:
+      - kind: idea
+        text: >-
+          לא מחשבים אורך: מראים שיש התאמה בין קווים שבורים של שני הגרפים, ששומרת על האורך (א) או כופלת אותו ב-$\lambda$
+          (ב). אז גם הסופרמומים שווים, או מוכפלים.
+      - kind: step
+        text: >-
+          (א) לכל חלוקה $P$ של $[a,b]$: $(f+c)(x_i)-(f+c)(x_{i-1})=f(x_i)-f(x_{i-1})$, ו-$\big((-f)(x_i)-(-f)(x_{i-1})\big)^2=\big(f(x_i)-f(x_{i-1})\big)^2$.
+          לכן $\ell(f+c,P)=\ell(-f,P)=\ell(f,P)$ לכל $P$, ושלוש הקבוצות של אורכים שוות, וגם הסופרמומים.
+      - kind: step
+        text: >-
+          (ב) $P=\{x_0<\dots<x_n\}$ חלוקה של $[a,b]$ אם ורק אם $\lambda P=\{\lambda x_0<\dots<\lambda x_n\}$ חלוקה של
+          $[\lambda a,\lambda b]$, כי $\lambda>0$ שומר על הסדר. זו התאמה חד-חד-ערכית ועל בין החלוקות.
+      - kind: computation
+        text: >-
+          $F(\lambda x_i)-F(\lambda x_{i-1})=\lambda\big(f(x_i)-f(x_{i-1})\big)$, ולכן כל מחובר של $\ell(F,\lambda P)$
+          הוא
+
+          $$\sqrt{\lambda^2\Delta x_i^2+\lambda^2\big(f(x_i)-f(x_{i-1})\big)^2}=\lambda\sqrt{\Delta x_i^2+\big(f(x_i)-f(x_{i-1})\big)^2},$$
+
+          ו-$\ell(F,\lambda P)=\lambda\,\ell(f,P)$.
+      - kind: step
+        text: >-
+          לכן $\{\ell(F,Q)\}=\{\lambda\,\ell(f,P)\}$, והסופרמום של קבוצה מוכפלת ב-$\lambda>0$ הוא $\lambda$ כפול הסופרמום
+          (ואם אחת אינה חסומה, גם השנייה). $L(F)=\lambda L(f)$.
+      - kind: check
+        text: >-
+          $f(x)=x^2$ על $[0,1]$ ו-$\lambda=2$: $F(x)=2\cdot\frac{x^2}{4}=\frac{x^2}{2}$ על $[0,2]$. לפי משפט 2.5.6,
+          $L(F)=\int_0^2\sqrt{1+x^2}\,dx$, ובהצבה $x=2t$ זה $2\int_0^1\sqrt{1+4t^2}\,dt=2L(f)$.
+      - kind: result
+        text: 'אורך נשמר בהזזה אנכית ובשיקוף, ומוכפל ב-$\lambda$ בהגדלה פי $\lambda$ בשני הצירים.'
+
+  - id: W-2.5-07
+    level: mid
+    objectives: [OBJ-2.5-3]
+    prompt: >-
+      מסובבים סביב ציר ה-$x$ את התחום שמתחת לגרף של $y=\frac{1}{1+x^2}$, $0\le x\le1$. חשבו את הנפח. תשובה מדויקת.
+    answer: '$\frac{\pi(\pi+2)}{8}=\pi\left(\frac\pi8+\frac14\right)\approx2.019$.'
+    solution:
+      - kind: theorem
+        text: 'לפי הגדרה 2.5.8, $V=\pi\int_0^1\frac{dx}{\left(1+x^2\right)^2}$.'
+      - kind: step
+        text: >-
+          לפי טענה 2.3.7 (ה) (שיעור 2.3), עם $H_1=\arctan$ ונוסחת הנסיגה ל-$j=1$, הפונקציה
+          $H_2(x)=\frac{x}{2(1+x^2)}+\frac12\arctan x$ היא פונקציה קדומה של $\frac{1}{(1+x^2)^2}$ על הישר.
+      - kind: check
+        text: >-
+          בדיקה בגזירה: $\left(\frac{x}{2(1+x^2)}\right)'=\frac{1+x^2-2x^2}{2(1+x^2)^2}=\frac{1-x^2}{2(1+x^2)^2}$, ועם
+          $\frac{1}{2(1+x^2)}=\frac{1+x^2}{2(1+x^2)^2}$ הסכום $\frac{2}{2(1+x^2)^2}=\frac{1}{(1+x^2)^2}$.
+      - kind: computation
+        text: >-
+          $V=\pi\Big[\frac{x}{2(1+x^2)}+\frac12\arctan x\Big]_0^1=\pi\Big(\frac14+\frac\pi8\Big)$.
+      - kind: check
+        text: >-
+          על $[0,1]$, $\frac14\le f^2\le1$, ולכן $\frac\pi4\le V\le\pi$ (משפט 1.4.7 (א)): $0.785\le2.019\le3.14$.
+      - kind: result
+        text: '$V=\frac{\pi(\pi+2)}{8}$.'
+
+  - id: W-2.5-08
+    level: exam
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      חשבו את אורך הגרף של $f(x)=\ln\left(1-x^2\right)$ בקטע $\left[0,\frac12\right]$. תשובה מדויקת.
+    answer: '$\ln3-\frac12\approx0.5986$.'
+    solution:
+      - kind: computation
+        text: >-
+          ב-$\left[0,\frac12\right]$, $1-x^2\ge\frac34>0$, ו-$f'(x)=\frac{-2x}{1-x^2}$, רציפה שם (כלל השרשרת).
+      - kind: step
+        text: >-
+          $1+f'(x)^2=\frac{(1-x^2)^2+4x^2}{(1-x^2)^2}=\frac{(1+x^2)^2}{(1-x^2)^2}$, ולכן, כי שני הגורמים חיוביים בקטע,
+          $\sqrt{1+f'^2}=\frac{1+x^2}{1-x^2}$.
+      - kind: step
+        text: >-
+          חילוק (טענה 2.3.2) ושברים חלקיים: $\frac{1+x^2}{1-x^2}=-1+\frac{2}{1-x^2}=-1+\frac{1}{1-x}+\frac{1}{1+x}$.
+      - kind: computation
+        text: >-
+          על $(-1,1)$: $\int\left(-1+\frac1{1-x}+\frac1{1+x}\right)dx=-x-\ln(1-x)+\ln(1+x)+C$ (טענה 2.3.7). לפי משפט 2.5.6:
+          $L=\Big[-x+\ln\frac{1+x}{1-x}\Big]_0^{1/2}=-\frac12+\ln3$.
+      - kind: check
+        text: >-
+          המיתר: $\sqrt{\frac14+\ln^2\frac34}\approx0.5769<0.5986$. ולמעלה: $\sqrt{1+f'^2}\le1+|f'|$ נותן
+          $L\le\frac12+\left|\ln\frac34\right|\approx0.788$.
+      - kind: result
+        text: '$L=\ln3-\frac12$.'
+
+  - id: W-2.5-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      תהי $f:[a,b]\to\mathbb{R}$ כלשהי, ו-$a<c<b$. נסמן ב-$L_{[u,v]}$ את אורך הגרף של הצמצום של $f$ לקטע $[u,v]$
+      (הגדרה 2.5.4, עם ערכים ב-$[0,\infty]$ ו-$t+\infty=\infty$). הוכיחו:
+
+      $$L_{[a,b]}=L_{[a,c]}+L_{[c,b]} .$$
+    answer: 'אורך אדיטיבי: כל קו שבור על $[a,b]$ מתארך כשמוסיפים את $c$, ואז מתפצל לשניים.'
+    solution:
+      - kind: idea
+        text: >-
+          שני אי-שוויונות. ($\ge$) שתי חלוקות של שני החצאים מתחברות לחלוקה של כל הקטע. ($\le$) לחלוקה של כל הקטע מוסיפים
+          את $c$; לפי טענה 2.5.5 (א) האורך לא קטן, ועכשיו היא מתפצלת לשתי חלוקות של החצאים.
+      - kind: step
+        text: >-
+          ($\ge$) יהיו $P_1$ חלוקה של $[a,c]$ ו-$P_2$ של $[c,b]$. $P=P_1\cup P_2$ חלוקה של $[a,b]$ שמכילה את $c$, וקטעי
+          החלוקה שלה הם הקטעים של $P_1$ ושל $P_2$. לכן $\ell(f,P_1)+\ell(f,P_2)=\ell(f,P)\le L_{[a,b]}$.
+      - kind: step
+        text: >-
+          אם $L_{[a,b]}=\infty$ אין מה להוכיח בכיוון הזה. אחרת, לכל $P_2$ קבוע, $\ell(f,P_1)\le L_{[a,b]}-\ell(f,P_2)$
+          לכל $P_1$, ולכן $L_{[a,c]}\le L_{[a,b]}-\ell(f,P_2)$ (סופי). כלומר $\ell(f,P_2)\le L_{[a,b]}-L_{[a,c]}$ לכל
+          $P_2$, ו-$L_{[c,b]}\le L_{[a,b]}-L_{[a,c]}$.
+      - kind: theorem
+        text: >-
+          ($\le$) תהי $P$ חלוקה של $[a,b]$, ו-$P'=P\cup\{c\}$. לפי טענה 2.5.5 (א), $\ell(f,P)\le\ell(f,P')$. $P'$
+          מתפצלת ל-$P'_1=P'\cap[a,c]$ ול-$P'_2=P'\cap[c,b]$, חלוקות של שני החצאים, ו-$\ell(f,P')=\ell(f,P'_1)+\ell(f,P'_2)\le L_{[a,c]}+L_{[c,b]}$.
+      - kind: step
+        text: >-
+          לכן $L_{[a,c]}+L_{[c,b]}$ חסם מלעיל של כל $\ell(f,P)$ (אם הוא $\infty$, אין מה להוכיח), ו-$L_{[a,b]}\le L_{[a,c]}+L_{[c,b]}$.
+      - kind: check
+        text: >-
+          ב-$x\sin\frac1x$ (טענה 2.5.7) על $[0,1]$ עם $c=\frac12$: $L_{[\frac12,1]}<\infty$ (משפט 2.5.6), ולכן לפי
+          האדיטיביות $L_{[0,\frac12]}=\infty$: כל האורך האינסופי נמצא ליד $0$.
+      - kind: result
+        text: '$L_{[a,b]}=L_{[a,c]}+L_{[c,b]}$, לכל $f$ ולכל $c\in(a,b)$.'
+
+  - id: W-2.5-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-2.5-3, OBJ-2.5-1]
+    prompt: >-
+      תהי $f\ge0$ רציפה ב-$[a,b]$, $a<b$, עם המקסימום $M$. יהי $A$ השטח שמתחת לגרף, ו-$V$ נפח גוף הסיבוב סביב ציר
+      ה-$x$. הוכיחו:
+
+      (א) $\frac{\pi A^2}{b-a}\le V\le\pi MA$.
+
+      (ב) שוויון באי-השוויון השמאלי מתקיים אם ורק אם $f$ קבועה.
+
+      (ג) הסיקו שהנפח שווה ל-$\pi$ כפול השטח רק במקרים מיוחדים: אם $V=\pi A$ ו-$f\le1$, אז $f(x)\in\{0,1\}$ לכל $x$, ולכן (רציפות) $f\equiv0$ או $f\equiv1$.
+    answer: >-
+      (א) מ-$\int(f-\mu)^2\ge0$ עם $\mu=\frac{A}{b-a}$, ומ-$f^2\le Mf$. (ב) שוויון אם ורק אם $f\equiv\mu$. (ג) $\int f(1-f)=0$.
+    solution:
+      - kind: given
+        text: '$f$ רציפה ואי-שלילית; $A=\int_a^bf$ (הגדרה 2.5.1), $V=\pi\int_a^bf^2$ (הגדרה 2.5.8).'
+      - kind: idea
+        text: >-
+          החסם התחתון: ריבוע אי-שלילי, $\int(f-\mu)^2\ge0$, כשהקבוע $\mu$ הוא הגובה הממוצע. החסם העליון: $f\le M$ בכל
+          נקודה, ולכן $f^2\le Mf$.
+      - kind: computation
+        text: >-
+          (א) נסמן $\mu=\frac{A}{b-a}$. לפי משפטים 1.4.1 ו-1.4.2:
+
+          $$0\le\int_a^b(f-\mu)^2=\int_a^bf^2-2\mu A+\mu^2(b-a)=\frac V\pi-\frac{A^2}{b-a}.$$
+      - kind: step
+        text: >-
+          ומצד שני $0\le f(x)\le M$, ולכן $f(x)^2\le Mf(x)$ לכל $x$, ולפי משפט 1.4.2, $\frac V\pi\le MA$.
+      - kind: theorem
+        text: >-
+          (ב) שוויון שמאלי פירושו $\int_a^b(f-\mu)^2=0$. $(f-\mu)^2$ רציפה ואי-שלילית, ולפי טענה 1.4.2א (ב) היא אפס זהותית:
+          $f\equiv\mu$. ולהפך, אם $f\equiv\mu$ שני הצדדים $\pi\mu^2(b-a)$.
+      - kind: step
+        text: >-
+          (ג) $V=\pi A$ פירושו $\int_a^bf(1-f)=0$. כש-$0\le f\le1$, $f(1-f)$ רציפה ואי-שלילית, ולפי טענה 1.4.2א (ב)
+          $f(x)(1-f(x))=0$, כלומר $f(x)\in\{0,1\}$ לכל $x$. פונקציה רציפה על קטע עם שני ערכים בלבד היא קבועה (משפט ערך
+          הביניים, משפט 5.3.2 באינפי 1).
+      - kind: check
+        text: >-
+          חרוט $f(x)=x$ על $[0,1]$: $A=\frac12$, $V=\frac\pi3$, $M=1$, ו-$\frac\pi4\le\frac\pi3\le\frac\pi2$. ובגליל
+          $f\equiv2$: $V=4\pi$, $\frac{\pi\cdot4}{1}=4\pi$, שוויון, כמו ב-(ב).
+      - kind: result
+        text: '$\frac{\pi A^2}{b-a}\le V\le\pi MA$, עם שוויון משמאל רק לפונקציה קבועה.'
+
+challenge:
+  - id: W-2.5-c1
+    stars: 1
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      לכל $n\in\mathbb{N}$ יהי $L_n$ אורך הגרף של $y=x^n$ בקטע $[0,1]$, מ-$(0,0)$ ל-$(1,1)$.
+
+      (א) הוכיחו ש-$L_n<2$ לכל $n$.
+
+      (ב) הוכיחו ש-$L_n\to2$. (הגרף "נצמד" לשתי צלעות של ריבוע היחידה.)
+    answer: '(א) $\sqrt{1+s^2}<1+s$ ל-$s>0$; (ב) קו שבור דרך $(c,c^n)$ ארוך לפחות $1+c-c^n$.'
+    solution:
+      - kind: idea
+        text: >-
+          מלמעלה: השורש בנוסחת האורך קטן מ-$1+f'$, שהאינטגרל שלו $2$. מלמטה: לא צריך את הנוסחה; מספיק קו שבור אחד, דרך
+          נקודה $(c,c^n)$ שנמצאת קרוב מאוד לציר ה-$x$ כש-$n$ גדול.
+      - kind: step
+        text: >-
+          (א) $f_n(x)=x^n$, $f_n'(x)=nx^{n-1}\ge0$, רציפה. לכל $s\ge0$: $(1+s)^2-(1+s^2)=2s\ge0$, ולכן $\sqrt{1+s^2}\le1+s$,
+          עם שוויון רק ב-$s=0$.
+      - kind: theorem
+        text: >-
+          $h(x)=1+f_n'(x)-\sqrt{1+f_n'(x)^2}$ רציפה ואי-שלילית ב-$[0,1]$, ו-$h(1)=1+n-\sqrt{1+n^2}>0$. לפי טענה 1.4.2א (א),
+          $\int_0^1h>0$. לפי משפט 2.5.6 וניוטון-לייבניץ: $L_n<\int_0^1(1+f_n')=1+f_n(1)-f_n(0)=2$.
+      - kind: step
+        text: >-
+          (ב) יהי $c\in(0,1)$. לפי הגדרה 2.5.4 עם $P=\{0,c,1\}$, ומכך ש-$\sqrt{s^2+t^2}$ גדול או שווה גם ל-$|s|$ וגם ל-$|t|$:
+
+          $$L_n\ge\sqrt{c^2+c^{2n}}+\sqrt{(1-c)^2+(1-c^n)^2}\ge c+(1-c^n).$$
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$, ונבחר $c=1-\frac\varepsilon2$ (אפשר להניח $\varepsilon<2$). לפי טענה 2.8.1 באינפי 1, $c^n\to0$,
+          ולכן יש $N$ עם $c^n<\frac\varepsilon2$ לכל $n>N$. אז $L_n>1+1-\frac\varepsilon2-\frac\varepsilon2=2-\varepsilon$.
+      - kind: step
+        text: 'יחד עם (א): $2-\varepsilon<L_n<2$ לכל $n>N$, ולכן $L_n\to2$.'
+      - kind: check
+        text: >-
+          בחישוב נומרי (בדיקה, לא הוכחה): $L_1=\sqrt2\approx1.414$, $L_2=\frac{\sqrt5}{2}+\frac{\ln(2+\sqrt5)}{4}\approx1.479$,
+          $L_6\approx1.673$, $L_{10}\approx1.754$, $L_{50}\approx1.918$: עולים לעבר $2$, לאט.
+      - kind: result
+        text: '$L_n<2$ לכל $n$, ו-$L_n\to2$.'
+    source:
+      name: OpenStax, Calculus Volume 2 (Strang, Herman et al.)
+      year: 2016
+      problem: Section 2.4 (Arc Length of a Curve and Surface Area), Exercise 213
+      url: https://openstax.org/books/calculus-volume-2/pages/2-4-arc-length-of-a-curve-and-surface-area
+      verified: 2026-11-28
+      adapted: true
+
+  - id: W-2.5-c2
+    stars: 2
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      הישר $y=c$ חותך את העקומה $y=2x-3x^3$ ברביע הראשון בשתי נקודות $P$ ו-$Q$ (עם $P$ משמאל), ואת ציר ה-$y$ בנקודה
+      $R$. מצאו את $c$ שעבורו השטח של התחום $OPR$ (החסום על ידי ציר ה-$y$, הישר והעקומה; $O$ הראשית) שווה לשטח של
+      התחום שבין $P$ ל-$Q$, מתחת לעקומה ומעל הישר.
+    answer: '$c=\frac49$; אז $P$ ב-$x=\frac{\sqrt3-1}{3}$, $Q$ ב-$x=\frac23$, ושני השטחים $\frac{2\sqrt3}{9}-\frac13\approx0.0516$.'
+    solution:
+      - kind: given
+        text: >-
+          $f(x)=2x-3x^3$; $0<c$, והישר חותך את הגרף ב-$x=p$ וב-$x=q$, $0<p<q$, עם $f<c$ ב-$[0,p)$ ו-$f>c$ ב-$(p,q)$.
+      - kind: idea
+        text: >-
+          השטח הראשון הוא $\int_0^p(c-f)$ והשני $\int_p^q(f-c)$ (הגדרה 2.5.1). הם שווים אם ורק אם ההפרש ביניהם, שהוא
+          $\int_0^q(f-c)$ (משפט 1.4.3), אפס. זו משוואה אחת ב-$q$, אחרי שמציבים $c=f(q)$.
+      - kind: computation
+        text: >-
+          $\int_0^q(f-c)=q^2-\frac34q^4-cq$, ועם $c=f(q)=2q-3q^3$: $q^2-\frac34q^4-2q^2+3q^4=\frac94q^4-q^2$. זה אפס עם
+          $q>0$ אם ורק אם $q^2=\frac49$, $q=\frac23$, ואז $c=\frac43-\frac89=\frac49$.
+      - kind: check
+        text: >-
+          צריך לבדוק שבאמת יש שתי נקודות חיתוך ושהסימנים נכונים. בפתיחת סוגריים:
+
+          $$3x^3-2x+\frac49=\left(x-\frac23\right)\left(3x^2+2x-\frac23\right),$$
+
+          והשורשים של הגורם הריבועי $\frac{-1\pm\sqrt3}{3}$. לכן $p=\frac{\sqrt3-1}{3}\approx0.244<q=\frac23$,
+          והשורש השלישי שלילי. $f-c=-3(x-p)(x-q)(x-p')$ עם $p'<0$: שלילי ב-$[0,p)$ וחיובי ב-$(p,q)$, כנדרש.
+      - kind: check
+        text: >-
+          חישוב ישיר (sympy): $\int_0^p\left(\frac49-f\right)=\int_p^{2/3}\left(f-\frac49\right)=\frac{2\sqrt3}{9}-\frac13\approx0.0516$.
+      - kind: result
+        text: '$c=\frac49$.'
+    source:
+      name: 54th William Lowell Putnam Mathematical Competition (Kalva archive of solutions)
+      year: 1993
+      problem: A1
+      url: https://prase.cz/kalva/putnam/psoln/psol931.html
+      verified: 2026-11-28
+      adapted: true
