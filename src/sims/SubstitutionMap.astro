@@ -1,0 +1,7 @@
+---
+/** Lessons 2.1 and 2.4 figure: <Spread figure={SubstitutionMap} figureProps={{…}}>. The API is in the header of SubstitutionMap.tsx. */
+import SubstitutionMap, { type SubstitutionMapProps } from './SubstitutionMap';
+type Props = SubstitutionMapProps;
+---
+
+<SubstitutionMap client:visible {...Astro.props} />

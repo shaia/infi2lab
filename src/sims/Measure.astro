@@ -1,0 +1,7 @@
+---
+/** Lesson-2.5 figure: <Spread figure={Measure} figureProps={{…}}>. The API is in the header of Measure.tsx. */
+import Measure, { type MeasureProps } from './Measure';
+type Props = MeasureProps;
+---
+
+<Measure client:visible {...Astro.props} />

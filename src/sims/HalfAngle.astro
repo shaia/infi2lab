@@ -1,0 +1,7 @@
+---
+/** Lesson-2.4 figure: <Spread figure={HalfAngle} figureProps={{…}}>. The API is in the header of HalfAngle.tsx. */
+import HalfAngle, { type HalfAngleProps } from './HalfAngle';
+type Props = HalfAngleProps;
+---
+
+<HalfAngle client:visible {...Astro.props} />

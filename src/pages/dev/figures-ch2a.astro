@@ -1,0 +1,119 @@
+---
+/**
+ * Test-only page: mounts the chapter-2 figures SubstitutionMap, PartsArea, PowerSine and LogFactorial (every preset and mode)
+ * outside any lesson, so the e2e specs and the visual check can drive them before lessons exist. It is linked from nowhere
+ * (not the contents, not the nav); the site has no sitemap. The text steps are wired only with ?steps in the URL. Figure ids:
+ * fig-dev-s-<preset> (SubstitutionMap), fig-dev-p-<preset> (PartsArea), fig-dev-w-power and fig-dev-w-wallis (PowerSine),
+ * fig-dev-l (LogFactorial).
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import SubstitutionMap from '~/sims/SubstitutionMap.astro';
+import PartsArea from '~/sims/PartsArea.astro';
+import PowerSine from '~/sims/PowerSine.astro';
+import LogFactorial from '~/sims/LogFactorial.astro';
+import { SUBST_IDS, SUBST_PRESETS, PARTS_IDS, PARTS_PRESETS } from '~/math/techniques';
+import '~/styles/lesson.css';
+
+const subst: Record<string, Record<string, unknown>> = {
+  xex2: { x: 0.4, h: 0.1, presets: ['xex2', 'tan', 'x2fold', 'sqrtsub', 'semicircle'], tasks: ['slice-match'] },
+  tan: { x: 0.3 },
+  x2fold: { x: -0.8, h: 0.3, tasks: ['slice-match', 'fold-back'] },
+  sqrtsub: {},
+  semicircle: {},
+};
+const parts: Record<string, Record<string, unknown>> = {
+  xex: { t1: 1, presets: ['xex', 'lnx', 'arcsin'], tasks: ['drag-end'] },
+  lnx: { t1: 2 },
+  arcsin: { t1: 0.8 },
+};
+---
+
+<BaseLayout title="איורי פרק 2, א (בדיקה)" description="דף בדיקה של איורי פרק 2, חלק א">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 2, חלק א: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את ארבעת האיורים של פרק 2 (חלק א) לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      SUBST_IDS.map((id) => (
+        <Spread
+          fig={`fig-dev-s-${id}`}
+          n={`ה-${id}`}
+          caption={`החלפת משתנה: ${SUBST_PRESETS[id].label}. למעלה האינטגרנד במקור, למטה הפונקציה החיצונית; הפרוסה ותמונתה בכחול. כל המספרים מדויקים.`}
+          figure={SubstitutionMap}
+          figureProps={{ preset: id, ...subst[id] }}
+        >
+          <h2>החלפת משתנה: {SUBST_PRESETS[id].label}</h2>
+          <Step fig={`fig-dev-s-${id}`} set={{ x: SUBST_PRESETS[id].a + (SUBST_PRESETS[id].b - SUBST_PRESETS[id].a) * 0.6, h: (SUBST_PRESETS[id].b - SUBST_PRESETS[id].a) / 6 }}>
+            שלב א: פרוסה רחבה יותר, בשישית מהקטע.
+          </Step>
+        </Spread>
+      ))
+    }
+
+    {
+      PARTS_IDS.map((id) => (
+        <Spread
+          fig={`fig-dev-p-${id}`}
+          n={`ח-${id}`}
+          caption={`אינטגרציה בחלקים: ${PARTS_PRESETS[id].label}. שני השטחים A ו-B ממלאים את המלבן. המספרים מדויקים.`}
+          figure={PartsArea}
+          figureProps={{ preset: id, ...parts[id] }}
+        >
+          <h2>אינטגרציה בחלקים: {PARTS_PRESETS[id].label}</h2>
+          <Step fig={`fig-dev-p-${id}`} set={{ t1: PARTS_PRESETS[id].t0 + (PARTS_PRESETS[id].t1Max - PARTS_PRESETS[id].t0) * 0.25 }}>
+            שלב א: t₁ ברבע הטווח.
+          </Step>
+        </Spread>
+      ))
+    }
+
+    <Spread
+      fig="fig-dev-w-power"
+      n="ו-א"
+      caption="שטחי הסינוס בחזקת n על הקטע מאפס עד π/2 (אינטגרלי וואליס). הערכים מדויקים."
+      figure={PowerSine}
+      figureProps={{ mode: 'power', n: 8, showPrev: true, tasks: ['shrink', 'ratio-near-one'] }}
+    >
+      <h2>חזקות הסינוס</h2>
+      <Step fig="fig-dev-w-power" set={{ n: 5, showPrev: false }}>
+        שלב א: n = 5, בלי החזקות הקודמות.
+      </Step>
+    </Spread>
+
+    <Spread
+      fig="fig-dev-w-wallis"
+      n="ו-ב"
+      caption="המכפלות החלקיות של וואליס והיחס בין שני אינטגרלי וואליס. הנקודות מדויקות אך הן מספר סופי של ערכים."
+      figure={PowerSine}
+      figureProps={{ mode: 'wallis', n: 10, tasks: ['wallis-close'] }}
+    >
+      <h2>מכפלת וואליס</h2>
+      <Step fig="fig-dev-w-wallis" set={{ n: 20 }}>
+        שלב א: n = 20.
+      </Step>
+    </Spread>
+
+    <Spread
+      fig="fig-dev-l"
+      n="ל"
+      caption="הלוגריתם של n עצרת: מיתרים ומשיקים לגרף של ln x, והסדרה d_k היורדת. הנקודות מדויקות אך הן מספר סופי של ערכים."
+      figure={LogFactorial}
+      figureProps={{ n: 6, showTangents: false, tasks: ['chord-gap', 'ratio-close'] }}
+    >
+      <h2>ln n! ונוסחת סטירלינג</h2>
+      <Step fig="fig-dev-l" set={{ n: 12, showTangents: true }}>
+        שלב א: n = 12, עם משיקים.
+      </Step>
+    </Spread>
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

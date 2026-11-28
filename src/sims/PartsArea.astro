@@ -1,0 +1,7 @@
+---
+/** Lesson-2.2 figure: <Spread figure={PartsArea} figureProps={{…}}>. The API is in the header of PartsArea.tsx. */
+import PartsArea, { type PartsAreaProps } from './PartsArea';
+type Props = PartsAreaProps;
+---
+
+<PartsArea client:visible {...Astro.props} />

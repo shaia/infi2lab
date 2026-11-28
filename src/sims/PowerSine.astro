@@ -1,0 +1,7 @@
+---
+/** Lessons 2.2 and 2.6 figure: <Spread figure={PowerSine} figureProps={{…}}>. The API is in the header of PowerSine.tsx. */
+import PowerSine, { type PowerSineProps } from './PowerSine';
+type Props = PowerSineProps;
+---
+
+<PowerSine client:visible {...Astro.props} />

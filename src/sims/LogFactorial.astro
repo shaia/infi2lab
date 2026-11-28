@@ -1,0 +1,7 @@
+---
+/** Lesson-2.6 figure: <Spread figure={LogFactorial} figureProps={{…}}>. The API is in the header of LogFactorial.tsx. */
+import LogFactorial, { type LogFactorialProps } from './LogFactorial';
+type Props = LogFactorialProps;
+---
+
+<LogFactorial client:visible {...Astro.props} />

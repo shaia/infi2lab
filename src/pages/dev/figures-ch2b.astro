@@ -1,0 +1,107 @@
+---
+/**
+ * Test-only page: mounts every preset and mode of the chapter-2 figures PartialFractions, HalfAngle and Measure outside
+ * any lesson, so the e2e specs and the visual check can drive them before the lessons exist. It is linked from nowhere.
+ * The text steps are wired only with ?steps in the URL. Figure ids: fig-dev-pf-<preset> (PartialFractions),
+ * fig-dev-ha-<mode> (HalfAngle) and fig-dev-m-<mode>-<preset> (Measure).
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import PartialFractions from '~/sims/PartialFractions.astro';
+import HalfAngle from '~/sims/HalfAngle.astro';
+import Measure from '~/sims/Measure.astro';
+import { RATIONAL_IDS, RATIONAL_PRESETS, AREA_IDS, AREA_PRESETS, LENGTH_IDS, LENGTH_PRESETS, VOLUME_IDS, VOLUME_PRESETS } from '~/math/measure';
+import '~/styles/lesson.css';
+
+const pf: Record<string, Record<string, unknown>> = {
+  x2m1: { checked: [], tasks: ['all-terms'] },
+  rep: { presets: ['x2m1', 'rep', 'cube1', 'quadsq', 'improper'], checked: [], tasks: ['all-terms', 'pole-term'] },
+  cube1: { checked: [0] },
+  quadsq: { checked: [] },
+  improper: { checked: [] },
+};
+const measure = [
+  ...AREA_IDS.map((id) => ({ mode: 'area', id, label: AREA_PRESETS[id].label, props: id === 'x-x2' ? { n: 4, target: 0.1, presets: AREA_IDS, tasks: ['squeeze-area'] } : { n: 6 } })),
+  ...LENGTH_IDS.map((id) => ({ mode: 'length', id, label: LENGTH_PRESETS[id].label, props: id === 'x32' ? { n: 4, presets: LENGTH_IDS, tasks: ['polygon-grows'] } : { n: 8 } })),
+  ...VOLUME_IDS.map((id) => ({ mode: 'volume', id, label: VOLUME_PRESETS[id].label, props: id === 'horn' ? { n: 16, b: 10, tasks: ['horn'] } : id === 'ball' ? { n: 8, presets: VOLUME_IDS } : { n: 8 } })),
+];
+---
+
+<BaseLayout title="איורי פרק 2, חלק ב (בדיקה)" description="דף בדיקה של איורי פרק 2">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 2, חלק ב: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את שלושת האיורים של שיעורים 2.3 עד 2.5 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      RATIONAL_IDS.map((id) => (
+        <Spread
+          fig={`fig-dev-pf-${id}`}
+          n={`ש-${id}`}
+          caption={`הפירוק לשברים חלקיים של ${RATIONAL_PRESETS[id].label}: כל איבר מצויר בדפוס קווים משלו, וסכום האיברים המסומנים בירוק מקווקו.`}
+          figure={PartialFractions}
+          figureProps={{ preset: id, ...pf[id] }}
+        >
+          <h2>שברים חלקיים: {RATIONAL_PRESETS[id].label}</h2>
+          <Step fig={`fig-dev-pf-${id}`} set={{ checked: [0] }}>
+            שלב א: האיבר הראשון מסומן.
+          </Step>
+          <Step fig={`fig-dev-pf-${id}`} set={{ checked: RATIONAL_PRESETS[id].terms.map((_, i) => i) }}>
+            שלב ב: כל האיברים מסומנים.
+          </Step>
+        </Spread>
+      ))
+    }
+
+    <Spread
+      fig="fig-dev-ha-circle"
+      n="ח-מעגל"
+      caption="החלפת חצי הזווית: הנקודה (0, t) על הציר האנכי, כאשר t = tan(x/2)."
+      figure={HalfAngle}
+      figureProps={{ mode: 'circle', x: 1, tasks: ['near-pi'] }}
+    >
+      <h2>חצי זווית: המעגל</h2>
+      <Step fig="fig-dev-ha-circle" set={{ x: 3.1 }}>
+        שלב א: x קרוב ל-π.
+      </Step>
+    </Spread>
+
+    <Spread
+      fig="fig-dev-ha-glue"
+      n="ח-הדבקה"
+      caption="הפונקציה הקדומה של 1/(2 + cos x): בלי ההדבקה היא קופצת, ואחריה היא רציפה."
+      figure={HalfAngle}
+      figureProps={{ mode: 'glue', x: 0, tasks: ['glue-jump'] }}
+    >
+      <h2>חצי זווית: הדבקה</h2>
+      <Step fig="fig-dev-ha-glue" set={{ glued: true, x: 7 }}>
+        שלב א: מודבקת.
+      </Step>
+    </Spread>
+
+    {
+      measure.map((m) => (
+        <Spread
+          fig={`fig-dev-m-${m.mode}-${m.id}`}
+          n={`מ-${m.mode}-${m.id}`}
+          caption={`מדידה באינטגרל (${m.mode}): ${m.label}. סכומים על חלקים (קו שבור, דיסקות) הם בדיקה מספרית; הערכים המדויקים נתונים בנוסחה.`}
+          figure={Measure}
+          figureProps={{ mode: m.mode, preset: m.id, ...m.props }}
+        >
+          <h2>מדידה: {m.mode} {m.label}</h2>
+          <Step fig={`fig-dev-m-${m.mode}-${m.id}`} set={{ n: 16 }}>
+            שלב א: n = 16.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

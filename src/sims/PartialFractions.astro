@@ -1,0 +1,7 @@
+---
+/** Lesson-2.3 figure: <Spread figure={PartialFractions} figureProps={{…}}>. The API is in the header of PartialFractions.tsx. */
+import PartialFractions, { type PartialFractionsProps } from './PartialFractions';
+type Props = PartialFractionsProps;
+---
+
+<PartialFractions client:visible {...Astro.props} />
