@@ -23,6 +23,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { parse } from 'yaml';
 import { allObjectives, chapters, lessonOrder } from '../src/course.ts';
+import { parseNumber } from '../src/assessment/check.ts';
 import { compileExpr, sameFunction } from '../src/assessment/expr.ts';
 import { tex } from '../src/lib/tex.ts';
 import { bankSchema, glossarySchema, misconceptionSchema, videoSchema, workbookSchema } from '../src/lib/schemas.ts';
@@ -337,6 +338,24 @@ for (const { q, file, part, parent } of units) {
       }
     } catch (e) {
       fail(w, (e as Error).message);
+    }
+  }
+  const key = q.answer;
+  if (q.type === 'numeric' && typeof key === 'number') {
+    const relTol = (q as { tolerance?: unknown }).tolerance;
+    // "תשובה מדויקת (למשל …)" shows the format; in chapter 2's bank (2026-11-28) 33 such examples were the key itself.
+    // Every candidate in the example must differ from the key by more than the grading tolerance.
+    const prompt = String(q.prompt ?? '');
+    for (let k = prompt.indexOf('(למשל '); k >= 0; k = prompt.indexOf('(למשל ', k + 1)) {
+      let depth = 0;
+      let j = k;
+      for (; j < prompt.length; j++) if (prompt[j] === '(') depth++; else if (prompt[j] === ')' && --depth === 0) break;
+      const candidates = prompt.slice(k + 6, j).replace(/^בכתיב\s+/, '').split(/,|\sאו\s/).map((s) => s.trim());
+      const tol = (typeof relTol === 'number' ? relTol : 0.001) * Math.max(1, Math.abs(key));
+      for (const c of candidates) {
+        const v = parseNumber(c);
+        if (v !== null && Math.abs(v - key) <= tol) fail(w, `the format example "${c}" in the prompt is the answer itself`);
+      }
     }
   }
   for (const c of [...(q.choices ?? []), ...(q.reasons ?? [])]) {

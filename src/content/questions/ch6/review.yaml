@@ -53,7 +53,7 @@ questions:
     objectives: [OBJ-6.2-3, OBJ-6.5-3]
     level: basic
     prompt: >-
-      חשבו את $\sum_{n=1}^{\infty}\frac{1}{n\,3^n}$. תשובה מדויקת (למשל ln(3/2)).
+      חשבו את $\sum_{n=1}^{\infty}\frac{1}{n\,3^n}$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 0.405465108108
     tolerance: 0.001
     correctFeedback: >-

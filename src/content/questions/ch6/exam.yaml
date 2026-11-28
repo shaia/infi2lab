@@ -203,7 +203,7 @@ questions:
         objectives: [OBJ-6.4-1, OBJ-6.4-2]
         prompt: >-
           נגדיר $g(x)=\frac{1}{1-x}+f(x)$ ב-$(-1,1)$, ונסמן ב-$S(x)$ את סכום טור הטיילור של $g$ סביב $0$. חשבו את
-          $g\left(\frac12\right)-S\left(\frac12\right)$. תשובה מדויקת (למשל exp(-4)).
+          $g\left(\frac12\right)-S\left(\frac12\right)$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
         answer: 0.0183156388887
         tolerance: 0.001
         correctFeedback: >-
