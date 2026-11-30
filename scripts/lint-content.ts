@@ -443,8 +443,10 @@ function mdxMathProblems(body: string): string[] {
       start = i + 1;
       return;
     }
+    // a <Formula tex="…"> card: display math with literal backslashes (the ch3 summary reached the build with a bad row)
+    for (const m of line.matchAll(/\btex="([^"]*)"/g)) check(`$$${m[1]}$$`, i + 1);
     // drop JSX expression props, including nested braces one level deep
-    const text = line.replace(/=\{(?:[^{}]|\{[^{}]*\})*\}/g, '');
+    const text = line.replace(/=\{(?:[^{}]|\{[^{}]*\})*\}/g, '').replace(/\btex="[^"]*"/g, '');
     if (/\$\$/.test(text) && !/^\s*\$\$.*\$\$\s*$/.test(text)) return; // a display block opened mid-line: build-only
     if (/\$/.test(text)) check(text.replace(/\*\*/g, ''), i + 1);
   });
@@ -655,6 +657,7 @@ for (const sm of summaries) {
     if (at < 0) fail(sm.file, `missing the section "## ${h}"`);
     else if (at < headings.indexOf(SUMMARY_SECTIONS[i - 1] ?? h)) fail(sm.file, `"## ${h}" is out of order`);
   });
+  for (const problem of mdxMathProblems(sm.body)) fail(sm.file, problem);
   for (const m of sm.body.matchAll(/<LessonLink\s+id="([^"]+)"(?:\s+anchor="([^"]+)")?/g)) {
     const target = lessonById.get(m[1]);
     if (!target) fail(sm.file, `<LessonLink id="${m[1]}">: lesson not written`);
