@@ -1,0 +1,7 @@
+---
+/** Lesson-3.2 figure: <Spread figure={IntegralTest} figureProps={{…}}>. The API is in the header of IntegralTest.tsx. */
+import IntegralTest, { type IntegralTestProps } from './IntegralTest';
+type Props = IntegralTestProps;
+---
+
+<IntegralTest client:visible {...Astro.props} />

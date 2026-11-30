@@ -1,0 +1,182 @@
+---
+/**
+ * Test-only page: mounts every preset of every mode of the chapter-3 figure ImproperTail outside any lesson, so the e2e specs
+ * and the visual check can drive it before the lessons exist. It is linked from nowhere. The text steps are wired only with
+ * ?steps in the URL. Figure ids: fig-dev-t-<key> with key one of ray-p, ray-p-nolimit, ray-exp, ray-spikes, ray-spikes-tall,
+ * ray-sinc, ray-abs-sinc, ray-dirichlet, ray-sin-x3, point-p0, point-ln, both-gamma, both-gamma-proved, compare-gauss1, compare-below,
+ * compare-squeeze.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import ImproperTail from '~/sims/ImproperTail.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  caption: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+  stepText: string;
+}
+
+const RAY = ['p', 'exp', 'spikes', 'spikes-tall', 'sinc', 'dirichlet-fail', 'sin-x3'];
+
+const figs: Fig[] = [
+  {
+    key: 'ray-p',
+    title: 'קרן: x^(−p) על [1, ∞)',
+    caption: 'האינטגרל החלקי של x^(−p) על [1, R] כשהקצה R גדל. הערכים מדויקים; הגבול הוא משפט של השיעור.',
+    props: { mode: 'ray', preset: 'p', p: 2, R: 3, presets: RAY, tasks: ['settle', 'p-one'] },
+    step: { p: 1, R: 1000 },
+    stepText: 'שלב א: p = 1 ו-R = 1000.',
+  },
+  {
+    key: 'ray-p-nolimit',
+    title: 'קרן: x^(−p), בלי קו הגבול',
+    caption: 'אותו איור כשקו הגבול מוסתר, עד שהשיעור מוכיח אותו.',
+    props: { mode: 'ray', preset: 'p', p: 2, R: 50, showLimit: false },
+    step: { showLimit: true },
+    stepText: 'שלב א: מציגים את הגבול.',
+  },
+  {
+    key: 'ray-exp',
+    title: 'קרן: e^(−x)',
+    caption: 'האינטגרל החלקי של e^(−x) על [0, R]. הערכים מדויקים.',
+    props: { mode: 'ray', preset: 'exp', R: 1 },
+    step: { R: 6 },
+    stepText: 'שלב א: R = 6.',
+  },
+  {
+    key: 'ray-spikes',
+    title: 'קרן: משולשים בגובה 1',
+    caption: 'משולשים בגובה 1 ושטח 1/n² סביב כל n. הערכים מדויקים; החסם 1 מסומן בכתום מקווקו.',
+    props: { mode: 'ray', preset: 'spikes', R: 3, tasks: ['spikes'] },
+    step: { R: 100 },
+    stepText: 'שלב א: R = 100.',
+  },
+  {
+    key: 'ray-spikes-tall',
+    title: 'קרן: משולשים בגובה n',
+    caption: 'משולשים בגובה n ושטח 1/n² סביב כל n: הפונקציה אינה חסומה והאינטגרל חסום. הערכים מדויקים.',
+    props: { mode: 'ray', preset: 'spikes-tall', R: 3, tasks: ['spikes'] },
+    step: { R: 100 },
+    stepText: 'שלב א: R = 100.',
+  },
+  {
+    key: 'ray-sinc',
+    title: 'קרן: sin x / x',
+    caption: 'האינטגרל החלקי של sin x / x על [0, R] (בדיקה מספרית) והרצועה סביבו בכחול: הגבול, אם קיים, בתוך הרצועה.',
+    props: { mode: 'ray', preset: 'sinc', R: 5, tasks: ['settle-sinc'] },
+    step: { R: 200 },
+    stepText: 'שלב א: R = 200.',
+  },
+  {
+    key: 'ray-abs-sinc',
+    title: 'קרן: |sin x| / x',
+    caption: 'האינטגרל החלקי של |sin x| / x (בדיקה מספרית) והמדרגות של החסם התחתון המדויק בכתום מקווקו.',
+    props: { mode: 'ray', preset: 'sinc', abs: true, R: 5, tasks: ['abs-grows'] },
+    step: { R: 100 },
+    stepText: 'שלב א: R = 100.',
+  },
+  {
+    key: 'ray-dirichlet',
+    title: 'קרן: sin x · (x^(−3/4) + sin x / x)',
+    caption: 'האינטגרל החלקי (בדיקה מספרית) גדל כמו חצי ln R.',
+    props: { mode: 'ray', preset: 'dirichlet-fail', R: 5, tasks: ['no-monotone'] },
+    step: { R: 500 },
+    stepText: 'שלב א: R = 500.',
+  },
+  {
+    key: 'ray-sin-x3',
+    title: 'קרן: sin(x³)',
+    caption: 'האינטגרל החלקי של sin(x³) על [0, R] (בדיקה מספרית).',
+    props: { mode: 'ray', preset: 'sin-x3', R: 1 },
+    step: { R: 4 },
+    stepText: 'שלב א: R = 4.',
+  },
+  {
+    key: 'point-p0',
+    title: 'נקודה: x^(−p) על (0, 1]',
+    caption: 'האינטגרל החלקי של x^(−p) על [ε, 1] כש-ε קטן. הערכים מדויקים.',
+    props: { mode: 'point', preset: 'p0', p: 0.5, eps: 0.3, presets: ['p0', 'ln'], tasks: ['shrink-eps'] },
+    step: { eps: 0.001 },
+    stepText: 'שלב א: ε = 0.001.',
+  },
+  {
+    key: 'point-ln',
+    title: 'נקודה: ln x על (0, 1]',
+    caption: 'האינטגרל החלקי של ln x על [ε, 1]: שטח מסומן, שלילי. הערכים מדויקים.',
+    props: { mode: 'point', preset: 'ln', eps: 0.3 },
+    step: { eps: 0.001 },
+    stepText: 'שלב א: ε = 0.001.',
+  },
+  {
+    key: 'both-gamma',
+    title: 'שתי נקודות: x^(s−1)·e^(−x) על (0, ∞)',
+    caption: 'האינטגרל החלקי על [ε, R] (בדיקה מספרית), מפוצל ב-x = 1: משמאל לפי ε, מימין לפי R.',
+    props: { mode: 'both', preset: 'gamma', s: 1.5, eps: 0.1, R: 6, tasks: ['gamma-half'] },
+    step: { s: 3, eps: 0.001, R: 30, showLimit: 'integers' },
+    stepText: 'שלב א: s = 3, וגמא מוצגת בשלמים בלבד (אחרי משפט 3.4.3).',
+  },
+  {
+    key: 'both-gamma-proved',
+    title: 'שתי נקודות: גמא אחרי מסקנה 3.4.6',
+    caption: 'אותו איור כשערכי גמא בשלמים ובחצאים כבר הוכחו: הקו הירוק והערך המדויק מופיעים רק בהם.',
+    props: { mode: 'both', preset: 'gamma', s: 1.5, eps: 0.1, R: 6, showLimit: true },
+    step: { s: 0.5 },
+    stepText: 'שלב א: s = 0.5.',
+  },
+  {
+    key: 'compare-gauss1',
+    title: 'השוואה: e^(−x²) ו-1/(1 + x²)',
+    caption: 'הפונקציה התחתונה בקו מלא, העליונה בקו מקווקו, והאינטגרלים החלקיים שלהן.',
+    props: { mode: 'compare', preset: 'gauss1', R: 2, presets: ['gauss1', 'below', 'gauss-squeeze'] },
+    step: { R: 6 },
+    stepText: 'שלב א: R = 6.',
+  },
+  {
+    key: 'compare-below',
+    title: 'השוואה: 1/(2x) ו-1/(x + √x)',
+    caption: 'אינטגרל חלקי של פונקציה קטנה מפונקציה אחרת; שניהם גדלים.',
+    props: { mode: 'compare', preset: 'below', R: 3, tasks: ['squeeze-up'] },
+    step: { R: 1000 },
+    stepText: 'שלב א: R = 1000.',
+  },
+  {
+    key: 'compare-squeeze',
+    title: 'סנדוויץ׳: (1 − x²)ⁿ, e^(−nx²), (1 + x²)^(−n)',
+    caption: 'שלוש פונקציות בסדר קבוע, והקטעים שחוסמים את האינטגרל של האמצעית, בעזרת וואליס.',
+    props: { mode: 'compare', preset: 'gauss-squeeze', n: 3, tasks: ['squeeze'] },
+    step: { n: 20 },
+    stepText: 'שלב א: n = 20.',
+  },
+];
+---
+
+<BaseLayout title="איורי פרק 3, חלק א (בדיקה)" description="דף בדיקה של איורי פרק 3, חלק א">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 3, חלק א: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור האינטגרלים המוכללים של פרק 3 בכל המצבים והפרמטרים, לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread fig={`fig-dev-t-${f.key}`} n={`ת-${f.key}`} caption={f.caption} figure={ImproperTail} figureProps={f.props}>
+          <h2>{f.title}</h2>
+          <Step fig={`fig-dev-t-${f.key}`} set={f.step}>
+            {f.stepText}
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

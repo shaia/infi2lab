@@ -1,0 +1,70 @@
+---
+/**
+ * Test-only page: mounts every preset of the chapter-3 figure IntegralTest outside any lesson, so the e2e specs and the visual
+ * check can drive it before the lesson exists. It is linked from nowhere. The text steps are wired only with ?steps in the URL.
+ * Figure ids: fig-dev-it-<preset>, plus fig-dev-it-tail (p2 in tail mode, N = 20).
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import IntegralTest from '~/sims/IntegralTest.astro';
+import { SERIES_IDS, SERIES_PRESETS } from '~/math/integraltest';
+import '~/styles/lesson.css';
+
+const props: Record<string, Record<string, unknown>> = {
+  p2: { N: 5, presets: SERIES_IDS, tasks: ['stairs', 'tail-1000'] },
+  harmonic: { N: 5, showD: true, tasks: ['euler'] },
+  p32: { N: 12 },
+  nlog2: { N: 12 },
+  nlogn: { N: 12, showD: true },
+  abssin: { N: 5, tasks: ['no-monotone'] },
+};
+---
+
+<BaseLayout title="איורי פרק 3, חלק ב (בדיקה)" description="דף בדיקה של איור מבחן האינטגרל">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 3, חלק ב: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור מבחן האינטגרל של שיעור 3.2 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      SERIES_IDS.map((id) => (
+        <Spread
+          fig={`fig-dev-it-${id}`}
+          n={`מ-${id}`}
+          caption={`מבחן האינטגרל לטור של ${SERIES_PRESETS[id].label}: מלבנים מעל הגרף בקווי מתאר כתומים ומתחתיו בכחול מלא; הערכים הם בדיקה מספרית של הסכומים, והמסקנה היא משפט.`}
+          figure={IntegralTest}
+          figureProps={{ preset: id, ...props[id] }}
+        >
+          <h2>מבחן האינטגרל: {SERIES_PRESETS[id].label}</h2>
+          <Step fig={`fig-dev-it-${id}`} set={{ N: 50 }}>
+            שלב א: N = 50.
+          </Step>
+          <Step fig={`fig-dev-it-${id}`} set={{ N: 1000 }}>
+            שלב ב: N = 1000.
+          </Step>
+        </Spread>
+      ))
+    }
+
+    <Spread
+      fig="fig-dev-it-tail"
+      n="מ-זנב"
+      caption="הזנב של הטור של 1/x²: שני החסמים של 3.2.7 זה לצד זה."
+      figure={IntegralTest}
+      figureProps={{ preset: 'p2', N: 20, mode: 'tail' }}
+    >
+      <h2>מבחן האינטגרל: הזנב</h2>
+      <Step fig="fig-dev-it-tail" set={{ N: 1000 }}>
+        שלב א: N = 1000.
+      </Step>
+    </Spread>
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>
