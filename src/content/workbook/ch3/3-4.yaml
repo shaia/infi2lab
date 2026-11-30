@@ -1,484 +1,614 @@
-# Workbook of lesson 3.4 — the Gamma function (enrichment).
+# Workbook of lesson 3.3 — absolute and conditional convergence; Dirichlet and Abel for improper integrals.
 # Objectives (src/course.ts):
-#   OBJ-3.4-1  prove that the integral defining Gamma converges for every s > 0
-#   OBJ-3.4-2  prove the recursion of Gamma and deduce Gamma(n+1) = n!
-#   OBJ-3.4-3  compute Gamma(1/2) from the Gauss integral; use Gamma to compute integrals
-# Every number below was recomputed with sympy/mpmath on 2026-11-30 (the values of Gamma, the integrals of W-02,
-# W-03, W-05, W-06, W-07, W-10, the ratio of W-09 at n = 1, 10, 100, 1000, the two challenge problems with k = 1, 2
-# and the partial sums of the 1969 series against the integral of x^x).
-lesson: '3.4'
+#   OBJ-3.3-1  prove that an absolutely convergent improper integral converges
+#   OBJ-3.3-2  state and apply the Dirichlet and Abel tests for improper integrals
+#   OBJ-3.3-3  prove that the integral of sin x / x over the ray converges conditionally and not absolutely
+# Every number below was evaluated with sympy / mpmath (.venv, a scratch script) on 2026-11-30: Si(pi) = 1.851937,
+# Si(2 pi) = 1.418152, int_200^oo sin x/x = pi/2 - Si(200) = 0.002414, 4 arctan(1/100) = 0.0399987,
+# int_0^B sin x sin x^2 = 0.5035 (B = 20), 0.4974 (B = 40); for c1 (screens/tools/cas.py): int_0^oo sin x/x = pi/2,
+# 1/2 + sum_{k<=5} cos(0.7k) - sin(5.5*0.7)/(2 sin 0.35) = 3.3e-16, int_0^pi (1/2 + cos t + cos 2t + cos 3t) = pi/2,
+# lim_{t->0+} (1/(2 sin(t/2)) - 1/t) = 0.
+# Challenge sources (WebSearch, then WebFetch): Stein–Shakarchi, Fourier Analysis, ch. 3 Exercise 12, opened 2026-11-30
+# in the copy on Bowdoin's Math 2805 course site (statement and hint read there; the same computation is CUHK MATH4220
+# Tutorial Note XIII, "mainly from the exercises of chapter 3 of Stein's Fourier analysis", also opened); and the
+# Putnam 2000 page of John Scholes's archive (math review of 2026-11-30). c1 replaced Rudin 6.9 (integration by parts
+# for improper integrals) on 2026-11-30, when 3.3.7-3.3.8 moved out of the lesson.
+lesson: '3.3'
 practice:
-  - id: W-3.4-01
+  - id: W-3.3-01
     level: basic
-    objectives: [OBJ-3.4-2, OBJ-3.4-3]
+    objectives: [OBJ-3.3-1]
     prompt: >-
-      חשבו בעזרת נוסחת הנסיגה (משפט 3.4.3) ומסקנה 3.4.6. תשובות מדויקות.
+      הוכיחו שכל אחד מהאינטגרלים מתכנס בהחלט. בכל אחד, ציינו קודם את הנקודות הבעייתיות.
 
-      (א) $\Gamma(6)$ ו-$\Gamma\left(\tfrac92\right)$.
+      (א) $\int_1^\infty\frac{\sin5x}{x^2+x}\,dx$
 
-      (ב) $\dfrac{\Gamma\left(\frac92\right)}{\Gamma\left(\frac52\right)}$, בלי לחשב את המונה ואת המכנה לחוד.
-    answer: '(א) $\Gamma(6)=120$, $\Gamma\left(\tfrac92\right)=\frac{105\sqrt\pi}{16}$. (ב) $\frac{35}{4}$.'
+      (ב) $\int_0^1\frac{\sin(1/x)}{\sqrt x}\,dx$
+    answer: >-
+      (א) $\left|\frac{\sin5x}{x^2+x}\right|\le\frac1{x^2}$; (ב) $\left|\frac{\sin(1/x)}{\sqrt x}\right|\le\frac{1}{\sqrt x}$ ו-$\int_0^1\frac{dx}{\sqrt x}=2$.
+      בשניהם מסקנה 3.3.2א.
+    solution:
+      - kind: idea
+        text: >-
+          המונה חסום ב-$1$ בערכו המוחלט, ולכן $|f|$ קטנה מפונקציה חיובית שהאינטגרל שלה מתכנס לפי משפט 3.1.7. זו
+          מסקנה 3.3.2א: מבחן השוואה על $|f|$, ואחריו משפט 3.3.2. אין צורך בדיריכלה.
+      - kind: step
+        text: >-
+          (א) האינטגרנד רציף ב-$[1,\infty)$ ($x^2+x\ge2$ שם), והנקודה הבעייתית היחידה היא $\infty$. לכל $x\ge1$:
+          $\left|\frac{\sin5x}{x^2+x}\right|\le\frac{1}{x^2+x}\le\frac1{x^2}$.
+      - kind: theorem
+        text: >-
+          לפי משפט 3.1.7 (א) עם $p=2$, $\int_1^\infty\frac{dx}{x^2}=1$ מתכנס, ולפי מסקנה 3.3.2א $\int_1^\infty\frac{\sin5x}{x^2+x}\,dx$
+          מתכנס בהחלט.
+      - kind: step
+        text: >-
+          (ב) האינטגרנד רציף ב-$(0,1]$. ליד $0$ הוא אינו חסום: ב-$x_k=\frac{1}{(2k+\frac12)\pi}$ ערכו $\frac{1}{\sqrt{x_k}}\to\infty$.
+          לכן $0$ היא נקודה בעייתית, והיחידה. לכל $x\in(0,1]$: $\left|\frac{\sin(1/x)}{\sqrt x}\right|\le\frac1{\sqrt x}$.
+      - kind: theorem
+        text: >-
+          לפי משפט 3.1.7 (ב) עם $p=\frac12$, $\int_0^1\frac{dx}{\sqrt x}=\frac{1}{1-1/2}=2$ מתכנס. לפי מסקנה 3.3.2א, בגרסה שליד
+          נקודה בעייתית סופית, $\int_0^1\frac{\sin(1/x)}{\sqrt x}\,dx$ מתכנס בהחלט, וערכו המוחלט לכל היותר $2$.
+      - kind: check
+        text: >-
+          ב-(ב) הפונקציה מתנודדת אינסוף פעמים ליד $0$, ובכל זאת לא היה צורך בביטולים: החסם $\frac{1}{\sqrt x}$ מספיק.
+          עם $\frac{\sin(1/x)}{x}$ במקום זה החסם היה $\frac1x$, שהאינטגרל שלו ב-$(0,1]$ מתבדר, והשיטה הזו לא הייתה
+          עובדת.
+      - kind: result
+        text: 'שני האינטגרלים מתכנסים בהחלט (מסקנה 3.3.2א).'
+
+  - id: W-3.3-02
+    level: basic
+    objectives: [OBJ-3.3-2]
+    prompt: >-
+      (א) הוכיחו ש-$\int_0^\infty\frac{\sin2x}{x+1}\,dx$ מתכנס, ובדקו את כל ההנחות של מבחן דיריכלה.
+
+      (ב) הוכיחו ש-$\int_1^\infty\cos x\cdot\arctan\frac1x\,dx$ מתכנס, ומצאו חסם ל-$\left|\int_{100}^\infty\cos x\cdot\arctan\frac1x\,dx\right|$.
+    answer: >-
+      (א) מתכנס: $0\le\int_0^R\sin2x\,dx\le1$ ו-$\frac{1}{x+1}$ יורדת ל-$0$. (ב) מתכנס, והזנב קטן או שווה
+      $4\arctan\frac{1}{100}\approx0.04$.
     solution:
       - kind: theorem
         text: >-
-          לפי משפט 3.4.3, $\Gamma(s+1)=s\,\Gamma(s)$ לכל $s>0$ ו-$\Gamma(n+1)=n!$; לפי מסקנה 3.4.6,
-          $\Gamma\left(\tfrac12\right)=\sqrt\pi$.
+          משפט 3.3.3: $f$ רציפה עם $\left|\int_a^Rf\right|\le M$ לכל $R\ge a$, ו-$g$ מונוטונית ושואפת ל-$0$, גזירה
+          עם $g'$ רציפה. אז $\int_a^\infty fg$ מתכנס, ו-$\left|\int_R^\infty fg\right|\le2M|g(R)|$.
       - kind: computation
         text: >-
-          (א) $\Gamma(6)=\Gamma(5+1)=5!=120$. ו-$\Gamma\left(\tfrac92\right)=\tfrac72\cdot\tfrac52\cdot\tfrac32\cdot\tfrac12\,\Gamma\left(\tfrac12\right)=\frac{105}{16}\sqrt\pi$:
-          בכל צעד הגורם הוא המספר שאחרי ההורדה באחד.
+          (א) $f(x)=\sin2x$ רציפה, ו-$\int_0^R\sin2x\,dx=\frac{1-\cos2R}{2}\in[0,1]$, ולכן $M=1$. $g(x)=\frac{1}{x+1}$
+          גזירה ב-$[0,\infty)$ עם $g'(x)=-\frac{1}{(x+1)^2}$ רציפה ושלילית, ולכן יורדת (משפט 6.7.1 (ג) באינפי 1), ו-$g(x)\to0$.
+          לפי משפט 3.3.3, האינטגרל מתכנס.
       - kind: computation
         text: >-
-          (ב) שני צעדים של הנסיגה: $\Gamma\left(\tfrac92\right)=\tfrac72\,\Gamma\left(\tfrac72\right)=\tfrac72\cdot\tfrac52\,\Gamma\left(\tfrac52\right)$,
-          ולכן המנה היא $\frac72\cdot\frac52=\frac{35}{4}$. $\Gamma\left(\tfrac52\right)>0$ (משפט 3.4.2), ולכן מותר לחלק בו.
+          (ב) $f=\cos x$: $\int_1^R\cos x\,dx=\sin R-\sin1$, ולכן $M=2$. $g(x)=\arctan\frac1x$ גזירה ב-$[1,\infty)$, ולפי כלל
+          השרשרת $g'(x)=\frac{1}{1+1/x^2}\cdot\left(-\frac1{x^2}\right)=-\frac{1}{1+x^2}$, רציפה ושלילית: $g$ יורדת.
+          $\frac1x\to0$ ו-$\arctan$ רציפה ב-$0$ עם $\arctan0=0$, ולכן $g(x)\to0$ (לפי היינה, טענה 4.6.5 (א) באינפי 1: אם $x_n\to\infty$ אז $\frac1{x_n}\to0$, ולפי הרציפות $\arctan\frac1{x_n}\to0$).
+      - kind: step
+        text: >-
+          לפי משפט 3.3.3 (א) האינטגרל מתכנס, ולפי (ב) שלו $\left|\int_{100}^\infty\cos x\arctan\frac1x\,dx\right|\le2\cdot2\cdot\arctan\frac{1}{100}$.
       - kind: check
         text: >-
-          לפי מסקנה 3.4.6 עם $n=4$: $\frac{7!!}{2^4}\sqrt\pi=\frac{105}{16}\sqrt\pi\approx11.632$, ועם $n=2$:
-          $\Gamma\left(\tfrac52\right)=\frac{3\sqrt\pi}{4}$; המנה $\frac{105/16}{3/4}=\frac{35}{4}$.
+          $4\arctan\frac{1}{100}\approx0.0400$, וזה קרוב ל-$\frac{4}{100}$, כי $\arctan y\le y$ ל-$y\ge0$. בשני הסעיפים
+          שאיפה לאפס של $g$ לבדה לא הייתה מספיקה: הוספנו את המונוטוניות (מהסימן של $g'$) ואת חסימות האינטגרלים של $f$.
       - kind: result
-        text: '$\Gamma(6)=120$, $\Gamma\left(\tfrac92\right)=\frac{105\sqrt\pi}{16}$, ו-$\frac{\Gamma(9/2)}{\Gamma(5/2)}=\frac{35}{4}$.'
+        text: '(א) מתכנס; (ב) מתכנס, והזנב מ-$100$ קטן או שווה $4\arctan\frac{1}{100}\approx0.04$.'
 
-  - id: W-3.4-02
+  - id: W-3.3-03
     level: basic
     qualitative: true
-    objectives: [OBJ-3.4-1]
+    objectives: [OBJ-3.3-1]
     prompt: >-
-      הוכיחו או הפריכו: כל אחד מהאינטגרלים הבאים מתכנס. בכל אחד מצאו קודם את הנקודות הבעייתיות.
+      הוכיחו או הפריכו. בכל הסעיפים $f$ ו-$g$ אינטגרביליות בכל $[1,R]$.
 
-      (א) $\displaystyle\int_0^\infty\frac{e^{-x}}{\sqrt[3]{x}}\,dx$.
+      (א) אם $\int_1^\infty|f|$ מתבדר, אז $\int_1^\infty f$ מתבדר.
 
-      (ב) $\displaystyle\int_0^\infty\frac{e^{-x}}{x\sqrt[3]{x}}\,dx$.
+      (ב) אם $\int_1^\infty f$ מתכנס בתנאי ו-$\int_1^\infty g$ מתכנס בהחלט, אז $\int_1^\infty(f+g)$ מתכנס בתנאי.
 
-      (ג) $\displaystyle\int_1^\infty\frac{e^{-x}}{x\sqrt[3]{x}}\,dx$.
-    answer: '(א) מתכנס, ושווה $\Gamma\left(\tfrac23\right)$; (ב) מתבדר; (ג) מתכנס.'
+      (ג) אם $f\ge0$, אז $\int_1^\infty f$ מתכנס אם ורק אם הוא מתכנס בהחלט.
+    answer: >-
+      (א) לא נכון: $f=\frac{\sin x}{x}$. (ב) נכון. (ג) נכון: אז $|f|=f$.
     solution:
       - kind: idea
         text: >-
-          כל אחד הוא $\int x^{s-1}e^{-x}$ על קטע: ב-(א) $s-1=-\frac13$, ב-(ב) ו-(ג) $s-1=-\frac43$. לפי משפט 3.4.2 מה
-          שמכריע הוא הנקודה $0$, ורק אם היא בתחום.
+          (א) היא ההפך של משפט 3.3.2, וההפך הזה הוא בדיוק ההגדרה של "מתכנס בתנאי". ב-(ב) מראים שאילו $f+g$ היה מתכנס
+          בהחלט, היינו יכולים להחזיר את $f$ דרך אי-שוויון המשולש.
       - kind: step
         text: >-
-          (א) $s=\frac23$. הנקודות הבעייתיות: האינסוף, ו-$0$ כי $x^{-1/3}$ אינה חסומה ליד $0$. לפי משפט 3.4.2, עם
-          $s=\frac23>0$, האינטגרל מתכנס, וערכו $\Gamma\left(\tfrac23\right)$.
+          (א) הפרכה: $f(x)=\frac{\sin x}{x}$ על $[1,\infty)$. לפי משפט 3.3.5 (ג) וטענה 3.1.5 (ד), $\int_1^\infty\frac{|\sin x|}{x}\,dx$
+          מתבדר; ולפי משפט 3.3.3 (עם $\sin x$ ו-$\frac1x$), $\int_1^\infty\frac{\sin x}{x}\,dx$ מתכנס.
       - kind: step
         text: >-
-          (ב) $s=-\frac13\le0$. לפי משפט 3.4.2 האינטגרל מתבדר. ישירות: ב-$(0,1]$,
-          $\frac{e^{-x}}{x^{4/3}}\ge\frac{e^{-1}}{x^{4/3}}$, ו-$\int_0^1\frac{dx}{x^{4/3}}=\infty$ (משפט 3.1.7 (ב),
-          $p=\frac43\ge1$); לפי מבחן ההשוואה (משפט 3.2.1 (ב) ו-(ג)) $\int_0^1=\infty$, ולפי הגדרה 3.1.4 כל האינטגרל מתבדר.
+          (ב) $\int_1^\infty g$ מתכנס, לפי משפט 3.3.2, ולכן לפי טענה 3.1.5 (א) $\int_1^\infty(f+g)$ מתכנס. נניח בשלילה
+          ש-$\int_1^\infty|f+g|$ מתכנס. $|f|=|(f+g)-g|\le|f+g|+|g|$, ולפי טענה 3.1.5 (א) $\int_1^\infty(|f+g|+|g|)$
+          מתכנס; לפי מבחן ההשוואה (משפט 3.2.1) גם $\int_1^\infty|f|$, בסתירה לכך ש-$f$ מתכנס בתנאי.
       - kind: step
         text: >-
-          (ג) בקרן $[1,\infty)$ הפונקציה רציפה, והנקודה הבעייתית היחידה היא האינסוף. שם $0<\frac{e^{-x}}{x^{4/3}}\le e^{-x}$,
-          ו-$\int_1^\infty e^{-x}\,dx=e^{-1}$ מתכנס (טענה 3.1.6); לפי משפט 3.2.1 (א) האינטגרל מתכנס.
+          (ג) אם $f\ge0$ אז $|f|=f$, ושני התנאים הם אותו תנאי. בפרט, לפונקציה אי-שלילית אין התכנסות בתנאי.
       - kind: check
         text: >-
-          (ב) ו-(ג) הם אותה פונקציה, וההבדל היחיד הוא הקטע: ההתבדרות של (ב) כולה ליד $0$. במספרים: $\Gamma\left(\tfrac23\right)\approx1.3541$,
-          ו-(ג) בערך $0.1903$.
+          (ב) עם המספרים: $f=\frac{\sin x}{x}$ ו-$g=\frac{\cos x}{x^2}$; הסכום מתכנס בתנאי. ו-(ג) מסביר למה בשיעורים
+          3.1 ו-3.2, שבהם כל הפונקציות היו אי-שליליות, לא הופיע המושג.
       - kind: result
-        text: '(א) מתכנס; (ב) מתבדר, בגלל הנקודה $0$; (ג) מתכנס.'
+        text: '(א) לא נכון; (ב) נכון; (ג) נכון.'
 
-  - id: W-3.4-03
-    level: basic
-    objectives: [OBJ-3.4-3]
-    prompt: >-
-      חשבו, תשובות מדויקות:
-
-      (א) $\displaystyle\int_0^\infty\sqrt x\,e^{-x}\,dx$.
-
-      (ב) $\displaystyle\int_0^\infty e^{-4x^2}\,dx$.
-    answer: '(א) $\frac{\sqrt\pi}{2}$; (ב) $\frac{\sqrt\pi}{4}$.'
-    solution:
-      - kind: step
-        text: >-
-          (א) $\sqrt x=x^{\frac32-1}$, ולכן לפי הגדרה 3.4.1 האינטגרל הוא $\Gamma\left(\tfrac32\right)$, ולפי משפט 3.4.3
-          ומסקנה 3.4.6: $\Gamma\left(\tfrac32\right)=\tfrac12\Gamma\left(\tfrac12\right)=\frac{\sqrt\pi}{2}$.
-      - kind: idea
-        text: >-
-          (ב) מתיחה של המשתנה מחזירה את האינטגרל של גאוס: $4x^2=(2x)^2$.
-      - kind: computation
-        text: >-
-          לפי טענה 3.1.8 עם $\varphi(t)=\frac t2$ על $[0,\infty)$ ($\varphi'=\frac12>0$, $\varphi(0)=0$, $\varphi(t)\to\infty$):
-          $e^{-4\varphi(t)^2}\varphi'(t)=\frac12e^{-t^2}$. האינטגרל $\int_0^\infty\frac12e^{-t^2}\,dt=\frac12\cdot\frac{\sqrt\pi}{2}$
-          מתכנס (משפט 3.4.5), ולכן $\int_0^\infty e^{-4x^2}\,dx=\frac{\sqrt\pi}{4}$.
-      - kind: check
-        text: >-
-          (ב) בדרך שנייה, טענה 3.4.4 (ב) עם $s=\frac12$ אחרי ההצבה: אותה תוצאה. ובשכל: הפונקציה $e^{-4x^2}$ היא $e^{-x^2}$
-          מכווצת פי $2$ לרוחב, ולכן השטח חצי מ-$\frac{\sqrt\pi}{2}$.
-      - kind: result
-        text: '(א) $\frac{\sqrt\pi}{2}\approx0.8862$; (ב) $\frac{\sqrt\pi}{4}\approx0.4431$.'
-
-  - id: W-3.4-04
+  - id: W-3.3-04
     level: mid
-    objectives: [OBJ-3.4-1]
+    objectives: [OBJ-3.3-2, OBJ-3.3-1]
     prompt: >-
-      הוכיחו שלכל $s>0$ האינטגרל $\displaystyle\int_0^\infty x^{s-1}e^{-x}\,|\ln x|\,dx$ מתכנס.
-    answer: 'ליד $0$ משווים ל-$x^{\frac s2-1}$ (לוגריתם מול חזקה); באינסוף, $\ln x<x$ נותן חסם $x^se^{-x}$, האינטגרנד של $\Gamma(s+1)$.'
+      הוכיחו ש-$\int_1^\infty\frac{\sin2x}{x^{2/3}}\,e^{-1/x}\,dx$ מתכנס בתנאי.
+    answer: >-
+      מתכנס לפי מבחן אבל: $\int_1^\infty\frac{\sin2x}{x^{2/3}}\,dx$ מתכנס (דיריכלה), ו-$e^{-1/x}$ עולה וחסומה. לא בהחלט, כי
+      $|\sin2x|\ge\sin^22x$ ו-$e^{-1/x}\ge e^{-1}$.
     solution:
       - kind: idea
         text: >-
-          $|\ln x|$ מוסיף "קצת" ליד $0$ וליד האינסוף. ליד $0$ הוא קטן מכל חזקה שלילית של $x$, ולכן מספיק לוותר על חצי
-          מהמעריך $s$; באינסוף $\ln x<x$, ואז מקבלים את $\Gamma(s+1)$.
+          $e^{-1/x}$ אינה שואפת ל-$0$ (היא שואפת ל-$1$), ולכן לא נפעיל את דיריכלה עליה ישירות. אבל היא מונוטונית וחסומה, ו-$\frac{\sin2x}{x^{2/3}}$
+          מתכנס לפי דיריכלה: זה מבחן אבל. לערך המוחלט: $|\sin2x|\ge\sin^22x=\frac{1-\cos4x}{2}$.
       - kind: step
         text: >-
-          הפונקציה רציפה ואי-שלילית ב-$(0,\infty)$. לפי הגדרה 3.1.4 מפצלים ב-$1$ ובודקים כל חלק במבחן ההשוואה
-          (משפט 3.2.1).
+          $f(x)=\frac{\sin2x}{x^{2/3}}$ רציפה ב-$[1,\infty)$. $\left|\int_1^R\sin2x\,dx\right|=\frac{|\cos2-\cos2R|}{2}\le1$,
+          ו-$x^{-2/3}$ גזירה עם נגזרת $-\frac23x^{-5/3}$ רציפה ושלילית, יורדת ושואפת ל-$0$. לפי משפט 3.3.3,
+          $\int_1^\infty f$ מתכנס.
       - kind: step
         text: >-
-          ליד $0$: לפי למה 3.2.3 (ב) (שיעור 3.2) עם $\alpha=\frac s2>0$ ו-$\beta=1$, $x^{s/2}|\ln x|\to0$ כש-$x\to0^+$.
-          לכן יש $\delta\in(0,1)$ כך ש-$x^{s/2}|\ln x|\le1$ לכל $x\in(0,\delta]$, ושם
-          $x^{s-1}e^{-x}|\ln x|\le x^{s-1}|\ln x|=x^{\frac s2-1}\cdot x^{s/2}|\ln x|\le x^{\frac s2-1}$.
-      - kind: step
-        text: >-
-          $\int_0^\delta x^{\frac s2-1}\,dx$ מתכנס: לפי משפט 3.1.7 (ב) עם $p=1-\frac s2<1$ האינטגרל על $(0,1]$ מתכנס, ולפי
-          טענה 3.1.5 (ד) ו-(ה) גם על $(0,\delta]$. לפי משפט 3.2.1 (א), $\int_0^\delta x^{s-1}e^{-x}|\ln x|\,dx$ מתכנס, ו-$\int_\delta^1$
-          הוא אינטגרל רימן של פונקציה רציפה; לכן $\int_0^1$ מתכנס.
-      - kind: step
-        text: >-
-          באינסוף: לפי משפט 5.6.8 (ג) באינפי 1, $\ln x\le x-1<x$, ולכן ב-$[1,\infty)$,
-          $0\le x^{s-1}e^{-x}\ln x\le x^{s}e^{-x}$. לפי משפט 3.4.2 עם $s+1>0$, $\int_1^\infty x^se^{-x}\,dx$ מתכנס, ולפי
-          משפט 3.2.1 (א) גם $\int_1^\infty x^{s-1}e^{-x}\ln x\,dx$.
-      - kind: check
-        text: >-
-          ב-$s=\frac12$ הערך (בדיקה מספרית) בערך $3.767$. ושימו לב איפה $s>0$ נכנס: רק ליד $0$, כדי ש-$\frac s2>0$ ו-$p<1$.
-          אם בוחרים $\alpha=s$ במקום $\frac s2$ ההשוואה נכשלת: נשאר $x^{-1}$, שהאינטגרל שלו מתבדר.
-      - kind: result
-        text: 'לכל $s>0$ האינטגרל $\int_0^\infty x^{s-1}e^{-x}|\ln x|\,dx$ מתכנס.'
-
-  - id: W-3.4-05
-    level: mid
-    objectives: [OBJ-3.4-3]
-    prompt: >-
-      יהי $p>0$. הוכיחו ש-$\displaystyle\int_0^\infty e^{-x^p}\,dx$ מתכנס ושווה $\Gamma\left(1+\frac1p\right)$, וחשבו
-      אותו במדויק עבור $p=2$ ועבור $p=\frac12$.
-    answer: '$\int_0^\infty e^{-x^p}dx=\frac1p\Gamma\left(\frac1p\right)=\Gamma\left(1+\frac1p\right)$; ב-$p=2$: $\frac{\sqrt\pi}{2}$; ב-$p=\frac12$: $2$.'
-    solution:
-      - kind: idea
-        text: >-
-          ההצבה $t=x^p$, כלומר $x=t^{1/p}$, הופכת את $e^{-x^p}$ ל-$e^{-t}$; מה שנשאר מ-$dx$ הוא חזקה של $t$, ויוצא
-          אינטגרנד של גמא. ההצבה נעשית בקטע סגור $[\varepsilon,R]$, ואחר כך שני הגבולות.
-      - kind: computation
-        text: >-
-          יהיו $0<\varepsilon<1<R$. לפי משפט 2.1.5 עם $f(x)=e^{-x^p}$ ו-$\varphi(t)=t^{1/p}$ על $[\varepsilon^p,R^p]$
-          ($\varphi'(t)=\frac1p\,t^{\frac1p-1}$ רציפה שם, כי $\varepsilon^p>0$; משפט 6.3.4 באינפי 1):
-
-          $$\int_\varepsilon^Re^{-x^p}\,dx=\frac1p\int_{\varepsilon^p}^{R^p}t^{\frac1p-1}e^{-t}\,dt .$$
-      - kind: step
-        text: >-
-          כש-$R\to\infty$, $R^p\to\infty$, וכש-$\varepsilon\to0^+$, $\varepsilon^p\to0^+$ (טענה 5.6.6 (ד) באינפי 1). לפי
-          משפט 3.4.2 עם $s=\frac1p>0$ האינטגרל $\int_0^\infty t^{\frac1p-1}e^{-t}\,dt=\Gamma\left(\frac1p\right)$ מתכנס, ולפי
-          צורת היינה (טענות 4.6.5 (א) ו-4.6.2 (א) באינפי 1), בדיוק כמו בשלבים 2–3 של טענה 3.4.4 (א), גם
-          $\int_0^\infty e^{-x^p}\,dx$ מתכנס ושווה $\frac1p\Gamma\left(\frac1p\right)$.
-      - kind: step
-        text: 'לפי משפט 3.4.3 עם $s=\frac1p$: $\frac1p\Gamma\left(\frac1p\right)=\Gamma\left(\frac1p+1\right)$.'
-      - kind: computation
-        text: >-
-          $p=2$: $\Gamma\left(\tfrac32\right)=\frac{\sqrt\pi}{2}$, האינטגרל של גאוס על חצי ישר (משפט 3.4.5). $p=\frac12$:
-          $\Gamma(3)=2!=2$.
-      - kind: check
-        text: >-
-          $p=1$ נותן $\Gamma(2)=1=\int_0^\infty e^{-x}\,dx$. שימו לב: ל-$e^{-x^p}$ אין נקודה בעייתית ב-$0$ (היא רציפה ב-$[0,\infty)$),
-          אבל כש-$p>1$ ההצבה יצרה נקודה בעייתית: $t^{\frac1p-1}$ אינה חסומה ליד $0$. זו סיבה נוספת לעבוד על $[\varepsilon,R]$.
-          בדיקה מספרית ב-$p=3$: $0.89298$ בשני האגפים.
-      - kind: result
-        text: '$\int_0^\infty e^{-x^p}\,dx=\Gamma\left(1+\frac1p\right)$; ב-$p=2$ זה $\frac{\sqrt\pi}{2}$, וב-$p=\frac12$ זה $2$.'
-
-  - id: W-3.4-06
-    level: mid
-    qualitative: true
-    objectives: [OBJ-3.4-1, OBJ-3.4-3]
-    prompt: >-
-      נתבונן ב-$\displaystyle J(s)=\int_0^\infty x^{s-1}e^{-1/x}\,dx$. הוכיחו או הפריכו:
-
-      (א) $J(s)$ מתכנס לכל $s>0$, כמו $\Gamma(s)$.
-
-      (ב) $J(s)$ מתכנס לכל $s<0$, ואז $J(s)=\Gamma(-s)$.
-    answer: '(א) לא נכון: לכל $s\ge0$ האינטגרל מתבדר באינסוף. (ב) נכון, בהצבה $x=\frac1t$.'
-    solution:
-      - kind: idea
-        text: >-
-          $e^{-1/x}$ מתנהגת הפוך מ-$e^{-x}$: ליד $0$ היא דועכת מהר מכל חזקה, ובאינסוף היא שואפת ל-$1$ ולא עוזרת. ההצבה
-          $x=\frac1t$ מחליפה את שתי הנקודות הבעייתיות זו בזו, ומחזירה את גמא.
-      - kind: step
-        text: >-
-          (א) יהי $s\ge0$. לכל $x\ge1$, $e^{-1/x}\ge e^{-1}$, ולכן $x^{s-1}e^{-1/x}\ge e^{-1}x^{s-1}=\frac{e^{-1}}{x^{1-s}}$.
-          לפי משפט 3.1.7 (א) עם $p=1-s\le1$, $\int_1^\infty\frac{dx}{x^{1-s}}=\infty$, גם $\int_1^\infty\frac{e^{-1}\,dx}{x^{1-s}}=\infty$ (טענה 3.1.5 (א):
-          כפל בקבוע $e^{-1}>0$ אינו משנה התבדרות), ולפי משפט 3.2.1 (ב) $\int_1^\infty x^{s-1}e^{-1/x}\,dx=\infty$. לכן $J(s)$ מתבדר.
-      - kind: computation
-        text: >-
-          (ב) יהי $s<0$, ויהיו $0<\varepsilon<1<R$. לפי משפט 2.1.5 עם $\psi(t)=\frac1t$ על $\left[\frac1R,\frac1\varepsilon\right]$
-          ($\psi'(t)=-\frac{1}{t^2}$ רציפה; $\psi\left(\frac1R\right)=R$, $\psi\left(\frac1\varepsilon\right)=\varepsilon$):
-          $\psi(t)^{s-1}e^{-1/\psi(t)}\psi'(t)=-t^{1-s}e^{-t}t^{-2}=-t^{-s-1}e^{-t}$, ולכן
-
-          $$\int_\varepsilon^Rx^{s-1}e^{-1/x}\,dx=\int_{1/R}^{1/\varepsilon}t^{(-s)-1}e^{-t}\,dt .$$
-      - kind: step
-        text: >-
-          $-s>0$, ולפי משפט 3.4.2 $\int_0^\infty t^{(-s)-1}e^{-t}\,dt=\Gamma(-s)$ מתכנס. כש-$R\to\infty$, $\frac1R\to0^+$, וכש-$\varepsilon\to0^+$,
-          $\frac1\varepsilon\to\infty$. לפי צורת היינה, קודם $R\to\infty$ ($\varepsilon$ קבוע) ואחר כך $\varepsilon\to0^+$, כמו בשלבים 2–3
-          של טענה 3.4.4 (א): $J(s)$ מתכנס ושווה $\Gamma(-s)$.
-      - kind: check
-        text: >-
-          $s=-\frac12$: $J=\Gamma\left(\tfrac12\right)=\sqrt\pi\approx1.7725$; $s=-\frac32$: $\Gamma\left(\tfrac32\right)\approx0.8862$
-          (בדיקה מספרית ישירה של $J$ נותנת את אותם מספרים). ליד $0$ האינטגרנד של $J$ אינו בעייתי בכלל: $x^{s-1}e^{-1/x}\to0$
-          כש-$x\to0^+$, והמבחן כולו באינסוף, הפוך מגמא.
-      - kind: result
-        text: '(א) לא נכון: $J(s)$ מתבדר לכל $s\ge0$. (ב) נכון: לכל $s<0$, $J(s)=\Gamma(-s)$.'
-
-  - id: W-3.4-07
-    level: mid
-    objectives: [OBJ-3.4-2, OBJ-3.4-3]
-    prompt: >-
-      לכל $n\ge0$ שלם נסמן $I_n=\displaystyle\int_0^\infty x^ne^{-x^2}\,dx$.
-
-      (א) הוכיחו ש-$I_n$ מתכנס, ובחלקים בקטע $[0,R]$ הוכיחו ש-$I_{n+2}=\frac{n+1}{2}\,I_n$.
-
-      (ב) חשבו את $I_1$, והוכיחו ש-$I_{2m+1}=\frac{m!}{2}$ לכל $m\ge0$.
-    answer: '(א) $u=x^{n+1}$, $v=-\frac12e^{-x^2}$; (ב) $I_1=\frac12$, ובאינדוקציה $I_{2m+1}=\frac{m!}{2}$.'
-    solution:
-      - kind: idea
-        text: >-
-          כמו בהוכחה של משפט 3.4.3: $x^{n+2}e^{-x^2}=x^{n+1}\cdot xe^{-x^2}$, ול-$xe^{-x^2}$ יש פונקציה קדומה מפורשת,
-          $-\frac12e^{-x^2}$. החלקים מורידים את החזקה בשתיים.
-      - kind: step
-        text: >-
-          התכנסות: לפי טענה 3.4.4 (ב) עם $s=\frac{n+1}{2}>0$ (אז $2s-1=n$), $I_n$ מתכנס ושווה $\frac12\Gamma\left(\frac{n+1}2\right)$.
-          הנקודה הבעייתית היחידה היא האינסוף, כי האינטגרנד רציף ב-$[0,\infty)$.
-      - kind: computation
-        text: >-
-          (א) יהי $R>0$. לפי משפט 2.2.1 (ב) עם $u=x^{n+1}$, $v=-\frac12e^{-x^2}$ ($v'=xe^{-x^2}$):
-
-          $$\int_0^Rx^{n+2}e^{-x^2}\,dx=\Big[-\tfrac12x^{n+1}e^{-x^2}\Big]_0^R+\frac{n+1}{2}\int_0^Rx^ne^{-x^2}\,dx=-\tfrac12R^{n+1}e^{-R^2}+\frac{n+1}{2}\int_0^Rx^ne^{-x^2}\,dx .$$
-      - kind: step
-        text: >-
-          לכל $R\ge1$, $R^2\ge R$ ולכן $0<R^{n+1}e^{-R^2}\le R^{n+1}e^{-R}\to0$ (למה 6.10.2א (ב) באינפי 1); לפי כלל
-          הסנדוויץ', $R^{n+1}e^{-R^2}\to0$. מעבר לגבול $R\to\infty$ (שני האינטגרלים מתכנסים) נותן $I_{n+2}=\frac{n+1}{2}I_n$.
-      - kind: computation
-        text: >-
-          (ב) לפי טענה 3.1.6 עם $G(x)=-\frac12e^{-x^2}$: $I_1=\lim_{R\to\infty}\left(-\tfrac12e^{-R^2}\right)+\tfrac12=\tfrac12=\frac{0!}{2}$.
-          אם $I_{2m+1}=\frac{m!}{2}$, אז לפי (א) עם $n=2m+1$: $I_{2m+3}=\frac{2m+2}{2}\cdot\frac{m!}{2}=\frac{(m+1)!}{2}$.
-      - kind: check
-        text: >-
-          לפי טענה 3.4.4 (ב) עם $s=m+1$: $I_{2m+1}=\frac12\Gamma(m+1)=\frac{m!}{2}$, אותה תוצאה. ו-$I_3=\frac12$, $I_5=1$, $I_7=3$
-          (sympy). הנסיגה של $I_n$ היא הנסיגה של גמא אחרי ההצבה $t=x^2$: $\frac{n+1}{2}=s$.
-      - kind: result
-        text: '$I_{n+2}=\frac{n+1}{2}I_n$, $I_1=\frac12$, ו-$I_{2m+1}=\frac{m!}{2}$ לכל $m\ge0$.'
-
-  - id: W-3.4-08
-    level: exam
-    objectives: [OBJ-3.4-1, OBJ-3.4-2]
-    prompt: >-
-      (א) הוכיחו שלכל $s>0$: $\Gamma(s+1)\ge\left(\frac se\right)^s$.
-
-      (ב) הוכיחו ש-$\Gamma(s)\to\infty$ כש-$s\to\infty$ ($s$ ממשי).
-
-      (ג) השוו את (א), עם $s=n$ טבעי, לנוסחת סטירלינג (משפט 2.6.7): בכמה החסם חלש?
-    answer: '(א) מקטינים את האינטגרל ל-$[s,\infty)$ ושם $x^s\ge s^s$. (ב) $\Gamma(s)\ge\frac1s\left(\frac se\right)^s\to\infty$. (ג) בגורם בערך $\sqrt{2\pi n}$.'
-    solution:
-      - kind: idea
-        text: >-
-          האינטגרנד $x^se^{-x}$ אי-שלילי, ולכן מותר לזרוק חלק מהתחום. בקרן $[s,\infty)$ החזקה $x^s$ לפחות $s^s$, ומה שנשאר
-          הוא $\int_s^\infty e^{-x}\,dx=e^{-s}$.
-      - kind: step
-        text: >-
-          (א) לפי משפט 3.4.2, $\Gamma(s+1)=\int_0^\infty x^se^{-x}\,dx$ מתכנס, ולפי טענה 3.1.5 (ד) הוא
-          $\int_0^s x^se^{-x}\,dx+\int_s^\infty x^se^{-x}\,dx$, כשהאיבר הראשון אי-שלילי. לכל $x\ge s$, $x^s\ge s^s$ (טענה 5.6.6 (ג)
-          באינפי 1, $s>0$), ולפי טענה 3.1.5 (ג) ו-(א): $\int_s^\infty x^se^{-x}\,dx\ge s^s\int_s^\infty e^{-x}\,dx=s^se^{-s}$ (טענה 3.1.6).
-      - kind: step
-        text: >-
-          (ב) לפי משפט 3.4.3, $\Gamma(s)=\frac{\Gamma(s+1)}{s}\ge\frac1s\left(\frac se\right)^s$. לכל $s\ge e^2$, $\frac se\ge e$, ולכן
-          $\left(\frac se\right)^s=e^{s\ln(s/e)}\ge e^s$ (טענה 5.6.6 (א) באינפי 1; $\ln\frac se\ge1$, ו-$e^x$ עולה), ולכן $\Gamma(s)\ge\frac{e^s}{s}$. לפי למה 6.10.2א (ב)
-          באינפי 1 עם $k=1$, $\frac{e^s}{s}\to\infty$. יהי $M>0$; יש $K\ge e^2$ כך ש-$\frac{e^s}{s}>M$ לכל $s>K$, ושם $\Gamma(s)>M$:
-          זו ההגדרה של $\Gamma(s)\to\infty$ (הגדרה 4.6.7 (ג) באינפי 1).
-      - kind: step
-        text: >-
-          (ג) עם $s=n$: $n!\ge\left(\frac ne\right)^n$. לפי סטירלינג $n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n$, ולכן המנה בין $n!$
-          לחסם שואפת לאינסוף כמו $\sqrt{2\pi n}$: החסם נכון בסדר הגודל המעריכי, וחלש בגורם שגדל כמו שורש.
-      - kind: check
-        text: >-
-          $s=5$: $\left(\frac5e\right)^5\approx21.06\le120=\Gamma(6)$. וב-$s=1$: $\frac1e\le1=\Gamma(2)$.
-      - kind: result
-        text: '$\Gamma(s+1)\ge\left(\frac se\right)^s$ לכל $s>0$, ולכן $\Gamma(s)\to\infty$ כש-$s\to\infty$; ב-$s=n$ החסם חלש בגורם של בערך $\sqrt{2\pi n}$.'
-
-  - id: W-3.4-09
-    level: exam
-    objectives: [OBJ-3.4-2, OBJ-3.4-3]
-    prompt: >-
-      (א) הוכיחו שלכל $n\ge1$: $\Gamma\left(n+\tfrac12\right)=\dfrac{(2n)!}{4^n\,n!}\sqrt\pi$.
-
-      (ב) הוכיחו ש-$\displaystyle\lim_{n\to\infty}\frac{\Gamma\left(n+\frac12\right)}{\sqrt n\,\Gamma(n)}=1$. (השתמשו במסקנה 2.6.4.)
-    answer: '(א) $(2n-1)!!=\frac{(2n)!}{2^nn!}$ במסקנה 3.4.6. (ב) המנה שווה $\sqrt\pi\cdot\frac{\sqrt n}{4^n}\binom{2n}{n}\to1$.'
-    solution:
-      - kind: idea
-        text: >-
-          את העצרת הכפולה כותבים בעזרת עצרות רגילות, ואז המנה היא בדיוק המקדם הבינומי המרכזי, שהקצב שלו ידוע משיעור 2.6.
-          כך רואים ש-$\Gamma$ גדלה בחצי צעד בערך פי $\sqrt n$.
-      - kind: step
-        text: >-
-          (א) $(2n)!=(2n)!!\cdot(2n-1)!!$ (מפרידים זוגיים מאי-זוגיים) ו-$(2n)!!=2\cdot4\cdots(2n)=2^nn!$. לכן
-          $(2n-1)!!=\frac{(2n)!}{2^nn!}$, ולפי מסקנה 3.4.6: $\Gamma\left(n+\tfrac12\right)=\frac{(2n)!}{2^nn!\cdot2^n}\sqrt\pi=\frac{(2n)!}{4^nn!}\sqrt\pi$.
-      - kind: computation
-        text: >-
-          (ב) לפי משפט 3.4.3, $\Gamma(n)=(n-1)!=\frac{n!}{n}$. לכן
-
-          $$\frac{\Gamma\left(n+\frac12\right)}{\sqrt n\,\Gamma(n)}=\frac{(2n)!\sqrt\pi}{4^nn!}\cdot\frac{n}{\sqrt n\,n!}=\sqrt\pi\cdot\frac{\sqrt n}{4^n}\binom{2n}{n} .$$
+          $g(x)=e^{-1/x}$ גזירה עם $g'(x)=\frac{e^{-1/x}}{x^2}>0$ רציפה, ולכן עולה, ו-$0<g\le1$: חסומה.
       - kind: theorem
+        text: 'לפי מבחן אבל (משפט 3.3.4), $\int_1^\infty fg$ מתכנס.'
+      - kind: step
         text: >-
-          לפי מסקנה 2.6.4 (שיעור 2.6), $\frac{\sqrt n}{4^n}\binom{2n}{n}\to\frac{1}{\sqrt\pi}$. לפי אריתמטיקה של גבולות (משפט 2.4.2
-          באינפי 1) המנה שואפת ל-$\sqrt\pi\cdot\frac1{\sqrt\pi}=1$.
+          לא בהחלט: לכל $x\ge1$, $e^{-1/x}\ge e^{-1}$ ו-$|\sin2x|\ge\sin^22x$, ולכן
+          $|f(x)g(x)|\ge\frac{\sin^22x}{e\,x^{2/3}}=\frac{1}{2e\,x^{2/3}}-\frac{\cos4x}{2e\,x^{2/3}}$.
+      - kind: computation
+        text: >-
+          $\int_1^\infty\frac{dx}{x^{2/3}}$ מתבדר (משפט 3.1.7 (א), $p=\frac23\le1$), ו-$\int_1^\infty\frac{\cos4x}{x^{2/3}}\,dx$ מתכנס
+          (משפט 3.3.3: $\left|\int_1^R\cos4x\,dx\right|\le\frac12$). לפי טענה 3.1.5 (ב), $\int_1^\infty\frac{\sin^22x}{e\,x^{2/3}}\,dx$
+          מתבדר, ולפי מבחן ההשוואה (משפט 3.2.1 (ב)) גם $\int_1^\infty|fg|$.
       - kind: check
         text: >-
-          $n=1$: $\frac{\Gamma(3/2)}{\Gamma(1)}=\frac{\sqrt\pi}{2}\approx0.886$; $n=10$: $0.98758$; $n=100$: $0.99875$; $n=1000$: $0.99988$.
-          המנה מתקרבת ל-$1$ מלמטה.
+          דרך אחרת להתכנסות: $x^{-2/3}e^{-1/x}$ יורדת מ-$x=\frac32$ והלאה (הנגזרת היא $x^{-2/3}e^{-1/x}\left(\frac{1}{x^2}-\frac{2}{3x}\right)$,
+          שלילית כש-$x>\frac32$) ושואפת ל-$0$, ולכן אפשר להפעיל את דיריכלה ישירות על $[\frac32,\infty)$. שתי הדרכים
+          נותנות אותה מסקנה, וזה סימן טוב.
       - kind: result
-        text: '$\Gamma\left(n+\tfrac12\right)=\frac{(2n)!}{4^nn!}\sqrt\pi$, ו-$\frac{\Gamma(n+1/2)}{\sqrt n\,\Gamma(n)}\to1$.'
+        text: 'האינטגרל מתכנס בתנאי.'
 
-  - id: W-3.4-10
-    level: exam
-    qualitative: true
-    objectives: [OBJ-3.4-3]
+  - id: W-3.3-05
+    level: mid
+    objectives: [OBJ-3.3-2, OBJ-3.3-1]
     prompt: >-
+      הוכיחו ש-$\int_e^\infty\frac{\sin x\cdot\ln x}{x}\,dx$ מתכנס בתנאי.
+    answer: >-
+      דיריכלה עם $\sin x$ ו-$\frac{\ln x}{x}$ (יורדת ב-$[e,\infty)$ ושואפת ל-$0$); לא בהחלט כי $\ln x\ge1$ שם, ו-$\int_e^\infty\frac{|\sin x|}{x}\,dx=\infty$.
+    solution:
+      - kind: idea
+        text: >-
+          הגורם $\frac{\ln x}{x}$ שואף לאפס, ולכן מנסים דיריכלה; צריך לבדוק שהוא יורד, וכאן נכנס הקצה $e$. לערך
+          המוחלט: $\ln x\ge1$, וזה מחזיר אותנו ל-$\frac{|\sin x|}{x}$.
+      - kind: computation
+        text: >-
+          $g(x)=\frac{\ln x}{x}$ גזירה ב-$[e,\infty)$ עם $g'(x)=\frac{1-\ln x}{x^2}$, רציפה, ו-$g'(x)\le0$ כש-$x\ge e$ (כי
+          $\ln x\ge1$). לפי משפט 6.7.1 (ג) באינפי 1, $g$ יורדת ב-$[e,\infty)$. $g(x)\to0$ לפי למה 6.10.2א (ג) באינפי 1.
+      - kind: step
+        text: >-
+          $\left|\int_e^R\sin x\,dx\right|=|\cos e-\cos R|\le2$. לפי משפט 3.3.3, $\int_e^\infty\frac{\sin x\ln x}{x}\,dx$ מתכנס.
+      - kind: step
+        text: >-
+          לא בהחלט: לכל $x\ge e$, $\frac{|\sin x|\ln x}{x}\ge\frac{|\sin x|}{x}\ge0$. לפי משפט 3.3.5 (ג), $\int_0^\infty\frac{|\sin x|}{x}\,dx=\infty$,
+          ולפי טענה 3.1.5 (ד) (האינטגרל על $[0,e]$ הוא אינטגרל רימן) גם $\int_e^\infty\frac{|\sin x|}{x}\,dx=\infty$.
+          לפי מבחן ההשוואה (משפט 3.2.1 (ב)), $\int_e^\infty\frac{|\sin x|\ln x}{x}\,dx=\infty$.
+      - kind: check
+        text: >-
+          על $[1,e]$ הפונקציה $\frac{\ln x}{x}$ עולה, ולכן מבחן דיריכלה לא היה חל על $[1,\infty)$ כפי שהוא; אבל אינטגרל
+          על קטע סגור לא משנה התכנסות (טענה 3.1.5 (ד)), ולכן גם $\int_1^\infty$ מתכנס בתנאי.
+      - kind: result
+        text: 'מתכנס בתנאי.'
+
+  - id: W-3.3-06
+    level: mid
+    objectives: [OBJ-3.3-1, OBJ-3.3-2]
+    prompt: >-
+      לכל $p$ ממשי, הכריעו אם $\int_1^\infty\frac{\cos x}{x^p}\,dx$ מתכנס בהחלט, מתכנס בתנאי, או מתבדר, והוכיחו.
+    answer: >-
+      בהחלט כש-$p>1$; בתנאי כש-$0<p\le1$; מתבדר כש-$p\le0$.
+    solution:
+      - kind: idea
+        text: >-
+          שלושה תחומים. כש-$p>1$ הערך המוחלט חסום ב-$x^{-p}$. כש-$0<p\le1$ דיריכלה נותן התכנסות, והערך המוחלט
+          גדול מ-$\frac{|\cos x|}{x}$. כש-$p\le0$ הגורם $x^{-p}$ לא קטן מ-$1$, וקריטריון קושי נכשל על קטעים שבהם
+          $\cos x\ge\frac12$.
+      - kind: step
+        text: >-
+          $p>1$: $\left|\frac{\cos x}{x^p}\right|\le\frac{1}{x^p}$, ו-$\int_1^\infty x^{-p}\,dx$ מתכנס (משפט 3.1.7 (א)). לפי מסקנה 3.3.2א,
+          מתכנס בהחלט.
+      - kind: step
+        text: >-
+          $0<p\le1$, התכנסות: $\left|\int_1^R\cos x\,dx\right|=|\sin R-\sin1|\le2$, ו-$x^{-p}$ גזירה עם נגזרת $-px^{-p-1}<0$
+          רציפה, יורדת ושואפת ל-$0$. לפי משפט 3.3.3, מתכנס.
+      - kind: step
+        text: >-
+          $0<p\le1$, לא בהחלט: ל-$x\ge1$, $x^p\le x$, ולכן $\frac{|\cos x|}{x^p}\ge\frac{|\cos x|}{x}\ge\frac{\cos^2x}{x}=\frac{1}{2x}+\frac{\cos2x}{2x}$.
+          $\int_1^\infty\frac{dx}{2x}$ מתבדר ו-$\int_1^\infty\frac{\cos2x}{2x}\,dx$ מתכנס (משפט 3.3.3), ולכן לפי טענה 3.1.5 (ב)
+          $\int_1^\infty\frac{\cos^2x}{x}\,dx$ מתבדר; לפי משפט 3.2.1 (ב) גם $\int_1^\infty\frac{|\cos x|}{x^p}\,dx$.
+      - kind: step
+        text: >-
+          $p\le0$: ל-$x\ge1$, $x^{-p}\ge1$. בקטע $I_k=\left[2k\pi-\frac\pi3,\,2k\pi+\frac\pi3\right]$, $k\in\mathbb{N}$, מתקיים
+          $\cos x\ge\frac12$, ולכן $\frac{\cos x}{x^p}\ge\frac12$ שם, ולפי משפט 1.4.7 (א)
+          $\int_{I_k}\frac{\cos x}{x^p}\,dx\ge\frac12\cdot\frac{2\pi}{3}=\frac\pi3>1$.
+      - kind: step
+        text: >-
+          ניקח $\varepsilon=1$. לכל $M$ יש $k$ עם $2k\pi-\frac\pi3>M$, ואז $R_1=2k\pi-\frac\pi3$ ו-$R_2=2k\pi+\frac\pi3$ מקיימים
+          $R_2>R_1>M$ ו-$\left|\int_{R_1}^{R_2}\frac{\cos x}{x^p}\,dx\right|>\varepsilon$. לפי משפט 3.1.9 האינטגרל מתבדר.
+      - kind: check
+        text: >-
+          הגבול $p=1$ שייך לתחום של "בתנאי", כמו הטור $\sum\frac{(-1)^n}{n}$ באינפי 1; והגבול $p=0$ שייך ל"מתבדר":
+          $\int_1^R\cos x\,dx=\sin R-\sin1$ חסום, אבל אין לו גבול.
+      - kind: result
+        text: 'בהחלט ל-$p>1$, בתנאי ל-$0<p\le1$, מתבדר ל-$p\le0$.'
+
+  - id: W-3.3-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.3-2]
+    prompt: >-
+      תהי $f$ רציפה בקרן $[1,\infty)$ עם $\int_1^\infty f$ מתכנס, ותהי $g$ גזירה בקרן עם $g'$ רציפה ו-$g(x)\to1$ כש-$x\to\infty$.
       הוכיחו או הפריכו:
 
-      (א) $\displaystyle\int_{-\infty}^{\infty}e^{-x^2+2x}\,dx=e\sqrt\pi$.
+      (א) $\int_1^\infty fg$ מתכנס.
 
-      (ב) "לכל $x\ge0$ מתקיים $e^{-x^2}\le e^{-x}$, ולכן $\int_0^\infty e^{-x^2}\,dx\le\int_0^\infty e^{-x}\,dx=1$." האם המסקנה נכונה?
-      האם הנימוק נכון? אם הנימוק שגוי, תנו נימוק נכון למסקנה בלי משפט 3.4.5.
-    answer: '(א) נכון, בהשלמה לריבוע. (ב) המסקנה נכונה והנימוק שגוי (למשל ב-$x=\frac12$); נימוק נכון: פיצול ב-$1$, עם $e^{-y}\le1-y+\frac{y^2}{2}$ ב-$[0,1]$ ו-$e^{-x^2}\le xe^{-x^2}$ ב-$[1,\infty)$.'
+      (ב) אם בנוסף $g$ מונוטונית, $\int_1^\infty fg$ מתכנס.
+
+      (ג) אם $\int_1^\infty f$ מתכנס בהחלט (בלי הנחת מונוטוניות), $\int_1^\infty fg$ מתכנס.
+    answer: >-
+      (א) לא נכון: $f=\frac{\sin x}{\sqrt x}$, $g=1+\frac{\sin x}{\sqrt x}$. (ב) נכון (אבל). (ג) נכון: $g$ חסומה, ו-$|fg|\le K|f|$.
     solution:
       - kind: idea
         text: >-
-          (א) השלמה לריבוע, $-x^2+2x=1-(x-1)^2$: האינטגרנד הוא $e$ כפול עקומת פעמון שהוזזה ב-$1$. (ב) $x^2\ge x$ רק כש-$x\ge1$;
-          ב-$(0,1)$ האי-שוויון הפוך. לכן מפצלים ב-$1$ ומטפלים בכל חלק בחסם אחר.
+          "$g$ שואפת ל-$1$" נשמע כמו "$g$ כמעט קבועה", אבל במבחן אבל ההנחה היא מונוטוניות, ובלעדיה $g$ יכולה לנוע
+          יחד עם הסימן של $f$ ולהרוס את הביטולים. כשההתכנסות בהחלט, אין ביטולים להרוס.
+      - kind: step
+        text: >-
+          (א) הפרכה: $f(x)=\frac{\sin x}{\sqrt x}$, ש-$\int_1^\infty f$ שלה מתכנס (משפט 3.3.3 עם $\sin x$ ו-$x^{-1/2}$), ו-$g(x)=1+\frac{\sin x}{\sqrt x}$:
+          גזירה עם נגזרת רציפה, ו-$g(x)\to1$ כי $\left|\frac{\sin x}{\sqrt x}\right|\le\frac1{\sqrt x}$.
       - kind: computation
         text: >-
-          (א) $e^{-x^2+2x}=e\cdot e^{-(x-1)^2}$. לפי דוגמה 6 של השיעור (ex-3-4-6) עם $\mu=1$ ו-$\sigma=\frac1{\sqrt2}$ (אז $2\sigma^2=1$):
-          $\int_{-\infty}^{\infty}e^{-(x-1)^2}\,dx=\frac{1}{\sqrt2}\sqrt{2\pi}=\sqrt\pi$, ולפי טענה 3.1.5 (א) האינטגרל מתכנס ושווה $e\sqrt\pi$.
+          $fg=\frac{\sin x}{\sqrt x}+\frac{\sin^2x}{x}$, ו-$\frac{\sin^2x}{x}=\frac{1}{2x}-\frac{\cos2x}{2x}$. האינטגרל של
+          $\frac{\cos2x}{2x}$ מתכנס (משפט 3.3.3) ושל $\frac1{2x}$ מתבדר, ולכן $\int_1^\infty\frac{\sin^2x}{x}\,dx$ מתבדר
+          (טענה 3.1.5 (ב)); ושוב לפי טענה 3.1.5 (ב), $\int_1^\infty fg$ מתבדר.
+      - kind: theorem
+        text: >-
+          (ב) $g$ מונוטונית ושואפת ל-$1$, ולכן חסומה: אם היא עולה, לפי מסקנה 4.6.10 באינפי 1 הגבול הוא הסופרמום שלה,
+          ולכן $g(1)\le g(x)\le1$; ואם היא יורדת, $1\le g(x)\le g(1)$. לפי מבחן אבל (משפט 3.3.4) $\int_1^\infty fg$ מתכנס.
       - kind: step
         text: >-
-          (ב) הנימוק שגוי: ב-$x=\frac12$, $e^{-1/4}\approx0.7788>e^{-1/2}\approx0.6065$. המסקנה עצמה נכונה, ונוכיח אותה בלי הערך של $G$.
-      - kind: step
-        text: >-
-          ב-$[0,1]$: לפי משפט 7.2.1 באינפי 1 (שארית לגרנז') ל-$e^{-y}$ סביב $0$ מסדר $2$, לכל $y>0$ יש $c\in(0,y)$ עם
-          $e^{-y}=1-y+\frac{y^2}{2}-\frac{e^{-c}y^3}{6}\le1-y+\frac{y^2}{2}$. עם $y=x^2$ ומשפט 1.4.2:
-          $\int_0^1e^{-x^2}\,dx\le\int_0^1\left(1-x^2+\frac{x^4}{2}\right)dx=1-\frac13+\frac1{10}=\frac{23}{30}$.
-      - kind: step
-        text: >-
-          ב-$[1,\infty)$: $e^{-x^2}\le xe^{-x^2}$, ולפי טענה 3.1.6 עם $-\frac12e^{-x^2}$, $\int_1^\infty xe^{-x^2}\,dx=\frac{1}{2e}<\frac15$ (כי $e>2.5$).
-          לפי משפט 3.2.1 (א), $\int_1^\infty e^{-x^2}\,dx<\frac15$. יחד (טענה 3.1.5 (ד)): $G<\frac{23}{30}+\frac{6}{30}=\frac{29}{30}<1$.
+          (ג) $g$ רציפה עם גבול סופי, ולכן חסומה בקרן: יש $K_0$ עם $|g(x)-1|<1$ ל-$x>K_0$, ו-$g$ חסומה ב-$[1,K_0]$ לפי
+          משפט 5.4.1 באינפי 1. יהי $K$ חסם. $|fg|\le K|f|$, $\int_1^\infty K|f|$ מתכנס (טענה 3.1.5 (א)), ולפי מסקנה 3.3.2א
+          $\int_1^\infty fg$ מתכנס, אפילו בהחלט.
       - kind: check
         text: >-
-          $\frac{23}{30}+\frac1{2e}\approx0.9506$, ואכן מעל $G=\frac{\sqrt\pi}{2}\approx0.8862$ (משפט 3.4.5, שנותן גם הוכחה קצרה: $G<1$ כי $\pi<4$).
-          (א) במספרים: $e\sqrt\pi\approx4.8180$, כמו חישוב ישיר ב-sympy.
+          ב-(א) $g$ אינה מונוטונית: $g'(x)=\frac{\cos x}{\sqrt x}-\frac{\sin x}{2x^{3/2}}$ מחליפה סימן (חיובית ב-$x=2k\pi$
+          ושלילית ב-$x=(2k+1)\pi$). זו בדיוק ההנחה ש-(ב) מוסיף, וזו ההנחה שמבחן אבל צריך.
       - kind: result
-        text: '(א) נכון: $e\sqrt\pi$. (ב) המסקנה נכונה, $G<\frac{29}{30}$; הנימוק שגוי, כי $e^{-x^2}>e^{-x}$ ב-$(0,1)$.'
+        text: '(א) לא נכון; (ב) נכון; (ג) נכון.'
+
+  - id: W-3.3-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.3-2, OBJ-3.3-3]
+    prompt: >-
+      תהי $f$ רציפה בכל הישר ומחזורית עם מחזור $T>0$ ($f(x+T)=f(x)$ לכל $x$), עם $\int_0^Tf=0$.
+
+      (א) הוכיחו שלכל $c\in\mathbb{R}$: $\int_c^{c+T}f=0$ ו-$\int_c^{c+T}|f|=\int_0^T|f|$.
+
+      (ב) הוכיחו ש-$\int_1^\infty\frac{f(x)}{x^p}\,dx$ מתכנס לכל $p>0$.
+
+      (ג) הוכיחו שאם $f$ אינה זהותית $0$, אז $\int_1^\infty\frac{|f(x)|}{x}\,dx$ מתבדר; ולכן $\int_1^\infty\frac{f(x)}{x}\,dx$
+      מתכנס בתנאי.
+    answer: >-
+      (א) $G(c)=\int_c^{c+T}f$ גזירה עם $G'=0$. (ב) $\left|\int_1^Rf\right|\le\int_0^T|f|$, ודיריכלה. (ג) בכל קטע באורך $T$
+      יש לפחות $\frac{\int_0^T|f|}{1+(k+1)T}$, וזה טור הרמוני.
+    solution:
+      - kind: idea
+        text: >-
+          זו ההכללה של $\frac{\sin x}{x}$: מחזוריות עם ממוצע $0$ נותנת אינטגרלים חסומים (דיריכלה), ומחזוריות של $|f|$
+          עם ממוצע חיובי נותנת בכל מחזור תרומה בגודל $\frac{1}{x}$, כלומר טור הרמוני (כמו משפט 3.3.5 (ג)).
+      - kind: computation
+        text: >-
+          (א) נגדיר $G(c)=\int_c^{c+T}f=\int_0^{c+T}f-\int_0^cf$ (מסקנה 1.4.4א). לפי מסקנה 1.5.6 (גבולות משתנים, $f$
+          רציפה), $G'(c)=f(c+T)-f(c)=0$, ולכן $G$ קבועה (משפט 6.7.1 באינפי 1, שני הכיוונים), ו-$G(c)=G(0)=0$. אותו
+          חישוב עם $|f|$, שגם היא רציפה ומחזורית, נותן $\int_c^{c+T}|f|=\int_0^T|f|$.
+      - kind: step
+        text: >-
+          (ב) נסמן $A=\int_0^T|f|$. יהי $R\ge1$, ויהי $k\ge0$ שלם עם $1+kT\le R<1+(k+1)T$. לפי מסקנה 1.4.4א ו-(א),
+          $\int_1^Rf=\sum_{j=0}^{k-1}\int_{1+jT}^{1+(j+1)T}f+\int_{1+kT}^Rf=0+\int_{1+kT}^Rf$, ולכן
+          $\left|\int_1^Rf\right|\le\int_{1+kT}^{1+(k+1)T}|f|=A$ (מסקנה 1.4.6 (ד), משפט 1.4.2, ו-(א)).
+      - kind: theorem
+        text: >-
+          $x^{-p}$ גזירה עם נגזרת רציפה ושלילית, יורדת ושואפת ל-$0$ (כי $p>0$). לפי מבחן דיריכלה (משפט 3.3.3) עם $M=A$,
+          $\int_1^\infty\frac{f(x)}{x^p}\,dx$ מתכנס.
+      - kind: step
+        text: >-
+          (ג) $|f|$ רציפה, אי-שלילית ואינה זהותית $0$: יש $x_0$ עם $f(x_0)\ne0$, ולפי המחזוריות יש נקודה כזו ב-$[0,T]$. לפי
+          טענה 1.4.2א (א), $A>0$.
+      - kind: step
+        text: >-
+          לכל $k\ge0$ ולכל $x\in[1+kT,1+(k+1)T]$: $\frac{|f(x)|}{x}\ge\frac{|f(x)|}{1+(k+1)T}$, ולפי (א) ומשפט 1.4.2
+          $\int_{1+kT}^{1+(k+1)T}\frac{|f(x)|}{x}\,dx\ge\frac{A}{1+(k+1)T}$. נסמן $T_1=\max(1,T)$; אז
+          $1+(k+1)T\le(k+2)T_1$, והתרומה לפחות $\frac{A}{T_1}\cdot\frac{1}{k+2}$.
+      - kind: step
+        text: >-
+          סוכמים על $k=0,\dots,N-1$ (משפט 1.4.3): $\int_1^{1+NT}\frac{|f(x)|}{x}\,dx\ge\frac{A}{T_1}\sum_{k=2}^{N+1}\frac1k\to\infty$
+          (טענה 3.2.5 באינפי 1). הפונקציה אי-שלילית, ולפי טענה 3.1.10 $\int_1^\infty\frac{|f(x)|}{x}\,dx=\infty$. עם (ב)
+          ב-$p=1$: מתכנס בתנאי.
+      - kind: check
+        text: >-
+          עם $f=\sin$, $T=2\pi$: (ב) נותן את ההתכנסות של $\int_1^\infty\frac{\sin x}{x^p}\,dx$ לכל $p>0$, ו-(ג) את משפט 3.3.5 (ג).
+          ההנחה $\int_0^Tf=0$ נחוצה ב-(ב): עם $f\equiv1$ (מחזורית לכל $T$) ו-$p=1$ האינטגרל מתבדר.
+      - kind: result
+        text: '(ב) מתכנס לכל $p>0$; (ג) $\int_1^\infty\frac{|f|}{x}$ מתבדר, ולכן $\int_1^\infty\frac fx$ מתכנס בתנאי.'
+
+  - id: W-3.3-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.3-3]
+    prompt: >-
+      נסמן $\operatorname{Si}(R)=\int_0^R\frac{\sin x}{x}\,dx$ ל-$R\ge0$ (עם הערך $1$ לאינטגרנד ב-$0$).
+
+      (א) הוכיחו ש-$\operatorname{Si}(R)>0$ לכל $R>0$.
+
+      (ב) הוכיחו שהמקסימום של $\operatorname{Si}$ בקרן $[0,\infty)$ מתקבל ב-$R=\pi$.
+    answer: >-
+      השטחים $a_k=\int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx$ יורדים ממש; $\operatorname{Si}(k\pi)$ הוא סכום מתחלף שלהם, ולכן
+      $\operatorname{Si}(2m\pi)>0$ ו-$\operatorname{Si}((2m+1)\pi)\le\operatorname{Si}(\pi)$.
+    solution:
+      - kind: idea
+        text: >-
+          $\operatorname{Si}$ עולה על קטעים $[2m\pi,(2m+1)\pi]$ ויורדת על $[(2m+1)\pi,(2m+2)\pi]$, ולכן מספיק להבין את
+          הערכים בכפולות של $\pi$. שם $\operatorname{Si}$ הוא סכום של גבעות עם סימנים מתחלפים, והגבעות קטנות ממש.
+          זה הטיעון של לייבניץ לטורים מתחלפים, בגרסה אינטגרלית.
+      - kind: step
+        text: >-
+          לפי המשפט היסודי (משפט 1.5.3, האינטגרנד רציף), $\operatorname{Si}'(R)=\frac{\sin R}{R}$ ל-$R>0$. לפי משפט 6.7.1
+          באינפי 1, $\operatorname{Si}$ עולה על כל $[2m\pi,(2m+1)\pi]$ (שם $\sin\ge0$) ויורדת על כל $[(2m+1)\pi,(2m+2)\pi]$;
+          על $[0,\pi)$ היא עולה ממש (משפט 6.7.1 (ב) באינפי 1), כי הנגזרת שלה חיובית שם: $1$ ב-$0$, ו-$\frac{\sin R}{R}>0$
+          ב-$(0,\pi)$.
+      - kind: step
+        text: >-
+          נסמן $a_k=\int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx>0$ ל-$k\ge0$. לפי טענה 1.4.4ב (א) (הזזה ב-$\pi$) ו-$|\sin(y+\pi)|=|\sin y|$:
+          $a_{k+1}=\int_{k\pi}^{(k+1)\pi}\frac{|\sin y|}{y+\pi}\,dy$. ההפרש $\frac{|\sin y|}{y}-\frac{|\sin y|}{y+\pi}$ רציף,
+          אי-שלילי וחיובי ב-$y=k\pi+\frac\pi2$, ולכן לפי טענה 1.4.2א (א) $a_{k+1}<a_k$.
+      - kind: step
+        text: >-
+          לפי אדיטיביות, $\operatorname{Si}(n\pi)=a_0-a_1+a_2-\dots+(-1)^{n-1}a_{n-1}$, כי הסימן של $\sin$ ב-$[k\pi,(k+1)\pi]$
+          הוא $(-1)^k$. לכן $\operatorname{Si}(2m\pi)=(a_0-a_1)+\dots+(a_{2m-2}-a_{2m-1})>0$ ל-$m\ge1$, ו-
+          $\operatorname{Si}((2m+1)\pi)=a_0-(a_1-a_2)-\dots-(a_{2m-1}-a_{2m})\le a_0=\operatorname{Si}(\pi)$.
+      - kind: step
+        text: >-
+          (א) יהי $R>0$. אם $R\in(0,\pi)$, $\operatorname{Si}(R)>\operatorname{Si}(0)=0$, ו-$\operatorname{Si}(\pi)=a_0>0$. אם $R\in[2m\pi,(2m+1)\pi]$ עם $m\ge1$,
+          $\operatorname{Si}(R)\ge\operatorname{Si}(2m\pi)>0$. אם $R\in[(2m+1)\pi,(2m+2)\pi]$, $\operatorname{Si}(R)\ge\operatorname{Si}((2m+2)\pi)>0$.
+      - kind: step
+        text: >-
+          (ב) על $[2m\pi,(2m+1)\pi]$, $\operatorname{Si}(R)\le\operatorname{Si}((2m+1)\pi)$, ועל $[(2m+1)\pi,(2m+2)\pi]$,
+          $\operatorname{Si}(R)\le\operatorname{Si}((2m+1)\pi)$. בשני המקרים, לפי הצעד הקודם, $\operatorname{Si}(R)\le\operatorname{Si}(\pi)$.
+      - kind: check
+        text: >-
+          בדיקה מספרית: $\operatorname{Si}(\pi)\approx1.8519$ ו-$\operatorname{Si}(2\pi)\approx1.4182$, ושניהם מעל $0$. ומה
+          עם הגבול $I=\lim_{R\to\infty}\operatorname{Si}(R)$, שקיים לפי משפט 3.3.5 (ב)? לפי הצעד של הסכום המתחלף,
+          $\operatorname{Si}(2m\pi)$ עולה ב-$m$ ו-$\operatorname{Si}((2m+1)\pi)$ יורד ב-$m$, ולפי היינה (טענה 4.6.5 (א) באינפי 1)
+          שתי הסדרות שואפות ל-$I$. לכן $\operatorname{Si}(2\pi)\le I\le\operatorname{Si}(\pi)$: האינטגרל החלקי "עובר" את הגבול
+          שלו ואחר כך מתנודד סביבו, כמו באיור 3.3א. (הערך $I=\frac\pi2\approx1.5708$, שאלת האתגר W-3.3-c1, אכן בקטע הזה.)
+      - kind: result
+        text: '(א) $\operatorname{Si}(R)>0$ לכל $R>0$; (ב) $\max\operatorname{Si}=\operatorname{Si}(\pi)$.'
+
+  - id: W-3.3-10
+    level: exam
+    objectives: [OBJ-3.3-3]
+    prompt: >-
+      (א) הוכיחו שלכל $R>0$: $\left|\int_R^\infty\frac{\sin x}{x}\,dx\right|\le\frac2R$. (משפט 3.3.5 (ב) נותן זאת רק כש-$R\ge\frac\pi2$.)
+
+      (ב) נסמן $I=\int_0^\infty\frac{\sin x}{x}\,dx$ (מתכנס לפי משפט 3.3.5 (ב)). מצאו $R$ כך ש-$\left|\int_0^R\frac{\sin x}{x}\,dx-I\right|\le0.01$,
+      והוכיחו, בלי להשתמש בערך של $I$.
+    answer: >-
+      (א) בחלקים על $[R,X]$ עם $u=\frac1x$, $v=-\cos x$, ואחר כך $X\to\infty$. (ב) $R=200$: המרחק מ-$I$ הוא הזנב, ו-$\frac{2}{200}=0.01$.
+    solution:
+      - kind: idea
+        text: >-
+          במבחן דיריכלה החסם הוא $2M|g(R)|$, ועל $[R,\infty)$ עם $F(X)=\int_R^X\sin x\,dx$ יש רק $M=2$, כלומר $\frac4R$.
+          אינטגרציה בחלקים עם הפונקציה הקדומה $-\cos x$, שחסומה ב-$1$, נותנת את החסם הטוב יותר.
+      - kind: computation
+        text: >-
+          (א) יהיו $0<R<X$. לפי משפט 2.2.1 (ב) עם $u=\frac1x$, $v=-\cos x$:
+          $\int_R^X\frac{\sin x}{x}\,dx=\frac{\cos R}{R}-\frac{\cos X}{X}-\int_R^X\frac{\cos x}{x^2}\,dx$.
+      - kind: step
+        text: >-
+          לפי אי-שוויון המשולש ומסקנה 1.4.6 (ד):
+          $\left|\int_R^X\frac{\sin x}{x}\,dx\right|\le\frac1R+\frac1X+\int_R^X\frac{dx}{x^2}=\frac1R+\frac1X+\frac1R-\frac1X=\frac2R$.
+      - kind: step
+        text: >-
+          לפי משפט 3.3.5 (ב) האינטגרל מתכנס, ולפי טענה 3.1.5 (ד) $\int_R^X\frac{\sin x}{x}\,dx\to\int_R^\infty\frac{\sin x}{x}\,dx$
+          כש-$X\to\infty$. לפי שימור אי-שוויון חלש בגבול (טענה 4.6.5 (ג) באינפי 1), $\left|\int_R^\infty\frac{\sin x}{x}\,dx\right|\le\frac2R$.
+      - kind: step
+        text: >-
+          (ב) לפי טענה 3.1.5 (ד), $I=\int_0^R\frac{\sin x}{x}\,dx+\int_R^\infty\frac{\sin x}{x}\,dx$, ולכן
+          $I-\int_0^R\frac{\sin x}{x}\,dx=\int_R^\infty\frac{\sin x}{x}\,dx$. לפי (א) הערך המוחלט קטן או שווה $\frac2R$, וזה
+          $0.01$ כש-$R=200$ (וכל $R\ge200$ מתאים). את $I$ עצמו לא היינו צריכים: החסם הוא על המרחק מהגבול, וההתכנסות היא
+          כל מה שהוא דורש.
+      - kind: check
+        text: >-
+          בדיקה מספרית: חישוב נומרי של הזנב נותן $\int_{200}^\infty\frac{\sin x}{x}\,dx\approx0.0024$, בתוך $0.01$, ואף קטן
+          פי ארבעה. החסם $\frac2R$ אינו הדוק, אבל הוא מוכח, והמספר הוא רק עדות. (הערך $I=\frac\pi2$ הוא שאלת האתגר
+          W-3.3-c1; התרגיל הזה אינו תלוי בו.)
+      - kind: result
+        text: '(א) $\left|\int_R^\infty\frac{\sin x}{x}\,dx\right|\le\frac2R$ לכל $R>0$; (ב) $R=200$.'
 
 challenge:
-  - id: W-3.4-c1
-    stars: 2
-    objectives: [OBJ-3.4-3]
+  - id: W-3.3-c1
+    stars: 1
+    objectives: [OBJ-3.3-3]
     prompt: >-
-      יהי $k>0$. הוכיחו ש-$\displaystyle\int_0^\infty t^{-1/2}e^{-k\left(t+\frac1t\right)}\,dt$ מתכנס ושווה
-      $\sqrt{\dfrac\pi k}\,e^{-2k}$. (בתחרות: $k=1985$.)
-    answer: '$t=x^2$, השלמה לריבוע $x^2+\frac1{x^2}=\left(x-\frac1x\right)^2+2$, ההצבה $x\mapsto\frac1x$ והחלפת המשתנה $u=x-\frac1x$.'
+      בשאלה הזו נוכיח ש-$\int_0^\infty\frac{\sin x}{x}\,dx=\frac\pi2$. לפי משפט 3.3.5 (ב) האינטגרל מתכנס; נשאר למצוא את
+      ערכו. לכל $n\in\mathbb{N}$ נסמן $D_n(t)=\frac12+\sum_{k=1}^n\cos(kt)$.
+
+      (א) הוכיחו שלכל $t\in(0,\pi]$ מתקיים $D_n(t)=\frac{\sin((n+\frac12)t)}{2\sin(t/2)}$, וש-$\int_0^\pi D_n(t)\,dt=\frac\pi2$.
+
+      (ב) (הלמה של רימן-לבג) תהי $h$ אינטגרבילית ב-$[a,b]$. הוכיחו ש-$\int_a^bh(t)\sin(\lambda t)\,dt\to0$ כש-$\lambda\to\infty$
+      ($\lambda$ ממשי). רמז: חלוקה שבה ההפרש בין סכומי דרבו קטן, ועל כל קטע שלה החליפו את $h$ בקבוע.
+
+      (ג) הוכיחו שהפונקציה $h(t)=\frac{1}{2\sin(t/2)}-\frac1t$ ל-$t\in(0,\pi]$, עם $h(0)=0$, רציפה ב-$[0,\pi]$.
+
+      (ד) הסיקו ש-$\int_0^{(n+\frac12)\pi}\frac{\sin u}{u}\,du\to\frac\pi2$ כש-$n\to\infty$, ומכאן ש-$\int_0^\infty\frac{\sin x}{x}\,dx=\frac\pi2$.
+      למה (ד) צריך את משפט 3.3.5 (ב)?
+    answer: >-
+      (א) $2\cos(kt)\sin\frac t2=\sin((k+\frac12)t)-\sin((k-\frac12)t)$, וסכום טלסקופי; האינטגרל של כל $\cos(kt)$ על $[0,\pi]$
+      הוא $0$. (ב) על כל קטע של החלוקה, $h-m_i$ תורם לכל היותר $(M_i-m_i)\Delta t_i$, והקבוע $m_i$ לכל היותר $\frac{2|m_i|}{\lambda}$.
+      (ג) $h=\frac{t-2\sin(t/2)}{2t\sin(t/2)}$ ולופיטל פעמיים. (ד) $\frac{\sin((n+\frac12)t)}{t}=D_n(t)-h(t)\sin((n+\frac12)t)$,
+      הצבה $u=(n+\frac12)t$, ומשפט 3.3.5 (ב) כדי שהגבול לאורך $R_n=(n+\frac12)\pi$ יהיה הגבול על פני כל $R$.
     solution:
       - kind: idea
         text: >-
-          אחרי $t=x^2$ נשאר $2\int_0^\infty e^{-k(x^2+1/x^2)}\,dx$. המעריך הוא $-k\left(x-\frac1x\right)^2-2k$, ו-$u=x-\frac1x$ מעביר את
-          $(0,\infty)$ על כל הישר. אבל $du=\left(1+\frac{1}{x^2}\right)dx$, ואת הגורם $\frac1{x^2}$ משיגים מהסימטריה $x\mapsto\frac1x$.
+          לפונקציה $\frac{\sin x}{x}$ אין פונקציה קדומה אלמנטרית, ולכן מחפשים אינטגרל אחר שערכו ידוע ושקרוב אליו. זה
+          $\int_0^\pi D_n=\frac\pi2$: ליד $0$, $2\sin\frac t2\approx t$, ולכן $D_n(t)$ קרובה ל-$\frac{\sin((n+\frac12)t)}{t}$.
+          ההפרש הוא $h(t)\sin((n+\frac12)t)$ עם $h$ רציפה, ולפי רימן-לבג האינטגרל שלו שואף ל-$0$. מה שנשאר, אחרי
+          הצבה, הוא $\int_0^{(n+\frac12)\pi}\frac{\sin u}{u}\,du$.
       - kind: step
         text: >-
-          התכנסות. נסמן $h(x)=e^{-k\left(x-\frac1x\right)^2}$, רציפה ב-$(0,\infty)$ עם $0<h\le1$. ב-$(0,1]$ היא חסומה, ולפי טענה 3.1.3 (ב)
-          $\int_0^1h$ מתכנס. ב-$[1,\infty)$: $h(x)=e^{2k}e^{-k(x^2+1/x^2)}\le e^{2k}e^{-kx^2}$, ו-$\int_1^\infty e^{-kx^2}\,dx$ מתכנס (טענה 3.4.4 (ב)
-          אחרי ההצבה $x=\frac{y}{\sqrt k}$, או ההשוואה $e^{-kx^2}\le e^{-kx}$ ל-$x\ge1$); לפי משפט 3.2.1 (א), $J=\int_0^\infty h$ מתכנס.
+          (א) **הזהות.** לכל $k\in\mathbb{N}$ ו-$t\in\mathbb{R}$, לפי טענה 4.2.5 (ד) באינפי 1 עם $x=\left(k+\frac12\right)t$
+          ו-$y=\left(k-\frac12\right)t$:
+
+          $$\sin\left(\left(k+\tfrac12\right)t\right)-\sin\left(\left(k-\tfrac12\right)t\right)=2\cos(kt)\sin\tfrac t2 .$$
+
+          סוכמים על $k=1,\dots,n$; הסכום טלסקופי (טענה 3.2.3 באינפי 1, בסכום סופי), ונשאר
+          $2\sin\frac t2\sum_{k=1}^n\cos(kt)=\sin\left(\left(n+\frac12\right)t\right)-\sin\frac t2$. ל-$t\in(0,\pi]$,
+          $0<\frac t2\le\frac\pi2$ ולכן $\sin\frac t2>0$; מחלקים ב-$2\sin\frac t2$ ומוסיפים $\frac12$ לשני האגפים.
       - kind: computation
         text: >-
-          הסימטריה. לכל $R>1$, לפי משפט 2.1.5 עם $\psi(y)=\frac1y$ על $\left[\frac1R,R\right]$, ו-$h\left(\frac1y\right)=h(y)$:
-          $\int_{1/R}^Rh(x)\,dx=\int_{1/R}^R\frac{h(y)}{y^2}\,dy$ (החישוב של התרגיל W-3.4-06, עם $\psi'(y)=-\frac1{y^2}$). לכן
-
-          $$2\int_{1/R}^Rh(x)\,dx=\int_{1/R}^Rh(x)\left(1+\frac1{x^2}\right)dx .$$
-      - kind: computation
-        text: >-
-          ההחלפה $u=\varphi(x)=x-\frac1x$, עם $\varphi'(x)=1+\frac1{x^2}$ רציפה, ו-$\varphi\left(\frac1R\right)=-\left(R-\frac1R\right)$,
-          $\varphi(R)=R-\frac1R$. לפי משפט 2.1.5:
-
-          $$2\int_{1/R}^Rh(x)\,dx=\int_{-(R-1/R)}^{R-1/R}e^{-ku^2}\,du .$$
+          (א) **האינטגרל.** $D_n$, כסכום, רציפה בכל $[0,\pi]$. לפי ניוטון-לייבניץ (משפט 1.5.5), עם הפונקציה הקדומה
+          $\frac t2+\sum_{k=1}^n\frac{\sin(kt)}{k}$:
+          $\int_0^\pi D_n(t)\,dt=\frac\pi2+\sum_{k=1}^n\frac{\sin(k\pi)-\sin0}{k}=\frac\pi2$.
       - kind: step
         text: >-
-          הגבול $R\to\infty$. באגף שמאל, $\int_{1/R}^1h\to\int_0^1h$ ו-$\int_1^Rh\to\int_1^\infty h$ (צורת היינה), ולכן הוא שואף ל-$2J$.
-          באגף ימין $R-\frac1R\to\infty$, ו-$\int_{-\infty}^{\infty}e^{-ku^2}\,du$ מתכנס ושווה $\sqrt{\frac\pi k}$ (דוגמה 6 של השיעור עם
-          $\mu=0$, $\sigma=\frac{1}{\sqrt{2k}}$: $\sigma\sqrt{2\pi}=\sqrt{\frac\pi k}$); לפי טענה 3.1.5 (ד) לכל אחד מהחצאים, אגף ימין
-          שואף ל-$\sqrt{\frac\pi k}$. לכן $J=\frac12\sqrt{\frac\pi k}$.
-      - kind: computation
+          (ב) **1. החלוקה.** יהי $\varepsilon>0$. $h$ אינטגרבילית, ולכן חסומה, ולפי תנאי רימן (משפט 1.2.1 (א)) יש חלוקה
+          $P=\{t_0<t_1<\dots<t_n\}$ של $[a,b]$ עם $U(h,P)-L(h,P)<\frac\varepsilon2$. נסמן $m_i=\inf h$ ו-$M_i=\sup h$ על
+          $[t_{i-1},t_i]$, ו-$S=\sum_{i=1}^n|m_i|$. (כאן $\lambda$ הוא התדירות, ואין לו קשר לפרמטר $\lambda(P)$ של חלוקה.)
+      - kind: step
         text: >-
-          חזרה ל-$t$. לכל $0<\varepsilon<1<R$, לפי משפט 2.1.5 עם $t=x^2$ על $[\sqrt\varepsilon,\sqrt R]$:
-          $\int_\varepsilon^Rt^{-1/2}e^{-k(t+1/t)}\,dt=2\int_{\sqrt\varepsilon}^{\sqrt R}e^{-k(x^2+1/x^2)}\,dx=2e^{-2k}\int_{\sqrt\varepsilon}^{\sqrt R}h$.
-          כש-$R\to\infty$ ואחר כך $\varepsilon\to0^+$ (צורת היינה, כמו בטענה 3.4.4), האינטגרל מתכנס ושווה $2e^{-2k}J=\sqrt{\frac\pi k}\,e^{-2k}$.
+          (ב) **2. פירוק.** יהי $\lambda>0$. $h(t)\sin(\lambda t)$ אינטגרבילית (מסקנה 1.4.6 (ב)), ולפי משפטים 1.4.1 ו-1.4.3:
+
+          $$\int_a^b h(t)\sin(\lambda t)\,dt=\sum_{i=1}^n\int_{t_{i-1}}^{t_i}\big(h(t)-m_i\big)\sin(\lambda t)\,dt+\sum_{i=1}^n m_i\int_{t_{i-1}}^{t_i}\sin(\lambda t)\,dt .$$
+      - kind: step
+        text: >-
+          (ב) **3. הסכום הראשון.** בקטע $[t_{i-1},t_i]$: $0\le h(t)-m_i\le M_i-m_i$ ו-$|\sin(\lambda t)|\le1$. לפי מסקנה 1.4.6 (ד),
+          משפט 1.4.2 ומשפט 1.4.7 (א),
+          $\left|\int_{t_{i-1}}^{t_i}(h-m_i)\sin(\lambda t)\,dt\right|\le\int_{t_{i-1}}^{t_i}(h-m_i)\le(M_i-m_i)(t_i-t_{i-1})$.
+          הסכום על $i$ קטן או שווה $U(h,P)-L(h,P)<\frac\varepsilon2$.
+      - kind: step
+        text: >-
+          (ב) **4. הסכום השני.** הפונקציה $G(t)=-\frac{\cos(\lambda t)}{\lambda}$ היא פונקציה קדומה של $\sin(\lambda t)$ (מסקנה 2.1.4א (א)),
+          ולפי ניוטון-לייבניץ $\left|\int_{t_{i-1}}^{t_i}\sin(\lambda t)\,dt\right|=\frac{|\cos(\lambda t_{i-1})-\cos(\lambda t_i)|}{\lambda}\le\frac2\lambda$.
+          לכן הסכום השני קטן או שווה $\frac{2S}{\lambda}$ בערכו המוחלט.
+      - kind: step
+        text: >-
+          (ב) **5. הגבול.** נגדיר $\Lambda=\frac{4(S+1)}{\varepsilon}$ (ה-$1$ שנוסף ל-$S$ נותן אי-שוויון חזק גם כש-$S=0$). לכל
+          $\lambda>\Lambda$: $\frac{2S}{\lambda}\le\frac{2S\varepsilon}{4(S+1)}=\frac\varepsilon2\cdot\frac{S}{S+1}<\frac\varepsilon2$, ולפי שלבים 2–4
+          $\left|\int_a^bh(t)\sin(\lambda t)\,dt\right|<\varepsilon$. זו הגדרת הגבול באינסוף.
+      - kind: step
+        text: >-
+          (ג) **מנה.** $h$ רציפה ב-$(0,\pi]$ כהפרש ומנה של פונקציות רציפות עם מכנים שאינם מתאפסים, והשאלה היחידה היא
+          $0$, שבו שני המחוברים שואפים לאינסוף. במכנה משותף, $h(t)=\frac{A(t)}{B(t)}$ ל-$t\in(0,\pi]$, עם $A(t)=t-2\sin\frac t2$
+          ו-$B(t)=2t\sin\frac t2$, ו-$A(t)\to0$, $B(t)\to0$ כש-$t\to0^+$. הנגזרות:
+
+          $$\begin{aligned}A'(t)&=1-\cos\tfrac t2, & B'(t)&=2\sin\tfrac t2+t\cos\tfrac t2,\\ A''(t)&=\tfrac12\sin\tfrac t2, & B''(t)&=2\cos\tfrac t2-\tfrac t2\sin\tfrac t2 .\end{aligned}$$
+      - kind: step
+        text: >-
+          (ג) **המכנים אינם מתאפסים ליד $0$.** כלל לופיטל דורש שהנגזרת של המכנה לא תתאפס בסביבה של $0$. ב-$(0,1)$:
+          $0<\frac t2<\frac12$, ולכן $\sin\frac t2>0$ ו-$\cos\frac t2>0$, ו-$B'(t)>0$. ל-$B''$: לפי מסקנה 4.2.8 (ג) באינפי 1,
+          $\cos\frac t2\ge1-\frac12\left(\frac t2\right)^2\ge\frac78$, ולפי מסקנה 4.2.8 (א) באינפי 1,
+          $\frac t2\sin\frac t2\le\left(\frac t2\right)^2<\frac14$. לכן $B''(t)\ge2\cdot\frac78-\frac14=\frac32>0$.
+      - kind: theorem
+        text: >-
+          (ג) **לופיטל פעמיים** (משפט 6.11.1 באינפי 1). ראשית, $A'(t)\to0$ ו-$B'(t)\to0$ כש-$t\to0^+$, $B''\ne0$ ב-$(0,1)$, ו-$\frac{A''(t)}{B''(t)}\to\frac02=0$;
+          לכן $\frac{A'(t)}{B'(t)}\to0$. שנית, $A\to0$, $B\to0$, $B'\ne0$ ב-$(0,1)$ ו-$\frac{A'}{B'}\to0$; לכן
+          $h(t)=\frac{A(t)}{B(t)}\to0=h(0)$. $h$ רציפה בכל $[0,\pi]$, ובפרט אינטגרבילית (משפט 1.3.2).
+      - kind: step
+        text: >-
+          (ד) **1. רימן-לבג.** נגדיר $\psi_n(t)=\frac{\sin((n+\frac12)t)}{t}$ ל-$t\in(0,\pi]$, ו-$\psi_n(0)=n+\frac12$. לפי (א) ולפי
+          ההגדרה של $h$, $\psi_n(t)=D_n(t)-h(t)\sin\left(\left(n+\frac12\right)t\right)$ לכל $t\in(0,\pi]$, וגם ב-$t=0$:
+          $n+\frac12=D_n(0)-0$. לכן $\psi_n$ רציפה ב-$[0,\pi]$, ולפי (א) ומשפט 1.4.1,
+          $\int_0^\pi\psi_n=\frac\pi2-\int_0^\pi h(t)\sin\left(\left(n+\frac12\right)t\right)dt$. לפי (ב) ו-(ג) עם $\lambda=n+\frac12$
+          (לפי היינה, טענה 4.6.5 (א) באינפי 1, כי $n+\frac12\to\infty$), האינטגרל האחרון שואף ל-$0$, ולכן
+          $\int_0^\pi\psi_n\to\frac\pi2$.
+      - kind: step
+        text: >-
+          (ד) **2. הצבה.** תהי $s(u)=\frac{\sin u}{u}$ ל-$u>0$ ו-$s(0)=1$, רציפה ב-$[0,\infty)$ (משפט 3.3.5 (א)). עם
+          $\varphi(t)=\left(n+\frac12\right)t$ על $[0,\pi]$: $s(\varphi(t))\,\varphi'(t)=\psi_n(t)$ לכל $t\in[0,\pi]$ (ב-$t=0$:
+          $1\cdot\left(n+\frac12\right)$). לפי כלל ההצבה (משפט 2.1.5), $\int_0^\pi\psi_n=\int_0^{(n+\frac12)\pi}s(u)\,du$.
+      - kind: theorem
+        text: >-
+          (ד) **3. הגבול.** לפי משפט 3.3.5 (ב), הגבול $I=\lim_{R\to\infty}\int_0^Rs$ קיים. לפי היינה (טענה 4.6.5 (א) באינפי 1),
+          לאורך $R_n=\left(n+\frac12\right)\pi\to\infty$ מתקיים $\int_0^{R_n}s\to I$. לפי שלבים 1–2, אותה סדרה שואפת
+          ל-$\frac\pi2$. הגבול של סדרה יחיד, ולכן $I=\frac\pi2$.
       - kind: check
         text: >-
-          בדיקה מספרית: ב-$k=1$ שני האגפים $0.239876$, וב-$k=2$ שניהם $0.0229552$. בתחרות $k=1985$, והתשובה
-          $\sqrt{\frac{\pi}{1985}}\,e^{-3970}$. בפתרון שבארכיון Kalva של ג'ון סקולס גוזרים לפי פרמטר מתחת לסימן האינטגרל, כלי של שיעור 4.4; כאן
-          הספיקו הצבות.
+          **למה צריך את 3.3.5 (ב).** שלבים 1–2 נותנים את הגבול רק לאורך הסדרה $R_n$. בלי לדעת מראש שהגבול על פני כל
+          $R$ ממשי קיים, סדרה אחת לא אומרת דבר: $\int_0^{2k\pi}\sin x\,dx=0$ לכל $k$, ו-$\int_0^\infty\sin x\,dx$ אינו
+          מתכנס. בדיקות ב-sympy: ב-$t=0.7$ ו-$n=5$ שני האגפים של (א) שונים בכ-$3\cdot10^{-16}$; $\int_0^\pi D_3=\frac\pi2$;
+          $h(t)\to0$ כש-$t\to0^+$; ו-$\int_0^\infty\frac{\sin x}{x}\,dx=\frac\pi2$.
       - kind: result
-        text: '$\int_0^\infty t^{-1/2}e^{-k(t+1/t)}\,dt=\sqrt{\frac\pi k}\,e^{-2k}$; ב-$k=1985$: $\sqrt{\frac{\pi}{1985}}\,e^{-3970}$.'
+        text: '$\int_0^\infty\frac{\sin x}{x}\,dx=\frac\pi2$.'
     source:
-      name: The 46th William Lowell Putnam Mathematical Competition
-      year: 1985
-      problem: B5
-      url: https://kskedlaya.org/putnam-archive/1985.pdf
+      name: >-
+        Elias M. Stein and Rami Shakarchi, Fourier Analysis: An Introduction (Princeton Lectures in Analysis I), chapter 3,
+        Convergence of Fourier Series; the computation as worked in CUHK MATH4220, Tutorial Note XIII ("mainly from the
+        exercises of chapter 3 of Stein's Fourier analysis")
+      year: 2003
+      problem: Chapter 3, Exercise 12
+      url: https://www.math.cuhk.edu.hk/course_builder/2122/math4220/Tutorial%20Note%20XIII.pdf
       verified: 2026-11-30
       adapted: true
 
-  - id: W-3.4-c2
+  - id: W-3.3-c2
     stars: 2
-    objectives: [OBJ-3.4-2, OBJ-3.4-3]
+    objectives: [OBJ-3.3-2]
     prompt: >-
-      (א) הוכיחו שלכל $k\ge0$ שלם: $\displaystyle\int_0^1(x\ln x)^k\,dx=\frac{(-1)^k\,k!}{(k+1)^{k+1}}$.
-
-      (ב) הוכיחו ש-$\displaystyle\int_0^1x^x\,dx=1-\frac{1}{2^2}+\frac{1}{3^3}-\frac{1}{4^4}+\cdots$, כלומר שהטור
-      $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^n}$ מתכנס וסכומו האינטגרל. (בלי טורי פונקציות: השתמשו בפולינום טיילור של $e^y$
-      עם שארית לגרנז'.)
-    answer: '(א) $x=e^{-t}$ וטענה 3.4.4 (א). (ב) $|x\ln x|\le\frac1e$, ולכן השארית מסדר $N$ קטנה מ-$\frac{e^{-(N+1)}}{(N+1)!}$ בכל $(0,1]$.'
+      הוכיחו שהגבול $\lim_{B\to\infty}\int_0^B\sin x\,\sin\left(x^2\right)dx$ קיים, כלומר ש-$\int_0^\infty\sin x\,\sin(x^2)\,dx$
+      מתכנס.
+    answer: >-
+      $\sin x\sin(x^2)=\frac12\left(\cos(x^2-x)-\cos(x^2+x)\right)$; בהצבות $t=x^2\pm x$ כל אחד מהאינטגרלים הופך
+      ל-$\int\frac{\cos t}{\sqrt{1+4t}}\,dt$, שמתכנס לפי דיריכלה.
     solution:
       - kind: idea
         text: >-
-          $x^x=e^{x\ln x}$. אם מחליפים את $e^y$ בפולינום טיילור שלו, כל איבר $\frac{(x\ln x)^k}{k!}$ הוא אינטגרל שגמא מחשבת. השארית
-          קטנה בכל הקטע בבת אחת, כי $y=x\ln x$ נשאר ב-$\left[-\frac1e,0\right]$.
+          המכפלה של שתי תנודות היא סכום של שתי תנודות, $\cos(x^2-x)$ ו-$\cos(x^2+x)$. בכל אחת הפאזה $x^2\pm x$ עולה
+          ממש ב-$[1,\infty)$, ולכן אפשר להציב אותה כמשתנה חדש (טענה 3.1.8), כמו בטענה 3.3.6. אחרי ההצבה זה
+          $\cos t$ כפול גורם שיורד לאפס: דיריכלה.
       - kind: computation
         text: >-
-          (א) $k=0$: האינטגרל $1$. יהי $k\ge1$. $(x\ln x)^k$ רציפה ב-$(0,1]$ וחסומה שם (ראו שלב הבא), ולכן לפי טענה 3.1.3 (ב) האינטגרל
-          הוא גבול של $\int_\varepsilon^1$. לפי משפט 2.1.5 עם $\varphi(t)=e^{-t}$ על $\left[0,\ln\frac1\varepsilon\right]$, כמו בדוגמה 3 של
-          השיעור: $(x\ln x)^k=(-t)^ke^{-kt}$, $\varphi'(t)=-e^{-t}$, ו-
-          $\int_\varepsilon^1(x\ln x)^k\,dx=(-1)^k\int_0^{\ln(1/\varepsilon)}t^ke^{-(k+1)t}\,dt$. כש-$\varepsilon\to0^+$, לפי טענה 3.4.4 (א) עם
-          $s=k+1$, $a=k+1$, אגף ימין שואף ל-$(-1)^k\frac{\Gamma(k+1)}{(k+1)^{k+1}}=\frac{(-1)^kk!}{(k+1)^{k+1}}$.
+          לפי טענה 4.2.5 (ה) באינפי 1 עם $\alpha=x^2-x$ ו-$\beta=x^2+x$:
+          $\cos\alpha-\cos\beta=-2\sin\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}=-2\sin(x^2)\sin(-x)=2\sin x\sin(x^2)$.
       - kind: step
         text: >-
-          חסם. לפי משפט 5.6.8 (ג) באינפי 1, $\ln y\le y-1$ לכל $y>0$. עם $y=\frac{1}{ex}$, $x\in(0,1]$: $-1-\ln x\le\frac1{ex}-1$,
-          כלומר $-x\ln x\le\frac1e$. ו-$x\ln x\le0$ ב-$(0,1]$. לכן $y=x\ln x\in\left[-\frac1e,0\right]$.
+          על $[0,1]$ האינטגרנד רציף (אינטגרל רימן), ולפי טענה 3.1.5 (ד) מספיק להוכיח ש-$\int_1^\infty\cos(x^2+x)\,dx$
+          ו-$\int_1^\infty\cos(x^2-x)\,dx$ מתכנסים (ואז גם חצי ההפרש שלהם, טענה 3.1.5 (א)).
       - kind: step
         text: >-
-          (ב) יהי $N\ge0$. לפי משפט 7.2.1 באינפי 1 (שארית לגרנז') ל-$e^y$ סביב $0$, לכל $y\in\left[-\frac1e,0\right)$ יש $c\in(y,0)$ עם
-          $e^y=\sum_{k=0}^N\frac{y^k}{k!}+\frac{e^c}{(N+1)!}y^{N+1}$, ו-$e^c\le1$. לכן לכל $x\in(0,1]$ (ב-$x=1$, $y=0$ והשארית $0$):
-
-          $$\left|x^x-\sum_{k=0}^N\frac{(x\ln x)^k}{k!}\right|\le\frac{|x\ln x|^{N+1}}{(N+1)!}\le\frac{e^{-(N+1)}}{(N+1)!} .$$
-      - kind: computation
-        text: >-
-          כל הפונקציות כאן רציפות וחסומות ב-$(0,1]$, ולכן אינטגרביליות (טענה 3.1.3 (ב)). לפי משפטים 1.4.1, 1.4.2, 1.4.6 ו-(א):
-
-          $$\left|\int_0^1x^x\,dx-\sum_{k=0}^N\frac{(-1)^k}{(k+1)^{k+1}}\right|\le\frac{e^{-(N+1)}}{(N+1)!} .$$
-
-          עם $n=k+1$: $\sum_{k=0}^N\frac{(-1)^k}{(k+1)^{k+1}}=\sum_{n=1}^{N+1}\frac{(-1)^{n+1}}{n^n}=S_{N+1}$.
+          $\cos(x^2+x)$: נציב $x=\psi(t)=\frac{-1+\sqrt{1+4t}}{2}$ ל-$t\in[2,\infty)$, ההפוכה של $t=x^2+x$ ב-$[1,\infty)$.
+          $\psi'(t)=\frac{1}{\sqrt{1+4t}}>0$ רציפה, $\psi(2)=1$ ו-$\psi(t)\to\infty$. לפי טענה 3.1.8, $\int_1^\infty\cos(x^2+x)\,dx$
+          מתכנס אם ורק אם $\int_2^\infty\frac{\cos t}{\sqrt{1+4t}}\,dt$ מתכנס.
       - kind: step
         text: >-
-          $\frac{e^{-(N+1)}}{(N+1)!}\to0$, ולכן $S_{N+1}\to\int_0^1x^x\,dx$ כש-$N\to\infty$: הסכומים החלקיים של הטור מתכנסים
-          לאינטגרל (הגדרה 3.2.1 באינפי 1).
+          $\cos(x^2-x)$: נציב $x=\psi(t)=\frac{1+\sqrt{1+4t}}{2}$ ל-$t\in[0,\infty)$, ההפוכה של $t=x^2-x$ ב-$[1,\infty)$.
+          $\psi'(t)=\frac{1}{\sqrt{1+4t}}>0$, $\psi(0)=1$, $\psi(t)\to\infty$, ולפי טענה 3.1.8 מתקבל $\int_0^\infty\frac{\cos t}{\sqrt{1+4t}}\,dt$.
+      - kind: theorem
+        text: >-
+          $\left|\int_c^R\cos t\,dt\right|\le2$ לכל $c\le R$, ו-$(1+4t)^{-1/2}$ גזירה עם נגזרת $-2(1+4t)^{-3/2}$ רציפה ושלילית,
+          יורדת ושואפת ל-$0$. לפי מבחן דיריכלה (משפט 3.3.3) שני האינטגרלים מתכנסים.
       - kind: check
         text: >-
-          $\int_0^1x^x\,dx\approx0.7834305$ (בדיקה מספרית). $S_4\approx0.7831308$, ההפרש $0.00030\le\frac{e^{-4}}{4!}\approx0.00076$;
-          $S_6\approx0.7834294$, ההפרש $1.2\cdot10^{-6}\le3.4\cdot10^{-6}$. ו-(א) ב-$k=2$: $\frac{2}{27}$, כמו חישוב ישיר.
+          בדיקה מספרית: $\int_0^{20}\sin x\sin(x^2)\,dx\approx0.5035$ ו-$\int_0^{40}\approx0.4974$, קרובים זה לזה, כמו שמצופה
+          מאינטגרל מתכנס; זו עדות, וההוכחה היא ההצבה ודיריכלה. (הפתרון שבמקור עובר דרך אינטגרציה בחלקים פעמיים; כאן
+          ההצבה של טענה 3.1.8 מקצרת את הדרך.)
       - kind: result
-        text: '$\int_0^1(x\ln x)^k\,dx=\frac{(-1)^kk!}{(k+1)^{k+1}}$, ו-$\int_0^1x^x\,dx=\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^n}$.'
+        text: 'האינטגרל $\int_0^\infty\sin x\sin(x^2)\,dx$ מתכנס, כלומר הגבול קיים.'
     source:
-      name: The 30th William Lowell Putnam Mathematical Competition (problem and solution in John Scholes' Kalva archive)
-      year: 1969
+      name: The 61st William Lowell Putnam Mathematical Competition (John Scholes archive)
+      year: 2000
       problem: A4
-      url: https://prase.cz/kalva/putnam/psoln/psol694.html
+      url: https://prase.cz/kalva/putnam/psoln/psol004.html
       verified: 2026-11-30
-      adapted: true
+      adapted: false

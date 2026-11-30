@@ -1,377 +1,520 @@
-# Lesson 3.4 — the Gamma function (enrichment).
+# Lesson 3.3 — absolute and conditional convergence of improper integrals; Dirichlet and Abel.
 # Objectives (src/course.ts):
-#   OBJ-3.4-1  prove that the integral defining Gamma converges for every s > 0
-#   OBJ-3.4-2  prove the recursion of Gamma and deduce Gamma(n+1) = n!
-#   OBJ-3.4-3  compute Gamma(1/2) from the Gauss integral; use Gamma to compute integrals
+#   OBJ-3.3-1  prove that an absolutely convergent improper integral converges
+#   OBJ-3.3-2  state and apply the Dirichlet and Abel tests for improper integrals
+#   OBJ-3.3-3  prove that the integral of sin x / x over the ray converges conditionally and not absolutely
 # Keys recomputed in screens/tools/recompute-improper.py.
 chapter: 3
 questions:
-  - id: Q-3.4-def
+  - id: Q-3.3-def
     type: mc
-    objectives: [OBJ-3.4-1]
+    objectives: [OBJ-3.3-1]
     qualitative: true
     level: basic
     prompt: >-
-      $\Gamma(s)=\int_0^\infty x^{s-1}e^{-x}\,dx$ עבור $s>0$. מהן הנקודות הבעייתיות של האינטגרל?
+      מה פירוש "$\int_a^\infty f(x)\,dx$ מתכנס בתנאי"?
     choices:
-      - text: '$\infty$ תמיד, ו-$0$ כש-$0<s<1$'
+      - text: '$\int_a^\infty f$ מתכנס ו-$\int_a^\infty|f|$ מתבדר'
         correct: true
         feedback: >-
-          נכון. כש-$s\ge1$ הפונקציה $x^{s-1}e^{-x}$ חסומה ליד $0$ (היא רציפה ב-$[0,1]$), וכש-$s<1$ היא מתפוצצת כמו
-          $\frac{1}{x^{1-s}}$.
-      - text: 'רק $\infty$'
+          נכון. ההתכנסות "מותנית" בביטולים בין השטחים החיוביים לשליליים; בלעדיהם, ב-$|f|$, השטח אינסופי. הדוגמה
+          היסודית: $\frac{\sin x}{x}$.
+      - text: '$\int_a^\infty|f|$ מתכנס ו-$\int_a^\infty f$ מתבדר'
         feedback: >-
-          כש-$s<1$ גם $0$ נקודה בעייתית: למשל ב-$s=\frac12$ הפונקציה $\frac{e^{-x}}{\sqrt x}$ לא חסומה ליד $0$.
-        misconception: MC-c3-gamma-zero-ignored
-      - text: 'רק $0$ כש-$s<1$; ב-$\infty$ אין בעיה, כי $x^{s-1}e^{-x}\to0$'
+          זה לא יכול לקרות: אינטגרל שמתכנס בהחלט מתכנס (המשפט של השיעור). הכיוון שנכשל הוא ההפוך: התכנסות לא גוררת
+          התכנסות בהחלט.
+        misconception: MC-c3-conv-implies-abs
+      - text: '$\int_a^\infty f$ מתכנס אף ש-$f(x)$ לא שואפת ל-$0$'
         feedback: >-
-          קטע אינסופי הוא תמיד נקודה בעייתית: האינטגרל מוגדר כגבול כש-$R\to\infty$, וצריך להוכיח שהגבול קיים. שאיפה
-          לאפס לבדה לא מבטיחה זאת.
-        misconception: MC-c3-integrand-to-zero-enough
+          זה לא קשור לבהחלט או בתנאי. פונקציית הקוצים של שיעור 3.1 לא שואפת ל-$0$, והיא אי-שלילית, ולכן האינטגרל שלה
+          מתכנס בהחלט.
+        misconception: MC-c3-integrand-to-zero-needed
 
-  - id: Q-3.4-gamma5
-    type: numeric
-    objectives: [OBJ-3.4-2]
-    level: basic
-    prompt: >-
-      חשבו את $\Gamma(5)=\int_0^\infty x^4e^{-x}\,dx$.
-    answer: 24
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $\Gamma(5)=4\,\Gamma(4)=4\cdot3\cdot2\cdot1\cdot\Gamma(1)=4!=24$.
-    wrongFeedback: >-
-      הפעילו $\Gamma(s+1)=s\,\Gamma(s)$ שוב ושוב עד $\Gamma(1)=1$.
-    commonWrong:
-      - value: 120
-        feedback: >-
-          $120=5!=\Gamma(6)$. הקשר הוא $\Gamma(n+1)=n!$, ולכן $\Gamma(5)=4!$.
-        misconception: MC-c3-gamma-shift
-
-  - id: Q-3.4-gamma-half
-    type: numeric
-    objectives: [OBJ-3.4-3]
-    level: basic
-    prompt: >-
-      חשבו את $\Gamma\left(\tfrac12\right)$, בעזרת $\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi$. תשובה מדויקת (למשל
-      בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
-    answer: 1.77245385091
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\sqrt\pi$. בהצבה $x=t^2$: $\Gamma\left(\tfrac12\right)=\int_0^\infty x^{-1/2}e^{-x}\,dx=2\int_0^\infty e^{-t^2}\,dt=\int_{-\infty}^{\infty}e^{-t^2}\,dt$.
-    wrongFeedback: >-
-      הציבו $x=t^2$, $dx=2t\,dt$, וזכרו שהאינטגרל של גאוס הנתון הוא על כל הישר.
-    commonWrong:
-      - value: 0.886226925453
-        feedback: >-
-          $\frac{\sqrt\pi}{2}=\int_0^\infty e^{-t^2}\,dt$. בהצבה $x=t^2$ מתקבל הגורם $2$ מ-$dx=2t\,dt$: $\Gamma\left(\tfrac12\right)=2\cdot\frac{\sqrt\pi}{2}$.
-        misconception: MC-c3-gauss-half
-
-  - id: Q-3.4-converge
+  - id: Q-3.3-converse
     type: twotier
-    objectives: [OBJ-3.4-1]
+    objectives: [OBJ-3.3-1, OBJ-3.3-3]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
-      נכון או לא נכון: $\int_0^\infty x^{s-1}e^{-x}\,dx$ מתכנס לכל $s>0$ ומתבדר לכל $s\le0$.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: >-
-          נכון. באינסוף האינטגרל מתכנס לכל $s$; מה שמכריע הוא הנקודה $0$.
-      - text: 'לא נכון: הוא מתכנס לכל $s$ ממשי'
-        feedback: >-
-          $e^{-x}$ עוזרת רק באינסוף. ליד $0$ היא כמעט $1$, והפונקציה מתנהגת כמו $x^{s-1}$.
-        misconception: MC-c3-gamma-zero-ignored
-      - text: 'לא נכון: הוא מתכנס רק כש-$s\ge1$, כי כש-$s<1$ הפונקציה לא חסומה ליד $0$'
-        feedback: >-
-          פונקציה לא חסומה יכולה לתחום שטח סופי. ב-$s=\frac12$, ב-$(0,1]$: $0<\frac{e^{-x}}{\sqrt x}\le\frac{1}{\sqrt x}$, ו-$\int_0^1\frac{dx}{\sqrt x}=2$
-          מתכנס; לפי מבחן ההשוואה גם $\int_0^1\frac{e^{-x}}{\sqrt x}\,dx$ מתכנס. השאלה היא באיזה קצב הפונקציה מתפוצצת, לא אם היא מתפוצצת.
-        misconception: MC-c3-unbounded-means-divergent
-    reasons:
-      - text: 'ליד $0$: $e^{-1}x^{s-1}\le x^{s-1}e^{-x}\le x^{s-1}$, ו-$\int_0^1x^{s-1}\,dx$ מתכנס בדיוק כש-$1-s<1$; באינסוף $x^{s-1}e^{-x}\le\frac1{x^2}$ מנקודה מסוימת'
-        correct: true
-        feedback: >-
-          בדיוק. שני החסמים ב-$(0,1]$ מעבירים גם התכנסות (כש-$s>0$) וגם התבדרות (כש-$s\le0$).
-      - text: '$e^{-x}$ דועכת מהר מכל חזקה, ולכן האינטגרל מתכנס בכל מקרה'
-        feedback: >-
-          זה נכון באינסוף בלבד. ב-$s=0$: $\frac{e^{-x}}{x}\ge\frac{e^{-1}}{x}$ ב-$(0,1]$, והאינטגרל מתבדר.
-        misconception: MC-c3-gamma-zero-ignored
-      - text: 'ליד $0$ הפונקציה כמו $x^{s-1}$, שמתכנסת כש-$1-s>1$'
-        feedback: >-
-          ליד $0$ האינטגרל של $\frac{1}{x^p}$ מתכנס כש-$p<1$, לא $p>1$.
-        misconception: MC-c3-p-test-reversed
-
-  - id: Q-3.4-s-zero
-    type: mc
-    objectives: [OBJ-3.4-1]
-    level: mid
-    prompt: >-
-      מה נכון לגבי $\int_0^\infty\frac{e^{-x}}{x}\,dx$ (המקרה $s=0$)?
-    choices:
-      - text: 'מתבדר: ב-$(0,1]$ מתקיים $\frac{e^{-x}}{x}\ge\frac{e^{-1}}{x}$, ו-$\int_0^1\frac{dx}{x}$ מתבדר'
-        correct: true
-        feedback: >-
-          נכון. החלק $\int_1^\infty\frac{e^{-x}}{x}\,dx$ דווקא מתכנס (כ-$0.2194$), אבל מספיק שחלק אחד מתבדר.
-      - text: 'מתכנס, כי $e^{-x}$ דועכת מהר'
-        feedback: >-
-          הדעיכה עוזרת באינסוף. הבעיה ב-$0$, שם $e^{-x}\approx1$.
-        misconception: MC-c3-gamma-zero-ignored
-      - text: 'מתבדר, כי באינסוף המנה עם $\frac1x$ היא $e^{-x}\to0$ ו-$\int_1^\infty\frac{dx}{x}$ מתבדר'
-        feedback: >-
-          המסקנה נכונה מסיבה אחרת. מנה ששואפת ל-$0$ עם פונקציה שהאינטגרל שלה מתבדר לא אומרת דבר; באינסוף
-          $\frac{e^{-x}}{x}\le e^{-x}$ והחלק הזה מתכנס.
-        misconception: MC-c3-limit-comparison-zero-case
-
-  - id: Q-3.4-factorial
-    type: twotier
-    objectives: [OBJ-3.4-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      נכון או לא נכון: $\Gamma(n)=n!$ לכל $n\in\mathbb{N}$.
+      נכון או לא נכון: אם $\int_1^\infty f$ מתכנס, אז $\int_1^\infty|f|$ מתכנס.
     choices:
       - text: לא נכון
         correct: true
         feedback: >-
-          נכון. $\Gamma(2)=\int_0^\infty xe^{-x}\,dx=1$, ואילו $2!=2$.
+          נכון. רק הכיוון ההפוך הוא משפט: מתכנס בהחלט גורר מתכנס (משפט 3.3.2). אינטגרל שמתכנס בלי להתכנס בהחלט הוא
+          בדיוק אינטגרל שמתכנס בתנאי.
       - text: נכון
         feedback: >-
-          הקשר מוזז באחד: $\Gamma(n)=(n-1)!$. ב-$n=1$ במקרה $\Gamma(1)=1=1!$, אבל כבר $\Gamma(2)=1\ne2$.
-        misconception: MC-c3-gamma-shift
+          זה ההפך של משפט 3.3.2, וההפך אינו נכון. דוגמה נגדית: $\int_1^\infty\frac{\sin x}{x}\,dx$ מתכנס (דיריכלה), ו-$\int_1^\infty\frac{|\sin x|}{x}\,dx$
+          מתבדר (משפט 3.3.5 (ג)): בלי הביטולים בין הגבעות נשאר טור הרמוני.
+        misconception: MC-c3-conv-implies-abs
     reasons:
-      - text: '$\Gamma(s+1)=s\,\Gamma(s)$ ו-$\Gamma(1)=1$ נותנים באינדוקציה $\Gamma(n+1)=n!$, כלומר $\Gamma(n)=(n-1)!$'
+      - text: '$f(x)=\frac{\sin x}{x}$: האינטגרל מתכנס, ושל $|f|$ מתבדר כי בכל קטע $[k\pi,(k+1)\pi]$ הוא לפחות $\frac{2}{(k+1)\pi}$'
         correct: true
         feedback: >-
-          בדיוק. הנסיגה כופלת ב-$s$, לא ב-$s+1$.
-      - text: '$\Gamma(s+1)=(s+1)\Gamma(s)$ ו-$\Gamma(1)=1$, ובאינדוקציה $\Gamma(n)=n!$'
+          בדיוק. סכום החסמים הוא טור הרמוני (כפול $\frac2\pi$), ולכן השטח של $|f|$ אינסופי.
+      - text: '$|f|\ge f$, ולכן $\int|f|\ge\int f$, וזה מספר סופי'
         feedback: >-
-          בחלקים: $\int x^se^{-x}=\left[-x^se^{-x}\right]+s\int x^{s-1}e^{-x}$; הגורם הוא $s$, המעריך שנגזר.
-        misconception: MC-c3-gamma-shift
+          חסם מלרע סופי לא אומר דבר על התכנסות. צריך חסם מלעיל, והוא בכיוון ההפוך: $|f|$ גדולה מ-$f$.
+        misconception: MC-c3-comparison-wrong-direction
+      - text: 'אם $\int f$ מתכנס אז $f\to0$, ולכן גם $|f|\to0$ ו-$\int|f|$ מתכנס'
+        feedback: >-
+          שני הצעדים שגויים: התכנסות לא מחייבת $f\to0$, ו-$|f|\to0$ לא מספיק להתכנסות ($\frac1x$).
+        misconception: MC-c3-integrand-to-zero-enough
 
-  - id: Q-3.4-recursion-proof
+  - id: Q-3.3-dirichlet-statement
+    type: mc
+    objectives: [OBJ-3.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f$ רציפה ב-$[a,\infty)$ ו-$g$ גזירה ברציפות שם. מהן ההנחות של מבחן דיריכלה, שמבטיחות ש-$\int_a^\infty f(x)g(x)\,dx$
+      מתכנס?
+    choices:
+      - text: 'האינטגרלים $F(R)=\int_a^R f$ חסומים, ו-$g$ מונוטונית ושואפת ל-$0$'
+        correct: true
+        feedback: >-
+          נכון. למשל $f=\sin x$ ($|F(R)|\le2$) ו-$g=\frac1x$. זו המקבילה של מבחן דיריכלה לטורים מאינפי 1, עם
+          $\int_a^R f$ במקום הסכומים החלקיים.
+      - text: '$f$ חסומה, ו-$g$ מונוטונית ושואפת ל-$0$'
+        feedback: >-
+          $f\equiv1$ חסומה, $g=\frac1x$ יורדת ל-$0$, ו-$\int_1^\infty\frac{dx}{x}$ מתבדר. החסימות הנדרשת היא של
+          האינטגרלים $F(R)$.
+        misconception: MC-c3-dirichlet-bounded-f-enough
+      - text: 'האינטגרלים $F(R)$ חסומים, ו-$g(x)\to0$'
+        feedback: >-
+          בלי מונוטוניות המבחן נכשל: עם $g=\frac{1}{\sqrt x}+\frac{\sin x}{x}$ (חיובית, שואפת ל-$0$) האינטגרל
+          $\int_1^\infty\sin x\,g(x)\,dx$ מתבדר. הסיבה: $\sin x\,g(x)=\frac{\sin x}{\sqrt x}+\frac{\sin^2x}{x}$; האינטגרל של
+          המחובר הראשון מתכנס (דיריכלה), ושל השני מתבדר, כי $\frac{\sin^2x}{x}=\frac{1}{2x}-\frac{\cos2x}{2x}$. $g$ "מתאימה
+          את עצמה" לסימן של $\sin x$. זו הדוגמה שאחרי משפט 3.3.3, שם עם $x^{-3/4}$ במקום $\frac1{\sqrt x}$.
+        misconception: MC-c3-dirichlet-no-monotone
+      - text: '$\int_a^\infty f$ מתכנס, ו-$g$ מונוטונית וחסומה'
+        feedback: >-
+          זה מבחן **אבל**, משפט נכון אחר. בדיריכלה ההנחה על $f$ חלשה יותר (חסימות במקום התכנסות), ולכן ההנחה על $g$
+          חזקה יותר (שואפת ל-$0$ במקום חסומה).
+        misconception: MC-c3-abel-dirichlet-swap
+
+  - id: Q-3.3-sinx-zero
+    type: twotier
+    objectives: [OBJ-3.3-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: ב-$\int_0^\infty\frac{\sin x}{x}\,dx$ יש שתי נקודות בעייתיות, $0$ ו-$\infty$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הנקודה הבעייתית היחידה היא $\infty$.
+      - text: נכון
+        feedback: >-
+          המכנה מתאפס ב-$0$, אבל המנה חסומה שם: $\frac{\sin x}{x}\to1$.
+        misconception: MC-c3-sinx-over-x-at-zero
+    reasons:
+      - text: '$\frac{\sin x}{x}\to1$ כש-$x\to0$, ולכן הפונקציה חסומה ב-$(0,1]$ ומשלימים אותה ברציפות בערך $1$ ב-$0$'
+        correct: true
+        feedback: >-
+          בדיוק. $\int_0^1\frac{\sin x}{x}\,dx$ הוא אינטגרל רימן של פונקציה רציפה בקטע סגור (שיעור 1.3).
+      - text: 'המכנה מתאפס ב-$0$, וכל נקודה שבה הנוסחה לא מוגדרת היא נקודה בעייתית'
+        feedback: >-
+          נקודה בעייתית היא נקודה שבה הפונקציה לא חסומה (או קצה אינסופי). כאן היא חסומה ליד $0$.
+        misconception: MC-c3-sinx-over-x-at-zero
+      - text: 'ליד $0$ הפונקציה מתנהגת כמו $\frac1x$, שמתבדרת'
+        feedback: >-
+          $\sin x\approx x$ ליד $0$, ולכן $\frac{\sin x}{x}\approx1$, לא $\frac1x$. ההתנהגות כמו $\frac1x$ היא של
+          $\frac{|\sin x|}{x}$ בממוצע **באינסוף**.
+        misconception: MC-c3-sinx-over-x-at-zero
+
+  - id: Q-3.3-abs-proof
     type: rank
-    objectives: [OBJ-3.4-2]
+    objectives: [OBJ-3.3-1]
     level: mid
     prompt: >-
-      הוכחה: לכל $s>0$, $\Gamma(s+1)=s\,\Gamma(s)$, ולכן $\Gamma(n+1)=n!$ לכל $n\in\mathbb{N}$.
+      הוכחה: $f$ אינטגרבילית בכל קטע $[a,R]$ ו-$\int_a^\infty|f|$ מתכנס. אז $\int_a^\infty f$ מתכנס.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: eps
+        label: 'יהי $\varepsilon>0$.'
+      - id: cauchyabs
+        label: 'לפי קריטריון קושי (שיעור 3.1) עבור $\int_a^\infty|f|$, יש $M$ כך ש-$\int_{R_1}^{R_2}|f|<\varepsilon$ לכל $R_2>R_1>M$.'
+      - id: ineq
+        label: 'לכל $R_2>R_1>M$: $\left|\int_{R_1}^{R_2}f\right|\le\int_{R_1}^{R_2}|f|<\varepsilon$ (שיעור 1.4).'
+      - id: done
+        label: 'זה תנאי קושי עבור $\int_a^\infty f$, ולפי הכיוון השני של הקריטריון $\int_a^\infty f$ מתכנס.'
+    order: [eps, cauchyabs, ineq, done]
+    correctFeedback: >-
+      נכון. הוכחה אחרת: $0\le f+|f|\le2|f|$, ולכן $\int(f+|f|)$ מתכנס לפי מבחן ההשוואה, ו-$f=(f+|f|)-|f|$.
+    wrongFeedback: >-
+      התחילו מ-$\varepsilon$, קחו את ה-$M$ של $|f|$, העבירו אותו ל-$f$ באי-שוויון של הערך המוחלט, וסיימו בקריטריון
+      קושי.
+
+  - id: Q-3.3-cos-x2
+    type: twotier
+    objectives: [OBJ-3.3-1]
+    level: basic
+    prompt: >-
+      נכון או לא נכון: $\int_1^\infty\frac{\cos x}{x^2}\,dx$ מתכנס בהחלט.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. הערך המוחלט חסום על ידי פונקציה עם אינטגרל מתכנס.
+      - text: 'לא נכון: הוא מתכנס רק בתנאי'
+        feedback: >-
+          דעיכה כמו $\frac1{x^2}$ חזקה מספיק כדי שגם $|f|$ תתכנס: $\left|\frac{\cos x}{x^2}\right|\le\frac1{x^2}$.
+        misconception: MC-c3-dirichlet-gives-absolute
+    reasons:
+      - text: '$\left|\frac{\cos x}{x^2}\right|\le\frac{1}{x^2}$ ו-$\int_1^\infty\frac{dx}{x^2}$ מתכנס, ולכן $\int|f|$ מתכנס לפי מבחן ההשוואה'
+        correct: true
+        feedback: >-
+          בדיוק. מבחן ההשוואה מופעל על $|f|\ge0$, וזה מה שבהחלט אומר.
+      - text: 'מבחן דיריכלה עם $f=\cos x$ ו-$g=\frac{1}{x^2}$'
+        feedback: >-
+          דיריכלה מוכיח רק שהאינטגרל מתכנס, לא שהוא מתכנס בהחלט. לשם כך בודקים את $\int|f|$.
+        misconception: MC-c3-dirichlet-gives-absolute
+      - text: '$\frac{\cos x}{x^2}\to0$'
+        feedback: >-
+          שאיפה לאפס לא מספיקה, לא להתכנסות ולא להתכנסות בהחלט.
+        misconception: MC-c3-integrand-to-zero-enough
+
+  - id: Q-3.3-classify
+    type: mc
+    objectives: [OBJ-3.3-2, OBJ-3.3-1]
+    level: mid
+    prompt: >-
+      סווגו את $\int_1^\infty\frac{\cos x}{\sqrt x}\,dx$: מתכנס בהחלט, מתכנס בתנאי, או מתבדר?
+    choices:
+      - text: מתכנס בתנאי
+        correct: true
+        feedback: >-
+          נכון. מתכנס לפי דיריכלה: $\left|\int_1^R\cos x\,dx\right|\le2$, ו-$\frac{1}{\sqrt x}$ יורדת ל-$0$. לא בהחלט:
+          $\frac{|\cos x|}{\sqrt x}\ge\frac{\cos^2x}{\sqrt x}=\frac{1}{2\sqrt x}+\frac{\cos2x}{2\sqrt x}$; האינטגרל של
+          המחובר השני מתכנס (דיריכלה) ושל הראשון מתבדר, ולכן הסכום מתבדר.
+      - text: מתכנס בהחלט
+        feedback: >-
+          דיריכלה נותן רק התכנסות. ובהחלט זה לא קורה: $|\cos x|\ge\cos^2x$, וממוצע $\cos^2x$ הוא $\frac12$, כך
+          ש-$\frac{|\cos x|}{\sqrt x}$ "כמו" $\frac{1}{2\sqrt x}$, עם $p=\frac12\le1$.
+        misconception: MC-c3-dirichlet-gives-absolute
+      - text: 'מתבדר: הפונקציה מתנהגת כמו $\frac{1}{\sqrt x}$, ו-$\frac12\le1$'
+        feedback: >-
+          השוואה לפי סדר גודל היא לפונקציות אי-שליליות. כאן הסימן מתחלף, והביטולים נותנים התכנסות.
+        misconception: MC-c3-comparison-needs-nonneg
+
+  - id: Q-3.3-abel
+    type: mc
+    objectives: [OBJ-3.3-2]
+    level: mid
+    prompt: >-
+      איך מוכיחים ש-$\int_1^\infty\frac{\sin x}{x}\arctan x\,dx$ מתכנס?
+    choices:
+      - text: 'מבחן אבל: $\int_1^\infty\frac{\sin x}{x}$ מתכנס, ו-$\arctan x$ עולה וחסומה'
+        correct: true
+        feedback: >-
+          נכון. $\arctan x$ לא שואפת ל-$0$ (היא שואפת ל-$\frac\pi2$), ולכן דיריכלה לא חל ישירות; אבל דורש רק מונוטונית
+          וחסומה, בתמורה להתכנסות של $\int f$.
+      - text: 'מבחן דיריכלה עם $f=\frac{\sin x}{x}$ ו-$g=\arctan x$'
+        feedback: >-
+          דיריכלה דורש ש-$g\to0$, ו-$\arctan x\to\frac\pi2$. (עם $f=\sin x$ ו-$g=\arctan x$ המסקנה אפילו שגויה:
+          $\sin x\arctan x=\sin x\left(\arctan x-\frac\pi2\right)+\frac\pi2\sin x$. האינטגרל של המחובר הראשון מתכנס לפי
+          דיריכלה, כי $\arctan x-\frac\pi2$ עולה ל-$0$, ושל השני אינו מתכנס, ולכן לפי טענה 3.1.5 (ב)
+          $\int_1^\infty\sin x\arctan x\,dx$ מתבדר.)
+        misconception: MC-c3-abel-dirichlet-swap
+      - text: 'בהחלט: $\left|\frac{\sin x}{x}\arctan x\right|\le\frac{\pi}{2x}$'
+        feedback: >-
+          אי-השוויון נכון, אבל $\int_1^\infty\frac{dx}{x}$ מתבדר, וחסם מלעיל מתבדר לא אומר דבר.
+        misconception: MC-c3-comparison-wrong-direction
+
+  - id: Q-3.3-sinx-lower
+    type: numeric
+    objectives: [OBJ-3.3-3]
+    level: mid
+    prompt: >-
+      בהוכחה ש-$\int_\pi^\infty\frac{|\sin x|}{x}\,dx$ מתבדר חוסמים בכל קטע $[k\pi,(k+1)\pi]$ את $\frac1x$ מלרע
+      ב-$\frac{1}{(k+1)\pi}$, ומשתמשים ב-$\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx=2$. מהו החסם התחתון שמתקבל כך
+      ל-$\int_\pi^{4\pi}\frac{|\sin x|}{x}\,dx$? תשובה מדויקת (אפשר לכתוב ביטוי עם pi).
+    answer: 0.689671420065
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac2\pi\left(\frac12+\frac13+\frac14\right)=\frac{13}{6\pi}\approx0.6897$. (הערך האמיתי כ-$0.8730$.) באופן
+      כללי $\int_\pi^{N\pi}\frac{|\sin x|}{x}\,dx\ge\frac2\pi\sum_{k=2}^{N}\frac1k$, ואגף ימין שואף לאינסוף.
+    wrongFeedback: >-
+      יש שלושה קטעים, $k=1,2,3$. בכל אחד האינטגרל לפחות $\frac{2}{(k+1)\pi}$. סכמו.
+    commonWrong:
+      - value: 1.16713624934
+        feedback: >-
+          $\frac{2}{\pi}\left(1+\frac12+\frac13\right)=\frac{11}{3\pi}$ משתמש ב-$\frac{1}{k\pi}$, שגדול מ-$\frac1x$ בקטע:
+          זה חסם **עליון**, ולהתבדרות הוא לא עוזר.
+        misconception: MC-c3-comparison-wrong-direction
+
+  - id: Q-3.3-sinx-facts
+    type: multi
+    objectives: [OBJ-3.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מה נכון לגבי $\int_0^\infty\frac{\sin x}{x}\,dx$? סמנו את כולם.
+    choices:
+      - text: 'הנקודה הבעייתית היחידה היא $\infty$'
+        correct: true
+        feedback: 'נכון: $\frac{\sin x}{x}\to1$ ליד $0$.'
+      - text: האינטגרל מתכנס
+        correct: true
+        feedback: 'נכון: דיריכלה ב-$[1,\infty)$ עם $\sin x$ ו-$\frac1x$; ב-$[0,1]$ זה אינטגרל רימן רגיל.'
+      - text: '$\int_0^\infty\frac{|\sin x|}{x}\,dx$ מתבדר'
+        correct: true
+        feedback: 'נכון: בכל קטע $[k\pi,(k+1)\pi]$ לפחות $\frac{2}{(k+1)\pi}$, טור הרמוני.'
+      - text: האינטגרל מתכנס בהחלט
+        feedback: >-
+          $\int|f|$ מתבדר, ולכן ההתכנסות בתנאי בלבד.
+        misconception: MC-c3-conv-implies-abs
+      - text: 'האינטגרל מתבדר, כי באינסוף הפונקציה מתנהגת כמו $\frac1x$'
+        feedback: >-
+          השוואה לפי סדר גודל היא לפונקציות אי-שליליות. כאן הסימן מתחלף בכל קטע באורך $\pi$, והשטחים מתבטלים חלקית.
+        misconception: MC-c3-comparison-needs-nonneg
+      - text: 'יש נקודה בעייתית גם ב-$0$'
+        feedback: >-
+          הפונקציה חסומה ליד $0$ ומשלימים אותה ברציפות. נקודה בעייתית היא נקודה של אי-חסימות.
+        misconception: MC-c3-sinx-over-x-at-zero
+
+  - id: Q-3.3-no-monotone
+    type: twotier
+    objectives: [OBJ-3.3-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $g$ רציפה וחיובית ב-$[1,\infty)$ ו-$g(x)\to0$, אז $\int_1^\infty\sin x\cdot g(x)\,dx$ מתכנס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. ההנחה שחסרה היא המונוטוניות של $g$, וזו לא הנחה טכנית.
+      - text: 'נכון, לפי מבחן דיריכלה'
+        feedback: >-
+          דיריכלה דורש ש-$g$ **מונוטונית** ושואפת ל-$0$. בלי מונוטוניות $g$ יכולה "להתאים" את עצמה לסימן של $\sin x$.
+        misconception: MC-c3-dirichlet-no-monotone
+    reasons:
+      - text: >-
+          $g(x)=\frac{1}{\sqrt x}+\frac{\sin x}{x}$ חיובית ושואפת ל-$0$, ו-$\sin x\,g(x)=\frac{\sin x}{\sqrt x}+\frac{\sin^2x}{x}$:
+          האינטגרל של המחובר הראשון מתכנס ושל השני מתבדר
+        correct: true
+        feedback: >-
+          בדיוק. $g>0$ כי $\frac1{\sqrt x}\ge\frac1x\ge\frac{|\sin x|}{x}$ ל-$x\ge1$, ושני השוויונות אינם מתקיימים יחד:
+          הראשון רק ב-$x=1$, והשני רק כש-$|\sin x|=1$. $\frac{\sin^2x}{x}=\frac{1}{2x}-\frac{\cos2x}{2x}$,
+          והאינטגרל של $\frac{\cos 2x}{2x}$ מתכנס (דיריכלה), ושל $\frac1{2x}$ לא. אילו $\int\sin x\,g$ היה מתכנס,
+          גם $\int\frac{\sin^2x}{x}=\int\sin x\,g-\int\frac{\sin x}{\sqrt x}$ היה מתכנס. (במספרים: האינטגרל עד $R$ גדל
+          כמו $\frac12\ln R$.)
+      - text: '$\left|\int_1^R\sin x\,dx\right|\le2$ ו-$g\to0$, וזה מה שדיריכלה צריך'
+        feedback: >-
+          חסרה המונוטוניות של $g$. בהוכחה היא נותנת $\int_{R_1}^{R_2}|g'|=g(R_1)-g(R_2)$.
+        misconception: MC-c3-dirichlet-no-monotone
+      - text: '$|\sin x\,g(x)|\le g(x)\to0$'
+        feedback: >-
+          שאיפה לאפס של הפונקציה לא מספיקה להתכנסות של האינטגרל ($\frac1x$).
+        misconception: MC-c3-integrand-to-zero-enough
+
+  - id: Q-3.3-sin-x2
+    type: mc
+    objectives: [OBJ-3.3-2]
+    level: exam
+    prompt: >-
+      סווגו את $\int_1^\infty\sin\left(x^2\right)dx$.
+    choices:
+      - text: 'מתכנס בתנאי'
+        correct: true
+        feedback: >-
+          נכון, וזו טענה 3.3.6 עם $q=2$. בהצבה $t=x^2$ (טענה 3.1.8): $\int_1^\infty\sin\left(x^2\right)dx=\int_1^\infty\frac{\sin t}{2\sqrt t}\,dt$,
+          שמתכנס לפי דיריכלה (כ-$0.3164$). לא בהחלט: $\frac{|\sin t|}{2\sqrt t}\ge\frac{\sin^2t}{2\sqrt t}=\frac{1-\cos2t}{4\sqrt t}$,
+          והאינטגרל של אגף ימין מתבדר.
+      - text: 'מתבדר, כי $\sin\left(x^2\right)$ לא שואפת ל-$0$'
+        feedback: >-
+          לאינטגרלים אין תנאי "האיבר שואף לאפס". כאן הפונקציה מתנודדת מהר יותר ויותר, והשטחים מתבטלים: זו טענה 3.3.6
+          עם $q=2$.
+        misconception: MC-c3-integrand-to-zero-needed
+      - text: מתכנס בהחלט
+        feedback: >-
+          אחרי ההצבה $|\sin(x^2)|$ הופך ל-$\frac{|\sin t|}{2\sqrt t}$, ש"בממוצע" כמו $\frac{1}{\pi\sqrt t}$, עם $p=\frac12$:
+          מתבדר.
+        misconception: MC-c3-conv-implies-abs
+      - text: 'מתבדר: $\left|\sin\left(x^2\right)\right|\le1$, ו-$\int_1^\infty1\,dx$ מתבדר'
+        feedback: >-
+          חסם מלעיל מתבדר לא אומר דבר: כדי להוכיח התבדרות במבחן השוואה צריך חסם **מלרע** בפונקציה אי-שלילית שהאינטגרל
+          שלה מתבדר.
+        misconception: MC-c3-comparison-wrong-direction
+
+  - id: Q-3.3-dirichlet-proof
+    type: rank
+    objectives: [OBJ-3.3-2]
+    level: exam
+    prompt: >-
+      הוכחת מבחן דיריכלה: $f$ רציפה ב-$[a,\infty)$ עם $|F(R)|\le M$ לכל $R$, כאשר $F(R)=\int_a^R f$; $g$ גזירה
+      ברציפות, יורדת ושואפת ל-$0$ (ולכן $g\ge0$ ו-$g'\le0$). אז $\int_a^\infty fg$ מתכנס.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
       - id: parts
-        label: 'לכל $0<\varepsilon<R$, בחלקים (שיעור 2.2): $\int_\varepsilon^Rx^se^{-x}\,dx=\left[-x^se^{-x}\right]_\varepsilon^R+s\int_\varepsilon^Rx^{s-1}e^{-x}\,dx$.'
+        label: 'לכל $a\le R_1<R_2$, אינטגרציה בחלקים (שיעור 2.2): $\int_{R_1}^{R_2}fg=F(R_2)g(R_2)-F(R_1)g(R_1)-\int_{R_1}^{R_2}Fg''$.'
       - id: boundary
-        label: 'האיבר שבקצוות בשורה הקודמת, $\varepsilon^se^{-\varepsilon}-R^se^{-R}$, שואף ל-$0$: $\varepsilon^se^{-\varepsilon}\to0$ כש-$\varepsilon\to0^+$ (כי $s>0$), ו-$R^se^{-R}\to0$ כש-$R\to\infty$.'
-      - id: limit
-        label: 'שני האינטגרלים מתכנסים (גמא מתכנסת לכל $s>0$), ובגבול: $\Gamma(s+1)=s\,\Gamma(s)$.'
-      - id: induction
-        label: 'באינדוקציה: בסיס $\Gamma(1)=\int_0^\infty e^{-x}\,dx=1=0!$; צעד $\Gamma(n+1)=n\,\Gamma(n)=n\cdot(n-1)!=n!$.'
-    order: [parts, boundary, limit, induction]
+        label: 'האיבר הראשון באגף ימין, בקצוות: מ-$|F|\le M$ ו-$g\ge0$, $|F(R_2)g(R_2)-F(R_1)g(R_1)|\le M\left(g(R_1)+g(R_2)\right)$.'
+      - id: integral
+        label: 'האיבר השני באגף ימין, האינטגרל: מ-$g''\le0$, $\left|\int_{R_1}^{R_2}Fg''\right|\le M\int_{R_1}^{R_2}(-g'')=M\left(g(R_1)-g(R_2)\right)$.'
+      - id: sum
+        label: 'יחד: $\left|\int_{R_1}^{R_2}fg\right|\le2Mg(R_1)$.'
+      - id: cauchy
+        label: 'יהי $\varepsilon>0$; כי $g\to0$ יש $K$ עם $2Mg(R_1)<\varepsilon$ לכל $R_1>K$, וזה תנאי קושי (שיעור 3.1). לכן $\int_a^\infty fg$ מתכנס.'
+    order: [parts, boundary, integral, sum, cauchy]
     correctFeedback: >-
-      נכון. בחלקים עובדים על קטע סגור $[\varepsilon,R]$, שם הכול אינטגרל רימן, ורק אז עוברים לגבול: כך עושים כל חישוב
-      של אינטגרל מוכלל.
+      נכון. שימו לב איפה כל הנחה נכנסה: חסימות $F$ בשני החסמים, $g\ge0$ בחסם של האיברים בקצוות, $g'\le0$
+      (המונוטוניות) בחישוב $\int|g'|=g(R_1)-g(R_2)$, ו-$g\to0$ רק בשלב האחרון.
     wrongFeedback: >-
-      אינטגרציה בחלקים בקטע סגור, אחר כך גבולות האיברים בקצוות, אחר כך הגבול של האינטגרלים, ורק אז האינדוקציה: הצעד
-      שלה משתמש בנוסחת הנסיגה, ולכן היא באה אחרי שהנסיגה הוכחה.
+      התחילו באינטגרציה בחלקים בקטע $[R_1,R_2]$, חסמו את שני האיברים שבאגף ימין שלה לפי הסדר שבו הם מופיעים בנוסחה
+      (קודם האיבר בקצוות, אחר כך האינטגרל), חברו, ורק אז הפעילו את קריטריון קושי.
 
-  - id: Q-3.4-x3e2x
-    type: numeric
-    objectives: [OBJ-3.4-3, OBJ-3.4-2]
-    level: mid
-    prompt: >-
-      חשבו את $\int_0^\infty x^3e^{-2x}\,dx$ בעזרת פונקציית גמא. תשובה מדויקת (אפשר שבר).
-    answer: 0.375
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\frac38$. בהצבה $t=2x$: $x^3=\frac{t^3}{8}$ ו-$dx=\frac{dt}{2}$, ולכן האינטגרל הוא
-      $\frac{1}{16}\int_0^\infty t^3e^{-t}\,dt=\frac{\Gamma(4)}{2^4}=\frac{6}{16}$.
-    wrongFeedback: >-
-      הציבו $t=2x$ והחליפו גם את $x^3$ וגם את $dx$. אחר כך השתמשו ב-$\Gamma(4)=3!$.
-    commonWrong:
-      - value: 0.75
-        feedback: >-
-          $\frac{\Gamma(4)}{2^3}$: שכחתם את $\frac12$ שבא מ-$dx=\frac{dt}{2}$. באופן כללי $\int_0^\infty x^{s-1}e^{-ax}\,dx=\frac{\Gamma(s)}{a^s}$.
-        misconception: MC-c3-gamma-scaling
-      - value: 1.5
-        feedback: >-
-          $\frac{4!}{2^4}$: השתמשתם ב-$\Gamma(4)=4!$. הנכון $\Gamma(4)=3!=6$.
-        misconception: MC-c3-gamma-shift
-
-  - id: Q-3.4-gamma-52
-    type: numeric
-    objectives: [OBJ-3.4-2, OBJ-3.4-3]
-    level: mid
-    prompt: >-
-      חשבו את $\Gamma\left(\tfrac52\right)$. תשובה מדויקת (אפשר ביטוי עם sqrt(pi)).
-    answer: 1.32934038818
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\frac{3\sqrt\pi}{4}$. $\Gamma\left(\tfrac52\right)=\tfrac32\,\Gamma\left(\tfrac32\right)=\tfrac32\cdot\tfrac12\,\Gamma\left(\tfrac12\right)=\tfrac34\sqrt\pi$.
-    wrongFeedback: >-
-      הפעילו פעמיים $\Gamma(s+1)=s\,\Gamma(s)$, עם $s=\frac32$ ואחר כך $s=\frac12$, וסיימו ב-$\Gamma\left(\tfrac12\right)=\sqrt\pi$.
-    commonWrong:
-      - value: 3.32335097045
-        feedback: >-
-          $\frac52\cdot\frac32\cdot\frac12\sqrt\pi$: כפלתם גם ב-$\frac52$. הגורם בנסיגה הוא $s$ כש-$\Gamma(s+1)=s\Gamma(s)$,
-          כלומר $\frac32$ ו-$\frac12$ בלבד.
-        misconception: MC-c3-gamma-shift
-
-  - id: Q-3.4-a-expr
-    type: expr
-    objectives: [OBJ-3.4-3]
-    level: mid
-    prompt: >-
-      לכל $a>0$ חשבו את $\int_0^\infty x^2e^{-ax}\,dx$ כביטוי במשתנה a.
-    answer: '2/a^3'
-    answerTex: '$\int_0^\infty x^2e^{-ax}\,dx=\frac{\Gamma(3)}{a^3}=\frac{2}{a^3}$'
-    variables: [a]
-    domain: [0.5, 3]
-    correctFeedback: >-
-      נכון. $t=ax$: $\int_0^\infty\frac{t^2}{a^2}e^{-t}\frac{dt}{a}=\frac{\Gamma(3)}{a^3}=\frac{2}{a^3}$.
-    wrongFeedback: >-
-      הציבו $t=ax$; כל הגורמים של $a$ יחד נותנים $a^{-3}$, ו-$\Gamma(3)=2!$.
-    commonWrong:
-      - expr: '2/a^2'
-        feedback: >-
-          שכחתם את $\frac1a$ שבא מ-$dx=\frac{dt}{a}$.
-        misconception: MC-c3-gamma-scaling
-      - expr: '1/a^3'
-        feedback: >-
-          $\Gamma(3)=2!=2$, לא $1$: האינטגרל של $t^2e^{-t}$ הוא $\Gamma(3)$, כי המעריך הוא $s-1=2$.
-        misconception: MC-c3-gamma-shift
-      - expr: '6/a^3'
-        feedback: >-
-          $6=3!=\Gamma(4)$. ל-$x^2$ מתאים $\Gamma(3)=2$.
-        misconception: MC-c3-gamma-shift
-
-  - id: Q-3.4-half-why
-    type: twotier
-    objectives: [OBJ-3.4-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      נכון או לא נכון: $\Gamma\left(\tfrac12\right)=\int_{-\infty}^{\infty}e^{-t^2}\,dt$.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: >-
-          נכון, ושניהם $\sqrt\pi$.
-      - text: 'לא נכון: $\Gamma\left(\tfrac12\right)=\int_0^\infty e^{-t^2}\,dt$'
-        feedback: >-
-          ההצבה $x=t^2$ מביאה גורם $2$: $dx=2t\,dt$ ו-$x^{-1/2}=\frac1t$.
-        misconception: MC-c3-gauss-half
-    reasons:
-      - text: 'בהצבה $x=t^2$: $\Gamma\left(\tfrac12\right)=2\int_0^\infty e^{-t^2}\,dt$, ו-$e^{-t^2}$ זוגית'
-        correct: true
-        feedback: >-
-          בדיוק. ההצבה נעשית בקטע $[\varepsilon,R]$ ואחר כך עוברים לגבול, כמו בכל אינטגרל מוכלל.
-      - text: 'בהצבה $x=t^2$ מקבלים $\int_0^\infty e^{-t^2}\,dt$, ועוד חצי ישר מגיע מהערכים השליליים של $t$'
-        feedback: >-
-          ההצבה $x=t^2$ עם $t>0$ מכסה את כל $(0,\infty)$ פעם אחת. הגורם $2$ בא מ-$dx=2t\,dt$, לא מהערכים השליליים.
-        misconception: MC-c3-gamma-scaling
-
-  - id: Q-3.4-x2-ex2
-    type: numeric
-    objectives: [OBJ-3.4-3]
-    level: mid
-    prompt: >-
-      חשבו את $\int_0^\infty x^2e^{-x^2}\,dx$ בעזרת פונקציית גמא. תשובה מדויקת (אפשר ביטוי עם sqrt(pi)).
-    answer: 0.443113462726
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\frac{\sqrt\pi}{4}$. $u=x^2$, $dx=\frac{du}{2\sqrt u}$: $\int_0^\infty u\,e^{-u}\frac{du}{2\sqrt u}=\frac12\int_0^\infty u^{1/2}e^{-u}\,du=\frac12\Gamma\left(\tfrac32\right)=\frac12\cdot\frac{\sqrt\pi}{2}$.
-    wrongFeedback: >-
-      הציבו $u=x^2$, כתבו גם את $dx$ במונחי $u$, וזהו את המעריך של $u$ כ-$s-1$.
-    commonWrong:
-      - value: 0.886226925453
-        feedback: >-
-          $\Gamma\left(\tfrac32\right)=\frac{\sqrt\pi}{2}$ בלי הגורם $\frac12$ שבא מ-$dx=\frac{du}{2\sqrt u}$.
-        misconception: MC-c3-gamma-scaling
-      - value: 0.664670194090
-        feedback: >-
-          $\frac{3\sqrt\pi}{8}=\frac12\Gamma\left(\tfrac52\right)$: המעריך של $u$ הוא $\frac12=s-1$, ולכן $s=\frac32$, לא $\frac52$.
-        misconception: MC-c3-gamma-shift
-
-  - id: Q-3.4-converge-proof
+  - id: Q-3.3-abs-diverge-proof
     type: rank
-    objectives: [OBJ-3.4-1]
+    objectives: [OBJ-3.3-3]
     level: exam
     prompt: >-
-      הוכחה ש-$\Gamma(s)=\int_0^\infty x^{s-1}e^{-x}\,dx$ מתכנס לכל $s>0$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון. כמו בהוכחה בשיעור, טפלו קודם בנקודה אפס ואחר כך באינסוף.'
+      הוכחה ש-$\int_0^\infty\frac{\sin x}{x}\,dx$ אינו מתכנס בהחלט, כלומר ש-$\int_\pi^\infty\frac{|\sin x|}{x}\,dx$ מתבדר.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
-      - id: split
-        label: 'מפצלים: $\int_0^1x^{s-1}e^{-x}\,dx$ ו-$\int_1^\infty x^{s-1}e^{-x}\,dx$; מספיק שכל אחד מתכנס.'
-      - id: zero
-        label: 'ב-$(0,1]$: $0<x^{s-1}e^{-x}\le x^{s-1}$, ו-$\int_0^1x^{s-1}\,dx=\frac1s$ מתכנס (כי $1-s<1$); לפי מבחן ההשוואה החלק הראשון מתכנס.'
-      - id: limit
-        label: '$x^{s+1}e^{-x}\to0$ כש-$x\to\infty$ (למה 6.10.2א (ב) באינפי 1, עם $k$ טבעי $\ge s+1$ ו-$x^{s+1}\le x^k$ ל-$x\ge1$), ולכן יש $M\ge1$ עם $x^{s-1}e^{-x}\le\frac{1}{x^2}$ לכל $x\ge M$.'
-      - id: inf
-        label: '$\int_M^\infty\frac{dx}{x^2}$ מתכנס, ולפי מבחן ההשוואה גם $\int_M^\infty x^{s-1}e^{-x}\,dx$; ו-$\int_1^M$ אינטגרל רימן של פונקציה רציפה.'
+      - id: bound
+        label: 'לכל $k\in\mathbb{N}$ ו-$x\in[k\pi,(k+1)\pi]$: $\frac{|\sin x|}{x}\ge\frac{|\sin x|}{(k+1)\pi}$.'
+      - id: piece
+        label: '$\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx=2$, ולכן $\int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx\ge\frac{2}{(k+1)\pi}$.'
+      - id: sum
+        label: 'סכימה על $k=1,\dots,N-1$ ואדיטיביות: $\int_\pi^{N\pi}\frac{|\sin x|}{x}\,dx\ge\frac2\pi\sum_{k=2}^{N}\frac1k$.'
+      - id: harmonic
+        label: 'הטור ההרמוני מתבדר (אינפי 1), ולכן אגף ימין שואף לאינסוף כש-$N\to\infty$.'
       - id: done
-        label: 'שני החלקים מתכנסים, ולכן $\Gamma(s)$ מתכנס לכל $s>0$.'
-    order: [split, zero, limit, inf, done]
+        label: 'הפונקציה אי-שלילית, ולכן $R\mapsto\int_\pi^R\frac{|\sin x|}{x}\,dx$ עולה; היא לא חסומה, ולכן מתבדרת.'
+    order: [bound, piece, sum, harmonic, done]
     correctFeedback: >-
-      נכון. בדיוק השלב השני הוא שדורש $s>0$; השלבים באינסוף נכונים לכל $s$ ממשי.
+      נכון. יחד עם ההתכנסות (דיריכלה) זה אומר ש-$\int_0^\infty\frac{\sin x}{x}\,dx$ מתכנס בתנאי.
     wrongFeedback: >-
-      פצלו לשתי הנקודות הבעייתיות, טפלו בכל אחת במבחן ההשוואה (ליד $0$ עם $x^{s-1}$, באינסוף עם $\frac1{x^2}$), ורק אז
-      הסיקו.
+      חסמו בקטע אחד, חשבו את האינטגרל בקטע, סכמו את הקטעים, השוו לטור ההרמוני, ורק בסוף הסיקו התבדרות מהמונוטוניות.
 
-  - id: Q-3.4-recursion-not-enough
-    type: twotier
-    objectives: [OBJ-3.4-2]
-    qualitative: true
-    level: mid
+  # Keys recomputed with screens/tools/cas.py (2026-11-30): I(t) = (pi/2 - Si(t))cos t + sin t Ci(t), t*I(t) = 0.98191,
+  # 0.99980, 0.999998 at t = 10, 100, 1000; the parts identity checked by differentiation.
+  - id: Q-3.3-dirichlet-tail-rate
+    type: numeric
+    objectives: [OBJ-3.3-2]
+    level: exam
     prompt: >-
-      נכון או לא נכון: אם $f:(0,\infty)\to\mathbb{R}$ מקיימת $f(s+1)=s\,f(s)$ לכל $s>0$ ו-$f(1)=1$, אז
-      $f\left(\tfrac12\right)=\sqrt\pi$.
+      לכל $t>0$ נסמן $I(t)=\int_0^\infty\frac{\sin x}{x+t}\,dx$ (האינטגרל מתכנס לפי מבחן דיריכלה). חשבו את
+      $\lim_{t\to\infty}t\,I(t)$. תשובה מדויקת.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, הגבול הוא $1$. אינטגרציה בחלקים על $[0,R]$ עם $u=\frac{1}{x+t}$ ו-$v=-\cos x$ נותנת
+      $\int_0^R\frac{\sin x}{x+t}\,dx=\frac1t-\frac{\cos R}{R+t}-\int_0^R\frac{\cos x}{(x+t)^2}\,dx$, ואחרי $R\to\infty$:
+      $I(t)=\frac1t-J(t)$, עם $J(t)=\int_0^\infty\frac{\cos x}{(x+t)^2}\,dx$. על $J(t)$ מפעילים את משפט 3.3.3 (ב) עם $a=0$,
+      בנקודה $0$ עצמה: לכל $X\ge0$, $\left|\int_0^X\cos x\,dx\right|=|\sin X|\le1$, כלומר $M=1$, ו-$g(x)=\frac{1}{(x+t)^2}$ גזירה ברציפות,
+      יורדת ושואפת ל-$0$. לכן $|J(t)|\le2\cdot1\cdot g(0)=\frac{2}{t^2}$, ו-$|t\,I(t)-1|=t\,|J(t)|\le\frac2t\to0$. שימו לב
+      למה (ב) נחוץ: החסם הגס $|J(t)|\le\int_0^\infty\frac{dx}{(x+t)^2}=\frac1t$ נותן רק $|t\,I(t)-1|\le1$, ומזה לא נובע
+      דבר על הגבול. (בדיקה מספרית: $10\,I(10)\approx0.982$.)
+    wrongFeedback: >-
+      $I(t)\to0$, והשאלה היא באיזה קצב. עשו אינטגרציה בחלקים אחת על $[0,R]$, כך שהנגזרת תעבור אל $\frac{1}{x+t}$,
+      שלחו $R\to\infty$, וחסמו את האינטגרל שנשאר בעזרת משפט 3.3.3 (ב).
+    commonWrong:
+      - value: 0
+        feedback: >-
+          נכון ש-$I(t)\to0$: לפי משפט 3.3.3 (ב) עם $M=2$ (כי $\left|\int_0^R\sin x\,dx\right|=|1-\cos R|\le2$) ו-$g(0)=\frac1t$,
+          $|I(t)|\le\frac4t$. אבל כפל ב-$t$, ששואף לאינסוף, יכול לבטל את השאיפה לאפס: מהחסם נובע רק ש-$t\,I(t)$ חסום.
+          צריך את הקצב המדויק, ואותו נותנת האינטגרציה בחלקים: $I(t)=\frac1t-J(t)$ עם $|J(t)|\le\frac{2}{t^2}$.
+        misconception: MC-c2-both-to-zero-ratio-one
+      - value: 4
+        feedback: >-
+          $4$ הוא החסם $|I(t)|\le\frac4t$ של משפט 3.3.3 (ב), כפול $t$. חסם אינו ערך: הוא אומר רק ש-$|t\,I(t)|\le4$. את
+          הערך נותנת האינטגרציה בחלקים, $t\,I(t)=1-t\,J(t)$, ו-(ב) מופעל על $J(t)$, לא על $I(t)$.
+      - value: -1
+        feedback: >-
+          טעות סימן באיבר שבקצוות. עם $u=\frac1{x+t}$ ו-$v=-\cos x$:
+          $\Big[u\,v\Big]_0^R=\frac{\cos0}{t}-\frac{\cos R}{R+t}=\frac1t-\frac{\cos R}{R+t}$, והאיבר $\frac1t$ חיובי.
+        misconception: MC-c2-parts-sign
+
+  # f = sin(x^3)/x: sympy gives integral_1^oo f = pi/6 - Si(1)/3 = 0.208238 on both sides of x = t^(1/3), and
+  # f(phi(t))phi'(t) - sin t/(3t) simplifies to 0.
+  - id: Q-3.3-times-x
+    type: twotier
+    objectives: [OBJ-3.3-3, OBJ-3.3-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $f$ רציפה ב-$[1,\infty)$ ו-$\int_1^\infty f$ מתכנס בתנאי, אז $\int_1^\infty x\,f(x)\,dx$ מתבדר.
     choices:
       - text: לא נכון
         correct: true
         feedback: >-
-          נכון. שני התנאים קובעים את $f$ רק בשלמים: $f(n+1)=n!$. בחצאים הם קושרים את $f\left(\tfrac12\right)$ ל-$f\left(\tfrac32\right)$,
-          ל-$f\left(\tfrac52\right)$ וכן הלאה, אבל לא קובעים אף אחד מהם.
+          נכון. כפל בגורם שגדל לאינסוף לא חייב להרוס התכנסות בתנאי: כשהתנודות של $f$ מאיצות, הביטולים מספיקים גם
+          ל-$x\,f(x)$.
       - text: נכון
         feedback: >-
-          זה נכון ל-$\Gamma$, אבל לא לכל $f$ עם שני התנאים: $f(s)=\big(2-\cos(2\pi s)\big)\Gamma(s)$ מקיימת את שניהם, ו-$f\left(\tfrac12\right)=3\sqrt\pi$.
-        misconception: MC-c3-recursion-determines-gamma
+          דוגמה נגדית: $f(x)=\frac{\sin\left(x^3\right)}{x}$. בהצבה $x=t^{1/3}$ (טענה 3.1.8) $\int_1^\infty f$ הופך
+          ל-$\frac13\int_1^\infty\frac{\sin t}{t}\,dt$, שמתכנס בתנאי (משפט 3.3.5), ואילו $x\,f(x)=\sin\left(x^3\right)$,
+          והאינטגרל שלה מתכנס לפי טענה 3.3.6 עם $q=3$.
+        misconception: MC-c3-comparison-needs-nonneg
     reasons:
-      - text: '$f(s)=\big(2-\cos(2\pi s)\big)\Gamma(s)$ מקיימת $f(s+1)=s\,f(s)$ (כי לקוסינוס מחזור $1$ במשתנה $s$) ו-$f(1)=1$, אבל $f\left(\tfrac12\right)=3\sqrt\pi$'
+      - text: >-
+          עם $f(x)=\frac{\sin\left(x^3\right)}{x}$: ההצבה $x=t^{1/3}$ מעבירה את $\int_1^\infty f$
+          ל-$\frac13\int_1^\infty\frac{\sin t}{t}\,dt$, שמתכנס בתנאי, ו-$\int_1^\infty x\,f(x)\,dx=\int_1^\infty\sin\left(x^3\right)dx$
+          מתכנס (טענה 3.3.6)
         correct: true
         feedback: >-
-          בדיוק: דוגמה נגדית אחת מפריכה. את $\Gamma\left(\tfrac12\right)=\sqrt\pi$ נתן האינטגרל, דרך האינטגרל של גאוס, לא הנסיגה.
-      - text: 'הנסיגה קושרת את $f\left(\tfrac12\right)$ ל-$f\left(\tfrac32\right)$ ומשם לערכים בשלמים, שבהם $f$ ידועה'
+          בדיוק. הפרטים: $\varphi(t)=t^{1/3}$, $\varphi'(t)=\frac13t^{-2/3}>0$ רציפה, ו-$f(\varphi(t))\,\varphi'(t)=\frac{\sin t}{t^{1/3}}\cdot\frac{1}{3t^{2/3}}=\frac{\sin t}{3t}$.
+          $\int_1^\infty\frac{\sin t}{t}\,dt$ מתכנס (דיריכלה), ו-$\int_1^\infty\frac{|\sin t|}{t}\,dt$ מתבדר (משפט 3.3.5 (ג)
+          וטענה 3.1.5 (ד)); אותה הצבה לפונקציה $|f|$ מעבירה את ההתבדרות ל-$\int_1^\infty|f|$. (בדיקה מספרית: שני
+          האגפים של ההצבה כ-$0.2082$.)
+      - text: >-
+          אילו $\int_1^\infty x\,f(x)\,dx$ היה מתכנס, אז לפי מבחן אבל עם $g(x)=\frac1x$ האינטגרל $\int_1^\infty f$ היה
+          מתכנס בהחלט, בסתירה להנחה
         feedback: >-
-          צעדים של $1$ מ-$\frac12$ נשארים בחצאים: $\frac32,\frac52,\dots$, ולעולם לא מגיעים לשלם. לכן הערכים בשלמים לא אומרים
-          דבר על $f\left(\tfrac12\right)$.
-        misconception: MC-c3-recursion-determines-gamma
-      - text: '$\Gamma$ היא הפונקציה היחידה שמקיימת $\Gamma(n+1)=n!$ לכל $n$ שלם'
+          מבחן אבל (משפט 3.3.4) אכן נותן ש-$\int_1^\infty x\,f(x)\cdot\frac1x\,dx$ מתכנס, אבל רק מתכנס: הוא לא אומר דבר
+          על $\int_1^\infty|f|$. אין כאן סתירה, והדוגמה $\frac{\sin\left(x^3\right)}{x}$ מראה שזה באמת קורה.
+        misconception: MC-c3-dirichlet-gives-absolute
+      - text: '$|x\,f(x)|\ge|f(x)|$ לכל $x\ge1$, ולכן לפי מבחן ההשוואה $\int_1^\infty x\,f(x)\,dx$ מתבדר'
         feedback: >-
-          יש אינסוף פונקציות כאלה: כל $\big(1+c\sin^2(\pi s)\big)\Gamma(s)$ עם $c\ge0$ מסכימה עם $\Gamma$ בכל השלמים. ערכים בנקודות
-          בודדות אינם קובעים פונקציה בין הנקודות.
-        misconception: MC-c3-recursion-determines-gamma
+          מבחן ההשוואה הוא לפונקציות אי-שליליות, וכאן הוא נותן רק ש-$\int_1^\infty|x\,f(x)|\,dx$ מתבדר, כלומר שאין
+          התכנסות בהחלט. על $\int_1^\infty x\,f(x)\,dx$ עצמו, שהסימן של האינטגרנד שלו מתחלף, הוא לא אומר דבר.
+        misconception: MC-c3-comparison-needs-nonneg
+      - text: '$x\,f(x)$ אינה שואפת ל-$0$, ולכן האינטגרל שלה מתבדר'
+        feedback: >-
+          לאינטגרלים אין תנאי של "האיבר שואף לאפס": $\sin\left(x^3\right)$ אינה שואפת ל-$0$, והאינטגרל שלה מתכנס (טענה
+          3.3.6). וגם ההנחה לא נכונה תמיד: $f(x)=\frac{\sin x}{x\ln(x+1)}$ מתכנס בתנאי ב-$[1,\infty)$ (דיריכלה, ומול
+          $\frac{\sin^2x}{x\ln(x+1)}$ בערך מוחלט), ו-$x\,f(x)=\frac{\sin x}{\ln(x+1)}$ כן שואפת ל-$0$.
+        misconception: MC-c3-integrand-to-zero-needed
 
-  - id: Q-3.4-xln2
-    type: numeric
-    objectives: [OBJ-3.4-3]
+  # x = t^2: sympy simplifies sin(sqrt(t^2))/t^(2a) * 2t - 2 t^(1-2a) sin t to 0 (t > 0); at a = 1,
+  # integral_1^oo sin(sqrt x)/x dx = pi - 2 Si(1) = 2 integral_1^oo sin t/t dt = 1.249427; d/dx(-2cos sqrt x) = sin(sqrt x)/sqrt x.
+  - id: Q-3.3-sin-sqrt
+    type: mc
+    objectives: [OBJ-3.3-2, OBJ-3.3-1]
     level: exam
     prompt: >-
-      חשבו את $\displaystyle\int_0^1x\ln^2x\,dx$ בעזרת פונקציית גמא. תשובה מדויקת (אפשר שבר).
-    answer: 0.25
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\frac14$. בהצבה $x=e^{-t}$ (כמו בדוגמה 3): $x=e^{-t}$, $\ln^2x=t^2$ ו-$dx=-e^{-t}\,dt$, והגבולות $1\mapsto0$,
-      $0\mapsto\infty$. לכן האינטגרל הוא $\int_0^\infty t^2e^{-2t}\,dt=\frac{\Gamma(3)}{2^3}=\frac28$ (טענה 3.4.4 (א) עם $s=3$, $a=2$).
-    wrongFeedback: >-
-      הציבו $x=e^{-t}$ כמו בדוגמה 3, וכתבו גם את $x$ וגם את $dx$ במונחי $t$. אחר כך זהו את הצורה של טענה 3.4.4 (א).
-    commonWrong:
-      - value: 2
+      לאילו ערכים ממשיים של $a$ האינטגרל $\int_1^\infty\frac{\sin\sqrt x}{x^a}\,dx$ מתכנס **בתנאי**?
+    choices:
+      - text: '$\frac12<a\le1$'
+        correct: true
         feedback: >-
-          $\int_0^\infty t^2e^{-t}\,dt=\Gamma(3)$: שכחתם את $e^{-t}$ שבא מ-$dx=-e^{-t}\,dt$. יחד עם $x=e^{-t}$ מתקבל $e^{-2t}$.
-        misconception: MC-c3-gamma-scaling
-      - value: 0.5
+          נכון. בהצבה $x=t^2$ (טענה 3.1.8, עם $\varphi(t)=t^2$ ו-$\varphi'(t)=2t>0$) האינטגרל הופך
+          ל-$2\int_1^\infty\frac{\sin t}{t^{2a-1}}\,dt$, ואותה הצבה מעבירה את $|f|$ ל-$\frac{2|\sin t|}{t^{2a-1}}$. נסמן
+          $p=2a-1$. כש-$p>0$ האינטגרל מתכנס לפי דיריכלה ($t^{-p}$ יורדת ל-$0$); כש-$p>1$ בהחלט, כי
+          $\frac{|\sin t|}{t^p}\le\frac{1}{t^p}$; כש-$p\le1$ לא בהחלט, כי $\frac{|\sin t|}{t^p}\ge\frac{|\sin t|}{t}$
+          ב-$[1,\infty)$ (משפט 3.3.5 (ג) ומבחן ההשוואה); וכש-$p\le0$ הוא מתבדר, כי בכל קטע $[2k\pi,(2k+1)\pi]$ האינטגרל
+          של $t^{-p}\sin t$ לפחות $2$, ותנאי קושי נכשל. מתכנס בתנאי בדיוק כש-$0<p\le1$, כלומר $\frac12<a\le1$.
+      - text: '$0<a\le\frac12$'
         feedback: >-
-          $\frac{\Gamma(3)}{2^2}$: המכנה הוא $a^s=2^3$, לא $a^{s-1}$, כי גם $dt$ מתכווץ בהצבה $u=2t$.
-        misconception: MC-c3-gamma-scaling
-      - value: 0.75
+          זו התשובה עבור $\int_1^\infty\frac{\sin t}{t^{2a}}\,dt$, כלומר הצבה $x=t^2$ בלי הגורם $\varphi'(t)=2t$. אבל
+          $dx=2t\,dt$, והגורם $t$ מחליש את הדעיכה בחזקה אחת: $\frac{\sin\sqrt x}{x^a}\,dx$ הופך
+          ל-$\frac{2\sin t}{t^{2a-1}}\,dt$. בתחום הזה האינטגרל בכלל מתבדר: ב-$a=\frac12$,
+          $\int_1^R\frac{\sin\sqrt x}{\sqrt x}\,dx=2\cos1-2\cos\sqrt R$, ואין לזה גבול כש-$R\to\infty$.
+        misconception: MC-c2-subst-forget-factor
+      - text: '$\frac12<a<1$'
         feedback: >-
-          $\frac{3!}{2^3}$: לאינטגרנד $t^2e^{-2t}$ מתאים $\Gamma(3)=2!=2$, לא $3!$.
-        misconception: MC-c3-gamma-shift
+          ב-$a=1$ מתקבל $2\int_1^\infty\frac{\sin t}{t}\,dt$, שמתכנס, ו-$\int_1^\infty\frac{|\sin t|}{t}\,dt$ מתבדר
+          (משפט 3.3.5 (ג)): המקרה הגבולי $p=1$ אינו מתכנס בהחלט, ולכן $a=1$ שייך לתחום של ההתכנסות בתנאי.
+        misconception: MC-c3-borderline-p-one
+      - text: '$a>\frac12$'
+        feedback: >-
+          בכל הערכים האלה האינטגרל מתכנס (דיריכלה אחרי ההצבה), אבל כש-$a>1$ ההתכנסות היא בהחלט:
+          $\frac{|\sin\sqrt x|}{x^a}\le\frac{1}{x^a}$, ו-$\int_1^\infty\frac{dx}{x^a}$ מתכנס. דיריכלה נותן התכנסות; אם
+          היא בהחלט או בתנאי בודקים בנפרד, דרך $\int|f|$.
+        misconception: MC-c3-dirichlet-gives-absolute

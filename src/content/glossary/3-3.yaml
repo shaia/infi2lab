@@ -1,49 +1,48 @@
-# Terms first defined in lesson 3.3 (absolute and conditional convergence of improper integrals).
-- id: absolutely-convergent-integral
-  term: אינטגרל מתכנס בהחלט
-  en: absolutely convergent improper integral
+# Terms first defined in lesson 3.2 (comparison tests and the integral test).
+- id: integral-test
+  term: מבחן האינטגרל
+  en: integral test
   definition: >-
-    אינטגרל מוכלל $\int_a^\infty f$ מתכנס בהחלט אם $\int_a^\infty|f|$ מתכנס. אינטגרל שמתכנס בהחלט מתכנס.
-  lesson: '3.3'
-- id: conditionally-convergent-integral
-  term: אינטגרל מתכנס בתנאי
-  en: conditionally convergent improper integral
+    אם $f$ חיובית ויורדת ב-$[1,\infty)$, אז הטור $\sum_{n=1}^{\infty}f(n)$ מתכנס אם ורק אם $\int_1^\infty f$ מתכנס.
+    בנוסף, הזנב $R_N=\sum_{n=N+1}^{\infty}f(n)$ מקיים $\int_{N+1}^{\infty}f\le R_N\le\int_{N}^{\infty}f$.
+  lesson: '3.2'
+- id: comparison-test-integrals
+  term: מבחן ההשוואה לאינטגרלים
+  en: comparison test for improper integrals
   definition: >-
-    אינטגרל מוכלל מתכנס בתנאי אם $\int_a^\infty f$ מתכנס ו-$\int_a^\infty|f|$ מתבדר, כמו
-    $\int_1^\infty\frac{\sin x}{x}\,dx$.
-  lesson: '3.3'
-- id: dirichlet-test-integrals
-  term: מבחן דיריכלה לאינטגרלים
-  en: Dirichlet's test for improper integrals
+    אם $0\le f(x)\le g(x)$ מנקודה מסוימת והלאה, אז התכנסות של $\int_a^\infty g$ גוררת התכנסות של $\int_a^\infty f$,
+    ו-$\int_a^\infty f=\infty$ גורר $\int_a^\infty g=\infty$. ההפך אינו נכון, ובלי $f\ge0$ המבחן אינו חל. כך גם ליד
+    נקודה בעייתית סופית.
+  lesson: '3.2'
+- id: limit-comparison-test-integrals
+  term: מבחן ההשוואה הגבולי לאינטגרלים
+  en: limit comparison test for improper integrals
   definition: >-
-    אם $f$ רציפה ב-$[a,\infty)$ והאינטגרלים $\int_a^R f$ חסומים במספר אחד $M$, ו-$g$ גזירה ברציפות, מונוטונית ושואפת
-    ל-$0$, אז $\int_a^\infty fg$ מתכנס, ו-$\left|\int_R^\infty fg\right|\le2M|g(R)|$. המבחן נותן התכנסות בלבד, לא
-    התכנסות בהחלט. זו המקבילה של מבחן דיריכלה לטורים מאינפי 1.
-  reject: []
-  lesson: '3.3'
-- id: abel-test-integrals
-  term: מבחן אבל לאינטגרלים
-  en: Abel's test for improper integrals
+    אם $f\ge0$, $g>0$ ו-$\frac{f(x)}{g(x)}\to L$ ליד הנקודה הבעייתית עם $0<L<\infty$, אז $\int f$ ו-$\int g$ מתכנסים
+    יחד או מתבדרים יחד. כש-$L=0$ רק התכנסות של $\int g$ עוברת ל-$\int f$; כש-$L=\infty$ רק התבדרות של $\int g$ עוברת
+    ל-$\int f$.
+  lesson: '3.2'
+- id: order-of-magnitude
+  term: סדר גודל
+  en: order of magnitude (same order)
   definition: >-
-    אם $f$ רציפה ב-$[a,\infty)$ ו-$\int_a^\infty f$ מתכנס, ו-$g$ גזירה ברציפות, מונוטונית וחסומה, אז $\int_a^\infty fg$
-    מתכנס. לעומת מבחן דיריכלה, ההנחה על $f$ חזקה יותר (התכנסות במקום חסימות) וההנחה על $g$ חלשה יותר (חסומה במקום
-    שואפת לאפס).
-  reject: []
-  lesson: '3.3'
-- id: riemann-lebesgue-lemma
-  term: הלמה של רימן-לבג
-  en: Riemann–Lebesgue lemma
-  symbol: '\lim_{\lambda\to\infty}\int_a^b h(t)\sin(\lambda t)\,dt=0'
+    $f$ מסדר הגודל של $g$ ליד נקודה בעייתית אם $\frac{f(x)}{g(x)}$ שואפת שם למספר חיובי סופי. למשל
+    $\frac{1}{\sqrt{x^3+x}}$ מסדר הגודל של $x^{-3/2}$ באינסוף. לפונקציות אי-שליליות, האינטגרלים המוכללים של שתיהן
+    מתכנסים יחד או מתבדרים יחד (מבחן ההשוואה הגבולי), ולכן משווים בדרך כלל לחזקה $x^{-p}$ או $(x-c)^{-p}$.
+  lesson: '3.2'
+- id: series-tail
+  term: זנב של טור
+  en: tail of a series
+  symbol: 'R_N=\sum_{n=N+1}^{\infty}a_n'
   definition: >-
-    לכל $h$ אינטגרבילית בקטע $[a,b]$, $\int_a^b h(t)\sin(\lambda t)\,dt\to0$ כש-$\lambda\to\infty$, וכך גם עם
-    $\cos(\lambda t)$: תנודות מהירות מבטלות את השטח.
-  reject: []
-  lesson: '3.3'
-- id: dirichlet-integral
-  term: האינטגרל של דיריכלה
-  en: Dirichlet integral
-  symbol: '\int_0^\infty\frac{\sin x}{x}\,dx=\frac{\pi}{2}'
+    לטור מתכנס $\sum_{n=1}^{\infty}a_n$ עם סכום $S$, הזנב אחרי $N$ איברים הוא $R_N=\sum_{n=N+1}^{\infty}a_n=S-S_N$: הטעות
+    כשמחליפים את הסכום בסכום החלקי $S_N$.
+  lesson: '3.2'
+- id: euler-constant
+  term: קבוע אוילר
+  en: Euler's constant
+  symbol: '\gamma'
   definition: >-
-    האינטגרל המוכלל $\int_0^\infty\frac{\sin x}{x}\,dx$. הוא מתכנס בתנאי (לא בהחלט), וערכו $\frac\pi2$.
-  reject: []
-  lesson: '3.3'
+    הגבול $\gamma=\lim_{N\to\infty}\left(\sum_{n=1}^{N}\frac1n-\ln N\right)\approx0.5772$. הסדרה $H_N-\ln N$ יורדת וחסומה
+    מלרע, ולכן מתכנסת (באינפי 1, למה 3.7.4; ובשיעור 3.2 כמקרה פרטי של מסקנה 3.2.8).
+  lesson: '3.2'
