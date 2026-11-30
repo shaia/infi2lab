@@ -1,17 +1,17 @@
-# Terms first defined in lesson 3.3 (absolute and conditional convergence of improper integrals).
+# Terms first defined in lesson 3.4 (absolute and conditional convergence of improper integrals).
 - id: absolutely-convergent-integral
   term: אינטגרל מתכנס בהחלט
   en: absolutely convergent improper integral
   definition: >-
     אינטגרל מוכלל $\int_a^\infty f$ מתכנס בהחלט אם $\int_a^\infty|f|$ מתכנס. אינטגרל שמתכנס בהחלט מתכנס.
-  lesson: '3.3'
+  lesson: '3.4'
 - id: conditionally-convergent-integral
   term: אינטגרל מתכנס בתנאי
   en: conditionally convergent improper integral
   definition: >-
     אינטגרל מוכלל מתכנס בתנאי אם $\int_a^\infty f$ מתכנס ו-$\int_a^\infty|f|$ מתבדר, כמו
     $\int_1^\infty\frac{\sin x}{x}\,dx$.
-  lesson: '3.3'
+  lesson: '3.4'
 - id: dirichlet-test-integrals
   term: מבחן דיריכלה לאינטגרלים
   en: Dirichlet's test for improper integrals
@@ -20,7 +20,7 @@
     ל-$0$, אז $\int_a^\infty fg$ מתכנס, ו-$\left|\int_R^\infty fg\right|\le2M|g(R)|$. המבחן נותן התכנסות בלבד, לא
     התכנסות בהחלט. זו המקבילה של מבחן דיריכלה לטורים מאינפי 1.
   reject: []
-  lesson: '3.3'
+  lesson: '3.4'
 - id: abel-test-integrals
   term: מבחן אבל לאינטגרלים
   en: Abel's test for improper integrals
@@ -29,7 +29,7 @@
     מתכנס. לעומת מבחן דיריכלה, ההנחה על $f$ חזקה יותר (התכנסות במקום חסימות) וההנחה על $g$ חלשה יותר (חסומה במקום
     שואפת לאפס).
   reject: []
-  lesson: '3.3'
+  lesson: '3.4'
 - id: riemann-lebesgue-lemma
   term: הלמה של רימן-לבג
   en: Riemann–Lebesgue lemma
@@ -38,7 +38,7 @@
     לכל $h$ אינטגרבילית בקטע $[a,b]$, $\int_a^b h(t)\sin(\lambda t)\,dt\to0$ כש-$\lambda\to\infty$, וכך גם עם
     $\cos(\lambda t)$: תנודות מהירות מבטלות את השטח.
   reject: []
-  lesson: '3.3'
+  lesson: '3.4'
 - id: dirichlet-integral
   term: האינטגרל של דיריכלה
   en: Dirichlet integral
@@ -46,4 +46,4 @@
   definition: >-
     האינטגרל המוכלל $\int_0^\infty\frac{\sin x}{x}\,dx$. הוא מתכנס בתנאי (לא בהחלט), וערכו $\frac\pi2$.
   reject: []
-  lesson: '3.3'
+  lesson: '3.4'

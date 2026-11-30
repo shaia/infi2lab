@@ -1,0 +1,20 @@
+# Videos of lesson 3.2 (substitution, the Cauchy criterion and convergence without f → 0). Verified by YouTube oEmbed on
+# 2026-11-30 (HTTP 200, title and channel as below). The segment and its content come from the chapter list in the video's
+# description (0:00 … 29:17), read on its watch page in this session; the video itself was not watched. No video on the
+# Cauchy criterion for improper integrals or on substitution in them, in Hebrew or with a usable description, was found by
+# search in this session.
+- id: v-3-2-sheiner-positive
+  youtubeId: cCjIuWrjacE
+  title: ארז שיינר מציג - מבחני השוואה לאינטגרלים לא אמיתיים
+  channel: Erez Sheiner
+  lang: he
+  captions: [he]
+  start: 165
+  end: 531
+  minutes: 6
+  why: >-
+    לפי רשימת הפרקים בתיאור הסרטון: מ-2:45 האינטגרל מוצג כפונקציית שטח, מ-3:34 מוסבר שהשטח של פונקציה חיובית מונוטוני,
+    ומ-6:36 נדונים החסימות והסדר של פונקציות שטח, עד 8:51. זה התוכן של טענה 3.2.3: לפונקציה אי-שלילית האינטגרל החלקי
+    עולה, ולכן מתכנס בדיוק כשהוא חסום. בסרטון האינטגרל המוכלל נקרא בשם אחר. ההמשך, מבחני ההשוואה, הוא החומר של
+    שיעור 3.3.
+  verified: 2026-11-30

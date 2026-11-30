@@ -1,15 +1,4 @@
 # Misconceptions first detected in lesson 3.1 (improper integrals: definition and basic examples).
-- id: MC-c3-integrand-to-zero-needed
-  title: חושבים שאם אינטגרל מוכלל על קרן מתכנס, הפונקציה שואפת לאפס
-  belief: >-
-    אם $\int_a^\infty f(x)\,dx$ מתכנס, אז $f(x)\to0$ כש-$x\to\infty$, כמו שהאיבר הכללי של טור מתכנס שואף לאפס.
-  truth: >-
-    לטורים זה נכון, לאינטגרלים לא. פונקציה רציפה ואי-שלילית עם "קוצים" משולשים בגובה $1$ סביב כל $n\ge2$, שרוחב הבסיס
-    של הקוץ ה-$n$ הוא $\frac{2}{n^2}$, מקיימת $f(n)=1$ לכל $n\ge2$, והאינטגרל שלה הוא סכום שטחי הקוצים,
-    $\sum_{n=2}^{\infty}\frac{1}{n^2}\le\sum_{n=2}^{\infty}\frac{1}{n(n-1)}=1$. מה שכן נכון: אם הגבול של $f$ באינסוף **קיים**, הוא חייב
-    להיות $0$.
-  remedy: { lesson: '3.1', anchor: no-limit-needed, label: 'למה התכנסות האינטגרל לא מחייבת שהפונקציה תשאף לאפס' }
-
 - id: MC-c3-integrand-to-zero-enough
   title: חושבים שאם הפונקציה שואפת לאפס באינסוף, האינטגרל על הקרן מתכנס
   belief: >-
@@ -68,15 +57,6 @@
     הסדרה כן מספיקה, כי $\int_a^R f$ מונוטונית ב-$R$.)
   remedy: { lesson: '3.1', anchor: def-ray, label: 'ההגדרה: גבול כש-R שואף לאינסוף על כל הממשיים' }
 
-- id: MC-c3-cauchy-fixed-window
-  title: חושבים שבקריטריון קושי לאינטגרלים מספיק שהאינטגרל על חלון ברוחב קבוע יהיה קטן
-  belief: >-
-    אם $\int_M^{M+1}f\to0$ כש-$M\to\infty$, האינטגרל על הקרן מתכנס.
-  truth: >-
-    קריטריון קושי דורש $\left|\int_{R_1}^{R_2}f\right|<\varepsilon$ לכל $R_2>R_1>M$, כלומר חלונות ברוחב **כלשהו**.
-    $\int_M^{M+1}\frac{dx}{x}=\ln\left(1+\frac1M\right)\to0$, ובכל זאת $\int_1^\infty\frac{dx}{x}$ מתבדר.
-  remedy: { lesson: '3.1', anchor: cauchy-criterion, label: 'קריטריון קושי לאינטגרל מוכלל' }
-
 - id: MC-c3-antiderivative-at-infinity
   title: מחשבים אינטגרל על קרן כגבול של הפונקציה הקדומה בלבד ושוכחים את הגבול התחתון
   belief: >-
@@ -103,3 +83,24 @@
     פונקציה לא חסומה יכולה לתחום שטח סופי: $\int_\varepsilon^1\frac{dx}{\sqrt x}=2-2\sqrt\varepsilon\to2$. מה שקובע הוא
     קצב הפיצוץ: $\frac{1}{x^p}$ ליד $0$ עם $p<1$ מתכנס.
   remedy: { lesson: '3.1', anchor: p-integrals, label: 'אינטגרל של פונקציה לא חסומה ליד נקודה' }
+
+- id: MC-c3-split-divergent
+  title: מפרקים אינטגרל לסכום או להפרש של שני אינטגרלים מתבדרים, ומסיקים שהוא מתבדר או שערכו אפס
+  belief: >-
+    $\int_1^\infty\left(\frac1x-\frac1{x+1}\right)dx$ מתבדר, כי $\int_1^\infty\frac{dx}x$ ו-$\int_1^\infty\frac{dx}{x+1}$
+    מתבדרים; או שערכו "אינסוף פחות אינסוף", כלומר $0$.
+  truth: >-
+    טענה 3.1.5 (א) מפרקת אינטגרל לסכום רק כששני המחוברים מתכנסים, ו-(ב) דורשת שאחד מהם יתכנס. כשאף אחד אינו מתכנס, מחשבים
+    את הצירוף על הקטע הסגור ורק אז עוברים לגבול: $\int_1^R\left(\frac1x-\frac1{x+1}\right)dx=\ln\frac{2R}{R+1}\to\ln2$.
+  remedy: { lesson: '3.1', anchor: arithmetic, label: 'חשבון של אינטגרלים מוכללים: מתי מותר לפרק' }
+
+- id: MC-c3-interior-forbids-nl
+  title: חושבים שכשיש נקודה בעייתית בתוך הקטע אי אפשר להשתמש בפונקציה קדומה
+  belief: >-
+    אם $f$ אינה חסומה ליד נקודה $c$ בתוך $[a,b]$, נוסחת ניוטון-לייבניץ אסורה, גם כשיש פונקציה קדומה $G$ שרציפה בכל
+    $[a,b]$; ולכן $\int_{-1}^{8}\frac{dx}{\sqrt[3]{x^2}}$ אינו "$3\sqrt[3]x$ בין הקצוות".
+  truth: >-
+    מפצלים ב-$c$, ובכל חלק משתמשים בטענה 3.1.6 (ב) או (ג). אם $G$ רציפה גם ב-$c$, הגבולות שלה ב-$c$ הם $G(c)$, שני החלקים
+    מתכנסים, והסכום הוא $G(b)-G(a)$: $\int_{-1}^{8}\frac{dx}{\sqrt[3]{x^2}}=6+3=9$. מה שאסור הוא להציב כש-$G$ **אינה**
+    רציפה ב-$c$, כמו $-\frac1x$ ב-$\int_{-1}^{2}\frac{dx}{x^2}$.
+  remedy: { lesson: '3.1', anchor: newton-leibniz-improper, label: 'ניוטון-לייבניץ כשיש נקודה בעייתית פנימית' }

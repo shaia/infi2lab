@@ -1,8 +1,8 @@
-# Workbook of lesson 3.3 — absolute and conditional convergence; Dirichlet and Abel for improper integrals.
+# Workbook of lesson 3.4 — absolute and conditional convergence; Dirichlet and Abel for improper integrals.
 # Objectives (src/course.ts):
-#   OBJ-3.3-1  prove that an absolutely convergent improper integral converges
-#   OBJ-3.3-2  state and apply the Dirichlet and Abel tests for improper integrals
-#   OBJ-3.3-3  prove that the integral of sin x / x over the ray converges conditionally and not absolutely
+#   OBJ-3.4-1  prove that an absolutely convergent improper integral converges
+#   OBJ-3.4-2  state and apply the Dirichlet and Abel tests for improper integrals
+#   OBJ-3.4-3  prove that the integral of sin x / x over the ray converges conditionally and not absolutely
 # Every number below was evaluated with sympy / mpmath (.venv, a scratch script) on 2026-11-30: Si(pi) = 1.851937,
 # Si(2 pi) = 1.418152, int_200^oo sin x/x = pi/2 - Si(200) = 0.002414, 4 arctan(1/100) = 0.0399987,
 # int_0^B sin x sin x^2 = 0.5035 (B = 20), 0.4974 (B = 40); for c1 (screens/tools/cas.py): int_0^oo sin x/x = pi/2,
@@ -12,12 +12,12 @@
 # in the copy on Bowdoin's Math 2805 course site (statement and hint read there; the same computation is CUHK MATH4220
 # Tutorial Note XIII, "mainly from the exercises of chapter 3 of Stein's Fourier analysis", also opened); and the
 # Putnam 2000 page of John Scholes's archive (math review of 2026-11-30). c1 replaced Rudin 6.9 (integration by parts
-# for improper integrals) on 2026-11-30, when 3.3.7-3.3.8 moved out of the lesson.
-lesson: '3.3'
+# for improper integrals) on 2026-11-30, when 3.4.7-3.4.8 moved out of the lesson.
+lesson: '3.4'
 practice:
-  - id: W-3.3-01
+  - id: W-3.4-01
     level: basic
-    objectives: [OBJ-3.3-1]
+    objectives: [OBJ-3.4-1]
     prompt: >-
       הוכיחו שכל אחד מהאינטגרלים מתכנס בהחלט. בכל אחד, ציינו קודם את הנקודות הבעייתיות.
 
@@ -26,19 +26,19 @@ practice:
       (ב) $\int_0^1\frac{\sin(1/x)}{\sqrt x}\,dx$
     answer: >-
       (א) $\left|\frac{\sin5x}{x^2+x}\right|\le\frac1{x^2}$; (ב) $\left|\frac{\sin(1/x)}{\sqrt x}\right|\le\frac{1}{\sqrt x}$ ו-$\int_0^1\frac{dx}{\sqrt x}=2$.
-      בשניהם מסקנה 3.3.2א.
+      בשניהם מסקנה 3.4.2א.
     solution:
       - kind: idea
         text: >-
           המונה חסום ב-$1$ בערכו המוחלט, ולכן $|f|$ קטנה מפונקציה חיובית שהאינטגרל שלה מתכנס לפי משפט 3.1.7. זו
-          מסקנה 3.3.2א: מבחן השוואה על $|f|$, ואחריו משפט 3.3.2. אין צורך בדיריכלה.
+          מסקנה 3.4.2א: מבחן השוואה על $|f|$, ואחריו משפט 3.4.2. אין צורך בדיריכלה.
       - kind: step
         text: >-
           (א) האינטגרנד רציף ב-$[1,\infty)$ ($x^2+x\ge2$ שם), והנקודה הבעייתית היחידה היא $\infty$. לכל $x\ge1$:
           $\left|\frac{\sin5x}{x^2+x}\right|\le\frac{1}{x^2+x}\le\frac1{x^2}$.
       - kind: theorem
         text: >-
-          לפי משפט 3.1.7 (א) עם $p=2$, $\int_1^\infty\frac{dx}{x^2}=1$ מתכנס, ולפי מסקנה 3.3.2א $\int_1^\infty\frac{\sin5x}{x^2+x}\,dx$
+          לפי משפט 3.1.7 (א) עם $p=2$, $\int_1^\infty\frac{dx}{x^2}=1$ מתכנס, ולפי מסקנה 3.4.2א $\int_1^\infty\frac{\sin5x}{x^2+x}\,dx$
           מתכנס בהחלט.
       - kind: step
         text: >-
@@ -46,7 +46,7 @@ practice:
           לכן $0$ היא נקודה בעייתית, והיחידה. לכל $x\in(0,1]$: $\left|\frac{\sin(1/x)}{\sqrt x}\right|\le\frac1{\sqrt x}$.
       - kind: theorem
         text: >-
-          לפי משפט 3.1.7 (ב) עם $p=\frac12$, $\int_0^1\frac{dx}{\sqrt x}=\frac{1}{1-1/2}=2$ מתכנס. לפי מסקנה 3.3.2א, בגרסה שליד
+          לפי משפט 3.1.7 (ב) עם $p=\frac12$, $\int_0^1\frac{dx}{\sqrt x}=\frac{1}{1-1/2}=2$ מתכנס. לפי מסקנה 3.4.2א, בגרסה שליד
           נקודה בעייתית סופית, $\int_0^1\frac{\sin(1/x)}{\sqrt x}\,dx$ מתכנס בהחלט, וערכו המוחלט לכל היותר $2$.
       - kind: check
         text: >-
@@ -54,11 +54,11 @@ practice:
           עם $\frac{\sin(1/x)}{x}$ במקום זה החסם היה $\frac1x$, שהאינטגרל שלו ב-$(0,1]$ מתבדר, והשיטה הזו לא הייתה
           עובדת.
       - kind: result
-        text: 'שני האינטגרלים מתכנסים בהחלט (מסקנה 3.3.2א).'
+        text: 'שני האינטגרלים מתכנסים בהחלט (מסקנה 3.4.2א).'
 
-  - id: W-3.3-02
+  - id: W-3.4-02
     level: basic
-    objectives: [OBJ-3.3-2]
+    objectives: [OBJ-3.4-2]
     prompt: >-
       (א) הוכיחו ש-$\int_0^\infty\frac{\sin2x}{x+1}\,dx$ מתכנס, ובדקו את כל ההנחות של מבחן דיריכלה.
 
@@ -69,13 +69,13 @@ practice:
     solution:
       - kind: theorem
         text: >-
-          משפט 3.3.3: $f$ רציפה עם $\left|\int_a^Rf\right|\le M$ לכל $R\ge a$, ו-$g$ מונוטונית ושואפת ל-$0$, גזירה
+          משפט 3.4.3: $f$ רציפה עם $\left|\int_a^Rf\right|\le M$ לכל $R\ge a$, ו-$g$ מונוטונית ושואפת ל-$0$, גזירה
           עם $g'$ רציפה. אז $\int_a^\infty fg$ מתכנס, ו-$\left|\int_R^\infty fg\right|\le2M|g(R)|$.
       - kind: computation
         text: >-
           (א) $f(x)=\sin2x$ רציפה, ו-$\int_0^R\sin2x\,dx=\frac{1-\cos2R}{2}\in[0,1]$, ולכן $M=1$. $g(x)=\frac{1}{x+1}$
           גזירה ב-$[0,\infty)$ עם $g'(x)=-\frac{1}{(x+1)^2}$ רציפה ושלילית, ולכן יורדת (משפט 6.7.1 (ג) באינפי 1), ו-$g(x)\to0$.
-          לפי משפט 3.3.3, האינטגרל מתכנס.
+          לפי משפט 3.4.3, האינטגרל מתכנס.
       - kind: computation
         text: >-
           (ב) $f=\cos x$: $\int_1^R\cos x\,dx=\sin R-\sin1$, ולכן $M=2$. $g(x)=\arctan\frac1x$ גזירה ב-$[1,\infty)$, ולפי כלל
@@ -83,7 +83,7 @@ practice:
           $\frac1x\to0$ ו-$\arctan$ רציפה ב-$0$ עם $\arctan0=0$, ולכן $g(x)\to0$ (לפי היינה, טענה 4.6.5 (א) באינפי 1: אם $x_n\to\infty$ אז $\frac1{x_n}\to0$, ולפי הרציפות $\arctan\frac1{x_n}\to0$).
       - kind: step
         text: >-
-          לפי משפט 3.3.3 (א) האינטגרל מתכנס, ולפי (ב) שלו $\left|\int_{100}^\infty\cos x\arctan\frac1x\,dx\right|\le2\cdot2\cdot\arctan\frac{1}{100}$.
+          לפי משפט 3.4.3 (א) האינטגרל מתכנס, ולפי (ב) שלו $\left|\int_{100}^\infty\cos x\arctan\frac1x\,dx\right|\le2\cdot2\cdot\arctan\frac{1}{100}$.
       - kind: check
         text: >-
           $4\arctan\frac{1}{100}\approx0.0400$, וזה קרוב ל-$\frac{4}{100}$, כי $\arctan y\le y$ ל-$y\ge0$. בשני הסעיפים
@@ -91,10 +91,10 @@ practice:
       - kind: result
         text: '(א) מתכנס; (ב) מתכנס, והזנב מ-$100$ קטן או שווה $4\arctan\frac{1}{100}\approx0.04$.'
 
-  - id: W-3.3-03
+  - id: W-3.4-03
     level: basic
     qualitative: true
-    objectives: [OBJ-3.3-1]
+    objectives: [OBJ-3.4-1]
     prompt: >-
       הוכיחו או הפריכו. בכל הסעיפים $f$ ו-$g$ אינטגרביליות בכל $[1,R]$.
 
@@ -108,30 +108,30 @@ practice:
     solution:
       - kind: idea
         text: >-
-          (א) היא ההפך של משפט 3.3.2, וההפך הזה הוא בדיוק ההגדרה של "מתכנס בתנאי". ב-(ב) מראים שאילו $f+g$ היה מתכנס
+          (א) היא ההפך של משפט 3.4.2, וההפך הזה הוא בדיוק ההגדרה של "מתכנס בתנאי". ב-(ב) מראים שאילו $f+g$ היה מתכנס
           בהחלט, היינו יכולים להחזיר את $f$ דרך אי-שוויון המשולש.
       - kind: step
         text: >-
-          (א) הפרכה: $f(x)=\frac{\sin x}{x}$ על $[1,\infty)$. לפי משפט 3.3.5 (ג) וטענה 3.1.5 (ד), $\int_1^\infty\frac{|\sin x|}{x}\,dx$
-          מתבדר; ולפי משפט 3.3.3 (עם $\sin x$ ו-$\frac1x$), $\int_1^\infty\frac{\sin x}{x}\,dx$ מתכנס.
+          (א) הפרכה: $f(x)=\frac{\sin x}{x}$ על $[1,\infty)$. לפי משפט 3.4.5 (ג) וטענה 3.1.5 (ד), $\int_1^\infty\frac{|\sin x|}{x}\,dx$
+          מתבדר; ולפי משפט 3.4.3 (עם $\sin x$ ו-$\frac1x$), $\int_1^\infty\frac{\sin x}{x}\,dx$ מתכנס.
       - kind: step
         text: >-
-          (ב) $\int_1^\infty g$ מתכנס, לפי משפט 3.3.2, ולכן לפי טענה 3.1.5 (א) $\int_1^\infty(f+g)$ מתכנס. נניח בשלילה
+          (ב) $\int_1^\infty g$ מתכנס, לפי משפט 3.4.2, ולכן לפי טענה 3.1.5 (א) $\int_1^\infty(f+g)$ מתכנס. נניח בשלילה
           ש-$\int_1^\infty|f+g|$ מתכנס. $|f|=|(f+g)-g|\le|f+g|+|g|$, ולפי טענה 3.1.5 (א) $\int_1^\infty(|f+g|+|g|)$
-          מתכנס; לפי מבחן ההשוואה (משפט 3.2.1) גם $\int_1^\infty|f|$, בסתירה לכך ש-$f$ מתכנס בתנאי.
+          מתכנס; לפי מבחן ההשוואה (משפט 3.3.1) גם $\int_1^\infty|f|$, בסתירה לכך ש-$f$ מתכנס בתנאי.
       - kind: step
         text: >-
           (ג) אם $f\ge0$ אז $|f|=f$, ושני התנאים הם אותו תנאי. בפרט, לפונקציה אי-שלילית אין התכנסות בתנאי.
       - kind: check
         text: >-
           (ב) עם המספרים: $f=\frac{\sin x}{x}$ ו-$g=\frac{\cos x}{x^2}$; הסכום מתכנס בתנאי. ו-(ג) מסביר למה בשיעורים
-          3.1 ו-3.2, שבהם כל הפונקציות היו אי-שליליות, לא הופיע המושג.
+          3.1 ו-3.3, שבהם כל הפונקציות היו אי-שליליות, לא הופיע המושג.
       - kind: result
         text: '(א) לא נכון; (ב) נכון; (ג) נכון.'
 
-  - id: W-3.3-04
+  - id: W-3.4-04
     level: mid
-    objectives: [OBJ-3.3-2, OBJ-3.3-1]
+    objectives: [OBJ-3.4-2, OBJ-3.4-1]
     prompt: >-
       הוכיחו ש-$\int_1^\infty\frac{\sin2x}{x^{2/3}}\,e^{-1/x}\,dx$ מתכנס בתנאי.
     answer: >-
@@ -145,13 +145,13 @@ practice:
       - kind: step
         text: >-
           $f(x)=\frac{\sin2x}{x^{2/3}}$ רציפה ב-$[1,\infty)$. $\left|\int_1^R\sin2x\,dx\right|=\frac{|\cos2-\cos2R|}{2}\le1$,
-          ו-$x^{-2/3}$ גזירה עם נגזרת $-\frac23x^{-5/3}$ רציפה ושלילית, יורדת ושואפת ל-$0$. לפי משפט 3.3.3,
+          ו-$x^{-2/3}$ גזירה עם נגזרת $-\frac23x^{-5/3}$ רציפה ושלילית, יורדת ושואפת ל-$0$. לפי משפט 3.4.3,
           $\int_1^\infty f$ מתכנס.
       - kind: step
         text: >-
           $g(x)=e^{-1/x}$ גזירה עם $g'(x)=\frac{e^{-1/x}}{x^2}>0$ רציפה, ולכן עולה, ו-$0<g\le1$: חסומה.
       - kind: theorem
-        text: 'לפי מבחן אבל (משפט 3.3.4), $\int_1^\infty fg$ מתכנס.'
+        text: 'לפי מבחן אבל (משפט 3.4.4), $\int_1^\infty fg$ מתכנס.'
       - kind: step
         text: >-
           לא בהחלט: לכל $x\ge1$, $e^{-1/x}\ge e^{-1}$ ו-$|\sin2x|\ge\sin^22x$, ולכן
@@ -159,8 +159,8 @@ practice:
       - kind: computation
         text: >-
           $\int_1^\infty\frac{dx}{x^{2/3}}$ מתבדר (משפט 3.1.7 (א), $p=\frac23\le1$), ו-$\int_1^\infty\frac{\cos4x}{x^{2/3}}\,dx$ מתכנס
-          (משפט 3.3.3: $\left|\int_1^R\cos4x\,dx\right|\le\frac12$). לפי טענה 3.1.5 (ב), $\int_1^\infty\frac{\sin^22x}{e\,x^{2/3}}\,dx$
-          מתבדר, ולפי מבחן ההשוואה (משפט 3.2.1 (ב)) גם $\int_1^\infty|fg|$.
+          (משפט 3.4.3: $\left|\int_1^R\cos4x\,dx\right|\le\frac12$). לפי טענה 3.1.5 (ב), $\int_1^\infty\frac{\sin^22x}{e\,x^{2/3}}\,dx$
+          מתבדר, ולפי מבחן ההשוואה (משפט 3.3.1 (ב)) גם $\int_1^\infty|fg|$.
       - kind: check
         text: >-
           דרך אחרת להתכנסות: $x^{-2/3}e^{-1/x}$ יורדת מ-$x=\frac32$ והלאה (הנגזרת היא $x^{-2/3}e^{-1/x}\left(\frac{1}{x^2}-\frac{2}{3x}\right)$,
@@ -169,9 +169,9 @@ practice:
       - kind: result
         text: 'האינטגרל מתכנס בתנאי.'
 
-  - id: W-3.3-05
+  - id: W-3.4-05
     level: mid
-    objectives: [OBJ-3.3-2, OBJ-3.3-1]
+    objectives: [OBJ-3.4-2, OBJ-3.4-1]
     prompt: >-
       הוכיחו ש-$\int_e^\infty\frac{\sin x\cdot\ln x}{x}\,dx$ מתכנס בתנאי.
     answer: >-
@@ -187,12 +187,12 @@ practice:
           $\ln x\ge1$). לפי משפט 6.7.1 (ג) באינפי 1, $g$ יורדת ב-$[e,\infty)$. $g(x)\to0$ לפי למה 6.10.2א (ג) באינפי 1.
       - kind: step
         text: >-
-          $\left|\int_e^R\sin x\,dx\right|=|\cos e-\cos R|\le2$. לפי משפט 3.3.3, $\int_e^\infty\frac{\sin x\ln x}{x}\,dx$ מתכנס.
+          $\left|\int_e^R\sin x\,dx\right|=|\cos e-\cos R|\le2$. לפי משפט 3.4.3, $\int_e^\infty\frac{\sin x\ln x}{x}\,dx$ מתכנס.
       - kind: step
         text: >-
-          לא בהחלט: לכל $x\ge e$, $\frac{|\sin x|\ln x}{x}\ge\frac{|\sin x|}{x}\ge0$. לפי משפט 3.3.5 (ג), $\int_0^\infty\frac{|\sin x|}{x}\,dx=\infty$,
+          לא בהחלט: לכל $x\ge e$, $\frac{|\sin x|\ln x}{x}\ge\frac{|\sin x|}{x}\ge0$. לפי משפט 3.4.5 (ג), $\int_0^\infty\frac{|\sin x|}{x}\,dx=\infty$,
           ולפי טענה 3.1.5 (ד) (האינטגרל על $[0,e]$ הוא אינטגרל רימן) גם $\int_e^\infty\frac{|\sin x|}{x}\,dx=\infty$.
-          לפי מבחן ההשוואה (משפט 3.2.1 (ב)), $\int_e^\infty\frac{|\sin x|\ln x}{x}\,dx=\infty$.
+          לפי מבחן ההשוואה (משפט 3.3.1 (ב)), $\int_e^\infty\frac{|\sin x|\ln x}{x}\,dx=\infty$.
       - kind: check
         text: >-
           על $[1,e]$ הפונקציה $\frac{\ln x}{x}$ עולה, ולכן מבחן דיריכלה לא היה חל על $[1,\infty)$ כפי שהוא; אבל אינטגרל
@@ -200,9 +200,9 @@ practice:
       - kind: result
         text: 'מתכנס בתנאי.'
 
-  - id: W-3.3-06
+  - id: W-3.4-06
     level: mid
-    objectives: [OBJ-3.3-1, OBJ-3.3-2]
+    objectives: [OBJ-3.4-1, OBJ-3.4-2]
     prompt: >-
       לכל $p$ ממשי, הכריעו אם $\int_1^\infty\frac{\cos x}{x^p}\,dx$ מתכנס בהחלט, מתכנס בתנאי, או מתבדר, והוכיחו.
     answer: >-
@@ -215,17 +215,17 @@ practice:
           $\cos x\ge\frac12$.
       - kind: step
         text: >-
-          $p>1$: $\left|\frac{\cos x}{x^p}\right|\le\frac{1}{x^p}$, ו-$\int_1^\infty x^{-p}\,dx$ מתכנס (משפט 3.1.7 (א)). לפי מסקנה 3.3.2א,
+          $p>1$: $\left|\frac{\cos x}{x^p}\right|\le\frac{1}{x^p}$, ו-$\int_1^\infty x^{-p}\,dx$ מתכנס (משפט 3.1.7 (א)). לפי מסקנה 3.4.2א,
           מתכנס בהחלט.
       - kind: step
         text: >-
           $0<p\le1$, התכנסות: $\left|\int_1^R\cos x\,dx\right|=|\sin R-\sin1|\le2$, ו-$x^{-p}$ גזירה עם נגזרת $-px^{-p-1}<0$
-          רציפה, יורדת ושואפת ל-$0$. לפי משפט 3.3.3, מתכנס.
+          רציפה, יורדת ושואפת ל-$0$. לפי משפט 3.4.3, מתכנס.
       - kind: step
         text: >-
           $0<p\le1$, לא בהחלט: ל-$x\ge1$, $x^p\le x$, ולכן $\frac{|\cos x|}{x^p}\ge\frac{|\cos x|}{x}\ge\frac{\cos^2x}{x}=\frac{1}{2x}+\frac{\cos2x}{2x}$.
-          $\int_1^\infty\frac{dx}{2x}$ מתבדר ו-$\int_1^\infty\frac{\cos2x}{2x}\,dx$ מתכנס (משפט 3.3.3), ולכן לפי טענה 3.1.5 (ב)
-          $\int_1^\infty\frac{\cos^2x}{x}\,dx$ מתבדר; לפי משפט 3.2.1 (ב) גם $\int_1^\infty\frac{|\cos x|}{x^p}\,dx$.
+          $\int_1^\infty\frac{dx}{2x}$ מתבדר ו-$\int_1^\infty\frac{\cos2x}{2x}\,dx$ מתכנס (משפט 3.4.3), ולכן לפי טענה 3.1.5 (ב)
+          $\int_1^\infty\frac{\cos^2x}{x}\,dx$ מתבדר; לפי משפט 3.3.1 (ב) גם $\int_1^\infty\frac{|\cos x|}{x^p}\,dx$.
       - kind: step
         text: >-
           $p\le0$: ל-$x\ge1$, $x^{-p}\ge1$. בקטע $I_k=\left[2k\pi-\frac\pi3,\,2k\pi+\frac\pi3\right]$, $k\in\mathbb{N}$, מתקיים
@@ -234,7 +234,7 @@ practice:
       - kind: step
         text: >-
           ניקח $\varepsilon=1$. לכל $M$ יש $k$ עם $2k\pi-\frac\pi3>M$, ואז $R_1=2k\pi-\frac\pi3$ ו-$R_2=2k\pi+\frac\pi3$ מקיימים
-          $R_2>R_1>M$ ו-$\left|\int_{R_1}^{R_2}\frac{\cos x}{x^p}\,dx\right|>\varepsilon$. לפי משפט 3.1.9 האינטגרל מתבדר.
+          $R_2>R_1>M$ ו-$\left|\int_{R_1}^{R_2}\frac{\cos x}{x^p}\,dx\right|>\varepsilon$. לפי משפט 3.2.2 האינטגרל מתבדר.
       - kind: check
         text: >-
           הגבול $p=1$ שייך לתחום של "בתנאי", כמו הטור $\sum\frac{(-1)^n}{n}$ באינפי 1; והגבול $p=0$ שייך ל"מתבדר":
@@ -242,10 +242,10 @@ practice:
       - kind: result
         text: 'בהחלט ל-$p>1$, בתנאי ל-$0<p\le1$, מתבדר ל-$p\le0$.'
 
-  - id: W-3.3-07
+  - id: W-3.4-07
     level: mid
     qualitative: true
-    objectives: [OBJ-3.3-2]
+    objectives: [OBJ-3.4-2]
     prompt: >-
       תהי $f$ רציפה בקרן $[1,\infty)$ עם $\int_1^\infty f$ מתכנס, ותהי $g$ גזירה בקרן עם $g'$ רציפה ו-$g(x)\to1$ כש-$x\to\infty$.
       הוכיחו או הפריכו:
@@ -264,21 +264,21 @@ practice:
           יחד עם הסימן של $f$ ולהרוס את הביטולים. כשההתכנסות בהחלט, אין ביטולים להרוס.
       - kind: step
         text: >-
-          (א) הפרכה: $f(x)=\frac{\sin x}{\sqrt x}$, ש-$\int_1^\infty f$ שלה מתכנס (משפט 3.3.3 עם $\sin x$ ו-$x^{-1/2}$), ו-$g(x)=1+\frac{\sin x}{\sqrt x}$:
+          (א) הפרכה: $f(x)=\frac{\sin x}{\sqrt x}$, ש-$\int_1^\infty f$ שלה מתכנס (משפט 3.4.3 עם $\sin x$ ו-$x^{-1/2}$), ו-$g(x)=1+\frac{\sin x}{\sqrt x}$:
           גזירה עם נגזרת רציפה, ו-$g(x)\to1$ כי $\left|\frac{\sin x}{\sqrt x}\right|\le\frac1{\sqrt x}$.
       - kind: computation
         text: >-
           $fg=\frac{\sin x}{\sqrt x}+\frac{\sin^2x}{x}$, ו-$\frac{\sin^2x}{x}=\frac{1}{2x}-\frac{\cos2x}{2x}$. האינטגרל של
-          $\frac{\cos2x}{2x}$ מתכנס (משפט 3.3.3) ושל $\frac1{2x}$ מתבדר, ולכן $\int_1^\infty\frac{\sin^2x}{x}\,dx$ מתבדר
+          $\frac{\cos2x}{2x}$ מתכנס (משפט 3.4.3) ושל $\frac1{2x}$ מתבדר, ולכן $\int_1^\infty\frac{\sin^2x}{x}\,dx$ מתבדר
           (טענה 3.1.5 (ב)); ושוב לפי טענה 3.1.5 (ב), $\int_1^\infty fg$ מתבדר.
       - kind: theorem
         text: >-
           (ב) $g$ מונוטונית ושואפת ל-$1$, ולכן חסומה: אם היא עולה, לפי מסקנה 4.6.10 באינפי 1 הגבול הוא הסופרמום שלה,
-          ולכן $g(1)\le g(x)\le1$; ואם היא יורדת, $1\le g(x)\le g(1)$. לפי מבחן אבל (משפט 3.3.4) $\int_1^\infty fg$ מתכנס.
+          ולכן $g(1)\le g(x)\le1$; ואם היא יורדת, $1\le g(x)\le g(1)$. לפי מבחן אבל (משפט 3.4.4) $\int_1^\infty fg$ מתכנס.
       - kind: step
         text: >-
           (ג) $g$ רציפה עם גבול סופי, ולכן חסומה בקרן: יש $K_0$ עם $|g(x)-1|<1$ ל-$x>K_0$, ו-$g$ חסומה ב-$[1,K_0]$ לפי
-          משפט 5.4.1 באינפי 1. יהי $K$ חסם. $|fg|\le K|f|$, $\int_1^\infty K|f|$ מתכנס (טענה 3.1.5 (א)), ולפי מסקנה 3.3.2א
+          משפט 5.4.1 באינפי 1. יהי $K$ חסם. $|fg|\le K|f|$, $\int_1^\infty K|f|$ מתכנס (טענה 3.1.5 (א)), ולפי מסקנה 3.4.2א
           $\int_1^\infty fg$ מתכנס, אפילו בהחלט.
       - kind: check
         text: >-
@@ -287,10 +287,10 @@ practice:
       - kind: result
         text: '(א) לא נכון; (ב) נכון; (ג) נכון.'
 
-  - id: W-3.3-08
+  - id: W-3.4-08
     level: exam
     qualitative: true
-    objectives: [OBJ-3.3-2, OBJ-3.3-3]
+    objectives: [OBJ-3.4-2, OBJ-3.4-3]
     prompt: >-
       תהי $f$ רציפה בכל הישר ומחזורית עם מחזור $T>0$ ($f(x+T)=f(x)$ לכל $x$), עם $\int_0^Tf=0$.
 
@@ -307,7 +307,7 @@ practice:
       - kind: idea
         text: >-
           זו ההכללה של $\frac{\sin x}{x}$: מחזוריות עם ממוצע $0$ נותנת אינטגרלים חסומים (דיריכלה), ומחזוריות של $|f|$
-          עם ממוצע חיובי נותנת בכל מחזור תרומה בגודל $\frac{1}{x}$, כלומר טור הרמוני (כמו משפט 3.3.5 (ג)).
+          עם ממוצע חיובי נותנת בכל מחזור תרומה בגודל $\frac{1}{x}$, כלומר טור הרמוני (כמו משפט 3.4.5 (ג)).
       - kind: computation
         text: >-
           (א) נגדיר $G(c)=\int_c^{c+T}f=\int_0^{c+T}f-\int_0^cf$ (מסקנה 1.4.4א). לפי מסקנה 1.5.6 (גבולות משתנים, $f$
@@ -320,7 +320,7 @@ practice:
           $\left|\int_1^Rf\right|\le\int_{1+kT}^{1+(k+1)T}|f|=A$ (מסקנה 1.4.6 (ד), משפט 1.4.2, ו-(א)).
       - kind: theorem
         text: >-
-          $x^{-p}$ גזירה עם נגזרת רציפה ושלילית, יורדת ושואפת ל-$0$ (כי $p>0$). לפי מבחן דיריכלה (משפט 3.3.3) עם $M=A$,
+          $x^{-p}$ גזירה עם נגזרת רציפה ושלילית, יורדת ושואפת ל-$0$ (כי $p>0$). לפי מבחן דיריכלה (משפט 3.4.3) עם $M=A$,
           $\int_1^\infty\frac{f(x)}{x^p}\,dx$ מתכנס.
       - kind: step
         text: >-
@@ -334,19 +334,19 @@ practice:
       - kind: step
         text: >-
           סוכמים על $k=0,\dots,N-1$ (משפט 1.4.3): $\int_1^{1+NT}\frac{|f(x)|}{x}\,dx\ge\frac{A}{T_1}\sum_{k=2}^{N+1}\frac1k\to\infty$
-          (טענה 3.2.5 באינפי 1). הפונקציה אי-שלילית, ולפי טענה 3.1.10 $\int_1^\infty\frac{|f(x)|}{x}\,dx=\infty$. עם (ב)
+          (טענה 3.2.5 באינפי 1). הפונקציה אי-שלילית, ולפי טענה 3.2.3 $\int_1^\infty\frac{|f(x)|}{x}\,dx=\infty$. עם (ב)
           ב-$p=1$: מתכנס בתנאי.
       - kind: check
         text: >-
-          עם $f=\sin$, $T=2\pi$: (ב) נותן את ההתכנסות של $\int_1^\infty\frac{\sin x}{x^p}\,dx$ לכל $p>0$, ו-(ג) את משפט 3.3.5 (ג).
+          עם $f=\sin$, $T=2\pi$: (ב) נותן את ההתכנסות של $\int_1^\infty\frac{\sin x}{x^p}\,dx$ לכל $p>0$, ו-(ג) את משפט 3.4.5 (ג).
           ההנחה $\int_0^Tf=0$ נחוצה ב-(ב): עם $f\equiv1$ (מחזורית לכל $T$) ו-$p=1$ האינטגרל מתבדר.
       - kind: result
         text: '(ב) מתכנס לכל $p>0$; (ג) $\int_1^\infty\frac{|f|}{x}$ מתבדר, ולכן $\int_1^\infty\frac fx$ מתכנס בתנאי.'
 
-  - id: W-3.3-09
+  - id: W-3.4-09
     level: exam
     qualitative: true
-    objectives: [OBJ-3.3-3]
+    objectives: [OBJ-3.4-3]
     prompt: >-
       נסמן $\operatorname{Si}(R)=\int_0^R\frac{\sin x}{x}\,dx$ ל-$R\ge0$ (עם הערך $1$ לאינטגרנד ב-$0$).
 
@@ -389,20 +389,20 @@ practice:
       - kind: check
         text: >-
           בדיקה מספרית: $\operatorname{Si}(\pi)\approx1.8519$ ו-$\operatorname{Si}(2\pi)\approx1.4182$, ושניהם מעל $0$. ומה
-          עם הגבול $I=\lim_{R\to\infty}\operatorname{Si}(R)$, שקיים לפי משפט 3.3.5 (ב)? לפי הצעד של הסכום המתחלף,
+          עם הגבול $I=\lim_{R\to\infty}\operatorname{Si}(R)$, שקיים לפי משפט 3.4.5 (ב)? לפי הצעד של הסכום המתחלף,
           $\operatorname{Si}(2m\pi)$ עולה ב-$m$ ו-$\operatorname{Si}((2m+1)\pi)$ יורד ב-$m$, ולפי היינה (טענה 4.6.5 (א) באינפי 1)
           שתי הסדרות שואפות ל-$I$. לכן $\operatorname{Si}(2\pi)\le I\le\operatorname{Si}(\pi)$: האינטגרל החלקי "עובר" את הגבול
-          שלו ואחר כך מתנודד סביבו, כמו באיור 3.3א. (הערך $I=\frac\pi2\approx1.5708$, שאלת האתגר W-3.3-c1, אכן בקטע הזה.)
+          שלו ואחר כך מתנודד סביבו, כמו באיור 3.4א. (הערך $I=\frac\pi2\approx1.5708$, שאלת האתגר W-3.4-c1, אכן בקטע הזה.)
       - kind: result
         text: '(א) $\operatorname{Si}(R)>0$ לכל $R>0$; (ב) $\max\operatorname{Si}=\operatorname{Si}(\pi)$.'
 
-  - id: W-3.3-10
+  - id: W-3.4-10
     level: exam
-    objectives: [OBJ-3.3-3]
+    objectives: [OBJ-3.4-3]
     prompt: >-
-      (א) הוכיחו שלכל $R>0$: $\left|\int_R^\infty\frac{\sin x}{x}\,dx\right|\le\frac2R$. (משפט 3.3.5 (ב) נותן זאת רק כש-$R\ge\frac\pi2$.)
+      (א) הוכיחו שלכל $R>0$: $\left|\int_R^\infty\frac{\sin x}{x}\,dx\right|\le\frac2R$. (משפט 3.4.5 (ב) נותן זאת רק כש-$R\ge\frac\pi2$.)
 
-      (ב) נסמן $I=\int_0^\infty\frac{\sin x}{x}\,dx$ (מתכנס לפי משפט 3.3.5 (ב)). מצאו $R$ כך ש-$\left|\int_0^R\frac{\sin x}{x}\,dx-I\right|\le0.01$,
+      (ב) נסמן $I=\int_0^\infty\frac{\sin x}{x}\,dx$ (מתכנס לפי משפט 3.4.5 (ב)). מצאו $R$ כך ש-$\left|\int_0^R\frac{\sin x}{x}\,dx-I\right|\le0.01$,
       והוכיחו, בלי להשתמש בערך של $I$.
     answer: >-
       (א) בחלקים על $[R,X]$ עם $u=\frac1x$, $v=-\cos x$, ואחר כך $X\to\infty$. (ב) $R=200$: המרחק מ-$I$ הוא הזנב, ו-$\frac{2}{200}=0.01$.
@@ -421,7 +421,7 @@ practice:
           $\left|\int_R^X\frac{\sin x}{x}\,dx\right|\le\frac1R+\frac1X+\int_R^X\frac{dx}{x^2}=\frac1R+\frac1X+\frac1R-\frac1X=\frac2R$.
       - kind: step
         text: >-
-          לפי משפט 3.3.5 (ב) האינטגרל מתכנס, ולפי טענה 3.1.5 (ד) $\int_R^X\frac{\sin x}{x}\,dx\to\int_R^\infty\frac{\sin x}{x}\,dx$
+          לפי משפט 3.4.5 (ב) האינטגרל מתכנס, ולפי טענה 3.1.5 (ד) $\int_R^X\frac{\sin x}{x}\,dx\to\int_R^\infty\frac{\sin x}{x}\,dx$
           כש-$X\to\infty$. לפי שימור אי-שוויון חלש בגבול (טענה 4.6.5 (ג) באינפי 1), $\left|\int_R^\infty\frac{\sin x}{x}\,dx\right|\le\frac2R$.
       - kind: step
         text: >-
@@ -433,16 +433,16 @@ practice:
         text: >-
           בדיקה מספרית: חישוב נומרי של הזנב נותן $\int_{200}^\infty\frac{\sin x}{x}\,dx\approx0.0024$, בתוך $0.01$, ואף קטן
           פי ארבעה. החסם $\frac2R$ אינו הדוק, אבל הוא מוכח, והמספר הוא רק עדות. (הערך $I=\frac\pi2$ הוא שאלת האתגר
-          W-3.3-c1; התרגיל הזה אינו תלוי בו.)
+          W-3.4-c1; התרגיל הזה אינו תלוי בו.)
       - kind: result
         text: '(א) $\left|\int_R^\infty\frac{\sin x}{x}\,dx\right|\le\frac2R$ לכל $R>0$; (ב) $R=200$.'
 
 challenge:
-  - id: W-3.3-c1
+  - id: W-3.4-c1
     stars: 1
-    objectives: [OBJ-3.3-3]
+    objectives: [OBJ-3.4-3]
     prompt: >-
-      בשאלה הזו נוכיח ש-$\int_0^\infty\frac{\sin x}{x}\,dx=\frac\pi2$. לפי משפט 3.3.5 (ב) האינטגרל מתכנס; נשאר למצוא את
+      בשאלה הזו נוכיח ש-$\int_0^\infty\frac{\sin x}{x}\,dx=\frac\pi2$. לפי משפט 3.4.5 (ב) האינטגרל מתכנס; נשאר למצוא את
       ערכו. לכל $n\in\mathbb{N}$ נסמן $D_n(t)=\frac12+\sum_{k=1}^n\cos(kt)$.
 
       (א) הוכיחו שלכל $t\in(0,\pi]$ מתקיים $D_n(t)=\frac{\sin((n+\frac12)t)}{2\sin(t/2)}$, וש-$\int_0^\pi D_n(t)\,dt=\frac\pi2$.
@@ -453,12 +453,12 @@ challenge:
       (ג) הוכיחו שהפונקציה $h(t)=\frac{1}{2\sin(t/2)}-\frac1t$ ל-$t\in(0,\pi]$, עם $h(0)=0$, רציפה ב-$[0,\pi]$.
 
       (ד) הסיקו ש-$\int_0^{(n+\frac12)\pi}\frac{\sin u}{u}\,du\to\frac\pi2$ כש-$n\to\infty$, ומכאן ש-$\int_0^\infty\frac{\sin x}{x}\,dx=\frac\pi2$.
-      למה (ד) צריך את משפט 3.3.5 (ב)?
+      למה (ד) צריך את משפט 3.4.5 (ב)?
     answer: >-
       (א) $2\cos(kt)\sin\frac t2=\sin((k+\frac12)t)-\sin((k-\frac12)t)$, וסכום טלסקופי; האינטגרל של כל $\cos(kt)$ על $[0,\pi]$
       הוא $0$. (ב) על כל קטע של החלוקה, $h-m_i$ תורם לכל היותר $(M_i-m_i)\Delta t_i$, והקבוע $m_i$ לכל היותר $\frac{2|m_i|}{\lambda}$.
       (ג) $h=\frac{t-2\sin(t/2)}{2t\sin(t/2)}$ ולופיטל פעמיים. (ד) $\frac{\sin((n+\frac12)t)}{t}=D_n(t)-h(t)\sin((n+\frac12)t)$,
-      הצבה $u=(n+\frac12)t$, ומשפט 3.3.5 (ב) כדי שהגבול לאורך $R_n=(n+\frac12)\pi$ יהיה הגבול על פני כל $R$.
+      הצבה $u=(n+\frac12)t$, ומשפט 3.4.5 (ב) כדי שהגבול לאורך $R_n=(n+\frac12)\pi$ יהיה הגבול על פני כל $R$.
     solution:
       - kind: idea
         text: >-
@@ -535,17 +535,17 @@ challenge:
           $\int_0^\pi\psi_n\to\frac\pi2$.
       - kind: step
         text: >-
-          (ד) **2. הצבה.** תהי $s(u)=\frac{\sin u}{u}$ ל-$u>0$ ו-$s(0)=1$, רציפה ב-$[0,\infty)$ (משפט 3.3.5 (א)). עם
+          (ד) **2. הצבה.** תהי $s(u)=\frac{\sin u}{u}$ ל-$u>0$ ו-$s(0)=1$, רציפה ב-$[0,\infty)$ (משפט 3.4.5 (א)). עם
           $\varphi(t)=\left(n+\frac12\right)t$ על $[0,\pi]$: $s(\varphi(t))\,\varphi'(t)=\psi_n(t)$ לכל $t\in[0,\pi]$ (ב-$t=0$:
           $1\cdot\left(n+\frac12\right)$). לפי כלל ההצבה (משפט 2.1.5), $\int_0^\pi\psi_n=\int_0^{(n+\frac12)\pi}s(u)\,du$.
       - kind: theorem
         text: >-
-          (ד) **3. הגבול.** לפי משפט 3.3.5 (ב), הגבול $I=\lim_{R\to\infty}\int_0^Rs$ קיים. לפי היינה (טענה 4.6.5 (א) באינפי 1),
+          (ד) **3. הגבול.** לפי משפט 3.4.5 (ב), הגבול $I=\lim_{R\to\infty}\int_0^Rs$ קיים. לפי היינה (טענה 4.6.5 (א) באינפי 1),
           לאורך $R_n=\left(n+\frac12\right)\pi\to\infty$ מתקיים $\int_0^{R_n}s\to I$. לפי שלבים 1–2, אותה סדרה שואפת
           ל-$\frac\pi2$. הגבול של סדרה יחיד, ולכן $I=\frac\pi2$.
       - kind: check
         text: >-
-          **למה צריך את 3.3.5 (ב).** שלבים 1–2 נותנים את הגבול רק לאורך הסדרה $R_n$. בלי לדעת מראש שהגבול על פני כל
+          **למה צריך את 3.4.5 (ב).** שלבים 1–2 נותנים את הגבול רק לאורך הסדרה $R_n$. בלי לדעת מראש שהגבול על פני כל
           $R$ ממשי קיים, סדרה אחת לא אומרת דבר: $\int_0^{2k\pi}\sin x\,dx=0$ לכל $k$, ו-$\int_0^\infty\sin x\,dx$ אינו
           מתכנס. בדיקות ב-sympy: ב-$t=0.7$ ו-$n=5$ שני האגפים של (א) שונים בכ-$3\cdot10^{-16}$; $\int_0^\pi D_3=\frac\pi2$;
           $h(t)\to0$ כש-$t\to0^+$; ו-$\int_0^\infty\frac{\sin x}{x}\,dx=\frac\pi2$.
@@ -562,9 +562,9 @@ challenge:
       verified: 2026-11-30
       adapted: true
 
-  - id: W-3.3-c2
+  - id: W-3.4-c2
     stars: 2
-    objectives: [OBJ-3.3-2]
+    objectives: [OBJ-3.4-2]
     prompt: >-
       הוכיחו שהגבול $\lim_{B\to\infty}\int_0^B\sin x\,\sin\left(x^2\right)dx$ קיים, כלומר ש-$\int_0^\infty\sin x\,\sin(x^2)\,dx$
       מתכנס.
@@ -575,7 +575,7 @@ challenge:
       - kind: idea
         text: >-
           המכפלה של שתי תנודות היא סכום של שתי תנודות, $\cos(x^2-x)$ ו-$\cos(x^2+x)$. בכל אחת הפאזה $x^2\pm x$ עולה
-          ממש ב-$[1,\infty)$, ולכן אפשר להציב אותה כמשתנה חדש (טענה 3.1.8), כמו בטענה 3.3.6. אחרי ההצבה זה
+          ממש ב-$[1,\infty)$, ולכן אפשר להציב אותה כמשתנה חדש (טענה 3.2.1), כמו בטענה 3.4.6. אחרי ההצבה זה
           $\cos t$ כפול גורם שיורד לאפס: דיריכלה.
       - kind: computation
         text: >-
@@ -588,21 +588,21 @@ challenge:
       - kind: step
         text: >-
           $\cos(x^2+x)$: נציב $x=\psi(t)=\frac{-1+\sqrt{1+4t}}{2}$ ל-$t\in[2,\infty)$, ההפוכה של $t=x^2+x$ ב-$[1,\infty)$.
-          $\psi'(t)=\frac{1}{\sqrt{1+4t}}>0$ רציפה, $\psi(2)=1$ ו-$\psi(t)\to\infty$. לפי טענה 3.1.8, $\int_1^\infty\cos(x^2+x)\,dx$
+          $\psi'(t)=\frac{1}{\sqrt{1+4t}}>0$ רציפה, $\psi(2)=1$ ו-$\psi(t)\to\infty$. לפי טענה 3.2.1, $\int_1^\infty\cos(x^2+x)\,dx$
           מתכנס אם ורק אם $\int_2^\infty\frac{\cos t}{\sqrt{1+4t}}\,dt$ מתכנס.
       - kind: step
         text: >-
           $\cos(x^2-x)$: נציב $x=\psi(t)=\frac{1+\sqrt{1+4t}}{2}$ ל-$t\in[0,\infty)$, ההפוכה של $t=x^2-x$ ב-$[1,\infty)$.
-          $\psi'(t)=\frac{1}{\sqrt{1+4t}}>0$, $\psi(0)=1$, $\psi(t)\to\infty$, ולפי טענה 3.1.8 מתקבל $\int_0^\infty\frac{\cos t}{\sqrt{1+4t}}\,dt$.
+          $\psi'(t)=\frac{1}{\sqrt{1+4t}}>0$, $\psi(0)=1$, $\psi(t)\to\infty$, ולפי טענה 3.2.1 מתקבל $\int_0^\infty\frac{\cos t}{\sqrt{1+4t}}\,dt$.
       - kind: theorem
         text: >-
           $\left|\int_c^R\cos t\,dt\right|\le2$ לכל $c\le R$, ו-$(1+4t)^{-1/2}$ גזירה עם נגזרת $-2(1+4t)^{-3/2}$ רציפה ושלילית,
-          יורדת ושואפת ל-$0$. לפי מבחן דיריכלה (משפט 3.3.3) שני האינטגרלים מתכנסים.
+          יורדת ושואפת ל-$0$. לפי מבחן דיריכלה (משפט 3.4.3) שני האינטגרלים מתכנסים.
       - kind: check
         text: >-
           בדיקה מספרית: $\int_0^{20}\sin x\sin(x^2)\,dx\approx0.5035$ ו-$\int_0^{40}\approx0.4974$, קרובים זה לזה, כמו שמצופה
           מאינטגרל מתכנס; זו עדות, וההוכחה היא ההצבה ודיריכלה. (הפתרון שבמקור עובר דרך אינטגרציה בחלקים פעמיים; כאן
-          ההצבה של טענה 3.1.8 מקצרת את הדרך.)
+          ההצבה של טענה 3.2.1 מקצרת את הדרך.)
       - kind: result
         text: 'האינטגרל $\int_0^\infty\sin x\sin(x^2)\,dx$ מתכנס, כלומר הגבול קיים.'
     source:

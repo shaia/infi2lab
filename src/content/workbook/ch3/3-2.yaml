@@ -1,0 +1,528 @@
+# Workbook of lesson 3.2 — substitution, the Cauchy criterion and convergence without f → 0.
+# Objectives (src/course.ts):
+#   OBJ-3.2-1  substitute in an improper integral, also by a substitution that turns a finite problem point into a ray
+#   OBJ-3.2-2  state and prove the Cauchy criterion; a non-negative integrand converges iff the partial integrals are bounded
+#   OBJ-3.2-3  explain why convergence does not force f → 0; prove that monotonicity or uniform continuity does
+# W-3.2-06, W-3.2-08 and W-3.2-c2 moved here from the workbook of 3.1 when the lesson was split (2026-11-30).
+# Every number below was evaluated with sympy / mpmath on 2026-11-30: 1/2, π, ≈ 0.818 (probe), 2/e ≈ 0.735759, the windows
+# ∫_{kπ}^{2kπ} sin²x/x ≈ 0.338, 0.347 (≥ 1/4), ln(1 + ln 2/ln R) ≈ 0.04895 at R = 10⁶, π/(2√2) ≈ 1.110721,
+# Putnam 1980 A3 = π/4 ≈ 0.785398, ∫₀^{π/2} ln sin x ≈ −1.08879 = −(π/2) ln 2.
+# Challenge sources opened in this session (2026-11-30): the Putnam archive page and E. A. Bender's UCSD supplement cited below.
+lesson: '3.2'
+practice:
+  - id: W-3.2-01
+    level: basic
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      חשבו בעזרת הצבה, וכתבו בכל סעיף לאן עוברת כל נקודה בעייתית:
+
+      (א) $\int_0^\infty\frac{e^{-x}}{\left(1+e^{-x}\right)^2}\,dx$
+
+      (ב) $\int_0^1\frac{dx}{\sqrt{x(1-x)}}$
+    answer: '(א) $\frac12$; (ב) $\pi$.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) ההצבה $u=e^{-x}$ שולחת את הקרן $[0,\infty)$ אל $(0,1]$, ואת $\infty$ אל $0$; האינטגרנד החדש, $\frac{1}{(1+u)^2}$,
+          רציף בכל $[0,1]$, ולכן מתקבל אינטגרל רימן. (ב) יש שתי נקודות בעייתיות, $0$ ו-$1$; מפצלים ב-$\frac12$, וההצבה
+          $x=\sin^2\theta$ הופכת כל חלק לאינטגרל של הקבוע $2$.
+      - kind: step
+        text: >-
+          (א) בלשון טענה 3.2.1 (ב): $f(u)=\frac{1}{(1+u)^2}$ רציפה ב-$(0,1]$; $\varphi(x)=e^{-x}$ על $[0,\infty)$, עם
+          $\varphi'(x)=-e^{-x}<0$ רציפה, $\varphi(0)=1$, ו-$\varphi(x)\to0$ כש-$x\to\infty$. אז
+          $f(\varphi(x))\big(-\varphi'(x)\big)=\frac{e^{-x}}{\left(1+e^{-x}\right)^2}$, האינטגרנד שלנו.
+      - kind: computation
+        text: >-
+          (א) לפי הטענה, האינטגרל שלנו מתכנס אם ורק אם $\int_0^1\frac{du}{(1+u)^2}$ מתכנס, ואז הם שווים. זה אינטגרל רימן (טענה
+          3.1.3 (א)): $\Big[-\frac{1}{1+u}\Big]_0^1=-\frac12+1=\frac12$.
+      - kind: step
+        text: >-
+          (ב) $g(x)=\frac{1}{\sqrt{x(1-x)}}$ רציפה ב-$(0,1)$. ל-$x\in\left(0,\frac12\right]$, $x(1-x)\le x$, ולכן
+          $g(x)\ge\frac1{\sqrt x}$: $0$ בעייתית; ו-$g(1-x)=g(x)$, ולכן גם $1$. לפי הגדרה 3.1.4 מפצלים ב-$\frac12$.
+      - kind: computation
+        text: >-
+          (ב) $\int_0^{1/2}g$: לפי טענה 3.2.1 (ג) עם $\varphi(\theta)=\sin^2\theta$ על $\left(0,\frac\pi4\right]$: $\varphi'(\theta)=2\sin\theta\cos\theta>0$
+          ורציפה, $\varphi\left(\frac\pi4\right)=\frac12$, ו-$\varphi(\theta)\to0$ כש-$\theta\to0^+$. שם $\sin\theta,\cos\theta>0$, ולכן
+          $g(\varphi(\theta))\varphi'(\theta)=\frac{2\sin\theta\cos\theta}{\sin\theta\cos\theta}=2$, ו-$\int_0^{1/2}g=\int_0^{\pi/4}2\,d\theta=\frac\pi2$.
+      - kind: computation
+        text: >-
+          (ב) $\int_{1/2}^1g$: לפי טענה 3.2.1 (א) עם אותה $\varphi$ על $\left[\frac\pi4,\frac\pi2\right)$: $\varphi'>0$ שם,
+          $\varphi\left(\frac\pi4\right)=\frac12$, ו-$\varphi(\theta)\to1$ כש-$\theta\to\frac\pi2^-$. שוב האינטגרנד החדש הוא $2$, ו-$\int_{1/2}^1g=\int_{\pi/4}^{\pi/2}2\,d\theta=\frac\pi2$.
+          שני החלקים מתכנסים, ו-$\int_0^1g=\pi$.
+      - kind: check
+        text: >-
+          בפונקציות קדומות: ב-(א) $\left(\frac{1}{1+e^{-x}}\right)'=\frac{e^{-x}}{(1+e^{-x})^2}$, והגבול באינסוף פחות הערך ב-$0$ הוא
+          $1-\frac12=\frac12$. ב-(ב) $\left(2\arcsin\sqrt x\right)'=\frac{1}{\sqrt{x(1-x)}}$, ו-$2\arcsin\sqrt x$ רציפה בכל $[0,1]$:
+          $2\cdot\frac\pi2-0=\pi$. sympy נותן את אותם ערכים.
+      - kind: result
+        text: '(א) $\frac12$; (ב) $\pi$.'
+
+  - id: W-3.2-02
+    level: basic
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      (א) הוכיחו ש-$\int_1^\infty\frac{dx}{x^2+\sin^2x}$ מתכנס, ושערכו לכל היותר $1$.
+
+      (ב) הוכיחו ש-$\int_1^\infty\frac{2+\sin x}{x}\,dx$ מתבדר.
+    answer: '(א) מתכנס, וערכו לכל היותר $1$; (ב) מתבדר.'
+    solution:
+      - kind: idea
+        text: >-
+          שני האינטגרנדים חיוביים. לפי טענה 3.2.3 די לחסום מלעיל את האינטגרל החלקי (א), או להראות שאינו חסום (ב). את
+          האינטגרל החלקי משווים, על הקטע הסגור $[1,R]$, לאינטגרל של פונקציה פשוטה, לפי משפט 1.4.2.
+      - kind: step
+        text: >-
+          (א) $f(x)=\frac{1}{x^2+\sin^2x}$ רציפה ב-$[1,\infty)$, ו-$0<f(x)\le\frac1{x^2}$ כי $\sin^2x\ge0$. לכל $R>1$, לפי משפטים
+          1.4.2 ו-1.5.5: $F(R)=\int_1^Rf\le\int_1^R\frac{dx}{x^2}=1-\frac1R<1$.
+      - kind: theorem
+        text: >-
+          (א) $f\ge0$ ו-$F$ חסומה מלעיל ב-$1$; לפי טענה 3.2.3 $\int_1^\infty f$ מתכנס, ולפי מסקנה 4.6.10 (א) באינפי 1 ערכו
+          $\sup F\le1$.
+      - kind: step
+        text: >-
+          (ב) $g(x)=\frac{2+\sin x}{x}$ רציפה ב-$[1,\infty)$, ו-$g(x)\ge\frac1x>0$ כי $\sin x\ge-1$. לכל $R>1$:
+          $\int_1^Rg\ge\int_1^R\frac{dx}x=\ln R$, שאינו חסום (למה 6.10.2א באינפי 1).
+      - kind: theorem
+        text: '(ב) $g\ge0$ והאינטגרל החלקי אינו חסום; לפי טענה 3.2.3 $\int_1^\infty g=\infty$.'
+      - kind: check
+        text: >-
+          חישוב מספרי (בדיקה, לא הוכחה) של (א) נותן בערך $0.818$, בין $0$ ל-$1$. ובשני הסעיפים השתמשנו בכך שהאינטגרנד אי-שלילי:
+          בלי זה חסם על $F$ אינו מספיק.
+      - kind: result
+        text: '(א) מתכנס, וערכו לכל היותר $1$; (ב) $\int_1^\infty\frac{2+\sin x}{x}\,dx=\infty$.'
+
+  - id: W-3.2-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.2-3]
+    prompt: >-
+      תהי $f$ רציפה ב-$[1,\infty)$, ונניח ש-$\int_1^\infty f$ מתכנס. הוכיחו או הפריכו:
+
+      (א) אם $\lim_{x\to\infty}f(x)$ קיים, הוא שווה $0$.
+
+      (ב) $f$ חסומה ב-$[1,\infty)$.
+
+      (ג) אם $f\ge0$ ו-$f$ חסומה, אז $f(x)\to0$ כש-$x\to\infty$.
+    answer: '(א) נכון; (ב) לא נכון; (ג) לא נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) היא טענה 3.2.4 (ב). את (ב) ואת (ג) מפריכות שתי פונקציות הקוצים של טענה 3.2.4 (א): הקוצים הגבוהים אינם חסומים,
+          והקוצים בגובה $1$ חסומים ואינם שואפים לאפס.
+      - kind: theorem
+        text: '(א) לפי טענה 3.2.4 (ב) עם $a=1$: אם הגבול קיים (סופי או אינסופי), הוא $0$. נכון.'
+      - kind: step
+        text: >-
+          (ב) הפונקציה $g$ של טענה 3.2.4 (א), עם $h_n=n$ ו-$w_n=\frac1{n^3}$: רציפה, $\int_1^\infty g$ מתכנס, ו-$g(n)=n$ לכל
+          $n\ge2$, ולכן אינה חסומה. לא נכון.
+      - kind: step
+        text: >-
+          (ג) הפונקציה $f$ של טענה 3.2.4 (א), עם $h_n=1$ ו-$w_n=\frac1{n^2}$: רציפה, $0\le f\le1$, ו-$\int_1^\infty f$ מתכנס. אבל
+          $f(n)=1$ ו-$f\left(n+\frac12\right)=0$ לכל $n\ge2$; לפי היינה (טענה 4.6.5 (א) באינפי 1) אין ל-$f$ גבול באינסוף, ובפרט
+          $f(x)\not\to0$. לא נכון.
+      - kind: check
+        text: >-
+          ההשוואה לטורים: אם $\sum a_n$ מתכנס, אז $a_n\to0$, ולכן הסדרה גם חסומה; ב-(ב) וב-(ג) התשובה לטורים הייתה "נכון".
+          לאינטגרלים שורד רק (א), כשמניחים מראש שיש גבול.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון (קוצים גבוהים); (ג) לא נכון (קוצים בגובה $1$).'
+
+  - id: W-3.2-04
+    level: mid
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      (א) הוכיחו ש-$\int_0^1\frac{1}{x^2}\cos\frac1x\,dx$ מתבדר.
+
+      (ב) הוכיחו ש-$\int_0^1\frac{e^{-1/x}}{x^3}\,dx$ מתכנס, וחשבו את ערכו. האם $0$ היא נקודה בעייתית שלו?
+    answer: '(א) מתבדר; (ב) $\frac2e$; $0$ אינה נקודה בעייתית.'
+    solution:
+      - kind: idea
+        text: >-
+          שני האינטגרנדים תלויים ב-$\frac1x$. ההצבה $x=\frac1t$ (טענה 3.2.1 (ב)) שולחת את $(0,1]$ אל $[1,\infty)$ ואת $0$
+          לאינסוף: (א) הופך ל-$\int_1^\infty\cos t\,dt$, ו-(ב) ל-$\int_1^\infty te^{-t}\,dt$.
+      - kind: step
+        text: >-
+          ההצבה: $\varphi(t)=\frac1t$ על $[1,\infty)$, $\varphi'(t)=-\frac1{t^2}<0$ ורציפה, $\varphi(1)=1$, ו-$\varphi(t)\to0$
+          כש-$t\to\infty$. לכל $f$ רציפה ב-$(0,1]$, לפי טענה 3.2.1 (ב): $\int_0^1f$ מתכנס אם ורק אם $\int_1^\infty\frac{f(1/t)}{t^2}\,dt$
+          מתכנס, ואז הם שווים.
+      - kind: computation
+        text: >-
+          (א) $f(x)=\frac{\cos(1/x)}{x^2}$: $\frac{f(1/t)}{t^2}=\frac{t^2\cos t}{t^2}=\cos t$. $\int_1^R\cos t\,dt=\sin R-\sin1$; לאורך
+          $R_n=2\pi n$ זה $-\sin1$, ולאורך $R_n=2\pi n+\frac\pi2$ זה $1-\sin1$. לפי היינה (טענה 4.6.5 (א) באינפי 1) אין גבול,
+          $\int_1^\infty\cos t\,dt$ מתבדר, ולכן גם $\int_0^1f$.
+      - kind: computation
+        text: >-
+          (ב) $f(x)=\frac{e^{-1/x}}{x^3}$: $\frac{f(1/t)}{t^2}=\frac{t^3e^{-t}}{t^2}=te^{-t}$. לפי טענה 3.1.6 (א) עם $G(t)=-(t+1)e^{-t}$,
+          $G'(t)=te^{-t}$, ו-$G(R)\to0$ (למה 6.10.2א באינפי 1): $\int_1^\infty te^{-t}\,dt=0-G(1)=\frac2e$.
+      - kind: step
+        text: >-
+          האם $0$ בעייתית? ב-(א) כן: $f\left(\frac{1}{2\pi n}\right)=4\pi^2n^2\to\infty$. ב-(ב) לא: עם $t=\frac1x$, $f(x)=t^3e^{-t}\to0$
+          כש-$x\to0^+$ (למה 6.10.2א והיינה), ולכן $f$ חסומה ליד $0$, ולפי טענה 3.1.3 (ב) $\int_0^1f$ הוא אינטגרל רימן. ההצבה
+          חישבה אותו בכל זאת: טענה 3.2.1 אינה דורשת שהנקודה תהיה בעייתית.
+      - kind: check
+        text: >-
+          חישוב מספרי של (ב) נותן $0.735759$, ו-$\frac2e\approx0.735759$. ב-(א) המחיר של "$\frac1{x^2}$" ליד $0$ בדיוק מתקזז עם
+          הנגזרת של $\frac1t$, ונשאר $\cos t$, שהאינטגרל שלו מתנודד.
+      - kind: result
+        text: '(א) מתבדר; (ב) $\int_0^1\frac{e^{-1/x}}{x^3}\,dx=\frac2e$, ו-$0$ אינה נקודה בעייתית.'
+
+  - id: W-3.2-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.2-3, OBJ-3.2-2]
+    prompt: >-
+      (א) תהי $f$ רציפה ב-$[a,\infty)$, ו-$\int_a^\infty f$ מתכנס. הוכיחו שלכל $c>0$ ולכל $M$ יש $x>M$ עם $|f(x)|<c$.
+
+      (ב) הוכיחו או הפריכו: המסקנה של (א) נכונה גם כש-$f$ אינטגרבילית בכל קטע $[a,R]$, אבל לא בהכרח רציפה.
+    answer: '(א) הוכחה בשלילה, עם ערך הביניים וקריטריון קושי; (ב) לא נכון: פונקציית מדרגות שערכיה $\pm1$.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) אם $|f|\ge c$ מנקודה מסוימת, אז לפי ערך הביניים $f$ אינה מחליפה סימן שם, כלומר $f\ge c$ או $f\le-c$, וכל חלון
+          באורך $\frac1c$ נושא שטח $1$ לפחות: קריטריון קושי נכשל. (ב) בלי רציפות $f$ יכולה לקפוץ בין $1$ ל-$-1$; על קטעים
+          מתחלפים שאורכם הולך וקטן השטחים מבטלים זה את זה.
+      - kind: step
+        text: >-
+          (א) נניח בשלילה שיש $c>0$ ו-$M$ עם $|f(x)|\ge c$ לכל $x>M$. אז ל-$f$ אין אפס ב-$(M,\infty)$, ולכן אין בה $x_1,x_2$ עם
+          $f(x_1)>0>f(x_2)$: לפי משפט ערך הביניים (משפט 5.3.2 באינפי 1) היה ביניהם אפס. לכן $f\ge c$ בכל $(M,\infty)$, או
+          $f\le-c$ בכל $(M,\infty)$.
+      - kind: step
+        text: >-
+          (א) במקרה $f\ge c$: לכל $R_1>M$, עם $R_2=R_1+\frac1c$, לפי משפט 1.4.2 $\int_{R_1}^{R_2}f\ge c\cdot\frac1c=1$. עם
+          $\varepsilon=1$ התנאי של משפט 3.2.2 נכשל, ו-$\int_a^\infty f$ מתבדר, בסתירה. במקרה $f\le-c$ אותו טיעון על $-f$,
+          שהאינטגרל שלה מתכנס לפי טענה 3.1.5 (א).
+      - kind: step
+        text: >-
+          (ב) הבנייה, עם $a=0$: $s_0=0$ ו-$s_k=s_{k-1}+\frac2k$, כלומר $s_k=2\left(1+\frac12+\dots+\frac1k\right)\to\infty$ (הטור
+          ההרמוני, טענה 3.2.5 באינפי 1). נגדיר $f=1$ על $\left[s_{k-1},s_{k-1}+\frac1k\right)$ ו-$f=-1$ על
+          $\left[s_{k-1}+\frac1k,s_k\right)$, לכל $k$. הקטעים מכסים את $[0,\infty)$, $|f|=1$ בכל נקודה, ובכל $[0,R]$ יש ל-$f$
+          מספר סופי של קפיצות, ולכן היא אינטגרבילית שם (משפט 1.3.4).
+      - kind: step
+        text: >-
+          (ב) נסמן $F(R)=\int_0^Rf$. כל זוג קטעים תורם $\frac1k-\frac1k=0$, ולכן $F(s_k)=0$; ול-$R\in[s_{k-1},s_k]$, $F$ עולה
+          מ-$0$ עד $\frac1k$ ויורדת חזרה, כך ש-$0\le F(R)\le\frac1k$. יהי $\varepsilon>0$ ו-$K$ עם $\frac1K<\varepsilon$. לכל
+          $R>s_K$ יש $k>K$ עם $R\in[s_{k-1},s_k]$, ולכן $|F(R)|\le\frac1k<\varepsilon$. לכן $\int_0^\infty f=0$ מתכנס, ואילו
+          $|f(x)|=1\ge\frac12$ לכל $x$: המסקנה של (א) נכשלת עם $c=\frac12$.
+      - kind: check
+        text: >-
+          הרציפות שימשה ב-(א) פעם אחת, במשפט ערך הביניים, והדוגמה של (ב) עוקפת בדיוק אותו: היא מחליפה סימן בלי לעבור באפס.
+          ו-(א) אינו אומר ש-$f\to0$: בקוצים של טענה 3.2.4 יש נקודות שבהן $f=0$ רחוק כרצוננו, ובכל זאת $f(n)=1$.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון: יש $f$ אינטגרבילית עם $|f|=1$ בכל נקודה ו-$\int_0^\infty f=0$.'
+
+  - id: W-3.2-06
+    level: mid
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      הוכיחו בעזרת קריטריון קושי (משפט 3.2.2) ש-$\int_1^\infty\frac{\sin^2x}{x}\,dx$ מתבדר, אף ש-$\frac{\sin^2x}x\to0$.
+    answer: >-
+      לכל $n\in\mathbb{N}$: $\int_{n\pi}^{2n\pi}\frac{\sin^2x}x\,dx\ge\frac14$, ולכן תנאי קושי נכשל עם $\varepsilon=\frac14$.
+    solution:
+      - kind: idea
+        text: >-
+          על כל קטע באורך $\pi$ השטח מתחת ל-$\sin^2$ הוא $\frac\pi2$, והמכנה $x$ לכל היותר הקצה הימני. על $n$ קטעים כאלה
+          בין $n\pi$ ל-$2n\pi$ כל אחד תורם לפחות $\frac{1}{4n}$, והסכום לפחות $\frac14$: חלון ארוך מספיק, רחוק כרצוננו, עם
+          שטח שאינו קטן.
+      - kind: computation
+        text: >-
+          $\sin^2x=\frac{1-\cos2x}{2}$, עם פונקציה קדומה $\frac x2-\frac{\sin2x}{4}$; לכן לכל $j\in\mathbb{N}$:
+          $\int_{j\pi}^{(j+1)\pi}\sin^2x\,dx=\frac\pi2$.
+      - kind: step
+        text: >-
+          על $[j\pi,(j+1)\pi]$: $\frac{\sin^2x}{x}\ge\frac{\sin^2x}{(j+1)\pi}$, ולפי משפט 1.4.2:
+          $\int_{j\pi}^{(j+1)\pi}\frac{\sin^2x}x\,dx\ge\frac{1}{(j+1)\pi}\cdot\frac\pi2=\frac{1}{2(j+1)}$.
+      - kind: step
+        text: >-
+          לכל $n\in\mathbb{N}$, לפי משפט 1.4.3: $\int_{n\pi}^{2n\pi}\frac{\sin^2x}x\,dx=\sum_{j=n}^{2n-1}\int_{j\pi}^{(j+1)\pi}\ge\sum_{j=n}^{2n-1}\frac{1}{2(j+1)}\ge n\cdot\frac{1}{4n}=\frac14$,
+          כי $j+1\le2n$ בכל אחד מ-$n$ המחוברים.
+      - kind: theorem
+        text: >-
+          ניקח $\varepsilon=\frac14$. לכל $M$ יש $n$ עם $n\pi>M$; עם $R_1=n\pi$, $R_2=2n\pi$ מתקיים $R_2>R_1>M$ ו-$\left|\int_{R_1}^{R_2}\frac{\sin^2x}x\,dx\right|\ge\frac14$.
+          לכן התנאי של משפט 3.2.2 אינו מתקיים, והאינטגרל מתבדר.
+      - kind: check
+        text: >-
+          חישוב נומרי: $\int_\pi^{2\pi}\frac{\sin^2x}x\,dx\approx0.338$ ו-$\int_{50\pi}^{100\pi}\approx0.347$, מעל $\frac14$. השאיפה
+          לאפס אינה מספיקה, כמו ב-$\frac1x$: $\frac{\sin^2x}{x}$ היא "בממוצע" $\frac{1}{2x}$.
+      - kind: result
+        text: '$\int_1^\infty\frac{\sin^2x}{x}\,dx$ מתבדר.'
+
+  - id: W-3.2-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      תהי $f$ אינטגרבילית בכל $[a,R]$, $a>0$.
+
+      (א) הוכיחו: אם $\int_a^\infty f$ מתכנס, אז $\int_R^{2R}f\to0$ כש-$R\to\infty$.
+
+      (ב) הוכיחו או הפריכו: אם $\int_R^{2R}f\to0$ כש-$R\to\infty$, אז $\int_a^\infty f$ מתכנס.
+    answer: '(א) נכון, מקריטריון קושי; (ב) לא נכון: $f(x)=\frac{1}{x\ln x}$ ב-$[2,\infty)$.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) החלונות $[R,2R]$ הם חלק מהזוגות $R_2>R_1>M$ של קריטריון קושי. (ב) כאן רוחב החלון גדל עם $R$, וזה חזק יותר מחלון
+          ברוחב קבוע, אבל עדיין לא **כל** החלונות. ב-$\frac{1}{x\ln x}$ החלון $[R,2R]$ נושא $\ln\left(1+\frac{\ln2}{\ln R}\right)\to0$,
+          ובכל זאת $\int_2^R=\ln\ln R-\ln\ln2\to\infty$.
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$ ו-$M$ ממשפט 3.2.2. לכל $R>\max(M,a)$, עם $R_1=R$ ו-$R_2=2R>R_1>M$: $\left|\int_R^{2R}f\right|<\varepsilon$.
+      - kind: computation
+        text: >-
+          (ב) $f(x)=\frac1{x\ln x}$ רציפה ב-$[2,\infty)$, ו-$G(x)=\ln\ln x$ מקיימת $G'(x)=\frac1{\ln x}\cdot\frac1x=f(x)$ ל-$x>1$. לפי
+          משפט 1.5.5: $\int_R^{2R}f=\ln\ln(2R)-\ln\ln R=\ln\frac{\ln2+\ln R}{\ln R}=\ln\left(1+\frac{\ln2}{\ln R}\right)$.
+      - kind: step
+        text: >-
+          (ב) $\ln R\to\infty$, ולכן $1+\frac{\ln2}{\ln R}\to1$, ו-$\ln$ רציפה ב-$1$: החלון שואף ל-$\ln1=0$. אבל
+          $\int_2^Rf=\ln\ln R-\ln\ln2\to\infty$, כי $\ln\ln R\to\infty$ (הרכבה של שתי פונקציות ששואפות לאינסוף), ולכן
+          $\int_2^\infty f$ מתבדר.
+      - kind: check
+        text: >-
+          ב-$R=10^6$ החלון $\int_R^{2R}f$ הוא בערך $0.0490$ (sympy), ו-$\ln\ln(10^6)\approx2.63$: החלונות קטנים, והסכום גדל לאט
+          מאוד. החלונות $[2^k,2^{k+1}]$ נושאים $\ln\left(1+\frac1k\right)$ כל אחד, וסכום אלה הוא $\ln(K+1)$, שאינו חסום.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון: ל-$\frac{1}{x\ln x}$ החלונות $[R,2R]$ שואפים לאפס והאינטגרל מתבדר.'
+
+  - id: W-3.2-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.2-3]
+    prompt: >-
+      (א) הוכיחו שיש פונקציה רציפה $f$ ב-$[1,\infty)$ עם $f(x)>0$ לכל $x$, כך ש-$\int_1^\infty f$ מתכנס ו-$f$ אינה חסומה
+      באף קרן $[M,\infty)$.
+
+      (ב) הוכיחו שפונקציה כזו אינה מונוטונית באף קרן $[M,\infty)$.
+    answer: >-
+      (א) למשל $f=g+e^{-x}$, כש-$g$ פונקציית הקוצים הגבוהים של טענה 3.2.4 (א); (ב) יורדת הייתה חסומה, ועולה הייתה
+      נותנת אינטגרל מתבדר.
+    solution:
+      - kind: idea
+        text: >-
+          הקוצים הגבוהים $g$ נותנים כמעט הכול: רציפה, אי-שלילית, אינטגרל מתכנס, $g(n)=n$. הם רק מתאפסים בין הקוצים; מוסיפים
+          פונקציה חיובית עם אינטגרל מתכנס. ב-(ב) מונוטוניות מכריחה התנהגות פשוטה מדי.
+      - kind: step
+        text: >-
+          (א) תהי $g$ הפונקציה של טענה 3.2.4 (א) עם $h_n=n$ ו-$w_n=\frac1{n^3}$: רציפה, $g\ge0$, $g(n)=n$ לכל $n\ge2$, ו-$\int_1^\infty g$
+          מתכנס. נגדיר $f(x)=g(x)+e^{-x}$.
+      - kind: step
+        text: >-
+          $f$ רציפה (סכום של רציפות), ו-$f(x)\ge e^{-x}>0$. $\int_1^\infty e^{-x}dx=e^{-1}$ (טענה 3.1.6 (א) עם $G=-e^{-x}$), ולפי
+          טענה 3.1.5 (א) $\int_1^\infty f$ מתכנס.
+      - kind: step
+        text: >-
+          לכל $M$ ולכל $K$ יש מספר טבעי $n\ge\max(M,K,2)$, ו-$f(n)\ge g(n)=n\ge K$: $f$ אינה חסומה ב-$[M,\infty)$.
+      - kind: step
+        text: >-
+          (ב) תהי $f$ כמו ב-(א), ונניח בשלילה שהיא מונוטונית ב-$[M,\infty)$. אם $f$ יורדת שם, אז $f(x)\le f(M)$ לכל $x\ge M$,
+          ו-$f$ חסומה ב-$[M,\infty)$ (מלעיל, ומלרע ב-$0$), בסתירה.
+      - kind: step
+        text: >-
+          אם $f$ עולה ב-$[M,\infty)$, אז $f(x)\ge f(M)=:c>0$ לכל $x\ge M$, ולפי משפט 1.4.2 $\int_M^Rf\ge c(R-M)\to\infty$.
+          $f>0$, ולפי טענה 3.2.3 $\int_M^\infty f=\infty$; לפי טענה 3.1.5 (ד) גם $\int_1^\infty f$ מתבדר, בסתירה.
+      - kind: check
+        text: >-
+          ב-(ב) אפשר גם בדרך של דוגמה 6 בשיעור: למונוטונית יש גבול באינסוף (מסקנה 4.6.10 באינפי 1), ולפי טענה 3.2.4 (ב)
+          הוא $0$; אז $f$ חסומה בקרן, בסתירה ל-(א). השאלה מראה שהמונוטוניות היא בדיוק מה שמונע קוצים.
+      - kind: result
+        text: '(א) $f=g+e^{-x}$; (ב) פונקציה כזו אינה מונוטונית באף קרן.'
+
+  - id: W-3.2-09
+    level: exam
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      (א) הוכיחו ש-$\int_0^\infty\frac{dx}{1+x^4}$ ו-$\int_0^\infty\frac{x^2\,dx}{1+x^4}$ מתכנסים ושווים.
+
+      (ב) הוכיחו ש-$\int_0^\infty\frac{1+x^2}{1+x^4}\,dx=\frac{\pi}{\sqrt2}$, בעזרת ההצבה $u=x-\frac1x$ על $[1,\infty)$.
+
+      (ג) הסיקו את הערך של $\int_0^\infty\frac{dx}{1+x^4}$.
+    answer: '(ג) $\frac{\pi}{2\sqrt2}$.'
+    solution:
+      - kind: idea
+        text: >-
+          ההצבה $x=\frac1t$ מחליפה את $[0,1]$ ב-$[1,\infty)$, ומחליפה בין $\frac1{1+x^4}$ ל-$\frac{x^2}{1+x^4}$. הסכום
+          $\frac{1+x^2}{1+x^4}=\frac{1+\frac1{x^2}}{\left(x-\frac1x\right)^2+2}$, ו-$1+\frac1{x^2}$ היא הנגזרת של $u=x-\frac1x$:
+          ההצבה הזו הופכת את הסכום ל-$\frac1{u^2+2}$.
+      - kind: step
+        text: >-
+          (א) נסמן $A_1=\int_0^1\frac{dx}{1+x^4}$ ו-$B_1=\int_0^1\frac{x^2dx}{1+x^4}$, אינטגרלי רימן של פונקציות רציפות. לפי טענה
+          3.2.1 (ב) עם $\varphi(t)=\frac1t$ על $[1,\infty)$ ($\varphi'<0$ רציפה, $\varphi(1)=1$, $\varphi(t)\to0$) ועם
+          $f(x)=\frac{x^2}{1+x^4}$: $\frac{f(1/t)}{t^2}=\frac{t^{-2}}{1+t^{-4}}\cdot\frac1{t^2}=\frac{1}{t^4+1}$. לכן
+          $\int_1^\infty\frac{dt}{1+t^4}$ מתכנס ושווה $B_1$.
+      - kind: step
+        text: >-
+          (א) באותה הצבה עם $f(x)=\frac1{1+x^4}$: $\frac{f(1/t)}{t^2}=\frac{1}{1+t^{-4}}\cdot\frac1{t^2}=\frac{t^2}{t^4+1}$, ולכן
+          $\int_1^\infty\frac{t^2dt}{1+t^4}$ מתכנס ושווה $A_1$. לפי טענה 3.1.5 (ד), שני האינטגרלים על $[0,\infty)$ מתכנסים, ושניהם
+          שווים $A_1+B_1$.
+      - kind: computation
+        text: >-
+          (ב) לפי טענה 3.2.1 (א) עם $f(u)=\frac1{u^2+2}$, רציפה ב-$[0,\infty)$, ו-$\varphi(x)=x-\frac1x$ על $[1,\infty)$:
+          $\varphi'(x)=1+\frac1{x^2}>0$ ורציפה, $\varphi(1)=0$, $\varphi(x)\to\infty$. אחרי כפל המונה והמכנה ב-$x^2$:
+          $f(\varphi(x))\varphi'(x)=\frac{1+\frac1{x^2}}{x^2-2+\frac1{x^2}+2}=\frac{x^2+1}{x^4+1}$. לכן
+          $\int_1^\infty\frac{1+x^2}{1+x^4}dx=\int_0^\infty\frac{du}{u^2+2}$.
+      - kind: computation
+        text: >-
+          (ב) $G(u)=\frac1{\sqrt2}\arctan\frac{u}{\sqrt2}$ מקיימת $G'(u)=\frac1{\sqrt2}\cdot\frac{1/\sqrt2}{1+u^2/2}=\frac1{u^2+2}$, ולפי
+          טענה 3.1.6 (א) ומסקנה 5.5.7 באינפי 1: $\int_0^\infty\frac{du}{u^2+2}=\frac{1}{\sqrt2}\cdot\frac\pi2=\frac{\pi}{2\sqrt2}$.
+      - kind: step
+        text: >-
+          (ב) לפי שני השלבים של (א), $\int_0^1\frac{1+x^2}{1+x^4}dx=A_1+B_1=\int_1^\infty\frac{1+x^2}{1+x^4}dx$. לכן, לפי טענה
+          3.1.5 (ד), $\int_0^\infty\frac{1+x^2}{1+x^4}dx=2\cdot\frac{\pi}{2\sqrt2}=\frac{\pi}{\sqrt2}$.
+      - kind: computation
+        text: >-
+          (ג) נסמן $A=\int_0^\infty\frac{dx}{1+x^4}$ ו-$B=\int_0^\infty\frac{x^2dx}{1+x^4}$. לפי (א) $A=B$, ולפי טענה 3.1.5 (א)
+          $A+B=\frac{\pi}{\sqrt2}$. לכן $A=\frac{\pi}{2\sqrt2}$.
+      - kind: check
+        text: >-
+          חישוב מספרי: $A\approx1.110721$, $B\approx1.110721$, ו-$\frac{\pi}{2\sqrt2}\approx1.110721$. ההצבה $u=x-\frac1x$ אינה
+          מוגדרת ב-$0$ ושולחת את $(0,1]$ אל $(-\infty,0]$; לכן הפעלנו אותה רק על $[1,\infty)$, ואת $(0,1]$ העברנו ל-$[1,\infty)$
+          בהצבה $x=\frac1t$.
+      - kind: result
+        text: '$\int_0^\infty\frac{dx}{1+x^4}=\int_0^\infty\frac{x^2dx}{1+x^4}=\frac{\pi}{2\sqrt2}$.'
+
+  - id: W-3.2-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.2-2, OBJ-3.2-3]
+    prompt: >-
+      תהי $f\ge0$ רציפה ב-$[1,\infty)$, ונניח ש-$\int_1^\infty f$ מתכנס.
+
+      (א) הוכיחו שלכל $c>0$ ולכל $M\ge1$ יש $x>M$ עם $xf(x)<c$.
+
+      (ב) הוכיחו או הפריכו: $xf(x)\to0$ כש-$x\to\infty$.
+    answer: '(א) הוכחה בשלילה, בהשוואה ל-$\frac cx$; (ב) לא נכון: פונקציית הקוצים.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) אם $xf(x)\ge c$ מנקודה מסוימת, אז $f\ge\frac cx$ שם, והשטח מתחת ל-$\frac cx$ אינסופי; לכן האינטגרל החלקי של $f$
+          אינו חסום, בסתירה לטענה 3.2.3. (ב) הקוצים: $f(n)=1$, ולכן $nf(n)=n$. בדוגמה 6 בשיעור $xf(x)\to0$, אבל שם $f$ יורדת.
+      - kind: step
+        text: >-
+          (א) נניח בשלילה שיש $c>0$ ו-$M\ge1$ עם $xf(x)\ge c$ לכל $x>M$. לכל $R>M+1$, לפי משפטים 1.4.2 ו-1.5.5:
+          $\int_{M+1}^Rf\ge\int_{M+1}^R\frac cx\,dx=c\ln\frac{R}{M+1}$, שאינו חסום כש-$R\to\infty$.
+      - kind: theorem
+        text: >-
+          (א) $f\ge0$, ולפי טענה 3.2.3 $\int_{M+1}^\infty f=\infty$; לפי טענה 3.1.5 (ד) גם $\int_1^\infty f$ מתבדר, בסתירה להנחה.
+      - kind: step
+        text: >-
+          (ב) הפונקציה $f$ של טענה 3.2.4 (א) עם $h_n=1$ ו-$w_n=\frac1{n^2}$ רציפה, אי-שלילית, ו-$\int_1^\infty f$ מתכנס. אבל
+          $nf(n)=n\to\infty$, ולפי היינה (טענה 4.6.5 (א) באינפי 1) עם $x_n=n$, $xf(x)\not\to0$.
+      - kind: check
+        text: >-
+          עם $f(x)=\frac1{x^2}$: $xf(x)=\frac1x\to0$, ו-(א) מתקיים. (א) אומר שהמכפלה $xf(x)$ חוזרת שוב ושוב אל מתחת לכל $c$,
+          ו-(ב) אומר שהיא עלולה גם לברוח לאינסוף בין לבין: בקוצים, $xf(x)=0$ בנקודות $n+\frac12$ ו-$xf(x)=n$ בנקודות $n$. ההנחה
+          $f\ge0$ שימשה בטענה 3.2.3.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון.'
+
+challenge:
+  - id: W-3.2-c1
+    stars: 2
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      (א) חשבו את $\int_0^{\pi/2}\frac{dx}{1+(\tan x)^{\sqrt2}}$.
+
+      (ב) הוכיחו שלכל $a>0$: $\int_0^\infty\frac{dx}{\left(1+x^2\right)\left(1+x^a\right)}=\frac\pi4$.
+    answer: '(א) $\frac\pi4$; (ב) הוכחה, הערך $\frac\pi4$ לכל $a>0$.'
+    solution:
+      - kind: given
+        text: >-
+          ל-$s>0$ נסמן $h_s(x)=\frac{1}{1+(\tan x)^s}$ ב-$\left[0,\frac\pi2\right)$; $0<h_s\le1$. ו-$k_a(x)=\frac{1}{(1+x^2)(1+x^a)}$,
+          רציפה וחיובית ב-$[0,\infty)$.
+      - kind: idea
+        text: >-
+          (א) השיקוף $x\mapsto\frac\pi2-x$ מחליף את $\tan$ ב-$\frac1{\tan}$, ו-$\frac1{1+t^s}+\frac1{1+t^{-s}}=1$. לכן האינטגרל שווה
+          לאינטגרל של ה"שותף" שלו, וסכום שניהם הוא האינטגרל של $1$. (ב) ההצבה $x=\tan\theta$ (טענה 3.2.1 (א)) הופכת את
+          $\int_0^\infty k_a$ בדיוק ל-$\int_0^{\pi/2}h_a$.
+      - kind: step
+        text: >-
+          (א) כש-$x\to\frac\pi2^-$, $\tan x\to\infty$ ו-$(\tan x)^s\to\infty$, ולכן $h_s(x)\to0$. נגדיר $h_s\left(\frac\pi2\right)=0$;
+          אז $h_s$ רציפה בכל $\left[0,\frac\pi2\right]$, ו-$\frac\pi2$ אינה נקודה בעייתית (טענה 3.1.3 (ב)): $I_s=\int_0^{\pi/2}h_s$
+          הוא אינטגרל רימן.
+      - kind: computation
+        text: >-
+          (א) לכל $x\in\left(0,\frac\pi2\right)$, עם $t=\tan x>0$ ו-$\tan\left(\frac\pi2-x\right)=\frac1t$:
+          $h_s(x)+h_s\left(\frac\pi2-x\right)=\frac{1}{1+t^s}+\frac{1}{1+t^{-s}}=\frac{1}{1+t^s}+\frac{t^s}{t^s+1}=1$; ובקצוות
+          $h_s(0)+h_s\left(\frac\pi2\right)=1+0=1$.
+      - kind: theorem
+        text: >-
+          (א) לפי טענה 2.1.8 (שיקוף הקטע) $\int_0^{\pi/2}h_s\left(\frac\pi2-x\right)dx=I_s$, ולפי משפט 1.4.1:
+          $2I_s=\int_0^{\pi/2}1\,dx=\frac\pi2$. לכן $I_s=\frac\pi4$, ובפרט עם $s=\sqrt2$.
+      - kind: computation
+        text: >-
+          (ב) לפי טענה 3.2.1 (א) עם $\varphi(\theta)=\tan\theta$ על $\left[0,\frac\pi2\right)$: $\varphi'(\theta)=\frac1{\cos^2\theta}>0$
+          ורציפה, $\varphi(0)=0$, $\varphi(\theta)\to\infty$. עם $1+\tan^2\theta=\frac1{\cos^2\theta}$:
+          $k_a(\tan\theta)\,\varphi'(\theta)=\frac{\cos^2\theta}{1+(\tan\theta)^a}\cdot\frac1{\cos^2\theta}=h_a(\theta)$.
+      - kind: step
+        text: >-
+          (ב) $\int_0^{\pi/2}h_a$ מתכנס (אינטגרל רימן, לפי (א) וטענה 3.1.3 (א)) ושווה $\frac\pi4$; לפי טענה 3.2.1 גם
+          $\int_0^\infty k_a$ מתכנס, ושווה $\frac\pi4$.
+      - kind: check
+        text: >-
+          חישוב מספרי עם $a=\sqrt2$: שני האינטגרלים $0.785398$, ו-$\frac\pi4\approx0.785398$. עם $a=2$ זה $\int_0^\infty\frac{dx}{(1+x^2)^2}=\frac\pi4$,
+          הערך של דוגמה 2 אחרי טענה 3.2.1. ודרך שנייה ל-(ב): ההצבה $x=\frac1t$ מחליפה את $k_a(x)$
+          ב-$\frac{t^a}{(1+t^2)(1+t^a)}$, והסכום של שתיהן הוא $\frac{1}{1+t^2}$, שהאינטגרל שלו על $[0,\infty)$ הוא $\frac\pi2$.
+      - kind: result
+        text: '(א) $\frac\pi4$; (ב) $\int_0^\infty\frac{dx}{(1+x^2)(1+x^a)}=\frac\pi4$ לכל $a>0$.'
+    source:
+      name: The 41st William Lowell Putnam Mathematical Competition (John Scholes archive)
+      year: 1980
+      problem: A3
+      url: https://prase.cz/kalva/putnam/putn80.html
+      verified: 2026-11-30
+      adapted: true
+
+  - id: W-3.2-c2
+    stars: 1
+    objectives: [OBJ-3.2-1, OBJ-3.2-2]
+    prompt: >-
+      (א) הוכיחו ש-$\int_0^{\pi/2}\ln(\sin x)\,dx$ מתכנס.
+
+      (ב) הוכיחו ש-$\int_0^{\pi/2}\ln(\sin x)\,dx=-\frac\pi2\ln2$.
+    answer: '(א) מתכנס; (ב) $-\frac\pi2\ln2$.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) ליד $0$, $\sin x$ דומה ל-$x$, ולכן $\ln\sin x$ דומה ל-$\ln x$, שהאינטגרל שלו ליד $0$ מתכנס. (ב) לאינטגרנד אין
+          פונקציה קדומה שאפשר לכתוב, אבל שלוש סימטריות סוגרות משוואה: $\sin$ ו-$\cos$ נותנים אותו אינטגרל,
+          $\sin x\cos x=\frac12\sin2x$, וההצבה $u=2x$ מחזירה את האינטגרל המקורי.
+      - kind: step
+        text: >-
+          (א) $f(x)=-\ln\sin x$ רציפה ב-$\left(0,\frac\pi2\right]$, ו-$f\ge0$ כי $\sin x\le1$. $f(x)\to\infty$ כש-$x\to0^+$: $0$
+          היא הנקודה הבעייתית היחידה. ל-$x\in\left(0,\frac\pi3\right]$, לפי מסקנה 4.2.8 (ב) באינפי 1, $\sin x>x\cos x\ge\frac x2$,
+          ולכן $0\le f(x)\le\ln2-\ln x$.
+      - kind: step
+        text: >-
+          (א) ל-$\varepsilon\in\left(0,\frac\pi3\right)$: $\int_\varepsilon^{\pi/3}(\ln2-\ln x)\,dx=\Big[x\ln2-x\ln x+x\Big]_\varepsilon^{\pi/3}\le C$,
+          עם $C=\frac\pi3\left(\ln2-\ln\frac\pi3+1\right)$, קבוע שאינו תלוי ב-$\varepsilon$: הערך בקצה התחתון הוא
+          $\varepsilon\ln2-\varepsilon\ln\varepsilon+\varepsilon>0$, כי $\ln\varepsilon<0$ ל-$\varepsilon<1$, ומחסירים אותו. לפי משפט 1.4.2, $\int_\varepsilon^{\pi/2}f\le C+\int_{\pi/3}^{\pi/2}f$, חסום. לפי טענה 3.2.3
+          $\int_0^{\pi/2}f$ מתכנס, ולפי טענה 3.1.5 (א) גם $I=\int_0^{\pi/2}\ln\sin x\,dx$.
+      - kind: step
+        text: >-
+          (ב) **$J=I$**, כש-$J=\int_0^{\pi/2}\ln\cos x\,dx$ (נקודה בעייתית $\frac\pi2$). ל-$\varepsilon\in\left(0,\frac\pi2\right)$, לפי משפט
+          2.1.5 עם $\varphi(t)=\frac\pi2-t$ ו-$\cos\left(\frac\pi2-t\right)=\sin t$: $\int_0^{\pi/2-\varepsilon}\ln\cos x\,dx=\int_\varepsilon^{\pi/2}\ln\sin t\,dt$.
+          כש-$\varepsilon\to0^+$ האגף הימני שואף ל-$I$, ולכן $J$ מתכנס ו-$J=I$.
+      - kind: step
+        text: >-
+          (ב) $\ln\sin2x=\ln2+\ln\sin x+\ln\cos x$ ב-$\left(0,\frac\pi2\right)$. נפצל ב-$\frac\pi4$; על כל חצי שלושת המחוברים מתכנסים (סעיף
+          (א), $J=I$ וטענה 3.1.5 (ד)), ולפי טענה 3.1.5 (א) $K=\int_0^{\pi/2}\ln\sin2x\,dx$ מתכנס ו-$K=\frac\pi2\ln2+2I$.
+      - kind: step
+        text: >-
+          (ב) **$K=I$**. ל-$\varepsilon\in\left(0,\frac\pi4\right)$, בהצבה $u=2x$ (משפט 2.1.5): $\int_\varepsilon^{\pi/2-\varepsilon}\ln\sin2x\,dx=\frac12\int_{2\varepsilon}^{\pi-2\varepsilon}\ln\sin u\,du$.
+          בחלק $\left[\frac\pi2,\pi-2\varepsilon\right]$ מציבים $u=\pi-v$ ($\sin(\pi-v)=\sin v$) ומקבלים $\int_{2\varepsilon}^{\pi/2}\ln\sin v\,dv$. לכן
+          $\int_\varepsilon^{\pi/2-\varepsilon}\ln\sin2x\,dx=\int_{2\varepsilon}^{\pi/2}\ln\sin v\,dv\to I$. מצד שני, האגף השמאלי הוא
+          $\int_\varepsilon^{\pi/4}+\int_{\pi/4}^{\pi/2-\varepsilon}$, ושני החלקים מתכנסים, ולכן הוא שואף ל-$K$. לכן $K=I$.
+      - kind: computation
+        text: 'מ-$K=\frac\pi2\ln2+2I$ ו-$K=I$: $I=-\frac\pi2\ln2$.'
+      - kind: check
+        text: >-
+          חישוב נומרי: $-1.088793$, ו-$-\frac\pi2\ln2\approx-1.088793$. סימן: $\ln\sin x<0$ ב-$\left(0,\frac\pi2\right)$, והתוצאה
+          שלילית. ושימו לב לשלב האחרון: גבול "סימטרי" כמו $\int_\varepsilon^{\pi/2-\varepsilon}$ מותר לשימוש רק אחרי שהוכחנו
+          שכל חלק מתכנס בנפרד.
+      - kind: result
+        text: '(א) מתכנס; (ב) $\int_0^{\pi/2}\ln(\sin x)\,dx=-\frac\pi2\ln2$.'
+    source:
+      name: E. A. Bender, Supplements to Stewart's Calculus (UCSD), A Definite Integral Whose Indefinite Form Cannot be Done
+      year: 2003
+      problem: Chapter 7 supplement, integral (1)
+      url: https://mathweb.ucsd.edu/~ebender/Supplements/Stewart/7_DefInt.pdf
+      verified: 2026-11-30
+      adapted: true

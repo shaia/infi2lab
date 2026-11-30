@@ -1,4 +1,4 @@
-# Chapter 3 (improper integrals) — review questions over the core lessons 3.1–3.3 (3.4 is enrichment and is
+# Chapter 3 (improper integrals) — review questions over the core lessons 3.1–3.4 (3.5 is enrichment and is
 # left out), easy to hard. They reach back to chapter 1 (the Riemann integral) and chapter 2 (techniques), and cite
 # series, L'Hôpital and uniform continuity as Infi 1 knowledge. Each names the lesson to go back to.
 # Keys recomputed in screens/tools/recompute-improper.py.
@@ -53,7 +53,7 @@ questions:
 
   - id: Q-3-review-03
     type: twotier
-    objectives: [OBJ-1.5-1, OBJ-3.2-1]
+    objectives: [OBJ-1.5-1, OBJ-3.3-1]
     qualitative: true
     level: basic
     prompt: >-
@@ -71,7 +71,7 @@ questions:
       - text: '$F$ עולה (כי $F''(x)=e^{-x^2}>0$, שיעור 1.5), ו-$0\le e^{-t^2}\le e^{-t}$ ל-$t\ge1$ נותן $F(x)\le e^{-1}$'
         correct: true
         feedback: >-
-          בדיוק. פונקציה עולה וחסומה מלעיל מתכנסת באינסוף. זה מבחן ההשוואה של שיעור 3.2.
+          בדיוק. פונקציה עולה וחסומה מלעיל מתכנסת באינסוף. זה מבחן ההשוואה של שיעור 3.3.
       - text: '$F''(x)=e^{-x^2}\to0$, ולכן $F$ מתייצבת'
         feedback: >-
           נגזרת ששואפת לאפס לא מספיקה: $\ln x$ מקיימת $(\ln x)'=\frac1x\to0$ ושואפת לאינסוף.
@@ -81,11 +81,11 @@ questions:
           זה חסם שגדל לאינסוף, ולכן לא אומר דבר. צריך חסם מלעיל עם אינטגרל מתכנס.
         misconception: MC-c3-comparison-wrong-direction
     hints:
-      - 'חזרו לשיעור 3.2 (מבחן ההשוואה) ולשיעור 1.5 (הפונקציה הצוברת).'
+      - 'חזרו לשיעור 3.3 (מבחן ההשוואה) ולשיעור 1.5 (הפונקציה הצוברת).'
 
   - id: Q-3-review-04
     type: mc
-    objectives: [OBJ-3.2-1, OBJ-3.3-2]
+    objectives: [OBJ-3.3-1, OBJ-3.4-2]
     level: basic
     prompt: >-
       מה נכון לגבי $\int_1^\infty\frac{2+\sin x}{x}\,dx$?
@@ -104,7 +104,7 @@ questions:
           חסומה, אבל זה לא התנאי.
         misconception: MC-c3-dirichlet-bounded-f-enough
     hints:
-      - 'חזרו לשיעור 3.2: מבחן ההשוואה מעביר התבדרות מלמטה למעלה.'
+      - 'חזרו לשיעור 3.3: מבחן ההשוואה מעביר התבדרות מלמטה למעלה.'
 
   - id: Q-3-review-05
     type: numeric
@@ -149,7 +149,7 @@ questions:
 
   - id: Q-3-review-07
     type: twotier
-    objectives: [OBJ-3.2-2]
+    objectives: [OBJ-3.3-2]
     level: mid
     prompt: >-
       נכון או לא נכון: $\sum_{n=2}^{\infty}\frac{1}{n\ln^2n}$ מתכנס.
@@ -176,11 +176,11 @@ questions:
           חסם מלעיל מתבדר לא מוכיח התכנסות.
         misconception: MC-c3-comparison-wrong-direction
     hints:
-      - 'חזרו לשיעור 3.2: מבחן האינטגרל.'
+      - 'חזרו לשיעור 3.3: מבחן האינטגרל.'
 
   - id: Q-3-review-08
     type: numeric
-    objectives: [OBJ-3.2-2]
+    objectives: [OBJ-3.3-2]
     level: mid
     prompt: >-
       נסמן $R_{10}=\sum_{n=11}^{\infty}\frac1{n^3}$. מהו החסם **התחתון** על $R_{10}$ שנותן מבחן האינטגרל? תשובה מדויקת
@@ -198,11 +198,11 @@ questions:
           $\frac{1}{200}=\int_{10}^\infty\frac{dx}{x^3}$ הוא החסם העליון.
         misconception: MC-c3-tail-wrong-bounds
     hints:
-      - 'חזרו לשיעור 3.2: הערכת הזנב של טור.'
+      - 'חזרו לשיעור 3.3: הערכת הזנב של טור.'
 
   - id: Q-3-review-09
     type: multi
-    objectives: [OBJ-3.2-3, OBJ-3.1-1]
+    objectives: [OBJ-3.3-3, OBJ-3.1-1]
     qualitative: true
     level: mid
     prompt: >-
@@ -228,11 +228,11 @@ questions:
           $\frac{1}{x(1-x)}$ מתנהגת כמו $\frac1x$ ליד $0$ וכמו $\frac{1}{1-x}$ ליד $1$: המקרה הגבולי $p=1$ בשני הקצוות.
         misconception: MC-c3-borderline-p-one
     hints:
-      - 'חזרו לשיעור 3.2: סדר הגודל ליד כל נקודה בעייתית; ולשיעור 3.1: נקודה בעייתית פנימית.'
+      - 'חזרו לשיעור 3.3: סדר הגודל ליד כל נקודה בעייתית; ולשיעור 3.1: נקודה בעייתית פנימית.'
 
   - id: Q-3-review-10
     type: twotier
-    objectives: [OBJ-3.3-1, OBJ-3.3-2]
+    objectives: [OBJ-3.4-1, OBJ-3.4-2]
     level: mid
     prompt: >-
       נכון או לא נכון: $\int_1^\infty\frac{\cos x}{x}\,dx$ מתכנס בתנאי.
@@ -259,11 +259,11 @@ questions:
           השוואה לפי סדר גודל רק לפונקציות אי-שליליות. הסימן מתחלף והשטחים מתבטלים.
         misconception: MC-c3-comparison-needs-nonneg
     hints:
-      - 'חזרו לשיעור 3.3: דיריכלה, ומה מבדיל בין בהחלט לבתנאי.'
+      - 'חזרו לשיעור 3.4: דיריכלה, ומה מבדיל בין בהחלט לבתנאי.'
 
   - id: Q-3-review-11
     type: rank
-    objectives: [OBJ-3.3-3, OBJ-2.2-1]
+    objectives: [OBJ-3.4-3, OBJ-2.2-1]
     level: mid
     prompt: >-
       הוכחה שנייה, בלי מבחן דיריכלה, ש-$\int_1^\infty\frac{\sin x}{x}\,dx$ מתכנס.
@@ -284,11 +284,11 @@ questions:
     wrongFeedback: >-
       אינטגרציה בחלקים בקטע סגור, אחר כך כל איבר בנפרד, ורק אז הגבול.
     hints:
-      - 'חזרו לשיעור 3.3 (האינטגרל של סינוס x חלקי x) ולשיעור 2.2 (אינטגרציה בחלקים).'
+      - 'חזרו לשיעור 3.4 (האינטגרל של סינוס x חלקי x) ולשיעור 2.2 (אינטגרציה בחלקים).'
 
   - id: Q-3-review-12
     type: mc
-    objectives: [OBJ-3.2-3, OBJ-3.3-2]
+    objectives: [OBJ-3.3-3, OBJ-3.4-2]
     level: exam
     prompt: >-
       לאילו ערכים של $a$ האינטגרל $\int_0^\infty\frac{\sin x}{x^a}\,dx$ מתכנס **בתנאי**?
@@ -309,11 +309,11 @@ questions:
           זה רק התנאי באינסוף. כש-$a\ge2$ החלק ליד $0$ מתבדר: $\frac{\sin x}{x^a}$ כמו $\frac{1}{x^{a-1}}$ עם $a-1\ge1$.
         misconception: MC-c3-one-endpoint-enough
     hints:
-      - 'חזרו לשיעור 3.2 (כל נקודה בעייתית בנפרד) ולשיעור 3.3 (דיריכלה, בהחלט ובתנאי).'
+      - 'חזרו לשיעור 3.3 (כל נקודה בעייתית בנפרד) ולשיעור 3.4 (דיריכלה, בהחלט ובתנאי).'
 
   - id: Q-3-review-13
     type: numeric
-    objectives: [OBJ-3.2-2, OBJ-1.4-3]
+    objectives: [OBJ-3.3-2, OBJ-1.4-3]
     level: exam
     prompt: >-
       נסמן $H_n=\sum_{k=1}^{n}\frac1k$. השתמשו באי-השוויונות של מבחן האינטגרל עבור $f(x)=\frac1x$ כדי לחשב את
@@ -330,11 +330,11 @@ questions:
         feedback: >-
           $H_n$ לא חסום: $H_n\ge\ln(n+1)\to\infty$, באותו קצב כמו $\ln n$.
     hints:
-      - 'חזרו לשיעור 3.2 (החסמים של מבחן האינטגרל) ולשיעור 1.4 (הערכת סכומים באינטגרל).'
+      - 'חזרו לשיעור 3.3 (החסמים של מבחן האינטגרל) ולשיעור 1.4 (הערכת סכומים באינטגרל).'
 
   - id: Q-3-review-14
     type: twotier
-    objectives: [OBJ-3.2-2, OBJ-3.1-3]
+    objectives: [OBJ-3.3-2, OBJ-3.2-3]
     qualitative: true
     level: exam
     prompt: >-
@@ -353,7 +353,7 @@ questions:
         correct: true
         feedback: >-
           בדיוק. הטור $\sum f(n)$ מתבדר כי האיברים לא שואפים לאפס, והאינטגרל מתכנס. אותה פונקציה מראה שהתכנסות האינטגרל לא
-          מחייבת $f\to0$ (שיעור 3.1).
+          מחייבת $f\to0$ (שיעור 3.2).
       - text: 'בהוכחת מבחן האינטגרל משתמשים רק בכך ש-$f\ge0$'
         feedback: >-
           ההשוואה $f(k+1)\le\int_k^{k+1}f\le f(k)$ דורשת ש-$f$ יורדת.
@@ -363,4 +363,4 @@ questions:
           גם לפונקציות יורדות אין שוויון, ובלי מונוטוניות אין אפילו קשר: בפונקציית הקוצים הסכום אינסופי.
         misconception: MC-c3-sum-equals-integral
     hints:
-      - 'חזרו לשיעור 3.2 (ההנחות של מבחן האינטגרל) ולשיעור 3.1 (פונקציית הקוצים).'
+      - 'חזרו לשיעור 3.3 (ההנחות של מבחן האינטגרל) ולשיעור 3.2 (פונקציית הקוצים).'

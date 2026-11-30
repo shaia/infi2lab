@@ -64,13 +64,7 @@ test.describe('lesson 3.1: improper integrals, definition and basic examples', (
     await expect.poll(() => num(figB, 'param')).toBeCloseTo(1.5, 10);
     await expect.poll(() => num(figB, 'F')).toBeCloseTo(1.8, 10);
     expect(await num(figB, 'limit')).toBeCloseTo(2, 10);
-    // the spikes step: F stays below the bound 1
-    const spikes = page.locator('#no-limit-needed');
-    await spikes.scrollIntoViewIfNeeded();
-    await spikes.click();
-    await expect(figB.locator('[data-readout="bound"]')).toHaveCount(1);
-    await expect.poll(() => num(figB, 'F')).toBeLessThan(1);
-    // walk the Explore steps of 3.1א, which visit p = 1 at R = 1000, ε = 0.01 and the spikes
+    // walk the Explore steps of 3.1א, which visit p = 1 at R = 1000 and ε = 0.01
     const figA = page.locator('#fig-3-1a');
     await figA.scrollIntoViewIfNeeded();
     await hydrated(figA.locator('canvas'));
@@ -80,7 +74,7 @@ test.describe('lesson 3.1: improper integrals, definition and basic examples', (
     }
     await page.waitForTimeout(400);
     const tasks = (await progress(page))?.tasks ?? {};
-    for (const t of ['settle', 'p-one', 'spikes', 'shrink-eps']) expect(tasks[`fig-3-1a:${t}`]).toBeFalsy();
+    for (const t of ['settle', 'p-one', 'shrink-eps']) expect(tasks[`fig-3-1a:${t}`]).toBeFalsy();
   });
 
   test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
@@ -90,8 +84,8 @@ test.describe('lesson 3.1: improper integrals, definition and basic examples', (
       'Q-3.1-p-zero',
       'Q-3.1-inner-point',
       'Q-3.1-never-both',
-      'Q-3.1-cauchy-statement',
-      'Q-3.1-spikes',
+      'Q-3.1-nl-limit',
+      'Q-3.1-split-sum',
     ]) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }

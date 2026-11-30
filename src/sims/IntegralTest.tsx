@@ -1,19 +1,19 @@
 /**
- * IntegralTest: chapter 3's figure of the integral test for series (lesson 3.2). Main panel: the graph of f (ink) over the first
- * columns, the area under it lightly shaded (green, hatched "/"), and the two families of rectangles of 3.2.6 (a):
+ * IntegralTest: chapter 3's figure of the integral test for series (lesson 3.3). Main panel: the graph of f (ink) over the first
+ * columns, the area under it lightly shaded (green, hatched "/"), and the two families of rectangles of 3.3.6 (a):
  *   above  [k, k + 1] x [0, f(k)], k = n0 ... N   warm (ε), OUTLINED: they lie above the graph, their total is S_N, so S_N >= ∫ from n0 to N+1.
  *   below  [k - 1, k] x [0, f(k)], k = n0+1 ... N cool (δ), FILLED: they lie under the graph, their total is S_N - f(n0) <= ∫ from n0 to N.
  * When N > 40 only the first 40 columns are drawn, a "…" stands at the right edge with the number of columns left out, and the
  * read-outs carry on. Mode `tail` (convergent presets): the window moves to the right of N; the columns k >= N + 1 are drawn
  * (above: [k, k + 1], below: [k - 1, k]) and the two areas ∫ from N to ∞ (cool, hatched "\") and ∫ from N+1 to ∞ (green, hatched
- * "/") side by side, so the two bounds of 3.2.7, 1/(N+1) < R_N < 1/N for 1/x², are seen together. For `abssin` the boxes are flat
+ * "/") side by side, so the two bounds of 3.3.7, 1/(N+1) < R_N < 1/N for 1/x², are seen together. For `abssin` the boxes are flat
  * (f(n) = 0) while the area under the graph grows: the note says f is not decreasing and the test does not apply.
  * Small second panel (`showD`): d_k = S_k - ∫ from n0 to k, for k = n0 ... N, filled points (decreasing; N > 40: the horizontal axis
  * is logarithmic and the points are log-spaced samples); for `harmonic` only, the green line γ "γ, קבוע אוילר (למה 3.7.4 באינפי 1)".
  * No other limit line is ever drawn, and no value of a convergent series is displayed (src/math/integraltest.ts).
  *
  * Use:   <Spread figure={IntegralTest} figureProps={{ preset: 'p2', N: 5, boxes: 'both', tasks: ['stairs', 'tail-1000'] }}>
- *        <Step fig="fig-3-2b" set={{ N: 1000, mode: 'tail' }}>
+ *        <Step fig="fig-3-3b" set={{ N: 1000, mode: 'tail' }}>
  *
  * PROPS (all optional except `preset`; `id` is added by the Spread)
  *   preset   'p2' | 'harmonic' | 'p32' | 'nlog2' | 'nlogn' | 'abssin' (default 'p2').

@@ -1,7 +1,7 @@
-# Videos of lesson 3.4 (the Gamma function, enrichment). Each id verified by YouTube oEmbed on 2026-11-30 (HTTP 200,
+# Videos of lesson 3.5 (the Gamma function, enrichment). Each id verified by YouTube oEmbed on 2026-11-30 (HTTP 200,
 # title and channel as below); lengths from the watch page's lengthSeconds; content only from the title, the
 # description and its chapter list.
-- id: v-3-4-gauss-he
+- id: v-3-5-gauss-he
   youtubeId: LXL_djg0Q2Y
   title: אינטגרל גאוסיאני
   channel: With.Probability.1
@@ -12,10 +12,10 @@
   why: >-
     סרטון בעברית על האינטגרל של גאוס, מערוץ של מרצה שעוסק בתמחור נגזרים פיננסיים (לפי התיאור). התיאור אינו
     אומר באיזו דרך מחושב שם האינטגרל. בשיעור הערך $\sqrt\pi$ הוכח בלי אינטגרלים בשני משתנים, בכליאה בין
-    אינטגרלי וואליס (למה 3.4.5א); אם בסרטון מעלים את האינטגרל בריבוע ועוברים לקואורדינטות קוטביות, זו ההוכחה
-    שההערה אחרי משפט 3.4.5 מזכירה, ושצריכה אינטגרל כפול.
+    אינטגרלי וואליס (למה 3.5.5א); אם בסרטון מעלים את האינטגרל בריבוע ועוברים לקואורדינטות קוטביות, זו ההוכחה
+    שההערה אחרי משפט 3.5.5 מזכירה, ושצריכה אינטגרל כפול.
   verified: 2026-11-30
-- id: v-3-4-factorial-lines
+- id: v-3-5-factorial-lines
   youtubeId: v_HeaeUUOnc
   title: How to Take the Factorial of Any Number
   channel: Lines That Connect

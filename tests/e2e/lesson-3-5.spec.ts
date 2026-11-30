@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { freezeSteps, hydrated, inked, progress } from './helpers';
 
-const LESSON = '/lessons/3-4/';
+const LESSON = '/lessons/3-5/';
 
 /** Set a range input as a student would: the value, then an input event. */
 const slide = (s: Locator, v: number) =>
@@ -36,7 +36,7 @@ const SQRT_PI = 1.7724538509;
 // width of the Wallis bracket √n·W₂ₙ₋₂ − √n·W₂ₙ₊₁: 0.0350092 at n = 19, 0.0332562 at n = 20 (sympy, 2026-11-30)
 const WIDTH20 = 0.0332562;
 
-test.describe('lesson 3.4: the Gamma function', () => {
+test.describe('lesson 3.5: the Gamma function', () => {
   test('all three figures draw, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
     const canvases = page.locator('.sim-stage canvas');
@@ -51,7 +51,7 @@ test.describe('lesson 3.4: the Gamma function', () => {
 
   test('before any proof Γ(s) reads "—"; setting s = 0.5 ticks gamma-half and only the probe F moves', async ({ page }) => {
     await page.goto(LESSON);
-    const fig = await ready(page, 'fig-3-4a');
+    const fig = await ready(page, 'fig-3-5a');
     // the sliders of mode "both": ε (main), R, s
     const sliders = fig.locator('input[type=range]');
     await expect(sliders).toHaveCount(3);
@@ -61,18 +61,18 @@ test.describe('lesson 3.4: the Gamma function', () => {
     await slide(s, 1);
     await expect.poll(() => num(fig, 'param')).toBeCloseTo(1, 9);
     await expectHidden(fig);
-    expect((await progress(page))?.tasks?.['fig-3-4a:gamma-half']).toBeFalsy();
+    expect((await progress(page))?.tasks?.['fig-3-5a:gamma-half']).toBeFalsy();
     await slide(s, 0.5);
     await expect.poll(() => num(fig, 'param')).toBeCloseTo(0.5, 9);
     await expectHidden(fig);
     // the partial integral over [ε, R] is a probe below Γ(½)
     await expect.poll(() => num(fig, 'F')).toBeLessThan(SQRT_PI);
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-3-4a:gamma-half']).toBeTruthy();
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-3-5a:gamma-half']).toBeTruthy();
   });
 
-  test('at the step after משפט 3.4.3 a whole s shows Γ(s); the learner moving s to 0.5 hides it again', async ({ page }) => {
+  test('at the step after משפט 3.5.3 a whole s shows Γ(s); the learner moving s to 0.5 hides it again', async ({ page }) => {
     await page.goto(LESSON);
-    const a = page.locator('#fig-3-4a');
+    const a = page.locator('#fig-3-5a');
     await a.scrollIntoViewIfNeeded();
     await hydrated(a.locator('canvas'));
     const check = page.locator('#gamma-recursion-check');
@@ -89,19 +89,19 @@ test.describe('lesson 3.4: the Gamma function', () => {
 
   test('in the Gauss squeeze n = 20 is the first bracket narrower than 0.035, and the task ticks', async ({ page }) => {
     await page.goto(LESSON);
-    const fig = await ready(page, 'fig-3-4b');
+    const fig = await ready(page, 'fig-3-5b');
     const n = fig.locator('input[type=range]').first();
     await slide(n, 19);
     await expect.poll(() => num(fig, 'bracket')).toBeGreaterThan(0.035);
-    expect((await progress(page))?.tasks?.['fig-3-4b:squeeze']).toBeFalsy();
+    expect((await progress(page))?.tasks?.['fig-3-5b:squeeze']).toBeFalsy();
     await slide(n, 20);
     await expect.poll(() => num(fig, 'bracket')).toBeCloseTo(WIDTH20, 6);
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-3-4b:squeeze']).toBeTruthy();
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-3-5b:squeeze']).toBeTruthy();
   });
 
   test('text steps set the figures, show a value only after its proof, and never tick a task', async ({ page }) => {
     await page.goto(LESSON);
-    const a = page.locator('#fig-3-4a');
+    const a = page.locator('#fig-3-5a');
     await a.scrollIntoViewIfNeeded();
     await hydrated(a.locator('canvas'));
     const step = async (id: string) => {
@@ -113,7 +113,7 @@ test.describe('lesson 3.4: the Gamma function', () => {
     await step('gamma-converge');
     await expect.poll(() => num(a, 'param')).toBeCloseTo(0.5, 9);
     await expectHidden(a);
-    // the step of משפט 3.4.3 itself: s = 4, Γ(4) not shown while it is being proved
+    // the step of משפט 3.5.3 itself: s = 4, Γ(4) not shown while it is being proved
     await step('gamma-recursion');
     await expect.poll(() => num(a, 'param')).toBe(4);
     await expectHidden(a);
@@ -121,12 +121,12 @@ test.describe('lesson 3.4: the Gamma function', () => {
     await step('gamma-recursion-check');
     await expect.poll(() => num(a, 'gamma')).toBeCloseTo(6, 9);
     await expect(a.locator('[data-readout="limit"]').first()).toHaveAttribute('data-shown', 'true');
-    // טענה 3.4.4 at s = 2.5: not a whole number, so still "—"
+    // טענה 3.5.4 at s = 2.5: not a whole number, so still "—"
     await step('gamma-scaling');
     await expect.poll(() => num(a, 'param')).toBeCloseTo(2.5, 9);
     await expectHidden(a);
 
-    const b = page.locator('#fig-3-4b');
+    const b = page.locator('#fig-3-5b');
     await b.scrollIntoViewIfNeeded();
     await hydrated(b.locator('canvas'));
     // the lemma's step: n = 3, no limit line yet
@@ -141,8 +141,8 @@ test.describe('lesson 3.4: the Gamma function', () => {
     await step('gauss-value-check');
     await expect(b.locator('[data-readout="limit"]').first()).toHaveAttribute('data-shown', 'true');
     await expect.poll(() => num(b, 'limit')).toBeCloseTo(SQRT_PI / 2, 9);
-    // מסקנה 3.4.6 has its own spread (3.4ג): s = ½, hidden during the proof, √π after it
-    const c = page.locator('#fig-3-4c');
+    // מסקנה 3.5.6 has its own spread (3.5ג): s = ½, hidden during the proof, √π after it
+    const c = page.locator('#fig-3-5c');
     await c.scrollIntoViewIfNeeded();
     await hydrated(c.locator('canvas'));
     await step('gamma-half-values');
@@ -154,16 +154,16 @@ test.describe('lesson 3.4: the Gamma function', () => {
     await expect(c.locator('[data-readout="limit"]').first()).toHaveAttribute('data-shown', 'true');
     await page.waitForTimeout(400);
     const tasks = (await progress(page))?.tasks ?? {};
-    expect(tasks['fig-3-4a:gamma-half']).toBeFalsy();
-    expect(tasks['fig-3-4b:squeeze']).toBeFalsy();
+    expect(tasks['fig-3-5a:gamma-half']).toBeFalsy();
+    expect(tasks['fig-3-5b:squeeze']).toBeFalsy();
   });
 
   test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-3.4-def', 'Q-3.4-gamma5', 'Q-3.4-converge', 'Q-3.4-factorial', 'Q-3.4-x3e2x', 'Q-3.4-half-why']) {
+    for (const id of ['Q-3.5-def', 'Q-3.5-gamma5', 'Q-3.5-converge', 'Q-3.5-factorial', 'Q-3.5-x3e2x', 'Q-3.5-half-why']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
-    const examples = page.locator('[id^="ex-3-4-"]');
+    const examples = page.locator('[id^="ex-3-5-"]');
     await expect(examples).toHaveCount(6);
     await expect(examples.first().locator('details').first()).not.toHaveAttribute('open', '');
   });

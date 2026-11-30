@@ -1,8 +1,8 @@
-# Videos of lesson 3.2 (comparison tests and the integral test). Both verified by YouTube oEmbed on 2026-11-30 (HTTP
+# Videos of lesson 3.3 (comparison tests and the integral test). Both verified by YouTube oEmbed on 2026-11-30 (HTTP
 # 200, title and channel as below). The content and the times come from the English caption files that MIT
 # OpenCourseWare publishes with each video (…_KhwQKE_tld0.srt, …_e4cURLXGjrM.srt), read in this session. No Hebrew
 # lecture on these tests was found by search in this session.
-- id: v-3-2-mit-comparison
+- id: v-3-3-mit-comparison
   youtubeId: KhwQKE_tld0
   title: Lec 36 | MIT 18.01 Single Variable Calculus, Fall 2007
   channel: MIT OpenCourseWare
@@ -16,9 +16,9 @@
     מתכנסות יחד או מתבדרות יחד), מראים שהוא עוסק רק בזנב ולכן מתרחקים מ-$0$, ומפעילים אותו על
     $\frac{1}{\sqrt{x^2+10}}$ (מתבדר, כמו $\frac1x$) ועל $\frac{1}{\sqrt{x^3+3}}$ (מתכנס, כמו $x^{-3/2}$). אחר כך
     (42:00–44:50) מוכיחים ש-$\int_{-\infty}^{\infty}e^{-x^2}dx$ מתכנס בהשוואה רגילה, $e^{-x^2}\le e^{-x}$ ל-$x\ge1$. השוו
-    למשפט 3.2.2 ולמשפט 3.2.1; בשיעור השתמשנו בחסם אחר, $\frac{1}{1+x^2}$.
+    למשפט 3.3.2 ולמשפט 3.3.1; בשיעור השתמשנו בחסם אחר, $\frac{1}{1+x^2}$.
   verified: 2026-11-30
-- id: v-3-2-mit-integral-test
+- id: v-3-3-mit-integral-test
   youtubeId: e4cURLXGjrM
   title: Integral Test | MIT 18.01SC Single Variable Calculus, Fall 2010
   channel: MIT OpenCourseWare
@@ -29,5 +29,5 @@
   why: >-
     לפי קובץ הכתוביות: תרגול קצר שמכריע בעזרת מבחן האינטגרל ש-$\sum_{n\ge2}\frac{1}{n\ln n}$ מתבדר ו-$\sum_{n\ge2}\frac{1}{n\ln^2n}$
     מתכנס, בהצבה $u=\ln x$, ובסוף בודק שהפונקציה חיובית ויורדת. שימו לב: בסוף החישוב השני נאמר שהאינטגרל שווה $\ln2$;
-    הערך הנכון הוא $\frac{1}{\ln2}$ (טענה 3.2.5). זה אינו משנה את המסקנה, שהטור מתכנס.
+    הערך הנכון הוא $\frac{1}{\ln2}$ (טענה 3.3.5). זה אינו משנה את המסקנה, שהטור מתכנס.
   verified: 2026-11-30

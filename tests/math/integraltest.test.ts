@@ -52,7 +52,7 @@ describe('exact identities', () => {
   });
 });
 
-describe('the sandwich of 3.2.6 (א)', () => {
+describe('the sandwich of 3.3.6 (א)', () => {
   it('lower ≤ S_N ≤ upper for every decreasing preset and N ≤ 10⁴ (worst margin asserted once)', () => {
     let worst = Infinity;
     for (const id of DECREASING) {
@@ -66,7 +66,7 @@ describe('the sandwich of 3.2.6 (א)', () => {
   });
 });
 
-describe('tails (3.2.7)', () => {
+describe('tails (3.3.7)', () => {
   // outside check only: sum 1/n² = π²/6 is lesson 5.3 and the figure never shows it
   const R = (N: number) => Math.PI ** 2 / 6 - partialSum('p2', N);
 
@@ -92,7 +92,7 @@ describe('tails (3.2.7)', () => {
   });
 });
 
-describe('d_N (3.2.8)', () => {
+describe('d_N (3.3.8)', () => {
   it('decreasing, and f(N) ≤ d_N ≤ f(n₀) for N ≤ 10⁴, every decreasing preset (worst case asserted once)', () => {
     let increase = -Infinity;
     let belowF = Infinity;

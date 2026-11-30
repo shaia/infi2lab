@@ -1,14 +1,14 @@
-# Lesson 3.4 — the Gamma function (enrichment).
+# Lesson 3.5 — the Gamma function (enrichment).
 # Objectives (src/course.ts):
-#   OBJ-3.4-1  prove that the integral defining Gamma converges for every s > 0
-#   OBJ-3.4-2  prove the recursion of Gamma and deduce Gamma(n+1) = n!
-#   OBJ-3.4-3  compute Gamma(1/2) from the Gauss integral; use Gamma to compute integrals
+#   OBJ-3.5-1  prove that the integral defining Gamma converges for every s > 0
+#   OBJ-3.5-2  prove the recursion of Gamma and deduce Gamma(n+1) = n!
+#   OBJ-3.5-3  compute Gamma(1/2) from the Gauss integral; use Gamma to compute integrals
 # Keys recomputed in screens/tools/recompute-improper.py.
 chapter: 3
 questions:
-  - id: Q-3.4-def
+  - id: Q-3.5-def
     type: mc
-    objectives: [OBJ-3.4-1]
+    objectives: [OBJ-3.5-1]
     qualitative: true
     level: basic
     prompt: >-
@@ -29,9 +29,9 @@ questions:
           לאפס לבדה לא מבטיחה זאת.
         misconception: MC-c3-integrand-to-zero-enough
 
-  - id: Q-3.4-gamma5
+  - id: Q-3.5-gamma5
     type: numeric
-    objectives: [OBJ-3.4-2]
+    objectives: [OBJ-3.5-2]
     level: basic
     prompt: >-
       חשבו את $\Gamma(5)=\int_0^\infty x^4e^{-x}\,dx$.
@@ -47,9 +47,9 @@ questions:
           $120=5!=\Gamma(6)$. הקשר הוא $\Gamma(n+1)=n!$, ולכן $\Gamma(5)=4!$.
         misconception: MC-c3-gamma-shift
 
-  - id: Q-3.4-gamma-half
+  - id: Q-3.5-gamma-half
     type: numeric
-    objectives: [OBJ-3.4-3]
+    objectives: [OBJ-3.5-3]
     level: basic
     prompt: >-
       חשבו את $\Gamma\left(\tfrac12\right)$, בעזרת $\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi$. תשובה מדויקת (למשל
@@ -66,9 +66,9 @@ questions:
           $\frac{\sqrt\pi}{2}=\int_0^\infty e^{-t^2}\,dt$. בהצבה $x=t^2$ מתקבל הגורם $2$ מ-$dx=2t\,dt$: $\Gamma\left(\tfrac12\right)=2\cdot\frac{\sqrt\pi}{2}$.
         misconception: MC-c3-gauss-half
 
-  - id: Q-3.4-converge
+  - id: Q-3.5-converge
     type: twotier
-    objectives: [OBJ-3.4-1]
+    objectives: [OBJ-3.5-1]
     qualitative: true
     level: mid
     prompt: >-
@@ -101,9 +101,9 @@ questions:
           ליד $0$ האינטגרל של $\frac{1}{x^p}$ מתכנס כש-$p<1$, לא $p>1$.
         misconception: MC-c3-p-test-reversed
 
-  - id: Q-3.4-s-zero
+  - id: Q-3.5-s-zero
     type: mc
-    objectives: [OBJ-3.4-1]
+    objectives: [OBJ-3.5-1]
     level: mid
     prompt: >-
       מה נכון לגבי $\int_0^\infty\frac{e^{-x}}{x}\,dx$ (המקרה $s=0$)?
@@ -122,9 +122,9 @@ questions:
           $\frac{e^{-x}}{x}\le e^{-x}$ והחלק הזה מתכנס.
         misconception: MC-c3-limit-comparison-zero-case
 
-  - id: Q-3.4-factorial
+  - id: Q-3.5-factorial
     type: twotier
-    objectives: [OBJ-3.4-2]
+    objectives: [OBJ-3.5-2]
     qualitative: true
     level: mid
     prompt: >-
@@ -148,9 +148,9 @@ questions:
           בחלקים: $\int x^se^{-x}=\left[-x^se^{-x}\right]+s\int x^{s-1}e^{-x}$; הגורם הוא $s$, המעריך שנגזר.
         misconception: MC-c3-gamma-shift
 
-  - id: Q-3.4-recursion-proof
+  - id: Q-3.5-recursion-proof
     type: rank
-    objectives: [OBJ-3.4-2]
+    objectives: [OBJ-3.5-2]
     level: mid
     prompt: >-
       הוכחה: לכל $s>0$, $\Gamma(s+1)=s\,\Gamma(s)$, ולכן $\Gamma(n+1)=n!$ לכל $n\in\mathbb{N}$.
@@ -172,9 +172,9 @@ questions:
       אינטגרציה בחלקים בקטע סגור, אחר כך גבולות האיברים בקצוות, אחר כך הגבול של האינטגרלים, ורק אז האינדוקציה: הצעד
       שלה משתמש בנוסחת הנסיגה, ולכן היא באה אחרי שהנסיגה הוכחה.
 
-  - id: Q-3.4-x3e2x
+  - id: Q-3.5-x3e2x
     type: numeric
-    objectives: [OBJ-3.4-3, OBJ-3.4-2]
+    objectives: [OBJ-3.5-3, OBJ-3.5-2]
     level: mid
     prompt: >-
       חשבו את $\int_0^\infty x^3e^{-2x}\,dx$ בעזרת פונקציית גמא. תשובה מדויקת (אפשר שבר).
@@ -195,9 +195,9 @@ questions:
           $\frac{4!}{2^4}$: השתמשתם ב-$\Gamma(4)=4!$. הנכון $\Gamma(4)=3!=6$.
         misconception: MC-c3-gamma-shift
 
-  - id: Q-3.4-gamma-52
+  - id: Q-3.5-gamma-52
     type: numeric
-    objectives: [OBJ-3.4-2, OBJ-3.4-3]
+    objectives: [OBJ-3.5-2, OBJ-3.5-3]
     level: mid
     prompt: >-
       חשבו את $\Gamma\left(\tfrac52\right)$. תשובה מדויקת (אפשר ביטוי עם sqrt(pi)).
@@ -214,9 +214,9 @@ questions:
           כלומר $\frac32$ ו-$\frac12$ בלבד.
         misconception: MC-c3-gamma-shift
 
-  - id: Q-3.4-a-expr
+  - id: Q-3.5-a-expr
     type: expr
-    objectives: [OBJ-3.4-3]
+    objectives: [OBJ-3.5-3]
     level: mid
     prompt: >-
       לכל $a>0$ חשבו את $\int_0^\infty x^2e^{-ax}\,dx$ כביטוי במשתנה a.
@@ -242,9 +242,9 @@ questions:
           $6=3!=\Gamma(4)$. ל-$x^2$ מתאים $\Gamma(3)=2$.
         misconception: MC-c3-gamma-shift
 
-  - id: Q-3.4-half-why
+  - id: Q-3.5-half-why
     type: twotier
-    objectives: [OBJ-3.4-3]
+    objectives: [OBJ-3.5-3]
     qualitative: true
     level: mid
     prompt: >-
@@ -268,9 +268,9 @@ questions:
           ההצבה $x=t^2$ עם $t>0$ מכסה את כל $(0,\infty)$ פעם אחת. הגורם $2$ בא מ-$dx=2t\,dt$, לא מהערכים השליליים.
         misconception: MC-c3-gamma-scaling
 
-  - id: Q-3.4-x2-ex2
+  - id: Q-3.5-x2-ex2
     type: numeric
-    objectives: [OBJ-3.4-3]
+    objectives: [OBJ-3.5-3]
     level: mid
     prompt: >-
       חשבו את $\int_0^\infty x^2e^{-x^2}\,dx$ בעזרת פונקציית גמא. תשובה מדויקת (אפשר ביטוי עם sqrt(pi)).
@@ -290,9 +290,9 @@ questions:
           $\frac{3\sqrt\pi}{8}=\frac12\Gamma\left(\tfrac52\right)$: המעריך של $u$ הוא $\frac12=s-1$, ולכן $s=\frac32$, לא $\frac52$.
         misconception: MC-c3-gamma-shift
 
-  - id: Q-3.4-converge-proof
+  - id: Q-3.5-converge-proof
     type: rank
-    objectives: [OBJ-3.4-1]
+    objectives: [OBJ-3.5-1]
     level: exam
     prompt: >-
       הוכחה ש-$\Gamma(s)=\int_0^\infty x^{s-1}e^{-x}\,dx$ מתכנס לכל $s>0$.
@@ -315,9 +315,9 @@ questions:
       פצלו לשתי הנקודות הבעייתיות, טפלו בכל אחת במבחן ההשוואה (ליד $0$ עם $x^{s-1}$, באינסוף עם $\frac1{x^2}$), ורק אז
       הסיקו.
 
-  - id: Q-3.4-recursion-not-enough
+  - id: Q-3.5-recursion-not-enough
     type: twotier
-    objectives: [OBJ-3.4-2]
+    objectives: [OBJ-3.5-2]
     qualitative: true
     level: mid
     prompt: >-
@@ -349,9 +349,9 @@ questions:
           בודדות אינם קובעים פונקציה בין הנקודות.
         misconception: MC-c3-recursion-determines-gamma
 
-  - id: Q-3.4-xln2
+  - id: Q-3.5-xln2
     type: numeric
-    objectives: [OBJ-3.4-3]
+    objectives: [OBJ-3.5-3]
     level: exam
     prompt: >-
       חשבו את $\displaystyle\int_0^1x\ln^2x\,dx$ בעזרת פונקציית גמא. תשובה מדויקת (אפשר שבר).
@@ -359,9 +359,9 @@ questions:
     tolerance: 0.001
     correctFeedback: >-
       נכון, $\frac14$. בהצבה $x=e^{-t}$ (כמו בדוגמה 3): $x=e^{-t}$, $\ln^2x=t^2$ ו-$dx=-e^{-t}\,dt$, והגבולות $1\mapsto0$,
-      $0\mapsto\infty$. לכן האינטגרל הוא $\int_0^\infty t^2e^{-2t}\,dt=\frac{\Gamma(3)}{2^3}=\frac28$ (טענה 3.4.4 (א) עם $s=3$, $a=2$).
+      $0\mapsto\infty$. לכן האינטגרל הוא $\int_0^\infty t^2e^{-2t}\,dt=\frac{\Gamma(3)}{2^3}=\frac28$ (טענה 3.5.4 (א) עם $s=3$, $a=2$).
     wrongFeedback: >-
-      הציבו $x=e^{-t}$ כמו בדוגמה 3, וכתבו גם את $x$ וגם את $dx$ במונחי $t$. אחר כך זהו את הצורה של טענה 3.4.4 (א).
+      הציבו $x=e^{-t}$ כמו בדוגמה 3, וכתבו גם את $x$ וגם את $dx$ במונחי $t$. אחר כך זהו את הצורה של טענה 3.5.4 (א).
     commonWrong:
       - value: 2
         feedback: >-

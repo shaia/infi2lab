@@ -1,5 +1,5 @@
 /**
- * ImproperTail: chapter 3's figure of the improper integral as a limit of partial integrals (lessons 3.1-3.4). Two stacked
+ * ImproperTail: chapter 3's figure of the improper integral as a limit of partial integrals (lessons 3.1-3.5). Two stacked
  * panels. Top: the graph of f (ink) with the signed area shaded as in AccumulatedArea (positive: green, "/"; negative: warm,
  * "\"), the problem point marked (at ∞ an arrow, at 0 a dashed asymptote and a hollow point at ε). Bottom: the partial
  * integral F against the moving endpoint (R, on a logarithmic axis when its range is wide; or ε, on a logarithmic axis that
@@ -30,7 +30,7 @@
  *   showLimit  draw the green limit line and print the limit. Default: true for p, exp, p0, ln, gauss1, below (their limits
  *              are proved in the lesson that first uses them), false for the others. A limit line is never drawn for a
  *              value the lesson has not proved. For 'gamma' the Γ(s) read-out and line follow it too: false shows "—";
- *              'integers' shows Γ(s) at whole s only (3.4.3); true at whole and half-integer s (3.4.6); a non-exact Γ(s)
+ *              'integers' shows Γ(s) at whole s only (3.5.3); true at whole and half-integer s (3.5.6); a non-exact Γ(s)
  *              is never shown (the F read-out is the numerical check).
  *   tasks      task ids below.
  * STEP KEYS  mode, preset, R, eps, p, s, n, abs, showLimit. A step that changes mode or preset first resets the parameters
@@ -119,7 +119,7 @@ interface State {
   showLimit: ShowLimit;
 }
 
-/** true, false, or (gamma only) 'integers': Γ(s) is shown for whole s only, proved by 3.4.3 before 3.4.6. */
+/** true, false, or (gamma only) 'integers': Γ(s) is shown for whole s only, proved by 3.5.3 before 3.5.6. */
 export type ShowLimit = boolean | 'integers';
 const isShowLimit = (v: unknown): v is ShowLimit => typeof v === 'boolean' || v === 'integers';
 
@@ -391,7 +391,7 @@ interface Geo {
 
 /**
  * Whether the limit (green line, limit and gap read-outs) may be shown. For Γ(s) only a value the lesson has proved:
- * whole s after 3.4.3 (showLimit 'integers' or true), half-integers after 3.4.6 (true); never a numerical approximation.
+ * whole s after 3.5.3 (showLimit 'integers' or true), half-integers after 3.5.6 (true); never a numerical approximation.
  */
 function limitShown(s: State, c: Cfg, d: Derived): boolean {
   if (!s.showLimit || typeof d.limit !== 'object') return false;
@@ -842,7 +842,7 @@ export default function ImproperTail(props: ImproperTailProps) {
         if (showLimitLine && typeof d.limit === 'object') limitLine(d.limit.value, d.limit.text);
         if (s.showLimit && d.limit === 'infinite') upArrow();
         if (c.eid === 'sinc' && R >= Math.PI / 2) {
-          // the band of 3.3.3 (ב): the limit, if it exists, lies within 2/R of F(R)
+          // the band of 3.4.3 (ב): the limit, if it exists, lies within 2/R of F(R)
           const F0 = d.F!;
           const hw = sincTailBound(R);
           const bx = px(R);

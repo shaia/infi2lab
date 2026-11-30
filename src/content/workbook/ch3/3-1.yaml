@@ -2,16 +2,16 @@
 # Objectives (src/course.ts):
 #   OBJ-3.1-1  define the improper integral on a ray, of a function unbounded near a point, and with several problem points
 #   OBJ-3.1-2  compute the integrals of 1/x^p on [1,∞) and on (0,1], and decide when they converge
-#   OBJ-3.1-3  state the Cauchy criterion; explain why convergence does not force f → 0
+#   OBJ-3.1-3  compute with Newton–Leibniz and the rules of 3.1.5; spot an interior problem point that forbids a direct substitution
 # Every number below was evaluated with sympy (screens/tools/cas.py and a scratch script) on 2026-11-30: 1, ln 2, 1, 1/2,
-# 2, 1/2, −9/4, π/4, ln(5/2) ≈ 0.91629, 1/(p−1)² at p = 2, 3, 3/2 (1, 1/4, 4), the windows ∫_{kπ}^{2kπ} sin²x/x ≈ 0.338,
-# 0.347 (≥ 1/4), Putnam 1982 A3 ≈ 1.79814 = (π/2) ln π, ∫₀^{π/2} ln sin x ≈ −1.08879 = −(π/2) ln 2.
-# Challenge sources opened in this session (2026-11-30): the Putnam archive page and E. A. Bender's UCSD supplement cited below.
+# 2, 1/2, −9/4, π/4, 9, 3π/16, ln(5/2) ≈ 0.91629, 1/(p−1)² at p = 2, 3, 3/2 (1, 1/4, 4), Putnam 1982 A3 ≈ 1.79814 = (π/2) ln π,
+# the Colorado quiz integral = ln 2 at C = 1.
+# Challenge sources opened in this session (2026-11-30): the Putnam archive page and the University of Colorado quiz cited below.
 lesson: '3.1'
 practice:
   - id: W-3.1-01
     level: basic
-    objectives: [OBJ-3.1-1]
+    objectives: [OBJ-3.1-1, OBJ-3.1-3]
     prompt: >-
       חשבו לפי ההגדרה, וכתבו בכל סעיף את הנקודה הבעייתית, את האינטגרל על הקטע הסגור ואת הגבול:
 
@@ -132,7 +132,7 @@ practice:
 
   - id: W-3.1-04
     level: mid
-    objectives: [OBJ-3.1-1]
+    objectives: [OBJ-3.1-1, OBJ-3.1-3]
     prompt: >-
       חשבו את $\int_0^\infty e^{-x}\sin x\,dx$.
     answer: '$\frac12$.'
@@ -233,86 +233,93 @@ practice:
 
   - id: W-3.1-07
     level: mid
-    objectives: [OBJ-3.1-3]
+    qualitative: true
+    objectives: [OBJ-3.1-3, OBJ-3.1-1]
     prompt: >-
-      הוכיחו בעזרת קריטריון קושי (משפט 3.1.9) ש-$\int_1^\infty\frac{\sin^2x}{x}\,dx$ מתבדר, אף ש-$\frac{\sin^2x}x\to0$.
-    answer: >-
-      לכל $n\in\mathbb{N}$: $\int_{n\pi}^{2n\pi}\frac{\sin^2x}x\,dx\ge\frac14$, ולכן תנאי קושי נכשל עם $\varepsilon=\frac14$.
+      (א) חשבו את $\int_{-1}^{8}\frac{dx}{\sqrt[3]{x^2}}$.
+
+      (ב) סטודנטית כתבה: $\int_{-1}^{8}\frac{dx}{\sqrt[3]{x^4}}=\Big[-\frac{3}{\sqrt[3]x}\Big]_{-1}^{8}=-\frac32-3=-\frac92$.
+      הוכיחו או הפריכו את התוצאה שלה.
+    answer: '(א) $9$; (ב) התוצאה שגויה: האינטגרל מתבדר.'
     solution:
       - kind: idea
         text: >-
-          על כל קטע באורך $\pi$ השטח מתחת ל-$\sin^2$ הוא $\frac\pi2$, והמכנה $x$ לכל היותר הקצה הימני. על $n$ קטעים כאלה
-          בין $n\pi$ ל-$2n\pi$ כל אחד תורם לפחות $\frac{1}{4n}$, והסכום לפחות $\frac14$: חלון ארוך מספיק, רחוק כרצוננו, עם
-          שטח שאינו קטן.
+          בשני הסעיפים $0$ היא נקודה בעייתית פנימית: האינטגרנד אינו חסום בשום סביבה שלה. לכן מפצלים ב-$0$ (הגדרה 3.1.4),
+          ובכל חלק משתמשים בטענה 3.1.6. ב-(א) הפונקציה הקדומה $3\sqrt[3]x$ רציפה גם ב-$0$, ושני החלקים מתכנסים; ב-(ב) הפונקציה
+          הקדומה $-\frac3{\sqrt[3]x}$ מתפוצצת ב-$0$, וחלק אחד מתבדר. ותוצאה שלילית לאינטגרנד חיובי היא סימן אזהרה.
+      - kind: step
+        text: >-
+          (א) $\sqrt[3]{x^2}=|x|^{2/3}$, ולכן $f(x)=|x|^{-2/3}$ ל-$x\ne0$, ו-$f\left(\frac1{n^3}\right)=n^2\to\infty$: $0$ נקודה
+          בעייתית פנימית. הפונקציה $G(x)=3\sqrt[3]x$ (שורש שלישי ממשי) רציפה בכל הישר, וגזירה ב-$x\ne0$ עם
+          $G'(x)=\frac{1}{\sqrt[3]{x^2}}=f(x)$, גם ל-$x<0$.
       - kind: computation
         text: >-
-          $\sin^2x=\frac{1-\cos2x}{2}$, עם פונקציה קדומה $\frac x2-\frac{\sin2x}{4}$; לכן לכל $j\in\mathbb{N}$:
-          $\int_{j\pi}^{(j+1)\pi}\sin^2x\,dx=\frac\pi2$.
+          (א) לפי טענה 3.1.6 (ב), $\int_0^8f=G(8)-\lim_{r\to0^+}G(r)=6-0=6$; לפי טענה 3.1.6 (ג),
+          $\int_{-1}^0f=\lim_{r\to0^-}G(r)-G(-1)=0-(-3)=3$. הגבולות הם $G(0)=0$ כי $G$ רציפה ב-$0$. לפי הגדרה 3.1.4,
+          $\int_{-1}^8f=6+3=9$.
       - kind: step
         text: >-
-          על $[j\pi,(j+1)\pi]$: $\frac{\sin^2x}{x}\ge\frac{\sin^2x}{(j+1)\pi}$, ולפי משפט 1.4.2:
-          $\int_{j\pi}^{(j+1)\pi}\frac{\sin^2x}x\,dx\ge\frac{1}{(j+1)\pi}\cdot\frac\pi2=\frac{1}{2(j+1)}$.
+          (ב) $g(x)=\frac{1}{\sqrt[3]{x^4}}=|x|^{-4/3}>0$ ל-$x\ne0$, ושוב $0$ נקודה בעייתית פנימית. מפצלים ב-$0$. ב-$(0,8]$
+          הפונקציה $H(x)=-3x^{-1/3}$ גזירה עם $H'=x^{-4/3}=g$, ולפי טענה 3.1.6 (ב) $\int_0^8g$ מתכנס רק אם ל-$H(r)$ יש גבול סופי
+          כש-$r\to0^+$. אבל $r^{1/3}\to0^+$, ולכן $H(r)=-\frac{3}{r^{1/3}}\to-\infty$ (טענה 4.6.8 באינפי 1).
       - kind: step
         text: >-
-          לכל $n\in\mathbb{N}$, לפי משפט 1.4.3: $\int_{n\pi}^{2n\pi}\frac{\sin^2x}x\,dx=\sum_{j=n}^{2n-1}\int_{j\pi}^{(j+1)\pi}\ge\sum_{j=n}^{2n-1}\frac{1}{2(j+1)}\ge n\cdot\frac{1}{4n}=\frac14$,
-          כי $j+1\le2n$ בכל אחד מ-$n$ המחוברים.
-      - kind: theorem
-        text: >-
-          ניקח $\varepsilon=\frac14$. לכל $M$ יש $n$ עם $n\pi>M$; עם $R_1=n\pi$, $R_2=2n\pi$ מתקיים $R_2>R_1>M$ ו-$\left|\int_{R_1}^{R_2}\frac{\sin^2x}x\,dx\right|\ge\frac14$.
-          לכן התנאי של משפט 3.1.9 אינו מתקיים, והאינטגרל מתבדר.
+          (ב) $\int_0^8g$ מתבדר, ולפי הגדרה 3.1.4 כל $\int_{-1}^8g$ מתבדר. הסטודנטית הציבה בקצוות פונקציה שאינה מוגדרת ב-$0$,
+          ושתי ה"תרומות" האינסופיות, ליד $0$ משני הצדדים, נעלמו מהחשבון.
       - kind: check
         text: >-
-          חישוב נומרי: $\int_\pi^{2\pi}\frac{\sin^2x}x\,dx\approx0.338$ ו-$\int_{50\pi}^{100\pi}\approx0.347$, מעל $\frac14$. השאיפה
-          לאפס אינה מספיקה, כמו ב-$\frac1x$: $\frac{\sin^2x}{x}$ היא "בממוצע" $\frac{1}{2x}$.
+          ב-(ב) הייתה אזהרה מוקדמת: $g>0$, ואילו אינטגרל מתכנס של פונקציה חיובית אינו יכול להיות שלילי (טענה 3.1.5 (ג) עם
+          $0\le g$). ב-(א) sympy נותן $9$, וגם ההצבה הישירה $G(8)-G(-1)=6+3$ נותנת $9$, אבל היא מוצדקת רק דרך הפיצול.
       - kind: result
-        text: '$\int_1^\infty\frac{\sin^2x}{x}\,dx$ מתבדר.'
+        text: '(א) $9$; (ב) התוצאה שגויה: $\int_{-1}^8\frac{dx}{\sqrt[3]{x^4}}$ מתבדר.'
 
   - id: W-3.1-08
     level: exam
-    qualitative: true
-    objectives: [OBJ-3.1-3]
+    objectives: [OBJ-3.1-1, OBJ-3.1-3]
     prompt: >-
-      (א) הוכיחו שיש פונקציה רציפה $f$ ב-$[1,\infty)$ עם $f(x)>0$ לכל $x$, כך ש-$\int_1^\infty f$ מתכנס ו-$f$ אינה חסומה
-      באף קרן $[M,\infty)$.
+      לכל $n\in\mathbb{N}$ ו-$R>0$ נסמן $I_n(R)=\int_0^R\frac{dx}{(1+x^2)^n}$.
 
-      (ב) הוכיחו שפונקציה כזו אינה מונוטונית באף קרן $[M,\infty)$.
-    answer: >-
-      (א) למשל $f=g+e^{-x}$, כש-$g$ פונקציית הקוצים הגבוהים של טענה 3.1.11 (א); (ב) יורדת הייתה חסומה, ועולה הייתה
-      נותנת אינטגרל מתבדר.
+      (א) הוכיחו שלכל $R>0$ ולכל $n\in\mathbb{N}$: $I_{n+1}(R)=\frac{2n-1}{2n}I_n(R)+\frac{R}{2n\left(1+R^2\right)^n}$.
+
+      (ב) הוכיחו שלכל $n\in\mathbb{N}$ האינטגרל $I_n=\int_0^\infty\frac{dx}{(1+x^2)^n}$ מתכנס, ו-$I_{n+1}=\frac{2n-1}{2n}I_n$.
+
+      (ג) חשבו את $I_3$.
+    answer: '(ב) $I_{n+1}=\frac{2n-1}{2n}I_n$ עם $I_1=\frac\pi2$; (ג) $I_3=\frac{3\pi}{16}$.'
     solution:
       - kind: idea
         text: >-
-          הקוצים הגבוהים $g$ נותנים כמעט הכול: רציפה, אי-שלילית, אינטגרל מתכנס, $g(n)=n$. הם רק מתאפסים בין הקוצים; מוסיפים
-          פונקציה חיובית עם אינטגרל מתכנס. ב-(ב) מונוטוניות מכריחה התנהגות פשוטה מדי.
+          אינטגרציה בחלקים על הקטע הסגור $[0,R]$, עם $v=x$, מייצרת את $x^2(1+x^2)^{-n-1}$, ו-$x^2=(1+x^2)-1$ מפרק אותו ל-$I_n$
+          פחות $I_{n+1}$. מנוסחת הנסיגה על $[0,R]$ עוברים לגבול באינדוקציה: ההתכנסות של $I_{n+1}$ נובעת מזו של $I_n$, בלי שום
+          מבחן התכנסות.
+      - kind: computation
+        text: >-
+          (א) לפי משפט 2.2.1 (ב) עם $u=(1+x^2)^{-n}$, $u'=-2nx(1+x^2)^{-n-1}$, $v=x$, $v'=1$:
+          $I_n(R)=\Big[x(1+x^2)^{-n}\Big]_0^R+2n\int_0^Rx^2(1+x^2)^{-n-1}\,dx$.
+      - kind: computation
+        text: >-
+          (א) $x^2(1+x^2)^{-n-1}=\big((1+x^2)-1\big)(1+x^2)^{-n-1}=(1+x^2)^{-n}-(1+x^2)^{-n-1}$, ולפי משפט 1.4.1:
+          $I_n(R)=\frac{R}{(1+R^2)^n}+2n\big(I_n(R)-I_{n+1}(R)\big)$. מכאן $2nI_{n+1}(R)=(2n-1)I_n(R)+\frac{R}{(1+R^2)^n}$, וזו
+          הנוסחה.
       - kind: step
         text: >-
-          (א) תהי $g$ הפונקציה של טענה 3.1.11 (א) עם $h_n=n$ ו-$w_n=\frac1{n^3}$: רציפה, $g\ge0$, $g(n)=n$ לכל $n\ge2$, ו-$\int_1^\infty g$
-          מתכנס. נגדיר $f(x)=g(x)+e^{-x}$.
-      - kind: step
+          (ב) אינדוקציה על $n$. $n=1$: $I_1(R)=\arctan R\to\frac\pi2$ (טענה 3.1.6 (א) ומסקנה 5.5.7 באינפי 1). צעד: נניח
+          $I_n(R)\to I_n$. ל-$R>0$, $(1+R^2)^n\ge1+R^2>R^2$, ולכן $0<\frac{R}{(1+R^2)^n}<\frac1R\to0$; לפי כלל הסנדוויץ' באינסוף
+          (טענה 4.6.5 (ג) באינפי 1) האיבר הזה שואף ל-$0$.
+      - kind: theorem
         text: >-
-          $f$ רציפה (סכום של רציפות), ו-$f(x)\ge e^{-x}>0$. $\int_1^\infty e^{-x}dx=e^{-1}$ (טענה 3.1.6 (א) עם $G=-e^{-x}$), ולפי
-          טענה 3.1.5 (א) $\int_1^\infty f$ מתכנס.
-      - kind: step
-        text: >-
-          לכל $M$ ולכל $K$ יש מספר טבעי $n\ge\max(M,K,2)$, ו-$f(n)\ge g(n)=n\ge K$: $f$ אינה חסומה ב-$[M,\infty)$.
-      - kind: step
-        text: >-
-          (ב) תהי $f$ כמו ב-(א), ונניח בשלילה שהיא מונוטונית ב-$[M,\infty)$. אם $f$ יורדת שם, אז $f(x)\le f(M)$ לכל $x\ge M$,
-          ו-$f$ חסומה ב-$[M,\infty)$ (מלעיל, ומלרע ב-$0$), בסתירה.
-      - kind: step
-        text: >-
-          אם $f$ עולה ב-$[M,\infty)$, אז $f(x)\ge f(M)=:c>0$ לכל $x\ge M$, ולפי משפט 1.4.2 $\int_M^Rf\ge c(R-M)\to\infty$.
-          $f>0$, ולפי טענה 3.1.10 $\int_M^\infty f=\infty$; לפי טענה 3.1.5 (ד) גם $\int_1^\infty f$ מתבדר, בסתירה.
+          (ב) לפי (א) וטענה 4.6.5 (ג) באינפי 1, $I_{n+1}(R)\to\frac{2n-1}{2n}I_n$: $I_{n+1}$ מתכנס ושווה $\frac{2n-1}{2n}I_n$.
+      - kind: computation
+        text: '(ג) $I_1=\frac\pi2$, $I_2=\frac12\cdot\frac\pi2=\frac\pi4$, $I_3=\frac34\cdot\frac\pi4=\frac{3\pi}{16}$.'
       - kind: check
         text: >-
-          ב-(ב) אפשר גם בדרך של דוגמה 6 בשיעור: למונוטונית יש גבול באינסוף (מסקנה 4.6.10 באינפי 1), ולפי טענה 3.1.11 (ב)
-          הוא $0$; אז $f$ חסומה בקרן, בסתירה ל-(א). השאלה מראה שהמונוטוניות היא בדיוק מה שמונע קוצים.
+          sympy: $\int_0^\infty\frac{dx}{(1+x^2)^3}=\frac{3\pi}{16}\approx0.58905$. והסדר נכון: $(1+x^2)^{-n}$ יורדת ב-$n$ לכל
+          $x>0$, ואכן $\frac\pi2>\frac\pi4>\frac{3\pi}{16}$.
       - kind: result
-        text: '(א) $f=g+e^{-x}$; (ב) פונקציה כזו אינה מונוטונית באף קרן.'
+        text: '$I_{n+1}=\frac{2n-1}{2n}I_n$, $I_1=\frac\pi2$, ולכן $I_3=\frac{3\pi}{16}$.'
 
   - id: W-3.1-09
     level: exam
-    objectives: [OBJ-3.1-1]
+    objectives: [OBJ-3.1-1, OBJ-3.1-3]
     prompt: >-
       הוכיחו ש-$\int_0^\infty\frac{e^{-2x}-e^{-5x}}{x}\,dx=\ln\frac52$.
     answer: '$\ln\frac52\approx0.9163$.'
@@ -377,8 +384,9 @@ practice:
       - kind: step
         text: >-
           $p\le1$: לכל $x\ge e$, $\ln x\ge1$ ו-$x^{-p}\ge x^{-1}$ (כי $-p\ge-1$ ו-$x\ge1$), ולכן $\frac{\ln x}{x^p}\ge\frac1x$. לפי משפט 1.4.2,
-          $\int_e^R\frac{\ln x}{x^p}dx\ge\int_e^R\frac{dx}x=\ln R-1\to\infty$. האינטגרנד אי-שלילי ב-$[1,\infty)$, ולפי טענה 3.1.10
-          $\int_e^\infty=\infty$; לפי טענה 3.1.5 (ד) גם $\int_1^\infty$ מתבדר.
+          $\int_e^R\frac{\ln x}{x^p}dx\ge\int_e^R\frac{dx}x=\ln R-1$, שאינו חסום. פונקציה שיש לה גבול סופי באינסוף חסומה
+          בקרן כלשהי $[K,\infty)$, ולכן ל-$\int_e^R\frac{\ln x}{x^p}dx$ אין גבול סופי: $\int_e^\infty$ מתבדר, ולפי טענה 3.1.5 (ד) גם
+          $\int_1^\infty$.
       - kind: check
         text: >-
           sympy: $p=2$ נותן $1$, $p=3$ נותן $\frac14$, $p=\frac32$ נותן $4$, כמו $\frac{1}{(p-1)^2}$. וכש-$p=1$ במפורש:
@@ -436,57 +444,44 @@ challenge:
 
   - id: W-3.1-c2
     stars: 1
-    objectives: [OBJ-3.1-1, OBJ-3.1-2]
+    objectives: [OBJ-3.1-3, OBJ-3.1-1]
     prompt: >-
-      (א) הוכיחו ש-$\int_0^{\pi/2}\ln(\sin x)\,dx$ מתכנס.
-
-      (ב) הוכיחו ש-$\int_0^{\pi/2}\ln(\sin x)\,dx=-\frac\pi2\ln2$.
-    answer: '(א) מתכנס; (ב) $-\frac\pi2\ln2$.'
+      מצאו את הערך של הקבוע $C$ שעבורו האינטגרל $\int_0^\infty\left(\frac{1}{\sqrt{x^2+4}}-\frac{C}{x+2}\right)dx$ מתכנס, וחשבו
+      את האינטגרל עבור הערך הזה. (שימו לב: האינטגרל של כל אחד משני המחוברים לבדו מתבדר.)
+    answer: '$C=1$, והערך $\ln2$.'
     solution:
+      - kind: given
+        text: >-
+          $h_C(x)=\frac{1}{\sqrt{x^2+4}}-\frac{C}{x+2}$, רציפה ב-$[0,\infty)$; הנקודה הבעייתית היחידה היא $\infty$.
       - kind: idea
         text: >-
-          (א) ליד $0$, $\sin x$ דומה ל-$x$, ולכן $\ln\sin x$ דומה ל-$\ln x$, שהאינטגרל שלו ליד $0$ מתכנס. (ב) לאינטגרנד אין
-          פונקציה קדומה שאפשר לכתוב, אבל שלוש סימטריות סוגרות משוואה: $\sin$ ו-$\cos$ נותנים אותו אינטגרל,
-          $\sin x\cos x=\frac12\sin2x$, וההצבה $u=2x$ מחזירה את האינטגרל המקורי.
+          כל מחובר מתנהג באינסוף כמו $\frac1x$ (עם מקדם $1$ ו-$C$), ולכן אסור לפרק לשני אינטגרלים (טענה 3.1.5 (א) דורשת ששניהם
+          יתכנסו). במקום זה מוצאים פונקציה קדומה של כל הצירוף, ובודקים לאיזה $C$ יש לה גבול סופי באינסוף: ההפרש מתכנס רק
+          כשחלקי ה-$\frac1x$ מבטלים זה את זה.
       - kind: step
         text: >-
-          (א) $f(x)=-\ln\sin x$ רציפה ב-$\left(0,\frac\pi2\right]$, ו-$f\ge0$ כי $\sin x\le1$. $f(x)\to\infty$ כש-$x\to0^+$: $0$
-          היא הנקודה הבעייתית היחידה. ל-$x\in\left(0,\frac\pi3\right]$, לפי מסקנה 4.2.8 (ב) באינפי 1, $\sin x>x\cos x\ge\frac x2$,
-          ולכן $0\le f(x)\le\ln2-\ln x$.
-      - kind: step
-        text: >-
-          (א) ל-$\varepsilon\in\left(0,\frac\pi3\right)$: $\int_\varepsilon^{\pi/3}(\ln2-\ln x)\,dx=\Big[x\ln2-x\ln x+x\Big]_\varepsilon^{\pi/3}\le C$,
-          עם $C=\frac\pi3\left(\ln2-\ln\frac\pi3+1\right)$, קבוע שאינו תלוי ב-$\varepsilon$: הערך בקצה התחתון הוא
-          $\varepsilon\ln2-\varepsilon\ln\varepsilon+\varepsilon>0$, כי $\ln\varepsilon<0$ ל-$\varepsilon<1$, ומחסירים אותו. לפי משפט 1.4.2, $\int_\varepsilon^{\pi/2}f\le C+\int_{\pi/3}^{\pi/2}f$, חסום. לפי טענה 3.1.10
-          $\int_0^{\pi/2}f$ מתכנס, ולפי טענה 3.1.5 (א) גם $I=\int_0^{\pi/2}\ln\sin x\,dx$.
-      - kind: step
-        text: >-
-          (ב) **$J=I$**, כש-$J=\int_0^{\pi/2}\ln\cos x\,dx$ (נקודה בעייתית $\frac\pi2$). ל-$\varepsilon\in\left(0,\frac\pi2\right)$, לפי משפט
-          2.1.5 עם $\varphi(t)=\frac\pi2-t$ ו-$\cos\left(\frac\pi2-t\right)=\sin t$: $\int_0^{\pi/2-\varepsilon}\ln\cos x\,dx=\int_\varepsilon^{\pi/2}\ln\sin t\,dt$.
-          כש-$\varepsilon\to0^+$ האגף הימני שואף ל-$I$, ולכן $J$ מתכנס ו-$J=I$.
-      - kind: step
-        text: >-
-          (ב) $\ln\sin2x=\ln2+\ln\sin x+\ln\cos x$ ב-$\left(0,\frac\pi2\right)$. נפצל ב-$\frac\pi4$; על כל חצי שלושת המחוברים מתכנסים (סעיף
-          (א), $J=I$ וטענה 3.1.5 (ד)), ולפי טענה 3.1.5 (א) $K=\int_0^{\pi/2}\ln\sin2x\,dx$ מתכנס ו-$K=\frac\pi2\ln2+2I$.
-      - kind: step
-        text: >-
-          (ב) **$K=I$**. ל-$\varepsilon\in\left(0,\frac\pi4\right)$, בהצבה $u=2x$ (משפט 2.1.5): $\int_\varepsilon^{\pi/2-\varepsilon}\ln\sin2x\,dx=\frac12\int_{2\varepsilon}^{\pi-2\varepsilon}\ln\sin u\,du$.
-          בחלק $\left[\frac\pi2,\pi-2\varepsilon\right]$ מציבים $u=\pi-v$ ($\sin(\pi-v)=\sin v$) ומקבלים $\int_{2\varepsilon}^{\pi/2}\ln\sin v\,dv$. לכן
-          $\int_\varepsilon^{\pi/2-\varepsilon}\ln\sin2x\,dx=\int_{2\varepsilon}^{\pi/2}\ln\sin v\,dv\to I$. מצד שני, האגף השמאלי הוא
-          $\int_\varepsilon^{\pi/4}+\int_{\pi/4}^{\pi/2-\varepsilon}$, ושני החלקים מתכנסים, ולכן הוא שואף ל-$K$. לכן $K=I$.
+          $G_C(x)=\ln\left(x+\sqrt{x^2+4}\right)-C\ln(x+2)$ רציפה ב-$[0,\infty)$ ($x+\sqrt{x^2+4}\ge2>0$). בגזירה, עם כלל השרשרת:
+          $\left(\ln\left(x+\sqrt{x^2+4}\right)\right)'=\frac{1+\frac{x}{\sqrt{x^2+4}}}{x+\sqrt{x^2+4}}=\frac{1}{\sqrt{x^2+4}}$, ולכן
+          $G_C'=h_C$.
       - kind: computation
-        text: 'מ-$K=\frac\pi2\ln2+2I$ ו-$K=I$: $I=-\frac\pi2\ln2$.'
+        text: >-
+          נכתוב $G_C(R)=\ln\frac{R+\sqrt{R^2+4}}{R+2}+(1-C)\ln(R+2)$. המנה היא $\frac{1+\sqrt{1+4/R^2}}{1+2/R}\to2$, ו-$\ln$ רציפה
+          ב-$2$, ולכן המחובר הראשון שואף ל-$\ln2$. המחובר השני: $0$ כש-$C=1$; $+\infty$ כש-$C<1$; $-\infty$ כש-$C>1$, כי
+          $\ln(R+2)\to\infty$ (למה 6.10.2א באינפי 1).
+      - kind: theorem
+        text: >-
+          לפי טענה 3.1.6 (א), $\int_0^\infty h_C$ מתכנס אם ורק אם ל-$G_C(R)$ יש גבול סופי, כלומר בדיוק כש-$C=1$, ואז
+          $\int_0^\infty h_1=\ln2-G_1(0)=\ln2-(\ln2-\ln2)=\ln2$.
       - kind: check
         text: >-
-          חישוב נומרי: $-1.088793$, ו-$-\frac\pi2\ln2\approx-1.088793$. סימן: $\ln\sin x<0$ ב-$\left(0,\frac\pi2\right)$, והתוצאה
-          שלילית. ושימו לב לשלב האחרון: גבול "סימטרי" כמו $\int_\varepsilon^{\pi/2-\varepsilon}$ מותר לשימוש רק אחרי שהוכחנו
-          שכל חלק מתכנס בנפרד.
+          sympy נותן $\ln2\approx0.693147$ ל-$C=1$. ודרך שנייה להתבדרות כש-$C\ne1$: $h_C=h_1-\frac{C-1}{x+2}$, $\int_0^\infty h_1$
+          מתכנס ו-$\int_0^\infty\frac{dx}{x+2}$ מתבדר, ולפי טענה 3.1.5 (ב) הסכום מתבדר.
       - kind: result
-        text: '(א) מתכנס; (ב) $\int_0^{\pi/2}\ln(\sin x)\,dx=-\frac\pi2\ln2$.'
+        text: '$C=1$, ו-$\int_0^\infty\left(\frac{1}{\sqrt{x^2+4}}-\frac{1}{x+2}\right)dx=\ln2$.'
     source:
-      name: E. A. Bender, Supplements to Stewart's Calculus (UCSD), A Definite Integral Whose Indefinite Form Cannot be Done
-      year: 2003
-      problem: Chapter 7 supplement, integral (1)
-      url: https://mathweb.ucsd.edu/~ebender/Supplements/Stewart/7_DefInt.pdf
+      name: University of Colorado Boulder, MATH 2300-016 (Calculus 2), Quiz 3 Pt. 2
+      year: 2018
+      problem: '4'
+      url: https://math.colorado.edu/~rohi1040/2300sp18/q3pt2.pdf
       verified: 2026-11-30
       adapted: true

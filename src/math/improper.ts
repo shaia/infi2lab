@@ -4,7 +4,7 @@
  * System:        a real function f on a half-line [a, ∞), on (0, 1], or on (0, ∞), and its partial integral F(R) = ∫ₐᴿ f
  *                (or ∫_ε¹ f, or ∫_ε^R f) as the endpoint moves toward the problem point. Also pairs of functions
  *                lower ≤ upper on [a, ∞) with both partial integrals (comparison), and the Gauss squeeze
- *                (1 − x²)ⁿ ≤ e^{−nx²} ≤ (1 + x²)^{−n} with the Wallis brackets of √n·∫ (lesson 3.4).
+ *                (1 − x²)ⁿ ≤ e^{−nx²} ≤ (1 + x²)^{−n} with the Wallis brackets of √n·∫ (lesson 3.5).
  * Dynamics:      none; the "time" is the endpoint R (or ε).
  * Boundary:      R ∈ [Rmin, Rmax] with Rmax per preset (10⁴ for the power and spike presets, 400π for the oscillating ones
  *                sinc, |sinc| and the Dirichlet counterexample, 5 for sin(x³), 12 for e^{−x}, 60 for Gamma), ε ∈ [10⁻⁶, 1].
@@ -17,7 +17,7 @@
  *                cumulative integral is cached on a grid once per preset so a slider move is O(1); sin(x³) is probed only
  *                up to R = 5, where its period 2π/(3R²) is still 0.08 (beyond R ≈ 100 a double cannot resolve it at all).
  *                The Gamma integrand x^{s−1}e^{−x} is singular at 0 for s < 1: the piece ∫₀^t is evaluated as the series
- *                t^s·Σ (−t)^k/(k!(s + k)), which is the substitution x = u^{1/s} (טענה 3.1.8, a change of variable in an
+ *                t^s·Σ (−t)^k/(k!(s + k)), which is the substitution x = u^{1/s} (טענה 3.2.1, a change of variable in an
  *                improper integral) integrated termwise: (1/s)∫₀^{t^s} e^{−u^{1/s}} du; the tests check it against
  *                quadrature after that substitution.
  */
@@ -144,10 +144,10 @@ const absSinc = (x: number) => (x === 0 ? 1 : Math.abs(Math.sin(x)) / x);
 const dirichletF = (x: number) => Math.sin(x) * (x ** -0.75 + Math.sin(x) / x);
 const sinX3 = (x: number) => Math.sin(x * x * x);
 
-/** the Dirichlet tail bound of 3.3.3 (ב) with F = −cos, M = 1: |∫_R^∞ sin x/x| ≤ 2/R for R ≥ π/2 */
+/** the Dirichlet tail bound of 3.4.3 (ב) with F = −cos, M = 1: |∫_R^∞ sin x/x| ≤ 2/R for R ≥ π/2 */
 export const sincTailBound = (R: number): number => 2 / R;
 
-/** (2/π)·Σ_{k=2}^{N} 1/k: the exact lower bound for ∫_π^{Nπ} |sin x|/x dx (3.3.5 (ג)); 0 for N < 2 */
+/** (2/π)·Σ_{k=2}^{N} 1/k: the exact lower bound for ∫_π^{Nπ} |sin x|/x dx (3.4.5 (ג)); 0 for N < 2 */
 export function absSincLower(N: number): number {
   let s = 0;
   for (let k = 2; k <= N; k++) s += 1 / k;
@@ -261,7 +261,7 @@ export interface TailPreset {
   probe?: (x: number, q: number) => number;
   limit: (q: number) => LimitInfo;
   /** the lesson that proves the limit */
-  proved: '3.1' | '3.3' | '3.4';
+  proved: '3.1' | '3.2' | '3.4' | '3.5';
   param?: { key: 'p' | 's'; min: number; max: number; step: number; def: number };
   /** [x0, x1, y0, y1] of the graph of f */
   window: [number, number, number, number];
@@ -314,7 +314,7 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
     f: (x) => spikeF(SPIKES, x),
     F: (R) => spikeF_int(SPIKES, R),
     limit: () => 'none',
-    proved: '3.1',
+    proved: '3.2',
     window: [0.7, 12.5, -0.1, 1.2],
     Rmin: 1,
     Rmax: 1e4,
@@ -327,7 +327,7 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
     f: (x) => spikeF(SPIKES_TALL, x),
     F: (R) => spikeF_int(SPIKES_TALL, R),
     limit: () => 'none',
-    proved: '3.1',
+    proved: '3.2',
     window: [0.7, 12.5, -0.6, 13],
     Rmin: 1,
     Rmax: 1e4,
@@ -340,7 +340,7 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
     f: (x) => sinc(x),
     probe: (R) => probe('sinc', sinc, 0, 400 * Math.PI, PROBE_STEP)(R),
     limit: () => ({ value: Math.PI / 2, text: 'π/2' }),
-    proved: '3.3',
+    proved: '3.4',
     window: [-1, 40, -0.4, 1.1],
     Rmin: 0.5,
     Rmax: 400 * Math.PI,
@@ -353,7 +353,7 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
     f: (x) => absSinc(x),
     probe: (R) => probe('abs-sinc', absSinc, 0, 400 * Math.PI, PROBE_STEP)(R),
     limit: () => 'infinite',
-    proved: '3.3',
+    proved: '3.4',
     window: [-1, 40, -0.15, 1.1],
     Rmin: 0.5,
     Rmax: 400 * Math.PI,
@@ -366,7 +366,7 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
     f: (x) => dirichletF(x),
     probe: (R) => probe('dirichlet-fail', dirichletF, 1, 400 * Math.PI, PROBE_STEP)(R),
     limit: () => 'infinite',
-    proved: '3.3',
+    proved: '3.4',
     window: [0.5, 40, -1.7, 1.7],
     Rmin: 1,
     Rmax: 400 * Math.PI,
@@ -379,12 +379,12 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
     f: (x) => sinX3(x),
     probe: (R) => probe('sin-x3', sinX3, 0, 5, 0.002)(R),
     limit: () => 'none',
-    proved: '3.3',
+    proved: '3.4',
     window: [-0.2, 5, -1.3, 1.3],
     Rmin: 0,
     Rmax: 5,
     R0: 1,
-    limitNote: 'מתכנס (טענה 3.3.6); הערך אינו נדרש',
+    limitNote: 'מתכנס (טענה 3.4.6); הערך אינו נדרש',
   },
   p0: {
     label: 'x^(−p)',
@@ -425,7 +425,7 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
       const g = gammaValue(s);
       return { value: g.value, text: g.text };
     },
-    proved: '3.4',
+    proved: '3.5',
     param: { key: 's', min: 0.1, max: 5, step: 0.05, def: 1.5 },
     window: [-0.3, 12, -0.3, 1.2],
     Rmin: 1,

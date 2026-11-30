@@ -1,8 +1,8 @@
-# Videos of lesson 3.3 (absolute and conditional convergence; Dirichlet and Abel for improper integrals). Found by a
+# Videos of lesson 3.4 (absolute and conditional convergence; Dirichlet and Abel for improper integrals). Found by a
 # YouTube search in this session; each id verified by YouTube oEmbed on 2026-11-30 (HTTP 200, title and channel as
 # below). Lengths from the watch page's lengthSeconds (1315 s and 496 s). Neither video has a description, chapters or
 # caption tracks, so `why` rests on the title alone.
-- id: v-3-3-lalezari-dirichlet
+- id: v-3-4-lalezari-dirichlet
   youtubeId: 1M_eF7zVKFg
   title: אינפי 2 - 33 - אינטגרלים מוכללים בקטעים לא סופיים - מבחן דיריכלה
   channel: Alon Lalezari - אלון ללזרי
@@ -12,9 +12,9 @@
   minutes: 22
   why: >-
     לפי הכותרת: שיעור מסדרת הרצאות באינפי 2 על מבחן דיריכלה לאינטגרלים מוכללים על קרן. השוו את הניסוח שלו למשפט
-    3.3.3: איזו הנחה נדרשת על $\int_a^R f$, איזו על $g$, והאם גם שם ההוכחה עוברת דרך אינטגרציה בחלקים וקריטריון קושי.
+    3.4.3: איזו הנחה נדרשת על $\int_a^R f$, איזו על $g$, והאם גם שם ההוכחה עוברת דרך אינטגרציה בחלקים וקריטריון קושי.
   verified: 2026-11-30
-- id: v-3-3-lalezari-practice
+- id: v-3-4-lalezari-practice
   youtubeId: GtogRHnyKgY
   title: אינפי 2 - תרגול אינטגרלים מוכללים - מבחן דיריכלה ומבחני השוואה
   channel: Alon Lalezari - אלון ללזרי

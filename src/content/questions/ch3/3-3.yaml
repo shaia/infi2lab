@@ -1,14 +1,14 @@
-# Lesson 3.2 — comparison tests and the integral test.
+# Lesson 3.3 — comparison tests and the integral test.
 # Objectives (src/course.ts):
-#   OBJ-3.2-1  apply the comparison test and the limit comparison test to improper integrals of non-negative functions
-#   OBJ-3.2-2  state and prove the integral test for a series with positive decreasing terms; estimate a tail with it
-#   OBJ-3.2-3  decide convergence by the order of magnitude of the function near each problem point
+#   OBJ-3.3-1  apply the comparison test and the limit comparison test to improper integrals of non-negative functions
+#   OBJ-3.3-2  state and prove the integral test for a series with positive decreasing terms; estimate a tail with it
+#   OBJ-3.3-3  decide convergence by the order of magnitude of the function near each problem point
 # Keys recomputed with sympy (screens/tools/cas.py) on 2026-11-30.
 chapter: 3
 questions:
-  - id: Q-3.2-compare-statement
+  - id: Q-3.3-compare-statement
     type: mc
-    objectives: [OBJ-3.2-1]
+    objectives: [OBJ-3.3-1]
     qualitative: true
     level: basic
     prompt: >-
@@ -29,9 +29,9 @@ questions:
           חסם מלעיל אינסופי לא אומר דבר: $\int_1^\infty\frac{dx}{x}$ מתבדר ו-$\int_1^\infty\frac{dx}{x^2}=1$.
         misconception: MC-c3-comparison-wrong-direction
 
-  - id: Q-3.2-limit-comp
+  - id: Q-3.3-limit-comp
     type: mc
-    objectives: [OBJ-3.2-1, OBJ-3.2-3]
+    objectives: [OBJ-3.3-1, OBJ-3.3-3]
     level: basic
     prompt: >-
       מה נכון לגבי $\int_1^\infty\frac{\sqrt x+1}{x^2+3}\,dx$?
@@ -51,9 +51,9 @@ questions:
           המסקנה נכונה והנימוק לא: גם $\frac1x\to0$ והאינטגרל שלה מתבדר. מה שקובע הוא הקצב, $x^{-3/2}$.
         misconception: MC-c3-integrand-to-zero-enough
 
-  - id: Q-3.2-test-statement
+  - id: Q-3.3-test-statement
     type: mc
-    objectives: [OBJ-3.2-2]
+    objectives: [OBJ-3.3-2]
     qualitative: true
     level: basic
     prompt: >-
@@ -70,17 +70,17 @@ questions:
       - text: 'אותו דבר נכון לכל $f$ רציפה וחיובית, גם בלי שהיא יורדת'
         feedback: >-
           המונוטוניות נחוצה להשוואה בין $f(n)$ לאינטגרל על $[n,n+1]$. בלעדיה הערכים בנקודות השלמות אינם מייצגים את
-          הפונקציה. ניקח את פונקציית הקוצים של טענה 3.1.11 (קוץ בגובה $1$ ובשטח $\frac1{n^2}$ סביב כל $n\ge2$) ונוסיף
+          הפונקציה. ניקח את פונקציית הקוצים של טענה 3.2.4 (קוץ בגובה $1$ ובשטח $\frac1{n^2}$ סביב כל $n\ge2$) ונוסיף
           לה $\frac1{x^2}$, כדי שתהיה חיובית ממש: האינטגרל מתכנס (סכום של שני אינטגרלים מתכנסים), ו-$f(n)=1+\frac1{n^2}$
           אינו שואף ל-$0$, כך שהטור מתבדר.
         misconception: MC-c3-integral-test-no-monotone
 
-  - id: Q-3.2-tail-upper
+  - id: Q-3.3-tail-upper
     type: numeric
-    objectives: [OBJ-3.2-2]
+    objectives: [OBJ-3.3-2]
     level: basic
     prompt: >-
-      נסמן $R_{10}=\sum_{n=11}^{\infty}\frac{1}{n^2}$. מהו החסם העליון על הזנב $R_{10}$ שנותנת מסקנה 3.2.7 (הערכת
+      נסמן $R_{10}=\sum_{n=11}^{\infty}\frac{1}{n^2}$. מהו החסם העליון על הזנב $R_{10}$ שנותנת מסקנה 3.3.7 (הערכת
       הזנב בעזרת אינטגרל)? תשובה מדויקת, כשבר או כמספר עשרוני סופי.
     answer: 0.1
     tolerance: 0.001
@@ -97,9 +97,9 @@ questions:
           ולכן $\int_n^{n+1}\frac{dx}{x^2}\le\frac1{n^2}$.
         misconception: MC-c3-tail-wrong-bounds
 
-  - id: Q-3.2-sin2
+  - id: Q-3.3-sin2
     type: twotier
-    objectives: [OBJ-3.2-1]
+    objectives: [OBJ-3.3-1]
     qualitative: true
     level: mid
     prompt: >-
@@ -127,9 +127,9 @@ questions:
           אי-השוויון נכון ל-$x\ge1$, אבל $\int_1^\infty\frac{dx}{x}$ מתבדר, וחסם מלעיל מתבדר לא אומר דבר.
         misconception: MC-c3-comparison-wrong-direction
 
-  - id: Q-3.2-zero-ratio
+  - id: Q-3.3-zero-ratio
     type: twotier
-    objectives: [OBJ-3.2-1]
+    objectives: [OBJ-3.3-1]
     qualitative: true
     level: mid
     prompt: >-
@@ -158,9 +158,9 @@ questions:
           "$\le\infty$" נכון לכל מספר. חסם מלעיל מעביר התכנסות כלפי מטה, לא התבדרות.
         misconception: MC-c3-comparison-wrong-direction
 
-  - id: Q-3.2-sign
+  - id: Q-3.3-sign
     type: twotier
-    objectives: [OBJ-3.2-1]
+    objectives: [OBJ-3.3-1]
     qualitative: true
     level: mid
     prompt: >-
@@ -178,8 +178,8 @@ questions:
       - text: 'מבחן ההשוואה דורש $0\le f\le g$; בלי $f\ge0$ אין חסם מלרע, ו-$f\equiv-1$ היא דוגמה נגדית'
         correct: true
         feedback: >-
-          בדיוק. בהוכחת משפט 3.2.1 נופל השלב שבו האינטגרל החלקי של $f$ עולה. מה שכן נכון: אם $|f|\le g$ ו-$\int g$ מתכנס,
-          אז $\int f$ מתכנס (מסקנה 3.3.2א, שיעור 3.3).
+          בדיוק. בהוכחת משפט 3.3.1 נופל השלב שבו האינטגרל החלקי של $f$ עולה. מה שכן נכון: אם $|f|\le g$ ו-$\int g$ מתכנס,
+          אז $\int f$ מתכנס (מסקנה 3.4.2א, שיעור 3.4).
       - text: 'זה מבחן ההשוואה, ולכן נכון'
         feedback: >-
           המבחן הוא לפונקציות אי-שליליות, שם $\int_a^R f$ עולה ב-$R$.
@@ -189,9 +189,9 @@ questions:
           זה חסם מלעיל בלבד, וגם חסימות לא מספיקה בלי מונוטוניות: $\int_0^R\sin x\,dx$ חסום ומתבדר.
         misconception: MC-c3-bounded-partial-integrals
 
-  - id: Q-3.2-nlogn
+  - id: Q-3.3-nlogn
     type: twotier
-    objectives: [OBJ-3.2-2, OBJ-3.2-3]
+    objectives: [OBJ-3.3-2, OBJ-3.3-3]
     level: mid
     prompt: >-
       הכריעו בעזרת מבחן האינטגרל: האם $\sum_{n=2}^{\infty}\frac{1}{n\ln n}$ מתכנס? (בקורס הטורים באינפי 1 הכרענו את אותו טור
@@ -221,9 +221,9 @@ questions:
           ולכן ההשוואה הזו לא עוזרת. החישוב הישיר נותן $\ln\ln R\to\infty$.
         misconception: MC-c3-log-beats-power
 
-  - id: Q-3.2-sum-vs-int
+  - id: Q-3.3-sum-vs-int
     type: numeric
-    objectives: [OBJ-3.2-2]
+    objectives: [OBJ-3.3-2]
     level: mid
     prompt: >-
       $f(x)=\frac{1}{x(x+1)}$ חיובית ויורדת ב-$[1,\infty)$, ולכן לפי מבחן האינטגרל הטור $\sum_{n=1}^{\infty}\frac{1}{n(n+1)}$
@@ -243,13 +243,13 @@ questions:
           $1$ הוא סכום הטור $\sum\frac{1}{n(n+1)}$, לא האינטגרל. מבחן האינטגרל אינו נותן שוויון בין השניים.
         misconception: MC-c3-sum-equals-integral
 
-  - id: Q-3.2-tail-expr
+  - id: Q-3.3-tail-expr
     type: expr
-    objectives: [OBJ-3.2-2]
+    objectives: [OBJ-3.3-2]
     level: mid
     prompt: >-
       לכל $N\in\mathbb{N}$ נסמן $R_N=\sum_{k=N+1}^{\infty}\frac{1}{k^3}$. כתבו את החסם העליון על $R_N$ שנותנת
-      מסקנה 3.2.7, כביטוי ב-$N$. בתיבה הקלידו n במקום $N$.
+      מסקנה 3.3.7, כביטוי ב-$N$. בתיבה הקלידו n במקום $N$.
     answer: '1/(2*n^2)'
     answerTex: '$R_N\le\int_N^\infty\frac{dx}{x^3}=\frac{1}{2N^2}$'
     variables: [n]
@@ -268,9 +268,9 @@ questions:
         feedback: >-
           הפונקציה הקדומה של $x^{-3}$ היא $-\frac{1}{2x^2}$; חסר הגורם $\frac12$.
 
-  - id: Q-3.2-two-ends
+  - id: Q-3.3-two-ends
     type: mc
-    objectives: [OBJ-3.2-3]
+    objectives: [OBJ-3.3-3]
     level: mid
     prompt: >-
       מה נכון לגבי $\int_0^\infty\frac{dx}{\sqrt x+x^2}$?
@@ -294,9 +294,9 @@ questions:
           ליד $0$ התנאי להתכנסות הוא $p<1$, ו-$\frac12<1$, ולכן החלק הזה מתכנס.
         misconception: MC-c3-p-test-reversed
 
-  - id: Q-3.2-classify
+  - id: Q-3.3-classify
     type: multi
-    objectives: [OBJ-3.2-3]
+    objectives: [OBJ-3.3-3]
     qualitative: true
     level: mid
     prompt: >-
@@ -322,9 +322,9 @@ questions:
           $\int_2^R\frac{dx}{x\ln x}=\ln\ln R-\ln\ln2\to\infty$. גורם $\ln x$ אחד לא מספיק; $\ln^2x$ כבר כן.
         misconception: MC-c3-log-beats-power
 
-  - id: Q-3.2-ln-sqrt
+  - id: Q-3.3-ln-sqrt
     type: twotier
-    objectives: [OBJ-3.2-3, OBJ-3.2-1]
+    objectives: [OBJ-3.3-3, OBJ-3.3-1]
     qualitative: true
     level: mid
     prompt: >-
@@ -354,9 +354,9 @@ questions:
           פונקציית השוואה אחרת, $x^{-3/4}$.
         misconception: MC-c3-limit-comparison-zero-case
 
-  - id: Q-3.2-param
+  - id: Q-3.3-param
     type: mc
-    objectives: [OBJ-3.2-3]
+    objectives: [OBJ-3.3-3]
     level: exam
     prompt: >-
       לאילו ערכים ממשיים של $a$ מתכנס $\int_0^\infty\frac{x^a}{1+x^3}\,dx$?
@@ -379,9 +379,9 @@ questions:
           זה יוצא כשמחליפים את התנאים: $p>1$ ליד $0$ ו-$p<1$ באינסוף. הנכון הפוך: ליד $0$ $p<1$, באינסוף $p>1$.
         misconception: MC-c3-p-test-reversed
 
-  - id: Q-3.2-no-monotone
+  - id: Q-3.3-no-monotone
     type: twotier
-    objectives: [OBJ-3.2-2]
+    objectives: [OBJ-3.3-2]
     qualitative: true
     level: exam
     prompt: >-
@@ -410,9 +410,9 @@ questions:
           גם לפונקציה יורדת האינטגרל והסכום אינם שווים; המבחן נותן רק "מתכנסים יחד".
         misconception: MC-c3-sum-equals-integral
 
-  - id: Q-3.2-test-proof
+  - id: Q-3.3-test-proof
     type: rank
-    objectives: [OBJ-3.2-2]
+    objectives: [OBJ-3.3-2]
     level: exam
     prompt: >-
       הוכחת מבחן האינטגרל: $f$ חיובית ויורדת ב-$[1,\infty)$, ו-$S_n=\sum_{k=1}^{n}f(k)$. הוכיחו ש-$\sum f(n)$
@@ -426,7 +426,7 @@ questions:
       - id: sum
         label: 'סוכמים את השורה הקודמת על $k=1,\dots,n-1$: $S_n-f(1)\le\int_1^n f\le S_{n-1}$.'
       - id: both
-        label: '$f\ge0$, ולכן $(S_n)$ ו-$R\mapsto\int_1^R f$ עולות. לפי שורת הסכימה, אם האחת חסומה גם השנייה חסומה; ועולה וחסומה מתכנסת (טענה 3.1.10; משפט 3.4.1 באינפי 1).'
+        label: '$f\ge0$, ולכן $(S_n)$ ו-$R\mapsto\int_1^R f$ עולות. לפי שורת הסכימה, אם האחת חסומה גם השנייה חסומה; ועולה וחסומה מתכנסת (טענה 3.2.3; משפט 3.4.1 באינפי 1).'
     order: [mono, integ, sum, both]
     correctFeedback: >-
       נכון. אותו אי-שוויון של שלב הסכימה נותן גם את הערכת הזנב: $\int_{N+1}^\infty f\le\sum_{n>N}f(n)\le\int_N^\infty f$.

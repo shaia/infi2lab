@@ -79,7 +79,7 @@ questions:
       - label: ג
         points: 7
         type: twotier
-        objectives: [OBJ-3.2-1, OBJ-5.3-2]
+        objectives: [OBJ-3.3-1, OBJ-5.3-2]
         prompt: >-
           האם האינטגרל המוכלל $\int_0^\infty f(x)\,dx$ מתכנס?
         choices:

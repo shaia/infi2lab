@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { freezeSteps, hydrated, inked, progress } from './helpers';
 
-const LESSON = '/lessons/3-3/';
+const LESSON = '/lessons/3-4/';
 
 /** The number behind a read-out (ImproperTail puts it in [data-num]). */
 const num = (fig: Locator, key: string) =>
@@ -23,10 +23,10 @@ async function ready(page: Page, fig: string) {
 const SI_100PI = 1.5676132924282870; // π/2 − 0.0031830343666093
 const SI_40PI = 1.5628395867363207;
 
-test.describe('lesson 3.3: absolute and conditional convergence, Dirichlet and Abel', () => {
+test.describe('lesson 3.4: absolute and conditional convergence, Dirichlet and Abel', () => {
   test('both figures draw, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['fig-3-3a', 'fig-3-3b']) {
+    for (const id of ['fig-3-4a', 'fig-3-4b']) {
       const c = page.locator(`#${id} .sim-stage canvas`).first();
       await c.scrollIntoViewIfNeeded();
       await expect(c).toHaveCSS('direction', 'ltr');
@@ -34,9 +34,9 @@ test.describe('lesson 3.3: absolute and conditional convergence, Dirichlet and A
     }
   });
 
-  test('the step of 3.3.5 shows sin x/x at R = 100π with the band 2/R and no limit line', async ({ page }) => {
+  test('the step of 3.4.5 shows sin x/x at R = 100π with the band 2/R and no limit line', async ({ page }) => {
     await page.goto(LESSON);
-    const fig = page.locator('#fig-3-3b');
+    const fig = page.locator('#fig-3-4b');
     await fig.scrollIntoViewIfNeeded();
     await hydrated(fig.locator('canvas').first());
     const step = page.locator('#sinc-converges');
@@ -47,13 +47,13 @@ test.describe('lesson 3.3: absolute and conditional convergence, Dirichlet and A
     await expect(fig.locator('[data-readout="limit"]')).toHaveAttribute('data-shown', 'false');
   });
 
-  test('the lesson never draws the limit π/2: no text step of 3.3ב shows the limit line', async ({ page }) => {
-    // the value π/2 is workbook challenge W-3.3-c1, not a result of the lesson (spine, "As written")
+  test('the lesson never draws the limit π/2: no text step of 3.4ב shows the limit line', async ({ page }) => {
+    // the value π/2 is workbook challenge W-3.4-c1, not a result of the lesson (spine, "As written")
     await page.goto(LESSON);
-    const fig = page.locator('#fig-3-3b');
+    const fig = page.locator('#fig-3-4b');
     await fig.scrollIntoViewIfNeeded();
     await hydrated(fig.locator('canvas').first());
-    const steps = await page.locator('.step[data-fig="fig-3-3b"]').all();
+    const steps = await page.locator('.step[data-fig="fig-3-4b"]').all();
     expect(steps.length).toBeGreaterThan(5);
     for (const s of steps) {
       await s.scrollIntoViewIfNeeded();
@@ -67,40 +67,40 @@ test.describe('lesson 3.3: absolute and conditional convergence, Dirichlet and A
 
   test('a text step sets the figure and never ticks a task; the learner moving R past 100 ticks settle-sinc', async ({ page }) => {
     await page.goto(LESSON);
-    const fig = page.locator('#fig-3-3a');
+    const fig = page.locator('#fig-3-4a');
     await fig.scrollIntoViewIfNeeded();
     await hydrated(fig.locator('canvas').first());
-    // walk the Explore steps of 3.3א: sinc at 4π and 40π, with abs at 40π, and dirichlet-fail at R = 1000
-    for (const s of await page.locator('.step[data-fig="fig-3-3a"]').all()) {
+    // walk the Explore steps of 3.4א: sinc at 4π and 40π, with abs at 40π, and dirichlet-fail at R = 1000
+    for (const s of await page.locator('.step[data-fig="fig-3-4a"]').all()) {
       await s.scrollIntoViewIfNeeded();
       await page.waitForTimeout(120);
     }
     await page.waitForTimeout(400);
     const tasks = (await progress(page))?.tasks ?? {};
-    expect(tasks['fig-3-3a:settle-sinc']).toBeFalsy();
-    expect(tasks['fig-3-3a:abs-grows']).toBeFalsy();
-    expect(tasks['fig-3-3a:no-monotone']).toBeFalsy();
+    expect(tasks['fig-3-4a:settle-sinc']).toBeFalsy();
+    expect(tasks['fig-3-4a:abs-grows']).toBeFalsy();
+    expect(tasks['fig-3-4a:no-monotone']).toBeFalsy();
     // back to the props (sinc, R = 4π), then the learner drags R to the end of the slider (R = 400π)
-    const f = await ready(page, 'fig-3-3a');
+    const f = await ready(page, 'fig-3-4a');
     await expect.poll(() => num(f, 'R')).toBeCloseTo(4 * Math.PI, 6);
     await slider(f).fill(await slider(f).getAttribute('max') ?? '600');
     await expect.poll(() => num(f, 'R')).toBeGreaterThan(100);
-    await expect.poll(async () => (await progress(page))?.tasks?.['fig-3-3a:settle-sinc']).toBeTruthy();
+    await expect.poll(async () => (await progress(page))?.tasks?.['fig-3-4a:settle-sinc']).toBeTruthy();
   });
 
   test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
     for (const id of [
-      'Q-3.3-def',
-      'Q-3.3-converse',
-      'Q-3.3-dirichlet-statement',
-      'Q-3.3-sinx-zero',
-      'Q-3.3-classify',
-      'Q-3.3-abel',
+      'Q-3.4-def',
+      'Q-3.4-converse',
+      'Q-3.4-dirichlet-statement',
+      'Q-3.4-sinx-zero',
+      'Q-3.4-classify',
+      'Q-3.4-abel',
     ]) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
-    const examples = page.locator('[id^="ex-3-3-"]');
+    const examples = page.locator('[id^="ex-3-4-"]');
     await expect(examples).toHaveCount(6);
     await expect(examples.first().locator('details').first()).not.toHaveAttribute('open', '');
   });

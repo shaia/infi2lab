@@ -18,14 +18,6 @@
     בעייתיות מתכנס אם כל אחד מהחלקים, שבכל אחד מהם נקודה בעייתית אחת, מתכנס; למשל $\int_{-\infty}^{\infty}f$ מתכנס
     אם $\int_{-\infty}^0f$ ו-$\int_0^\infty f$ מתכנסים, כל אחד בנפרד.
   lesson: '3.1'
-- id: cauchy-criterion-integral
-  term: קריטריון קושי לאינטגרלים
-  en: Cauchy criterion for improper integrals
-  definition: >-
-    $\int_a^\infty f$ מתכנס אם ורק אם לכל $\varepsilon>0$ יש $M$ כך שלכל $R_2>R_1>M$ מתקיים
-    $\left|\int_{R_1}^{R_2}f\right|<\varepsilon$. ליד נקודה $b$ שבה הפונקציה לא חסומה התנאי הוא: לכל $\varepsilon>0$ יש
-    $\delta>0$ כך שלכל $b-\delta<r_1<r_2<b$ מתקיים $\left|\int_{r_1}^{r_2}f\right|<\varepsilon$.
-  lesson: '3.1'
 - id: problem-point
   term: נקודה בעייתית
   en: singular point of an improper integral

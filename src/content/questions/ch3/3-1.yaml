@@ -2,8 +2,8 @@
 # Objectives (src/course.ts):
 #   OBJ-3.1-1  define the improper integral on a ray and of a function unbounded near a point, and with several problem points
 #   OBJ-3.1-2  compute the integrals of 1/x^p on [1,∞) and on (0,1], and decide when they converge
-#   OBJ-3.1-3  state the Cauchy criterion; explain why convergence does not force f → 0
-# Keys recomputed in screens/tools/recompute-ch5.py.
+#   OBJ-3.1-3  compute with Newton–Leibniz and the rules of 3.1.5; spot an interior problem point that forbids a direct substitution
+# Keys recomputed with sympy (screens/tools/cas.py) on 2026-11-30.
 chapter: 3
 questions:
   - id: Q-3.1-def-ray
@@ -21,8 +21,8 @@ questions:
           ואז שהפונקציה $R\mapsto\int_a^R f$ תתכנס כש-$R\to\infty$.
       - text: '$f$ אינטגרבילית בכל קטע $[a,R]$, ו-$f(x)\to0$ כש-$x\to\infty$'
         feedback: >-
-          שאיפה לאפס לא מספיקה: $\frac1x\to0$ ו-$\int_1^R\frac{dx}{x}=\ln R\to\infty$. וגם לא נחוצה, כמו שנראה בהמשך
-          השיעור.
+          שאיפה לאפס לא מספיקה: $\frac1x\to0$ ו-$\int_1^R\frac{dx}{x}=\ln R\to\infty$. וגם לא נחוצה, כמו שנראה בשיעור
+          3.2.
         misconception: MC-c3-integrand-to-zero-enough
       - text: '$f$ אינטגרבילית בכל קטע $[a,n]$, $n\in\mathbb{N}$, והסדרה $\int_a^n f(x)\,dx$ מתכנסת'
         feedback: >-
@@ -37,7 +37,7 @@ questions:
 
   - id: Q-3.1-exp
     type: numeric
-    objectives: [OBJ-3.1-1]
+    objectives: [OBJ-3.1-1, OBJ-3.1-3]
     level: basic
     prompt: >-
       חשבו את $\int_0^\infty e^{-3x}\,dx$ לפי ההגדרה. תשובה מדויקת (אפשר שבר).
@@ -124,33 +124,6 @@ questions:
           הסימן הפוך: חישבתם $F(1)-F(R)$. התוצאה שלילית, ואינטגרל של פונקציה חיובית על $[1,R]$ חיובי.
         misconception: MC-c1-antiderivative-vs-derivative
 
-  - id: Q-3.1-cauchy-statement
-    type: mc
-    objectives: [OBJ-3.1-3]
-    qualitative: true
-    level: basic
-    prompt: >-
-      $f$ אינטגרבילית בכל קטע $[a,R]$. מהו קריטריון קושי להתכנסות של $\int_a^\infty f(x)\,dx$?
-    choices:
-      - text: 'לכל $\varepsilon>0$ יש $M$ כך שלכל $R_2>R_1>M$: $\left|\int_{R_1}^{R_2}f\right|<\varepsilon$'
-        correct: true
-        feedback: >-
-          נכון. זה קריטריון קושי לגבול של הפונקציה $F(R)=\int_a^R f$ כש-$R\to\infty$, כי $F(R_2)-F(R_1)=\int_{R_1}^{R_2}f$.
-      - text: 'לכל $\varepsilon>0$ יש $M$ כך שלכל $x>M$: $|f(x)|<\varepsilon$'
-        feedback: >-
-          זה אומר ש-$f\to0$, וזה לא מספיק ($\frac1x$) וגם לא נחוץ (קוצים צרים).
-        misconception: MC-c3-integrand-to-zero-needed
-      - text: 'לכל $\varepsilon>0$ יש $M$ כך שלכל $R>M$: $\left|\int_{R}^{R+1}f\right|<\varepsilon$'
-        feedback: >-
-          חלון ברוחב קבוע לא מספיק: $\int_R^{R+1}\frac{dx}{x}=\ln\left(1+\frac1R\right)\to0$, ובכל זאת
-          $\int_1^\infty\frac{dx}{x}$ מתבדר. הקריטריון דורש כל $R_2>R_1>M$.
-        misconception: MC-c3-cauchy-fixed-window
-      - text: 'לכל $\varepsilon>0$ יש $N$ כך שלכל $m>n>N$ טבעיים: $\left|\int_{n}^{m}f\right|<\varepsilon$'
-        feedback: >-
-          זה קריטריון קושי לסדרה $\int_a^n f$ בלבד. עם $f(x)=\sin(2\pi x)$ כל האינטגרלים בין מספרים טבעיים הם $0$,
-          והאינטגרל מתבדר.
-        misconception: MC-c3-integer-limits-enough
-
   - id: Q-3.1-which-p
     type: multi
     objectives: [OBJ-3.1-2]
@@ -216,7 +189,8 @@ questions:
 
   - id: Q-3.1-inner-point
     type: mc
-    objectives: [OBJ-3.1-1]
+    objectives: [OBJ-3.1-3, OBJ-3.1-1]
+    qualitative: true
     level: mid
     prompt: >-
       סטודנט כתב: $\int_{-1}^{1}\frac{dx}{x^2}=\left[-\frac1x\right]_{-1}^{1}=-1-1=-2$. מה נכון?
@@ -243,7 +217,7 @@ questions:
 
   - id: Q-3.1-arctan
     type: numeric
-    objectives: [OBJ-3.1-1]
+    objectives: [OBJ-3.1-1, OBJ-3.1-3]
     level: mid
     prompt: >-
       חשבו את $\int_{-\infty}^{\infty}\frac{dx}{1+x^2}$. תשובה מדויקת (אפשר לכתוב, למשל, pi/3).
@@ -326,101 +300,93 @@ questions:
           במקרה הגבולי שניהם מתבדרים, כמו בטור ההרמוני.
         misconception: MC-c3-borderline-p-one
 
-  - id: Q-3.1-spikes
+  - id: Q-3.1-nl-limit
+    type: numeric
+    objectives: [OBJ-3.1-3]
+    level: mid
+    prompt: >-
+      חשבו את $\int_0^\infty\frac{dx}{e^x+e^{-x}}$. (רמז: גזרו את $\arctan\left(e^x\right)$.) תשובה מדויקת (למשל בכתיב
+      3pi/8, ln(5)/2, 2sqrt(3) או e-1).
+    answer: 0.785398163397448
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac\pi4$. $G(x)=\arctan\left(e^x\right)$ רציפה ב-$[0,\infty)$ ו-$G'(x)=\frac{e^x}{1+e^{2x}}=\frac{1}{e^{-x}+e^x}$.
+      לפי טענה 3.1.6 (א), $\int_0^\infty=\lim_{R\to\infty}G(R)-G(0)=\frac\pi2-\frac\pi4=\frac\pi4$.
+    wrongFeedback: >-
+      הנקודה הבעייתית היחידה היא $\infty$. מצאו פונקציה קדומה רציפה ב-$[0,\infty)$ (לפי הרמז), חשבו את הגבול שלה באינסוף,
+      והחסירו את ערכה ב-$0$.
+    commonWrong:
+      - value: 1.5707963267949
+        feedback: >-
+          זה רק $\lim_{R\to\infty}\arctan\left(e^R\right)=\frac\pi2$. צריך להחסיר את $G(0)=\arctan1=\frac\pi4$: התוצאה
+          $\frac\pi2-\frac\pi4=\frac\pi4$. ($\frac\pi2$ הוא האינטגרל על **כל** הישר, $\int_{-\infty}^{\infty}$, כי שם הגבול
+          במינוס אינסוף של $\arctan\left(e^R\right)$ הוא $0$.)
+        misconception: MC-c3-antiderivative-at-infinity
+
+  - id: Q-3.1-split-sum
     type: twotier
     objectives: [OBJ-3.1-3]
     qualitative: true
     level: mid
     prompt: >-
-      נכון או לא נכון: אם $f$ רציפה ואי-שלילית ב-$[1,\infty)$ ו-$\int_1^\infty f(x)\,dx$ מתכנס, אז $f(x)\to0$
-      כש-$x\to\infty$.
+      נכון או לא נכון: $\int_1^\infty\left(\frac1x-\frac1{x+1}\right)dx$ מתבדר, כי $\int_1^\infty\frac{dx}{x}$ ו-$\int_1^\infty\frac{dx}{x+1}$
+      מתבדרים שניהם.
     choices:
       - text: לא נכון
         correct: true
         feedback: >-
-          נכון. לטורים "האיבר הכללי שואף לאפס" הוא תנאי הכרחי; לאינטגרלים אין מקבילה כזו, גם לא לפונקציה רציפה וחיובית.
+          נכון. האינטגרל מתכנס, וערכו $\ln2$.
       - text: נכון
         feedback: >-
-          זה נכון לטורים, לא לאינטגרלים. פונקציה יכולה לחזור לגובה $1$ שוב ושוב, בקוצים צרים יותר ויותר, ולתחום
-          שטח סופי.
-        misconception: MC-c3-integrand-to-zero-needed
+          הפרש של שני אינטגרלים מתבדרים יכול להתכנס. על $[1,R]$: $\int_1^R\left(\frac1x-\frac1{x+1}\right)dx=\ln R-\ln(R+1)+\ln2=\ln\frac{2R}{R+1}\to\ln2$.
+        misconception: MC-c3-split-divergent
     reasons:
-      - text: >-
-          סביב כל $n\ge2$ קוץ משולש בגובה $1$ ובבסיס $\frac{2}{n^2}$ (ו-$f=0$ מחוץ לקוצים): $f(n)=1$, ו-$\int_1^R f$ עולה וחסום
-          על ידי $\sum_{n=2}^{\infty}\frac1{n^2}<1$
+      - text: 'על $[1,R]$ האינטגרל הוא $\ln\frac{2R}{R+1}$, שואף ל-$\ln2$; טענה 3.1.5 (ב) חלה רק כשאחד משני האינטגרלים מתכנס'
         correct: true
         feedback: >-
-          בדיוק. שטח הקוץ ה-$n$ הוא $\frac12\cdot\frac{2}{n^2}\cdot1=\frac{1}{n^2}$, ו-$\sum_{n=2}^{\infty}\frac1{n^2}\le\sum_{n=2}^{\infty}\frac{1}{n(n-1)}=1$
-          (טור טלסקופי, אינפי 1). הקוצים זרים כי $\frac{1}{n^2}\le\frac14$.
-          $f\ge0$, ולכן $R\mapsto\int_1^R f$ מונוטונית, וחסומה, ולכן מתכנסת. ובכל זאת $f(n)=1$ לכל $n\ge2$.
-      - text: 'אם $f$ לא שואפת לאפס, יש $\varepsilon$ שמעליו $f$ נמצאת לאינסוף $x$, ולכן השטח אינסופי'
+          בדיוק. כששני המחוברים מתבדרים אין כלל שמכריע את ההפרש: מחשבים את הצירוף על הקטע הסגור, ורק אז עוברים לגבול.
+      - text: 'לפי טענה 3.1.5 (ב), הפרש של שני אינטגרלים מתבדרים מתבדר'
         feedback: >-
-          "לאינסוף $x$" יכול להיות קבוצה של קטעים שאורכיהם הולכים וקטנים, כמו בסיסי הקוצים, וסכום האורכים סופי.
-        misconception: MC-c3-integrand-to-zero-needed
-      - text: 'לפי קריטריון קושי $|f(x)|<\varepsilon$ לכל $x$ גדול מספיק'
+          טענה 3.1.5 (ב) מדברת על סכום של אינטגרל **מתכנס** ואינטגרל מתבדר. כששניהם מתבדרים הכול אפשרי: $\frac1x-\frac1x=0$
+          מתכנס, ו-$\frac1x-\left(-\frac1x\right)=\frac2x$ מתבדר.
+        misconception: MC-c3-split-divergent
+      - text: 'שני האינטגרלים שווים לאינסוף, ולכן ההפרש הוא $0$'
         feedback: >-
-          קריטריון קושי מדבר על האינטגרלים $\int_{R_1}^{R_2}f$, לא על ערכי $f$. קוץ צר וגבוה תורם אינטגרל קטן.
-        misconception: MC-c3-integrand-to-zero-needed
+          "אינסוף פחות אינסוף" אינו מספר. ההפרש בין $\ln R$ ל-$\ln(R+1)$ שואף ל-$0$, אבל צריך את ההפרש בין שני האינטגרלים
+          על $[1,R]$, וגם הקצה התחתון תורם: $\ln\frac{2R}{R+1}\to\ln2$, לא $0$.
+        misconception: MC-c3-split-divergent
 
-  - id: Q-3.1-limit-zero
+  - id: Q-3.1-interior-nl
     type: twotier
-    objectives: [OBJ-3.1-3]
+    objectives: [OBJ-3.1-3, OBJ-3.1-1]
     qualitative: true
     level: exam
     prompt: >-
-      $f$ רציפה ב-$[1,\infty)$, $\int_1^\infty f(x)\,dx$ מתכנס, והגבול $L=\lim_{x\to\infty}f(x)$ **קיים**. האם בהכרח $L=0$?
+      $f$ רציפה ב-$[-1,1]$ פרט לנקודה $0$, ואינה חסומה בשום סביבה של $0$. $G$ רציפה בכל $[-1,1]$, גזירה בכל נקודה פרט
+      ל-$0$, ו-$G'=f$ שם. נכון או לא נכון: $\int_{-1}^{1}f$ מתכנס, וערכו $G(1)-G(-1)$.
     choices:
-      - text: כן
+      - text: נכון
         correct: true
         feedback: >-
-          נכון. מה שהקוצים מראים הוא ש-$f$ יכולה שלא להתכנס; אם היא מתכנסת, הגבול חייב להיות $0$.
-      - text: לא, למשל פונקציה עם קוצים
+          נכון. $0$ היא נקודה בעייתית פנימית, ולכן מפצלים בה; אבל מכיוון ש-$G$ רציפה גם ב-$0$, שני החלקים מתכנסים. למשל
+          $f(x)=x^{-2/3}$ עם $G(x)=3\sqrt[3]x$: $\int_{-1}^1f=6$.
+      - text: 'לא נכון: אסור להשתמש בפונקציה קדומה מעבר לנקודה בעייתית פנימית'
         feedback: >-
-          לפונקציה עם הקוצים אין גבול באינסוף ($f(n)=1$ ו-$f\left(n+\frac12\right)=0$). כאן נתון שהגבול קיים.
-        misconception: MC-c3-integrand-to-zero-needed
+          אסור להציב **בלי לפצל**, וזה מסוכן כש-$G$ אינה רציפה בנקודה (כמו $-\frac1x$). כאן מפצלים ב-$0$, ובכל חלק טענה
+          3.1.6 נותנת גבול, כי $G$ רציפה ב-$0$.
+        misconception: MC-c3-interior-forbids-nl
     reasons:
-      - text: >-
-          אם $L>0$, יש $M$ כך ש-$f(x)>\frac L2$ לכל $x>M$, ואז $\int_M^R f\ge\frac L2(R-M)\to\infty$, בסתירה
-          לקריטריון קושי (ואם $L=\infty$, אותו טיעון עם $f>1$ מנקודה מסוימת); עבור $L<0$ או $L=-\infty$ מפעילים אותו על $-f$
+      - text: 'מפצלים ב-$0$; לפי טענה 3.1.6 (ג) ו-(ב), עם $\lim_{r\to0}G(r)=G(0)$, החלקים הם $G(0)-G(-1)$ ו-$G(1)-G(0)$'
         correct: true
         feedback: >-
-          בדיוק. מהגדרת הגבול עם $\varepsilon=\frac{L}{2}$, ואז השטח בחלונות הארוכים $[M,R]$ לא קטן. עבור $L<0$ מפעילים
-          את אותו טיעון על $-f$, שגם האינטגרל שלה מתכנס.
-      - text: 'כל אינטגרל מוכלל מתכנס מחייב $f\to0$, ולכן גם כאן'
+          בדיוק. רציפות $G$ ב-$0$ נותנת את שני הגבולות החד-צדדיים, והסכום מתקצר ל-$G(1)-G(-1)$.
+      - text: 'זה אינטגרל רימן על $[-1,1]$, ולכן ניוטון-לייבניץ חל עליו ישירות'
         feedback: >-
-          הטענה הכללית לא נכונה (פונקציית הקוצים). צריך להשתמש בכך שהגבול קיים.
-        misconception: MC-c3-integrand-to-zero-needed
-      - text: 'מהתכנסות האינטגרל נובע ש-$f$ יורדת מנקודה מסוימת, ופונקציה יורדת עם אינטגרל מתכנס שואפת ל-$0$'
+          $f$ אינה חסומה ליד $0$, ולכן אינה אינטגרבילית רימן ב-$[-1,1]$. התוצאה נכונה, אבל ההצדקה עוברת דרך הפיצול
+          וטענה 3.1.6.
+        misconception: MC-c1-nl-across-singularity
+      - text: 'נקודה שבה $f$ אינה חסומה גורמת תמיד להתבדרות, ולכן הטענה לא נכונה'
         feedback: >-
-          התכנסות האינטגרל לא אומרת דבר על מונוטוניות: פונקציית הקוצים עולה ויורדת בלי סוף, והאינטגרל שלה מתכנס. צריך
-          להשתמש רק בכך שהגבול קיים.
-        misconception: MC-c3-integrand-to-zero-needed
-
-  - id: Q-3.1-cauchy-proof
-    type: rank
-    objectives: [OBJ-3.1-3]
-    level: exam
-    prompt: >-
-      הוכחת הכיוון הראשון של קריטריון קושי: אם $\int_a^\infty f$ מתכנס, אז לכל $\varepsilon>0$ יש $M$ כך
-      ש-$\left|\int_{R_1}^{R_2}f\right|<\varepsilon$ לכל $R_2>R_1>M$. נסמן $F(R)=\int_a^R f$ ו-$L=\int_a^\infty f$; לפי
-      ההנחה $F(R)\to L$ כש-$R\to\infty$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: eps
-        label: 'יהי $\varepsilon>0$.'
-      - id: M
-        label: 'מהגדרת הגבול באינסוף יש $M$ כך ש-$|F(R)-L|<\frac\varepsilon2$ לכל $R>M$.'
-      - id: add
-        label: 'לכל $R_2>R_1>M$, מהאדיטיביות של האינטגרל (שיעור 1.4): $\int_{R_1}^{R_2}f=F(R_2)-F(R_1)$.'
-      - id: tri
-        label: 'לפי אי-שוויון המשולש: $|F(R_2)-F(R_1)|\le|F(R_2)-L|+|L-F(R_1)|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$.'
-      - id: end
-        label: '$\varepsilon$ היה כלשהו, ולכן לכל $\varepsilon>0$ מצאנו $M$ כנדרש.'
-    order: [eps, M, add, tri, end]
-    correctFeedback: >-
-      נכון. זו אותה הוכחה כמו "סדרה מתכנסת היא סדרת קושי", עם $F(R)$ במקום $a_n$. הכיוון ההפוך משתמש בשלמות,
-      דרך הסדרה $F(a+n)$: מתנאי קושי היא סדרת קושי, ולכן מתכנסת לגבול $L$, ואז התנאי נותן $|F(R)-L|\le\varepsilon$
-      לכל $R$ גדול מספיק (משפט 3.1.9).
-    wrongFeedback: >-
-      $M$ תלוי ב-$\varepsilon$, ולכן $\varepsilon$ נבחר קודם. רק אחרי ש-$M$ נמצא אפשר לדבר על $R_2>R_1>M$, לכתוב את
-      $\int_{R_1}^{R_2}f$ כהפרש ולחסום אותו. המשפט "$\varepsilon$ היה כלשהו" סוגר את ההוכחה.
+          פונקציה לא חסומה יכולה לתחום שטח סופי: $\int_0^1x^{-2/3}\,dx=3$. מה שקובע הוא אם לפונקציה הקדומה יש גבול סופי
+          בנקודה.
+        misconception: MC-c3-unbounded-means-divergent

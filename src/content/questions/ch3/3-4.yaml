@@ -1,14 +1,14 @@
-# Lesson 3.3 — absolute and conditional convergence of improper integrals; Dirichlet and Abel.
+# Lesson 3.4 — absolute and conditional convergence of improper integrals; Dirichlet and Abel.
 # Objectives (src/course.ts):
-#   OBJ-3.3-1  prove that an absolutely convergent improper integral converges
-#   OBJ-3.3-2  state and apply the Dirichlet and Abel tests for improper integrals
-#   OBJ-3.3-3  prove that the integral of sin x / x over the ray converges conditionally and not absolutely
+#   OBJ-3.4-1  prove that an absolutely convergent improper integral converges
+#   OBJ-3.4-2  state and apply the Dirichlet and Abel tests for improper integrals
+#   OBJ-3.4-3  prove that the integral of sin x / x over the ray converges conditionally and not absolutely
 # Keys recomputed in screens/tools/recompute-improper.py.
 chapter: 3
 questions:
-  - id: Q-3.3-def
+  - id: Q-3.4-def
     type: mc
-    objectives: [OBJ-3.3-1]
+    objectives: [OBJ-3.4-1]
     qualitative: true
     level: basic
     prompt: >-
@@ -26,13 +26,13 @@ questions:
         misconception: MC-c3-conv-implies-abs
       - text: '$\int_a^\infty f$ מתכנס אף ש-$f(x)$ לא שואפת ל-$0$'
         feedback: >-
-          זה לא קשור לבהחלט או בתנאי. פונקציית הקוצים של שיעור 3.1 לא שואפת ל-$0$, והיא אי-שלילית, ולכן האינטגרל שלה
+          זה לא קשור לבהחלט או בתנאי. פונקציית הקוצים של שיעור 3.2 לא שואפת ל-$0$, והיא אי-שלילית, ולכן האינטגרל שלה
           מתכנס בהחלט.
         misconception: MC-c3-integrand-to-zero-needed
 
-  - id: Q-3.3-converse
+  - id: Q-3.4-converse
     type: twotier
-    objectives: [OBJ-3.3-1, OBJ-3.3-3]
+    objectives: [OBJ-3.4-1, OBJ-3.4-3]
     qualitative: true
     level: basic
     prompt: >-
@@ -41,12 +41,12 @@ questions:
       - text: לא נכון
         correct: true
         feedback: >-
-          נכון. רק הכיוון ההפוך הוא משפט: מתכנס בהחלט גורר מתכנס (משפט 3.3.2). אינטגרל שמתכנס בלי להתכנס בהחלט הוא
+          נכון. רק הכיוון ההפוך הוא משפט: מתכנס בהחלט גורר מתכנס (משפט 3.4.2). אינטגרל שמתכנס בלי להתכנס בהחלט הוא
           בדיוק אינטגרל שמתכנס בתנאי.
       - text: נכון
         feedback: >-
-          זה ההפך של משפט 3.3.2, וההפך אינו נכון. דוגמה נגדית: $\int_1^\infty\frac{\sin x}{x}\,dx$ מתכנס (דיריכלה), ו-$\int_1^\infty\frac{|\sin x|}{x}\,dx$
-          מתבדר (משפט 3.3.5 (ג)): בלי הביטולים בין הגבעות נשאר טור הרמוני.
+          זה ההפך של משפט 3.4.2, וההפך אינו נכון. דוגמה נגדית: $\int_1^\infty\frac{\sin x}{x}\,dx$ מתכנס (דיריכלה), ו-$\int_1^\infty\frac{|\sin x|}{x}\,dx$
+          מתבדר (משפט 3.4.5 (ג)): בלי הביטולים בין הגבעות נשאר טור הרמוני.
         misconception: MC-c3-conv-implies-abs
     reasons:
       - text: '$f(x)=\frac{\sin x}{x}$: האינטגרל מתכנס, ושל $|f|$ מתבדר כי בכל קטע $[k\pi,(k+1)\pi]$ הוא לפחות $\frac{2}{(k+1)\pi}$'
@@ -62,9 +62,9 @@ questions:
           שני הצעדים שגויים: התכנסות לא מחייבת $f\to0$, ו-$|f|\to0$ לא מספיק להתכנסות ($\frac1x$).
         misconception: MC-c3-integrand-to-zero-enough
 
-  - id: Q-3.3-dirichlet-statement
+  - id: Q-3.4-dirichlet-statement
     type: mc
-    objectives: [OBJ-3.3-2]
+    objectives: [OBJ-3.4-2]
     qualitative: true
     level: basic
     prompt: >-
@@ -86,7 +86,7 @@ questions:
           בלי מונוטוניות המבחן נכשל: עם $g=\frac{1}{\sqrt x}+\frac{\sin x}{x}$ (חיובית, שואפת ל-$0$) האינטגרל
           $\int_1^\infty\sin x\,g(x)\,dx$ מתבדר. הסיבה: $\sin x\,g(x)=\frac{\sin x}{\sqrt x}+\frac{\sin^2x}{x}$; האינטגרל של
           המחובר הראשון מתכנס (דיריכלה), ושל השני מתבדר, כי $\frac{\sin^2x}{x}=\frac{1}{2x}-\frac{\cos2x}{2x}$. $g$ "מתאימה
-          את עצמה" לסימן של $\sin x$. זו הדוגמה שאחרי משפט 3.3.3, שם עם $x^{-3/4}$ במקום $\frac1{\sqrt x}$.
+          את עצמה" לסימן של $\sin x$. זו הדוגמה שאחרי משפט 3.4.3, שם עם $x^{-3/4}$ במקום $\frac1{\sqrt x}$.
         misconception: MC-c3-dirichlet-no-monotone
       - text: '$\int_a^\infty f$ מתכנס, ו-$g$ מונוטונית וחסומה'
         feedback: >-
@@ -94,9 +94,9 @@ questions:
           חזקה יותר (שואפת ל-$0$ במקום חסומה).
         misconception: MC-c3-abel-dirichlet-swap
 
-  - id: Q-3.3-sinx-zero
+  - id: Q-3.4-sinx-zero
     type: twotier
-    objectives: [OBJ-3.3-3]
+    objectives: [OBJ-3.4-3]
     qualitative: true
     level: basic
     prompt: >-
@@ -125,9 +125,9 @@ questions:
           $\frac{|\sin x|}{x}$ בממוצע **באינסוף**.
         misconception: MC-c3-sinx-over-x-at-zero
 
-  - id: Q-3.3-abs-proof
+  - id: Q-3.4-abs-proof
     type: rank
-    objectives: [OBJ-3.3-1]
+    objectives: [OBJ-3.4-1]
     level: mid
     prompt: >-
       הוכחה: $f$ אינטגרבילית בכל קטע $[a,R]$ ו-$\int_a^\infty|f|$ מתכנס. אז $\int_a^\infty f$ מתכנס.
@@ -136,7 +136,7 @@ questions:
       - id: eps
         label: 'יהי $\varepsilon>0$.'
       - id: cauchyabs
-        label: 'לפי קריטריון קושי (שיעור 3.1) עבור $\int_a^\infty|f|$, יש $M$ כך ש-$\int_{R_1}^{R_2}|f|<\varepsilon$ לכל $R_2>R_1>M$.'
+        label: 'לפי קריטריון קושי (שיעור 3.2) עבור $\int_a^\infty|f|$, יש $M$ כך ש-$\int_{R_1}^{R_2}|f|<\varepsilon$ לכל $R_2>R_1>M$.'
       - id: ineq
         label: 'לכל $R_2>R_1>M$: $\left|\int_{R_1}^{R_2}f\right|\le\int_{R_1}^{R_2}|f|<\varepsilon$ (שיעור 1.4).'
       - id: done
@@ -148,9 +148,9 @@ questions:
       התחילו מ-$\varepsilon$, קחו את ה-$M$ של $|f|$, העבירו אותו ל-$f$ באי-שוויון של הערך המוחלט, וסיימו בקריטריון
       קושי.
 
-  - id: Q-3.3-cos-x2
+  - id: Q-3.4-cos-x2
     type: twotier
-    objectives: [OBJ-3.3-1]
+    objectives: [OBJ-3.4-1]
     level: basic
     prompt: >-
       נכון או לא נכון: $\int_1^\infty\frac{\cos x}{x^2}\,dx$ מתכנס בהחלט.
@@ -177,9 +177,9 @@ questions:
           שאיפה לאפס לא מספיקה, לא להתכנסות ולא להתכנסות בהחלט.
         misconception: MC-c3-integrand-to-zero-enough
 
-  - id: Q-3.3-classify
+  - id: Q-3.4-classify
     type: mc
-    objectives: [OBJ-3.3-2, OBJ-3.3-1]
+    objectives: [OBJ-3.4-2, OBJ-3.4-1]
     level: mid
     prompt: >-
       סווגו את $\int_1^\infty\frac{\cos x}{\sqrt x}\,dx$: מתכנס בהחלט, מתכנס בתנאי, או מתבדר?
@@ -200,9 +200,9 @@ questions:
           השוואה לפי סדר גודל היא לפונקציות אי-שליליות. כאן הסימן מתחלף, והביטולים נותנים התכנסות.
         misconception: MC-c3-comparison-needs-nonneg
 
-  - id: Q-3.3-abel
+  - id: Q-3.4-abel
     type: mc
-    objectives: [OBJ-3.3-2]
+    objectives: [OBJ-3.4-2]
     level: mid
     prompt: >-
       איך מוכיחים ש-$\int_1^\infty\frac{\sin x}{x}\arctan x\,dx$ מתכנס?
@@ -224,9 +224,9 @@ questions:
           אי-השוויון נכון, אבל $\int_1^\infty\frac{dx}{x}$ מתבדר, וחסם מלעיל מתבדר לא אומר דבר.
         misconception: MC-c3-comparison-wrong-direction
 
-  - id: Q-3.3-sinx-lower
+  - id: Q-3.4-sinx-lower
     type: numeric
-    objectives: [OBJ-3.3-3]
+    objectives: [OBJ-3.4-3]
     level: mid
     prompt: >-
       בהוכחה ש-$\int_\pi^\infty\frac{|\sin x|}{x}\,dx$ מתבדר חוסמים בכל קטע $[k\pi,(k+1)\pi]$ את $\frac1x$ מלרע
@@ -246,9 +246,9 @@ questions:
           זה חסם **עליון**, ולהתבדרות הוא לא עוזר.
         misconception: MC-c3-comparison-wrong-direction
 
-  - id: Q-3.3-sinx-facts
+  - id: Q-3.4-sinx-facts
     type: multi
-    objectives: [OBJ-3.3-3]
+    objectives: [OBJ-3.4-3]
     qualitative: true
     level: mid
     prompt: >-
@@ -276,9 +276,9 @@ questions:
           הפונקציה חסומה ליד $0$ ומשלימים אותה ברציפות. נקודה בעייתית היא נקודה של אי-חסימות.
         misconception: MC-c3-sinx-over-x-at-zero
 
-  - id: Q-3.3-no-monotone
+  - id: Q-3.4-no-monotone
     type: twotier
-    objectives: [OBJ-3.3-2]
+    objectives: [OBJ-3.4-2]
     qualitative: true
     level: exam
     prompt: >-
@@ -312,9 +312,9 @@ questions:
           שאיפה לאפס של הפונקציה לא מספיקה להתכנסות של האינטגרל ($\frac1x$).
         misconception: MC-c3-integrand-to-zero-enough
 
-  - id: Q-3.3-sin-x2
+  - id: Q-3.4-sin-x2
     type: mc
-    objectives: [OBJ-3.3-2]
+    objectives: [OBJ-3.4-2]
     level: exam
     prompt: >-
       סווגו את $\int_1^\infty\sin\left(x^2\right)dx$.
@@ -322,12 +322,12 @@ questions:
       - text: 'מתכנס בתנאי'
         correct: true
         feedback: >-
-          נכון, וזו טענה 3.3.6 עם $q=2$. בהצבה $t=x^2$ (טענה 3.1.8): $\int_1^\infty\sin\left(x^2\right)dx=\int_1^\infty\frac{\sin t}{2\sqrt t}\,dt$,
+          נכון, וזו טענה 3.4.6 עם $q=2$. בהצבה $t=x^2$ (טענה 3.2.1): $\int_1^\infty\sin\left(x^2\right)dx=\int_1^\infty\frac{\sin t}{2\sqrt t}\,dt$,
           שמתכנס לפי דיריכלה (כ-$0.3164$). לא בהחלט: $\frac{|\sin t|}{2\sqrt t}\ge\frac{\sin^2t}{2\sqrt t}=\frac{1-\cos2t}{4\sqrt t}$,
           והאינטגרל של אגף ימין מתבדר.
       - text: 'מתבדר, כי $\sin\left(x^2\right)$ לא שואפת ל-$0$'
         feedback: >-
-          לאינטגרלים אין תנאי "האיבר שואף לאפס". כאן הפונקציה מתנודדת מהר יותר ויותר, והשטחים מתבטלים: זו טענה 3.3.6
+          לאינטגרלים אין תנאי "האיבר שואף לאפס". כאן הפונקציה מתנודדת מהר יותר ויותר, והשטחים מתבטלים: זו טענה 3.4.6
           עם $q=2$.
         misconception: MC-c3-integrand-to-zero-needed
       - text: מתכנס בהחלט
@@ -341,9 +341,9 @@ questions:
           שלה מתבדר.
         misconception: MC-c3-comparison-wrong-direction
 
-  - id: Q-3.3-dirichlet-proof
+  - id: Q-3.4-dirichlet-proof
     type: rank
-    objectives: [OBJ-3.3-2]
+    objectives: [OBJ-3.4-2]
     level: exam
     prompt: >-
       הוכחת מבחן דיריכלה: $f$ רציפה ב-$[a,\infty)$ עם $|F(R)|\le M$ לכל $R$, כאשר $F(R)=\int_a^R f$; $g$ גזירה
@@ -359,7 +359,7 @@ questions:
       - id: sum
         label: 'יחד: $\left|\int_{R_1}^{R_2}fg\right|\le2Mg(R_1)$.'
       - id: cauchy
-        label: 'יהי $\varepsilon>0$; כי $g\to0$ יש $K$ עם $2Mg(R_1)<\varepsilon$ לכל $R_1>K$, וזה תנאי קושי (שיעור 3.1). לכן $\int_a^\infty fg$ מתכנס.'
+        label: 'יהי $\varepsilon>0$; כי $g\to0$ יש $K$ עם $2Mg(R_1)<\varepsilon$ לכל $R_1>K$, וזה תנאי קושי (שיעור 3.2). לכן $\int_a^\infty fg$ מתכנס.'
     order: [parts, boundary, integral, sum, cauchy]
     correctFeedback: >-
       נכון. שימו לב איפה כל הנחה נכנסה: חסימות $F$ בשני החסמים, $g\ge0$ בחסם של האיברים בקצוות, $g'\le0$
@@ -368,9 +368,9 @@ questions:
       התחילו באינטגרציה בחלקים בקטע $[R_1,R_2]$, חסמו את שני האיברים שבאגף ימין שלה לפי הסדר שבו הם מופיעים בנוסחה
       (קודם האיבר בקצוות, אחר כך האינטגרל), חברו, ורק אז הפעילו את קריטריון קושי.
 
-  - id: Q-3.3-abs-diverge-proof
+  - id: Q-3.4-abs-diverge-proof
     type: rank
-    objectives: [OBJ-3.3-3]
+    objectives: [OBJ-3.4-3]
     level: exam
     prompt: >-
       הוכחה ש-$\int_0^\infty\frac{\sin x}{x}\,dx$ אינו מתכנס בהחלט, כלומר ש-$\int_\pi^\infty\frac{|\sin x|}{x}\,dx$ מתבדר.
@@ -394,9 +394,9 @@ questions:
 
   # Keys recomputed with screens/tools/cas.py (2026-11-30): I(t) = (pi/2 - Si(t))cos t + sin t Ci(t), t*I(t) = 0.98191,
   # 0.99980, 0.999998 at t = 10, 100, 1000; the parts identity checked by differentiation.
-  - id: Q-3.3-dirichlet-tail-rate
+  - id: Q-3.4-dirichlet-tail-rate
     type: numeric
-    objectives: [OBJ-3.3-2]
+    objectives: [OBJ-3.4-2]
     level: exam
     prompt: >-
       לכל $t>0$ נסמן $I(t)=\int_0^\infty\frac{\sin x}{x+t}\,dx$ (האינטגרל מתכנס לפי מבחן דיריכלה). חשבו את
@@ -406,24 +406,24 @@ questions:
     correctFeedback: >-
       נכון, הגבול הוא $1$. אינטגרציה בחלקים על $[0,R]$ עם $u=\frac{1}{x+t}$ ו-$v=-\cos x$ נותנת
       $\int_0^R\frac{\sin x}{x+t}\,dx=\frac1t-\frac{\cos R}{R+t}-\int_0^R\frac{\cos x}{(x+t)^2}\,dx$, ואחרי $R\to\infty$:
-      $I(t)=\frac1t-J(t)$, עם $J(t)=\int_0^\infty\frac{\cos x}{(x+t)^2}\,dx$. על $J(t)$ מפעילים את משפט 3.3.3 (ב) עם $a=0$,
+      $I(t)=\frac1t-J(t)$, עם $J(t)=\int_0^\infty\frac{\cos x}{(x+t)^2}\,dx$. על $J(t)$ מפעילים את משפט 3.4.3 (ב) עם $a=0$,
       בנקודה $0$ עצמה: לכל $X\ge0$, $\left|\int_0^X\cos x\,dx\right|=|\sin X|\le1$, כלומר $M=1$, ו-$g(x)=\frac{1}{(x+t)^2}$ גזירה ברציפות,
       יורדת ושואפת ל-$0$. לכן $|J(t)|\le2\cdot1\cdot g(0)=\frac{2}{t^2}$, ו-$|t\,I(t)-1|=t\,|J(t)|\le\frac2t\to0$. שימו לב
       למה (ב) נחוץ: החסם הגס $|J(t)|\le\int_0^\infty\frac{dx}{(x+t)^2}=\frac1t$ נותן רק $|t\,I(t)-1|\le1$, ומזה לא נובע
       דבר על הגבול. (בדיקה מספרית: $10\,I(10)\approx0.982$.)
     wrongFeedback: >-
       $I(t)\to0$, והשאלה היא באיזה קצב. עשו אינטגרציה בחלקים אחת על $[0,R]$, כך שהנגזרת תעבור אל $\frac{1}{x+t}$,
-      שלחו $R\to\infty$, וחסמו את האינטגרל שנשאר בעזרת משפט 3.3.3 (ב).
+      שלחו $R\to\infty$, וחסמו את האינטגרל שנשאר בעזרת משפט 3.4.3 (ב).
     commonWrong:
       - value: 0
         feedback: >-
-          נכון ש-$I(t)\to0$: לפי משפט 3.3.3 (ב) עם $M=2$ (כי $\left|\int_0^R\sin x\,dx\right|=|1-\cos R|\le2$) ו-$g(0)=\frac1t$,
+          נכון ש-$I(t)\to0$: לפי משפט 3.4.3 (ב) עם $M=2$ (כי $\left|\int_0^R\sin x\,dx\right|=|1-\cos R|\le2$) ו-$g(0)=\frac1t$,
           $|I(t)|\le\frac4t$. אבל כפל ב-$t$, ששואף לאינסוף, יכול לבטל את השאיפה לאפס: מהחסם נובע רק ש-$t\,I(t)$ חסום.
           צריך את הקצב המדויק, ואותו נותנת האינטגרציה בחלקים: $I(t)=\frac1t-J(t)$ עם $|J(t)|\le\frac{2}{t^2}$.
         misconception: MC-c2-both-to-zero-ratio-one
       - value: 4
         feedback: >-
-          $4$ הוא החסם $|I(t)|\le\frac4t$ של משפט 3.3.3 (ב), כפול $t$. חסם אינו ערך: הוא אומר רק ש-$|t\,I(t)|\le4$. את
+          $4$ הוא החסם $|I(t)|\le\frac4t$ של משפט 3.4.3 (ב), כפול $t$. חסם אינו ערך: הוא אומר רק ש-$|t\,I(t)|\le4$. את
           הערך נותנת האינטגרציה בחלקים, $t\,I(t)=1-t\,J(t)$, ו-(ב) מופעל על $J(t)$, לא על $I(t)$.
       - value: -1
         feedback: >-
@@ -433,9 +433,9 @@ questions:
 
   # f = sin(x^3)/x: sympy gives integral_1^oo f = pi/6 - Si(1)/3 = 0.208238 on both sides of x = t^(1/3), and
   # f(phi(t))phi'(t) - sin t/(3t) simplifies to 0.
-  - id: Q-3.3-times-x
+  - id: Q-3.4-times-x
     type: twotier
-    objectives: [OBJ-3.3-3, OBJ-3.3-2]
+    objectives: [OBJ-3.4-3, OBJ-3.4-2]
     qualitative: true
     level: exam
     prompt: >-
@@ -448,26 +448,26 @@ questions:
           ל-$x\,f(x)$.
       - text: נכון
         feedback: >-
-          דוגמה נגדית: $f(x)=\frac{\sin\left(x^3\right)}{x}$. בהצבה $x=t^{1/3}$ (טענה 3.1.8) $\int_1^\infty f$ הופך
-          ל-$\frac13\int_1^\infty\frac{\sin t}{t}\,dt$, שמתכנס בתנאי (משפט 3.3.5), ואילו $x\,f(x)=\sin\left(x^3\right)$,
-          והאינטגרל שלה מתכנס לפי טענה 3.3.6 עם $q=3$.
+          דוגמה נגדית: $f(x)=\frac{\sin\left(x^3\right)}{x}$. בהצבה $x=t^{1/3}$ (טענה 3.2.1) $\int_1^\infty f$ הופך
+          ל-$\frac13\int_1^\infty\frac{\sin t}{t}\,dt$, שמתכנס בתנאי (משפט 3.4.5), ואילו $x\,f(x)=\sin\left(x^3\right)$,
+          והאינטגרל שלה מתכנס לפי טענה 3.4.6 עם $q=3$.
         misconception: MC-c3-comparison-needs-nonneg
     reasons:
       - text: >-
           עם $f(x)=\frac{\sin\left(x^3\right)}{x}$: ההצבה $x=t^{1/3}$ מעבירה את $\int_1^\infty f$
           ל-$\frac13\int_1^\infty\frac{\sin t}{t}\,dt$, שמתכנס בתנאי, ו-$\int_1^\infty x\,f(x)\,dx=\int_1^\infty\sin\left(x^3\right)dx$
-          מתכנס (טענה 3.3.6)
+          מתכנס (טענה 3.4.6)
         correct: true
         feedback: >-
           בדיוק. הפרטים: $\varphi(t)=t^{1/3}$, $\varphi'(t)=\frac13t^{-2/3}>0$ רציפה, ו-$f(\varphi(t))\,\varphi'(t)=\frac{\sin t}{t^{1/3}}\cdot\frac{1}{3t^{2/3}}=\frac{\sin t}{3t}$.
-          $\int_1^\infty\frac{\sin t}{t}\,dt$ מתכנס (דיריכלה), ו-$\int_1^\infty\frac{|\sin t|}{t}\,dt$ מתבדר (משפט 3.3.5 (ג)
+          $\int_1^\infty\frac{\sin t}{t}\,dt$ מתכנס (דיריכלה), ו-$\int_1^\infty\frac{|\sin t|}{t}\,dt$ מתבדר (משפט 3.4.5 (ג)
           וטענה 3.1.5 (ד)); אותה הצבה לפונקציה $|f|$ מעבירה את ההתבדרות ל-$\int_1^\infty|f|$. (בדיקה מספרית: שני
           האגפים של ההצבה כ-$0.2082$.)
       - text: >-
           אילו $\int_1^\infty x\,f(x)\,dx$ היה מתכנס, אז לפי מבחן אבל עם $g(x)=\frac1x$ האינטגרל $\int_1^\infty f$ היה
           מתכנס בהחלט, בסתירה להנחה
         feedback: >-
-          מבחן אבל (משפט 3.3.4) אכן נותן ש-$\int_1^\infty x\,f(x)\cdot\frac1x\,dx$ מתכנס, אבל רק מתכנס: הוא לא אומר דבר
+          מבחן אבל (משפט 3.4.4) אכן נותן ש-$\int_1^\infty x\,f(x)\cdot\frac1x\,dx$ מתכנס, אבל רק מתכנס: הוא לא אומר דבר
           על $\int_1^\infty|f|$. אין כאן סתירה, והדוגמה $\frac{\sin\left(x^3\right)}{x}$ מראה שזה באמת קורה.
         misconception: MC-c3-dirichlet-gives-absolute
       - text: '$|x\,f(x)|\ge|f(x)|$ לכל $x\ge1$, ולכן לפי מבחן ההשוואה $\int_1^\infty x\,f(x)\,dx$ מתבדר'
@@ -478,15 +478,15 @@ questions:
       - text: '$x\,f(x)$ אינה שואפת ל-$0$, ולכן האינטגרל שלה מתבדר'
         feedback: >-
           לאינטגרלים אין תנאי של "האיבר שואף לאפס": $\sin\left(x^3\right)$ אינה שואפת ל-$0$, והאינטגרל שלה מתכנס (טענה
-          3.3.6). וגם ההנחה לא נכונה תמיד: $f(x)=\frac{\sin x}{x\ln(x+1)}$ מתכנס בתנאי ב-$[1,\infty)$ (דיריכלה, ומול
+          3.4.6). וגם ההנחה לא נכונה תמיד: $f(x)=\frac{\sin x}{x\ln(x+1)}$ מתכנס בתנאי ב-$[1,\infty)$ (דיריכלה, ומול
           $\frac{\sin^2x}{x\ln(x+1)}$ בערך מוחלט), ו-$x\,f(x)=\frac{\sin x}{\ln(x+1)}$ כן שואפת ל-$0$.
         misconception: MC-c3-integrand-to-zero-needed
 
   # x = t^2: sympy simplifies sin(sqrt(t^2))/t^(2a) * 2t - 2 t^(1-2a) sin t to 0 (t > 0); at a = 1,
   # integral_1^oo sin(sqrt x)/x dx = pi - 2 Si(1) = 2 integral_1^oo sin t/t dt = 1.249427; d/dx(-2cos sqrt x) = sin(sqrt x)/sqrt x.
-  - id: Q-3.3-sin-sqrt
+  - id: Q-3.4-sin-sqrt
     type: mc
-    objectives: [OBJ-3.3-2, OBJ-3.3-1]
+    objectives: [OBJ-3.4-2, OBJ-3.4-1]
     level: exam
     prompt: >-
       לאילו ערכים ממשיים של $a$ האינטגרל $\int_1^\infty\frac{\sin\sqrt x}{x^a}\,dx$ מתכנס **בתנאי**?
@@ -494,11 +494,11 @@ questions:
       - text: '$\frac12<a\le1$'
         correct: true
         feedback: >-
-          נכון. בהצבה $x=t^2$ (טענה 3.1.8, עם $\varphi(t)=t^2$ ו-$\varphi'(t)=2t>0$) האינטגרל הופך
+          נכון. בהצבה $x=t^2$ (טענה 3.2.1, עם $\varphi(t)=t^2$ ו-$\varphi'(t)=2t>0$) האינטגרל הופך
           ל-$2\int_1^\infty\frac{\sin t}{t^{2a-1}}\,dt$, ואותה הצבה מעבירה את $|f|$ ל-$\frac{2|\sin t|}{t^{2a-1}}$. נסמן
           $p=2a-1$. כש-$p>0$ האינטגרל מתכנס לפי דיריכלה ($t^{-p}$ יורדת ל-$0$); כש-$p>1$ בהחלט, כי
           $\frac{|\sin t|}{t^p}\le\frac{1}{t^p}$; כש-$p\le1$ לא בהחלט, כי $\frac{|\sin t|}{t^p}\ge\frac{|\sin t|}{t}$
-          ב-$[1,\infty)$ (משפט 3.3.5 (ג) ומבחן ההשוואה); וכש-$p\le0$ הוא מתבדר, כי בכל קטע $[2k\pi,(2k+1)\pi]$ האינטגרל
+          ב-$[1,\infty)$ (משפט 3.4.5 (ג) ומבחן ההשוואה); וכש-$p\le0$ הוא מתבדר, כי בכל קטע $[2k\pi,(2k+1)\pi]$ האינטגרל
           של $t^{-p}\sin t$ לפחות $2$, ותנאי קושי נכשל. מתכנס בתנאי בדיוק כש-$0<p\le1$, כלומר $\frac12<a\le1$.
       - text: '$0<a\le\frac12$'
         feedback: >-
@@ -510,7 +510,7 @@ questions:
       - text: '$\frac12<a<1$'
         feedback: >-
           ב-$a=1$ מתקבל $2\int_1^\infty\frac{\sin t}{t}\,dt$, שמתכנס, ו-$\int_1^\infty\frac{|\sin t|}{t}\,dt$ מתבדר
-          (משפט 3.3.5 (ג)): המקרה הגבולי $p=1$ אינו מתכנס בהחלט, ולכן $a=1$ שייך לתחום של ההתכנסות בתנאי.
+          (משפט 3.4.5 (ג)): המקרה הגבולי $p=1$ אינו מתכנס בהחלט, ולכן $a=1$ שייך לתחום של ההתכנסות בתנאי.
         misconception: MC-c3-borderline-p-one
       - text: '$a>\frac12$'
         feedback: >-
