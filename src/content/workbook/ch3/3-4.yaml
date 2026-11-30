@@ -200,8 +200,8 @@ practice:
       - kind: step
         text: >-
           (א) יהי $s\ge0$. לכל $x\ge1$, $e^{-1/x}\ge e^{-1}$, ולכן $x^{s-1}e^{-1/x}\ge e^{-1}x^{s-1}=\frac{e^{-1}}{x^{1-s}}$.
-          לפי משפט 3.1.7 (א) עם $p=1-s\le1$, $\int_1^\infty\frac{dx}{x^{1-s}}=\infty$, ולפי משפט 3.2.1 (ב) (ובאמצעות טענה 3.1.5 (א)
-          לקבוע $e^{-1}$) $\int_1^\infty x^{s-1}e^{-1/x}\,dx=\infty$. לכן $J(s)$ מתבדר.
+          לפי משפט 3.1.7 (א) עם $p=1-s\le1$, $\int_1^\infty\frac{dx}{x^{1-s}}=\infty$, גם $\int_1^\infty\frac{e^{-1}\,dx}{x^{1-s}}=\infty$ (טענה 3.1.5 (א):
+          כפל בקבוע $e^{-1}>0$ אינו משנה התבדרות), ולפי משפט 3.2.1 (ב) $\int_1^\infty x^{s-1}e^{-1/x}\,dx=\infty$. לכן $J(s)$ מתבדר.
       - kind: computation
         text: >-
           (ב) יהי $s<0$, ויהיו $0<\varepsilon<1<R$. לפי משפט 2.1.5 עם $\psi(t)=\frac1t$ על $\left[\frac1R,\frac1\varepsilon\right]$

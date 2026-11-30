@@ -34,3 +34,13 @@
     בהצבה $t=ax$ גם $dx=\frac{dt}{a}$, ולכן $\int_0^\infty x^{s-1}e^{-ax}\,dx=\frac{\Gamma(s)}{a^{s}}$. בהצבה $t=x^2$
     גם $dx=\frac{dt}{2\sqrt t}$, ולכן $\int_0^\infty x^2e^{-x^2}\,dx=\frac12\Gamma\left(\tfrac32\right)=\frac{\sqrt\pi}{4}$.
   remedy: { lesson: '3.4', anchor: 'gamma-scaling', label: 'חישוב אינטגרלים בעזרת גמא: ההצבה כולה' }
+
+- id: MC-c3-recursion-determines-gamma
+  title: חושבים שנוסחת הנסיגה והערך באחת קובעים את פונקציית גמא
+  belief: >-
+    כל פונקציה $f$ על $(0,\infty)$ עם $f(s+1)=s\,f(s)$ ו-$f(1)=1$ היא $\Gamma$, ולכן גם $f\left(\tfrac12\right)=\sqrt\pi$.
+  truth: >-
+    הנסיגה קושרת רק נקודות שההפרש ביניהן שלם: מ-$\frac12$ מגיעים ל-$\frac32,\frac52,\dots$ ולעולם לא לשלם. הפונקציה
+    $f(s)=\big(2-\cos(2\pi s)\big)\Gamma(s)$ מקיימת את שני התנאים, ו-$f\left(\tfrac12\right)=3\sqrt\pi$. את
+    $\Gamma\left(\tfrac12\right)$ קובע האינטגרל.
+  remedy: { lesson: '3.4', anchor: 'gamma-recursion-check', label: 'הנסיגה לבדה אינה קובעת את גמא' }

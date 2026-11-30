@@ -105,7 +105,7 @@ questions:
     objectives: [OBJ-3.1-2]
     level: basic
     prompt: >-
-      לכל $R>1$ נסמן $F(R)=\int_1^R\frac{dx}{x^3}$. כתבו את $F(R)$ כביטוי במשתנה r (במקום R).
+      לכל $R>1$ נסמן $F(R)=\int_1^R\frac{dx}{x^3}$. כתבו נוסחה ל-$F(R)$. בתיבת התשובה כתבו את המשתנה באות קטנה, r.
     answer: '1/2 - 1/(2*r^2)'
     answerTex: '$F(R)=\frac12-\frac{1}{2R^2}$, ולכן $\int_1^\infty\frac{dx}{x^3}=\lim_{R\to\infty}F(R)=\frac12$'
     variables: [r]
@@ -224,11 +224,12 @@ questions:
       - text: 'האינטגרל מתבדר: $0$ נקודה בעייתית פנימית, ו-$\int_0^1\frac{dx}{x^2}$ מתבדר'
         correct: true
         feedback: >-
-          נכון. $\frac{1}{x^2}$ אינה חסומה ליד $0$, ולכן נוסחת ניוטון-לייבניץ לא חלה על $[-1,1]$. מפצלים ב-$0$, ו-$\int_\varepsilon^1\frac{dx}{x^2}=\frac1\varepsilon-1\to\infty$.
+          נכון. $\frac{1}{x^2}$ אינה חסומה ליד $0$, ולכן מפצלים ב-$0$, ו-$\int_\varepsilon^1\frac{dx}{x^2}=\frac1\varepsilon-1\to\infty$.
+          הפונקציה הקדומה $-\frac1x$ אינה רציפה ב-$0$, ולכן ההצבה בקצוות $\pm1$ לא מוצדקת.
       - text: 'החישוב נכון, והאינטגרל $-2$'
         feedback: >-
-          אינטגרל של פונקציה חיובית לא יכול להיות שלילי. ניוטון-לייבניץ דורש פונקציה אינטגרבילית בכל הקטע, ו-$\frac{1}{x^2}$
-          אינה חסומה ליד $0$.
+          אינטגרל של פונקציה חיובית לא יכול להיות שלילי. $0$ היא נקודה בעייתית פנימית, ושם מפצלים. הצבה בקצוות מותרת
+          רק כשהפונקציה הקדומה רציפה על כל הקטע, ו-$-\frac1x$ אינה מוגדרת ב-$0$.
         misconception: MC-c1-nl-across-singularity
       - text: 'האינטגרל $0$, כי הפונקציה סימטרית'
         feedback: >-
@@ -236,7 +237,8 @@ questions:
         misconception: MC-c3-symmetric-limit
       - text: 'האינטגרל $2$: הסימן השלילי בא מטעות בהצבה'
         feedback: >-
-          ההצבה עצמה נכונה. הבעיה היא שמותר להציב רק כשאין נקודה בעייתית בקטע. כאן יש, והאינטגרל מתבדר.
+          החשבון של ההצבה עצמו נכון. הבעיה היא שמותר להציב בקצוות רק כשהפונקציה הקדומה רציפה על כל הקטע, ו-$-\frac1x$
+          אינה רציפה ב-$0$. מפצלים ב-$0$, והחלק $\int_0^1\frac{dx}{x^2}$ מתבדר.
         misconception: MC-c1-nl-across-singularity
 
   - id: Q-3.1-arctan
@@ -400,11 +402,10 @@ questions:
     level: exam
     prompt: >-
       הוכחת הכיוון הראשון של קריטריון קושי: אם $\int_a^\infty f$ מתכנס, אז לכל $\varepsilon>0$ יש $M$ כך
-      ש-$\left|\int_{R_1}^{R_2}f\right|<\varepsilon$ לכל $R_2>R_1>M$.
+      ש-$\left|\int_{R_1}^{R_2}f\right|<\varepsilon$ לכל $R_2>R_1>M$. נסמן $F(R)=\int_a^R f$ ו-$L=\int_a^\infty f$; לפי
+      ההנחה $F(R)\to L$ כש-$R\to\infty$.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
-      - id: def
-        label: 'נסמן $F(R)=\int_a^R f$ ו-$L=\int_a^\infty f$; לפי ההנחה $F(R)\to L$ כש-$R\to\infty$.'
       - id: eps
         label: 'יהי $\varepsilon>0$.'
       - id: M
@@ -413,10 +414,13 @@ questions:
         label: 'לכל $R_2>R_1>M$, מהאדיטיביות של האינטגרל (שיעור 1.4): $\int_{R_1}^{R_2}f=F(R_2)-F(R_1)$.'
       - id: tri
         label: 'לפי אי-שוויון המשולש: $|F(R_2)-F(R_1)|\le|F(R_2)-L|+|L-F(R_1)|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$.'
-    order: [def, eps, M, add, tri]
+      - id: end
+        label: '$\varepsilon$ היה כלשהו, ולכן לכל $\varepsilon>0$ מצאנו $M$ כנדרש.'
+    order: [eps, M, add, tri, end]
     correctFeedback: >-
       נכון. זו אותה הוכחה כמו "סדרה מתכנסת היא סדרת קושי", עם $F(R)$ במקום $a_n$. הכיוון ההפוך משתמש בשלמות,
       דרך הסדרה $F(a+n)$: מתנאי קושי היא סדרת קושי, ולכן מתכנסת לגבול $L$, ואז התנאי נותן $|F(R)-L|\le\varepsilon$
       לכל $R$ גדול מספיק (משפט 3.1.9).
     wrongFeedback: >-
-      התחילו מהגבול של $F$, בחרו $\varepsilon$ ו-$M$, ורק אז כתבו את $\int_{R_1}^{R_2}f$ כהפרש וחסמו אותו.
+      $M$ תלוי ב-$\varepsilon$, ולכן $\varepsilon$ נבחר קודם. רק אחרי ש-$M$ נמצא אפשר לדבר על $R_2>R_1>M$, לכתוב את
+      $\int_{R_1}^{R_2}f$ כהפרש ולחסום אותו. המשפט "$\varepsilon$ היה כלשהו" סוגר את ההוכחה.

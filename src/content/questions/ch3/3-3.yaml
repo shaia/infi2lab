@@ -391,3 +391,130 @@ questions:
       נכון. יחד עם ההתכנסות (דיריכלה) זה אומר ש-$\int_0^\infty\frac{\sin x}{x}\,dx$ מתכנס בתנאי.
     wrongFeedback: >-
       חסמו בקטע אחד, חשבו את האינטגרל בקטע, סכמו את הקטעים, השוו לטור ההרמוני, ורק בסוף הסיקו התבדרות מהמונוטוניות.
+
+  # Keys recomputed with screens/tools/cas.py (2026-11-30): I(t) = (pi/2 - Si(t))cos t + sin t Ci(t), t*I(t) = 0.98191,
+  # 0.99980, 0.999998 at t = 10, 100, 1000; the parts identity checked by differentiation.
+  - id: Q-3.3-dirichlet-tail-rate
+    type: numeric
+    objectives: [OBJ-3.3-2]
+    level: exam
+    prompt: >-
+      לכל $t>0$ נסמן $I(t)=\int_0^\infty\frac{\sin x}{x+t}\,dx$ (האינטגרל מתכנס לפי מבחן דיריכלה). חשבו את
+      $\lim_{t\to\infty}t\,I(t)$. תשובה מדויקת.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, הגבול הוא $1$. אינטגרציה בחלקים על $[0,R]$ עם $u=\frac{1}{x+t}$ ו-$v=-\cos x$ נותנת
+      $\int_0^R\frac{\sin x}{x+t}\,dx=\frac1t-\frac{\cos R}{R+t}-\int_0^R\frac{\cos x}{(x+t)^2}\,dx$, ואחרי $R\to\infty$:
+      $I(t)=\frac1t-J(t)$, עם $J(t)=\int_0^\infty\frac{\cos x}{(x+t)^2}\,dx$. על $J(t)$ מפעילים את משפט 3.3.3 (ב) עם $a=0$,
+      בנקודה $0$ עצמה: לכל $X\ge0$, $\left|\int_0^X\cos x\,dx\right|=|\sin X|\le1$, כלומר $M=1$, ו-$g(x)=\frac{1}{(x+t)^2}$ גזירה ברציפות,
+      יורדת ושואפת ל-$0$. לכן $|J(t)|\le2\cdot1\cdot g(0)=\frac{2}{t^2}$, ו-$|t\,I(t)-1|=t\,|J(t)|\le\frac2t\to0$. שימו לב
+      למה (ב) נחוץ: החסם הגס $|J(t)|\le\int_0^\infty\frac{dx}{(x+t)^2}=\frac1t$ נותן רק $|t\,I(t)-1|\le1$, ומזה לא נובע
+      דבר על הגבול. (בדיקה מספרית: $10\,I(10)\approx0.982$.)
+    wrongFeedback: >-
+      $I(t)\to0$, והשאלה היא באיזה קצב. עשו אינטגרציה בחלקים אחת על $[0,R]$, כך שהנגזרת תעבור אל $\frac{1}{x+t}$,
+      שלחו $R\to\infty$, וחסמו את האינטגרל שנשאר בעזרת משפט 3.3.3 (ב).
+    commonWrong:
+      - value: 0
+        feedback: >-
+          נכון ש-$I(t)\to0$: לפי משפט 3.3.3 (ב) עם $M=2$ (כי $\left|\int_0^R\sin x\,dx\right|=|1-\cos R|\le2$) ו-$g(0)=\frac1t$,
+          $|I(t)|\le\frac4t$. אבל כפל ב-$t$, ששואף לאינסוף, יכול לבטל את השאיפה לאפס: מהחסם נובע רק ש-$t\,I(t)$ חסום.
+          צריך את הקצב המדויק, ואותו נותנת האינטגרציה בחלקים: $I(t)=\frac1t-J(t)$ עם $|J(t)|\le\frac{2}{t^2}$.
+        misconception: MC-c2-both-to-zero-ratio-one
+      - value: 4
+        feedback: >-
+          $4$ הוא החסם $|I(t)|\le\frac4t$ של משפט 3.3.3 (ב), כפול $t$. חסם אינו ערך: הוא אומר רק ש-$|t\,I(t)|\le4$. את
+          הערך נותנת האינטגרציה בחלקים, $t\,I(t)=1-t\,J(t)$, ו-(ב) מופעל על $J(t)$, לא על $I(t)$.
+      - value: -1
+        feedback: >-
+          טעות סימן באיבר שבקצוות. עם $u=\frac1{x+t}$ ו-$v=-\cos x$:
+          $\Big[u\,v\Big]_0^R=\frac{\cos0}{t}-\frac{\cos R}{R+t}=\frac1t-\frac{\cos R}{R+t}$, והאיבר $\frac1t$ חיובי.
+        misconception: MC-c2-parts-sign
+
+  # f = sin(x^3)/x: sympy gives integral_1^oo f = pi/6 - Si(1)/3 = 0.208238 on both sides of x = t^(1/3), and
+  # f(phi(t))phi'(t) - sin t/(3t) simplifies to 0.
+  - id: Q-3.3-times-x
+    type: twotier
+    objectives: [OBJ-3.3-3, OBJ-3.3-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $f$ רציפה ב-$[1,\infty)$ ו-$\int_1^\infty f$ מתכנס בתנאי, אז $\int_1^\infty x\,f(x)\,dx$ מתבדר.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. כפל בגורם שגדל לאינסוף לא חייב להרוס התכנסות בתנאי: כשהתנודות של $f$ מאיצות, הביטולים מספיקים גם
+          ל-$x\,f(x)$.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: $f(x)=\frac{\sin\left(x^3\right)}{x}$. בהצבה $x=t^{1/3}$ (טענה 3.1.8) $\int_1^\infty f$ הופך
+          ל-$\frac13\int_1^\infty\frac{\sin t}{t}\,dt$, שמתכנס בתנאי (משפט 3.3.5), ואילו $x\,f(x)=\sin\left(x^3\right)$,
+          והאינטגרל שלה מתכנס לפי טענה 3.3.6 עם $q=3$.
+        misconception: MC-c3-comparison-needs-nonneg
+    reasons:
+      - text: >-
+          עם $f(x)=\frac{\sin\left(x^3\right)}{x}$: ההצבה $x=t^{1/3}$ מעבירה את $\int_1^\infty f$
+          ל-$\frac13\int_1^\infty\frac{\sin t}{t}\,dt$, שמתכנס בתנאי, ו-$\int_1^\infty x\,f(x)\,dx=\int_1^\infty\sin\left(x^3\right)dx$
+          מתכנס (טענה 3.3.6)
+        correct: true
+        feedback: >-
+          בדיוק. הפרטים: $\varphi(t)=t^{1/3}$, $\varphi'(t)=\frac13t^{-2/3}>0$ רציפה, ו-$f(\varphi(t))\,\varphi'(t)=\frac{\sin t}{t^{1/3}}\cdot\frac{1}{3t^{2/3}}=\frac{\sin t}{3t}$.
+          $\int_1^\infty\frac{\sin t}{t}\,dt$ מתכנס (דיריכלה), ו-$\int_1^\infty\frac{|\sin t|}{t}\,dt$ מתבדר (משפט 3.3.5 (ג)
+          וטענה 3.1.5 (ד)); אותה הצבה לפונקציה $|f|$ מעבירה את ההתבדרות ל-$\int_1^\infty|f|$. (בדיקה מספרית: שני
+          האגפים של ההצבה כ-$0.2082$.)
+      - text: >-
+          אילו $\int_1^\infty x\,f(x)\,dx$ היה מתכנס, אז לפי מבחן אבל עם $g(x)=\frac1x$ האינטגרל $\int_1^\infty f$ היה
+          מתכנס בהחלט, בסתירה להנחה
+        feedback: >-
+          מבחן אבל (משפט 3.3.4) אכן נותן ש-$\int_1^\infty x\,f(x)\cdot\frac1x\,dx$ מתכנס, אבל רק מתכנס: הוא לא אומר דבר
+          על $\int_1^\infty|f|$. אין כאן סתירה, והדוגמה $\frac{\sin\left(x^3\right)}{x}$ מראה שזה באמת קורה.
+        misconception: MC-c3-dirichlet-gives-absolute
+      - text: '$|x\,f(x)|\ge|f(x)|$ לכל $x\ge1$, ולכן לפי מבחן ההשוואה $\int_1^\infty x\,f(x)\,dx$ מתבדר'
+        feedback: >-
+          מבחן ההשוואה הוא לפונקציות אי-שליליות, וכאן הוא נותן רק ש-$\int_1^\infty|x\,f(x)|\,dx$ מתבדר, כלומר שאין
+          התכנסות בהחלט. על $\int_1^\infty x\,f(x)\,dx$ עצמו, שהסימן של האינטגרנד שלו מתחלף, הוא לא אומר דבר.
+        misconception: MC-c3-comparison-needs-nonneg
+      - text: '$x\,f(x)$ אינה שואפת ל-$0$, ולכן האינטגרל שלה מתבדר'
+        feedback: >-
+          לאינטגרלים אין תנאי של "האיבר שואף לאפס": $\sin\left(x^3\right)$ אינה שואפת ל-$0$, והאינטגרל שלה מתכנס (טענה
+          3.3.6). וגם ההנחה לא נכונה תמיד: $f(x)=\frac{\sin x}{x\ln(x+1)}$ מתכנס בתנאי ב-$[1,\infty)$ (דיריכלה, ומול
+          $\frac{\sin^2x}{x\ln(x+1)}$ בערך מוחלט), ו-$x\,f(x)=\frac{\sin x}{\ln(x+1)}$ כן שואפת ל-$0$.
+        misconception: MC-c3-integrand-to-zero-needed
+
+  # x = t^2: sympy simplifies sin(sqrt(t^2))/t^(2a) * 2t - 2 t^(1-2a) sin t to 0 (t > 0); at a = 1,
+  # integral_1^oo sin(sqrt x)/x dx = pi - 2 Si(1) = 2 integral_1^oo sin t/t dt = 1.249427; d/dx(-2cos sqrt x) = sin(sqrt x)/sqrt x.
+  - id: Q-3.3-sin-sqrt
+    type: mc
+    objectives: [OBJ-3.3-2, OBJ-3.3-1]
+    level: exam
+    prompt: >-
+      לאילו ערכים ממשיים של $a$ האינטגרל $\int_1^\infty\frac{\sin\sqrt x}{x^a}\,dx$ מתכנס **בתנאי**?
+    choices:
+      - text: '$\frac12<a\le1$'
+        correct: true
+        feedback: >-
+          נכון. בהצבה $x=t^2$ (טענה 3.1.8, עם $\varphi(t)=t^2$ ו-$\varphi'(t)=2t>0$) האינטגרל הופך
+          ל-$2\int_1^\infty\frac{\sin t}{t^{2a-1}}\,dt$, ואותה הצבה מעבירה את $|f|$ ל-$\frac{2|\sin t|}{t^{2a-1}}$. נסמן
+          $p=2a-1$. כש-$p>0$ האינטגרל מתכנס לפי דיריכלה ($t^{-p}$ יורדת ל-$0$); כש-$p>1$ בהחלט, כי
+          $\frac{|\sin t|}{t^p}\le\frac{1}{t^p}$; כש-$p\le1$ לא בהחלט, כי $\frac{|\sin t|}{t^p}\ge\frac{|\sin t|}{t}$
+          ב-$[1,\infty)$ (משפט 3.3.5 (ג) ומבחן ההשוואה); וכש-$p\le0$ הוא מתבדר, כי בכל קטע $[2k\pi,(2k+1)\pi]$ האינטגרל
+          של $t^{-p}\sin t$ לפחות $2$, ותנאי קושי נכשל. מתכנס בתנאי בדיוק כש-$0<p\le1$, כלומר $\frac12<a\le1$.
+      - text: '$0<a\le\frac12$'
+        feedback: >-
+          זו התשובה עבור $\int_1^\infty\frac{\sin t}{t^{2a}}\,dt$, כלומר הצבה $x=t^2$ בלי הגורם $\varphi'(t)=2t$. אבל
+          $dx=2t\,dt$, והגורם $t$ מחליש את הדעיכה בחזקה אחת: $\frac{\sin\sqrt x}{x^a}\,dx$ הופך
+          ל-$\frac{2\sin t}{t^{2a-1}}\,dt$. בתחום הזה האינטגרל בכלל מתבדר: ב-$a=\frac12$,
+          $\int_1^R\frac{\sin\sqrt x}{\sqrt x}\,dx=2\cos1-2\cos\sqrt R$, ואין לזה גבול כש-$R\to\infty$.
+        misconception: MC-c2-subst-forget-factor
+      - text: '$\frac12<a<1$'
+        feedback: >-
+          ב-$a=1$ מתקבל $2\int_1^\infty\frac{\sin t}{t}\,dt$, שמתכנס, ו-$\int_1^\infty\frac{|\sin t|}{t}\,dt$ מתבדר
+          (משפט 3.3.5 (ג)): המקרה הגבולי $p=1$ אינו מתכנס בהחלט, ולכן $a=1$ שייך לתחום של ההתכנסות בתנאי.
+        misconception: MC-c3-borderline-p-one
+      - text: '$a>\frac12$'
+        feedback: >-
+          בכל הערכים האלה האינטגרל מתכנס (דיריכלה אחרי ההצבה), אבל כש-$a>1$ ההתכנסות היא בהחלט:
+          $\frac{|\sin\sqrt x|}{x^a}\le\frac{1}{x^a}$, ו-$\int_1^\infty\frac{dx}{x^a}$ מתכנס. דיריכלה נותן התכנסות; אם
+          היא בהחלט או בתנאי בודקים בנפרד, דרך $\int|f|$.
+        misconception: MC-c3-dirichlet-gives-absolute

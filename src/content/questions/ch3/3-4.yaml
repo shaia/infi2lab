@@ -82,6 +82,11 @@ questions:
         feedback: >-
           $e^{-x}$ עוזרת רק באינסוף. ליד $0$ היא כמעט $1$, והפונקציה מתנהגת כמו $x^{s-1}$.
         misconception: MC-c3-gamma-zero-ignored
+      - text: 'לא נכון: הוא מתכנס רק כש-$s\ge1$, כי כש-$s<1$ הפונקציה לא חסומה ליד $0$'
+        feedback: >-
+          פונקציה לא חסומה יכולה לתחום שטח סופי. ב-$s=\frac12$, ב-$(0,1]$: $0<\frac{e^{-x}}{\sqrt x}\le\frac{1}{\sqrt x}$, ו-$\int_0^1\frac{dx}{\sqrt x}=2$
+          מתכנס; לפי מבחן ההשוואה גם $\int_0^1\frac{e^{-x}}{\sqrt x}\,dx$ מתכנס. השאלה היא באיזה קצב הפונקציה מתפוצצת, לא אם היא מתפוצצת.
+        misconception: MC-c3-unbounded-means-divergent
     reasons:
       - text: 'ליד $0$: $e^{-1}x^{s-1}\le x^{s-1}e^{-x}\le x^{s-1}$, ו-$\int_0^1x^{s-1}\,dx$ מתכנס בדיוק כש-$1-s<1$; באינסוף $x^{s-1}e^{-x}\le\frac1{x^2}$ מנקודה מסוימת'
         correct: true
@@ -154,19 +159,18 @@ questions:
       - id: parts
         label: 'לכל $0<\varepsilon<R$, בחלקים (שיעור 2.2): $\int_\varepsilon^Rx^se^{-x}\,dx=\left[-x^se^{-x}\right]_\varepsilon^R+s\int_\varepsilon^Rx^{s-1}e^{-x}\,dx$.'
       - id: boundary
-        label: '$\varepsilon^se^{-\varepsilon}\to0$ כש-$\varepsilon\to0^+$ (כי $s>0$), ו-$R^se^{-R}\to0$ כש-$R\to\infty$.'
+        label: 'האיבר שבקצוות בשורה הקודמת, $\varepsilon^se^{-\varepsilon}-R^se^{-R}$, שואף ל-$0$: $\varepsilon^se^{-\varepsilon}\to0$ כש-$\varepsilon\to0^+$ (כי $s>0$), ו-$R^se^{-R}\to0$ כש-$R\to\infty$.'
       - id: limit
         label: 'שני האינטגרלים מתכנסים (גמא מתכנסת לכל $s>0$), ובגבול: $\Gamma(s+1)=s\,\Gamma(s)$.'
-      - id: one
-        label: '$\Gamma(1)=\int_0^\infty e^{-x}\,dx=1$.'
       - id: induction
-        label: 'באינדוקציה: $\Gamma(n+1)=n\,\Gamma(n)=n\cdot(n-1)!=n!$.'
-    order: [parts, boundary, limit, one, induction]
+        label: 'באינדוקציה: בסיס $\Gamma(1)=\int_0^\infty e^{-x}\,dx=1=0!$; צעד $\Gamma(n+1)=n\,\Gamma(n)=n\cdot(n-1)!=n!$.'
+    order: [parts, boundary, limit, induction]
     correctFeedback: >-
       נכון. בחלקים עובדים על קטע סגור $[\varepsilon,R]$, שם הכול אינטגרל רימן, ורק אז עוברים לגבול: כך עושים כל חישוב
       של אינטגרל מוכלל.
     wrongFeedback: >-
-      אינטגרציה בחלקים בקטע סגור, אחר כך גבולות האיברים בקצוות, אחר כך הגבול של האינטגרלים, ורק אז האינדוקציה.
+      אינטגרציה בחלקים בקטע סגור, אחר כך גבולות האיברים בקצוות, אחר כך הגבול של האינטגרלים, ורק אז האינדוקציה: הצעד
+      שלה משתמש בנוסחת הנסיגה, ולכן היא באה אחרי שהנסיגה הוכחה.
 
   - id: Q-3.4-x3e2x
     type: numeric
@@ -267,7 +271,7 @@ questions:
   - id: Q-3.4-x2-ex2
     type: numeric
     objectives: [OBJ-3.4-3]
-    level: exam
+    level: mid
     prompt: >-
       חשבו את $\int_0^\infty x^2e^{-x^2}\,dx$ בעזרת פונקציית גמא. תשובה מדויקת (אפשר ביטוי עם sqrt(pi)).
     answer: 0.443113462726
@@ -292,7 +296,7 @@ questions:
     level: exam
     prompt: >-
       הוכחה ש-$\Gamma(s)=\int_0^\infty x^{s-1}e^{-x}\,dx$ מתכנס לכל $s>0$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון. כמו בהוכחה בשיעור, טפלו קודם בנקודה אפס ואחר כך באינסוף.'
     items:
       - id: split
         label: 'מפצלים: $\int_0^1x^{s-1}e^{-x}\,dx$ ו-$\int_1^\infty x^{s-1}e^{-x}\,dx$; מספיק שכל אחד מתכנס.'
@@ -310,3 +314,64 @@ questions:
     wrongFeedback: >-
       פצלו לשתי הנקודות הבעייתיות, טפלו בכל אחת במבחן ההשוואה (ליד $0$ עם $x^{s-1}$, באינסוף עם $\frac1{x^2}$), ורק אז
       הסיקו.
+
+  - id: Q-3.4-recursion-not-enough
+    type: twotier
+    objectives: [OBJ-3.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $f:(0,\infty)\to\mathbb{R}$ מקיימת $f(s+1)=s\,f(s)$ לכל $s>0$ ו-$f(1)=1$, אז
+      $f\left(\tfrac12\right)=\sqrt\pi$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. שני התנאים קובעים את $f$ רק בשלמים: $f(n+1)=n!$. בחצאים הם קושרים את $f\left(\tfrac12\right)$ ל-$f\left(\tfrac32\right)$,
+          ל-$f\left(\tfrac52\right)$ וכן הלאה, אבל לא קובעים אף אחד מהם.
+      - text: נכון
+        feedback: >-
+          זה נכון ל-$\Gamma$, אבל לא לכל $f$ עם שני התנאים: $f(s)=\big(2-\cos(2\pi s)\big)\Gamma(s)$ מקיימת את שניהם, ו-$f\left(\tfrac12\right)=3\sqrt\pi$.
+        misconception: MC-c3-recursion-determines-gamma
+    reasons:
+      - text: '$f(s)=\big(2-\cos(2\pi s)\big)\Gamma(s)$ מקיימת $f(s+1)=s\,f(s)$ (כי לקוסינוס מחזור $1$ במשתנה $s$) ו-$f(1)=1$, אבל $f\left(\tfrac12\right)=3\sqrt\pi$'
+        correct: true
+        feedback: >-
+          בדיוק: דוגמה נגדית אחת מפריכה. את $\Gamma\left(\tfrac12\right)=\sqrt\pi$ נתן האינטגרל, דרך האינטגרל של גאוס, לא הנסיגה.
+      - text: 'הנסיגה קושרת את $f\left(\tfrac12\right)$ ל-$f\left(\tfrac32\right)$ ומשם לערכים בשלמים, שבהם $f$ ידועה'
+        feedback: >-
+          צעדים של $1$ מ-$\frac12$ נשארים בחצאים: $\frac32,\frac52,\dots$, ולעולם לא מגיעים לשלם. לכן הערכים בשלמים לא אומרים
+          דבר על $f\left(\tfrac12\right)$.
+        misconception: MC-c3-recursion-determines-gamma
+      - text: '$\Gamma$ היא הפונקציה היחידה שמקיימת $\Gamma(n+1)=n!$ לכל $n$ שלם'
+        feedback: >-
+          יש אינסוף פונקציות כאלה: כל $\big(1+c\sin^2(\pi s)\big)\Gamma(s)$ עם $c\ge0$ מסכימה עם $\Gamma$ בכל השלמים. ערכים בנקודות
+          בודדות אינם קובעים פונקציה בין הנקודות.
+        misconception: MC-c3-recursion-determines-gamma
+
+  - id: Q-3.4-xln2
+    type: numeric
+    objectives: [OBJ-3.4-3]
+    level: exam
+    prompt: >-
+      חשבו את $\displaystyle\int_0^1x\ln^2x\,dx$ בעזרת פונקציית גמא. תשובה מדויקת (אפשר שבר).
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac14$. בהצבה $x=e^{-t}$ (כמו בדוגמה 3): $x=e^{-t}$, $\ln^2x=t^2$ ו-$dx=-e^{-t}\,dt$, והגבולות $1\mapsto0$,
+      $0\mapsto\infty$. לכן האינטגרל הוא $\int_0^\infty t^2e^{-2t}\,dt=\frac{\Gamma(3)}{2^3}=\frac28$ (טענה 3.4.4 (א) עם $s=3$, $a=2$).
+    wrongFeedback: >-
+      הציבו $x=e^{-t}$ כמו בדוגמה 3, וכתבו גם את $x$ וגם את $dx$ במונחי $t$. אחר כך זהו את הצורה של טענה 3.4.4 (א).
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $\int_0^\infty t^2e^{-t}\,dt=\Gamma(3)$: שכחתם את $e^{-t}$ שבא מ-$dx=-e^{-t}\,dt$. יחד עם $x=e^{-t}$ מתקבל $e^{-2t}$.
+        misconception: MC-c3-gamma-scaling
+      - value: 0.5
+        feedback: >-
+          $\frac{\Gamma(3)}{2^2}$: המכנה הוא $a^s=2^3$, לא $a^{s-1}$, כי גם $dt$ מתכווץ בהצבה $u=2t$.
+        misconception: MC-c3-gamma-scaling
+      - value: 0.75
+        feedback: >-
+          $\frac{3!}{2^3}$: לאינטגרנד $t^2e^{-2t}$ מתאים $\Gamma(3)=2!=2$, לא $3!$.
+        misconception: MC-c3-gamma-shift
