@@ -8,3 +8,13 @@
     $\Gamma(s+1)=s\,\Gamma(s)$ ו-$\Gamma(1)=1$, ולכן $\Gamma(n+1)=n!$; ו-$\Gamma\left(\tfrac12\right)=\sqrt\pi$.
   reject: ['פונקציית גאמה']
   lesson: '3.4'
+- id: gauss-integral
+  term: האינטגרל של גאוס
+  en: Gaussian integral
+  symbol: '\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi'
+  definition: >-
+    האינטגרל המוכלל $\int_{-\infty}^{\infty}e^{-x^2}\,dx$, שערכו $\sqrt\pi$; על חצי הישר
+    $\int_0^\infty e^{-x^2}\,dx=\frac{\sqrt\pi}{2}$. אין לאינטגרנד פונקציה קדומה בנוסחה של הפונקציות המוכרות, ואת
+    הערך מוכיחים בכליאה בין אינטגרלי וואליס (משפט 3.4.5). ממנו $\Gamma\left(\tfrac12\right)=\sqrt\pi$.
+  reject: []
+  lesson: '3.4'

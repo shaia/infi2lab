@@ -1,0 +1,20 @@
+# Videos of lesson 3.1 (improper integrals: definition and basic examples). Verified by YouTube oEmbed on 2026-11-30
+# (HTTP 200, title and channel as below). The content and the times come from the English caption file that MIT
+# OpenCourseWare publishes with the lecture (ad79e735669f68e808bf2a48bb5011c6_ocw-18.01-f07-lec36_300k.SRT, last
+# caption at 49:26). No Hebrew lecture on improper integrals was found by search in this session.
+- id: v-3-1-mit-improper
+  youtubeId: KhwQKE_tld0
+  title: Lec 36 | MIT 18.01 Single Variable Calculus, Fall 2007
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 420
+  end: 1955
+  minutes: 26
+  why: >-
+    לפי קובץ הכתוביות של ההרצאה: מ-7:00 מוגדר האינטגרל על קרן כגבול של אינטגרלים רגילים עד קצה סופי, ומחושב
+    $\int_0^\infty e^{-kx}\,dx=\frac1k$ (שימו לב לחיסור הערך בגבול התחתון); אחר כך, עד 32:35, האינטגרלים
+    $\int_1^\infty\frac{dx}{x^p}$, עם המקרה הגבולי $p=1$ שבו מופיע הלוגריתם. השוו להגדרה 3.1.1 ולמשפט 3.1.7 (א). בהרצאה
+    הקצה נקרא $N$; בשיעור הגבול הוא כש-$R\to\infty$ על כל הממשיים. אחרי 45:20 (מחוץ לקטע שנבחר) מופיעה גם המלכודת
+    "$\int_{-1}^{1}\frac{dx}{x^2}=-2$", שבה עוסקת טענה 3.1.6.
+  verified: 2026-11-30

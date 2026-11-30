@@ -26,3 +26,20 @@
     $\left|\int_{R_1}^{R_2}f\right|<\varepsilon$. ליד נקודה $b$ שבה הפונקציה לא חסומה התנאי הוא: לכל $\varepsilon>0$ יש
     $\delta>0$ כך שלכל $b-\delta<r_1<r_2<b$ מתקיים $\left|\int_{r_1}^{r_2}f\right|<\varepsilon$.
   lesson: '3.1'
+- id: problem-point
+  term: נקודה בעייתית
+  en: singular point of an improper integral
+  definition: >-
+    נקודה בעייתית של אינטגרל מוכלל היא קצה אינסופי של התחום ($\infty$ או $-\infty$), או נקודה סופית שבכל סביבה שלה
+    הפונקציה אינה חסומה. קצה סופי שלידו הפונקציה חסומה אינו נקודה בעייתית: שם האינטגרל הוא אינטגרל רימן (טענה 3.1.3).
+    כשיש כמה נקודות בעייתיות מפצלים את התחום כך שבכל חלק יש אחת, בקצה שלו, ובודקים כל חלק בנפרד.
+  lesson: '3.1'
+- id: cauchy-principal-value
+  term: ערך ראשי של קושי
+  en: Cauchy principal value
+  symbol: '\lim_{R\to\infty}\int_{-R}^{R}f(x)\,dx'
+  definition: >-
+    הגבול $\lim_{R\to\infty}\int_{-R}^{R}f$, על קטעים סימטריים בלבד. זה מושג אחר, חלש יותר, מהאינטגרל המוכלל
+    $\int_{-\infty}^{\infty}f$, שדורש ששני החלקים $\int_{-\infty}^{0}f$ ו-$\int_0^\infty f$ יתכנסו כל אחד בנפרד. למשל
+    $\int_{-R}^{R}x\,dx=0$ לכל $R$, ואילו $\int_{-\infty}^{\infty}x\,dx$ מתבדר.
+  lesson: '3.1'

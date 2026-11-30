@@ -12,3 +12,38 @@
     אינטגרל מוכלל מתכנס בתנאי אם $\int_a^\infty f$ מתכנס ו-$\int_a^\infty|f|$ מתבדר, כמו
     $\int_1^\infty\frac{\sin x}{x}\,dx$.
   lesson: '3.3'
+- id: dirichlet-test-integrals
+  term: מבחן דיריכלה לאינטגרלים
+  en: Dirichlet's test for improper integrals
+  definition: >-
+    אם $f$ רציפה ב-$[a,\infty)$ והאינטגרלים $\int_a^R f$ חסומים במספר אחד $M$, ו-$g$ גזירה ברציפות, מונוטונית ושואפת
+    ל-$0$, אז $\int_a^\infty fg$ מתכנס, ו-$\left|\int_R^\infty fg\right|\le2M|g(R)|$. המבחן נותן התכנסות בלבד, לא
+    התכנסות בהחלט. זו המקבילה של מבחן דיריכלה לטורים מאינפי 1.
+  reject: []
+  lesson: '3.3'
+- id: abel-test-integrals
+  term: מבחן אבל לאינטגרלים
+  en: Abel's test for improper integrals
+  definition: >-
+    אם $f$ רציפה ב-$[a,\infty)$ ו-$\int_a^\infty f$ מתכנס, ו-$g$ גזירה ברציפות, מונוטונית וחסומה, אז $\int_a^\infty fg$
+    מתכנס. לעומת מבחן דיריכלה, ההנחה על $f$ חזקה יותר (התכנסות במקום חסימות) וההנחה על $g$ חלשה יותר (חסומה במקום
+    שואפת לאפס).
+  reject: []
+  lesson: '3.3'
+- id: riemann-lebesgue-lemma
+  term: הלמה של רימן-לבג
+  en: Riemann–Lebesgue lemma
+  symbol: '\lim_{\lambda\to\infty}\int_a^b h(t)\sin(\lambda t)\,dt=0'
+  definition: >-
+    לכל $h$ אינטגרבילית בקטע $[a,b]$, $\int_a^b h(t)\sin(\lambda t)\,dt\to0$ כש-$\lambda\to\infty$, וכך גם עם
+    $\cos(\lambda t)$: תנודות מהירות מבטלות את השטח.
+  reject: []
+  lesson: '3.3'
+- id: dirichlet-integral
+  term: האינטגרל של דיריכלה
+  en: Dirichlet integral
+  symbol: '\int_0^\infty\frac{\sin x}{x}\,dx=\frac{\pi}{2}'
+  definition: >-
+    האינטגרל המוכלל $\int_0^\infty\frac{\sin x}{x}\,dx$. הוא מתכנס בתנאי (לא בהחלט), וערכו $\frac\pi2$.
+  reject: []
+  lesson: '3.3'

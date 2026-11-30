@@ -41,10 +41,12 @@ questions:
       - text: לא נכון
         correct: true
         feedback: >-
-          נכון. רק הכיוון ההפוך הוא משפט.
+          נכון. רק הכיוון ההפוך הוא משפט: מתכנס בהחלט גורר מתכנס (משפט 3.3.2). אינטגרל שמתכנס בלי להתכנס בהחלט הוא
+          בדיוק אינטגרל שמתכנס בתנאי.
       - text: נכון
         feedback: >-
-          $\int_1^\infty\frac{\sin x}{x}\,dx$ מתכנס, ו-$\int_1^\infty\frac{|\sin x|}{x}\,dx$ מתבדר.
+          זה ההפך של משפט 3.3.2, וההפך אינו נכון. דוגמה נגדית: $\int_1^\infty\frac{\sin x}{x}\,dx$ מתכנס (דיריכלה), ו-$\int_1^\infty\frac{|\sin x|}{x}\,dx$
+          מתבדר (משפט 3.3.5 (ג)): בלי הביטולים בין הגבעות נשאר טור הרמוני.
         misconception: MC-c3-conv-implies-abs
     reasons:
       - text: '$f(x)=\frac{\sin x}{x}$: האינטגרל מתכנס, ושל $|f|$ מתבדר כי בכל קטע $[k\pi,(k+1)\pi]$ הוא לפחות $\frac{2}{(k+1)\pi}$'
@@ -82,7 +84,9 @@ questions:
       - text: 'האינטגרלים $F(R)$ חסומים, ו-$g(x)\to0$'
         feedback: >-
           בלי מונוטוניות המבחן נכשל: עם $g=\frac{1}{\sqrt x}+\frac{\sin x}{x}$ (חיובית, שואפת ל-$0$) האינטגרל
-          $\int_1^\infty\sin x\,g(x)\,dx$ מתבדר.
+          $\int_1^\infty\sin x\,g(x)\,dx$ מתבדר. הסיבה: $\sin x\,g(x)=\frac{\sin x}{\sqrt x}+\frac{\sin^2x}{x}$; האינטגרל של
+          המחובר הראשון מתכנס (דיריכלה), ושל השני מתבדר, כי $\frac{\sin^2x}{x}=\frac{1}{2x}-\frac{\cos2x}{2x}$. $g$ "מתאימה
+          את עצמה" לסימן של $\sin x$. זו הדוגמה שאחרי משפט 3.3.3, שם עם $x^{-3/4}$ במקום $\frac1{\sqrt x}$.
         misconception: MC-c3-dirichlet-no-monotone
       - text: '$\int_a^\infty f$ מתכנס, ו-$g$ מונוטונית וחסומה'
         feedback: >-
@@ -147,7 +151,7 @@ questions:
   - id: Q-3.3-cos-x2
     type: twotier
     objectives: [OBJ-3.3-1]
-    level: mid
+    level: basic
     prompt: >-
       נכון או לא נכון: $\int_1^\infty\frac{\cos x}{x^2}\,dx$ מתכנס בהחלט.
     choices:
@@ -211,6 +215,8 @@ questions:
       - text: 'מבחן דיריכלה עם $f=\frac{\sin x}{x}$ ו-$g=\arctan x$'
         feedback: >-
           דיריכלה דורש ש-$g\to0$, ו-$\arctan x\to\frac\pi2$. (עם $f=\sin x$ ו-$g=\arctan x$ המסקנה אפילו שגויה:
+          $\sin x\arctan x=\sin x\left(\arctan x-\frac\pi2\right)+\frac\pi2\sin x$. האינטגרל של המחובר הראשון מתכנס לפי
+          דיריכלה, כי $\arctan x-\frac\pi2$ עולה ל-$0$, ושל השני אינו מתכנס, ולכן לפי טענה 3.1.5 (ב)
           $\int_1^\infty\sin x\arctan x\,dx$ מתבדר.)
         misconception: MC-c3-abel-dirichlet-swap
       - text: 'בהחלט: $\left|\frac{\sin x}{x}\arctan x\right|\le\frac{\pi}{2x}$'
@@ -292,7 +298,8 @@ questions:
           האינטגרל של המחובר הראשון מתכנס ושל השני מתבדר
         correct: true
         feedback: >-
-          בדיוק. $g>0$ כי $\frac1{\sqrt x}\ge\frac1x>\frac{|\sin x|}{x}$ ל-$x\ge1$. $\frac{\sin^2x}{x}=\frac{1}{2x}-\frac{\cos2x}{2x}$,
+          בדיוק. $g>0$ כי $\frac1{\sqrt x}\ge\frac1x\ge\frac{|\sin x|}{x}$ ל-$x\ge1$, ושני השוויונות אינם מתקיימים יחד:
+          הראשון רק ב-$x=1$, והשני רק כש-$|\sin x|=1$. $\frac{\sin^2x}{x}=\frac{1}{2x}-\frac{\cos2x}{2x}$,
           והאינטגרל של $\frac{\cos 2x}{2x}$ מתכנס (דיריכלה), ושל $\frac1{2x}$ לא. אילו $\int\sin x\,g$ היה מתכנס,
           גם $\int\frac{\sin^2x}{x}=\int\sin x\,g-\int\frac{\sin x}{\sqrt x}$ היה מתכנס. (במספרים: האינטגרל עד $R$ גדל
           כמו $\frac12\ln R$.)
@@ -315,12 +322,13 @@ questions:
       - text: 'מתכנס בתנאי'
         correct: true
         feedback: >-
-          נכון. בהצבה $t=x^2$ על $[1,R]$ (שיעור 2.1) ומעבר לגבול: $\int_1^\infty\sin\left(x^2\right)dx=\int_1^\infty\frac{\sin t}{2\sqrt t}\,dt$,
+          נכון, וזו טענה 3.3.6 עם $q=2$. בהצבה $t=x^2$ (טענה 3.1.8): $\int_1^\infty\sin\left(x^2\right)dx=\int_1^\infty\frac{\sin t}{2\sqrt t}\,dt$,
           שמתכנס לפי דיריכלה (כ-$0.3164$). לא בהחלט: $\frac{|\sin t|}{2\sqrt t}\ge\frac{\sin^2t}{2\sqrt t}=\frac{1-\cos2t}{4\sqrt t}$,
           והאינטגרל של אגף ימין מתבדר.
       - text: 'מתבדר, כי $\sin\left(x^2\right)$ לא שואפת ל-$0$'
         feedback: >-
-          לאינטגרלים אין תנאי "האיבר שואף לאפס". כאן הפונקציה מתנודדת מהר יותר ויותר, והשטחים מתבטלים.
+          לאינטגרלים אין תנאי "האיבר שואף לאפס". כאן הפונקציה מתנודדת מהר יותר ויותר, והשטחים מתבטלים: זו טענה 3.3.6
+          עם $q=2$.
         misconception: MC-c3-integrand-to-zero-needed
       - text: מתכנס בהחלט
         feedback: >-
@@ -329,7 +337,8 @@ questions:
         misconception: MC-c3-conv-implies-abs
       - text: 'מתבדר: $\left|\sin\left(x^2\right)\right|\le1$, ו-$\int_1^\infty1\,dx$ מתבדר'
         feedback: >-
-          חסם מלעיל מתבדר לא אומר דבר.
+          חסם מלעיל מתבדר לא אומר דבר: כדי להוכיח התבדרות במבחן השוואה צריך חסם **מלרע** בפונקציה אי-שלילית שהאינטגרל
+          שלה מתבדר.
         misconception: MC-c3-comparison-wrong-direction
 
   - id: Q-3.3-dirichlet-proof
@@ -344,9 +353,9 @@ questions:
       - id: parts
         label: 'לכל $a\le R_1<R_2$, אינטגרציה בחלקים (שיעור 2.2): $\int_{R_1}^{R_2}fg=F(R_2)g(R_2)-F(R_1)g(R_1)-\int_{R_1}^{R_2}Fg''$.'
       - id: boundary
-        label: 'מ-$|F|\le M$ ו-$g\ge0$: $|F(R_2)g(R_2)-F(R_1)g(R_1)|\le M\left(g(R_1)+g(R_2)\right)$.'
+        label: 'האיבר הראשון באגף ימין, בקצוות: מ-$|F|\le M$ ו-$g\ge0$, $|F(R_2)g(R_2)-F(R_1)g(R_1)|\le M\left(g(R_1)+g(R_2)\right)$.'
       - id: integral
-        label: 'מ-$g''\le0$: $\left|\int_{R_1}^{R_2}Fg''\right|\le M\int_{R_1}^{R_2}(-g'')=M\left(g(R_1)-g(R_2)\right)$.'
+        label: 'האיבר השני באגף ימין, האינטגרל: מ-$g''\le0$, $\left|\int_{R_1}^{R_2}Fg''\right|\le M\int_{R_1}^{R_2}(-g'')=M\left(g(R_1)-g(R_2)\right)$.'
       - id: sum
         label: 'יחד: $\left|\int_{R_1}^{R_2}fg\right|\le2Mg(R_1)$.'
       - id: cauchy
@@ -356,7 +365,8 @@ questions:
       נכון. שימו לב איפה כל הנחה נכנסה: חסימות $F$ בשני החסמים, $g\ge0$ בחסם של האיברים בקצוות, $g'\le0$
       (המונוטוניות) בחישוב $\int|g'|=g(R_1)-g(R_2)$, ו-$g\to0$ רק בשלב האחרון.
     wrongFeedback: >-
-      התחילו באינטגרציה בחלקים בקטע $[R_1,R_2]$, חסמו כל אחד משני האיברים בנפרד, חברו, ורק אז הפעילו את קריטריון קושי.
+      התחילו באינטגרציה בחלקים בקטע $[R_1,R_2]$, חסמו את שני האיברים שבאגף ימין שלה לפי הסדר שבו הם מופיעים בנוסחה
+      (קודם האיבר בקצוות, אחר כך האינטגרל), חברו, ורק אז הפעילו את קריטריון קושי.
 
   - id: Q-3.3-abs-diverge-proof
     type: rank

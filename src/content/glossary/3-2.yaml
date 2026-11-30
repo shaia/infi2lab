@@ -6,3 +6,35 @@
     אם $f$ חיובית ויורדת ב-$[1,\infty)$, אז הטור $\sum_{n=1}^{\infty}f(n)$ מתכנס אם ורק אם $\int_1^\infty f$ מתכנס.
     בנוסף, הזנב $R_N=\sum_{n=N+1}^{\infty}f(n)$ מקיים $\int_{N+1}^{\infty}f\le R_N\le\int_{N}^{\infty}f$.
   lesson: '3.2'
+- id: comparison-test-integrals
+  term: מבחן ההשוואה לאינטגרלים
+  en: comparison test for improper integrals
+  definition: >-
+    אם $0\le f(x)\le g(x)$ מנקודה מסוימת והלאה, אז התכנסות של $\int_a^\infty g$ גוררת התכנסות של $\int_a^\infty f$,
+    ו-$\int_a^\infty f=\infty$ גורר $\int_a^\infty g=\infty$. ההפך אינו נכון, ובלי $f\ge0$ המבחן אינו חל. כך גם ליד
+    נקודה בעייתית סופית.
+  lesson: '3.2'
+- id: limit-comparison-test-integrals
+  term: מבחן ההשוואה הגבולי לאינטגרלים
+  en: limit comparison test for improper integrals
+  definition: >-
+    אם $f\ge0$, $g>0$ ו-$\frac{f(x)}{g(x)}\to L$ ליד הנקודה הבעייתית עם $0<L<\infty$, אז $\int f$ ו-$\int g$ מתכנסים
+    יחד או מתבדרים יחד. כש-$L=0$ רק התכנסות של $\int g$ עוברת ל-$\int f$; כש-$L=\infty$ רק התבדרות של $\int g$ עוברת
+    ל-$\int f$.
+  lesson: '3.2'
+- id: series-tail
+  term: זנב של טור
+  en: tail of a series
+  symbol: 'R_N=\sum_{n=N+1}^{\infty}a_n'
+  definition: >-
+    לטור מתכנס $\sum_{n=1}^{\infty}a_n$ עם סכום $S$, הזנב אחרי $N$ איברים הוא $R_N=\sum_{n=N+1}^{\infty}a_n=S-S_N$: הטעות
+    כשמחליפים את הסכום בסכום החלקי $S_N$.
+  lesson: '3.2'
+- id: euler-constant
+  term: קבוע אוילר
+  en: Euler's constant
+  symbol: '\gamma'
+  definition: >-
+    הגבול $\gamma=\lim_{N\to\infty}\left(\sum_{n=1}^{N}\frac1n-\ln N\right)\approx0.5772$. הסדרה $H_N-\ln N$ יורדת וחסומה
+    מלרע, ולכן מתכנסת (באינפי 1, למה 3.7.4; ובשיעור 3.2 כמקרה פרטי של מסקנה 3.2.8).
+  lesson: '3.2'

@@ -1,0 +1,484 @@
+# Workbook of lesson 3.4 — the Gamma function (enrichment).
+# Objectives (src/course.ts):
+#   OBJ-3.4-1  prove that the integral defining Gamma converges for every s > 0
+#   OBJ-3.4-2  prove the recursion of Gamma and deduce Gamma(n+1) = n!
+#   OBJ-3.4-3  compute Gamma(1/2) from the Gauss integral; use Gamma to compute integrals
+# Every number below was recomputed with sympy/mpmath on 2026-11-30 (the values of Gamma, the integrals of W-02,
+# W-03, W-05, W-06, W-07, W-10, the ratio of W-09 at n = 1, 10, 100, 1000, the two challenge problems with k = 1, 2
+# and the partial sums of the 1969 series against the integral of x^x).
+lesson: '3.4'
+practice:
+  - id: W-3.4-01
+    level: basic
+    objectives: [OBJ-3.4-2, OBJ-3.4-3]
+    prompt: >-
+      חשבו בעזרת נוסחת הנסיגה (משפט 3.4.3) ומסקנה 3.4.6. תשובות מדויקות.
+
+      (א) $\Gamma(6)$ ו-$\Gamma\left(\tfrac92\right)$.
+
+      (ב) $\dfrac{\Gamma\left(\frac92\right)}{\Gamma\left(\frac52\right)}$, בלי לחשב את המונה ואת המכנה לחוד.
+    answer: '(א) $\Gamma(6)=120$, $\Gamma\left(\tfrac92\right)=\frac{105\sqrt\pi}{16}$. (ב) $\frac{35}{4}$.'
+    solution:
+      - kind: theorem
+        text: >-
+          לפי משפט 3.4.3, $\Gamma(s+1)=s\,\Gamma(s)$ לכל $s>0$ ו-$\Gamma(n+1)=n!$; לפי מסקנה 3.4.6,
+          $\Gamma\left(\tfrac12\right)=\sqrt\pi$.
+      - kind: computation
+        text: >-
+          (א) $\Gamma(6)=\Gamma(5+1)=5!=120$. ו-$\Gamma\left(\tfrac92\right)=\tfrac72\cdot\tfrac52\cdot\tfrac32\cdot\tfrac12\,\Gamma\left(\tfrac12\right)=\frac{105}{16}\sqrt\pi$:
+          בכל צעד הגורם הוא המספר שאחרי ההורדה באחד.
+      - kind: computation
+        text: >-
+          (ב) שני צעדים של הנסיגה: $\Gamma\left(\tfrac92\right)=\tfrac72\,\Gamma\left(\tfrac72\right)=\tfrac72\cdot\tfrac52\,\Gamma\left(\tfrac52\right)$,
+          ולכן המנה היא $\frac72\cdot\frac52=\frac{35}{4}$. $\Gamma\left(\tfrac52\right)>0$ (משפט 3.4.2), ולכן מותר לחלק בו.
+      - kind: check
+        text: >-
+          לפי מסקנה 3.4.6 עם $n=4$: $\frac{7!!}{2^4}\sqrt\pi=\frac{105}{16}\sqrt\pi\approx11.632$, ועם $n=2$:
+          $\Gamma\left(\tfrac52\right)=\frac{3\sqrt\pi}{4}$; המנה $\frac{105/16}{3/4}=\frac{35}{4}$.
+      - kind: result
+        text: '$\Gamma(6)=120$, $\Gamma\left(\tfrac92\right)=\frac{105\sqrt\pi}{16}$, ו-$\frac{\Gamma(9/2)}{\Gamma(5/2)}=\frac{35}{4}$.'
+
+  - id: W-3.4-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.4-1]
+    prompt: >-
+      הוכיחו או הפריכו: כל אחד מהאינטגרלים הבאים מתכנס. בכל אחד מצאו קודם את הנקודות הבעייתיות.
+
+      (א) $\displaystyle\int_0^\infty\frac{e^{-x}}{\sqrt[3]{x}}\,dx$.
+
+      (ב) $\displaystyle\int_0^\infty\frac{e^{-x}}{x\sqrt[3]{x}}\,dx$.
+
+      (ג) $\displaystyle\int_1^\infty\frac{e^{-x}}{x\sqrt[3]{x}}\,dx$.
+    answer: '(א) מתכנס, ושווה $\Gamma\left(\tfrac23\right)$; (ב) מתבדר; (ג) מתכנס.'
+    solution:
+      - kind: idea
+        text: >-
+          כל אחד הוא $\int x^{s-1}e^{-x}$ על קטע: ב-(א) $s-1=-\frac13$, ב-(ב) ו-(ג) $s-1=-\frac43$. לפי משפט 3.4.2 מה
+          שמכריע הוא הנקודה $0$, ורק אם היא בתחום.
+      - kind: step
+        text: >-
+          (א) $s=\frac23$. הנקודות הבעייתיות: האינסוף, ו-$0$ כי $x^{-1/3}$ אינה חסומה ליד $0$. לפי משפט 3.4.2, עם
+          $s=\frac23>0$, האינטגרל מתכנס, וערכו $\Gamma\left(\tfrac23\right)$.
+      - kind: step
+        text: >-
+          (ב) $s=-\frac13\le0$. לפי משפט 3.4.2 האינטגרל מתבדר. ישירות: ב-$(0,1]$,
+          $\frac{e^{-x}}{x^{4/3}}\ge\frac{e^{-1}}{x^{4/3}}$, ו-$\int_0^1\frac{dx}{x^{4/3}}=\infty$ (משפט 3.1.7 (ב),
+          $p=\frac43\ge1$); לפי מבחן ההשוואה (משפט 3.2.1 (ב) ו-(ג)) $\int_0^1=\infty$, ולפי הגדרה 3.1.4 כל האינטגרל מתבדר.
+      - kind: step
+        text: >-
+          (ג) בקרן $[1,\infty)$ הפונקציה רציפה, והנקודה הבעייתית היחידה היא האינסוף. שם $0<\frac{e^{-x}}{x^{4/3}}\le e^{-x}$,
+          ו-$\int_1^\infty e^{-x}\,dx=e^{-1}$ מתכנס (טענה 3.1.6); לפי משפט 3.2.1 (א) האינטגרל מתכנס.
+      - kind: check
+        text: >-
+          (ב) ו-(ג) הם אותה פונקציה, וההבדל היחיד הוא הקטע: ההתבדרות של (ב) כולה ליד $0$. במספרים: $\Gamma\left(\tfrac23\right)\approx1.3541$,
+          ו-(ג) בערך $0.1903$.
+      - kind: result
+        text: '(א) מתכנס; (ב) מתבדר, בגלל הנקודה $0$; (ג) מתכנס.'
+
+  - id: W-3.4-03
+    level: basic
+    objectives: [OBJ-3.4-3]
+    prompt: >-
+      חשבו, תשובות מדויקות:
+
+      (א) $\displaystyle\int_0^\infty\sqrt x\,e^{-x}\,dx$.
+
+      (ב) $\displaystyle\int_0^\infty e^{-4x^2}\,dx$.
+    answer: '(א) $\frac{\sqrt\pi}{2}$; (ב) $\frac{\sqrt\pi}{4}$.'
+    solution:
+      - kind: step
+        text: >-
+          (א) $\sqrt x=x^{\frac32-1}$, ולכן לפי הגדרה 3.4.1 האינטגרל הוא $\Gamma\left(\tfrac32\right)$, ולפי משפט 3.4.3
+          ומסקנה 3.4.6: $\Gamma\left(\tfrac32\right)=\tfrac12\Gamma\left(\tfrac12\right)=\frac{\sqrt\pi}{2}$.
+      - kind: idea
+        text: >-
+          (ב) מתיחה של המשתנה מחזירה את האינטגרל של גאוס: $4x^2=(2x)^2$.
+      - kind: computation
+        text: >-
+          לפי טענה 3.1.8 עם $\varphi(t)=\frac t2$ על $[0,\infty)$ ($\varphi'=\frac12>0$, $\varphi(0)=0$, $\varphi(t)\to\infty$):
+          $e^{-4\varphi(t)^2}\varphi'(t)=\frac12e^{-t^2}$. האינטגרל $\int_0^\infty\frac12e^{-t^2}\,dt=\frac12\cdot\frac{\sqrt\pi}{2}$
+          מתכנס (משפט 3.4.5), ולכן $\int_0^\infty e^{-4x^2}\,dx=\frac{\sqrt\pi}{4}$.
+      - kind: check
+        text: >-
+          (ב) בדרך שנייה, טענה 3.4.4 (ב) עם $s=\frac12$ אחרי ההצבה: אותה תוצאה. ובשכל: הפונקציה $e^{-4x^2}$ היא $e^{-x^2}$
+          מכווצת פי $2$ לרוחב, ולכן השטח חצי מ-$\frac{\sqrt\pi}{2}$.
+      - kind: result
+        text: '(א) $\frac{\sqrt\pi}{2}\approx0.8862$; (ב) $\frac{\sqrt\pi}{4}\approx0.4431$.'
+
+  - id: W-3.4-04
+    level: mid
+    objectives: [OBJ-3.4-1]
+    prompt: >-
+      הוכיחו שלכל $s>0$ האינטגרל $\displaystyle\int_0^\infty x^{s-1}e^{-x}\,|\ln x|\,dx$ מתכנס.
+    answer: 'ליד $0$ משווים ל-$x^{\frac s2-1}$ (לוגריתם מול חזקה); באינסוף, $\ln x<x$ נותן חסם $x^se^{-x}$, האינטגרנד של $\Gamma(s+1)$.'
+    solution:
+      - kind: idea
+        text: >-
+          $|\ln x|$ מוסיף "קצת" ליד $0$ וליד האינסוף. ליד $0$ הוא קטן מכל חזקה שלילית של $x$, ולכן מספיק לוותר על חצי
+          מהמעריך $s$; באינסוף $\ln x<x$, ואז מקבלים את $\Gamma(s+1)$.
+      - kind: step
+        text: >-
+          הפונקציה רציפה ואי-שלילית ב-$(0,\infty)$. לפי הגדרה 3.1.4 מפצלים ב-$1$ ובודקים כל חלק במבחן ההשוואה
+          (משפט 3.2.1).
+      - kind: step
+        text: >-
+          ליד $0$: לפי למה 3.2.3 (ב) (שיעור 3.2) עם $\alpha=\frac s2>0$ ו-$\beta=1$, $x^{s/2}|\ln x|\to0$ כש-$x\to0^+$.
+          לכן יש $\delta\in(0,1)$ כך ש-$x^{s/2}|\ln x|\le1$ לכל $x\in(0,\delta]$, ושם
+          $x^{s-1}e^{-x}|\ln x|\le x^{s-1}|\ln x|=x^{\frac s2-1}\cdot x^{s/2}|\ln x|\le x^{\frac s2-1}$.
+      - kind: step
+        text: >-
+          $\int_0^\delta x^{\frac s2-1}\,dx$ מתכנס: לפי משפט 3.1.7 (ב) עם $p=1-\frac s2<1$ האינטגרל על $(0,1]$ מתכנס, ולפי
+          טענה 3.1.5 (ד) ו-(ה) גם על $(0,\delta]$. לפי משפט 3.2.1 (א), $\int_0^\delta x^{s-1}e^{-x}|\ln x|\,dx$ מתכנס, ו-$\int_\delta^1$
+          הוא אינטגרל רימן של פונקציה רציפה; לכן $\int_0^1$ מתכנס.
+      - kind: step
+        text: >-
+          באינסוף: לפי משפט 5.6.8 (ג) באינפי 1, $\ln x\le x-1<x$, ולכן ב-$[1,\infty)$,
+          $0\le x^{s-1}e^{-x}\ln x\le x^{s}e^{-x}$. לפי משפט 3.4.2 עם $s+1>0$, $\int_1^\infty x^se^{-x}\,dx$ מתכנס, ולפי
+          משפט 3.2.1 (א) גם $\int_1^\infty x^{s-1}e^{-x}\ln x\,dx$.
+      - kind: check
+        text: >-
+          ב-$s=\frac12$ הערך (בדיקה מספרית) בערך $3.767$. ושימו לב איפה $s>0$ נכנס: רק ליד $0$, כדי ש-$\frac s2>0$ ו-$p<1$.
+          אם בוחרים $\alpha=s$ במקום $\frac s2$ ההשוואה נכשלת: נשאר $x^{-1}$, שהאינטגרל שלו מתבדר.
+      - kind: result
+        text: 'לכל $s>0$ האינטגרל $\int_0^\infty x^{s-1}e^{-x}|\ln x|\,dx$ מתכנס.'
+
+  - id: W-3.4-05
+    level: mid
+    objectives: [OBJ-3.4-3]
+    prompt: >-
+      יהי $p>0$. הוכיחו ש-$\displaystyle\int_0^\infty e^{-x^p}\,dx$ מתכנס ושווה $\Gamma\left(1+\frac1p\right)$, וחשבו
+      אותו במדויק עבור $p=2$ ועבור $p=\frac12$.
+    answer: '$\int_0^\infty e^{-x^p}dx=\frac1p\Gamma\left(\frac1p\right)=\Gamma\left(1+\frac1p\right)$; ב-$p=2$: $\frac{\sqrt\pi}{2}$; ב-$p=\frac12$: $2$.'
+    solution:
+      - kind: idea
+        text: >-
+          ההצבה $t=x^p$, כלומר $x=t^{1/p}$, הופכת את $e^{-x^p}$ ל-$e^{-t}$; מה שנשאר מ-$dx$ הוא חזקה של $t$, ויוצא
+          אינטגרנד של גמא. ההצבה נעשית בקטע סגור $[\varepsilon,R]$, ואחר כך שני הגבולות.
+      - kind: computation
+        text: >-
+          יהיו $0<\varepsilon<1<R$. לפי משפט 2.1.5 עם $f(x)=e^{-x^p}$ ו-$\varphi(t)=t^{1/p}$ על $[\varepsilon^p,R^p]$
+          ($\varphi'(t)=\frac1p\,t^{\frac1p-1}$ רציפה שם, כי $\varepsilon^p>0$; משפט 6.3.4 באינפי 1):
+
+          $$\int_\varepsilon^Re^{-x^p}\,dx=\frac1p\int_{\varepsilon^p}^{R^p}t^{\frac1p-1}e^{-t}\,dt .$$
+      - kind: step
+        text: >-
+          כש-$R\to\infty$, $R^p\to\infty$, וכש-$\varepsilon\to0^+$, $\varepsilon^p\to0^+$ (טענה 5.6.6 (ד) באינפי 1). לפי
+          משפט 3.4.2 עם $s=\frac1p>0$ האינטגרל $\int_0^\infty t^{\frac1p-1}e^{-t}\,dt=\Gamma\left(\frac1p\right)$ מתכנס, ולפי
+          צורת היינה (טענות 4.6.5 (א) ו-4.6.2 (א) באינפי 1), בדיוק כמו בשלבים 2–3 של טענה 3.4.4 (א), גם
+          $\int_0^\infty e^{-x^p}\,dx$ מתכנס ושווה $\frac1p\Gamma\left(\frac1p\right)$.
+      - kind: step
+        text: 'לפי משפט 3.4.3 עם $s=\frac1p$: $\frac1p\Gamma\left(\frac1p\right)=\Gamma\left(\frac1p+1\right)$.'
+      - kind: computation
+        text: >-
+          $p=2$: $\Gamma\left(\tfrac32\right)=\frac{\sqrt\pi}{2}$, האינטגרל של גאוס על חצי ישר (משפט 3.4.5). $p=\frac12$:
+          $\Gamma(3)=2!=2$.
+      - kind: check
+        text: >-
+          $p=1$ נותן $\Gamma(2)=1=\int_0^\infty e^{-x}\,dx$. שימו לב: ל-$e^{-x^p}$ אין נקודה בעייתית ב-$0$ (היא רציפה ב-$[0,\infty)$),
+          אבל כש-$p>1$ ההצבה יצרה נקודה בעייתית: $t^{\frac1p-1}$ אינה חסומה ליד $0$. זו סיבה נוספת לעבוד על $[\varepsilon,R]$.
+          בדיקה מספרית ב-$p=3$: $0.89298$ בשני האגפים.
+      - kind: result
+        text: '$\int_0^\infty e^{-x^p}\,dx=\Gamma\left(1+\frac1p\right)$; ב-$p=2$ זה $\frac{\sqrt\pi}{2}$, וב-$p=\frac12$ זה $2$.'
+
+  - id: W-3.4-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.4-1, OBJ-3.4-3]
+    prompt: >-
+      נתבונן ב-$\displaystyle J(s)=\int_0^\infty x^{s-1}e^{-1/x}\,dx$. הוכיחו או הפריכו:
+
+      (א) $J(s)$ מתכנס לכל $s>0$, כמו $\Gamma(s)$.
+
+      (ב) $J(s)$ מתכנס לכל $s<0$, ואז $J(s)=\Gamma(-s)$.
+    answer: '(א) לא נכון: לכל $s\ge0$ האינטגרל מתבדר באינסוף. (ב) נכון, בהצבה $x=\frac1t$.'
+    solution:
+      - kind: idea
+        text: >-
+          $e^{-1/x}$ מתנהגת הפוך מ-$e^{-x}$: ליד $0$ היא דועכת מהר מכל חזקה, ובאינסוף היא שואפת ל-$1$ ולא עוזרת. ההצבה
+          $x=\frac1t$ מחליפה את שתי הנקודות הבעייתיות זו בזו, ומחזירה את גמא.
+      - kind: step
+        text: >-
+          (א) יהי $s\ge0$. לכל $x\ge1$, $e^{-1/x}\ge e^{-1}$, ולכן $x^{s-1}e^{-1/x}\ge e^{-1}x^{s-1}=\frac{e^{-1}}{x^{1-s}}$.
+          לפי משפט 3.1.7 (א) עם $p=1-s\le1$, $\int_1^\infty\frac{dx}{x^{1-s}}=\infty$, ולפי משפט 3.2.1 (ב) (ובאמצעות טענה 3.1.5 (א)
+          לקבוע $e^{-1}$) $\int_1^\infty x^{s-1}e^{-1/x}\,dx=\infty$. לכן $J(s)$ מתבדר.
+      - kind: computation
+        text: >-
+          (ב) יהי $s<0$, ויהיו $0<\varepsilon<1<R$. לפי משפט 2.1.5 עם $\psi(t)=\frac1t$ על $\left[\frac1R,\frac1\varepsilon\right]$
+          ($\psi'(t)=-\frac{1}{t^2}$ רציפה; $\psi\left(\frac1R\right)=R$, $\psi\left(\frac1\varepsilon\right)=\varepsilon$):
+          $\psi(t)^{s-1}e^{-1/\psi(t)}\psi'(t)=-t^{1-s}e^{-t}t^{-2}=-t^{-s-1}e^{-t}$, ולכן
+
+          $$\int_\varepsilon^Rx^{s-1}e^{-1/x}\,dx=\int_{1/R}^{1/\varepsilon}t^{(-s)-1}e^{-t}\,dt .$$
+      - kind: step
+        text: >-
+          $-s>0$, ולפי משפט 3.4.2 $\int_0^\infty t^{(-s)-1}e^{-t}\,dt=\Gamma(-s)$ מתכנס. כש-$R\to\infty$, $\frac1R\to0^+$, וכש-$\varepsilon\to0^+$,
+          $\frac1\varepsilon\to\infty$. לפי צורת היינה, קודם $R\to\infty$ ($\varepsilon$ קבוע) ואחר כך $\varepsilon\to0^+$, כמו בשלבים 2–3
+          של טענה 3.4.4 (א): $J(s)$ מתכנס ושווה $\Gamma(-s)$.
+      - kind: check
+        text: >-
+          $s=-\frac12$: $J=\Gamma\left(\tfrac12\right)=\sqrt\pi\approx1.7725$; $s=-\frac32$: $\Gamma\left(\tfrac32\right)\approx0.8862$
+          (בדיקה מספרית ישירה של $J$ נותנת את אותם מספרים). ליד $0$ האינטגרנד של $J$ אינו בעייתי בכלל: $x^{s-1}e^{-1/x}\to0$
+          כש-$x\to0^+$, והמבחן כולו באינסוף, הפוך מגמא.
+      - kind: result
+        text: '(א) לא נכון: $J(s)$ מתבדר לכל $s\ge0$. (ב) נכון: לכל $s<0$, $J(s)=\Gamma(-s)$.'
+
+  - id: W-3.4-07
+    level: mid
+    objectives: [OBJ-3.4-2, OBJ-3.4-3]
+    prompt: >-
+      לכל $n\ge0$ שלם נסמן $I_n=\displaystyle\int_0^\infty x^ne^{-x^2}\,dx$.
+
+      (א) הוכיחו ש-$I_n$ מתכנס, ובחלקים בקטע $[0,R]$ הוכיחו ש-$I_{n+2}=\frac{n+1}{2}\,I_n$.
+
+      (ב) חשבו את $I_1$, והוכיחו ש-$I_{2m+1}=\frac{m!}{2}$ לכל $m\ge0$.
+    answer: '(א) $u=x^{n+1}$, $v=-\frac12e^{-x^2}$; (ב) $I_1=\frac12$, ובאינדוקציה $I_{2m+1}=\frac{m!}{2}$.'
+    solution:
+      - kind: idea
+        text: >-
+          כמו בהוכחה של משפט 3.4.3: $x^{n+2}e^{-x^2}=x^{n+1}\cdot xe^{-x^2}$, ול-$xe^{-x^2}$ יש פונקציה קדומה מפורשת,
+          $-\frac12e^{-x^2}$. החלקים מורידים את החזקה בשתיים.
+      - kind: step
+        text: >-
+          התכנסות: לפי טענה 3.4.4 (ב) עם $s=\frac{n+1}{2}>0$ (אז $2s-1=n$), $I_n$ מתכנס ושווה $\frac12\Gamma\left(\frac{n+1}2\right)$.
+          הנקודה הבעייתית היחידה היא האינסוף, כי האינטגרנד רציף ב-$[0,\infty)$.
+      - kind: computation
+        text: >-
+          (א) יהי $R>0$. לפי משפט 2.2.1 (ב) עם $u=x^{n+1}$, $v=-\frac12e^{-x^2}$ ($v'=xe^{-x^2}$):
+
+          $$\int_0^Rx^{n+2}e^{-x^2}\,dx=\Big[-\tfrac12x^{n+1}e^{-x^2}\Big]_0^R+\frac{n+1}{2}\int_0^Rx^ne^{-x^2}\,dx=-\tfrac12R^{n+1}e^{-R^2}+\frac{n+1}{2}\int_0^Rx^ne^{-x^2}\,dx .$$
+      - kind: step
+        text: >-
+          לכל $R\ge1$, $R^2\ge R$ ולכן $0<R^{n+1}e^{-R^2}\le R^{n+1}e^{-R}\to0$ (למה 6.10.2א (ב) באינפי 1); לפי כלל
+          הסנדוויץ', $R^{n+1}e^{-R^2}\to0$. מעבר לגבול $R\to\infty$ (שני האינטגרלים מתכנסים) נותן $I_{n+2}=\frac{n+1}{2}I_n$.
+      - kind: computation
+        text: >-
+          (ב) לפי טענה 3.1.6 עם $G(x)=-\frac12e^{-x^2}$: $I_1=\lim_{R\to\infty}\left(-\tfrac12e^{-R^2}\right)+\tfrac12=\tfrac12=\frac{0!}{2}$.
+          אם $I_{2m+1}=\frac{m!}{2}$, אז לפי (א) עם $n=2m+1$: $I_{2m+3}=\frac{2m+2}{2}\cdot\frac{m!}{2}=\frac{(m+1)!}{2}$.
+      - kind: check
+        text: >-
+          לפי טענה 3.4.4 (ב) עם $s=m+1$: $I_{2m+1}=\frac12\Gamma(m+1)=\frac{m!}{2}$, אותה תוצאה. ו-$I_3=\frac12$, $I_5=1$, $I_7=3$
+          (sympy). הנסיגה של $I_n$ היא הנסיגה של גמא אחרי ההצבה $t=x^2$: $\frac{n+1}{2}=s$.
+      - kind: result
+        text: '$I_{n+2}=\frac{n+1}{2}I_n$, $I_1=\frac12$, ו-$I_{2m+1}=\frac{m!}{2}$ לכל $m\ge0$.'
+
+  - id: W-3.4-08
+    level: exam
+    objectives: [OBJ-3.4-1, OBJ-3.4-2]
+    prompt: >-
+      (א) הוכיחו שלכל $s>0$: $\Gamma(s+1)\ge\left(\frac se\right)^s$.
+
+      (ב) הוכיחו ש-$\Gamma(s)\to\infty$ כש-$s\to\infty$ ($s$ ממשי).
+
+      (ג) השוו את (א), עם $s=n$ טבעי, לנוסחת סטירלינג (משפט 2.6.7): בכמה החסם חלש?
+    answer: '(א) מקטינים את האינטגרל ל-$[s,\infty)$ ושם $x^s\ge s^s$. (ב) $\Gamma(s)\ge\frac1s\left(\frac se\right)^s\to\infty$. (ג) בגורם בערך $\sqrt{2\pi n}$.'
+    solution:
+      - kind: idea
+        text: >-
+          האינטגרנד $x^se^{-x}$ אי-שלילי, ולכן מותר לזרוק חלק מהתחום. בקרן $[s,\infty)$ החזקה $x^s$ לפחות $s^s$, ומה שנשאר
+          הוא $\int_s^\infty e^{-x}\,dx=e^{-s}$.
+      - kind: step
+        text: >-
+          (א) לפי משפט 3.4.2, $\Gamma(s+1)=\int_0^\infty x^se^{-x}\,dx$ מתכנס, ולפי טענה 3.1.5 (ד) הוא
+          $\int_0^s x^se^{-x}\,dx+\int_s^\infty x^se^{-x}\,dx$, כשהאיבר הראשון אי-שלילי. לכל $x\ge s$, $x^s\ge s^s$ (טענה 5.6.6 (ג)
+          באינפי 1, $s>0$), ולפי טענה 3.1.5 (ג) ו-(א): $\int_s^\infty x^se^{-x}\,dx\ge s^s\int_s^\infty e^{-x}\,dx=s^se^{-s}$ (טענה 3.1.6).
+      - kind: step
+        text: >-
+          (ב) לפי משפט 3.4.3, $\Gamma(s)=\frac{\Gamma(s+1)}{s}\ge\frac1s\left(\frac se\right)^s$. לכל $s\ge e^2$, $\frac se\ge e$, ולכן
+          $\left(\frac se\right)^s=e^{s\ln(s/e)}\ge e^s$ (טענה 5.6.6 (א) באינפי 1; $\ln\frac se\ge1$, ו-$e^x$ עולה), ולכן $\Gamma(s)\ge\frac{e^s}{s}$. לפי למה 6.10.2א (ב)
+          באינפי 1 עם $k=1$, $\frac{e^s}{s}\to\infty$. יהי $M>0$; יש $K\ge e^2$ כך ש-$\frac{e^s}{s}>M$ לכל $s>K$, ושם $\Gamma(s)>M$:
+          זו ההגדרה של $\Gamma(s)\to\infty$ (הגדרה 4.6.7 (ג) באינפי 1).
+      - kind: step
+        text: >-
+          (ג) עם $s=n$: $n!\ge\left(\frac ne\right)^n$. לפי סטירלינג $n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n$, ולכן המנה בין $n!$
+          לחסם שואפת לאינסוף כמו $\sqrt{2\pi n}$: החסם נכון בסדר הגודל המעריכי, וחלש בגורם שגדל כמו שורש.
+      - kind: check
+        text: >-
+          $s=5$: $\left(\frac5e\right)^5\approx21.06\le120=\Gamma(6)$. וב-$s=1$: $\frac1e\le1=\Gamma(2)$.
+      - kind: result
+        text: '$\Gamma(s+1)\ge\left(\frac se\right)^s$ לכל $s>0$, ולכן $\Gamma(s)\to\infty$ כש-$s\to\infty$; ב-$s=n$ החסם חלש בגורם של בערך $\sqrt{2\pi n}$.'
+
+  - id: W-3.4-09
+    level: exam
+    objectives: [OBJ-3.4-2, OBJ-3.4-3]
+    prompt: >-
+      (א) הוכיחו שלכל $n\ge1$: $\Gamma\left(n+\tfrac12\right)=\dfrac{(2n)!}{4^n\,n!}\sqrt\pi$.
+
+      (ב) הוכיחו ש-$\displaystyle\lim_{n\to\infty}\frac{\Gamma\left(n+\frac12\right)}{\sqrt n\,\Gamma(n)}=1$. (השתמשו במסקנה 2.6.4.)
+    answer: '(א) $(2n-1)!!=\frac{(2n)!}{2^nn!}$ במסקנה 3.4.6. (ב) המנה שווה $\sqrt\pi\cdot\frac{\sqrt n}{4^n}\binom{2n}{n}\to1$.'
+    solution:
+      - kind: idea
+        text: >-
+          את העצרת הכפולה כותבים בעזרת עצרות רגילות, ואז המנה היא בדיוק המקדם הבינומי המרכזי, שהקצב שלו ידוע משיעור 2.6.
+          כך רואים ש-$\Gamma$ גדלה בחצי צעד בערך פי $\sqrt n$.
+      - kind: step
+        text: >-
+          (א) $(2n)!=(2n)!!\cdot(2n-1)!!$ (מפרידים זוגיים מאי-זוגיים) ו-$(2n)!!=2\cdot4\cdots(2n)=2^nn!$. לכן
+          $(2n-1)!!=\frac{(2n)!}{2^nn!}$, ולפי מסקנה 3.4.6: $\Gamma\left(n+\tfrac12\right)=\frac{(2n)!}{2^nn!\cdot2^n}\sqrt\pi=\frac{(2n)!}{4^nn!}\sqrt\pi$.
+      - kind: computation
+        text: >-
+          (ב) לפי משפט 3.4.3, $\Gamma(n)=(n-1)!=\frac{n!}{n}$. לכן
+
+          $$\frac{\Gamma\left(n+\frac12\right)}{\sqrt n\,\Gamma(n)}=\frac{(2n)!\sqrt\pi}{4^nn!}\cdot\frac{n}{\sqrt n\,n!}=\sqrt\pi\cdot\frac{\sqrt n}{4^n}\binom{2n}{n} .$$
+      - kind: theorem
+        text: >-
+          לפי מסקנה 2.6.4 (שיעור 2.6), $\frac{\sqrt n}{4^n}\binom{2n}{n}\to\frac{1}{\sqrt\pi}$. לפי אריתמטיקה של גבולות (משפט 2.4.2
+          באינפי 1) המנה שואפת ל-$\sqrt\pi\cdot\frac1{\sqrt\pi}=1$.
+      - kind: check
+        text: >-
+          $n=1$: $\frac{\Gamma(3/2)}{\Gamma(1)}=\frac{\sqrt\pi}{2}\approx0.886$; $n=10$: $0.98758$; $n=100$: $0.99875$; $n=1000$: $0.99988$.
+          המנה מתקרבת ל-$1$ מלמטה.
+      - kind: result
+        text: '$\Gamma\left(n+\tfrac12\right)=\frac{(2n)!}{4^nn!}\sqrt\pi$, ו-$\frac{\Gamma(n+1/2)}{\sqrt n\,\Gamma(n)}\to1$.'
+
+  - id: W-3.4-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.4-3]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) $\displaystyle\int_{-\infty}^{\infty}e^{-x^2+2x}\,dx=e\sqrt\pi$.
+
+      (ב) "לכל $x\ge0$ מתקיים $e^{-x^2}\le e^{-x}$, ולכן $\int_0^\infty e^{-x^2}\,dx\le\int_0^\infty e^{-x}\,dx=1$." האם המסקנה נכונה?
+      האם הנימוק נכון? אם הנימוק שגוי, תנו נימוק נכון למסקנה בלי משפט 3.4.5.
+    answer: '(א) נכון, בהשלמה לריבוע. (ב) המסקנה נכונה והנימוק שגוי (למשל ב-$x=\frac12$); נימוק נכון: פיצול ב-$1$, עם $e^{-y}\le1-y+\frac{y^2}{2}$ ב-$[0,1]$ ו-$e^{-x^2}\le xe^{-x^2}$ ב-$[1,\infty)$.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) השלמה לריבוע, $-x^2+2x=1-(x-1)^2$: האינטגרנד הוא $e$ כפול עקומת פעמון שהוזזה ב-$1$. (ב) $x^2\ge x$ רק כש-$x\ge1$;
+          ב-$(0,1)$ האי-שוויון הפוך. לכן מפצלים ב-$1$ ומטפלים בכל חלק בחסם אחר.
+      - kind: computation
+        text: >-
+          (א) $e^{-x^2+2x}=e\cdot e^{-(x-1)^2}$. לפי דוגמה 6 של השיעור (ex-3-4-6) עם $\mu=1$ ו-$\sigma=\frac1{\sqrt2}$ (אז $2\sigma^2=1$):
+          $\int_{-\infty}^{\infty}e^{-(x-1)^2}\,dx=\frac{1}{\sqrt2}\sqrt{2\pi}=\sqrt\pi$, ולפי טענה 3.1.5 (א) האינטגרל מתכנס ושווה $e\sqrt\pi$.
+      - kind: step
+        text: >-
+          (ב) הנימוק שגוי: ב-$x=\frac12$, $e^{-1/4}\approx0.7788>e^{-1/2}\approx0.6065$. המסקנה עצמה נכונה, ונוכיח אותה בלי הערך של $G$.
+      - kind: step
+        text: >-
+          ב-$[0,1]$: לפי משפט 7.2.1 באינפי 1 (שארית לגרנז') ל-$e^{-y}$ סביב $0$ מסדר $2$, לכל $y>0$ יש $c\in(0,y)$ עם
+          $e^{-y}=1-y+\frac{y^2}{2}-\frac{e^{-c}y^3}{6}\le1-y+\frac{y^2}{2}$. עם $y=x^2$ ומשפט 1.4.2:
+          $\int_0^1e^{-x^2}\,dx\le\int_0^1\left(1-x^2+\frac{x^4}{2}\right)dx=1-\frac13+\frac1{10}=\frac{23}{30}$.
+      - kind: step
+        text: >-
+          ב-$[1,\infty)$: $e^{-x^2}\le xe^{-x^2}$, ולפי טענה 3.1.6 עם $-\frac12e^{-x^2}$, $\int_1^\infty xe^{-x^2}\,dx=\frac{1}{2e}<\frac15$ (כי $e>2.5$).
+          לפי משפט 3.2.1 (א), $\int_1^\infty e^{-x^2}\,dx<\frac15$. יחד (טענה 3.1.5 (ד)): $G<\frac{23}{30}+\frac{6}{30}=\frac{29}{30}<1$.
+      - kind: check
+        text: >-
+          $\frac{23}{30}+\frac1{2e}\approx0.9506$, ואכן מעל $G=\frac{\sqrt\pi}{2}\approx0.8862$ (משפט 3.4.5, שנותן גם הוכחה קצרה: $G<1$ כי $\pi<4$).
+          (א) במספרים: $e\sqrt\pi\approx4.8180$, כמו חישוב ישיר ב-sympy.
+      - kind: result
+        text: '(א) נכון: $e\sqrt\pi$. (ב) המסקנה נכונה, $G<\frac{29}{30}$; הנימוק שגוי, כי $e^{-x^2}>e^{-x}$ ב-$(0,1)$.'
+
+challenge:
+  - id: W-3.4-c1
+    stars: 2
+    objectives: [OBJ-3.4-3]
+    prompt: >-
+      יהי $k>0$. הוכיחו ש-$\displaystyle\int_0^\infty t^{-1/2}e^{-k\left(t+\frac1t\right)}\,dt$ מתכנס ושווה
+      $\sqrt{\dfrac\pi k}\,e^{-2k}$. (בתחרות: $k=1985$.)
+    answer: '$t=x^2$, השלמה לריבוע $x^2+\frac1{x^2}=\left(x-\frac1x\right)^2+2$, ההצבה $x\mapsto\frac1x$ והחלפת המשתנה $u=x-\frac1x$.'
+    solution:
+      - kind: idea
+        text: >-
+          אחרי $t=x^2$ נשאר $2\int_0^\infty e^{-k(x^2+1/x^2)}\,dx$. המעריך הוא $-k\left(x-\frac1x\right)^2-2k$, ו-$u=x-\frac1x$ מעביר את
+          $(0,\infty)$ על כל הישר. אבל $du=\left(1+\frac{1}{x^2}\right)dx$, ואת הגורם $\frac1{x^2}$ משיגים מהסימטריה $x\mapsto\frac1x$.
+      - kind: step
+        text: >-
+          התכנסות. נסמן $h(x)=e^{-k\left(x-\frac1x\right)^2}$, רציפה ב-$(0,\infty)$ עם $0<h\le1$. ב-$(0,1]$ היא חסומה, ולפי טענה 3.1.3 (ב)
+          $\int_0^1h$ מתכנס. ב-$[1,\infty)$: $h(x)=e^{2k}e^{-k(x^2+1/x^2)}\le e^{2k}e^{-kx^2}$, ו-$\int_1^\infty e^{-kx^2}\,dx$ מתכנס (טענה 3.4.4 (ב)
+          אחרי ההצבה $x=\frac{y}{\sqrt k}$, או ההשוואה $e^{-kx^2}\le e^{-kx}$ ל-$x\ge1$); לפי משפט 3.2.1 (א), $J=\int_0^\infty h$ מתכנס.
+      - kind: computation
+        text: >-
+          הסימטריה. לכל $R>1$, לפי משפט 2.1.5 עם $\psi(y)=\frac1y$ על $\left[\frac1R,R\right]$, ו-$h\left(\frac1y\right)=h(y)$:
+          $\int_{1/R}^Rh(x)\,dx=\int_{1/R}^R\frac{h(y)}{y^2}\,dy$ (החישוב של התרגיל W-3.4-06, עם $\psi'(y)=-\frac1{y^2}$). לכן
+
+          $$2\int_{1/R}^Rh(x)\,dx=\int_{1/R}^Rh(x)\left(1+\frac1{x^2}\right)dx .$$
+      - kind: computation
+        text: >-
+          ההחלפה $u=\varphi(x)=x-\frac1x$, עם $\varphi'(x)=1+\frac1{x^2}$ רציפה, ו-$\varphi\left(\frac1R\right)=-\left(R-\frac1R\right)$,
+          $\varphi(R)=R-\frac1R$. לפי משפט 2.1.5:
+
+          $$2\int_{1/R}^Rh(x)\,dx=\int_{-(R-1/R)}^{R-1/R}e^{-ku^2}\,du .$$
+      - kind: step
+        text: >-
+          הגבול $R\to\infty$. באגף שמאל, $\int_{1/R}^1h\to\int_0^1h$ ו-$\int_1^Rh\to\int_1^\infty h$ (צורת היינה), ולכן הוא שואף ל-$2J$.
+          באגף ימין $R-\frac1R\to\infty$, ו-$\int_{-\infty}^{\infty}e^{-ku^2}\,du$ מתכנס ושווה $\sqrt{\frac\pi k}$ (דוגמה 6 של השיעור עם
+          $\mu=0$, $\sigma=\frac{1}{\sqrt{2k}}$: $\sigma\sqrt{2\pi}=\sqrt{\frac\pi k}$); לפי טענה 3.1.5 (ד) לכל אחד מהחצאים, אגף ימין
+          שואף ל-$\sqrt{\frac\pi k}$. לכן $J=\frac12\sqrt{\frac\pi k}$.
+      - kind: computation
+        text: >-
+          חזרה ל-$t$. לכל $0<\varepsilon<1<R$, לפי משפט 2.1.5 עם $t=x^2$ על $[\sqrt\varepsilon,\sqrt R]$:
+          $\int_\varepsilon^Rt^{-1/2}e^{-k(t+1/t)}\,dt=2\int_{\sqrt\varepsilon}^{\sqrt R}e^{-k(x^2+1/x^2)}\,dx=2e^{-2k}\int_{\sqrt\varepsilon}^{\sqrt R}h$.
+          כש-$R\to\infty$ ואחר כך $\varepsilon\to0^+$ (צורת היינה, כמו בטענה 3.4.4), האינטגרל מתכנס ושווה $2e^{-2k}J=\sqrt{\frac\pi k}\,e^{-2k}$.
+      - kind: check
+        text: >-
+          בדיקה מספרית: ב-$k=1$ שני האגפים $0.239876$, וב-$k=2$ שניהם $0.0229552$. בתחרות $k=1985$, והתשובה
+          $\sqrt{\frac{\pi}{1985}}\,e^{-3970}$. בפתרון שבארכיון Kalva של ג'ון סקולס גוזרים לפי פרמטר מתחת לסימן האינטגרל, כלי של שיעור 4.4; כאן
+          הספיקו הצבות.
+      - kind: result
+        text: '$\int_0^\infty t^{-1/2}e^{-k(t+1/t)}\,dt=\sqrt{\frac\pi k}\,e^{-2k}$; ב-$k=1985$: $\sqrt{\frac{\pi}{1985}}\,e^{-3970}$.'
+    source:
+      name: The 46th William Lowell Putnam Mathematical Competition
+      year: 1985
+      problem: B5
+      url: https://kskedlaya.org/putnam-archive/1985.pdf
+      verified: 2026-11-30
+      adapted: true
+
+  - id: W-3.4-c2
+    stars: 2
+    objectives: [OBJ-3.4-2, OBJ-3.4-3]
+    prompt: >-
+      (א) הוכיחו שלכל $k\ge0$ שלם: $\displaystyle\int_0^1(x\ln x)^k\,dx=\frac{(-1)^k\,k!}{(k+1)^{k+1}}$.
+
+      (ב) הוכיחו ש-$\displaystyle\int_0^1x^x\,dx=1-\frac{1}{2^2}+\frac{1}{3^3}-\frac{1}{4^4}+\cdots$, כלומר שהטור
+      $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^n}$ מתכנס וסכומו האינטגרל. (בלי טורי פונקציות: השתמשו בפולינום טיילור של $e^y$
+      עם שארית לגרנז'.)
+    answer: '(א) $x=e^{-t}$ וטענה 3.4.4 (א). (ב) $|x\ln x|\le\frac1e$, ולכן השארית מסדר $N$ קטנה מ-$\frac{e^{-(N+1)}}{(N+1)!}$ בכל $(0,1]$.'
+    solution:
+      - kind: idea
+        text: >-
+          $x^x=e^{x\ln x}$. אם מחליפים את $e^y$ בפולינום טיילור שלו, כל איבר $\frac{(x\ln x)^k}{k!}$ הוא אינטגרל שגמא מחשבת. השארית
+          קטנה בכל הקטע בבת אחת, כי $y=x\ln x$ נשאר ב-$\left[-\frac1e,0\right]$.
+      - kind: computation
+        text: >-
+          (א) $k=0$: האינטגרל $1$. יהי $k\ge1$. $(x\ln x)^k$ רציפה ב-$(0,1]$ וחסומה שם (ראו שלב הבא), ולכן לפי טענה 3.1.3 (ב) האינטגרל
+          הוא גבול של $\int_\varepsilon^1$. לפי משפט 2.1.5 עם $\varphi(t)=e^{-t}$ על $\left[0,\ln\frac1\varepsilon\right]$, כמו בדוגמה 3 של
+          השיעור: $(x\ln x)^k=(-t)^ke^{-kt}$, $\varphi'(t)=-e^{-t}$, ו-
+          $\int_\varepsilon^1(x\ln x)^k\,dx=(-1)^k\int_0^{\ln(1/\varepsilon)}t^ke^{-(k+1)t}\,dt$. כש-$\varepsilon\to0^+$, לפי טענה 3.4.4 (א) עם
+          $s=k+1$, $a=k+1$, אגף ימין שואף ל-$(-1)^k\frac{\Gamma(k+1)}{(k+1)^{k+1}}=\frac{(-1)^kk!}{(k+1)^{k+1}}$.
+      - kind: step
+        text: >-
+          חסם. לפי משפט 5.6.8 (ג) באינפי 1, $\ln y\le y-1$ לכל $y>0$. עם $y=\frac{1}{ex}$, $x\in(0,1]$: $-1-\ln x\le\frac1{ex}-1$,
+          כלומר $-x\ln x\le\frac1e$. ו-$x\ln x\le0$ ב-$(0,1]$. לכן $y=x\ln x\in\left[-\frac1e,0\right]$.
+      - kind: step
+        text: >-
+          (ב) יהי $N\ge0$. לפי משפט 7.2.1 באינפי 1 (שארית לגרנז') ל-$e^y$ סביב $0$, לכל $y\in\left[-\frac1e,0\right)$ יש $c\in(y,0)$ עם
+          $e^y=\sum_{k=0}^N\frac{y^k}{k!}+\frac{e^c}{(N+1)!}y^{N+1}$, ו-$e^c\le1$. לכן לכל $x\in(0,1]$ (ב-$x=1$, $y=0$ והשארית $0$):
+
+          $$\left|x^x-\sum_{k=0}^N\frac{(x\ln x)^k}{k!}\right|\le\frac{|x\ln x|^{N+1}}{(N+1)!}\le\frac{e^{-(N+1)}}{(N+1)!} .$$
+      - kind: computation
+        text: >-
+          כל הפונקציות כאן רציפות וחסומות ב-$(0,1]$, ולכן אינטגרביליות (טענה 3.1.3 (ב)). לפי משפטים 1.4.1, 1.4.2, 1.4.6 ו-(א):
+
+          $$\left|\int_0^1x^x\,dx-\sum_{k=0}^N\frac{(-1)^k}{(k+1)^{k+1}}\right|\le\frac{e^{-(N+1)}}{(N+1)!} .$$
+
+          עם $n=k+1$: $\sum_{k=0}^N\frac{(-1)^k}{(k+1)^{k+1}}=\sum_{n=1}^{N+1}\frac{(-1)^{n+1}}{n^n}=S_{N+1}$.
+      - kind: step
+        text: >-
+          $\frac{e^{-(N+1)}}{(N+1)!}\to0$, ולכן $S_{N+1}\to\int_0^1x^x\,dx$ כש-$N\to\infty$: הסכומים החלקיים של הטור מתכנסים
+          לאינטגרל (הגדרה 3.2.1 באינפי 1).
+      - kind: check
+        text: >-
+          $\int_0^1x^x\,dx\approx0.7834305$ (בדיקה מספרית). $S_4\approx0.7831308$, ההפרש $0.00030\le\frac{e^{-4}}{4!}\approx0.00076$;
+          $S_6\approx0.7834294$, ההפרש $1.2\cdot10^{-6}\le3.4\cdot10^{-6}$. ו-(א) ב-$k=2$: $\frac{2}{27}$, כמו חישוב ישיר.
+      - kind: result
+        text: '$\int_0^1(x\ln x)^k\,dx=\frac{(-1)^kk!}{(k+1)^{k+1}}$, ו-$\int_0^1x^x\,dx=\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^n}$.'
+    source:
+      name: The 30th William Lowell Putnam Mathematical Competition (problem and solution in John Scholes' Kalva archive)
+      year: 1969
+      problem: A4
+      url: https://prase.cz/kalva/putnam/psoln/psol694.html
+      verified: 2026-11-30
+      adapted: true

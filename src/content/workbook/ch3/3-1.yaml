@@ -1,0 +1,492 @@
+# Workbook of lesson 3.1 — improper integrals: definition and basic examples.
+# Objectives (src/course.ts):
+#   OBJ-3.1-1  define the improper integral on a ray, of a function unbounded near a point, and with several problem points
+#   OBJ-3.1-2  compute the integrals of 1/x^p on [1,∞) and on (0,1], and decide when they converge
+#   OBJ-3.1-3  state the Cauchy criterion; explain why convergence does not force f → 0
+# Every number below was evaluated with sympy (screens/tools/cas.py and a scratch script) on 2026-11-30: 1, ln 2, 1, 1/2,
+# 2, 1/2, −9/4, π/4, ln(5/2) ≈ 0.91629, 1/(p−1)² at p = 2, 3, 3/2 (1, 1/4, 4), the windows ∫_{kπ}^{2kπ} sin²x/x ≈ 0.338,
+# 0.347 (≥ 1/4), Putnam 1982 A3 ≈ 1.79814 = (π/2) ln π, ∫₀^{π/2} ln sin x ≈ −1.08879 = −(π/2) ln 2.
+# Challenge sources opened in this session (2026-11-30): the Putnam archive page and E. A. Bender's UCSD supplement cited below.
+lesson: '3.1'
+practice:
+  - id: W-3.1-01
+    level: basic
+    objectives: [OBJ-3.1-1]
+    prompt: >-
+      חשבו לפי ההגדרה, וכתבו בכל סעיף את הנקודה הבעייתית, את האינטגרל על הקטע הסגור ואת הגבול:
+
+      (א) $\int_2^\infty\frac{dx}{(x-1)^2}$
+
+      (ב) $\int_0^\infty\frac{dx}{(x+1)(x+2)}$
+
+      (ג) $\int_{-\infty}^0e^x\,dx$
+    answer: '(א) $1$; (ב) $\ln2$; (ג) $1$.'
+    solution:
+      - kind: idea
+        text: >-
+          בכל סעיף הנקודה הבעייתית היחידה היא קצה אינסופי (האינטגרנד רציף בכל קטע סגור). מחשבים בניוטון-לייבניץ על
+          הקטע הסגור, ורק אז עוברים לגבול (טענה 3.1.6).
+      - kind: computation
+        text: >-
+          (א) הנקודה הבעייתית: $\infty$. ל-$R>2$, עם הפונקציה הקדומה $-\frac{1}{x-1}$ בקרן $x>1$:
+          $\int_2^R\frac{dx}{(x-1)^2}=\Big[-\frac{1}{x-1}\Big]_2^R=1-\frac{1}{R-1}\to1$ כש-$R\to\infty$.
+      - kind: computation
+        text: >-
+          (ב) הנקודה הבעייתית: $\infty$. פירוק לשברים חלקיים: $\frac{1}{(x+1)(x+2)}=\frac{1}{x+1}-\frac{1}{x+2}$. ל-$R>0$:
+          $\int_0^R=\Big[\ln(x+1)-\ln(x+2)\Big]_0^R=\ln\frac{R+1}{R+2}+\ln2$. כש-$R\to\infty$, $\frac{R+1}{R+2}\to1$, ו-$\ln$
+          רציפה ב-$1$, ולכן $\ln\frac{R+1}{R+2}\to0$. הגבול $\ln2$.
+      - kind: step
+        text: >-
+          שימו לב ב-(ב): כל אחד מהלוגריתמים לבדו שואף לאינסוף. אסור לפצל ל-$\int_0^\infty\frac{dx}{x+1}-\int_0^\infty\frac{dx}{x+2}$:
+          שני האינטגרלים האלה מתבדרים (משפט 3.1.7 מוזז), וטענה 3.1.5 (א) דורשת ששניהם יתכנסו. מחברים על $[0,R]$, ורק אז
+          עוברים לגבול.
+      - kind: computation
+        text: >-
+          (ג) הנקודה הבעייתית: מינוס אינסוף. ל-$R<0$: $\int_R^0e^x\,dx=e^0-e^R=1-e^R$, ו-$e^R\to0$ כש-$R\to-\infty$. הגבול $1$.
+      - kind: check
+        text: >-
+          שלושת האינטגרנדים חיוביים, ושלוש התוצאות חיוביות. ב-(א) ההזזה $t=x-1$ נותנת $\int_1^\infty\frac{dt}{t^2}=1$, כמו
+          במשפט 3.1.7 (א) עם $p=2$.
+      - kind: result
+        text: '(א) $1$; (ב) $\ln2$; (ג) $1$.'
+
+  - id: W-3.1-02
+    level: basic
+    objectives: [OBJ-3.1-2]
+    prompt: >-
+      לאילו $p$ ממשיים מתכנס כל אחד מהאינטגרלים, ומה ערכו אז?
+
+      (א) $\int_3^\infty\frac{dx}{(x-2)^p}$
+
+      (ב) $\int_2^3\frac{dx}{(3-x)^p}$
+    answer: >-
+      (א) מתכנס בדיוק כש-$p>1$, וערכו $\frac{1}{p-1}$; (ב) מתכנס בדיוק כש-$p<1$, וערכו $\frac{1}{1-p}$.
+    solution:
+      - kind: idea
+        text: >-
+          אלה האינטגרלים של משפט 3.1.7, מוזזים: ב-(א) הנקודה הבעייתית $\infty$ והאינטגרנד מתנהג כמו $\frac{1}{t^p}$ עם
+          $t=x-2\in[1,\infty)$; ב-(ב) הנקודה הבעייתית $3$ (כש-$p>0$) עם $t=3-x\in(0,1]$. מחשבים פונקציה קדומה ישירות.
+      - kind: computation
+        text: >-
+          (א) ל-$R>3$ ו-$p\ne1$, עם $G(x)=\frac{(x-2)^{1-p}}{1-p}$: $\int_3^R\frac{dx}{(x-2)^p}=\frac{(R-2)^{1-p}-1}{1-p}$. כש-$p=1$:
+          $\ln(R-2)$.
+      - kind: step
+        text: >-
+          (א) כש-$R\to\infty$ גם $R-2\to\infty$, ולפי שלבים 3–5 של הוכחת משפט 3.1.7 (א), עם $R-2$ במקום $R$: הגבול
+          $\frac{1}{p-1}$ כש-$p>1$; ו-$\infty$ כש-$p\le1$.
+      - kind: computation
+        text: >-
+          (ב) אם $p\le0$, האינטגרנד רציף וחסום ב-$[2,3)$, ו-$3$ אינה נקודה בעייתית. בכל מקרה, ל-$r\in(0,1)$ ו-$p\ne1$, עם
+          $G(x)=-\frac{(3-x)^{1-p}}{1-p}$ (שנגזרתה $(3-x)^{-p}$ ב-$x<3$): $\int_2^{3-r}\frac{dx}{(3-x)^p}=\frac{1-r^{1-p}}{1-p}$.
+          כש-$p=1$: $\ln\frac1r$.
+      - kind: step
+        text: >-
+          (ב) כש-$r\to0^+$, לפי שלבים 3–4 של הוכחת משפט 3.1.7 (ב): הגבול $\frac{1}{1-p}$ כש-$p<1$, ו-$\infty$ כש-$p\ge1$.
+      - kind: check
+        text: >-
+          $p=3$ ב-(א): $\frac12$; $p=\frac12$ ב-(ב): $2$ (שני הערכים חושבו גם ב-sympy). וכיוון התנאים: באינסוף צריך
+          דעיכה מהירה ($p>1$), ליד נקודה סופית פיצוץ איטי ($p<1$).
+      - kind: result
+        text: '(א) $p>1$, הערך $\frac{1}{p-1}$; (ב) $p<1$, הערך $\frac{1}{1-p}$.'
+
+  - id: W-3.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.1-1, OBJ-3.1-2]
+    prompt: >-
+      בכל סעיף מצאו את הנקודות הבעייתיות, וקבעו אם האינטגרל מתכנס:
+
+      (א) $\int_0^\pi\frac{\sin x}{x}\,dx$
+
+      (ב) $\int_0^2\frac{dx}{x-1}$
+
+      (ג) הוכיחו או הפריכו: $\int_{-1}^{1}\frac{dx}{x}=0$, כי $\frac1x$ אי-זוגית.
+    answer: >-
+      (א) אין נקודה בעייתית: אינטגרל רימן; (ב) הנקודה הבעייתית $1$, מתבדר; (ג) לא נכון: האינטגרל מתבדר.
+    solution:
+      - kind: idea
+        text: >-
+          נקודה בעייתית היא נקודה שבכל סביבה שלה האינטגרנד אינו חסום (או קצה אינסופי). קודם מוצאים אותן, ואז בודקים כל
+          חלק בנפרד (הגדרה 3.1.4).
+      - kind: step
+        text: >-
+          (א) $\frac{\sin x}x$ רציפה ב-$(0,\pi]$ וחסומה שם: $|\sin x|\le|x|$ (מסקנה 4.2.8 (א) באינפי 1). לפי טענה 3.1.3 (ב),
+          זה אינטגרל רימן (לכל ערך ב-$0$), ואין נקודה בעייתית.
+      - kind: step
+        text: >-
+          (ב) $\frac{1}{x-1}$ אינה חסומה בשום סביבה של $1$, נקודה פנימית. מפצלים ל-$\int_0^1$ ו-$\int_1^2$. ל-$r\in(0,1)$:
+          $\int_{1+r}^2\frac{dx}{x-1}=\ln1-\ln r=\ln\frac1r\to\infty$ כש-$r\to0^+$ (למה 6.10.2א (ג) באינפי 1). חלק אחד
+          מתבדר, ולכן לפי הגדרה 3.1.4 כל האינטגרל מתבדר.
+      - kind: step
+        text: >-
+          (ג) הנקודה הבעייתית היא $0$, פנימית. החלק $\int_0^1\frac{dx}x$ מתבדר (משפט 3.1.7 (ב), $p=1$), ולכן
+          $\int_{-1}^{1}\frac{dx}{x}$ מתבדר, ואין לו ערך, בפרט לא $0$. הטענה על פונקציות אי-זוגיות (טענה 2.1.7) היא
+          לפונקציה אינטגרבילית ב-$[-1,1]$, ו-$\frac1x$ אינה חסומה שם.
+      - kind: check
+        text: >-
+          ב-(ג), $\int_{-1}^{-r}\frac{dx}{x}+\int_r^1\frac{dx}{x}=0$ לכל $r\in(0,1)$: זה גבול "סימטרי", כמו הערך הראשי,
+          וההגדרה אינה מסתפקת בו. עם $r$ משמאל ו-$2r$ מימין: $\int_{-1}^{-r}\frac{dx}x=\ln r$ ו-$\int_{2r}^1\frac{dx}x=-\ln(2r)$,
+          והסכום $\ln r-\ln(2r)=-\ln2$ לכל $r$. הגבול תלוי באופן ההתקרבות ל-$0$, ולכן אין לו מובן.
+      - kind: result
+        text: '(א) אינטגרל רימן, מתכנס; (ב) מתבדר; (ג) הטענה לא נכונה: האינטגרל מתבדר.'
+
+  - id: W-3.1-04
+    level: mid
+    objectives: [OBJ-3.1-1]
+    prompt: >-
+      חשבו את $\int_0^\infty e^{-x}\sin x\,dx$.
+    answer: '$\frac12$.'
+    solution:
+      - kind: idea
+        text: >-
+          הנקודה הבעייתית: $\infty$. על $[0,R]$ אינטגרציה בחלקים פעמיים מחזירה את האינטגרל המקורי, ופותרים משוואה. בגבול,
+          $e^{-R}$ כפול פונקציה חסומה שואף ל-$0$.
+      - kind: computation
+        text: >-
+          נסמן $I(R)=\int_0^Re^{-x}\sin x\,dx$. בחלקים (משפט 2.2.1 (ב)) עם $u=\sin x$, $v=-e^{-x}$:
+          $I(R)=\big[-e^{-x}\sin x\big]_0^R+\int_0^Re^{-x}\cos x\,dx$. שוב בחלקים עם $u=\cos x$, $v=-e^{-x}$:
+          $\int_0^Re^{-x}\cos x\,dx=\big[-e^{-x}\cos x\big]_0^R-\int_0^Re^{-x}\sin x\,dx=1-e^{-R}\cos R-I(R)$.
+      - kind: computation
+        text: >-
+          לכן $I(R)=-e^{-R}\sin R+1-e^{-R}\cos R-I(R)$, כלומר $I(R)=\frac{1-e^{-R}(\sin R+\cos R)}{2}$.
+      - kind: step
+        text: >-
+          $|\sin R+\cos R|\le2$ ו-$e^{-R}\to0$, ולפי "אפסה כפול חסומה" (טענה 4.6.5 (ג) באינפי 1) $e^{-R}(\sin R+\cos R)\to0$.
+          לכן $I(R)\to\frac12$.
+      - kind: check
+        text: >-
+          בגזירה: $G(x)=-\frac{e^{-x}(\sin x+\cos x)}{2}$ מקיימת $G'(x)=\frac{e^{-x}(\sin x+\cos x)}2-\frac{e^{-x}(\cos x-\sin x)}{2}=e^{-x}\sin x$,
+          ו-$I(R)=G(R)-G(0)$. sympy נותן $\frac12$.
+      - kind: result
+        text: '$\int_0^\infty e^{-x}\sin x\,dx=\frac12$.'
+
+  - id: W-3.1-05
+    level: mid
+    objectives: [OBJ-3.1-1, OBJ-3.1-2]
+    prompt: >-
+      הוכיחו ש-$\int_0^1\frac{\ln x}{\sqrt[3]x}\,dx$ מתכנס, וחשבו את ערכו.
+    answer: '$-\frac94$.'
+    solution:
+      - kind: idea
+        text: >-
+          הנקודה הבעייתית היחידה היא $0$, שם האינטגרנד שואף למינוס אינסוף. בחלקים על $[\varepsilon,1]$ גוזרים את $\ln x$
+          ומקבלים חזקה $x^{-1/3}$, שהאינטגרל שלה מתכנס ליד $0$ (משפט 3.1.7 (ב), $p=\frac13$); נשאר גבול מהצורה
+          $\varepsilon^{2/3}\ln\varepsilon$.
+      - kind: computation
+        text: >-
+          ל-$\varepsilon\in(0,1)$, בחלקים עם $u=\ln x$, $v=\frac32x^{2/3}$ ($v'=x^{-1/3}$):
+          $\int_\varepsilon^1x^{-1/3}\ln x\,dx=\Big[\tfrac32x^{2/3}\ln x\Big]_\varepsilon^1-\tfrac32\int_\varepsilon^1x^{-1/3}dx=-\tfrac32\varepsilon^{2/3}\ln\varepsilon-\tfrac94\left(1-\varepsilon^{2/3}\right)$.
+      - kind: step
+        text: >-
+          הגבול $\varepsilon^{2/3}\ln\varepsilon\to0$: נסמן $z=\varepsilon^{-2/3}$, אז $z\to\infty$ כש-$\varepsilon\to0^+$, ו-$\varepsilon^{2/3}\ln\varepsilon=-\tfrac32\cdot\frac{\ln z}{z}$.
+          לפי למה 6.10.2א (ג) באינפי 1 $\frac{\ln z}{z}\to0$, ולפי היינה (טענות 4.6.2 (א) ו-4.6.5 (א) באינפי 1) הגבול
+          של ההרכבה $0$. וגם $\varepsilon^{2/3}\to0$ (טענה 5.6.6 (ד)).
+      - kind: computation
+        text: 'לכן $\int_\varepsilon^1\frac{\ln x}{\sqrt[3]x}\,dx\to0-\frac94(1-0)=-\frac94$, והאינטגרל מתכנס.'
+      - kind: check
+        text: >-
+          סימן: $\ln x<0$ ב-$(0,1)$, והתוצאה שלילית. בגזירה: $\left(\tfrac32x^{2/3}\ln x-\tfrac94x^{2/3}\right)'=x^{-1/3}\ln x+\tfrac32x^{-1/3}-\tfrac32x^{-1/3}$.
+          חישוב נומרי של האינטגרל נותן $-2.25$.
+      - kind: result
+        text: '$\int_0^1\frac{\ln x}{\sqrt[3]x}\,dx=-\frac94$.'
+
+  - id: W-3.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.1-1]
+    prompt: >-
+      תהי $f$ רציפה ואי-זוגית בכל הישר.
+
+      (א) הוכיחו: אם $\int_{-\infty}^{\infty}f$ מתכנס, אז ערכו $0$.
+
+      (ב) הוכיחו ש-$\int_{-\infty}^{\infty}\frac{x}{1+x^4}\,dx$ מתכנס, וחשבו את ערכו.
+
+      (ג) הוכיחו או הפריכו: לכל $f$ רציפה ואי-זוגית, $\int_{-\infty}^{\infty}f$ מתכנס.
+    answer: '(א) הוכחה; (ב) מתכנס, הערך $0$; (ג) לא נכון, למשל $\frac{x^3}{1+x^4}$.'
+    solution:
+      - kind: idea
+        text: >-
+          לפי הגדרה 3.1.4 $\int_{-\infty}^\infty f=\int_{-\infty}^0f+\int_0^\infty f$, ושני החלקים מתכנסים כל אחד בנפרד.
+          השיקוף $x\mapsto-x$ מעביר את $[-R,0]$ ל-$[0,R]$ ומחליף סימן, ולכן החצי השלילי הוא מינוס החצי החיובי, וכל אחד
+          מתכנס בדיוק כשהשני מתכנס.
+      - kind: step
+        text: >-
+          לכל $R>0$, לפי טענה 1.4.4ב (ב) (שיקוף) ומשפט 1.4.1: $\int_{-R}^0f(x)\,dx=\int_0^Rf(-t)\,dt=-\int_0^Rf$.
+      - kind: step
+        text: >-
+          (א) נניח שהאינטגרל מתכנס. אז $\int_0^\infty f$ מתכנס, ו-$\int_{-\infty}^0f=\lim_{R\to\infty}\int_{-R}^0f$ (הגדרה
+          3.1.1 עם $R\to-\infty$, ושיקוף הגבול, טענה 4.6.5 (ב) באינפי 1) $=-\int_0^\infty f$. הסכום $0$.
+      - kind: computation
+        text: >-
+          (ב) $\frac{x}{1+x^4}$ רציפה ואי-זוגית. ל-$R>0$, בהצבה $u=x^2$ (משפט 2.1.5): $\int_0^R\frac{x\,dx}{1+x^4}=\frac12\int_0^{R^2}\frac{du}{1+u^2}=\frac12\arctan(R^2)\to\frac\pi4$.
+          לכן $\int_0^\infty$ מתכנס, ולפי השלב הקודם גם $\int_{-\infty}^0=-\frac\pi4$. לפי הגדרה 3.1.4 $\int_{-\infty}^\infty$ מתכנס ושווה $0$.
+      - kind: step
+        text: >-
+          (ג) הפרכה: $f(x)=\frac{x^3}{1+x^4}$ רציפה ואי-זוגית, ו-$\int_0^R\frac{x^3dx}{1+x^4}=\frac14\ln(1+R^4)\to\infty$ (הצבה
+          $u=1+x^4$). חלק אחד מתבדר, ולכן $\int_{-\infty}^\infty f$ מתבדר, אף ש-$\int_{-R}^{R}f=0$ לכל $R$.
+      - kind: check
+        text: >-
+          ב-(ג) הערך הראשי הוא $0$ והאינטגרל מתבדר: זו בדיוק ההערה על הערך הראשי בשיעור. וב-(ב) $\frac{x}{1+x^4}\le\frac1{x^3}$
+          ל-$x\ge1$, דעיכה מהירה מספיק, ואילו $\frac{x^3}{1+x^4}$ מתנהגת כמו $\frac1x$.
+      - kind: result
+        text: '(א) הערך $0$; (ב) מתכנס, $0$; (ג) לא נכון.'
+
+  - id: W-3.1-07
+    level: mid
+    objectives: [OBJ-3.1-3]
+    prompt: >-
+      הוכיחו בעזרת קריטריון קושי (משפט 3.1.9) ש-$\int_1^\infty\frac{\sin^2x}{x}\,dx$ מתבדר, אף ש-$\frac{\sin^2x}x\to0$.
+    answer: >-
+      לכל $n\in\mathbb{N}$: $\int_{n\pi}^{2n\pi}\frac{\sin^2x}x\,dx\ge\frac14$, ולכן תנאי קושי נכשל עם $\varepsilon=\frac14$.
+    solution:
+      - kind: idea
+        text: >-
+          על כל קטע באורך $\pi$ השטח מתחת ל-$\sin^2$ הוא $\frac\pi2$, והמכנה $x$ לכל היותר הקצה הימני. על $n$ קטעים כאלה
+          בין $n\pi$ ל-$2n\pi$ כל אחד תורם לפחות $\frac{1}{4n}$, והסכום לפחות $\frac14$: חלון ארוך מספיק, רחוק כרצוננו, עם
+          שטח שאינו קטן.
+      - kind: computation
+        text: >-
+          $\sin^2x=\frac{1-\cos2x}{2}$, עם פונקציה קדומה $\frac x2-\frac{\sin2x}{4}$; לכן לכל $j\in\mathbb{N}$:
+          $\int_{j\pi}^{(j+1)\pi}\sin^2x\,dx=\frac\pi2$.
+      - kind: step
+        text: >-
+          על $[j\pi,(j+1)\pi]$: $\frac{\sin^2x}{x}\ge\frac{\sin^2x}{(j+1)\pi}$, ולפי משפט 1.4.2:
+          $\int_{j\pi}^{(j+1)\pi}\frac{\sin^2x}x\,dx\ge\frac{1}{(j+1)\pi}\cdot\frac\pi2=\frac{1}{2(j+1)}$.
+      - kind: step
+        text: >-
+          לכל $n\in\mathbb{N}$, לפי משפט 1.4.3: $\int_{n\pi}^{2n\pi}\frac{\sin^2x}x\,dx=\sum_{j=n}^{2n-1}\int_{j\pi}^{(j+1)\pi}\ge\sum_{j=n}^{2n-1}\frac{1}{2(j+1)}\ge n\cdot\frac{1}{4n}=\frac14$,
+          כי $j+1\le2n$ בכל אחד מ-$n$ המחוברים.
+      - kind: theorem
+        text: >-
+          ניקח $\varepsilon=\frac14$. לכל $M$ יש $n$ עם $n\pi>M$; עם $R_1=n\pi$, $R_2=2n\pi$ מתקיים $R_2>R_1>M$ ו-$\left|\int_{R_1}^{R_2}\frac{\sin^2x}x\,dx\right|\ge\frac14$.
+          לכן התנאי של משפט 3.1.9 אינו מתקיים, והאינטגרל מתבדר.
+      - kind: check
+        text: >-
+          חישוב נומרי: $\int_\pi^{2\pi}\frac{\sin^2x}x\,dx\approx0.338$ ו-$\int_{50\pi}^{100\pi}\approx0.347$, מעל $\frac14$. השאיפה
+          לאפס אינה מספיקה, כמו ב-$\frac1x$: $\frac{\sin^2x}{x}$ היא "בממוצע" $\frac{1}{2x}$.
+      - kind: result
+        text: '$\int_1^\infty\frac{\sin^2x}{x}\,dx$ מתבדר.'
+
+  - id: W-3.1-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.1-3]
+    prompt: >-
+      (א) הוכיחו שיש פונקציה רציפה $f$ ב-$[1,\infty)$ עם $f(x)>0$ לכל $x$, כך ש-$\int_1^\infty f$ מתכנס ו-$f$ אינה חסומה
+      באף קרן $[M,\infty)$.
+
+      (ב) הוכיחו שפונקציה כזו אינה מונוטונית באף קרן $[M,\infty)$.
+    answer: >-
+      (א) למשל $f=g+e^{-x}$, כש-$g$ פונקציית הקוצים הגבוהים של טענה 3.1.11 (א); (ב) יורדת הייתה חסומה, ועולה הייתה
+      נותנת אינטגרל מתבדר.
+    solution:
+      - kind: idea
+        text: >-
+          הקוצים הגבוהים $g$ נותנים כמעט הכול: רציפה, אי-שלילית, אינטגרל מתכנס, $g(n)=n$. הם רק מתאפסים בין הקוצים; מוסיפים
+          פונקציה חיובית עם אינטגרל מתכנס. ב-(ב) מונוטוניות מכריחה התנהגות פשוטה מדי.
+      - kind: step
+        text: >-
+          (א) תהי $g$ הפונקציה של טענה 3.1.11 (א) עם $h_n=n$ ו-$w_n=\frac1{n^3}$: רציפה, $g\ge0$, $g(n)=n$ לכל $n\ge2$, ו-$\int_1^\infty g$
+          מתכנס. נגדיר $f(x)=g(x)+e^{-x}$.
+      - kind: step
+        text: >-
+          $f$ רציפה (סכום של רציפות), ו-$f(x)\ge e^{-x}>0$. $\int_1^\infty e^{-x}dx=e^{-1}$ (טענה 3.1.6 (א) עם $G=-e^{-x}$), ולפי
+          טענה 3.1.5 (א) $\int_1^\infty f$ מתכנס.
+      - kind: step
+        text: >-
+          לכל $M$ ולכל $K$ יש מספר טבעי $n\ge\max(M,K,2)$, ו-$f(n)\ge g(n)=n\ge K$: $f$ אינה חסומה ב-$[M,\infty)$.
+      - kind: step
+        text: >-
+          (ב) תהי $f$ כמו ב-(א), ונניח בשלילה שהיא מונוטונית ב-$[M,\infty)$. אם $f$ יורדת שם, אז $f(x)\le f(M)$ לכל $x\ge M$,
+          ו-$f$ חסומה ב-$[M,\infty)$ (מלעיל, ומלרע ב-$0$), בסתירה.
+      - kind: step
+        text: >-
+          אם $f$ עולה ב-$[M,\infty)$, אז $f(x)\ge f(M)=:c>0$ לכל $x\ge M$, ולפי משפט 1.4.2 $\int_M^Rf\ge c(R-M)\to\infty$.
+          $f>0$, ולפי טענה 3.1.10 $\int_M^\infty f=\infty$; לפי טענה 3.1.5 (ד) גם $\int_1^\infty f$ מתבדר, בסתירה.
+      - kind: check
+        text: >-
+          ב-(ב) אפשר גם בדרך של דוגמה 6 בשיעור: למונוטונית יש גבול באינסוף (מסקנה 4.6.10 באינפי 1), ולפי טענה 3.1.11 (ב)
+          הוא $0$; אז $f$ חסומה בקרן, בסתירה ל-(א). השאלה מראה שהמונוטוניות היא בדיוק מה שמונע קוצים.
+      - kind: result
+        text: '(א) $f=g+e^{-x}$; (ב) פונקציה כזו אינה מונוטונית באף קרן.'
+
+  - id: W-3.1-09
+    level: exam
+    objectives: [OBJ-3.1-1]
+    prompt: >-
+      הוכיחו ש-$\int_0^\infty\frac{e^{-2x}-e^{-5x}}{x}\,dx=\ln\frac52$.
+    answer: '$\ln\frac52\approx0.9163$.'
+    solution:
+      - kind: given
+        text: >-
+          $h(x)=\frac{e^{-2x}-e^{-5x}}{x}$, רציפה ב-$(0,\infty)$ וחיובית שם ($e^{-2x}>e^{-5x}$).
+      - kind: idea
+        text: >-
+          לכל אחד משני המחוברים לבדו אין אינטגרל ליד $0$ (הם מתנהגים כמו $\frac1x$), ולכן לא מפצלים את האינטגרל לשניים.
+          במקום זה, על $[\varepsilon,R]$ מציבים $t=2x$ במחובר הראשון ו-$t=5x$ בשני: שניהם הופכים ל-$\int\frac{e^{-t}}t\,dt$
+          על קטעים שכמעט מתלכדים, וההפרש הוא שני קטעים קצרים: $[2\varepsilon,5\varepsilon]$ ו-$[2R,5R]$.
+      - kind: step
+        text: >-
+          הנקודה $0$ אינה בעייתית: $\frac{e^{-2x}-1}{x}\to-2$ ו-$\frac{e^{-5x}-1}{x}\to-5$ כש-$x\to0^+$ (גבול יסודי 5.6.7 (ד)
+          באינפי 1 והרכבה), ולכן $h(x)\to3$. $h$ חסומה ליד $0$, ולפי טענה 3.1.3, עם $h(0)=3$, $h$ רציפה ב-$[0,R]$ ו-$\int_0^Rh=\lim_{\varepsilon\to0^+}\int_\varepsilon^Rh$.
+          הנקודה הבעייתית היחידה היא $\infty$.
+      - kind: computation
+        text: >-
+          ל-$0<\varepsilon<R$: לפי משפט 2.1.5 עם $\varphi(x)=2x$, $\int_\varepsilon^R\frac{e^{-2x}}x\,dx=\int_{2\varepsilon}^{2R}\frac{e^{-t}}t\,dt$,
+          ועם $\varphi(x)=5x$, $\int_\varepsilon^R\frac{e^{-5x}}x\,dx=\int_{5\varepsilon}^{5R}\frac{e^{-t}}t\,dt$. לפי מסקנה 1.4.4א (כש-$5\varepsilon<2R$):
+          $\int_\varepsilon^Rh=A(\varepsilon)-B(R)$, עם $A(\varepsilon)=\int_{2\varepsilon}^{5\varepsilon}\frac{e^{-t}}t\,dt$ ו-$B(R)=\int_{2R}^{5R}\frac{e^{-t}}t\,dt$.
+      - kind: step
+        text: >-
+          על $[2\varepsilon,5\varepsilon]$: $\frac{e^{-5\varepsilon}}t\le\frac{e^{-t}}t\le\frac{e^{-2\varepsilon}}t$, ו-$\int_{2\varepsilon}^{5\varepsilon}\frac{dt}t=\ln\frac52$.
+          לפי משפט 1.4.2, $e^{-5\varepsilon}\ln\frac52\le A(\varepsilon)\le e^{-2\varepsilon}\ln\frac52$, ולפי כלל הסנדוויץ' $A(\varepsilon)\to\ln\frac52$ כש-$\varepsilon\to0^+$.
+      - kind: step
+        text: >-
+          על $[2R,5R]$: $0\le\frac{e^{-t}}t\le\frac{e^{-2R}}t$, ולכן $0\le B(R)\le e^{-2R}\ln\frac52\to0$ כש-$R\to\infty$.
+      - kind: step
+        text: >-
+          לכל $R$ קבוע, $\int_0^Rh=\lim_{\varepsilon\to0^+}\big(A(\varepsilon)-B(R)\big)=\ln\frac52-B(R)$, ולכן
+          $\int_0^\infty h=\lim_{R\to\infty}\left(\ln\frac52-B(R)\right)=\ln\frac52$.
+      - kind: check
+        text: >-
+          חישוב נומרי של האינטגרל נותן $0.916291$, ו-$\ln\frac52=0.916291$. סימן: $h>0$ והתוצאה חיובית. ולמה לא מפצלים:
+          "$\int_0^\infty\frac{e^{-2x}}x-\int_0^\infty\frac{e^{-5x}}x$" הוא הפרש של שני אינטגרלים מתבדרים, וטענה 3.1.5 (א) אינה חלה.
+      - kind: result
+        text: '$\int_0^\infty\frac{e^{-2x}-e^{-5x}}{x}\,dx=\ln\frac52$.'
+
+  - id: W-3.1-10
+    level: exam
+    objectives: [OBJ-3.1-2]
+    prompt: >-
+      יהי $p\in\mathbb{R}$. הוכיחו ש-$\int_1^\infty\frac{\ln x}{x^p}\,dx$ מתכנס אם ורק אם $p>1$, ושערכו אז $\frac{1}{(p-1)^2}$.
+    answer: 'מתכנס בדיוק כש-$p>1$, וערכו $\frac{1}{(p-1)^2}$.'
+    solution:
+      - kind: idea
+        text: >-
+          כש-$p>1$ מחשבים בחלקים על $[1,R]$: גוזרים את $\ln x$, ונשאר האינטגרל של משפט 3.1.7, ועוד איבר $\frac{\ln R}{R^{p-1}}$
+          ששואף ל-$0$ כי הלוגריתם חלש מכל חזקה. כש-$p\le1$ האינטגרנד גדול מ-$\frac1x$ מנקודה מסוימת, והשטח שמתחת ל-$\frac1x$ אינסופי.
+      - kind: computation
+        text: >-
+          $p>1$: ל-$R>1$, בחלקים עם $u=\ln x$, $v=\frac{x^{1-p}}{1-p}$:
+          $\int_1^R\frac{\ln x}{x^p}dx=\frac{R^{1-p}\ln R}{1-p}-\frac{1}{1-p}\int_1^Rx^{-p}dx=\frac{R^{1-p}\ln R}{1-p}-\frac{R^{1-p}-1}{(1-p)^2}$.
+      - kind: step
+        text: >-
+          נסמן $q=p-1>0$. $R^{1-p}=R^{-q}\to0$ (משפט 3.1.7, שלב 3). ו-$R^{1-p}\ln R=\frac{\ln R}{R^q}=\frac1q\cdot\frac{\ln y}{y}$ עם
+          $y=R^q\to\infty$ (טענה 5.6.6 (ד) באינפי 1); לפי למה 6.10.2א (ג) באינפי 1 והיינה (טענה 4.6.5 (א)) זה שואף ל-$0$.
+      - kind: computation
+        text: 'לכן $\int_1^R\frac{\ln x}{x^p}dx\to0-\frac{0-1}{(1-p)^2}=\frac{1}{(p-1)^2}$.'
+      - kind: step
+        text: >-
+          $p\le1$: לכל $x\ge e$, $\ln x\ge1$ ו-$x^{-p}\ge x^{-1}$ (כי $-p\ge-1$ ו-$x\ge1$), ולכן $\frac{\ln x}{x^p}\ge\frac1x$. לפי משפט 1.4.2,
+          $\int_e^R\frac{\ln x}{x^p}dx\ge\int_e^R\frac{dx}x=\ln R-1\to\infty$. האינטגרנד אי-שלילי ב-$[1,\infty)$, ולפי טענה 3.1.10
+          $\int_e^\infty=\infty$; לפי טענה 3.1.5 (ד) גם $\int_1^\infty$ מתבדר.
+      - kind: check
+        text: >-
+          sympy: $p=2$ נותן $1$, $p=3$ נותן $\frac14$, $p=\frac32$ נותן $4$, כמו $\frac{1}{(p-1)^2}$. וכש-$p=1$ במפורש:
+          $\int_1^R\frac{\ln x}x\,dx=\frac{(\ln R)^2}{2}\to\infty$.
+      - kind: result
+        text: 'מתכנס אם ורק אם $p>1$, ואז $\int_1^\infty\frac{\ln x}{x^p}\,dx=\frac{1}{(p-1)^2}$.'
+
+challenge:
+  - id: W-3.1-c1
+    stars: 2
+    objectives: [OBJ-3.1-1]
+    prompt: >-
+      חשבו את $\int_0^\infty\frac{\arctan(\pi x)-\arctan x}{x}\,dx$.
+    answer: '$\frac\pi2\ln\pi$.'
+    solution:
+      - kind: given
+        text: >-
+          $h(x)=\frac{\arctan(\pi x)-\arctan x}{x}$, רציפה וחיובית ב-$(0,\infty)$ ($\arctan$ עולה ממש).
+      - kind: idea
+        text: >-
+          כמו ב-W-3.1-09: לא מפצלים את המונה. על $[\varepsilon,R]$ מציבים $t=\pi x$ במחובר הראשון; נשאר ההפרש בין
+          $\int\frac{\arctan t}t$ על $[\pi\varepsilon,\pi R]$ ועל $[\varepsilon,R]$, כלומר קטע קצר ליד $0$ וקטע $[R,\pi R]$ שבו
+          $\arctan t$ כמעט $\frac\pi2$.
+      - kind: step
+        text: >-
+          $0$ אינה נקודה בעייתית: $\frac{\arctan y}{y}\to\arctan'(0)=1$ כש-$y\to0$ (הגדרת הנגזרת), ולכן $\frac{\arctan(\pi x)}{x}\to\pi$
+          ו-$h(x)\to\pi-1$. לפי טענה 3.1.3, $\int_0^Rh=\lim_{\varepsilon\to0^+}\int_\varepsilon^Rh$, והנקודה הבעייתית היחידה היא $\infty$.
+      - kind: computation
+        text: >-
+          ל-$0<\varepsilon<1<R$: לפי משפט 2.1.5 עם $\varphi(x)=\pi x$, $\int_\varepsilon^R\frac{\arctan(\pi x)}x\,dx=\int_{\pi\varepsilon}^{\pi R}\frac{\arctan t}{t}\,dt$.
+          לפי מסקנה 1.4.4א: $\int_\varepsilon^Rh=\int_R^{\pi R}\frac{\arctan t}t\,dt-\int_\varepsilon^{\pi\varepsilon}\frac{\arctan t}t\,dt=:A(R)-B(\varepsilon)$.
+      - kind: step
+        text: >-
+          לכל $t>0$, $0<\arctan t\le t$ (לפי לגרנז', כי $\arctan'=\frac{1}{1+t^2}\le1$ ו-$\arctan0=0$). לכן $0\le B(\varepsilon)\le(\pi-1)\varepsilon\to0$.
+      - kind: step
+        text: >-
+          על $[R,\pi R]$: $\arctan R\le\arctan t<\frac\pi2$, ו-$\int_R^{\pi R}\frac{dt}t=\ln\pi$. לכן $\arctan R\cdot\ln\pi\le A(R)\le\frac\pi2\ln\pi$,
+          ו-$\arctan R\to\frac\pi2$ (מסקנה 5.5.7 באינפי 1); לפי כלל הסנדוויץ' $A(R)\to\frac\pi2\ln\pi$.
+      - kind: step
+        text: >-
+          $\int_0^Rh=\lim_{\varepsilon\to0^+}\big(A(R)-B(\varepsilon)\big)=A(R)$, ולכן $\int_0^\infty h=\lim_{R\to\infty}A(R)=\frac\pi2\ln\pi$.
+      - kind: check
+        text: >-
+          חישוב נומרי של האינטגרל נותן $1.798137$, ו-$\frac\pi2\ln\pi\approx1.798137$. אותה שיטה נותנת לכל $0<a<b$:
+          $\int_0^\infty\frac{\arctan(bx)-\arctan(ax)}x\,dx=\frac\pi2\ln\frac ba$.
+      - kind: result
+        text: '$\int_0^\infty\frac{\arctan(\pi x)-\arctan x}{x}\,dx=\frac\pi2\ln\pi$.'
+    source:
+      name: The 43rd William Lowell Putnam Mathematical Competition (John Scholes archive)
+      year: 1982
+      problem: A3
+      url: https://prase.cz/kalva/putnam/putn82.html
+      verified: 2026-11-30
+      adapted: false
+
+  - id: W-3.1-c2
+    stars: 1
+    objectives: [OBJ-3.1-1, OBJ-3.1-2]
+    prompt: >-
+      (א) הוכיחו ש-$\int_0^{\pi/2}\ln(\sin x)\,dx$ מתכנס.
+
+      (ב) הוכיחו ש-$\int_0^{\pi/2}\ln(\sin x)\,dx=-\frac\pi2\ln2$.
+    answer: '(א) מתכנס; (ב) $-\frac\pi2\ln2$.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) ליד $0$, $\sin x$ דומה ל-$x$, ולכן $\ln\sin x$ דומה ל-$\ln x$, שהאינטגרל שלו ליד $0$ מתכנס. (ב) לאינטגרנד אין
+          פונקציה קדומה שאפשר לכתוב, אבל שלוש סימטריות סוגרות משוואה: $\sin$ ו-$\cos$ נותנים אותו אינטגרל,
+          $\sin x\cos x=\frac12\sin2x$, וההצבה $u=2x$ מחזירה את האינטגרל המקורי.
+      - kind: step
+        text: >-
+          (א) $f(x)=-\ln\sin x$ רציפה ב-$\left(0,\frac\pi2\right]$, ו-$f\ge0$ כי $\sin x\le1$. $f(x)\to\infty$ כש-$x\to0^+$: $0$
+          היא הנקודה הבעייתית היחידה. ל-$x\in\left(0,\frac\pi3\right]$, לפי מסקנה 4.2.8 (ב) באינפי 1, $\sin x>x\cos x\ge\frac x2$,
+          ולכן $0\le f(x)\le\ln2-\ln x$.
+      - kind: step
+        text: >-
+          (א) ל-$\varepsilon\in\left(0,\frac\pi3\right)$: $\int_\varepsilon^{\pi/3}(\ln2-\ln x)\,dx=\Big[x\ln2-x\ln x+x\Big]_\varepsilon^{\pi/3}\le C$,
+          עם $C=\frac\pi3\left(\ln2-\ln\frac\pi3+1\right)$, קבוע שאינו תלוי ב-$\varepsilon$: הערך בקצה התחתון הוא
+          $\varepsilon\ln2-\varepsilon\ln\varepsilon+\varepsilon>0$, כי $\ln\varepsilon<0$ ל-$\varepsilon<1$, ומחסירים אותו. לפי משפט 1.4.2, $\int_\varepsilon^{\pi/2}f\le C+\int_{\pi/3}^{\pi/2}f$, חסום. לפי טענה 3.1.10
+          $\int_0^{\pi/2}f$ מתכנס, ולפי טענה 3.1.5 (א) גם $I=\int_0^{\pi/2}\ln\sin x\,dx$.
+      - kind: step
+        text: >-
+          (ב) **$J=I$**, כש-$J=\int_0^{\pi/2}\ln\cos x\,dx$ (נקודה בעייתית $\frac\pi2$). ל-$\varepsilon\in\left(0,\frac\pi2\right)$, לפי משפט
+          2.1.5 עם $\varphi(t)=\frac\pi2-t$ ו-$\cos\left(\frac\pi2-t\right)=\sin t$: $\int_0^{\pi/2-\varepsilon}\ln\cos x\,dx=\int_\varepsilon^{\pi/2}\ln\sin t\,dt$.
+          כש-$\varepsilon\to0^+$ האגף הימני שואף ל-$I$, ולכן $J$ מתכנס ו-$J=I$.
+      - kind: step
+        text: >-
+          (ב) $\ln\sin2x=\ln2+\ln\sin x+\ln\cos x$ ב-$\left(0,\frac\pi2\right)$. נפצל ב-$\frac\pi4$; על כל חצי שלושת המחוברים מתכנסים (סעיף
+          (א), $J=I$ וטענה 3.1.5 (ד)), ולפי טענה 3.1.5 (א) $K=\int_0^{\pi/2}\ln\sin2x\,dx$ מתכנס ו-$K=\frac\pi2\ln2+2I$.
+      - kind: step
+        text: >-
+          (ב) **$K=I$**. ל-$\varepsilon\in\left(0,\frac\pi4\right)$, בהצבה $u=2x$ (משפט 2.1.5): $\int_\varepsilon^{\pi/2-\varepsilon}\ln\sin2x\,dx=\frac12\int_{2\varepsilon}^{\pi-2\varepsilon}\ln\sin u\,du$.
+          בחלק $\left[\frac\pi2,\pi-2\varepsilon\right]$ מציבים $u=\pi-v$ ($\sin(\pi-v)=\sin v$) ומקבלים $\int_{2\varepsilon}^{\pi/2}\ln\sin v\,dv$. לכן
+          $\int_\varepsilon^{\pi/2-\varepsilon}\ln\sin2x\,dx=\int_{2\varepsilon}^{\pi/2}\ln\sin v\,dv\to I$. מצד שני, האגף השמאלי הוא
+          $\int_\varepsilon^{\pi/4}+\int_{\pi/4}^{\pi/2-\varepsilon}$, ושני החלקים מתכנסים, ולכן הוא שואף ל-$K$. לכן $K=I$.
+      - kind: computation
+        text: 'מ-$K=\frac\pi2\ln2+2I$ ו-$K=I$: $I=-\frac\pi2\ln2$.'
+      - kind: check
+        text: >-
+          חישוב נומרי: $-1.088793$, ו-$-\frac\pi2\ln2\approx-1.088793$. סימן: $\ln\sin x<0$ ב-$\left(0,\frac\pi2\right)$, והתוצאה
+          שלילית. ושימו לב לשלב האחרון: גבול "סימטרי" כמו $\int_\varepsilon^{\pi/2-\varepsilon}$ מותר לשימוש רק אחרי שהוכחנו
+          שכל חלק מתכנס בנפרד.
+      - kind: result
+        text: '(א) מתכנס; (ב) $\int_0^{\pi/2}\ln(\sin x)\,dx=-\frac\pi2\ln2$.'
+    source:
+      name: E. A. Bender, Supplements to Stewart's Calculus (UCSD), A Definite Integral Whose Indefinite Form Cannot be Done
+      year: 2003
+      problem: Chapter 7 supplement, integral (1)
+      url: https://mathweb.ucsd.edu/~ebender/Supplements/Stewart/7_DefInt.pdf
+      verified: 2026-11-30
+      adapted: true

@@ -52,8 +52,8 @@ questions:
     objectives: [OBJ-3.4-3]
     level: basic
     prompt: >-
-      חשבו את $\Gamma\left(\tfrac12\right)$, בעזרת $\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi$. תשובה מדויקת (אפשר
-      לכתוב sqrt(pi)).
+      חשבו את $\Gamma\left(\tfrac12\right)$, בעזרת $\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi$. תשובה מדויקת (למשל
+      בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 1.77245385091
     tolerance: 0.001
     correctFeedback: >-
@@ -299,7 +299,7 @@ questions:
       - id: zero
         label: 'ב-$(0,1]$: $0<x^{s-1}e^{-x}\le x^{s-1}$, ו-$\int_0^1x^{s-1}\,dx=\frac1s$ מתכנס (כי $1-s<1$); לפי מבחן ההשוואה החלק הראשון מתכנס.'
       - id: limit
-        label: '$x^{s+1}e^{-x}\to0$ כש-$x\to\infty$ (אקספוננט גובר על חזקה, אינפי 1), ולכן יש $M\ge1$ עם $x^{s-1}e^{-x}\le\frac{1}{x^2}$ לכל $x\ge M$.'
+        label: '$x^{s+1}e^{-x}\to0$ כש-$x\to\infty$ (למה 6.10.2א (ב) באינפי 1, עם $k$ טבעי $\ge s+1$ ו-$x^{s+1}\le x^k$ ל-$x\ge1$), ולכן יש $M\ge1$ עם $x^{s-1}e^{-x}\le\frac{1}{x^2}$ לכל $x\ge M$.'
       - id: inf
         label: '$\int_M^\infty\frac{dx}{x^2}$ מתכנס, ולפי מבחן ההשוואה גם $\int_M^\infty x^{s-1}e^{-x}\,dx$; ו-$\int_1^M$ אינטגרל רימן של פונקציה רציפה.'
       - id: done
