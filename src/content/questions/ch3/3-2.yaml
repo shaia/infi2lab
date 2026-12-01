@@ -52,12 +52,12 @@ questions:
       - text: 'טענה 3.2.1 (ב) עם $\varphi(t)=\frac1t$ על $[1,\infty)$: $\varphi''(t)=-\frac1{t^2}<0$ רציפה, $\varphi(1)=1$, ו-$\varphi(t)\to0$ כש-$t\to\infty$'
         correct: true
         feedback: >-
-          בדיוק. $f(\varphi(t))\,\big(-\varphi'(t)\big)=\frac{f(1/t)}{t^2}$, וההפוכה של $\varphi$ קיימת כי $\varphi'$ אינה מחליפה
-          סימן; לכן ההתכנסות עוברת בשני הכיוונים.
+          בדיוק. $f(\varphi(t))\,\big(-\varphi'(t)\big)=\frac{f(1/t)}{t^2}$. הנקודה הבעייתית של $t$ היא $\infty$, הקצה הימני,
+          ו-$\varphi'<0$: זה סעיף (ב), וההתכנסות עוברת בשני הכיוונים.
       - text: 'רק כיוון אחד נכון: אם $\int_0^1f$ מתכנס, גם האינטגרל על הקרן, אבל לא להפך'
         feedback: >-
-          ההפוכה $\psi(x)=\frac1x$ נותנת את הכיוון השני: $F=\Phi\circ\psi$, ושוב לפי היינה. זה בדיוק התפקיד של ההנחה ש-$\varphi'$
-          בעלת סימן קבוע.
+          טענה 3.2.1 נותנת את שני הכיוונים. בהוכחה את הכיוון השני נותנת ההפוכה $\psi(x)=\frac1x$: $F=\Phi\circ\psi$, ושוב לפי
+          היינה; וההערה שאחרי ההוכחה מראה שגם בלי הפוכה הוא נכון, בעזרת ערך הביניים.
         misconception: MC-c3-substitution-improper
       - text: 'האינטגרל על הקרן מתכנס תמיד, כי $\frac1{t^2}$ דועכת מהר באינסוף'
         feedback: >-
@@ -71,7 +71,7 @@ questions:
     level: mid
     prompt: >-
       חשבו את $\int_0^\infty\frac{dx}{\left(1+x^2\right)^{3/2}}$ בעזרת ההצבה $x=\tan\theta$, $\theta\in\left[0,\frac\pi2\right)$.
-      תשובה מדויקת (אפשר שבר או מספר שלם).
+      תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 1
     tolerance: 0.001
     correctFeedback: >-
@@ -90,7 +90,7 @@ questions:
     type: mc
     objectives: [OBJ-3.2-2]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
       $f\ge0$ רציפה ב-$[0,\infty)$, ו-$\int_0^Rf\le3$ לכל $R\ge0$. מה נובע מזה?
     choices:
@@ -206,7 +206,7 @@ questions:
     type: twotier
     objectives: [OBJ-3.2-3]
     qualitative: true
-    level: exam
+    level: mid
     prompt: >-
       $f$ רציפה ב-$[1,\infty)$, $\int_1^\infty f(x)\,dx$ מתכנס, והגבול $L=\lim_{x\to\infty}f(x)$ **קיים**. האם בהכרח $L=0$?
     choices:
@@ -239,7 +239,7 @@ questions:
   - id: Q-3.2-cauchy-proof
     type: rank
     objectives: [OBJ-3.2-2]
-    level: exam
+    level: mid
     prompt: >-
       הוכחת הכיוון הראשון של קריטריון קושי: אם $\int_a^\infty f$ מתכנס, אז לכל $\varepsilon>0$ יש $M$ כך
       ש-$\left|\int_{R_1}^{R_2}f\right|<\varepsilon$ לכל $R_2>R_1>M$. נסמן $F(R)=\int_a^R f$ ו-$L=\int_a^\infty f$; לפי
@@ -264,3 +264,117 @@ questions:
     wrongFeedback: >-
       $M$ תלוי ב-$\varepsilon$, ולכן $\varepsilon$ נבחר קודם. רק אחרי ש-$M$ נמצא אפשר לדבר על $R_2>R_1>M$, לכתוב את
       $\int_{R_1}^{R_2}f$ כהפרש ולחסום אותו. המשפט "$\varepsilon$ היה כלשהו" סוגר את ההוכחה.
+
+  - id: Q-3.2-abs-sin-cauchy
+    type: twotier
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      האם $\int_1^\infty\frac{|\sin x|}{x}\,dx$ מתכנס?
+    choices:
+      - text: לא, הוא מתבדר
+        correct: true
+        feedback: >-
+          נכון. האינטגרנד שואף לאפס, אבל השטח בחלונות $[n\pi,2n\pi]$, שרוחבם גדל, אינו קטן.
+      - text: כן, הוא מתכנס
+        feedback: >-
+          $\frac{|\sin x|}{x}\le\frac1x\to0$, אבל גם $\frac1x\to0$ ו-$\int_1^\infty\frac{dx}{x}$ מתבדר: שאיפה לאפס אינה מספיקה.
+          בדקו את $\int_{n\pi}^{2n\pi}\frac{|\sin x|}{x}\,dx$.
+        misconception: MC-c3-integrand-to-zero-enough
+    reasons:
+      - text: >-
+          לכל $n\in\mathbb{N}$, על $[n\pi,2n\pi]$ מתקיים $\frac1x\ge\frac1{2n\pi}$, ולכן
+          $\int_{n\pi}^{2n\pi}\frac{|\sin x|}{x}\,dx\ge\frac{1}{2n\pi}\int_{n\pi}^{2n\pi}|\sin x|\,dx=\frac{2n}{2n\pi}=\frac1\pi$;
+          לכן תנאי קושי נכשל עם $\varepsilon=\frac1\pi$
+        correct: true
+        feedback: >-
+          בדיוק. $\int_{n\pi}^{2n\pi}|\sin x|\,dx=2n$, כי על כל אחד מ-$n$ הקטעים $[k\pi,(k+1)\pi]$ השטח הוא $2$. לכל $M$ יש
+          $n$ עם $n\pi>M$, ואז $R_1=n\pi$, $R_2=2n\pi$ נותנים $\left|\int_{R_1}^{R_2}f\right|\ge\frac1\pi$: משפט 3.2.2 אומר
+          שהאינטגרל מתבדר. האינטגרנד אי-שלילי, ולכן גם $\int_1^\infty\frac{|\sin x|}{x}\,dx=\infty$ (טענה 3.2.3).
+      - text: '$0\le\frac{|\sin x|}{x}\le\frac1x$, ו-$\frac1x\to0$; לכן האינטגרל מתכנס'
+        feedback: >-
+          החסם $\frac1x$ שואף לאפס, אבל האינטגרל שלו מתבדר, ולכן אינו נותן דבר. שאיפה לאפס של האינטגרנד אינה מספיקה.
+        misconception: MC-c3-integrand-to-zero-enough
+      - text: >-
+          $\int_R^{R+\pi}\frac{|\sin x|}{x}\,dx\le\frac1R\int_R^{R+\pi}|\sin x|\,dx=\frac2R\to0$; לכן תנאי קושי מתקיים
+          והאינטגרל מתכנס
+        feedback: >-
+          החישוב נכון, אבל זה חלון ברוחב קבוע $\pi$. קריטריון קושי דורש כל $R_2>R_1>M$, וחלונות ארוכים, כמו
+          $[n\pi,2n\pi]$, נושאים שטח של לפחות $\frac1\pi$.
+        misconception: MC-c3-cauchy-fixed-window
+
+  - id: Q-3.2-slope-bound
+    type: twotier
+    objectives: [OBJ-3.2-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $f$ רציפה ב-$[0,\infty)$, $|f(x)-f(y)|\le|x-y|$ לכל $x,y\ge0$, ו-$\int_0^\infty f$ מתכנס. האם בהכרח $f(x)\to0$
+      כש-$x\to\infty$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: >-
+          נכון. התנאי על $f$ אומר שהיא רציפה במידה שווה, עם $\delta=\varepsilon$, וזה המצב של דוגמה 5 בשיעור.
+      - text: 'לא: פונקציית הקוצים היא דוגמה נגדית'
+        feedback: >-
+          פונקציית הקוצים אינה מקיימת את התנאי: $f(n)=1$ ו-$f\left(n+\frac1{n^2}\right)=0$, כלומר הפרש $1$ בין נקודות
+          שהמרחק ביניהן $\frac1{n^2}<1$. הקוצים צרים בדיוק כי הם תלולים, והתנאי אוסר שיפוע גדול מ-$1$.
+        misconception: MC-c3-integrand-to-zero-needed
+    reasons:
+      - text: >-
+          אילו $f\not\to0$, היו $\varepsilon>0$ ו-$x_n\to\infty$ עם $|f(x_n)|\ge\varepsilon$. לפי התנאי, על
+          $\left[x_n,x_n+\frac\varepsilon2\right]$ מתקיים $|f(x)-f(x_n)|\le\frac\varepsilon2$, ולכן $f$ אינה מחליפה שם סימן ו-$|f|\ge\frac\varepsilon2$;
+          אז $\left|\int_{x_n}^{x_n+\varepsilon/2}f\right|\ge\frac{\varepsilon^2}4$, וקריטריון קושי נכשל
+        correct: true
+        feedback: >-
+          בדיוק. אם $f(x_n)\ge\varepsilon$, אז $f(x)\ge f(x_n)-\frac\varepsilon2\ge\frac\varepsilon2$ בכל החלון (ובמקרה
+          $f(x_n)\le-\varepsilon$, $f\le-\frac\varepsilon2$). החלון ברוחב $\frac\varepsilon2$ זהה לכל $n$: זה ה-$\delta$ האחד של
+          רציפות במידה שווה.
+      - text: 'התנאי אומר ש-$f$ חסומה, ופונקציה חסומה שהאינטגרל שלה מתכנס שואפת לאפס'
+        feedback: >-
+          שני החלקים לא נכונים. $f(x)=x$ מקיימת את התנאי ואינה חסומה; ופונקציית הקוצים חסומה ב-$1$, האינטגרל שלה מתכנס, והיא
+          אינה שואפת לאפס.
+        misconception: MC-c3-integrand-to-zero-needed
+      - text: 'כל פונקציה רציפה שהאינטגרל שלה על קרן מתכנס שואפת לאפס, והתנאי על $f$ מיותר'
+        feedback: >-
+          פונקציית הקוצים רציפה, האינטגרל שלה מתכנס, ו-$f(n)=1$. התנאי על $f$ הוא בדיוק מה שמונע קוצים צרים.
+        misconception: MC-c3-integrand-to-zero-needed
+
+  - id: Q-3.2-sub-sqrt
+    type: twotier
+    objectives: [OBJ-3.2-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: $\int_1^\infty\sin\left(x^2\right)dx$ מתכנס אם ורק אם $\int_1^\infty\frac{\sin t}{2\sqrt t}\,dt$ מתכנס,
+      ואז הם שווים.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. ההצבה $x=\sqrt t$ מעבירה את הקרן לקרן, ושני האינטגרלים מתכנסים יחד. בשיעור 3.4, במשפט דיריכלה, נראה ששניהם
+          מתכנסים, אף ש-$\sin\left(x^2\right)$ אינה שואפת לאפס.
+      - text: 'לא נכון: $\sin\left(x^2\right)$ אינה שואפת לאפס, ולכן האינטגרל הראשון מתבדר, ואילו בשני האינטגרנד שואף לאפס'
+        feedback: >-
+          התכנסות האינטגרל אינה מחייבת שהאינטגרנד ישאף לאפס (טענה 3.2.4). כאן ההצבה עצמה מראה את זה: שני האינטגרלים
+          מתכנסים יחד או מתבדרים יחד.
+        misconception: MC-c3-integrand-to-zero-needed
+    reasons:
+      - text: >-
+          טענה 3.2.1 (א) עם $\varphi(t)=\sqrt t$ על $[1,\infty)$: $\varphi'(t)=\frac1{2\sqrt t}>0$ ורציפה שם, $\varphi(1)=1$,
+          $\varphi(t)\to\infty$, ו-$\sin\left(\varphi(t)^2\right)\varphi'(t)=\frac{\sin t}{2\sqrt t}$
+        correct: true
+        feedback: >-
+          בדיוק. הקצה הרגיל $1$ עובר ל-$1$ והנקודה הבעייתית $\infty$ ל-$\infty$. ו-$\varphi'$ רציפה על $[1,\infty)$ כי הקרן
+          מתחילה ב-$1$; מ-$0$ היה צריך לפצל, כי $\frac1{2\sqrt t}$ אינה מוגדרת ב-$0$.
+      - text: 'משפט ההצבה הוא על קטע סגור; באינטגרל מוכלל צריך לבדוק כל אחד משני האינטגרלים בנפרד'
+        feedback: >-
+          על כל $[1,\tau]$ משפט 2.1.5 חל, וטענה 3.2.1 מעבירה את השוויון לגבול כש-$\tau\to\infty$, בשני הכיוונים.
+        misconception: MC-c3-substitution-improper
+      - text: 'רק כיוון אחד: אם הראשון מתכנס, גם השני; אבל השני יכול להתכנס כשהראשון מתבדר'
+        feedback: >-
+          טענה 3.2.1 נותנת את שני הכיוונים: $\varphi$ עולה ממש ועל $[1,\infty)$, וההפוכה $x\mapsto x^2$ מעבירה את ההתכנסות
+          חזרה.
+        misconception: MC-c3-substitution-improper

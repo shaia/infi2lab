@@ -7,3 +7,12 @@
     $\left|\int_{R_1}^{R_2}f\right|<\varepsilon$. ליד נקודה $b$ שבה הפונקציה לא חסומה התנאי הוא: לכל $\varepsilon>0$ יש
     $\delta>0$ כך שלכל $b-\delta<r_1<r_2<b$ מתקיים $\left|\int_{r_1}^{r_2}f\right|<\varepsilon$.
   lesson: '3.2'
+
+- id: partial-integral
+  term: אינטגרל חלקי
+  en: partial integral
+  definition: >-
+    לאינטגרל מוכלל $\int_a^\infty f$, הפונקציה $F(R)=\int_a^Rf$ (וליד קצה ימני בעייתי סופי $b$, $F(r)=\int_a^rf$ עם $r<b$; וליד קצה שמאלי בעייתי $a$,
+    $G(r)=\int_r^bf$ עם $r>a$).
+    האינטגרל המוכלל מתכנס בדיוק כשהאינטגרלים החלקיים מתכנסים, כמו שטור מתכנס בדיוק כשהסכומים החלקיים מתכנסים.
+  lesson: '3.2'
