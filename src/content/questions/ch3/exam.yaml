@@ -12,7 +12,7 @@ questions:
       - label: א
         points: 12
         type: open
-        objectives: [OBJ-3.4-2, OBJ-3.2-2]
+        objectives: [OBJ-3.5-2, OBJ-3.3-1]
         prompt: >-
           הוכיחו ש-$I(p)$ מתכנס לכל $p>0$ ומתבדר לכל $p\le0$.
         solution:
@@ -29,7 +29,7 @@ questions:
               מקרה $p>0$. נסמן $F(R)=\int_1^R\sin x\,dx=\cos1-\cos R$; אז $|F(R)|\le2$ לכל $R\ge1$. הפונקציה
               $g(x)=x^{-p}$ גזירה ברציפות ב-$[1,\infty)$, $g'(x)=-px^{-p-1}<0$, ולכן היא יורדת, ו-$g(x)\to0$ כש-$x\to\infty$.
           - kind: theorem
-            text: 'לפי מבחן דיריכלה (משפט 3.4.3, שיעור 3.4) $\int_1^\infty\sin x\cdot x^{-p}\,dx$ מתכנס.'
+            text: 'לפי מבחן דיריכלה (משפט 3.5.3, שיעור 3.5) $\int_1^\infty\sin x\cdot x^{-p}\,dx$ מתכנס.'
           - kind: step
             text: >-
               מקרה $p\le0$. לכל $x\ge1$ מתקיים $x^{-p}\ge1$, כי $-p\ge0$. לכל $k\in\mathbb{N}$ ולכל
@@ -41,7 +41,7 @@ questions:
             text: >-
               ניקח $\varepsilon=1$. לכל $M$ יש $k\in\mathbb{N}$ עם $2k\pi>M$, ועם $R_1=2k\pi$, $R_2=(2k+1)\pi$ מתקיים
               $R_2>R_1>M$ ו-$\left|\int_{R_1}^{R_2}\frac{\sin x}{x^p}\,dx\right|\ge2>\varepsilon$. לכן תנאי קושי (שיעור
-              3.2) לא מתקיים.
+              3.3) לא מתקיים.
           - kind: result
             text: '$I(p)$ מתכנס לכל $p>0$, ומתבדר לכל $p\le0$.'
         rubric:
@@ -57,7 +57,7 @@ questions:
       - label: ב
         points: 6
         type: mc
-        objectives: [OBJ-3.4-1, OBJ-3.4-3]
+        objectives: [OBJ-3.5-1, OBJ-3.5-3]
         prompt: >-
           לאילו ערכים של $p$ האינטגרל $I(p)$ מתכנס **בהחלט**?
         choices:
@@ -65,7 +65,7 @@ questions:
             correct: true
             feedback: >-
               נכון. כש-$p>1$: $\frac{|\sin x|}{x^p}\le\frac1{x^p}$, ומבחן ההשוואה. כש-$0<p\le1$:
-              $\frac{|\sin x|}{x^p}\ge\frac{|\sin x|}{x}$ ל-$x\ge1$, והאינטגרל של אגף ימין מתבדר (שיעור 3.4).
+              $\frac{|\sin x|}{x^p}\ge\frac{|\sin x|}{x}$ ל-$x\ge1$, והאינטגרל של אגף ימין מתבדר (שיעור 3.5).
           - text: '$p>0$'
             feedback: >-
               זה תחום ההתכנסות, מסעיף א. דיריכלה לא נותן התכנסות בהחלט: ב-$p=1$ האינטגרל של $\frac{|\sin x|}{x}$ מתבדר.
@@ -78,7 +78,7 @@ questions:
       - label: ג
         points: 7
         type: twotier
-        objectives: [OBJ-3.4-2]
+        objectives: [OBJ-3.5-2]
         prompt: >-
           נכון או לא נכון: $\int_1^\infty\left(\frac{\sin x}{\sqrt x}+\frac{\sin^2x}{x}\right)dx$ מתכנס. (שימו לב שהאינטגרנד הוא
           $\sin x\cdot g(x)$ עם $g(x)=\frac1{\sqrt x}+\frac{\sin x}{x}$, פונקציה חיובית ששואפת ל-$0$.)
@@ -139,7 +139,7 @@ questions:
       - label: ב
         points: 12
         type: open
-        objectives: [OBJ-3.3-2]
+        objectives: [OBJ-3.4-2]
         prompt: >-
           תהי $f$ רציפה, חיובית ויורדת ב-$[N,\infty)$, ונניח ש-$\int_N^\infty f$ מתכנס. הוכיחו:
           $$\int_{N+1}^{\infty}f\ \le\ \sum_{n=N+1}^{\infty}f(n)\ \le\ \int_N^\infty f,$$
@@ -156,7 +156,7 @@ questions:
           - kind: step
             text: >-
               יהי $n\ge N+1$. $f$ יורדת, ולכן $f(x)\ge f(n)$ לכל $x\in[n-1,n]$ ו-$f(x)\le f(n)$ לכל $x\in[n,n+1]$. ממונוטוניות
-              האינטגרל (משפט 1.4.2, שיעור 1.4; זה אי-השוויון $(\ast)$ בהוכחת משפט 3.3.6): $\int_n^{n+1}f\le f(n)\le\int_{n-1}^{n}f$.
+              האינטגרל (משפט 1.4.2, שיעור 1.4; זה אי-השוויון $(\ast)$ בהוכחת משפט 3.4.6): $\int_n^{n+1}f\le f(n)\le\int_{n-1}^{n}f$.
           - kind: computation
             text: >-
               סוכמים על $n=N+1,\dots,M$ ומשתמשים באדיטיביות: $\int_{N+1}^{M+1}f\le\sum_{n=N+1}^{M}f(n)\le\int_N^M f$.
@@ -188,7 +188,7 @@ questions:
       - label: ג
         points: 8
         type: numeric
-        objectives: [OBJ-3.3-2]
+        objectives: [OBJ-3.4-2]
         standalone: false
         prompt: >-
           מהו ה-$N$ הקטן ביותר שעבורו החסם העליון מסעיף ב **מבטיח** $R_N<0.1$?
@@ -215,7 +215,7 @@ questions:
       - label: א
         points: 5
         type: mc
-        objectives: [OBJ-3.3-3]
+        objectives: [OBJ-3.4-3]
         prompt: >-
           לאילו ערכים של $a$ האינטגרל $I(a)$ מתכנס?
         choices:
@@ -239,7 +239,7 @@ questions:
       - label: ב
         points: 12
         type: open
-        objectives: [OBJ-3.3-1, OBJ-3.3-3]
+        objectives: [OBJ-3.4-1, OBJ-3.4-3]
         prompt: >-
           הוכיחו ש-$I(a)$ מתכנס אם ורק אם $0<a<1$.
         solution:
@@ -253,7 +253,7 @@ questions:
               $I(a)$ מתכנס אם ורק אם שני החלקים מתכנסים.
           - kind: theorem
             text: >-
-              מבחן ההשוואה הגבולי (משפט 3.3.2 (א) ומסקנה 3.3.4, שיעור 3.3): אם $f,g>0$ ו-$\frac{f(x)}{g(x)}\to L$ עם $0<L<\infty$ ליד הנקודה הבעייתית, אז
+              מבחן ההשוואה הגבולי (משפט 3.4.2 (א) ומסקנה 3.4.4, שיעור 3.4): אם $f,g>0$ ו-$\frac{f(x)}{g(x)}\to L$ עם $0<L<\infty$ ליד הנקודה הבעייתית, אז
               האינטגרלים של $f$ ושל $g$ שם מתכנסים יחד או מתבדרים יחד.
           - kind: step
             text: >-

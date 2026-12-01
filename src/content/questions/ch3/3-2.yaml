@@ -1,9 +1,10 @@
-# Lesson 3.2 — substitution, the Cauchy criterion and convergence without f → 0.
+# Lesson 3.2 — substitution in an improper integral.
 # Objectives (src/course.ts):
 #   OBJ-3.2-1  substitute in an improper integral, also by a substitution that turns a finite problem point into a ray
-#   OBJ-3.2-2  state and prove the Cauchy criterion; a non-negative integrand converges iff the partial integrals are bounded
-#   OBJ-3.2-3  explain why convergence does not force f → 0; prove that monotonicity or uniform continuity does
-# Keys recomputed with sympy (screens/tools/cas.py) on 2026-11-30.
+#   OBJ-3.2-2  choose the clause of the substitution result, check its hypotheses, and transfer convergence or divergence
+# Questions split from the old lesson 3.2 on 2026-12-01; keys recomputed with sympy (screens/tools/cas.py) on 2026-11-30.
+# Added 2026-12-01 with the written lesson: sub-point-ray, reciprocal-points (π/2; commonWrong π/4 and −π/2, both
+# recomputed with sympy and N(Integral)), which-sub (f = 1/x² gives 1/2 for the 2 − e^(−t) distractor), shift-divergent.
 chapter: 3
 questions:
   - id: Q-3.2-sub-ray
@@ -33,7 +34,7 @@ questions:
 
   - id: Q-3.2-sub-together
     type: twotier
-    objectives: [OBJ-3.2-1]
+    objectives: [OBJ-3.2-2]
     qualitative: true
     level: mid
     prompt: >-
@@ -57,7 +58,7 @@ questions:
       - text: 'רק כיוון אחד נכון: אם $\int_0^1f$ מתכנס, גם האינטגרל על הקרן, אבל לא להפך'
         feedback: >-
           טענה 3.2.1 נותנת את שני הכיוונים. בהוכחה את הכיוון השני נותנת ההפוכה $\psi(x)=\frac1x$: $F=\Phi\circ\psi$, ושוב לפי
-          היינה; וההערה שאחרי ההוכחה מראה שגם בלי הפוכה הוא נכון, בעזרת ערך הביניים.
+          היינה; וטענה 3.2.3 מראה שגם בלי הפוכה הוא נכון, בעזרת ערך הביניים.
         misconception: MC-c3-substitution-improper
       - text: 'האינטגרל על הקרן מתכנס תמיד, כי $\frac1{t^2}$ דועכת מהר באינסוף'
         feedback: >-
@@ -86,265 +87,9 @@ questions:
           זה $\int_0^{\pi/2}\cos^3\theta\,d\theta=\frac23$: החלפתם את $dx$ ב-$d\theta$ בלי הגורם $\varphi'(\theta)=\frac{1}{\cos^2\theta}$.
         misconception: MC-c2-subst-forget-factor
 
-  - id: Q-3.2-nonneg
-    type: mc
-    objectives: [OBJ-3.2-2]
-    qualitative: true
-    level: basic
-    prompt: >-
-      $f\ge0$ רציפה ב-$[0,\infty)$, ו-$\int_0^Rf\le3$ לכל $R\ge0$. מה נובע מזה?
-    choices:
-      - text: '$\int_0^\infty f$ מתכנס, וערכו לכל היותר $3$'
-        correct: true
-        feedback: >-
-          נכון. לפי טענה 3.2.3, $R\mapsto\int_0^Rf$ עולה, ופונקציה עולה וחסומה מלעיל מתכנסת לסופרמום שלה, שהוא לכל היותר $3$.
-      - text: 'לא נובע דבר: גם $\int_0^R\cos x\,dx$ חסום, והאינטגרל מתבדר'
-        feedback: >-
-          $\cos$ מחליפה סימן, ולכן $\int_0^R\cos x\,dx$ עולה ויורד. כש-$f\ge0$ האינטגרל החלקי עולה, ואז חסימות מספיקה.
-        misconception: MC-c3-nonneg-bounded-not-enough
-      - text: '$\int_0^\infty f$ מתכנס רק אם בנוסף $f(x)\to0$'
-        feedback: >-
-          לא צריך שום הנחה על $f$ עצמה: פונקציית הקוצים לא שואפת לאפס, והאינטגרל שלה מתכנס. מה שקובע הוא החסימות של
-          האינטגרלים החלקיים.
-        misconception: MC-c3-integrand-to-zero-needed
-
-  - id: Q-3.2-extra-hypothesis
-    type: multi
-    objectives: [OBJ-3.2-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      $f$ אינטגרבילית בכל $[1,R]$, ו-$\int_1^\infty f$ מתכנס. אילו מההנחות הבאות, כל אחת לבדה, מבטיחות ש-$f(x)\to0$
-      כש-$x\to\infty$? סמנו את כולן.
-    choices:
-      - text: '$f$ יורדת ב-$[1,\infty)$'
-        correct: true
-        feedback: >-
-          נכון. לפונקציה מונוטונית יש גבול באינסוף (מסקנה 4.6.10 באינפי 1), ולפי טענה 3.2.4 (ב) הוא $0$.
-      - text: '$f$ רציפה במידה שווה ב-$[1,\infty)$'
-        correct: true
-        feedback: >-
-          נכון. אחרת יש $\delta$ אחד שעליו $f$ נשארת רחוקה מאפס סביב נקודות רחוקות כרצוננו, וקריטריון קושי נכשל (דוגמה 5
-          בשיעור).
-      - text: '$\lim_{x\to\infty}f(x)$ קיים'
-        correct: true
-        feedback: >-
-          נכון: זו טענה 3.2.4 (ב). אם הגבול קיים, הוא $0$.
-      - text: '$f$ רציפה ואי-שלילית'
-        feedback: >-
-          פונקציית הקוצים רציפה ואי-שלילית, האינטגרל שלה מתכנס, ו-$f(n)=1$ לכל $n\ge2$.
-        misconception: MC-c3-integrand-to-zero-needed
-      - text: '$f$ רציפה וחסומה'
-        feedback: >-
-          גם כאן פונקציית הקוצים: היא חסומה ב-$1$, ואינה שואפת לאפס.
-        misconception: MC-c3-integrand-to-zero-needed
-
-  - id: Q-3.2-cauchy-statement
-    type: mc
-    objectives: [OBJ-3.2-2]
-    qualitative: true
-    level: basic
-    prompt: >-
-      $f$ אינטגרבילית בכל קטע $[a,R]$. מהו קריטריון קושי להתכנסות של $\int_a^\infty f(x)\,dx$?
-    choices:
-      - text: 'לכל $\varepsilon>0$ יש $M$ כך שלכל $R_2>R_1>M$: $\left|\int_{R_1}^{R_2}f\right|<\varepsilon$'
-        correct: true
-        feedback: >-
-          נכון. זה קריטריון קושי לגבול של הפונקציה $F(R)=\int_a^R f$ כש-$R\to\infty$, כי $F(R_2)-F(R_1)=\int_{R_1}^{R_2}f$.
-      - text: 'לכל $\varepsilon>0$ יש $M$ כך שלכל $x>M$: $|f(x)|<\varepsilon$'
-        feedback: >-
-          זה אומר ש-$f\to0$, וזה לא מספיק ($\frac1x$) וגם לא נחוץ (קוצים צרים).
-        misconception: MC-c3-integrand-to-zero-needed
-      - text: 'לכל $\varepsilon>0$ יש $M$ כך שלכל $R>M$: $\left|\int_{R}^{R+1}f\right|<\varepsilon$'
-        feedback: >-
-          חלון ברוחב קבוע לא מספיק: $\int_R^{R+1}\frac{dx}{x}=\ln\left(1+\frac1R\right)\to0$, ובכל זאת
-          $\int_1^\infty\frac{dx}{x}$ מתבדר. הקריטריון דורש כל $R_2>R_1>M$.
-        misconception: MC-c3-cauchy-fixed-window
-      - text: 'לכל $\varepsilon>0$ יש $N$ כך שלכל $m>n>N$ טבעיים: $\left|\int_{n}^{m}f\right|<\varepsilon$'
-        feedback: >-
-          זה קריטריון קושי לסדרה $\int_a^n f$ בלבד. עם $f(x)=\sin(2\pi x)$ כל האינטגרלים בין מספרים טבעיים הם $0$,
-          והאינטגרל מתבדר.
-        misconception: MC-c3-integer-limits-enough
-
-  - id: Q-3.2-spikes
-    type: twotier
-    objectives: [OBJ-3.2-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      נכון או לא נכון: אם $f$ רציפה ואי-שלילית ב-$[1,\infty)$ ו-$\int_1^\infty f(x)\,dx$ מתכנס, אז $f(x)\to0$
-      כש-$x\to\infty$.
-    choices:
-      - text: לא נכון
-        correct: true
-        feedback: >-
-          נכון. לטורים "האיבר הכללי שואף לאפס" הוא תנאי הכרחי; לאינטגרלים אין מקבילה כזו, גם לא לפונקציה רציפה וחיובית.
-      - text: נכון
-        feedback: >-
-          זה נכון לטורים, לא לאינטגרלים. פונקציה יכולה לחזור לגובה $1$ שוב ושוב, בקוצים צרים יותר ויותר, ולתחום
-          שטח סופי.
-        misconception: MC-c3-integrand-to-zero-needed
-    reasons:
-      - text: >-
-          סביב כל $n\ge2$ קוץ משולש בגובה $1$ ובבסיס $\frac{2}{n^2}$ (ו-$f=0$ מחוץ לקוצים): $f(n)=1$, ו-$\int_1^R f$ עולה וחסום
-          על ידי $\sum_{n=2}^{\infty}\frac1{n^2}<1$
-        correct: true
-        feedback: >-
-          בדיוק. שטח הקוץ ה-$n$ הוא $\frac12\cdot\frac{2}{n^2}\cdot1=\frac{1}{n^2}$, ו-$\sum_{n=2}^{\infty}\frac1{n^2}\le\sum_{n=2}^{\infty}\frac{1}{n(n-1)}=1$
-          (טור טלסקופי, אינפי 1). הקוצים זרים כי $\frac{1}{n^2}\le\frac14$.
-          $f\ge0$, ולכן $R\mapsto\int_1^R f$ מונוטונית, וחסומה, ולכן מתכנסת. ובכל זאת $f(n)=1$ לכל $n\ge2$.
-      - text: 'אם $f$ לא שואפת לאפס, יש $\varepsilon$ שמעליו $f$ נמצאת לאינסוף $x$, ולכן השטח אינסופי'
-        feedback: >-
-          "לאינסוף $x$" יכול להיות קבוצה של קטעים שאורכיהם הולכים וקטנים, כמו בסיסי הקוצים, וסכום האורכים סופי.
-        misconception: MC-c3-integrand-to-zero-needed
-      - text: 'לפי קריטריון קושי $|f(x)|<\varepsilon$ לכל $x$ גדול מספיק'
-        feedback: >-
-          קריטריון קושי מדבר על האינטגרלים $\int_{R_1}^{R_2}f$, לא על ערכי $f$. קוץ צר וגבוה תורם אינטגרל קטן.
-        misconception: MC-c3-integrand-to-zero-needed
-
-  - id: Q-3.2-limit-zero
-    type: twotier
-    objectives: [OBJ-3.2-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      $f$ רציפה ב-$[1,\infty)$, $\int_1^\infty f(x)\,dx$ מתכנס, והגבול $L=\lim_{x\to\infty}f(x)$ **קיים**. האם בהכרח $L=0$?
-    choices:
-      - text: כן
-        correct: true
-        feedback: >-
-          נכון. מה שהקוצים מראים הוא ש-$f$ יכולה שלא להתכנס; אם היא מתכנסת, הגבול חייב להיות $0$.
-      - text: לא, למשל פונקציה עם קוצים
-        feedback: >-
-          לפונקציה עם הקוצים אין גבול באינסוף ($f(n)=1$ ו-$f\left(n+\frac12\right)=0$). כאן נתון שהגבול קיים.
-        misconception: MC-c3-integrand-to-zero-needed
-    reasons:
-      - text: >-
-          אם $L>0$, יש $M$ כך ש-$f(x)>\frac L2$ לכל $x>M$, ואז $\int_M^R f\ge\frac L2(R-M)\to\infty$, בסתירה
-          לקריטריון קושי (ואם $L=\infty$, אותו טיעון עם $f>1$ מנקודה מסוימת); עבור $L<0$ או $L=-\infty$ מפעילים אותו על $-f$
-        correct: true
-        feedback: >-
-          בדיוק. מהגדרת הגבול עם $\varepsilon=\frac{L}{2}$, ואז השטח בחלונות הארוכים $[M,R]$ לא קטן. עבור $L<0$ מפעילים
-          את אותו טיעון על $-f$, שגם האינטגרל שלה מתכנס.
-      - text: 'כל אינטגרל מוכלל מתכנס מחייב $f\to0$, ולכן גם כאן'
-        feedback: >-
-          הטענה הכללית לא נכונה (פונקציית הקוצים). צריך להשתמש בכך שהגבול קיים.
-        misconception: MC-c3-integrand-to-zero-needed
-      - text: 'מהתכנסות האינטגרל נובע ש-$f$ יורדת מנקודה מסוימת, ופונקציה יורדת עם אינטגרל מתכנס שואפת ל-$0$'
-        feedback: >-
-          התכנסות האינטגרל לא אומרת דבר על מונוטוניות: פונקציית הקוצים עולה ויורדת בלי סוף, והאינטגרל שלה מתכנס. צריך
-          להשתמש רק בכך שהגבול קיים.
-        misconception: MC-c3-integrand-to-zero-needed
-
-  - id: Q-3.2-cauchy-proof
-    type: rank
-    objectives: [OBJ-3.2-2]
-    level: mid
-    prompt: >-
-      הוכחת הכיוון הראשון של קריטריון קושי: אם $\int_a^\infty f$ מתכנס, אז לכל $\varepsilon>0$ יש $M$ כך
-      ש-$\left|\int_{R_1}^{R_2}f\right|<\varepsilon$ לכל $R_2>R_1>M$. נסמן $F(R)=\int_a^R f$ ו-$L=\int_a^\infty f$; לפי
-      ההנחה $F(R)\to L$ כש-$R\to\infty$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: eps
-        label: 'יהי $\varepsilon>0$.'
-      - id: M
-        label: 'מהגדרת הגבול באינסוף יש $M$ כך ש-$|F(R)-L|<\frac\varepsilon2$ לכל $R>M$.'
-      - id: add
-        label: 'לכל $R_2>R_1>M$, מהאדיטיביות של האינטגרל (שיעור 1.4): $\int_{R_1}^{R_2}f=F(R_2)-F(R_1)$.'
-      - id: tri
-        label: 'לפי אי-שוויון המשולש: $|F(R_2)-F(R_1)|\le|F(R_2)-L|+|L-F(R_1)|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$.'
-      - id: end
-        label: '$\varepsilon$ היה כלשהו, ולכן לכל $\varepsilon>0$ מצאנו $M$ כנדרש.'
-    order: [eps, M, add, tri, end]
-    correctFeedback: >-
-      נכון. זו אותה הוכחה כמו "סדרה מתכנסת היא סדרת קושי", עם $F(R)$ במקום $a_n$. הכיוון ההפוך משתמש בשלמות,
-      דרך הסדרה $F(a+n)$: מתנאי קושי היא סדרת קושי, ולכן מתכנסת לגבול $L$, ואז התנאי נותן $|F(R)-L|\le\varepsilon$
-      לכל $R$ גדול מספיק (משפט 3.2.2).
-    wrongFeedback: >-
-      $M$ תלוי ב-$\varepsilon$, ולכן $\varepsilon$ נבחר קודם. רק אחרי ש-$M$ נמצא אפשר לדבר על $R_2>R_1>M$, לכתוב את
-      $\int_{R_1}^{R_2}f$ כהפרש ולחסום אותו. המשפט "$\varepsilon$ היה כלשהו" סוגר את ההוכחה.
-
-  - id: Q-3.2-abs-sin-cauchy
-    type: twotier
-    objectives: [OBJ-3.2-2]
-    qualitative: true
-    level: exam
-    prompt: >-
-      האם $\int_1^\infty\frac{|\sin x|}{x}\,dx$ מתכנס?
-    choices:
-      - text: לא, הוא מתבדר
-        correct: true
-        feedback: >-
-          נכון. האינטגרנד שואף לאפס, אבל השטח בחלונות $[n\pi,2n\pi]$, שרוחבם גדל, אינו קטן.
-      - text: כן, הוא מתכנס
-        feedback: >-
-          $\frac{|\sin x|}{x}\le\frac1x\to0$, אבל גם $\frac1x\to0$ ו-$\int_1^\infty\frac{dx}{x}$ מתבדר: שאיפה לאפס אינה מספיקה.
-          בדקו את $\int_{n\pi}^{2n\pi}\frac{|\sin x|}{x}\,dx$.
-        misconception: MC-c3-integrand-to-zero-enough
-    reasons:
-      - text: >-
-          לכל $n\in\mathbb{N}$, על $[n\pi,2n\pi]$ מתקיים $\frac1x\ge\frac1{2n\pi}$, ולכן
-          $\int_{n\pi}^{2n\pi}\frac{|\sin x|}{x}\,dx\ge\frac{1}{2n\pi}\int_{n\pi}^{2n\pi}|\sin x|\,dx=\frac{2n}{2n\pi}=\frac1\pi$;
-          לכן תנאי קושי נכשל עם $\varepsilon=\frac1\pi$
-        correct: true
-        feedback: >-
-          בדיוק. $\int_{n\pi}^{2n\pi}|\sin x|\,dx=2n$, כי על כל אחד מ-$n$ הקטעים $[k\pi,(k+1)\pi]$ השטח הוא $2$. לכל $M$ יש
-          $n$ עם $n\pi>M$, ואז $R_1=n\pi$, $R_2=2n\pi$ נותנים $\left|\int_{R_1}^{R_2}f\right|\ge\frac1\pi$: משפט 3.2.2 אומר
-          שהאינטגרל מתבדר. האינטגרנד אי-שלילי, ולכן גם $\int_1^\infty\frac{|\sin x|}{x}\,dx=\infty$ (טענה 3.2.3).
-      - text: '$0\le\frac{|\sin x|}{x}\le\frac1x$, ו-$\frac1x\to0$; לכן האינטגרל מתכנס'
-        feedback: >-
-          החסם $\frac1x$ שואף לאפס, אבל האינטגרל שלו מתבדר, ולכן אינו נותן דבר. שאיפה לאפס של האינטגרנד אינה מספיקה.
-        misconception: MC-c3-integrand-to-zero-enough
-      - text: >-
-          $\int_R^{R+\pi}\frac{|\sin x|}{x}\,dx\le\frac1R\int_R^{R+\pi}|\sin x|\,dx=\frac2R\to0$; לכן תנאי קושי מתקיים
-          והאינטגרל מתכנס
-        feedback: >-
-          החישוב נכון, אבל זה חלון ברוחב קבוע $\pi$. קריטריון קושי דורש כל $R_2>R_1>M$, וחלונות ארוכים, כמו
-          $[n\pi,2n\pi]$, נושאים שטח של לפחות $\frac1\pi$.
-        misconception: MC-c3-cauchy-fixed-window
-
-  - id: Q-3.2-slope-bound
-    type: twotier
-    objectives: [OBJ-3.2-3]
-    qualitative: true
-    level: exam
-    prompt: >-
-      $f$ רציפה ב-$[0,\infty)$, $|f(x)-f(y)|\le|x-y|$ לכל $x,y\ge0$, ו-$\int_0^\infty f$ מתכנס. האם בהכרח $f(x)\to0$
-      כש-$x\to\infty$?
-    choices:
-      - text: כן
-        correct: true
-        feedback: >-
-          נכון. התנאי על $f$ אומר שהיא רציפה במידה שווה, עם $\delta=\varepsilon$, וזה המצב של דוגמה 5 בשיעור.
-      - text: 'לא: פונקציית הקוצים היא דוגמה נגדית'
-        feedback: >-
-          פונקציית הקוצים אינה מקיימת את התנאי: $f(n)=1$ ו-$f\left(n+\frac1{n^2}\right)=0$, כלומר הפרש $1$ בין נקודות
-          שהמרחק ביניהן $\frac1{n^2}<1$. הקוצים צרים בדיוק כי הם תלולים, והתנאי אוסר שיפוע גדול מ-$1$.
-        misconception: MC-c3-integrand-to-zero-needed
-    reasons:
-      - text: >-
-          אילו $f\not\to0$, היו $\varepsilon>0$ ו-$x_n\to\infty$ עם $|f(x_n)|\ge\varepsilon$. לפי התנאי, על
-          $\left[x_n,x_n+\frac\varepsilon2\right]$ מתקיים $|f(x)-f(x_n)|\le\frac\varepsilon2$, ולכן $f$ אינה מחליפה שם סימן ו-$|f|\ge\frac\varepsilon2$;
-          אז $\left|\int_{x_n}^{x_n+\varepsilon/2}f\right|\ge\frac{\varepsilon^2}4$, וקריטריון קושי נכשל
-        correct: true
-        feedback: >-
-          בדיוק. אם $f(x_n)\ge\varepsilon$, אז $f(x)\ge f(x_n)-\frac\varepsilon2\ge\frac\varepsilon2$ בכל החלון (ובמקרה
-          $f(x_n)\le-\varepsilon$, $f\le-\frac\varepsilon2$). החלון ברוחב $\frac\varepsilon2$ זהה לכל $n$: זה ה-$\delta$ האחד של
-          רציפות במידה שווה.
-      - text: 'התנאי אומר ש-$f$ חסומה, ופונקציה חסומה שהאינטגרל שלה מתכנס שואפת לאפס'
-        feedback: >-
-          שני החלקים לא נכונים. $f(x)=x$ מקיימת את התנאי ואינה חסומה; ופונקציית הקוצים חסומה ב-$1$, האינטגרל שלה מתכנס, והיא
-          אינה שואפת לאפס.
-        misconception: MC-c3-integrand-to-zero-needed
-      - text: 'כל פונקציה רציפה שהאינטגרל שלה על קרן מתכנס שואפת לאפס, והתנאי על $f$ מיותר'
-        feedback: >-
-          פונקציית הקוצים רציפה, האינטגרל שלה מתכנס, ו-$f(n)=1$. התנאי על $f$ הוא בדיוק מה שמונע קוצים צרים.
-        misconception: MC-c3-integrand-to-zero-needed
-
   - id: Q-3.2-sub-sqrt
     type: twotier
-    objectives: [OBJ-3.2-1]
+    objectives: [OBJ-3.2-2]
     qualitative: true
     level: exam
     prompt: >-
@@ -354,12 +99,13 @@ questions:
       - text: נכון
         correct: true
         feedback: >-
-          נכון. ההצבה $x=\sqrt t$ מעבירה את הקרן לקרן, ושני האינטגרלים מתכנסים יחד. בשיעור 3.4, במשפט דיריכלה, נראה ששניהם
+          נכון. ההצבה $x=\sqrt t$ מעבירה את הקרן לקרן, ושני האינטגרלים מתכנסים יחד. בשיעור 3.5, במשפט דיריכלה, נראה ששניהם
           מתכנסים, אף ש-$\sin\left(x^2\right)$ אינה שואפת לאפס.
       - text: 'לא נכון: $\sin\left(x^2\right)$ אינה שואפת לאפס, ולכן האינטגרל הראשון מתבדר, ואילו בשני האינטגרנד שואף לאפס'
         feedback: >-
-          התכנסות האינטגרל אינה מחייבת שהאינטגרנד ישאף לאפס (טענה 3.2.4). כאן ההצבה עצמה מראה את זה: שני האינטגרלים
-          מתכנסים יחד או מתבדרים יחד.
+          הטענה "אם האינטגרנד אינו שואף לאפס, האינטגרל מתבדר" לא הוכחה בשום מקום, ובשיעור 3.3 נראה שהיא שגויה. וגם בלי
+          זה: לפי טענה 3.2.1 (א) שני האינטגרלים מתכנסים יחד או מתבדרים יחד, ולכן אי אפשר שהאחד יתבדר והשני יתכנס, ולא
+          משנה מה עושה האינטגרנד.
         misconception: MC-c3-integrand-to-zero-needed
     reasons:
       - text: >-
@@ -378,3 +124,133 @@ questions:
           טענה 3.2.1 נותנת את שני הכיוונים: $\varphi$ עולה ממש ועל $[1,\infty)$, וההפוכה $x\mapsto x^2$ מעבירה את ההתכנסות
           חזרה.
         misconception: MC-c3-substitution-improper
+
+  - id: Q-3.2-sub-point-ray
+    type: mc
+    objectives: [OBJ-3.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f$ רציפה ב-$(0,1]$, ו-$0$ היא הנקודה הבעייתית שלה. מציבים $x=e^{-u}$. לאיזה אינטגרל שקול $\int_0^1f(x)\,dx$, במובן
+      של טענה 3.2.1 (מתכנסים יחד, ואז שווים)?
+    choices:
+      - text: '$\int_0^\infty f\left(e^{-u}\right)e^{-u}\,du$'
+        correct: true
+        feedback: >-
+          נכון. טענה 3.2.1 (ב) עם $\varphi(u)=e^{-u}$ על $[0,\infty)$: $\varphi'(u)=-e^{-u}<0$ ורציפה, $\varphi(0)=1$ (הקצה הרגיל
+          עובר לקצה הרגיל), ו-$\varphi(u)\to0$ כש-$u\to\infty$ (הנקודה הבעייתית $0$ עוברת ל-$\infty$). הגורם הוא
+          $-\varphi'(u)=e^{-u}$.
+      - text: '$\int_0^\infty f\left(e^{-u}\right)\left(-e^{-u}\right)du$'
+        feedback: >-
+          כשסידרתם את הגבולות מהקטן לגדול, כבר החלפתם סימן (הגדרה 1.4.4); אסור להחליף אותו פעם שנייה. בסעיף (ב) הגורם הוא
+          $-\varphi'(u)=e^{-u}$, חיובי: לאינטגרנד חיובי צריך לצאת ערך חיובי.
+        misconception: MC-c3-subst-reversed-sign
+      - text: '$\int_0^1 f\left(e^{-u}\right)e^{-u}\,du$'
+        feedback: >-
+          הגבולות לא עברו עם המשתנה. $x=1$ מתאים ל-$u=0$, ו-$x\to0^+$ מתאים ל-$u\to\infty$: הקטע $(0,1]$ עובר לקרן
+          $[0,\infty)$.
+        misconception: MC-c2-subst-limits-unchanged
+      - text: 'לאף אחד: ההצבה הופכת קטע חסום לקרן, ומשפט ההצבה הוא על קטע סגור בלבד'
+        feedback: >-
+          על כל קטע סגור משפט 2.1.5 חל, וטענה 3.2.1 מעבירה את השוויון לגבול. נקודה בעייתית סופית מותר לה לעבור לאינסוף.
+        misconception: MC-c3-substitution-improper
+
+  - id: Q-3.2-reciprocal-points
+    type: numeric
+    objectives: [OBJ-3.2-1]
+    level: exam
+    prompt: >-
+      חשבו את $\int_1^\infty\frac{dx}{x\sqrt{x^2-1}}$. יש לו שתי נקודות בעייתיות, $1$ ו-$\infty$: פצלו ב-$2$, והציבו
+      $x=\frac1t$ בכל אחד מהחלקים. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
+    answer: 1.5707963267949
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac\pi2$. ל-$0<t<1$, $\sqrt{\frac1{t^2}-1}=\frac{\sqrt{1-t^2}}{t}$, ולכן האינטגרנד החדש הוא
+      $\frac{t^2}{\sqrt{1-t^2}}\cdot\frac{1}{t^2}=\frac{1}{\sqrt{1-t^2}}$. החלק $\int_2^\infty$ עובר (סעיף (ד)) ל-$\int_0^{1/2}$,
+      אינטגרל רימן ששווה $\arcsin\frac12=\frac\pi6$; החלק $\int_1^2$ עובר (סעיף (ב)) ל-$\int_{1/2}^1$, ששווה
+      $\frac\pi2-\frac\pi6=\frac\pi3$ (טענה 3.1.6 (ג)). הסכום $\frac\pi2$.
+    wrongFeedback: >-
+      ההצבה $x=\frac1t$ שולחת את $x\to\infty$ ל-$t\to0^+$, ואת $x\to1^+$ ל-$t\to1^-$. הגורם הוא $-\varphi'(t)=\frac1{t^2}$, והאינטגרנד
+      החדש הוא $\frac1{\sqrt{1-t^2}}$, על $(0,1)$.
+    commonWrong:
+      - value: 0.785398163397448
+        feedback: >-
+          זה $\int_0^1\frac{t^2\,dt}{\sqrt{1-t^2}}=\frac\pi4$: הצבתם $\frac1t$ במקום $x$ בלי הגורם $-\varphi'(t)=\frac1{t^2}$.
+        misconception: MC-c2-subst-forget-factor
+      - value: -1.5707963267949
+        feedback: >-
+          לאינטגרנד חיובי יצא ערך שלילי. אחרי שסידרתם את הגבולות מהקטן לגדול, הגורם הוא $-\varphi'(t)=+\frac1{t^2}$, ולא
+          $\varphi'(t)$.
+        misconception: MC-c3-subst-reversed-sign
+
+  - id: Q-3.2-which-sub
+    type: multi
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $f$ רציפה ב-$[1,\infty)$, ו-$\int_1^\infty f(x)\,dx$ מתכנס. לפי הטענות של שיעור 3.2, באילו מהמקרים הבאים מובטח
+      שהאינטגרל מתכנס **ושווה** ל-$\int_1^\infty f(x)\,dx$, לכל $f$ כזו? סמנו את כולם.
+    choices:
+      - text: '$\int_0^\infty f\left(e^t\right)e^t\,dt$'
+        correct: true
+        feedback: >-
+          נכון: טענה 3.2.1 (א) עם $\varphi(t)=e^t$ על $[0,\infty)$; $\varphi'>0$ רציפה, $\varphi(0)=1$, $\varphi(t)\to\infty$.
+      - text: '$\int_0^1\frac{f(1/t)}{t^2}\,dt$'
+        correct: true
+        feedback: >-
+          נכון: מסקנה 3.2.2 (ב), כלומר טענה 3.2.1 (ד) עם $\varphi(t)=\frac1t$ על $(0,1]$: $\varphi(1)=1$, ו-$\varphi(t)\to\infty$
+          כש-$t\to0^+$.
+      - text: '$\int_0^\infty f(1+t+\sin t)\,(1+\cos t)\,dt$'
+        correct: true
+        feedback: >-
+          נכון, לפי טענה 3.2.3: $\varphi(t)=1+t+\sin t$ מקיימת $\varphi(0)=1$, $\varphi(t)\ge1$ (כי $|\sin t|\le t$), $\varphi(t)\ge t\to\infty$,
+          ו-$\varphi'(t)=1+\cos t$ רציפה. טענה 3.2.1 לבדה אינה חלה, כי $\varphi'(\pi)=0$; את הסימן של $\varphi'$ לא צריך.
+      - text: '$\int_0^\infty f\left(2-e^{-t}\right)e^{-t}\,dt$'
+        feedback: >-
+          $\varphi(t)=2-e^{-t}$ שואפת ל-$2$, לא לנקודה הבעייתית $\infty$. האינטגרל הזה אכן מתכנס, אבל ל-$\int_1^2f$: למשל עם
+          $f(x)=\frac1{x^2}$ הוא $\frac12$, ואילו $\int_1^\infty\frac{dx}{x^2}=1$.
+        misconception: MC-c3-subst-misses-problem-point
+      - text: '$\int_1^\infty\frac{f(1/t)}{t^2}\,dt$'
+        feedback: >-
+          כאן $\frac1t\in(0,1]$, מחוץ לקרן שעליה $f$ מוגדרת, ו-$t\to\infty$ נשלח ל-$0$, לא לנקודה הבעייתית. הגבולות של
+          ההצבה $x=\frac1t$ צריכים לעבור עם המשתנה: הקרן $[1,\infty)$ מתאימה ל-$t\in(0,1]$.
+        misconception: MC-c2-subst-limits-unchanged
+
+  - id: Q-3.2-shift-divergent
+    type: twotier
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\int_1^\infty\left(\frac1x-\frac1{x+1}\right)dx=\ln2$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. האינטגרנד חיובי ורציף ב-$[1,\infty)$, והגבול של האינטגרל החלקי הוא $\ln2$.
+      - text: 'לא נכון: שני המחוברים מתבדרים, ולכן גם ההפרש שלהם מתבדר'
+        feedback: >-
+          הפרש של שתי פונקציות שהאינטגרלים שלהן מתבדרים יכול להתכנס (טענה 3.1.5 (ב) מדברת על מתכנס ועוד מתבדר). כאן
+          $\frac1x-\frac1{x+1}=\frac{1}{x(x+1)}$, והאינטגרל החלקי שלו שואף ל-$\ln2$.
+        misconception: MC-c3-split-divergent
+    reasons:
+      - text: >-
+          על הקטע הסגור: $\int_1^R\left(\frac1x-\frac1{x+1}\right)dx=\ln R-\ln(R+1)+\ln2=\ln2-\ln\left(1+\frac1R\right)$, וזה
+          שואף ל-$\ln2$ כש-$R\to\infty$
+        correct: true
+        feedback: >-
+          בדיוק: מחשבים על $[1,R]$ (משפט 1.5.5) ועוברים לגבול (הגדרה 3.1.1), לפי הרציפות של $\ln$ ב-$1$.
+      - text: >-
+          בהצבה $t=x+1$, $\int_1^\infty\frac{dx}{x+1}=\int_2^\infty\frac{dt}{t}$, ולכן ההפרש הוא
+          $\int_1^\infty\frac{dx}x-\int_2^\infty\frac{dt}t=\int_1^2\frac{dt}t$
+        feedback: >-
+          ההצבה עצמה נכונה (טענה 3.2.1 (א)), אבל היא מעבירה התבדרות להתבדרות: $\int_1^\infty\frac{dx}x$ ו-$\int_2^\infty\frac{dt}t$
+          מתבדרים, ו"הפרש" של שני אינטגרלים מתבדרים אינו מוגדר; טענה 3.1.5 (א) מפרקת רק כששניהם מתכנסים. התשובה
+          יצאה נכונה במקרה. מציבים על $[1,R]$, ורק אחר כך עוברים לגבול.
+        misconception: MC-c3-split-divergent
+      - text: 'האינטגרנד חיובי ושואף לאפס באינסוף, ולכן האינטגרל מתכנס'
+        feedback: >-
+          שאיפה לאפס אינה מספיקה: $\frac1x\to0$ ו-$\int_1^\infty\frac{dx}x$ מתבדר (משפט 3.1.7). וגם אילו ההתכנסות הייתה ידועה,
+          הנימוק לא אומר מה הערך.
+        misconception: MC-c3-integrand-to-zero-enough

@@ -1,435 +1,262 @@
-# Lesson 3.3 — comparison tests and the integral test.
+# Lesson 3.3 — the Cauchy criterion and convergence without f → 0.
 # Objectives (src/course.ts):
-#   OBJ-3.3-1  apply the comparison test and the limit comparison test to improper integrals of non-negative functions
-#   OBJ-3.3-2  state and prove the integral test for a series with positive decreasing terms; estimate a tail with it
-#   OBJ-3.3-3  decide convergence by the order of magnitude of the function near each problem point
-# Keys recomputed with sympy (screens/tools/cas.py) on 2026-11-30.
+#   OBJ-3.3-1  state and prove the Cauchy criterion; a non-negative integrand converges iff the partial integrals are bounded
+#   OBJ-3.3-2  explain why convergence does not force f → 0; prove that monotonicity or uniform continuity does
+# Split from the old lesson 3.2 on 2026-12-01; keys recomputed with sympy (screens/tools/cas.py) on 2026-11-30.
 chapter: 3
 questions:
-  - id: Q-3.3-compare-statement
+  - id: Q-3.3-nonneg
     type: mc
     objectives: [OBJ-3.3-1]
     qualitative: true
     level: basic
     prompt: >-
-      $0\le f(x)\le g(x)$ לכל $x\ge a$, ושתיהן אינטגרביליות בכל קטע $[a,R]$. מה נכון תמיד?
+      $f\ge0$ רציפה ב-$[0,\infty)$, ו-$\int_0^Rf\le3$ לכל $R\ge0$. מה נובע מזה?
     choices:
-      - text: 'אם $\int_a^\infty g$ מתכנס, אז $\int_a^\infty f$ מתכנס, ו-$\int_a^\infty f\le\int_a^\infty g$'
+      - text: '$\int_0^\infty f$ מתכנס, וערכו לכל היותר $3$'
         correct: true
         feedback: >-
-          נכון. $R\mapsto\int_a^R f$ עולה (כי $f\ge0$) וחסומה על ידי $\int_a^\infty g$, ולכן מתכנסת. השקולה: אם
-          $\int_a^\infty f$ מתבדר, גם $\int_a^\infty g$ מתבדר.
-      - text: 'אם $\int_a^\infty f$ מתכנס, אז $\int_a^\infty g$ מתכנס'
+          נכון. לפי טענה 3.3.2, $R\mapsto\int_0^Rf$ עולה, ופונקציה עולה וחסומה מלעיל מתכנסת לסופרמום שלה, שהוא לכל היותר $3$.
+      - text: 'לא נובע דבר: גם $\int_0^R\cos x\,dx$ חסום, והאינטגרל מתבדר'
         feedback: >-
-          פונקציה קטנה עם אינטגרל סופי לא אומרת דבר על פונקציה גדולה ממנה: $\frac{1}{x^2}\le\frac1x$ ב-$[1,\infty)$,
-          ו-$\int_1^\infty\frac{dx}{x}$ מתבדר.
-        misconception: MC-c3-comparison-wrong-direction
-      - text: 'אם $\int_a^\infty g$ מתבדר, אז $\int_a^\infty f$ מתבדר'
+          $\cos$ מחליפה סימן, ולכן $\int_0^R\cos x\,dx$ עולה ויורד. כש-$f\ge0$ האינטגרל החלקי עולה, ואז חסימות מספיקה.
+        misconception: MC-c3-nonneg-bounded-not-enough
+      - text: '$\int_0^\infty f$ מתכנס רק אם בנוסף $f(x)\to0$'
         feedback: >-
-          חסם מלעיל אינסופי לא אומר דבר: $\int_1^\infty\frac{dx}{x}$ מתבדר ו-$\int_1^\infty\frac{dx}{x^2}=1$.
-        misconception: MC-c3-comparison-wrong-direction
+          לא צריך שום הנחה על $f$ עצמה: פונקציית הקוצים לא שואפת לאפס, והאינטגרל שלה מתכנס. מה שקובע הוא החסימות של
+          האינטגרלים החלקיים.
+        misconception: MC-c3-integrand-to-zero-needed
 
-  - id: Q-3.3-limit-comp
-    type: mc
-    objectives: [OBJ-3.3-1, OBJ-3.3-3]
-    level: basic
-    prompt: >-
-      מה נכון לגבי $\int_1^\infty\frac{\sqrt x+1}{x^2+3}\,dx$?
-    choices:
-      - text: 'מתכנס: עם $g(x)=x^{-3/2}$ המנה $\frac{f(x)}{g(x)}\to1$, ו-$\int_1^\infty x^{-3/2}\,dx$ מתכנס'
-        correct: true
-        feedback: >-
-          נכון. $\frac{(\sqrt x+1)x^{3/2}}{x^2+3}\to1$, מספר חיובי סופי, ולכן שני האינטגרלים מתכנסים או מתבדרים יחד;
-          ו-$p=\frac32>1$.
-      - text: 'מתבדר: עם $g(x)=\frac1x$ המנה שואפת ל-$0$, ו-$\int_1^\infty\frac{dx}{x}$ מתבדר'
-        feedback: >-
-          גבול מנה $0$ אומר רק ש-$f\le g$ מנקודה מסוימת, וזה מעביר התכנסות, לא התבדרות. צריך פונקציית השוואה שהמנה
-          איתה שואפת למספר חיובי סופי.
-        misconception: MC-c3-limit-comparison-zero-case
-      - text: 'מתכנס, כי הפונקציה שואפת ל-$0$ באינסוף'
-        feedback: >-
-          המסקנה נכונה והנימוק לא: גם $\frac1x\to0$ והאינטגרל שלה מתבדר. מה שקובע הוא הקצב, $x^{-3/2}$.
-        misconception: MC-c3-integrand-to-zero-enough
-
-  - id: Q-3.3-test-statement
-    type: mc
-    objectives: [OBJ-3.3-2]
-    qualitative: true
-    level: basic
-    prompt: >-
-      $f$ רציפה, חיובית ויורדת ב-$[1,\infty)$. מה אומר מבחן האינטגרל?
-    choices:
-      - text: '$\sum_{n=1}^{\infty}f(n)$ מתכנס אם ורק אם $\int_1^\infty f(x)\,dx$ מתכנס'
-        correct: true
-        feedback: >-
-          נכון. ובנוסף הוא נותן חסמים: $\int_1^\infty f\le\sum_{n=1}^{\infty}f(n)\le f(1)+\int_1^\infty f$.
-      - text: 'אם שניהם מתכנסים, אז $\sum_{n=1}^{\infty}f(n)=\int_1^\infty f(x)\,dx$'
-        feedback: >-
-          המבחן לא נותן שוויון: $\sum_{n=1}^{\infty}\frac1{n^2}\ge1+\frac14>1=\int_1^\infty\frac{dx}{x^2}$.
-        misconception: MC-c3-sum-equals-integral
-      - text: 'אותו דבר נכון לכל $f$ רציפה וחיובית, גם בלי שהיא יורדת'
-        feedback: >-
-          המונוטוניות נחוצה להשוואה בין $f(n)$ לאינטגרל על $[n,n+1]$. בלעדיה הערכים בנקודות השלמות אינם מייצגים את
-          הפונקציה. ניקח את פונקציית הקוצים של טענה 3.2.4 (קוץ בגובה $1$ ובשטח $\frac1{n^2}$ סביב כל $n\ge2$) ונוסיף
-          לה $\frac1{x^2}$, כדי שתהיה חיובית ממש: האינטגרל מתכנס (סכום של שני אינטגרלים מתכנסים), ו-$f(n)=1+\frac1{n^2}$
-          אינו שואף ל-$0$, כך שהטור מתבדר.
-        misconception: MC-c3-integral-test-no-monotone
-
-  - id: Q-3.3-tail-upper
-    type: numeric
-    objectives: [OBJ-3.3-2]
-    level: basic
-    prompt: >-
-      נסמן $R_{10}=\sum_{n=11}^{\infty}\frac{1}{n^2}$. מהו החסם העליון על הזנב $R_{10}$ שנותנת מסקנה 3.3.7 (הערכת
-      הזנב בעזרת אינטגרל)? תשובה מדויקת, כשבר או כמספר עשרוני סופי.
-    answer: 0.1
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\frac{1}{10}$. לכל $n\ge11$: $\frac{1}{n^2}\le\int_{n-1}^{n}\frac{dx}{x^2}$, כי $\frac1{x^2}\ge\frac1{n^2}$
-      ב-$[n-1,n]$. סוכמים: $R_{10}\le\int_{10}^\infty\frac{dx}{x^2}=\frac1{10}$. ובאמת $R_{10}\approx0.0952$.
-    wrongFeedback: >-
-      השוו כל איבר $\frac{1}{n^2}$ לאינטגרל על קטע באורך $1$ שבו הפונקציה גדולה ממנו או שווה לו. באיזה קטע זה קורה,
-      $[n-1,n]$ או $[n,n+1]$?
-    commonWrong:
-      - value: 0.0909090909091
-        feedback: >-
-          $\frac1{11}=\int_{11}^\infty\frac{dx}{x^2}$ הוא החסם **התחתון**: בקטע $[n,n+1]$ הפונקציה קטנה מ-$\frac1{n^2}$,
-          ולכן $\int_n^{n+1}\frac{dx}{x^2}\le\frac1{n^2}$.
-        misconception: MC-c3-tail-wrong-bounds
-
-  - id: Q-3.3-sin2
-    type: twotier
-    objectives: [OBJ-3.3-1]
-    qualitative: true
-    level: mid
-    prompt: >-
-      נכון או לא נכון: $\int_1^\infty\frac{\sin^2x}{x^2}\,dx$ מתכנס.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: >-
-          נכון. הפונקציה אי-שלילית וחסומה מלעיל על ידי פונקציה עם אינטגרל מתכנס.
-      - text: לא נכון
-        feedback: >-
-          המונה חסום ב-$1$, והמכנה נותן דעיכה כמו $\frac1{x^2}$, מהירה מספיק.
-        misconception: MC-c3-comparison-wrong-direction
-    reasons:
-      - text: '$0\le\frac{\sin^2x}{x^2}\le\frac1{x^2}$, ו-$\int_1^\infty\frac{dx}{x^2}$ מתכנס: מבחן ההשוואה'
-        correct: true
-        feedback: >-
-          בדיוק. כאן מבחן ההשוואה הגבולי לא נוח (המנה $\sin^2x$ אין לה גבול), וההשוואה הישירה עושה את העבודה.
-      - text: '$\frac{\sin^2x}{x^2}\to0$ כש-$x\to\infty$'
-        feedback: >-
-          שאיפה לאפס לא מספיקה: $\frac1x\to0$ והאינטגרל שלה מתבדר.
-        misconception: MC-c3-integrand-to-zero-enough
-      - text: '$\frac{\sin^2x}{x^2}\le\frac1x$, ולכן מבחן ההשוואה עם $\frac1x$'
-        feedback: >-
-          אי-השוויון נכון ל-$x\ge1$, אבל $\int_1^\infty\frac{dx}{x}$ מתבדר, וחסם מלעיל מתבדר לא אומר דבר.
-        misconception: MC-c3-comparison-wrong-direction
-
-  - id: Q-3.3-zero-ratio
-    type: twotier
-    objectives: [OBJ-3.3-1]
-    qualitative: true
-    level: mid
-    prompt: >-
-      $f,g$ רציפות וחיוביות ב-$[1,\infty)$, $\frac{f(x)}{g(x)}\to0$ כש-$x\to\infty$, ו-$\int_1^\infty g$ מתבדר. האם
-      בהכרח $\int_1^\infty f$ מתבדר?
-    choices:
-      - text: לא
-        correct: true
-        feedback: >-
-          נכון. $f=\frac1{x^2}$, $g=\frac1x$: המנה $\frac1x\to0$, $\int g$ מתבדר ו-$\int f=1$ מתכנס.
-      - text: כן
-        feedback: >-
-          גבול מנה $0$ מעביר רק התכנסות של $\int g$ ל-$\int f$. כאן $\int g$ מתבדר, והמבחן שותק.
-        misconception: MC-c3-limit-comparison-zero-case
-    reasons:
-      - text: 'מנה ששואפת ל-$0$ נותנת רק $f\le g$ מנקודה מסוימת, וחסם מלעיל מתבדר לא אומר דבר'
-        correct: true
-        feedback: >-
-          בדיוק. הקביעה "מתכנסים יחד או מתבדרים יחד" דורשת גבול מנה חיובי סופי.
-      - text: 'לפי מבחן ההשוואה הגבולי שני האינטגרלים מתנהגים אותו דבר'
-        feedback: >-
-          רק כשהגבול $L$ מקיים $0<L<\infty$. במקרה $L=0$: אם $\int g$ מתכנס גם $\int f$; ההפך לא.
-        misconception: MC-c3-limit-comparison-zero-case
-      - text: '$f\le g$ מנקודה מסוימת, ולכן $\int f\le\int g=\infty$, כלומר $\int f$ מתבדר'
-        feedback: >-
-          "$\le\infty$" נכון לכל מספר. חסם מלעיל מעביר התכנסות כלפי מטה, לא התבדרות.
-        misconception: MC-c3-comparison-wrong-direction
-
-  - id: Q-3.3-sign
-    type: twotier
-    objectives: [OBJ-3.3-1]
-    qualitative: true
-    level: mid
-    prompt: >-
-      נכון או לא נכון: אם $f,g$ רציפות, $f(x)\le g(x)$ לכל $x\ge0$, ו-$\int_0^\infty g$ מתכנס, אז $\int_0^\infty f$ מתכנס.
-    choices:
-      - text: לא נכון
-        correct: true
-        feedback: >-
-          נכון. $f\equiv-1$ ו-$g(x)=e^{-x}$: $f\le g$, $\int_0^\infty e^{-x}\,dx=1$, ו-$\int_0^R f=-R\to-\infty$.
-      - text: נכון
-        feedback: >-
-          מבחן ההשוואה דורש $0\le f$. בלי זה $f$ יכולה לרדת ל-$-\infty$ בשטח: $f\equiv-1\le e^{-x}$.
-        misconception: MC-c3-comparison-needs-nonneg
-    reasons:
-      - text: 'מבחן ההשוואה דורש $0\le f\le g$; בלי $f\ge0$ אין חסם מלרע, ו-$f\equiv-1$ היא דוגמה נגדית'
-        correct: true
-        feedback: >-
-          בדיוק. בהוכחת משפט 3.3.1 נופל השלב שבו האינטגרל החלקי של $f$ עולה. מה שכן נכון: אם $|f|\le g$ ו-$\int g$ מתכנס,
-          אז $\int f$ מתכנס (מסקנה 3.4.2א, שיעור 3.4).
-      - text: 'זה מבחן ההשוואה, ולכן נכון'
-        feedback: >-
-          המבחן הוא לפונקציות אי-שליליות, שם $\int_a^R f$ עולה ב-$R$.
-        misconception: MC-c3-comparison-needs-nonneg
-      - text: '$\int_0^R f\le\int_0^R g\le\int_0^\infty g$, כלומר האינטגרלים חסומים, ולכן מתכנסים'
-        feedback: >-
-          זה חסם מלעיל בלבד, וגם חסימות לא מספיקה בלי מונוטוניות: $\int_0^R\sin x\,dx$ חסום ומתבדר.
-        misconception: MC-c3-bounded-partial-integrals
-
-  - id: Q-3.3-nlogn
-    type: twotier
-    objectives: [OBJ-3.3-2, OBJ-3.3-3]
-    level: mid
-    prompt: >-
-      הכריעו בעזרת מבחן האינטגרל: האם $\sum_{n=2}^{\infty}\frac{1}{n\ln n}$ מתכנס? (בקורס הטורים באינפי 1 הכרענו את אותו טור
-      במבחן העיבוי.)
-    choices:
-      - text: מתבדר
-        correct: true
-        feedback: >-
-          נכון. זו אותה תוצאה כמו במבחן העיבוי מאינפי 1, בדרך אחרת.
-      - text: מתכנס
-        feedback: >-
-          $\ln n$ גדל לאט מכל חזקה חיובית של $n$, והוא לא מספיק כדי להפוך את $\frac1n$ לטור מתכנס.
-        misconception: MC-c3-log-beats-power
-    reasons:
-      - text: '$\frac{1}{x\ln x}$ חיובית ויורדת ב-$[2,\infty)$, ו-$\int_2^R\frac{dx}{x\ln x}=\ln\ln R-\ln\ln2\to\infty$'
-        correct: true
-        feedback: >-
-          בדיוק. ההצבה $u=\ln x$ (שיעור 2.1) הופכת את האינטגרל ל-$\int_{\ln2}^{\ln R}\frac{du}{u}$. המכנה $x\ln x$ עולה,
-          ולכן הפונקציה יורדת, ומבחן האינטגרל חל.
-      - text: '$\frac{1}{n\ln n}\le\frac1n$ לכל $n\ge3$, והטור ההרמוני מתבדר'
-        feedback: >-
-          חסם מלעיל מתבדר לא אומר דבר. כדי להראות התבדרות צריך חסם **מלרע** מתבדר.
-        misconception: MC-c3-comparison-wrong-direction
-      - text: '$\frac{1}{x\ln x}$ דועכת מהר יותר מ-$\frac1x$, ולכן כמו $\frac{1}{x^{1+\varepsilon}}$'
-        feedback: >-
-          לכל $\varepsilon>0$, $\frac{1}{x\ln x}$ גדולה מ-$\frac{1}{x^{1+\varepsilon}}$ מנקודה מסוימת ($\ln x<x^\varepsilon$),
-          ולכן ההשוואה הזו לא עוזרת. החישוב הישיר נותן $\ln\ln R\to\infty$.
-        misconception: MC-c3-log-beats-power
-
-  - id: Q-3.3-sum-vs-int
-    type: numeric
-    objectives: [OBJ-3.3-2]
-    level: mid
-    prompt: >-
-      $f(x)=\frac{1}{x(x+1)}$ חיובית ויורדת ב-$[1,\infty)$, ולכן לפי מבחן האינטגרל הטור $\sum_{n=1}^{\infty}\frac{1}{n(n+1)}$
-      והאינטגרל $\int_1^\infty\frac{dx}{x(x+1)}$ מתכנסים יחד. את סכום הטור חישבתם באינפי 1. חשבו עכשיו את האינטגרל. תשובה
-      מדויקת (אפשר לכתוב קבועים כמו $\ln 3$ או $\pi$).
-    answer: 0.693147180560
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\ln2$. $\frac{1}{x(x+1)}=\frac1x-\frac1{x+1}$, ולכן $\int_1^R=\ln\frac{R}{R+1}+\ln2\to\ln2$. שימו לב: הטור
-      $\sum_{n=1}^{\infty}\frac1{n(n+1)}$ שווה $1$ (טור טלסקופי, מאינפי 1), והאינטגרל $\ln 2$. מבחן האינטגרל מבטיח שניהם מתכנסים, לא
-      שהם שווים.
-    wrongFeedback: >-
-      פרקו לשברים חלקיים, $\frac1x-\frac1{x+1}$, חשבו את $\int_1^R$ ושלחו $R\to\infty$.
-    commonWrong:
-      - value: 1
-        feedback: >-
-          $1$ הוא סכום הטור $\sum\frac{1}{n(n+1)}$, לא האינטגרל. מבחן האינטגרל אינו נותן שוויון בין השניים.
-        misconception: MC-c3-sum-equals-integral
-
-  - id: Q-3.3-tail-expr
-    type: expr
-    objectives: [OBJ-3.3-2]
-    level: mid
-    prompt: >-
-      לכל $N\in\mathbb{N}$ נסמן $R_N=\sum_{k=N+1}^{\infty}\frac{1}{k^3}$. כתבו את החסם העליון על $R_N$ שנותנת
-      מסקנה 3.3.7, כביטוי ב-$N$. בתיבה הקלידו n במקום $N$.
-    answer: '1/(2*n^2)'
-    answerTex: '$R_N\le\int_N^\infty\frac{dx}{x^3}=\frac{1}{2N^2}$'
-    variables: [n]
-    domain: [1, 10]
-    correctFeedback: >-
-      נכון. $\frac{1}{k^3}\le\int_{k-1}^k\frac{dx}{x^3}$, וסכימה על $k\ge N+1$ נותנת $\int_N^\infty\frac{dx}{x^3}=\frac{1}{2N^2}$.
-      למשל ב-$N=10$: $R_{10}\approx0.004525\le0.005$.
-    wrongFeedback: >-
-      החסם העליון הוא אינטגרל שמתחיל ב-$N$: כל איבר $\frac1{k^3}$ קטן מהאינטגרל על $[k-1,k]$.
-    commonWrong:
-      - expr: '1/(2*(n+1)^2)'
-        feedback: >-
-          זה $\int_{N+1}^\infty\frac{dx}{x^3}$, החסם **התחתון**. למשל ב-$N=10$ הוא $\frac{1}{242}\approx0.00413$, קטן מ-$R_{10}\approx0.00452$.
-        misconception: MC-c3-tail-wrong-bounds
-      - expr: '1/n^2'
-        feedback: >-
-          הפונקציה הקדומה של $x^{-3}$ היא $-\frac{1}{2x^2}$; חסר הגורם $\frac12$.
-
-  - id: Q-3.3-two-ends
-    type: mc
-    objectives: [OBJ-3.3-3]
-    level: mid
-    prompt: >-
-      מה נכון לגבי $\int_0^\infty\frac{dx}{\sqrt x+x^2}$?
-    choices:
-      - text: 'מתכנס: ליד $0$ הפונקציה מתנהגת כמו $x^{-1/2}$, ובאינסוף כמו $x^{-2}$'
-        correct: true
-        feedback: >-
-          נכון. מפצלים ב-$1$. ליד $0$: $\sqrt x\cdot f(x)=\frac{\sqrt x}{\sqrt x+x^2}\to1$ ו-$p=\frac12<1$. באינסוף:
-          $x^2f(x)\to1$ ו-$p=2>1$. שני החלקים מתכנסים (הערך כ-$2.418$).
-      - text: 'מתבדר: ליד $0$ הפונקציה לא חסומה'
-        feedback: >-
-          פונקציה לא חסומה יכולה לתחום שטח סופי. ליד $0$ היא כמו $\frac1{\sqrt x}$, שהאינטגרל שלה על $(0,1]$ הוא $2$.
-        misconception: MC-c3-unbounded-means-divergent
-      - text: 'מתכנס: מספיק לבדוק באינסוף, ושם היא כמו $x^{-2}$'
-        feedback: >-
-          המסקנה נכונה והנימוק חסר: יש נקודה בעייתית גם ב-$0$, וצריך לבדוק גם אותה. עם $\frac{1}{x+x^2}$ אותו נימוק היה
-          נותן "מתכנס", והאינטגרל שם מתבדר ליד $0$.
-        misconception: MC-c3-one-endpoint-enough
-      - text: 'מתבדר: ליד $0$ הפונקציה כמו $x^{-1/2}$, ו-$\frac12<1$'
-        feedback: >-
-          ליד $0$ התנאי להתכנסות הוא $p<1$, ו-$\frac12<1$, ולכן החלק הזה מתכנס.
-        misconception: MC-c3-p-test-reversed
-
-  - id: Q-3.3-classify
+  - id: Q-3.3-extra-hypothesis
     type: multi
-    objectives: [OBJ-3.3-3]
+    objectives: [OBJ-3.3-2]
     qualitative: true
     level: mid
     prompt: >-
-      אילו מהאינטגרלים הבאים מתכנסים? סמנו את כולם.
+      $f$ אינטגרבילית בכל $[1,R]$, ו-$\int_1^\infty f$ מתכנס. אילו מההנחות הבאות, כל אחת לבדה, מבטיחות ש-$f(x)\to0$
+      כש-$x\to\infty$? סמנו את כולן.
     choices:
-      - text: '$\int_0^1\frac{dx}{\sqrt{\sin x}}$'
-        correct: true
-        feedback: 'נכון: $\frac{\sqrt x}{\sqrt{\sin x}}\to1$, כלומר כמו $x^{-1/2}$ ליד $0$.'
-      - text: '$\int_1^\infty\frac{\ln x}{x^2}\,dx$'
+      - text: '$f$ יורדת ב-$[1,\infty)$'
         correct: true
         feedback: >-
-          נכון: $\frac{x^{3/2}\ln x}{x^2}=\frac{\ln x}{\sqrt x}\to0$, ולכן מנקודה מסוימת $\frac{\ln x}{x^2}\le x^{-3/2}$.
-          הלוגריתם "אוכל" רק חלק קטן מהחזקה.
-      - text: '$\int_2^\infty\frac{dx}{x\ln^2x}$'
+          נכון. לפונקציה מונוטונית יש גבול באינסוף (מסקנה 4.6.10 באינפי 1), ולפי טענה 3.3.3 (ב) הוא $0$.
+      - text: '$f$ רציפה במידה שווה ב-$[1,\infty)$'
         correct: true
-        feedback: 'נכון: $\int_2^R\frac{dx}{x\ln^2x}=\frac1{\ln2}-\frac{1}{\ln R}\to\frac{1}{\ln2}$.'
-      - text: '$\int_0^1\frac{dx}{\sin x}$'
         feedback: >-
-          $\frac{x}{\sin x}\to1$, כלומר כמו $\frac1x$ ליד $0$: המקרה הגבולי $p=1$, שמתבדר.
-        misconception: MC-c3-borderline-p-one
-      - text: '$\int_2^\infty\frac{dx}{x\ln x}$'
+          נכון. אחרת יש $\delta$ אחד שעליו $f$ נשארת רחוקה מאפס סביב נקודות רחוקות כרצוננו, וקריטריון קושי נכשל (דוגמה 5
+          בשיעור).
+      - text: '$\lim_{x\to\infty}f(x)$ קיים'
+        correct: true
         feedback: >-
-          $\int_2^R\frac{dx}{x\ln x}=\ln\ln R-\ln\ln2\to\infty$. גורם $\ln x$ אחד לא מספיק; $\ln^2x$ כבר כן.
-        misconception: MC-c3-log-beats-power
+          נכון: זו טענה 3.3.3 (ב). אם הגבול קיים, הוא $0$.
+      - text: '$f$ רציפה ואי-שלילית'
+        feedback: >-
+          פונקציית הקוצים רציפה ואי-שלילית, האינטגרל שלה מתכנס, ו-$f(n)=1$ לכל $n\ge2$.
+        misconception: MC-c3-integrand-to-zero-needed
+      - text: '$f$ רציפה וחסומה'
+        feedback: >-
+          גם כאן פונקציית הקוצים: היא חסומה ב-$1$, ואינה שואפת לאפס.
+        misconception: MC-c3-integrand-to-zero-needed
 
-  - id: Q-3.3-ln-sqrt
-    type: twotier
-    objectives: [OBJ-3.3-3, OBJ-3.3-1]
-    qualitative: true
-    level: mid
-    prompt: >-
-      נכון או לא נכון: $\int_0^1\frac{\ln x}{\sqrt x}\,dx$ מתכנס.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: >-
-          נכון, וערכו $-4$ (בחלקים: $\left[2\sqrt x\ln x-4\sqrt x\right]_\varepsilon^1\to-4$).
-      - text: לא נכון
-        feedback: >-
-          שני הגורמים לא חסומים ליד $0$, אבל $|\ln x|$ גדל לאט מכל חזקה שלילית של $x$, והמכפלה עדיין מתנהגת טוב מספיק.
-        misconception: MC-c3-unbounded-means-divergent
-    reasons:
-      - text: '$x^{1/4}\ln x\to0$, ולכן $0\le-\frac{\ln x}{\sqrt x}\le x^{-3/4}$ ליד $0$, ו-$\frac34<1$'
-        correct: true
-        feedback: >-
-          בדיוק. הפונקציה שלילית ב-$(0,1)$, ולכן משווים את $-f\ge0$. גורם לוגריתמי ליד $0$ עולה לכל היותר "חזקה
-          קטנה כרצוננו".
-      - text: 'מכפלה של שתי פונקציות לא חסומות לא חסומה, ולכן האינטגרל מתבדר'
-        feedback: >-
-          חוסר חסימות לא קובע: $\frac{1}{\sqrt x}$ לא חסומה ו-$\int_0^1\frac{dx}{\sqrt x}=2$. מה שקובע הוא קצב הגדילה.
-        misconception: MC-c3-unbounded-means-divergent
-      - text: 'השוואה גבולית עם $x^{-1/2}$: המנה $\ln x\to-\infty$, ולכן מתבדר'
-        feedback: >-
-          מנה ששואפת ל-$\pm\infty$ אומרת רק ש-$|f|$ גדולה מ-$g$ ליד $0$, וזה מעביר התבדרות של $\int g$, לא התכנסות. צריך
-          פונקציית השוואה אחרת, $x^{-3/4}$.
-        misconception: MC-c3-limit-comparison-zero-case
-
-  - id: Q-3.3-param
+  - id: Q-3.3-cauchy-statement
     type: mc
-    objectives: [OBJ-3.3-3]
-    level: exam
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    level: basic
     prompt: >-
-      לאילו ערכים ממשיים של $a$ מתכנס $\int_0^\infty\frac{x^a}{1+x^3}\,dx$?
+      $f$ אינטגרבילית בכל קטע $[a,R]$. מהו קריטריון קושי להתכנסות של $\int_a^\infty f(x)\,dx$?
     choices:
-      - text: '$-1<a<2$'
+      - text: 'לכל $\varepsilon>0$ יש $M$ כך שלכל $R_2>R_1>M$: $\left|\int_{R_1}^{R_2}f\right|<\varepsilon$'
         correct: true
         feedback: >-
-          נכון. ליד $0$ הפונקציה כמו $x^a=\frac{1}{x^{-a}}$: צריך $-a<1$, כלומר $a>-1$. באינסוף היא כמו
-          $x^{a-3}=\frac1{x^{3-a}}$: צריך $3-a>1$, כלומר $a<2$. שני החלקים צריכים להתכנס.
-      - text: '$a<2$'
+          נכון. זה קריטריון קושי לגבול של הפונקציה $F(R)=\int_a^R f$ כש-$R\to\infty$, כי $F(R_2)-F(R_1)=\int_{R_1}^{R_2}f$.
+      - text: 'לכל $\varepsilon>0$ יש $M$ כך שלכל $x>M$: $|f(x)|<\varepsilon$'
         feedback: >-
-          זה רק התנאי באינסוף. ב-$0$ יש נקודה בעייתית כש-$a<0$: עם $a=-2$ הפונקציה כמו $\frac1{x^2}$ ליד $0$, והאינטגרל מתבדר.
-        misconception: MC-c3-one-endpoint-enough
-      - text: '$-1\le a\le2$'
+          זה אומר ש-$f\to0$, וזה לא מספיק ($\frac1x$) וגם לא נחוץ (קוצים צרים).
+        misconception: MC-c3-integrand-to-zero-needed
+      - text: 'לכל $\varepsilon>0$ יש $M$ כך שלכל $R>M$: $\left|\int_{R}^{R+1}f\right|<\varepsilon$'
         feedback: >-
-          בקצוות $a=-1$ ו-$a=2$ מתקבל המקרה הגבולי $\frac1x$ (ליד $0$ או באינסוף), שמתבדר.
-        misconception: MC-c3-borderline-p-one
-      - text: 'לאף $a$'
+          חלון ברוחב קבוע לא מספיק: $\int_R^{R+1}\frac{dx}{x}=\ln\left(1+\frac1R\right)\to0$, ובכל זאת
+          $\int_1^\infty\frac{dx}{x}$ מתבדר. הקריטריון דורש כל $R_2>R_1>M$.
+        misconception: MC-c3-cauchy-fixed-window
+      - text: 'לכל $\varepsilon>0$ יש $N$ כך שלכל $m>n>N$ טבעיים: $\left|\int_{n}^{m}f\right|<\varepsilon$'
         feedback: >-
-          זה יוצא כשמחליפים את התנאים: $p>1$ ליד $0$ ו-$p<1$ באינסוף. הנכון הפוך: ליד $0$ $p<1$, באינסוף $p>1$.
-        misconception: MC-c3-p-test-reversed
+          זה קריטריון קושי לסדרה $\int_a^n f$ בלבד. עם $f(x)=\sin(2\pi x)$ כל האינטגרלים בין מספרים טבעיים הם $0$,
+          והאינטגרל מתבדר.
+        misconception: MC-c3-integer-limits-enough
 
-  - id: Q-3.3-no-monotone
+  - id: Q-3.3-spikes
+    type: twotier
+    objectives: [OBJ-3.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $f$ רציפה ואי-שלילית ב-$[1,\infty)$ ו-$\int_1^\infty f(x)\,dx$ מתכנס, אז $f(x)\to0$
+      כש-$x\to\infty$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. לטורים "האיבר הכללי שואף לאפס" הוא תנאי הכרחי; לאינטגרלים אין מקבילה כזו, גם לא לפונקציה רציפה וחיובית.
+      - text: נכון
+        feedback: >-
+          זה נכון לטורים, לא לאינטגרלים. פונקציה יכולה לחזור לגובה $1$ שוב ושוב, בקוצים צרים יותר ויותר, ולתחום
+          שטח סופי.
+        misconception: MC-c3-integrand-to-zero-needed
+    reasons:
+      - text: >-
+          סביב כל $n\ge2$ קוץ משולש בגובה $1$ ובבסיס $\frac{2}{n^2}$ (ו-$f=0$ מחוץ לקוצים): $f(n)=1$, ו-$\int_1^R f$ עולה וחסום
+          על ידי $\sum_{n=2}^{\infty}\frac1{n^2}<1$
+        correct: true
+        feedback: >-
+          בדיוק. שטח הקוץ ה-$n$ הוא $\frac12\cdot\frac{2}{n^2}\cdot1=\frac{1}{n^2}$, ו-$\sum_{n=2}^{\infty}\frac1{n^2}\le\sum_{n=2}^{\infty}\frac{1}{n(n-1)}=1$
+          (טור טלסקופי, אינפי 1). הקוצים זרים כי $\frac{1}{n^2}\le\frac14$.
+          $f\ge0$, ולכן $R\mapsto\int_1^R f$ מונוטונית, וחסומה, ולכן מתכנסת. ובכל זאת $f(n)=1$ לכל $n\ge2$.
+      - text: 'אם $f$ לא שואפת לאפס, יש $\varepsilon$ שמעליו $f$ נמצאת לאינסוף $x$, ולכן השטח אינסופי'
+        feedback: >-
+          "לאינסוף $x$" יכול להיות קבוצה של קטעים שאורכיהם הולכים וקטנים, כמו בסיסי הקוצים, וסכום האורכים סופי.
+        misconception: MC-c3-integrand-to-zero-needed
+      - text: 'לפי קריטריון קושי $|f(x)|<\varepsilon$ לכל $x$ גדול מספיק'
+        feedback: >-
+          קריטריון קושי מדבר על האינטגרלים $\int_{R_1}^{R_2}f$, לא על ערכי $f$. קוץ צר וגבוה תורם אינטגרל קטן.
+        misconception: MC-c3-integrand-to-zero-needed
+
+  - id: Q-3.3-limit-zero
+    type: twotier
+    objectives: [OBJ-3.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f$ רציפה ב-$[1,\infty)$, $\int_1^\infty f(x)\,dx$ מתכנס, והגבול $L=\lim_{x\to\infty}f(x)$ **קיים**. האם בהכרח $L=0$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: >-
+          נכון. מה שהקוצים מראים הוא ש-$f$ יכולה שלא להתכנס; אם היא מתכנסת, הגבול חייב להיות $0$.
+      - text: לא, למשל פונקציה עם קוצים
+        feedback: >-
+          לפונקציה עם הקוצים אין גבול באינסוף ($f(n)=1$ ו-$f\left(n+\frac12\right)=0$). כאן נתון שהגבול קיים.
+        misconception: MC-c3-integrand-to-zero-needed
+    reasons:
+      - text: >-
+          אם $L>0$, יש $M$ כך ש-$f(x)>\frac L2$ לכל $x>M$, ואז $\int_M^R f\ge\frac L2(R-M)\to\infty$, בסתירה
+          לקריטריון קושי (ואם $L=\infty$, אותו טיעון עם $f>1$ מנקודה מסוימת); עבור $L<0$ או $L=-\infty$ מפעילים אותו על $-f$
+        correct: true
+        feedback: >-
+          בדיוק. מהגדרת הגבול עם $\varepsilon=\frac{L}{2}$, ואז השטח בחלונות הארוכים $[M,R]$ לא קטן. עבור $L<0$ מפעילים
+          את אותו טיעון על $-f$, שגם האינטגרל שלה מתכנס.
+      - text: 'כל אינטגרל מוכלל מתכנס מחייב $f\to0$, ולכן גם כאן'
+        feedback: >-
+          הטענה הכללית לא נכונה (פונקציית הקוצים). צריך להשתמש בכך שהגבול קיים.
+        misconception: MC-c3-integrand-to-zero-needed
+      - text: 'מהתכנסות האינטגרל נובע ש-$f$ יורדת מנקודה מסוימת, ופונקציה יורדת עם אינטגרל מתכנס שואפת ל-$0$'
+        feedback: >-
+          התכנסות האינטגרל לא אומרת דבר על מונוטוניות: פונקציית הקוצים עולה ויורדת בלי סוף, והאינטגרל שלה מתכנס. צריך
+          להשתמש רק בכך שהגבול קיים.
+        misconception: MC-c3-integrand-to-zero-needed
+
+  - id: Q-3.3-cauchy-proof
+    type: rank
+    objectives: [OBJ-3.3-1]
+    level: mid
+    prompt: >-
+      הוכחת הכיוון הראשון של קריטריון קושי: אם $\int_a^\infty f$ מתכנס, אז לכל $\varepsilon>0$ יש $M$ כך
+      ש-$\left|\int_{R_1}^{R_2}f\right|<\varepsilon$ לכל $R_2>R_1>M$. נסמן $F(R)=\int_a^R f$ ו-$L=\int_a^\infty f$; לפי
+      ההנחה $F(R)\to L$ כש-$R\to\infty$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: eps
+        label: 'יהי $\varepsilon>0$.'
+      - id: M
+        label: 'מהגדרת הגבול באינסוף יש $M$ כך ש-$|F(R)-L|<\frac\varepsilon2$ לכל $R>M$.'
+      - id: add
+        label: 'לכל $R_2>R_1>M$, מהאדיטיביות של האינטגרל (שיעור 1.4): $\int_{R_1}^{R_2}f=F(R_2)-F(R_1)$.'
+      - id: tri
+        label: 'לפי אי-שוויון המשולש: $|F(R_2)-F(R_1)|\le|F(R_2)-L|+|L-F(R_1)|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$.'
+      - id: end
+        label: '$\varepsilon$ היה כלשהו, ולכן לכל $\varepsilon>0$ מצאנו $M$ כנדרש.'
+    order: [eps, M, add, tri, end]
+    correctFeedback: >-
+      נכון. זו אותה הוכחה כמו "סדרה מתכנסת היא סדרת קושי", עם $F(R)$ במקום $a_n$. הכיוון ההפוך משתמש בשלמות,
+      דרך הסדרה $F(a+n)$: מתנאי קושי היא סדרת קושי, ולכן מתכנסת לגבול $L$, ואז התנאי נותן $|F(R)-L|\le\varepsilon$
+      לכל $R$ גדול מספיק (משפט 3.3.1).
+    wrongFeedback: >-
+      $M$ תלוי ב-$\varepsilon$, ולכן $\varepsilon$ נבחר קודם. רק אחרי ש-$M$ נמצא אפשר לדבר על $R_2>R_1>M$, לכתוב את
+      $\int_{R_1}^{R_2}f$ כהפרש ולחסום אותו. המשפט "$\varepsilon$ היה כלשהו" סוגר את ההוכחה.
+
+  - id: Q-3.3-abs-sin-cauchy
+    type: twotier
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      האם $\int_1^\infty\frac{|\sin x|}{x}\,dx$ מתכנס?
+    choices:
+      - text: לא, הוא מתבדר
+        correct: true
+        feedback: >-
+          נכון. האינטגרנד שואף לאפס, אבל השטח בחלונות $[n\pi,2n\pi]$, שרוחבם גדל, אינו קטן.
+      - text: כן, הוא מתכנס
+        feedback: >-
+          $\frac{|\sin x|}{x}\le\frac1x\to0$, אבל גם $\frac1x\to0$ ו-$\int_1^\infty\frac{dx}{x}$ מתבדר: שאיפה לאפס אינה מספיקה.
+          בדקו את $\int_{n\pi}^{2n\pi}\frac{|\sin x|}{x}\,dx$.
+        misconception: MC-c3-integrand-to-zero-enough
+    reasons:
+      - text: >-
+          לכל $n\in\mathbb{N}$, על $[n\pi,2n\pi]$ מתקיים $\frac1x\ge\frac1{2n\pi}$, ולכן
+          $\int_{n\pi}^{2n\pi}\frac{|\sin x|}{x}\,dx\ge\frac{1}{2n\pi}\int_{n\pi}^{2n\pi}|\sin x|\,dx=\frac{2n}{2n\pi}=\frac1\pi$;
+          לכן תנאי קושי נכשל עם $\varepsilon=\frac1\pi$
+        correct: true
+        feedback: >-
+          בדיוק. $\int_{n\pi}^{2n\pi}|\sin x|\,dx=2n$, כי על כל אחד מ-$n$ הקטעים $[k\pi,(k+1)\pi]$ השטח הוא $2$. לכל $M$ יש
+          $n$ עם $n\pi>M$, ואז $R_1=n\pi$, $R_2=2n\pi$ נותנים $\left|\int_{R_1}^{R_2}f\right|\ge\frac1\pi$: משפט 3.3.1 אומר
+          שהאינטגרל מתבדר. האינטגרנד אי-שלילי, ולכן גם $\int_1^\infty\frac{|\sin x|}{x}\,dx=\infty$ (טענה 3.3.2).
+      - text: '$0\le\frac{|\sin x|}{x}\le\frac1x$, ו-$\frac1x\to0$; לכן האינטגרל מתכנס'
+        feedback: >-
+          החסם $\frac1x$ שואף לאפס, אבל האינטגרל שלו מתבדר, ולכן אינו נותן דבר. שאיפה לאפס של האינטגרנד אינה מספיקה.
+        misconception: MC-c3-integrand-to-zero-enough
+      - text: >-
+          $\int_R^{R+\pi}\frac{|\sin x|}{x}\,dx\le\frac1R\int_R^{R+\pi}|\sin x|\,dx=\frac2R\to0$; לכן תנאי קושי מתקיים
+          והאינטגרל מתכנס
+        feedback: >-
+          החישוב נכון, אבל זה חלון ברוחב קבוע $\pi$. קריטריון קושי דורש כל $R_2>R_1>M$, וחלונות ארוכים, כמו
+          $[n\pi,2n\pi]$, נושאים שטח של לפחות $\frac1\pi$.
+        misconception: MC-c3-cauchy-fixed-window
+
+  - id: Q-3.3-slope-bound
     type: twotier
     objectives: [OBJ-3.3-2]
     qualitative: true
     level: exam
     prompt: >-
-      נכון או לא נכון: אם $f$ רציפה ואי-שלילית ב-$[1,\infty)$ והטור $\sum_{n=1}^{\infty}f(n)$ מתכנס, אז $\int_1^\infty f$ מתכנס.
+      $f$ רציפה ב-$[0,\infty)$, $|f(x)-f(y)|\le|x-y|$ לכל $x,y\ge0$, ו-$\int_0^\infty f$ מתכנס. האם בהכרח $f(x)\to0$
+      כש-$x\to\infty$?
     choices:
-      - text: לא נכון
+      - text: כן
         correct: true
         feedback: >-
-          נכון. בלי מונוטוניות הערכים בנקודות הטבעיות לא מייצגים את הפונקציה.
-      - text: נכון, לפי מבחן האינטגרל
+          נכון. התנאי על $f$ אומר שהיא רציפה במידה שווה, עם $\delta=\varepsilon$, וזה המצב של דוגמה 5 בשיעור.
+      - text: 'לא: פונקציית הקוצים היא דוגמה נגדית'
         feedback: >-
-          מבחן האינטגרל דורש ש-$f$ יורדת. בלעדיו: $f(x)=\sin^2(\pi x)$, $f(n)=0$, והאינטגרל מתבדר.
-        misconception: MC-c3-integral-test-no-monotone
+          פונקציית הקוצים אינה מקיימת את התנאי: $f(n)=1$ ו-$f\left(n+\frac1{n^2}\right)=0$, כלומר הפרש $1$ בין נקודות
+          שהמרחק ביניהן $\frac1{n^2}<1$. הקוצים צרים בדיוק כי הם תלולים, והתנאי אוסר שיפוע גדול מ-$1$.
+        misconception: MC-c3-integrand-to-zero-needed
     reasons:
-      - text: '$f(x)=\sin^2(\pi x)$: $f(n)=0$ לכל $n$, ו-$\int_1^R f=\frac{R-1}{2}-\frac{\sin(2\pi R)}{4\pi}\to\infty$'
+      - text: >-
+          אילו $f\not\to0$, היו $\varepsilon>0$ ו-$x_n\to\infty$ עם $|f(x_n)|\ge\varepsilon$. לפי התנאי, על
+          $\left[x_n,x_n+\frac\varepsilon2\right]$ מתקיים $|f(x)-f(x_n)|\le\frac\varepsilon2$, ולכן $f$ אינה מחליפה שם סימן ו-$|f|\ge\frac\varepsilon2$;
+          אז $\left|\int_{x_n}^{x_n+\varepsilon/2}f\right|\ge\frac{\varepsilon^2}4$, וקריטריון קושי נכשל
         correct: true
         feedback: >-
-          בדיוק. ($\sin^2(\pi x)=\frac{1-\cos(2\pi x)}{2}$.) גם הכיוון השני נכשל בלי מונוטוניות: פונקציית הקוצים של שיעור
-          3.1 מקיימת $f(n)=1$ והאינטגרל שלה מתכנס.
-      - text: 'בהוכחת מבחן האינטגרל משתמשים רק בכך ש-$f\ge0$'
+          בדיוק. אם $f(x_n)\ge\varepsilon$, אז $f(x)\ge f(x_n)-\frac\varepsilon2\ge\frac\varepsilon2$ בכל החלון (ובמקרה
+          $f(x_n)\le-\varepsilon$, $f\le-\frac\varepsilon2$). החלון ברוחב $\frac\varepsilon2$ זהה לכל $n$: זה ה-$\delta$ האחד של
+          רציפות במידה שווה.
+      - text: 'התנאי אומר ש-$f$ חסומה, ופונקציה חסומה שהאינטגרל שלה מתכנס שואפת לאפס'
         feedback: >-
-          ההוכחה משתמשת ב-$f(k+1)\le f(x)\le f(k)$ בקטע $[k,k+1]$, כלומר בכך ש-$f$ יורדת.
-        misconception: MC-c3-integral-test-no-monotone
-      - text: 'האינטגרל שווה לסכום הטור, ולכן סופי'
+          שני החלקים לא נכונים. $f(x)=x$ מקיימת את התנאי ואינה חסומה; ופונקציית הקוצים חסומה ב-$1$, האינטגרל שלה מתכנס, והיא
+          אינה שואפת לאפס.
+        misconception: MC-c3-integrand-to-zero-needed
+      - text: 'כל פונקציה רציפה שהאינטגרל שלה על קרן מתכנס שואפת לאפס, והתנאי על $f$ מיותר'
         feedback: >-
-          גם לפונקציה יורדת האינטגרל והסכום אינם שווים; המבחן נותן רק "מתכנסים יחד".
-        misconception: MC-c3-sum-equals-integral
-
-  - id: Q-3.3-test-proof
-    type: rank
-    objectives: [OBJ-3.3-2]
-    level: exam
-    prompt: >-
-      הוכחת מבחן האינטגרל: $f$ חיובית ויורדת ב-$[1,\infty)$, ו-$S_n=\sum_{k=1}^{n}f(k)$. הוכיחו ש-$\sum f(n)$
-      מתכנס אם ורק אם $\int_1^\infty f$ מתכנס.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון: כל שלב משתמש במה שלפניו.'
-    items:
-      - id: mono
-        label: '$f$ יורדת, ולכן לכל $k$ ולכל $x\in[k,k+1]$: $f(k+1)\le f(x)\le f(k)$.'
-      - id: integ
-        label: '$f$ מונוטונית ולכן אינטגרבילית (שיעור 1.3). מהשורה הקודמת וממונוטוניות האינטגרל, על קטע באורך $1$: $f(k+1)\le\int_k^{k+1}f\le f(k)$.'
-      - id: sum
-        label: 'סוכמים את השורה הקודמת על $k=1,\dots,n-1$: $S_n-f(1)\le\int_1^n f\le S_{n-1}$.'
-      - id: both
-        label: '$f\ge0$, ולכן $(S_n)$ ו-$R\mapsto\int_1^R f$ עולות. לפי שורת הסכימה, אם האחת חסומה גם השנייה חסומה; ועולה וחסומה מתכנסת (טענה 3.2.3; משפט 3.4.1 באינפי 1).'
-    order: [mono, integ, sum, both]
-    correctFeedback: >-
-      נכון. אותו אי-שוויון של שלב הסכימה נותן גם את הערכת הזנב: $\int_{N+1}^\infty f\le\sum_{n>N}f(n)\le\int_N^\infty f$.
-    wrongFeedback: >-
-      כל שלב נשען על הקודם: הכליאה של $f$ בקטע אחד, ממנה הכליאה של האינטגרל על הקטע, את זו סוכמים, ורק מהסכום מסיקים
-      ששני הצדדים חסומים יחד. האינטגרביליות נכנסת בשלב השני, כי רק שם מופיע אינטגרל.
+          פונקציית הקוצים רציפה, האינטגרל שלה מתכנס, ו-$f(n)=1$. התנאי על $f$ הוא בדיוק מה שמונע קוצים צרים.
+        misconception: MC-c3-integrand-to-zero-needed

@@ -22,7 +22,7 @@ questions:
       - text: '$f$ אינטגרבילית בכל קטע $[a,R]$, ו-$f(x)\to0$ כש-$x\to\infty$'
         feedback: >-
           שאיפה לאפס לא מספיקה: $\frac1x\to0$ ו-$\int_1^R\frac{dx}{x}=\ln R\to\infty$. וגם לא נחוצה, כמו שנראה בשיעור
-          3.2.
+          3.3.
         misconception: MC-c3-integrand-to-zero-enough
       - text: '$f$ אינטגרבילית בכל קטע $[a,n]$, $n\in\mathbb{N}$, והסדרה $\int_a^n f(x)\,dx$ מתכנסת'
         feedback: >-

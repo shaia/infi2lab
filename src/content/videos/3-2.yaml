@@ -1,20 +1,17 @@
-# Videos of lesson 3.2 (substitution, the Cauchy criterion and convergence without f → 0). Verified by YouTube oEmbed on
-# 2026-11-30 (HTTP 200, title and channel as below). The segment and its content come from the chapter list in the video's
-# description (0:00 … 29:17), read on its watch page in this session; the video itself was not watched. No video on the
-# Cauchy criterion for improper integrals or on substitution in them, in Hebrew or with a usable description, was found by
-# search in this session.
-- id: v-3-2-sheiner-positive
-  youtubeId: cCjIuWrjacE
-  title: ארז שיינר מציג - מבחני השוואה לאינטגרלים לא אמיתיים
-  channel: Erez Sheiner
-  lang: he
-  captions: [he]
-  start: 165
-  end: 531
-  minutes: 6
+# Videos of lesson 3.2 (substitution in an improper integral). Verified by YouTube oEmbed on 2026-12-01 (HTTP 200,
+# title and channel as below). The content claim comes only from the description on the watch page, read in this session
+# ("This video demonstrates how to compute an improper integral on an infinite interval using a substitution."; length
+# 4:05, English automatic captions); the video itself was not watched and has no chapter list, so no segment is set.
+# Searched in this session in Hebrew and English: the Hebrew videos found (Erez Sheiner's introduction to improper
+# integrals, a "direct computation" exercise) do not mention substitution in their titles, descriptions or chapters.
+- id: v-3-2-drv-substitution
+  youtubeId: W1mZ_2SkX54
+  title: 1b. Improper Integral with substitution
+  channel: Dr V's Mathematics Videos
+  lang: en
+  captions: [en]
+  minutes: 4
   why: >-
-    לפי רשימת הפרקים בתיאור הסרטון: מ-2:45 האינטגרל מוצג כפונקציית שטח, מ-3:34 מוסבר שהשטח של פונקציה חיובית מונוטוני,
-    ומ-6:36 נדונים החסימות והסדר של פונקציות שטח, עד 8:51. זה התוכן של טענה 3.2.3: לפונקציה אי-שלילית האינטגרל החלקי
-    עולה, ולכן מתכנס בדיוק כשהוא חסום. בסרטון האינטגרל המוכלל נקרא בשם אחר. ההמשך, מבחני ההשוואה, הוא החומר של
-    שיעור 3.3.
-  verified: 2026-11-30
+    לפי התיאור של הסרטון: חישוב של אינטגרל מוכלל על קרן בעזרת הצבה, בסרטון קצר של כארבע דקות. השוו לטענה 3.2.1: בדקו
+    בעצמכם בזמן הצפייה מהי $\varphi$, לאן עוברים הקצה הרגיל והנקודה הבעייתית, ואיזה סעיף של הטענה מצדיק את המעבר.
+  verified: 2026-12-01

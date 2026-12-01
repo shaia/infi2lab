@@ -1,30 +1,28 @@
-# Videos of lesson 3.5 (the Gamma function, enrichment). Each id verified by YouTube oEmbed on 2026-11-30 (HTTP 200,
-# title and channel as below); lengths from the watch page's lengthSeconds; content only from the title, the
-# description and its chapter list.
-- id: v-3-5-gauss-he
-  youtubeId: LXL_djg0Q2Y
-  title: אינטגרל גאוסיאני
-  channel: With.Probability.1
+# Videos of lesson 3.5 (absolute and conditional convergence; Dirichlet and Abel for improper integrals). Found by a
+# YouTube search in this session; each id verified by YouTube oEmbed on 2026-11-30 (HTTP 200, title and channel as
+# below). Lengths from the watch page's lengthSeconds (1315 s and 496 s). Neither video has a description, chapters or
+# caption tracks, so `why` rests on the title alone.
+- id: v-3-5-lalezari-dirichlet
+  youtubeId: 1M_eF7zVKFg
+  title: אינפי 2 - 33 - אינטגרלים מוכללים בקטעים לא סופיים - מבחן דיריכלה
+  channel: Alon Lalezari - אלון ללזרי
   lang: he
   captions: []
   start: 0
-  minutes: 16
+  minutes: 22
   why: >-
-    סרטון בעברית על האינטגרל של גאוס, מערוץ של מרצה שעוסק בתמחור נגזרים פיננסיים (לפי התיאור). התיאור אינו
-    אומר באיזו דרך מחושב שם האינטגרל. בשיעור הערך $\sqrt\pi$ הוכח בלי אינטגרלים בשני משתנים, בכליאה בין
-    אינטגרלי וואליס (למה 3.5.5א); אם בסרטון מעלים את האינטגרל בריבוע ועוברים לקואורדינטות קוטביות, זו ההוכחה
-    שההערה אחרי משפט 3.5.5 מזכירה, ושצריכה אינטגרל כפול.
+    לפי הכותרת: שיעור מסדרת הרצאות באינפי 2 על מבחן דיריכלה לאינטגרלים מוכללים על קרן. השוו את הניסוח שלו למשפט
+    3.5.3: איזו הנחה נדרשת על $\int_a^R f$, איזו על $g$, והאם גם שם ההוכחה עוברת דרך אינטגרציה בחלקים וקריטריון קושי.
   verified: 2026-11-30
-- id: v-3-5-factorial-lines
-  youtubeId: v_HeaeUUOnc
-  title: How to Take the Factorial of Any Number
-  channel: Lines That Connect
-  lang: en
-  captions: [en]
+- id: v-3-5-lalezari-practice
+  youtubeId: GtogRHnyKgY
+  title: אינפי 2 - תרגול אינטגרלים מוכללים - מבחן דיריכלה ומבחני השוואה
+  channel: Alon Lalezari - אלון ללזרי
+  lang: he
+  captions: []
   start: 0
-  minutes: 27
+  minutes: 8
   why: >-
-    לפי התיאור ורשימת הפרקים: גזירה של הרחבה של העצרת לכל מספר, מנוסחת הנסיגה דרך לוגריתמים ועד פונקציית גמא,
-    עם אנימציות. שימו לב לפרק "Our Constraints": בשיעור ראינו שנוסחת הנסיגה ו-$\Gamma(1)=1$ לבדן אינן קובעות את
-    $\Gamma\left(\tfrac12\right)$; חפשו אילו תנאים, מעבר לנוסחת הנסיגה, הסרטון דורש מההרחבה.
+    לפי הכותרת: תרגול קצר על אינטגרלים מוכללים עם מבחן דיריכלה ומבחני ההשוואה. לפני כל תרגיל עצרו ושאלו: האם
+    הפונקציה אי-שלילית (ואז מבחן ההשוואה), או שהסימן מתחלף (ואז בהחלט, או דיריכלה)?
   verified: 2026-11-30

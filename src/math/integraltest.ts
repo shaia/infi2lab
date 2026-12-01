@@ -2,9 +2,9 @@
  * MODEL SPECIFICATION
  *
  * System:        a function f >= 0 on [n0, inf), its values f(n) at the integers, the partial sums S_N = sum_{n=n0}^{N} f(n),
- *                the integrals of f by an exact antiderivative F, the tail bounds of corollary 3.3.7
+ *                the integrals of f by an exact antiderivative F, the tail bounds of corollary 3.4.7
  *                (Finf - F(N+1) < R_N < Finf - F(N), for a convergent decreasing f) and the difference
- *                d_N = S_N - int_{n0}^{N} f of corollary 3.3.8. Six presets: 1/x^2, 1/x, x^(-3/2), 1/(x ln^2 x), 1/(x ln x)
+ *                d_N = S_N - int_{n0}^{N} f of corollary 3.4.8. Six presets: 1/x^2, 1/x, x^(-3/2), 1/(x ln^2 x), 1/(x ln x)
  *                and |sin(pi x)| (the one preset that is not decreasing).
  * Dynamics:      none; the "time" is N in [n0, 10^6].
  * Boundary:      prefix sums are cached up to 10^6 with Kahan summation; N is an integer, clamped to [n0, 10^6] (partialSum
@@ -186,14 +186,14 @@ export interface Sandwich {
   upper: number;
 }
 
-/** 3.3.6 (a): int_{n0}^{N+1} f <= S_N <= f(n0) + int_{n0}^{N} f, for a decreasing f */
+/** 3.4.6 (a): int_{n0}^{N+1} f <= S_N <= f(n0) + int_{n0}^{N} f, for a decreasing f */
 export function sandwich(id: SeriesId, N: number): Sandwich {
   const p = SERIES_PRESETS[id];
   const n = Math.max(p.n0, clampN(p, N));
   return { lower: integral(id, p.n0, n + 1), S: partialSum(id, n), upper: p.f(p.n0) + integral(id, p.n0, n) };
 }
 
-/** 3.3.7: [Finf - F(N+1), Finf - F(N)] bounds R_N = sum_{n>N} f(n); convergent presets only (else null) */
+/** 3.4.7: [Finf - F(N+1), Finf - F(N)] bounds R_N = sum_{n>N} f(n); convergent presets only (else null) */
 export function tailBounds(id: SeriesId, N: number): [number, number] | null {
   const p = SERIES_PRESETS[id];
   if (p.Finf === undefined) return null;

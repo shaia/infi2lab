@@ -1,46 +1,57 @@
-# Misconceptions first detected in lesson 3.5 (the Gamma function, enrichment).
-- id: MC-c3-gamma-shift
-  title: מזיזים באחד את הקשר בין פונקציית גמא לעצרת
+# Misconceptions first detected in lesson 3.5 (absolute and conditional convergence; Dirichlet and Abel).
+- id: MC-c3-conv-implies-abs
+  title: חושבים שאינטגרל מוכלל מתכנס מתכנס גם בהחלט
   belief: >-
-    $\Gamma(n)=n!$, או $\Gamma(s+1)=(s+1)\Gamma(s)$.
+    אם $\int_a^\infty f$ מתכנס, אז גם $\int_a^\infty|f|$ מתכנס.
   truth: >-
-    $\Gamma(s+1)=s\,\Gamma(s)$ ו-$\Gamma(1)=1$, ולכן $\Gamma(n+1)=n!$ ו-$\Gamma(n)=(n-1)!$. למשל
-    $\Gamma(5)=\int_0^\infty x^4e^{-x}\,dx=4!=24$.
-  remedy: { lesson: '3.5', anchor: 'gamma-recursion', label: 'נוסחת הנסיגה של גמא והעצרת' }
+    רק הכיוון ההפוך נכון. $\int_1^\infty\frac{\sin x}{x}\,dx$ מתכנס (דיריכלה), ואילו $\int_\pi^\infty\frac{|\sin x|}{x}\,dx$
+    מתבדר: בכל קטע $[k\pi,(k+1)\pi]$ האינטגרל לפחות $\frac{2}{(k+1)\pi}$, וזה טור הרמוני.
+  remedy: { lesson: '3.5', anchor: sinc-not-absolute, label: 'התכנסות בתנאי: האינטגרל של סינוס x חלקי x' }
 
-- id: MC-c3-gamma-zero-ignored
-  title: בודקים את האינטגרל של גמא רק באינסוף
+- id: MC-c3-dirichlet-no-monotone
+  title: מפעילים את מבחן דיריכלה כשהגורם ששואף לאפס אינו מונוטוני
   belief: >-
-    $\int_0^\infty x^{s-1}e^{-x}\,dx$ מתכנס לכל $s$, כי $e^{-x}$ דועכת מהר מכל חזקה.
+    אם $\int_a^R f$ חסום ו-$g(x)\to0$, אז $\int_a^\infty fg$ מתכנס, גם בלי ש-$g$ מונוטונית.
   truth: >-
-    כש-$s<1$ גם $0$ נקודה בעייתית: $x^{s-1}e^{-x}$ מתנהגת שם כמו $x^{s-1}=\frac{1}{x^{1-s}}$, שהאינטגרל שלה על $(0,1]$ מתכנס רק כש-$1-s<1$,
-    כלומר $s>0$. ב-$s=0$: $\frac{e^{-x}}{x}\ge\frac{e^{-1}}{x}$ ב-$(0,1]$, והאינטגרל מתבדר.
-  remedy: { lesson: '3.5', anchor: 'gamma-converge', label: 'שתי הנקודות הבעייתיות של גמא' }
+    המונוטוניות נחוצה. $g(x)=\frac{1}{\sqrt x}+\frac{\sin x}{x}$ חיובית ב-$[1,\infty)$ ושואפת ל-$0$ (לא מונוטונית), ו-$\sin x\,g(x)=\frac{\sin x}{\sqrt x}+\frac{\sin^2x}{x}$:
+    האינטגרל של המחובר הראשון מתכנס, ושל השני מתבדר, ולכן $\int_1^\infty\sin x\,g(x)\,dx$ מתבדר.
+  remedy: { lesson: '3.5', anchor: dirichlet-hypotheses, label: 'מבחן דיריכלה: למה צריך מונוטוניות' }
 
-- id: MC-c3-gauss-half
-  title: מבלבלים בין האינטגרל של גאוס על כל הישר לבין האינטגרל על חצי ישר
+- id: MC-c3-dirichlet-bounded-f-enough
+  title: חושבים שבמבחן דיריכלה מספיק שהפונקציה עצמה חסומה
   belief: >-
-    $\int_0^\infty e^{-x^2}\,dx=\sqrt\pi$, או $\Gamma\left(\tfrac12\right)=\frac{\sqrt\pi}{2}$.
+    במבחן דיריכלה התנאי הוא ש-$f$ חסומה, למשל $|f|\le1$, ו-$g$ יורדת לאפס.
   truth: >-
-    $\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi$, ולכן מסימטריה $\int_0^\infty e^{-x^2}\,dx=\frac{\sqrt\pi}{2}$. ההצבה
-    $x=t^2$ נותנת $\Gamma\left(\tfrac12\right)=2\int_0^\infty e^{-t^2}\,dt=\sqrt\pi$.
-  remedy: { lesson: '3.5', anchor: 'gamma-half-values', label: 'גמא של חצי והאינטגרל של גאוס' }
+    התנאי הוא שהאינטגרלים $F(R)=\int_a^R f$ חסומים. $f\equiv1$ חסומה, $g=\frac1x$ יורדת לאפס, ו-$\int_1^\infty\frac{dx}{x}$
+    מתבדר. עם $f=\sin x$ זה עובד כי $\left|\int_a^R\sin x\,dx\right|\le2$.
+  remedy: { lesson: '3.5', anchor: dirichlet-hypotheses, label: 'מבחן דיריכלה: חסימות של האינטגרלים, לא של הפונקציה' }
 
-- id: MC-c3-gamma-scaling
-  title: שוכחים את הגורם שההצבה מוסיפה כשמעבירים אינטגרל לצורה של גמא
+- id: MC-c3-abel-dirichlet-swap
+  title: מבלבלים בין ההנחות של מבחן דיריכלה להנחות של מבחן אבל
   belief: >-
-    $\int_0^\infty x^{s-1}e^{-ax}\,dx=\frac{\Gamma(s)}{a^{s-1}}$, או $\int_0^\infty x^2e^{-x^2}dx=\Gamma\left(\tfrac32\right)$.
+    במבחן דיריכלה מספיק ש-$g$ מונוטונית וחסומה, או במבחן אבל מספיק ש-$\int_a^R f$ חסום.
   truth: >-
-    בהצבה $t=ax$ גם $dx=\frac{dt}{a}$, ולכן $\int_0^\infty x^{s-1}e^{-ax}\,dx=\frac{\Gamma(s)}{a^{s}}$. בהצבה $t=x^2$
-    גם $dx=\frac{dt}{2\sqrt t}$, ולכן $\int_0^\infty x^2e^{-x^2}\,dx=\frac12\Gamma\left(\tfrac32\right)=\frac{\sqrt\pi}{4}$.
-  remedy: { lesson: '3.5', anchor: 'gamma-scaling', label: 'חישוב אינטגרלים בעזרת גמא: ההצבה כולה' }
+    דיריכלה: $\int_a^R f$ **חסום** ו-$g$ מונוטונית ו**שואפת לאפס**. אבל: $\int_a^\infty f$ **מתכנס** ו-$g$ מונוטונית
+    ו**חסומה**. מה שנחלש באחד מתחזק בשני. $\int_1^\infty\sin x\cdot\arctan x\,dx$ מתבדר, אף ש-$\int_1^R\sin x$ חסום
+    ו-$\arctan x$ מונוטונית וחסומה: $\sin x\arctan x=\sin x\left(\arctan x-\frac\pi2\right)+\frac\pi2\sin x$, האינטגרל של
+    המחובר הראשון מתכנס לפי דיריכלה ושל השני אינו מתכנס.
+  remedy: { lesson: '3.5', anchor: abel-test, label: 'דיריכלה ואבל זה לצד זה' }
 
-- id: MC-c3-recursion-determines-gamma
-  title: חושבים שנוסחת הנסיגה והערך באחת קובעים את פונקציית גמא
+- id: MC-c3-dirichlet-gives-absolute
+  title: חושבים שמבחן דיריכלה מוכיח התכנסות בהחלט
   belief: >-
-    כל פונקציה $f$ על $(0,\infty)$ עם $f(s+1)=s\,f(s)$ ו-$f(1)=1$ היא $\Gamma$, ולכן גם $f\left(\tfrac12\right)=\sqrt\pi$.
+    אם מבחן דיריכלה מראה ש-$\int fg$ מתכנס, הוא מתכנס בהחלט; או: התכנסות בהחלט מוכיחים בדיריכלה.
   truth: >-
-    הנסיגה קושרת רק נקודות שההפרש ביניהן שלם: מ-$\frac12$ מגיעים ל-$\frac32,\frac52,\dots$ ולעולם לא לשלם. הפונקציה
-    $f(s)=\big(2-\cos(2\pi s)\big)\Gamma(s)$ מקיימת את שני התנאים, ו-$f\left(\tfrac12\right)=3\sqrt\pi$. את
-    $\Gamma\left(\tfrac12\right)$ קובע האינטגרל.
-  remedy: { lesson: '3.5', anchor: 'gamma-recursion-check', label: 'הנסיגה לבדה אינה קובעת את גמא' }
+    דיריכלה נותן רק התכנסות, ובמקרים האופייניים שלו היא בתנאי ($\frac{\sin x}{x}$). להתכנסות בהחלט בודקים את $\int|fg|$
+    במבחן השוואה, כמו $\left|\frac{\cos x}{x^2}\right|\le\frac{1}{x^2}$.
+  remedy: { lesson: '3.5', anchor: which-test, label: 'מה כל מבחן מוכיח: בהחלט או רק התכנסות' }
+
+- id: MC-c3-sinx-over-x-at-zero
+  title: חושבים שבאינטגרל של סינוס x חלקי x יש נקודה בעייתית גם ב-0
+  belief: >-
+    ב-$\int_0^\infty\frac{\sin x}{x}\,dx$ יש שתי נקודות בעייתיות, $0$ ו-$\infty$, כי המכנה מתאפס ב-$0$.
+  truth: >-
+    $\frac{\sin x}{x}\to1$ כש-$x\to0$, ולכן הפונקציה חסומה ב-$(0,1]$ ומשלימים אותה ברציפות ב-$0$: $\int_0^1$ הוא
+    אינטגרל רימן רגיל. הנקודה הבעייתית היחידה היא $\infty$. נקודה בעייתית היא נקודה שבה הפונקציה **לא חסומה**, לא נקודה
+    שבה נוסחה כלשהי לא מוגדרת.
+  remedy: { lesson: '3.5', anchor: sinc-converges, label: 'האינטגרל של סינוס x חלקי x: איפה הבעיה' }

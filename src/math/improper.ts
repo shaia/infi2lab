@@ -144,10 +144,10 @@ const absSinc = (x: number) => (x === 0 ? 1 : Math.abs(Math.sin(x)) / x);
 const dirichletF = (x: number) => Math.sin(x) * (x ** -0.75 + Math.sin(x) / x);
 const sinX3 = (x: number) => Math.sin(x * x * x);
 
-/** the Dirichlet tail bound of 3.4.3 (ב) with F = −cos, M = 1: |∫_R^∞ sin x/x| ≤ 2/R for R ≥ π/2 */
+/** the Dirichlet tail bound of 3.5.3 (ב) with F = −cos, M = 1: |∫_R^∞ sin x/x| ≤ 2/R for R ≥ π/2 */
 export const sincTailBound = (R: number): number => 2 / R;
 
-/** (2/π)·Σ_{k=2}^{N} 1/k: the exact lower bound for ∫_π^{Nπ} |sin x|/x dx (3.4.5 (ג)); 0 for N < 2 */
+/** (2/π)·Σ_{k=2}^{N} 1/k: the exact lower bound for ∫_π^{Nπ} |sin x|/x dx (3.5.5 (ג)); 0 for N < 2 */
 export function absSincLower(N: number): number {
   let s = 0;
   for (let k = 2; k <= N; k++) s += 1 / k;
@@ -261,7 +261,7 @@ export interface TailPreset {
   probe?: (x: number, q: number) => number;
   limit: (q: number) => LimitInfo;
   /** the lesson that proves the limit */
-  proved: '3.1' | '3.2' | '3.4' | '3.5';
+  proved: '3.1' | '3.3' | '3.5' | '3.6';
   param?: { key: 'p' | 's'; min: number; max: number; step: number; def: number };
   /** [x0, x1, y0, y1] of the graph of f */
   window: [number, number, number, number];
@@ -314,7 +314,7 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
     f: (x) => spikeF(SPIKES, x),
     F: (R) => spikeF_int(SPIKES, R),
     limit: () => 'none',
-    proved: '3.2',
+    proved: '3.3',
     window: [0.7, 12.5, -0.1, 1.2],
     Rmin: 1,
     Rmax: 1e4,
@@ -327,7 +327,7 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
     f: (x) => spikeF(SPIKES_TALL, x),
     F: (R) => spikeF_int(SPIKES_TALL, R),
     limit: () => 'none',
-    proved: '3.2',
+    proved: '3.3',
     window: [0.7, 12.5, -0.6, 13],
     Rmin: 1,
     Rmax: 1e4,
@@ -340,7 +340,7 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
     f: (x) => sinc(x),
     probe: (R) => probe('sinc', sinc, 0, 400 * Math.PI, PROBE_STEP)(R),
     limit: () => ({ value: Math.PI / 2, text: 'π/2' }),
-    proved: '3.4',
+    proved: '3.5',
     window: [-1, 40, -0.4, 1.1],
     Rmin: 0.5,
     Rmax: 400 * Math.PI,
@@ -353,7 +353,7 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
     f: (x) => absSinc(x),
     probe: (R) => probe('abs-sinc', absSinc, 0, 400 * Math.PI, PROBE_STEP)(R),
     limit: () => 'infinite',
-    proved: '3.4',
+    proved: '3.5',
     window: [-1, 40, -0.15, 1.1],
     Rmin: 0.5,
     Rmax: 400 * Math.PI,
@@ -366,7 +366,7 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
     f: (x) => dirichletF(x),
     probe: (R) => probe('dirichlet-fail', dirichletF, 1, 400 * Math.PI, PROBE_STEP)(R),
     limit: () => 'infinite',
-    proved: '3.4',
+    proved: '3.5',
     window: [0.5, 40, -1.7, 1.7],
     Rmin: 1,
     Rmax: 400 * Math.PI,
@@ -379,12 +379,12 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
     f: (x) => sinX3(x),
     probe: (R) => probe('sin-x3', sinX3, 0, 5, 0.002)(R),
     limit: () => 'none',
-    proved: '3.4',
+    proved: '3.5',
     window: [-0.2, 5, -1.3, 1.3],
     Rmin: 0,
     Rmax: 5,
     R0: 1,
-    limitNote: 'מתכנס (טענה 3.4.6); הערך אינו נדרש',
+    limitNote: 'מתכנס (טענה 3.5.6); הערך אינו נדרש',
   },
   p0: {
     label: 'x^(−p)',
@@ -425,7 +425,7 @@ export const TAIL_PRESETS: Record<TailId, TailPreset> = {
       const g = gammaValue(s);
       return { value: g.value, text: g.text };
     },
-    proved: '3.5',
+    proved: '3.6',
     param: { key: 's', min: 0.1, max: 5, step: 0.05, def: 1.5 },
     window: [-0.3, 12, -0.3, 1.2],
     Rmin: 1,

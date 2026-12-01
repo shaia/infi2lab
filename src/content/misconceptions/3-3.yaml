@@ -1,67 +1,29 @@
-# Misconceptions first detected in lesson 3.3 (comparison tests and the integral test).
-- id: MC-c3-comparison-wrong-direction
-  title: מפעילים את מבחן ההשוואה בכיוון הלא נכון
+# Misconceptions first detected in lesson 3.3 (the Cauchy criterion and convergence without f → 0).
+- id: MC-c3-integrand-to-zero-needed
+  title: חושבים שאם אינטגרל מוכלל על קרן מתכנס, הפונקציה שואפת לאפס
   belief: >-
-    אם $0\le f\le g$ ו-$\int g$ מתבדר, אז $\int f$ מתבדר; או: אם $\int f$ מתכנס, אז $\int g$ מתכנס.
+    אם $\int_a^\infty f(x)\,dx$ מתכנס, אז $f(x)\to0$ כש-$x\to\infty$, כמו שהאיבר הכללי של טור מתכנס שואף לאפס.
   truth: >-
-    חסם מלעיל מתכנס מעביר התכנסות למטה, וחסם מלרע מתבדר מעביר התבדרות למעלה. ההפך לא אומר דבר:
-    $0\le\frac{1}{x^2}\le\frac1x$ ב-$[1,\infty)$, $\int_1^\infty\frac{dx}{x}$ מתבדר ו-$\int_1^\infty\frac{dx}{x^2}$ מתכנס.
-  remedy: { lesson: '3.3', anchor: 'comparison', label: 'מבחן ההשוואה: איזה כיוון מעביר מה' }
+    לטורים זה נכון, לאינטגרלים לא. פונקציה רציפה ואי-שלילית עם "קוצים" משולשים בגובה $1$ סביב כל $n\ge2$, שרוחב הבסיס
+    של הקוץ ה-$n$ הוא $\frac{2}{n^2}$, מקיימת $f(n)=1$ לכל $n\ge2$, והאינטגרל שלה הוא סכום שטחי הקוצים,
+    $\sum_{n=2}^{\infty}\frac{1}{n^2}\le\sum_{n=2}^{\infty}\frac{1}{n(n-1)}=1$. מה שכן נכון: אם הגבול של $f$ באינסוף **קיים**, הוא חייב
+    להיות $0$.
+  remedy: { lesson: '3.3', anchor: no-limit-needed, label: 'למה התכנסות האינטגרל לא מחייבת שהפונקציה תשאף לאפס' }
 
-- id: MC-c3-comparison-needs-nonneg
-  title: מפעילים מבחן השוואה על פונקציה שמחליפה סימן
+- id: MC-c3-cauchy-fixed-window
+  title: חושבים שבקריטריון קושי לאינטגרלים מספיק שהאינטגרל על חלון ברוחב קבוע יהיה קטן
   belief: >-
-    אם $f\le g$ ו-$\int g$ מתכנס, אז $\int f$ מתכנס; או: $\frac{\sin x}{x}$ "מתנהגת כמו" $\frac1x$, ולכן מתבדרת.
+    אם $\int_M^{M+1}f\to0$ כש-$M\to\infty$, האינטגרל על הקרן מתכנס.
   truth: >-
-    מבחני ההשוואה הם לפונקציות **אי-שליליות**: שם $\int_a^R f$ מונוטונית ב-$R$ וחסימות מספיקה. $f=-1\le0=g$ ב-$[0,\infty)$:
-    $\int g=0$ מתכנס ו-$\int f$ מתבדר. לפונקציה שמחליפה סימן משווים את $|f|$ (שיעור 3.4), או משתמשים בדיריכלה.
-  remedy: { lesson: '3.3', anchor: 'comparison-hypotheses', label: 'מבחני ההשוואה דורשים פונקציות אי-שליליות' }
+    קריטריון קושי דורש $\left|\int_{R_1}^{R_2}f\right|<\varepsilon$ לכל $R_2>R_1>M$, כלומר חלונות ברוחב **כלשהו**.
+    $\int_M^{M+1}\frac{dx}{x}=\ln\left(1+\frac1M\right)\to0$, ובכל זאת $\int_1^\infty\frac{dx}{x}$ מתבדר.
+  remedy: { lesson: '3.3', anchor: cauchy-criterion, label: 'קריטריון קושי לאינטגרל מוכלל' }
 
-- id: MC-c3-limit-comparison-zero-case
-  title: מסיקים מגבול מנה אפס שהאינטגרלים מתנהגים אותו דבר
+- id: MC-c3-nonneg-bounded-not-enough
+  title: חושבים שגם לפונקציה אי-שלילית חסימות של האינטגרלים החלקיים אינה מספיקה להתכנסות
   belief: >-
-    אם $\frac{f(x)}{g(x)}\to0$ ו-$\int g$ מתבדר, אז גם $\int f$ מתבדר.
+    גם כש-$f\ge0$ ו-$\int_a^Rf\le C$ לכל $R$, האינטגרל יכול להתבדר, כמו $\int_0^R\cos x\,dx=\sin R$, שחסום ואין לו גבול.
   truth: >-
-    גבול $0$ אומר רק ש-$f\le g$ מנקודה מסוימת, ולכן מעביר רק **התכנסות** של $\int g$ ל-$\int f$. עם $f=\frac{1}{x^2}$
-    ו-$g=\frac1x$ המנה $\frac1x\to0$, $\int g$ מתבדר ו-$\int f$ מתכנס. השקילות "שניהם מתכנסים או שניהם מתבדרים" רק
-    כשהגבול מספר חיובי סופי.
-  remedy: { lesson: '3.3', anchor: 'limit-comparison', label: 'מבחן ההשוואה הגבולי: המקרים אפס ואינסוף' }
-
-- id: MC-c3-sum-equals-integral
-  title: חושבים שמבחן האינטגרל נותן את סכום הטור
-  belief: >-
-    אם $f$ חיובית ויורדת, אז $\sum_{n=1}^{\infty}f(n)=\int_1^\infty f(x)\,dx$.
-  truth: >-
-    מבחן האינטגרל אומר רק ששניהם מתכנסים או ששניהם מתבדרים, ונותן חסמים:
-    $\int_1^\infty f\le\sum_{n=1}^{\infty}f(n)\le f(1)+\int_1^\infty f$. למשל $\int_1^\infty\frac{dx}{x(x+1)}=\ln2$, ואילו
-    $\sum_{n=1}^{\infty}\frac{1}{n(n+1)}=1$.
-  remedy: { lesson: '3.3', anchor: 'integral-test', label: 'מבחן האינטגרל: התכנסות וחסמים, לא שוויון' }
-
-- id: MC-c3-integral-test-no-monotone
-  title: מפעילים את מבחן האינטגרל בלי לבדוק שהפונקציה יורדת
-  belief: >-
-    לכל פונקציה רציפה ואי-שלילית, $\sum f(n)$ ו-$\int_1^\infty f$ מתכנסים או מתבדרים יחד.
-  truth: >-
-    ההוכחה משתמשת ב-$f(k+1)\le f(x)\le f(k)$ בקטע $[k,k+1]$, כלומר במונוטוניות. $f(x)=\sin^2(\pi x)$ אי-שלילית ורציפה,
-    $f(n)=0$ לכל $n$ והטור מתכנס, אבל $\int_1^R\sin^2(\pi x)\,dx=\frac{R-1}{2}-\frac{\sin(2\pi R)}{4\pi}\to\infty$.
-  remedy: { lesson: '3.3', anchor: 'integral-test-hypotheses', label: 'ההנחה שהפונקציה יורדת במבחן האינטגרל' }
-
-- id: MC-c3-tail-wrong-bounds
-  title: מחליפים בין החסם העליון לחסם התחתון של זנב הטור
-  belief: >-
-    הזנב $R_N=\sum_{n=N+1}^{\infty}f(n)$ חסום מלעיל על ידי $\int_{N+1}^\infty f$.
-  truth: >-
-    לפונקציה חיובית ויורדת $\int_{N+1}^{\infty}f\le R_N\le\int_{N}^{\infty}f$: מלבן בקטע $[n-1,n]$ בגובה $f(n)$ נמצא
-    **מתחת** לגרף, ולכן $f(n)\le\int_{n-1}^n f$. עם $f(x)=\frac1{x^2}$ ו-$N=10$:
-    $\frac1{11}\le R_{10}\approx0.0952\le\frac1{10}$.
-  remedy: { lesson: '3.3', anchor: 'tail-estimate', label: 'הערכת הזנב של טור בעזרת אינטגרל' }
-
-- id: MC-c3-log-beats-power
-  title: חושבים שגורם לוגריתמי נוסף במכנה של אחד חלקי x מספיק להתכנסות
-  belief: >-
-    $\frac{1}{x\ln x}$ קטנה מ-$\frac1x$ "בקצב שגדל", ולכן $\int_2^\infty\frac{dx}{x\ln x}$ מתכנס, כמו
-    $\int\frac{dx}{x^{1+\varepsilon}}$.
-  truth: >-
-    $\ln x$ גדל לאט מכל חזקה חיובית, והוא לא מספיק: $\int_2^R\frac{dx}{x\ln x}=\ln\ln R-\ln\ln2\to\infty$. לעומת זאת
-    $\int_2^\infty\frac{dx}{x\ln^2x}=\frac{1}{\ln2}$ מתכנס. (אותה תמונה כמו בטורים שהוכרעו במבחן העיבוי באינפי 1.)
-  remedy: { lesson: '3.3', anchor: 'log-borderline', label: 'אינטגרלים עם לוגריתמים ליד המקרה הגבולי' }
+    כש-$f\ge0$ הפונקציה $R\mapsto\int_a^Rf$ עולה, ופונקציה עולה וחסומה מלעיל מתכנסת לסופרמום שלה (טענה 3.3.2). הדוגמה של
+    $\cos x$ עובדת רק כי $\cos$ מחליפה סימן, ו-$\int_0^R\cos x\,dx$ עולה ויורדת.
+  remedy: { lesson: '3.3', anchor: nonnegative, label: 'פונקציה אי-שלילית: מונוטוניות וחסימות' }

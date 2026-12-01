@@ -1,13 +1,4 @@
-# Terms first defined in lesson 3.2 (substitution, the Cauchy criterion and convergence without f → 0).
-- id: cauchy-criterion-integral
-  term: קריטריון קושי לאינטגרלים
-  en: Cauchy criterion for improper integrals
-  definition: >-
-    $\int_a^\infty f$ מתכנס אם ורק אם לכל $\varepsilon>0$ יש $M$ כך שלכל $R_2>R_1>M$ מתקיים
-    $\left|\int_{R_1}^{R_2}f\right|<\varepsilon$. ליד נקודה $b$ שבה הפונקציה לא חסומה התנאי הוא: לכל $\varepsilon>0$ יש
-    $\delta>0$ כך שלכל $b-\delta<r_1<r_2<b$ מתקיים $\left|\int_{r_1}^{r_2}f\right|<\varepsilon$.
-  lesson: '3.2'
-
+# Terms first defined in lesson 3.2 (substitution in an improper integral).
 - id: partial-integral
   term: אינטגרל חלקי
   en: partial integral

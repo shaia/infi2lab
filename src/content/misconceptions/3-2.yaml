@@ -1,24 +1,4 @@
-# Misconceptions first detected in lesson 3.2 (substitution, the Cauchy criterion and convergence without f → 0).
-- id: MC-c3-integrand-to-zero-needed
-  title: חושבים שאם אינטגרל מוכלל על קרן מתכנס, הפונקציה שואפת לאפס
-  belief: >-
-    אם $\int_a^\infty f(x)\,dx$ מתכנס, אז $f(x)\to0$ כש-$x\to\infty$, כמו שהאיבר הכללי של טור מתכנס שואף לאפס.
-  truth: >-
-    לטורים זה נכון, לאינטגרלים לא. פונקציה רציפה ואי-שלילית עם "קוצים" משולשים בגובה $1$ סביב כל $n\ge2$, שרוחב הבסיס
-    של הקוץ ה-$n$ הוא $\frac{2}{n^2}$, מקיימת $f(n)=1$ לכל $n\ge2$, והאינטגרל שלה הוא סכום שטחי הקוצים,
-    $\sum_{n=2}^{\infty}\frac{1}{n^2}\le\sum_{n=2}^{\infty}\frac{1}{n(n-1)}=1$. מה שכן נכון: אם הגבול של $f$ באינסוף **קיים**, הוא חייב
-    להיות $0$.
-  remedy: { lesson: '3.2', anchor: no-limit-needed, label: 'למה התכנסות האינטגרל לא מחייבת שהפונקציה תשאף לאפס' }
-
-- id: MC-c3-cauchy-fixed-window
-  title: חושבים שבקריטריון קושי לאינטגרלים מספיק שהאינטגרל על חלון ברוחב קבוע יהיה קטן
-  belief: >-
-    אם $\int_M^{M+1}f\to0$ כש-$M\to\infty$, האינטגרל על הקרן מתכנס.
-  truth: >-
-    קריטריון קושי דורש $\left|\int_{R_1}^{R_2}f\right|<\varepsilon$ לכל $R_2>R_1>M$, כלומר חלונות ברוחב **כלשהו**.
-    $\int_M^{M+1}\frac{dx}{x}=\ln\left(1+\frac1M\right)\to0$, ובכל זאת $\int_1^\infty\frac{dx}{x}$ מתבדר.
-  remedy: { lesson: '3.2', anchor: cauchy-criterion, label: 'קריטריון קושי לאינטגרל מוכלל' }
-
+# Misconceptions first detected in lesson 3.2 (substitution in an improper integral).
 - id: MC-c3-substitution-improper
   title: חושבים שהצבה מותרת רק על קטע סגור, או שבאינטגרל מוכלל היא מעבירה התכנסות רק בכיוון אחד
   belief: >-
@@ -30,11 +10,22 @@
     $\int_0^1f(x)\,dx=\int_1^\infty\frac{f(1/t)}{t^2}\,dt$, בשני הכיוונים.
   remedy: { lesson: '3.2', anchor: substitution-improper, label: 'הצבה באינטגרל מוכלל' }
 
-- id: MC-c3-nonneg-bounded-not-enough
-  title: חושבים שגם לפונקציה אי-שלילית חסימות של האינטגרלים החלקיים אינה מספיקה להתכנסות
+- id: MC-c3-subst-misses-problem-point
+  title: בודקים שההצבה מתחילה בקצה הרגיל, ושוכחים לבדוק שהיא שואפת לנקודה הבעייתית
   belief: >-
-    גם כש-$f\ge0$ ו-$\int_a^Rf\le C$ לכל $R$, האינטגרל יכול להתבדר, כמו $\int_0^R\cos x\,dx=\sin R$, שחסום ואין לו גבול.
+    מספיק ש-$\varphi$ גזירה ברציפות, מונוטונית ומתחילה בקצה הנכון; אז האינטגרל החדש מתכנס בדיוק כשהישן מתכנס, ושניהם
+    שווים, גם אם $\varphi$ אינה מגיעה עד הנקודה הבעייתית.
   truth: >-
-    כש-$f\ge0$ הפונקציה $R\mapsto\int_a^Rf$ עולה, ופונקציה עולה וחסומה מלעיל מתכנסת לסופרמום שלה (טענה 3.2.3). הדוגמה של
-    $\cos x$ עובדת רק כי $\cos$ מחליפה סימן, ו-$\int_0^R\cos x\,dx$ עולה ויורדת.
-  remedy: { lesson: '3.2', anchor: nonnegative, label: 'פונקציה אי-שלילית: מונוטוניות וחסימות' }
+    בטענה 3.2.1 ההנחה $\varphi(t)\to b$ הכרחית. עם $f(x)=\frac1x$ על $[1,\infty)$ ו-$\varphi(t)=\frac{2t+1}{t+1}$, ש"נתקעת"
+    מתחת ל-$2$, האינטגרל החדש הוא $\ln2$, ואילו $\int_1^\infty\frac{dx}x$ מתבדר: ההצבה מודדת רק את $\int_1^2$. וכש-$\varphi$
+    מונוטונית ונעצרת ב-$c$ לפני הנקודה הבעייתית, האינטגרל החדש מתכנס תמיד, לאינטגרל עד $c$ בלבד.
+  remedy: { lesson: '3.2', anchor: substitution-improper, label: 'שתי הנחות נחוצות: הקצה הרגיל לקצה הרגיל, והנקודה הבעייתית לנקודה הבעייתית' }
+
+- id: MC-c3-subst-reversed-sign
+  title: בהצבה יורדת הופכים את סדר הגבולות וגם משאירים את הסימן של הנגזרת
+  belief: >-
+    כש-$x=e^{-u}$, $dx=-e^{-u}\,du$, וכשמסדרים את הגבולות מהקטן לגדול, $\int_0^1f(x)\,dx=\int_0^\infty f(e^{-u})\,(-e^{-u})\,du$.
+  truth: >-
+    כש-$\varphi'<0$ הגבולות מתהפכים, וההיפוך מחליף סימן (הגדרה 1.4.4). לכן בסעיפים (ב) ו-(ד) של טענה 3.2.1 הגורם הוא
+    $-\varphi'(t)>0$: $\int_0^1f(x)\,dx=\int_0^\infty f(e^{-u})\,e^{-u}\,du$. בדיקה מהירה: לאינטגרנד חיובי הערך חיובי.
+  remedy: { lesson: '3.2', anchor: substitution-improper, label: 'טענה 3.2.1 (ב) ו-(ד): הגורם הוא מינוס הנגזרת' }
