@@ -4,7 +4,7 @@
 #   OBJ-3.2-2  choose the clause of the substitution result, check its hypotheses, and transfer convergence or divergence
 # Questions split from the old lesson 3.2 on 2026-12-01; keys recomputed with sympy (screens/tools/cas.py) on 2026-11-30.
 # Added 2026-12-01 with the written lesson: sub-point-ray, reciprocal-points (π/2; commonWrong π/4 and −π/2, both
-# recomputed with sympy and N(Integral)), which-sub (f = 1/x² gives 1/2 for the 2 − e^(−t) distractor), shift-divergent.
+# recomputed with sympy and N(Integral)), which-sub (f = 1/x² gives 1/2 for the 2 − e^(−t) distractor).
 chapter: 3
 questions:
   - id: Q-3.2-sub-ray
@@ -216,41 +216,3 @@ questions:
           כאן $\frac1t\in(0,1]$, מחוץ לקרן שעליה $f$ מוגדרת, ו-$t\to\infty$ נשלח ל-$0$, לא לנקודה הבעייתית. הגבולות של
           ההצבה $x=\frac1t$ צריכים לעבור עם המשתנה: הקרן $[1,\infty)$ מתאימה ל-$t\in(0,1]$.
         misconception: MC-c2-subst-limits-unchanged
-
-  - id: Q-3.2-shift-divergent
-    type: twotier
-    objectives: [OBJ-3.2-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      נכון או לא נכון: $\int_1^\infty\left(\frac1x-\frac1{x+1}\right)dx=\ln2$.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: >-
-          נכון. האינטגרנד חיובי ורציף ב-$[1,\infty)$, והגבול של האינטגרל החלקי הוא $\ln2$.
-      - text: 'לא נכון: שני המחוברים מתבדרים, ולכן גם ההפרש שלהם מתבדר'
-        feedback: >-
-          הפרש של שתי פונקציות שהאינטגרלים שלהן מתבדרים יכול להתכנס (טענה 3.1.5 (ב) מדברת על מתכנס ועוד מתבדר). כאן
-          $\frac1x-\frac1{x+1}=\frac{1}{x(x+1)}$, והאינטגרל החלקי שלו שואף ל-$\ln2$.
-        misconception: MC-c3-split-divergent
-    reasons:
-      - text: >-
-          על הקטע הסגור: $\int_1^R\left(\frac1x-\frac1{x+1}\right)dx=\ln R-\ln(R+1)+\ln2=\ln2-\ln\left(1+\frac1R\right)$, וזה
-          שואף ל-$\ln2$ כש-$R\to\infty$
-        correct: true
-        feedback: >-
-          בדיוק: מחשבים על $[1,R]$ (משפט 1.5.5) ועוברים לגבול (הגדרה 3.1.1), לפי הרציפות של $\ln$ ב-$1$.
-      - text: >-
-          בהצבה $t=x+1$, $\int_1^\infty\frac{dx}{x+1}=\int_2^\infty\frac{dt}{t}$, ולכן ההפרש הוא
-          $\int_1^\infty\frac{dx}x-\int_2^\infty\frac{dt}t=\int_1^2\frac{dt}t$
-        feedback: >-
-          ההצבה עצמה נכונה (טענה 3.2.1 (א)), אבל היא מעבירה התבדרות להתבדרות: $\int_1^\infty\frac{dx}x$ ו-$\int_2^\infty\frac{dt}t$
-          מתבדרים, ו"הפרש" של שני אינטגרלים מתבדרים אינו מוגדר; טענה 3.1.5 (א) מפרקת רק כששניהם מתכנסים. התשובה
-          יצאה נכונה במקרה. מציבים על $[1,R]$, ורק אחר כך עוברים לגבול.
-        misconception: MC-c3-split-divergent
-      - text: 'האינטגרנד חיובי ושואף לאפס באינסוף, ולכן האינטגרל מתכנס'
-        feedback: >-
-          שאיפה לאפס אינה מספיקה: $\frac1x\to0$ ו-$\int_1^\infty\frac{dx}x$ מתבדר (משפט 3.1.7). וגם אילו ההתכנסות הייתה ידועה,
-          הנימוק לא אומר מה הערך.
-        misconception: MC-c3-integrand-to-zero-enough

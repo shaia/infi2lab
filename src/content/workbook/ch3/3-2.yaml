@@ -8,9 +8,10 @@
 # Numbers evaluated with sympy (screens/tools/cas.py; N(Integral) as a cross-check) on 2026-12-01: 2 sin 1 ≈ 1.682942
 # (W-02); π/2 for ∫₀¹ dx/((2−x)√(1−x)) (W-05; sympy's closed form gave −π/2, N(Integral) gives +1.570796, the integrand
 # is positive); ∫₀^{π/2} tan^{1/2}(x/2)/sin x = 2 = 1/p (W-08); ∫₀^{π/2} √tan x = ∫₀^{π/2} √cot x = π/√2 ≈ 2.221441
-# (W-10); ∫₁^e dx/(x√ln x) = 2 (W-c2 (ב), q = 1/2).
-# Challenge sources: c1, the Putnam archive page opened on 2026-11-30; c2, the University of Colorado Boulder MATH 2300
-# worksheet key opened on 2026-12-01 (its year from the file's Last-Modified header, 9 Feb 2026, a spring-2026 course).
+# (W-10); for W-c2, ∫₀¹ eˣ/(eˣ−1)^{1/2} = 2√(e−1) ≈ 2.621665, ∫₁^∞ eˣ/(eˣ−1)^{3/2} = 2/√(e−1) ≈ 1.525748,
+# ∫₁^∞ eˣ/(eˣ−1)² = 1/(e−1) ≈ 0.581977 (exact and N(Integral) agree).
+# Challenge sources: c1, the Putnam archive page opened on 2026-11-30; c2, exercise 7.5.16 of Strang's Calculus, the
+# OCW chapter-7 PDF opened on 2026-12-01 (replaces a routine worksheet problem, the user's decision).
 lesson: '3.2'
 practice:
   - id: W-3.2-01
@@ -516,59 +517,70 @@ challenge:
 
   - id: W-3.2-c2
     stars: 1
-    objectives: [OBJ-3.2-2]
+    objectives: [OBJ-3.2-1, OBJ-3.2-2]
     prompt: >-
-      בפתרון של דף תרגול באוניברסיטה מופיע הטיעון הבא (בתרגום חופשי): "ב-$\int_1^\infty\frac{dx}{x(\ln x)^2}$ נציב $u=\ln x$; מתקבל $\int_0^\infty u^{-2}\,du$,
-      שבעייתי גם ב-$0$ וגם באינסוף. נפצל; החלק $\int_0^1u^{-2}\,du$ מתבדר, ולכן האינטגרל מתבדר."
+      לכל $p\in\mathbb{R}$ נסמן $f_p(x)=\frac{e^x}{(e^x-1)^p}$ ב-$(0,\infty)$.
 
-      (א) הצדיקו את הטיעון לפי טענה 3.2.1: איפה צריך לפצל את האינטגרל המקורי, ואיזה סעיף חל על כל חלק?
+      (א) לאילו $p$ מתכנס $\int_0^1f_p(x)\,dx$, ומה ערכו אז?
 
-      (ב) הוכיחו שלכל $q\in\mathbb{R}$ האינטגרל $\int_1^\infty\frac{dx}{x(\ln x)^q}$ מתבדר.
+      (ב) לאילו $p$ מתכנס $\int_1^\infty f_p(x)\,dx$, ומה ערכו אז?
 
-      (ג) לאילו $q$ מתכנס $\int_1^e\frac{dx}{x(\ln x)^q}$, ומה ערכו אז?
-    answer: '(א) מפצלים ב-$e$: סעיף (ג) על $(1,e]$ וסעיף (א) על $[e,\infty)$; (ב) מתבדר לכל $q$; (ג) בדיוק כש-$q<1$, וערכו $\frac1{1-q}$.'
+      (ג) הוכיחו ש-$\int_0^\infty\frac{e^x}{(e^x-1)^p}\,dx$ מתבדר לכל $p$. בפתרון אפשר "להציב $u=e^x-1$ בבת אחת" ולקבל
+      $\int_0^\infty\frac{du}{u^p}$; הסבירו מה צריך לעשות כדי שהטיעון הזה יהיה הוכחה לפי טענה 3.2.1.
+    answer: '(א) בדיוק כש-$p<1$, וערכו $\frac{(e-1)^{1-p}}{1-p}$; (ב) בדיוק כש-$p>1$, וערכו $\frac{(e-1)^{1-p}}{p-1}$; (ג) מתבדר לכל $p$: מפצלים ב-$x=1$, ואין $p$ שבו שני החלקים מתכנסים.'
     solution:
       - kind: given
         text: >-
-          $f_q(x)=\frac{1}{x(\ln x)^q}$, רציפה ב-$(1,\infty)$ לכל $q\in\mathbb{R}$, כי שם $\ln x>0$ (טענה 5.6.6 באינפי 1).
+          $f_p$ רציפה וחיובית ב-$(0,\infty)$, כי שם $e^x>e^0=1$ ($e^x$ עולה ממש, משפט 5.6.3 באינפי 1). הנקודות הבעייתיות האפשריות: $\infty$, ו-$0$ כש-$p>0$
+          (אז $(e^x-1)^p\to0$ כש-$x\to0^+$ ו-$f_p$ אינה חסומה שם). כש-$p\le0$, $f_p$ חסומה ליד $0$, ו-$0$ אינה נקודה בעייתית
+          (טענה 3.1.3).
       - kind: idea
         text: >-
-          ההצבה $x=e^u$ שולחת את $x\to1^+$ ל-$u\to0^+$ ואת $x\to\infty$ ל-$u\to\infty$, ו-$f_q(e^u)\,e^u=u^{-q}$. יש שתי נקודות
-          בעייתיות אפשריות, וטענה 3.2.1 מטפלת באחת בכל פעם; לכן מפצלים קודם, בנקודות שמתאימות זו לזו ($x=e$ ו-$u=1$), ואז
-          כל חלק הוא חלק של משפט 3.1.7, שתנאיו ב-$0$ ובאינסוף סותרים, כמו בסעיף (ג) שלו.
-      - kind: step
-        text: >-
-          (א) לפי הגדרה 3.1.4 (וטענה 3.1.4א) מפצלים ב-$e$: $\int_1^\infty f_q$ מתכנס אם ורק אם $\int_1^ef_q$ ו-$\int_e^\infty f_q$ מתכנסים.
-          (כשהקצה $1$ אינו בעייתי, כלומר $q\le0$, טענה 3.1.3 אומרת שזה אינו משנה דבר.)
-      - kind: theorem
-        text: >-
-          (א) על $(1,e]$: טענה 3.2.1 (ג) עם $\varphi(u)=e^u$ על $(0,1]$: $\varphi'>0$ ורציפה, $\varphi(1)=e$, $\varphi(u)\in(1,e]$, ו-$\varphi(u)\to1$
-          כש-$u\to0^+$. על $[e,\infty)$: טענה 3.2.1 (א) עם $\varphi(u)=e^u$ על $[1,\infty)$: $\varphi(1)=e$ ו-$\varphi(u)\to\infty$.
+          ההצבה $u=e^x-1$, כלומר $x=\varphi(u)=\ln(1+u)$, הופכת את $f_p(x)\,dx$ ל-$u^{-p}\,du$, ושולחת את $0$ ל-$0$ ואת $\infty$
+          ל-$\infty$. טענה 3.2.1 מטפלת בנקודה בעייתית אחת בכל פעם, ולכן מפצלים קודם, בנקודות שמתאימות זו לזו: $x=1$
+          ו-$u=e-1$. כל חלק הוא אז חלק של משפט 3.1.7, ושני התנאים, $p<1$ ליד $0$ ו-$p>1$ באינסוף, סותרים זה את זה.
       - kind: computation
         text: >-
-          $f_q(e^u)\,e^u=\frac{1}{e^u\,u^q}\cdot e^u=u^{-q}$, כי $\ln e^u=u$. לכן $\int_1^ef_q$ מתכנס אם ורק אם $\int_0^1\frac{du}{u^q}$
-          מתכנס, ו-$\int_e^\infty f_q$ אם ורק אם $\int_1^\infty\frac{du}{u^q}$ מתכנס, עם אותם ערכים.
+          $\varphi(u)=\ln(1+u)$ גזירה ב-$[0,\infty)$ עם $\varphi'(u)=\frac{1}{1+u}>0$ רציפה, ו-$e^{\varphi(u)}=1+u$. לכן לכל $u>0$:
+          $f_p(\varphi(u))\,\varphi'(u)=\frac{1+u}{u^p}\cdot\frac{1}{1+u}=u^{-p}$.
+      - kind: theorem
+        text: >-
+          (א) טענה 3.2.1 (ג) עם $\varphi$ על $(0,e-1]$: $\varphi'>0$ ורציפה, $\varphi(e-1)=1$, $\varphi(u)\in(0,1]$, ו-$\varphi(u)\to0$ כש-$u\to0^+$
+          (רציפות של $\ln$ ב-$1$). לכן $\int_0^1f_p$ מתכנס אם ורק אם $\int_0^{e-1}u^{-p}\,du$ מתכנס, ואז הם שווים.
       - kind: step
         text: >-
-          (ב) לפי משפט 3.1.7, $\int_0^1\frac{du}{u^q}$ מתכנס רק כש-$q<1$, ו-$\int_1^\infty\frac{du}{u^q}$ רק כש-$q>1$. אין $q$ שמקיים את
-          שניהם, ולכן לכל $q$ לפחות אחד החלקים מתבדר, ו-$\int_1^\infty f_q$ מתבדר. עם $q=2$ זה הטיעון שבדף: החלק ליד $u=0$,
-          כלומר ליד $x=1$, הוא שמתבדר.
+          (א) $e-1>1$, ו-$u^{-p}$ רציפה ב-$[1,e-1]$. לפי טענה 3.1.5 (ה) ו-(ד), $\int_0^{e-1}u^{-p}\,du$ מתכנס אם ורק אם $\int_0^1u^{-p}\,du$
+          מתכנס, כלומר לפי משפט 3.1.7 (ב) בדיוק כש-$p<1$. אז $G(u)=\frac{u^{1-p}}{1-p}$ רציפה ב-$[0,e-1]$ עם $G'=u^{-p}$ ב-$(0,e-1)$, ולפי
+          טענה 3.1.6 (ב) הערך הוא $G(e-1)-G(0)=\frac{(e-1)^{1-p}}{1-p}$.
       - kind: step
         text: >-
-          (ג) לפי השלב הקודם ומשפט 3.1.7 (ב): $\int_1^ef_q$ מתכנס בדיוק כש-$q<1$, וערכו $\frac{1}{1-q}$.
+          (ב) טענה 3.2.1 (א) עם $\varphi$ על $[e-1,\infty)$: $\varphi(e-1)=1$, $\varphi(u)\in[1,\infty)$, ו-$\varphi(u)\to\infty$ כש-$u\to\infty$. לכן
+          $\int_1^\infty f_p$ מתכנס אם ורק אם $\int_{e-1}^\infty u^{-p}\,du$ מתכנס; לפי טענה 3.1.5 (ד) ומשפט 3.1.7 (א), בדיוק כש-$p>1$.
+          אז $G(u)=\frac{u^{1-p}}{1-p}\to0$ כש-$u\to\infty$, ולפי טענה 3.1.6 (א) הערך הוא $0-G(e-1)=\frac{(e-1)^{1-p}}{p-1}$.
+      - kind: step
+        text: >-
+          (ג) לפי הגדרה 3.1.4 (וטענה 3.1.4א), $\int_0^\infty f_p$ מתכנס רק אם $\int_0^1f_p$ ו-$\int_1^\infty f_p$ מתכנסים שניהם; כש-$p\le0$
+          החלק $\int_0^1f_p$ הוא אינטגרל רימן, ואז $\int_0^\infty f_p$ מתכנס בדיוק כש-$\int_1^\infty f_p$ מתכנס. לפי (א) ו-(ב) צריך
+          $p<1$ וגם $p>1$, ואין $p$ כזה. לכן $\int_0^\infty f_p$ מתבדר לכל $p$. זה גם מה שהטיעון "בבת אחת" אומר: $\int_0^\infty\frac{du}{u^p}$
+          מתבדר לכל $p$ (משפט 3.1.7 (ג)); כדי שזו תהיה הוכחה מפצלים קודם, בנקודות $x=1$ ו-$u=e-1$, ומפעילים את טענה
+          3.2.1 על כל חלק בנפרד, כמו ב-(א) ו-(ב).
       - kind: check
         text: >-
-          עם $q=\frac12$: $\int_1^e\frac{dx}{x\sqrt{\ln x}}=2=\frac{1}{1-1/2}$ (sympy), ו-$G(x)=2\sqrt{\ln x}$ רציפה ב-$[1,e]$ עם $G'=f_{1/2}$:
-          $G(e)-G(1)=2$. ובדף המקורי ($q=2$) גם החלק $\int_e^\infty$ מתכנס, ל-$\int_1^\infty u^{-2}\,du=1$; ההתבדרות באה כולה
-          מהקצה $x=1$, שקל לשכוח שהוא בעייתי.
+          sympy: עם $p=\frac12$, $\int_0^1f_{1/2}=2\sqrt{e-1}\approx2.6217$; עם $p=\frac32$, $\int_1^\infty f_{3/2}=\frac{2}{\sqrt{e-1}}\approx1.5257$; עם
+          $p=2$, $\int_1^\infty f_2=\frac{1}{e-1}\approx0.5820$. שלושתם מתאימים לנוסחאות. ובדיקה ישירה: ל-$p\ne1$ הפונקציה
+          $H(x)=\frac{(e^x-1)^{1-p}}{1-p}$ מקיימת $H'=f_p$ (כלל השרשרת), כך שאפשר היה לחשב גם בלי הצבה.
       - kind: result
         text: >-
-          (א) מפצלים ב-$e$, סעיף (ג) על $(1,e]$ וסעיף (א) על $[e,\infty)$; (ב) $\int_1^\infty\frac{dx}{x(\ln x)^q}$ מתבדר לכל $q$; (ג)
-          מתכנס בדיוק כש-$q<1$, וערכו $\frac1{1-q}$.
+          (א) מתכנס בדיוק כש-$p<1$, וערכו $\frac{(e-1)^{1-p}}{1-p}$; (ב) מתכנס בדיוק כש-$p>1$, וערכו $\frac{(e-1)^{1-p}}{p-1}$; (ג)
+          $\int_0^\infty\frac{e^x}{(e^x-1)^p}\,dx$ מתבדר לכל $p\in\mathbb{R}$.
     source:
-      name: University of Colorado Boulder, MATH 2300 (Calculus 2), 7.8 Improper Integrals Solutions
-      year: 2026
-      problem: '13'
-      url: https://math.colorado.edu/~chda1090/MATH2300/7.8-Key.pdf
+      name: Gilbert Strang, Calculus (MIT OpenCourseWare edition), chapter 7, section 7.5 Improper Integrals
+      year: 2017
+      problem: '7.5, exercise 16'
+      url: https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch07.pdf
       verified: 2026-12-01
       adapted: true
+    # The book asks only to decide the convergence of ∫₀^∞ eˣ dx/(eˣ − 1)^p (exercise 16 of "Decide convergence or
+    # divergence in 1-16", p. 371 in this PDF's pagination). Parts (א)–(ב) and the request to justify the one-step
+    # substitution are added. The PDF is undated; the year is that of the OCW resource code f17.
+

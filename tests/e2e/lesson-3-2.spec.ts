@@ -101,13 +101,12 @@ test.describe('lesson 3.2: substitution in an improper integral', () => {
     for (const t of ['shrink-eps', 'settle']) expect(tasks[`fig-3-2a:${t}`]).toBeFalsy();
   });
 
-  test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
     for (const id of [
       'Q-3.2-sub-point-ray',
       'Q-3.2-sub-ray',
       'Q-3.2-sub-together',
-      'Q-3.2-shift-divergent',
       'Q-3.2-which-sub',
       'Q-3.2-sub-sqrt',
     ]) {
