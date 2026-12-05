@@ -1,0 +1,91 @@
+---
+/**
+ * Test-only page: mounts every preset of every mode of the chapter-4 figure FunctionSequence outside any lesson, so the e2e
+ * specs and the visual check can drive it before the lessons exist. It is linked from nowhere. The text steps are wired only
+ * with ?steps in the URL. Figure ids: fig-dev-a-<mode>-<preset> with mode one of pw (pointwise), int (integral), der
+ * (derivative) and preset one of xn, exp, bump, n-log, tail-mass, abs-power, sin-sqrt, slope-one; plus fig-dev-a-pw-xn-nolimit
+ * (showLimit false, a step shows it).
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import FunctionSequence from '~/sims/FunctionSequence.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  caption: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+  stepText: string;
+}
+
+const PRESETS = ['xn', 'exp', 'bump', 'n-log', 'tail-mass', 'abs-power', 'sin-sqrt', 'slope-one'];
+const MODES: [string, string, string][] = [
+  ['pw', 'pointwise', 'נקודתי'],
+  ['int', 'integral', 'אינטגרל'],
+  ['der', 'derivative', 'נגזרת'],
+];
+const TASKS: Record<string, string[]> = {
+  'pw-xn': ['slow-point', 'endpoint'],
+  'int-bump': ['area-one'],
+  'der-sin-sqrt': ['slope'],
+  'int-tail-mass': ['tail-mass'],
+  'int-n-log': ['uniform-area'],
+};
+const SPECIAL_STEP: Record<string, Record<string, unknown>> = {
+  'pw-xn': { x0: 0.99, eps: 0.01 },
+  'int-bump': { n: 100 },
+  'der-sin-sqrt': { n: 100 },
+};
+
+const figs: Fig[] = [];
+for (const [m, mode, he] of MODES) {
+  for (const preset of PRESETS) {
+    const key = `${m}-${preset}`;
+    figs.push({
+      key,
+      title: `${he}: ${preset}`,
+      caption: `סדרת הפונקציות ${preset} במצב ${he}: למעלה הגרפים, למטה המספרים של הסדרה. הערכים מדויקים.`,
+      props: { mode, preset, presets: PRESETS, tasks: TASKS[key] ?? [] },
+      step: SPECIAL_STEP[key] ?? { n: 20 },
+      stepText: `שלב א: ${JSON.stringify(SPECIAL_STEP[key] ?? { n: 20 })}.`,
+    });
+  }
+}
+figs.push({
+  key: 'pw-xn-nolimit',
+  title: 'נקודתי: xⁿ, בלי הגבול',
+  caption: 'אותו איור כשהגבול מוסתר, עד שהשיעור מוכיח אותו.',
+  props: { mode: 'pointwise', preset: 'xn', n: 30, showLimit: false },
+  step: { showLimit: true },
+  stepText: 'שלב א: מציגים את הגבול.',
+});
+---
+
+<BaseLayout title="איורי פרק 4, חלק א (בדיקה)" description="דף בדיקה של איורי פרק 4, חלק א">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 4, חלק א: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור סדרת הפונקציות של פרק 4 בכל המצבים ועם כל הסדרות, לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread fig={`fig-dev-a-${f.key}`} n={`ת-${f.key}`} caption={f.caption} figure={FunctionSequence} figureProps={f.props}>
+          <h2>{f.title}</h2>
+          <Step fig={`fig-dev-a-${f.key}`} set={f.step}>
+            {f.stepText}
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

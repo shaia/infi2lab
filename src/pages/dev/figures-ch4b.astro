@@ -1,0 +1,77 @@
+---
+/**
+ * Test-only page: mounts every preset of the chapter-4 figure UniformBand outside any lesson, so the e2e specs and the visual
+ * check can drive it before the lessons exist. It is linked from nowhere. The text steps are wired only with ?steps in the
+ * URL. Figure ids: fig-dev-ub-<key>, key one of xn, xn-a95, gauss, sqrt-shift, step, step-a, atan, atan-a, tent, open-end,
+ * tilt, nsin, abs-power, nolimit (band mode); dini-tilt, dini-nsin, dini-open-end, dini-tent, dini-xn (Dini mode).
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import UniformBand from '~/sims/UniformBand.astro';
+import { BAND_PRESETS, type BandId } from '~/math/uniformband';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  preset: BandId;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  { key: 'xn', preset: 'xn', props: { presets: ['xn', 'gauss', 'sqrt-shift', 'step'], moving: false, tasks: ['escape', 'shrink', 'moving'] }, step: { n: 100, eps: 0.05 } },
+  { key: 'xn-a95', preset: 'xn', props: { a: 0.95, eps: 0.01, moving: true, tasks: ['shrink', 'moving'] }, step: { n: 90 } },
+  { key: 'gauss', preset: 'gauss', props: { eps: 0.05, tasks: ['inside'] }, step: { n: 74 } },
+  { key: 'sqrt-shift', preset: 'sqrt-shift', props: { eps: 0.05, tasks: ['inside'] }, step: { n: 401 } },
+  { key: 'step', preset: 'step', props: { moving: true }, step: { n: 30 } },
+  { key: 'step-a', preset: 'step', props: { a: 0.5, eps: 0.05 }, step: { n: 30 } },
+  { key: 'atan', preset: 'atan', props: { moving: true }, step: { n: 30 } },
+  { key: 'atan-a', preset: 'atan', props: { a: 0.3, n: 8 }, step: { n: 60 } },
+  { key: 'tent', preset: 'tent', props: { n: 4 }, step: { n: 30 } },
+  { key: 'open-end', preset: 'open-end', props: { n: 4 }, step: { n: 30 } },
+  { key: 'tilt', preset: 'tilt', props: { eps: 0.02 }, step: { n: 18 } },
+  { key: 'nsin', preset: 'nsin', props: { eps: 0.02 }, step: { n: 17 } },
+  { key: 'abs-power', preset: 'abs-power', props: { eps: 0.02, tasks: ['corner'] }, step: { n: 18 } },
+  { key: 'nolimit', preset: 'xn', props: { showLimit: false }, step: { showLimit: true } },
+  { key: 'dini-tilt', preset: 'tilt', props: { mode: 'dini', eps: 0.02, n: 10, tasks: ['dini-ok'] }, step: { n: 18 } },
+  { key: 'dini-nsin', preset: 'nsin', props: { mode: 'dini', eps: 0.02, n: 10, tasks: ['dini-ok'] }, step: { n: 17 } },
+  { key: 'dini-open-end', preset: 'open-end', props: { mode: 'dini', eps: 0.1, n: 5, tasks: ['dini-fail'] }, step: { n: 50 } },
+  { key: 'dini-tent', preset: 'tent', props: { mode: 'dini', eps: 0.6, n: 2, presets: ['tent', 'open-end', 'tilt'], tasks: ['dini-fail'] }, step: { n: 8 } },
+  { key: 'dini-xn', preset: 'xn', props: { mode: 'dini', eps: 0.1, n: 6, a: 0.9 }, step: { a: 1 } },
+];
+---
+
+<BaseLayout title="איורי פרק 4, חלק ב (בדיקה)" description="דף בדיקה של איור הרצועה של התכנסות במידה שווה">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 4, חלק ב: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור הרצועה של שיעורים 4.2-4.4 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-ub-${f.key}`}
+          n={`מ-${f.key}`}
+          caption={`הרצועה סביב הגבול של ${BAND_PRESETS[f.preset].label}: המרחק d_n מדויק (נוסחה סגורה); קבוצה רעה שנמצאה על רשת היא בדיקה מספרית.`}
+          figure={UniformBand}
+          figureProps={{ preset: f.preset, ...f.props }}
+        >
+          <h2>
+            רצועה: {f.key} ({BAND_PRESETS[f.preset].label})
+          </h2>
+          <Step fig={`fig-dev-ub-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

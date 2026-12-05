@@ -1,0 +1,7 @@
+---
+/** Lesson-4.1 and 4.4 figure: <Spread figure={FunctionSequence} figureProps={{…}}>. The API is in the header of FunctionSequence.tsx. */
+import FunctionSequence, { type FunctionSequenceProps } from './FunctionSequence';
+type Props = FunctionSequenceProps;
+---
+
+<FunctionSequence client:visible {...Astro.props} />
