@@ -119,7 +119,7 @@ questions:
       - id: integrable
         label: '$f$ רציפה ב-$[a,b]$ (גבול במידה שווה של רציפות, שיעור 4.3), ולכן אינטגרבילית.'
       - id: eps
-        label: 'יהי $\varepsilon>0$. יש $N$ כך ש-$\sup_{[a,b]}|f_n-f|<\frac{\varepsilon}{b-a}$ לכל $n>N$.'
+        label: 'עכשיו, כשידוע ש-$\int_a^b f$ קיים: יהי $\varepsilon>0$. יש $N$ כך ש-$\sup_{[a,b]}|f_n-f|<\frac{\varepsilon}{b-a}$ לכל $n>N$.'
       - id: abs
         label: 'לכל $n>N$: $\left|\int_a^b f_n-\int_a^b f\right|=\left|\int_a^b(f_n-f)\right|\le\int_a^b|f_n-f|$.'
       - id: bound
@@ -343,11 +343,11 @@ questions:
       - id: define
         label: '$g$ רציפה ולכן אינטגרבילית; נגדיר $f(x)=c+\int_{x_0}^x g(t)\,dt$.'
       - id: ftc
-        label: 'לפי המשפט היסודי $f_n(x)=f_n(x_0)+\int_{x_0}^x f_n''(t)\,dt$, ולכן $f_n(x)-f(x)=\left(f_n(x_0)-c\right)+\int_{x_0}^x\left(f_n''-g\right)dt$.'
+        label: 'לפי נוסחת ניוטון-לייבניץ $f_n(x)=f_n(x_0)+\int_{x_0}^x f_n''(t)\,dt$, ולכן $f_n(x)-f(x)=\left(f_n(x_0)-c\right)+\int_{x_0}^x\left(f_n''-g\right)dt$.'
       - id: estimate
         label: '$|f_n(x)-f(x)|\le|f_n(x_0)-c|+(b-a)\sup_{[a,b]}|f_n''-g|$, וזה לא תלוי ב-$x$ ושואף ל-$0$: $f_n\to f$ במידה שווה.'
       - id: derivative
-        label: '$g$ רציפה, ולכן לפי המשפט היסודי $f$ גזירה ו-$f''=g=\lim f_n''$.'
+        label: 'לפי הצעד הקודם $f=\lim f_n$; ו-$g$ רציפה, ולכן לפי המשפט היסודי $f$ גזירה ו-$f''=g=\lim f_n''$.'
     order: [gcont, define, ftc, estimate, derivative]
     correctFeedback: >-
       נכון. ההוכחה עוברת דרך האינטגרל: החלפת גבול ואינטגרל (התכנסות במידה שווה של הנגזרות) ואחריה המשפט היסודי.

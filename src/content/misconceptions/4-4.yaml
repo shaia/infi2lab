@@ -1,13 +1,15 @@
 # Misconceptions first detected in lesson 4.4 (interchanging the limit with the integral and the derivative).
+# 2026-12-05: anchors added; the truths use the lesson's own examples (|x|^(1+1/n), sin(nx)/√n, x e^(-x/n)/n², the
+# tent and e^(-n²x²)/n), so that they do not give away the bank's questions.
 - id: MC-c4-uniform-allows-derivative
   title: חושבים שהתכנסות במידה שווה של הפונקציות מתירה לגזור איבר-איבר
   belief: >-
     אם $f_n\to f$ במידה שווה ו-$f_n$ גזירות, אז $f$ גזירה ו-$f_n'\to f'$.
   truth: >-
-    המשפט דורש התכנסות במידה שווה של **הנגזרות** (ועוד התכנסות בנקודה אחת). $\sqrt{x^2+\frac1n}\to|x|$ במידה שווה
-    ב-$[-1,1]$ (הסופרמום $\frac{1}{\sqrt n}$, בנקודה $0$), כל אחת גזירה, והגבול אינו גזיר ב-$0$. ו-$\frac{\sin nx}{n}\to0$
-    במידה שווה בעוד $f_n'(0)=1$ לכל $n$.
-  remedy: { lesson: '4.4', label: 'המשפט על גזירה איבר-איבר: מה צריך להתכנס במידה שווה' }
+    המשפט על גזירה איבר-איבר דורש התכנסות במידה שווה של **הנגזרות** (ועוד התכנסות בנקודה אחת). $|x|^{1+\frac1n}\to|x|$
+    במידה שווה ב-$[-1,1]$, כל אחת גזירה ברציפות, והגבול אינו גזיר ב-$0$. ו-$\frac{\sin nx}{\sqrt n}\to0$ במידה שווה
+    בישר, בעוד $f_n'(0)=\sqrt n\to\infty$.
+  remedy: { lesson: '4.4', anchor: 'termwise-hypotheses', label: 'טענה 4.4.4: מה צריך להתכנס במידה שווה' }
 
 - id: MC-c4-interchange-converse
   title: חושבים שאם החלפת הגבול הצליחה, ההתכנסות הייתה במידה שווה
@@ -15,19 +17,19 @@
     משפטי ההחלפה הם "אם ורק אם": אם $\int_a^b f_n\to\int_a^b f$, ההתכנסות במידה שווה; ואם $f'=\lim f_n'$, הנגזרות
     מתכנסות במידה שווה.
   truth: >-
-    התכנסות במידה שווה היא תנאי מספיק בלבד. $x^n$ ב-$[0,1]$: $\int_0^1x^n=\frac1{n+1}\to0$, וזה האינטגרל של
-    פונקציית הגבול, וההתכנסות אינה במידה שווה. $\frac{\ln(1+n^2x^2)}{n}\to0$ ב-$[-1,1]$ והנגזרות שואפות ל-$0=f'$ בכל
-    נקודה, אף ש-$\sup|f_n'|=1$ לכל $n$.
-  remedy: { lesson: '4.4', label: 'משפטי ההחלפה: תנאי מספיק, לא הכרחי' }
+    התכנסות במידה שווה היא תנאי מספיק בלבד. האוהל $T_n(x)=\max\left(0,1-|nx-1|\right)$ ב-$[0,1]$: $\int_0^1T_n=\frac1n\to0$,
+    וזה האינטגרל של פונקציית הגבול $0$, אף ש-$T_n\left(\frac1n\right)=1$ לכל $n$. ו-$f_n(x)=\frac1ne^{-n^2x^2}$: $f_n'(x)\to0=f'(x)$
+    בכל נקודה, אף ש-$\sup|f_n'|=\sqrt2e^{-1/2}$ לכל $n$.
+  remedy: { lesson: '4.4', anchor: 'converse-remark', label: 'משפטי ההחלפה: תנאי מספיק, לא הכרחי' }
 
 - id: MC-c4-interchange-unbounded
   title: מחליפים גבול ואינטגרל מוכלל בקרן אינסופית בגלל התכנסות במידה שווה
   belief: >-
     אם $f_n\to f$ במידה שווה ב-$[0,\infty)$, אז $\int_0^\infty f_n\to\int_0^\infty f$.
   truth: >-
-    ההוכחה משתמשת בחסם $(b-a)\sup|f_n-f|$, וכשאורך הקטע אינסופי החסם הזה חסר ערך. $f_n(x)=\frac1ne^{-x/n}$:
-    $\sup_{[0,\infty)}|f_n|=\frac1n\to0$, ו-$\int_0^\infty f_n=1$ לכל $n$.
-  remedy: { lesson: '4.4', label: 'למה המשפט דורש קטע חסום' }
+    ההוכחה משתמשת בחסם $(b-a)\sup|f_n-f|$, וכשאורך הקטע אינסופי החסם הזה חסר ערך. $f_n(x)=\frac{x}{n^2}e^{-x/n}$:
+    $\sup_{[0,\infty)}f_n=\frac{1}{en}\to0$, ו-$\int_0^\infty f_n=1$ לכל $n$.
+  remedy: { lesson: '4.4', anchor: 'bounded-interval', label: 'למה המשפט דורש קטע חסום' }
 
 - id: MC-c4-termwise-forget-value
   title: בגזירה איבר-איבר שוכחים את הערך בנקודה שבה הסדרה מתכנסת
@@ -36,4 +38,4 @@
   truth: >-
     הנגזרות קובעות את הגבול רק עד קבוע; את הקבוע קובע הגבול $\lim f_n(x_0)$ בנקודה שבה הסדרה מתכנסת:
     $f(x)=\lim_{n\to\infty} f_n(x_0)+\int_{x_0}^x g$.
-  remedy: { lesson: '4.4', label: 'המשפט על גזירה איבר-איבר: למה צריך נקודה אחת' }
+  remedy: { lesson: '4.4', anchor: 'termwise-theorem', label: 'משפט 4.4.3: למה צריך נקודה אחת' }

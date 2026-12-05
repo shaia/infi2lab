@@ -1,0 +1,23 @@
+# Videos of lesson 4.1 (pointwise convergence and what it does not preserve). Verified by YouTube oEmbed on 2026-12-05
+# (HTTP 200, title and channel as below). The chapter list (55:21 "Graph of Fn of X", 57:59 "Definition of Convergence of
+# a Sequence of Functions", 1:02:27 "Uniform Convergence", 1:03:07 "Pointwise Convergence"; about 1 h 9 min in all) was
+# read on a mirror of the YouTube listing (rosetta.to) in this session; the content of the segment was checked against the
+# lecture's own notes on MIT OpenCourseWare (mit18_100af20_lec23.pdf, opened in this session): the definition of pointwise
+# convergence, xⁿ on [0, 1] with the limit 0 on [0, 1) and 1 at 1, and a piecewise-linear spike that tends to 0 at every
+# point. The video itself was not watched. No Hebrew video on pointwise convergence of sequences of functions was found by
+# search in this session.
+- id: v-4-1-mit-pointwise
+  youtubeId: _HRTdXJgZ0Q
+  title: 'Lecture 23: Pointwise and Uniform Convergence of Sequences of Functions'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 3321
+  minutes: 14
+  why: >-
+    הקטע האחרון של הרצאה מקורס האנליזה של MIT, מ-55:21 עד הסוף. לפי רשימת הפרקים ולפי הסיכום הכתוב של ההרצאה, המרצה
+    משרטט סדרה של גרפים, מגדיר התכנסות נקודתית של סדרת פונקציות, ומראה ש-$x^n$ ב-$[0,1]$ מתכנסות לפונקציה ששווה $0$
+    ב-$[0,1)$ ו-$1$ בנקודה $1$, כמו בטענה 4.1.4; ואחר כך "קוץ" משולש שהולך ונעשה צר, ששואף ל-$0$ בכל נקודה. בדקות
+    האחרונות הוא מגדיר גם התכנסות במידה שווה: זה החומר של שיעור 4.2. החלק הראשון של ההרצאה עוסק בטורי חזקות, שיבואו
+    רק בפרק 6, ולכן הקטע מתחיל ב-55:21.
+  verified: 2026-12-05

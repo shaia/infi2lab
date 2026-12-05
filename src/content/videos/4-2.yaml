@@ -1,0 +1,19 @@
+# Videos of lesson 4.2 (uniform convergence). Verified by YouTube oEmbed on 2026-12-05 (HTTP 200; title and channel as
+# below). The segment and what `why` says come from the lecture's English transcript (the .srt published on the MIT OCW page
+# of RES.18-006, "Lecture 5: Uniform Convergence", read in this session); the video itself was not watched. No Hebrew
+# lecture on uniform convergence with a usable description was found by search in this session.
+- id: v-4-2-gross-band
+  youtubeId: iM4DRgFqPso
+  title: 'Unit VII: Lec 5 | MIT Calculus Revisited: Single Variable Calculus'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 94
+  end: 590
+  minutes: 8
+  why: >-
+    לפי התמליל של ההרצאה: מ-1:34 הרברט גרוס מראה בדוגמה שה-$N$ של כל נקודה תלוי בנקודה, מגדיר התכנסות במידה שווה כמצב
+    שבו $N$ אחד מתאים לכל הקטע, ומ-7:40 בערך מצייר את הרצועה שבין $f-\varepsilon$ ל-$f+\varepsilon$: מ-$N$ והלאה כל הגרף של
+    $f_n$ בתוכה. זה התוכן של הגדרה 4.2.1 ושל איור 4.2א. ההמשך של ההרצאה, רציפות הגבול ואינטגרלים, הוא החומר של שיעורים
+    4.3 ו-4.4.
+  verified: 2026-12-05

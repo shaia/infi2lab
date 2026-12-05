@@ -1,0 +1,530 @@
+# Workbook of lesson 4.2 — uniform convergence.
+# Objectives (src/course.ts):
+#   OBJ-4.2-1  define uniform convergence and decide it by the sup of the difference from the limit
+#   OBJ-4.2-2  disprove uniform convergence with a sequence of points where the difference does not tend to 0
+#   OBJ-4.2-3  state and prove the Cauchy criterion for uniform convergence
+# Written 2026-12-05. Numbers recomputed with sympy / plain floating point on 2026-12-05: sup of sin(10x)/(10 + x²) on a
+# grid 0.0997541 ≥ value at π/20 = 0.0997539; d/dx x/(x + n) = n/(x + n)²; 1 − cos t = 2 sin²(t/2); Σ_{k=101}^{200} 1/k³
+# ≈ 3.7065e−5; the iteration f_{n+1} = x + sin(f_n)/2 at x = 1: 1, 1.42074, 1.49438, 1.49854 → 1.498701 (steps 0.4207,
+# 0.0736, 0.0042 ≤ 1/2, 1/4, 1/8); d/dx n^α x² e^{−nx} = −n^α x(nx − 2)e^{−nx}, value at 2/n = 4n^{α−2}e^{−2},
+# 4e^{−2} ≈ 0.541341; c1: the average f_n of min(1, |t|) (sympy, exact integrals) has grid sup |f_n − |x|| on [−1, 1] =
+# 1/4, 1/6, 1/10, 1/20 at n = 2, 3, 5, 10, attained at x = 0, f_n(0) = 1/(2n), f_n(1) = 1 − 1/(4n) (7/8, 39/40 at n = 2, 10);
+# 0.9¹⁰/(1 + 0.9¹⁰) ≈ 0.2585.
+# Challenge sources: J. Lebl, Basic Analysis I, version 6.3, Exercise 6.1.11 (PDF opened and read 2026-12-05) and Stony
+# Brook MAT 319 Midterm 2 (opened 2026-12-05), cited below. Rudin's |x| iteration (Ch. 7, Ex. 23) is W-4.3-c2 only.
+lesson: '4.2'
+practice:
+  - id: W-4.2-01
+    level: basic
+    objectives: [OBJ-4.2-1]
+    prompt: >-
+      הוכיחו ש-$f_n(x)=\frac{\sin(nx)}{n+x^2}$ מתכנסת ל-$0$ במידה שווה בישר, ומצאו $N$ כך ש-$|f_n(x)|<0.01$ לכל $n>N$
+      ולכל $x\in\mathbb{R}$.
+    answer: '$d_n\le\frac1n\to0$; למשל $N=100$.'
+    solution:
+      - kind: idea
+        text: >-
+          את נקודת המקסימום של $|f_n|$ קשה למצוא, ואין צורך: מספיק חסם שאינו תלוי ב-$x$. המונה לכל היותר $1$, והמכנה לפחות
+          $n$.
+      - kind: step
+        text: >-
+          לכל $x\in\mathbb{R}$: $|\sin(nx)|\le1$ ו-$n+x^2\ge n$, ולכן $|f_n(x)|\le\frac1n$. בפרט $f_n(x)\to0$ בכל נקודה, לפי
+          כלל הסנדוויץ' (משפט 2.5.3 באינפי 1), ופונקציית הגבול היא $0$.
+      - kind: theorem
+        text: >-
+          החסם $\frac1n$ אינו תלוי ב-$x$, ולכן $0\le d_n=\sup_{x\in\mathbb{R}}|f_n(x)|\le\frac1n\to0$. לפי משפט 4.2.2,
+          $f_n\rightrightarrows0$ בישר.
+      - kind: computation
+        text: >-
+          עם $\varepsilon=0.01$: לכל $n>100$ ולכל $x$, $|f_n(x)|\le\frac1n<\frac1{100}$. לכן $N=100$ מתאים.
+      - kind: check
+        text: >-
+          החסם כמעט הדוק: ב-$x=\frac{\pi}{2n}$, $f_n(x)=\frac{1}{n+\pi^2/(4n^2)}$, וב-$n=10$ זה בערך $0.09975$, ליד $\frac1{10}$
+          (סופרמום על רשת, בדיקה מספרית: $0.09975$). כדי להוכיח התכנסות במידה שווה לא צריך את הסופרמום המדויק; מספיק
+          חסם עליון ששואף ל-$0$.
+      - kind: result
+        text: '$f_n\rightrightarrows0$ בישר, ו-$N=100$ מתאים ל-$\varepsilon=0.01$.'
+
+  - id: W-4.2-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.2-1, OBJ-4.2-2]
+    prompt: >-
+      תהי $f_n(x)=\sin\frac xn$.
+
+      (א) כתבו בכמתים מה פירוש "$f_n$ **אינה** מתכנסת ל-$0$ במידה שווה בישר".
+
+      (ב) הוכיחו את הטענה של (א).
+
+      (ג) הוכיחו שלכל $L>0$, $f_n\rightrightarrows0$ בקטע $[-L,L]$.
+    answer: >-
+      (א) $\exists\varepsilon>0\ \forall N\ \exists n>N\ \exists x\in\mathbb{R}:\ \left|\sin\frac xn\right|\ge\varepsilon$; (ב)
+      $\varepsilon=1$, $x=\frac{n\pi}2$; (ג) $d_n\le\frac Ln$.
+    solution:
+      - kind: idea
+        text: >-
+          לכל $x$ קבוע $\frac xn\to0$, ולכן $\sin\frac xn\to0$; אבל הנקודה $x=\frac{n\pi}2$ זזה ימינה עם $n$ ומחזירה את
+          הערך $1$. בקטע חסום אין לאן לזוז: $|\sin t|\le|t|$ נותן חסם שאינו תלוי ב-$x$.
+      - kind: step
+        text: >-
+          (א) לפי השלילה שאחרי הגדרה 4.2.1: קיים $\varepsilon>0$ כך שלכל $N$ יש $n>N$ ויש $x\in\mathbb{R}$ (שמותר לו להיות
+          תלוי ב-$n$) עם $\left|\sin\frac xn-0\right|\ge\varepsilon$.
+      - kind: step
+        text: >-
+          (ב) קודם הגבול: לכל $x$, $\left|\sin\frac xn\right|\le\frac{|x|}n\to0$ ($|\sin t|\le|t|$, מסקנה 4.2.8 (א) באינפי 1, וכלל הסנדוויץ'),
+          ולכן הגבול הנקודתי הוא $0$. ניקח $\varepsilon=1$; לכל $N$ ניקח $n=N+1$ ו-$x=\frac{n\pi}2$: אז
+          $\sin\frac xn=\sin\frac\pi2=1\ge\varepsilon$.
+      - kind: step
+        text: >-
+          (ג) לכל $|x|\le L$: $\left|\sin\frac xn\right|\le\frac{|x|}n\le\frac Ln$. לכן $d_n\le\frac Ln\to0$, ולפי משפט 4.2.2
+          $f_n\rightrightarrows0$ ב-$[-L,L]$.
+      - kind: check
+        text: >-
+          ב-(ב) הנקודות $x_n=\frac{n\pi}2$ נותנות $|f_n(x_n)|=1$ לכל $n$, וזה גם טענה 4.2.3. לפי טענה 4.2.4 (ב), ההתכנסות
+          במידה שווה גם בכל איחוד סופי של קטעים חסומים; הישר הוא איחוד **אינסופי** של $[-L,L]$, ושם היא נכשלת.
+      - kind: result
+        text: >-
+          (א) כנ"ל; (ב) $\sin\frac xn$ אינה מתכנסת ל-$0$ במידה שווה בישר; (ג) היא מתכנסת במידה שווה בכל $[-L,L]$.
+
+  - id: W-4.2-03
+    level: basic
+    objectives: [OBJ-4.2-1, OBJ-4.2-2]
+    prompt: >-
+      תהי $f_n(x)=\frac{x}{x+n}$ בקרן $[0,\infty)$. מצאו את פונקציית הגבול, הוכיחו שלכל $L>0$ ההתכנסות במידה שווה
+      בקטע $[0,L]$, והוכיחו שבקרן $[0,\infty)$ היא אינה במידה שווה.
+    answer: '$f=0$; ב-$[0,L]$: $d_n=\frac{L}{L+n}\to0$; ב-$[0,\infty)$: $x_n=n$ נותנת $\frac12$.'
+    solution:
+      - kind: idea
+        text: >-
+          $f_n$ עולה ב-$x$, ולכן בקטע $[0,L]$ הגרוע ביותר הוא הקצה $L$. בקרן אין קצה: הנקודה $x_n=n$, שזזה עם $n$, נותנת
+          תמיד $\frac12$.
+      - kind: step
+        text: >-
+          לכל $x\ge0$: $0\le f_n(x)\le\frac xn\to0$, ולפי כלל הסנדוויץ' $f_n(x)\to0$. הנקודה $x=0$: $f_n(0)=0$. פונקציית
+          הגבול היא $0$.
+      - kind: computation
+        text: >-
+          $f_n'(x)=\frac{(x+n)-x}{(x+n)^2}=\frac{n}{(x+n)^2}>0$, ולפי משפט 6.7.1 באינפי 1 $f_n$ עולה ב-$[0,\infty)$.
+      - kind: theorem
+        text: >-
+          ב-$[0,L]$: $d_n=\sup_{0\le x\le L}f_n(x)=f_n(L)=\frac{L}{L+n}\le\frac Ln\to0$, ולפי משפט 4.2.2 ההתכנסות במידה שווה.
+      - kind: step
+        text: >-
+          ב-$[0,\infty)$: הנקודות $x_n=n$ בתחום, ו-$f_n(n)=\frac{n}{2n}=\frac12$ לכל $n$. לפי טענה 4.2.3 עם $c=\frac12$
+          ההתכנסות אינה במידה שווה.
+      - kind: check
+        text: >-
+          בקרן $d_n=1$ ואינו מתקבל: $f_n(x)<1$ ו-$f_n(x)\to1$ כש-$x\to\infty$. אבל להפרכה לא היה צריך את $d_n$; מספיקה
+          נקודה אחת לכל $n$ עם ערך שאינו קטן.
+      - kind: result
+        text: '$f=0$; במידה שווה בכל $[0,L]$, ולא בקרן $[0,\infty)$.'
+
+  - id: W-4.2-04
+    level: mid
+    objectives: [OBJ-4.2-1, OBJ-4.2-2]
+    prompt: >-
+      תהי $f_n(x)=\cos\frac xn$. הוכיחו ש-$f_n\to1$ במידה שווה בכל קטע $[0,L]$, $L>0$, ושההתכנסות אינה במידה שווה בקרן
+      $[0,\infty)$.
+    answer: '$0\le1-\cos\frac xn\le\frac{L^2}{2n^2}$ ב-$[0,L]$; ב-$[0,\infty)$ הנקודות $n\pi$ נותנות הפרש $2$.'
+    solution:
+      - kind: idea
+        text: >-
+          $1-\cos t=2\sin^2\frac t2\le\frac{t^2}2$, ולכן ההפרש מהגבול חסום בריבוע של $\frac xn$, שקטן כש-$x$ חסום. בקרן
+          הנקודה $x=n\pi$ מחזירה $\cos\pi=-1$.
+      - kind: computation
+        text: >-
+          לכל $t$: $1-\cos t=2\sin^2\frac t2$ (זהות הזווית הכפולה), ולפי מסקנה 4.2.8 (א) באינפי 1, $\left|\sin\frac t2\right|\le\frac{|t|}2$.
+          לכן $0\le1-\cos t\le2\cdot\frac{t^2}4=\frac{t^2}2$.
+      - kind: step
+        text: >-
+          לכל $x\ge0$: $0\le1-\cos\frac xn\le\frac{x^2}{2n^2}\to0$, ולכן $f_n(x)\to1$ בכל $x\ge0$ (כולל $x=0$, שם $f_n(0)=1$).
+      - kind: theorem
+        text: >-
+          ב-$[0,L]$: $|f_n(x)-1|\le\frac{L^2}{2n^2}$ לכל $x$, ולכן $d_n\le\frac{L^2}{2n^2}\to0$. לפי משפט 4.2.2 ההתכנסות במידה
+          שווה.
+      - kind: step
+        text: >-
+          ב-$[0,\infty)$: $x_n=n\pi$ בתחום, ו-$|f_n(x_n)-1|=|\cos\pi-1|=2$ לכל $n$. לפי טענה 4.2.3 ההתכנסות אינה במידה שווה.
+      - kind: check
+        text: >-
+          ל-$n\ge\frac L\pi$ אפשר גם לחשב את $d_n$ בדיוק: $\frac xn\in[0,\pi]$, ושם $\cos$ יורדת, ולכן $d_n=1-\cos\frac Ln$. החסם
+          $\frac{L^2}{2n^2}$ קל יותר, ומספיק.
+      - kind: result
+        text: '$\cos\frac xn\rightrightarrows1$ בכל $[0,L]$, ולא בקרן $[0,\infty)$.'
+
+  - id: W-4.2-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.2-1]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) אם $f_n\rightrightarrows f$ בתחום $I$, אז $|f_n|\rightrightarrows|f|$ ב-$I$.
+
+      (ב) אם $|f_n|$ מתכנסת במידה שווה בתחום $I$, אז $f_n$ מתכנסת ב-$I$, לפחות נקודתית.
+
+      (ג) אם $f_n\rightrightarrows f$ ב-$I$ ו-$f_n(x)\ge0$ לכל $n$ ולכל $x\in I$, אז $f(x)\ge0$ לכל $x\in I$.
+    answer: '(א) נכון; (ב) לא נכון: $f_n=(-1)^n$; (ג) נכון (מספיקה התכנסות נקודתית).'
+    solution:
+      - kind: idea
+        text: >-
+          (א) הערך המוחלט אינו מגדיל מרחקים: $\big||a|-|b|\big|\le|a-b|$, ולכן החסם של $|f_n-f|$ עובר ל-$\big||f_n|-|f|\big|$.
+          (ב) הערך המוחלט מוחק את הסימן, וסימן מתחלף אינו מתכנס. (ג) שימור אי-שוויון חלש, בכל נקודה לחוד.
+      - kind: step
+        text: >-
+          (א) לכל $a,b$: $|a|=|a-b+b|\le|a-b|+|b|$, ובאותו חשבון עם $a$ ו-$b$ מוחלפים $|b|\le|a-b|+|a|$; יחד
+          $\big||a|-|b|\big|\le|a-b|$. לכן לכל $x\in I$: $\big||f_n(x)|-|f(x)|\big|\le|f_n(x)-f(x)|\le d_n$.
+      - kind: theorem
+        text: >-
+          (א) הסופרמום של $\big||f_n|-|f|\big|$ לכל היותר $d_n$, ו-$d_n\to0$ (משפט 4.2.2), ולכן לפי כלל הסנדוויץ' ומשפט
+          4.2.2, $|f_n|\rightrightarrows|f|$. נכון.
+      - kind: step
+        text: >-
+          (ב) $f_n(x)=(-1)^n$ (קבועות) בכל $I$: $|f_n|=1$ לכל $n$, ומתכנסת במידה שווה ל-$1$ (ההפרש $0$). אבל בכל נקודה
+          $f_n(x)=(-1)^n$ אינה מתכנסת (טענה 2.8.1 (ד) באינפי 1). לא נכון.
+      - kind: step
+        text: >-
+          (ג) $f_n\rightrightarrows f$ גורר $f_n(x)\to f(x)$ בכל $x\in I$. לפי משפט 2.5.1 (א) באינפי 1 (עם הסדרה הקבועה $0$),
+          $f(x)\ge0$. נכון.
+      - kind: check
+        text: >-
+          ב-(ג) לא השתמשנו במידה שווה כלל: מספיקה התכנסות נקודתית. וההפך ממה שאפשר לחשוד: $f_n>0$ ממש לא נותן $f>0$ ממש,
+          כמו $\frac1n\rightrightarrows0$.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון; (ג) נכון.'
+
+  - id: W-4.2-06
+    level: mid
+    objectives: [OBJ-4.2-3]
+    prompt: >-
+      לכל $n\in\mathbb{N}$ ולכל $x\in\mathbb{R}$ יהי $T_n(x)=\sum_{k=1}^{n}\frac{\cos(kx)}{k^3}$. הוכיחו בעזרת קריטריון
+      קושי (משפט 4.2.5) ש-$T_n$ מתכנסת במידה שווה בישר.
+    answer: '$|T_m(x)-T_n(x)|\le\sum_{k=n+1}^m\frac1{k^3}<\frac1n$ לכל $x$ ולכל $m>n$.'
+    solution:
+      - kind: idea
+        text: >-
+          את הגבול לא נדע, ולא צריך. ההפרש $T_m-T_n$ הוא גוש של איברים, כל אחד לכל היותר $\frac1{k^3}\le\frac1{k^2}$ בערך
+          מוחלט, וגוש של $\frac1{k^2}$ נחסם בסכום טלסקופי, בלי תלות ב-$x$.
+      - kind: step
+        text: >-
+          יהיו $m>n\ge1$ ו-$x\in\mathbb{R}$. לפי אי-שוויון המשולש ו-$|\cos(kx)|\le1$:
+          $|T_m(x)-T_n(x)|\le\sum_{k=n+1}^{m}\frac1{k^3}\le\sum_{k=n+1}^{m}\frac1{k^2}$.
+      - kind: computation
+        text: >-
+          לכל $k\ge2$: $\frac1{k^2}<\frac1{k-1}-\frac1k$. האיברים מצטמצמים בזוגות (כמו בטענה 3.2.3 (א) באינפי 1):
+          $\sum_{k=n+1}^{m}\frac1{k^2}<\frac1n-\frac1m<\frac1n$.
+      - kind: theorem
+        text: >-
+          יהי $\varepsilon>0$ ו-$N\ge\frac1\varepsilon$ טבעי. לכל $m,n>N$ ולכל $x$: אם $m=n$ ההפרש $0$; אחרת, כשהגדול מבין
+          השניים הוא $m$, $|T_m(x)-T_n(x)|<\frac1n<\frac1N\le\varepsilon$, וכשהגדול הוא $n$ אותו חשבון עם התפקידים מוחלפים.
+          לפי משפט 4.2.5, $T_n$ מתכנסת במידה שווה בישר.
+      - kind: check
+        text: >-
+          החסם $\frac1n$ גס: ב-$x=0$, $T_{200}(0)-T_{100}(0)\approx3.7\cdot10^{-5}$ (בדיקה מספרית), קטן בהרבה מ-$\frac1{100}$.
+          אבל להוכחה מספיק כל חסם ששואף ל-$0$ ואינו תלוי ב-$x$.
+      - kind: result
+        text: '$T_n$ מתכנסת במידה שווה בישר.'
+
+  - id: W-4.2-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.2-1, OBJ-4.2-2]
+    prompt: >-
+      (א) הוכיחו: בקבוצה סופית $E=\{a_1,\dots,a_k\}$, אם $f_n\to f$ נקודתית, אז $f_n\rightrightarrows f$ ב-$E$.
+
+      (ב) הוכיחו או הפריכו: (א) נכון גם בקבוצה האינסופית $E=\left\{\frac1k:\ k\in\mathbb{N}\right\}$.
+    answer: >-
+      (א) נכון, לפי טענה 4.2.4 (ב) על הקבוצות בנות הנקודה האחת; (ב) לא נכון: $f_n=1$ בנקודה $\frac1n$ ו-$0$ בשאר הנקודות של $E$.
+    solution:
+      - kind: idea
+        text: >-
+          בנקודה אחת "נקודתית" ו"במידה שווה" הם אותו דבר, ואיחוד סופי שומר על מידה שווה. בקבוצה אינסופית אפשר לשים
+          בכל זמן $n$ "קפיצה" בנקודה אחרת: בכל נקודה הקפיצה קורית פעם אחת בלבד, אבל בכל זמן יש קפיצה איפשהו.
+      - kind: step
+        text: >-
+          (א) בקבוצה $\{a_j\}$ בת נקודה אחת, הגדרה 4.2.1 היא בדיוק ההגדרה של $f_n(a_j)\to f(a_j)$, ולכן
+          $f_n\rightrightarrows f$ ב-$\{a_j\}$. $E$ הוא האיחוד של $k$ הקבוצות $\{a_1\},\dots,\{a_k\}$, ולפי טענה 4.2.4 (ב)
+          $f_n\rightrightarrows f$ ב-$E$.
+      - kind: step
+        text: >-
+          (ב) נגדיר ב-$E$: $f_n\left(\frac1n\right)=1$, ו-$f_n(x)=0$ בכל נקודה אחרת של $E$. בנקודה $x=\frac1k$: $f_n(x)=0$
+          לכל $n\ne k$, ולכן $f_n(x)\to0$. הגבול הנקודתי הוא $0$ בכל $E$.
+      - kind: step
+        text: >-
+          (ב) הנקודות $x_n=\frac1n$ שייכות ל-$E$, ו-$|f_n(x_n)-0|=1$ לכל $n$. לפי טענה 4.2.3 ההתכנסות אינה במידה שווה. לא
+          נכון.
+      - kind: check
+        text: >-
+          בהוכחה של (א), ה-$N$ של $E$ הוא $\max(N_1,\dots,N_k)$. ב-(ב) ה-$N$ של הנקודה $\frac1k$ הוא $k$, וה-$N$-ים
+          האלה אינם חסומים: זה אותו מנגנון כמו ב-$x^n$ ב-$[0,1)$.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון.'
+
+  - id: W-4.2-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-4.2-1]
+    prompt: >-
+      נניח $f_n\rightrightarrows f$ בתחום $I$, ותהי $h:\mathbb{R}\to\mathbb{R}$.
+
+      (א) הוכיחו: אם $h$ רציפה במידה שווה בישר (הגדרה 5.7.1 באינפי 1), אז $h\circ f_n\rightrightarrows h\circ f$ ב-$I$.
+
+      (ב) הוכיחו או הפריכו: (א) נכון לכל $h$ רציפה, למשל $h(y)=y^2$.
+    answer: '(א) נכון; (ב) לא נכון: $f_n(x)=x+\frac1n$ בישר ו-$h(y)=y^2$.'
+    solution:
+      - kind: idea
+        text: >-
+          רציפות במידה שווה נותנת $\delta$ אחד, שמתאים לכל זוג נקודות. מ-$N$ מסוים $f_n(x)$ קרובה ל-$f(x)$ פחות מ-$\delta$
+          בכל $x$, ולכן $h(f_n(x))$ קרובה ל-$h(f(x))$ בכל $x$. ל-$y^2$ ה-$\delta$ תלוי במקום, ובישר אין $\delta$ אחד.
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$. לפי הגדרה 5.7.1 באינפי 1 יש $\delta>0$ כך שלכל $y,z\in\mathbb{R}$ עם $|y-z|<\delta$:
+          $|h(y)-h(z)|<\varepsilon$.
+      - kind: step
+        text: >-
+          (א) לפי הגדרה 4.2.1 עם $\delta$ במקום $\varepsilon$, יש $N$ כך ש-$|f_n(x)-f(x)|<\delta$ לכל $n>N$ ולכל $x\in I$. לכל
+          $n>N$ ולכל $x\in I$, עם $y=f_n(x)$ ו-$z=f(x)$: $|h(f_n(x))-h(f(x))|<\varepsilon$. זו הגדרה 4.2.1 ל-$h\circ f_n$.
+      - kind: step
+        text: >-
+          (ב) $f_n(x)=x+\frac1n$ בישר: $|f_n(x)-x|=\frac1n$, ולכן $f_n\rightrightarrows f$ עם $f(x)=x$. עם $h(y)=y^2$:
+          $h(f_n(x))-h(f(x))=\frac{2x}n+\frac1{n^2}$, שואף ל-$0$ בכל $x$.
+      - kind: step
+        text: >-
+          (ב) הנקודות $x_n=n$ נותנות $\frac{2n}n+\frac1{n^2}>2$ לכל $n$. לפי טענה 4.2.3, $h\circ f_n$ אינה מתכנסת במידה
+          שווה ל-$h\circ f$. לא נכון.
+      - kind: check
+        text: >-
+          איפה השתמשנו ברציפות **במידה שווה**: ב-$\delta$ אחד שמתאים לכל הנקודות $f(x)$, $x\in I$. בדוגמה הנגדית $h(y)=y^2$
+          רציפה, ובקטע חסום, למשל $[-L,L]$, ההפרש $\frac{2|x|}n+\frac1{n^2}\le\frac{2L+1}n\to0$: שם ההתכנסות כן במידה שווה.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון.'
+
+  - id: W-4.2-09
+    level: exam
+    objectives: [OBJ-4.2-3]
+    prompt: >-
+      בישר נגדיר $f_1(x)=x$, ולכל $n\ge1$: $f_{n+1}(x)=x+\frac12\sin\big(f_n(x)\big)$.
+
+      (א) הוכיחו ש-$|f_{n+1}(x)-f_n(x)|\le2^{-n}$ לכל $n\ge1$ ולכל $x\in\mathbb{R}$.
+
+      (ב) הוכיחו ש-$f_n$ מתכנסת במידה שווה בישר לפונקציה $f$, ושלכל $x$ מתקיים $f(x)=x+\frac12\sin f(x)$.
+    answer: '(א) באינדוקציה, עם $|\sin a-\sin b|\le|a-b|$; (ב) קריטריון קושי: $|f_m-f_n|<2^{1-n}$.'
+    solution:
+      - kind: idea
+        text: >-
+          $\sin$ אינה מגדילה מרחקים, ולכן כל צעד של הנוסחה מקטין את ההפרש בין שני איברים עוקבים לפחות פי $2$. הפרשים
+          עוקבים שקטנים כמו סדרה הנדסית מצטברים לסכום קטן, וזה מה שקריטריון קושי צריך. (הפרשים עוקבים לבדם, בלי קצב,
+          לא היו מספיקים: $\sqrt n$ בשיעור.)
+      - kind: step
+        text: >-
+          (א) לכל $a,b$: $|\sin a-\sin b|\le|a-b|$, לפי מסקנה 6.6.4 (א) באינפי 1 עם $|\sin'|=|\cos|\le1$. הבסיס, $n=1$:
+          $|f_2(x)-f_1(x)|=\frac12|\sin x|\le\frac12$.
+      - kind: step
+        text: >-
+          (א) צעד: אם $|f_{n+1}(x)-f_n(x)|\le2^{-n}$ לכל $x$, אז
+          $|f_{n+2}(x)-f_{n+1}(x)|=\frac12\big|\sin f_{n+1}(x)-\sin f_n(x)\big|\le\frac12|f_{n+1}(x)-f_n(x)|\le2^{-(n+1)}$.
+      - kind: computation
+        text: >-
+          (ב) לכל $m>n\ge1$ ולכל $x$, לפי אי-שוויון המשולש ו-(א):
+          $|f_m(x)-f_n(x)|\le\sum_{k=n}^{m-1}2^{-k}=2^{1-n}-2^{1-m}<2^{1-n}$.
+      - kind: theorem
+        text: >-
+          (ב) יהי $\varepsilon>0$, ו-$N$ עם $2^{1-N}\le\varepsilon$ (קיים, כי $2^{-N}\to0$). לכל $m,n>N$ ולכל $x$:
+          $|f_m(x)-f_n(x)|<2^{1-\min(m,n)}<2^{1-N}\le\varepsilon$. לפי משפט 4.2.5 יש $f$ עם $f_n\rightrightarrows f$ בישר.
+      - kind: step
+        text: >-
+          (ב) יהי $x$ קבוע. $f_n(x)\to f(x)$, ולכן גם $f_{n+1}(x)\to f(x)$ (תת-סדרה, משפט 2.9.3 באינפי 1), ו-$\sin$ רציפה,
+          ולכן $\sin f_n(x)\to\sin f(x)$ (מסקנה 5.1.8 (א) באינפי 1). בגבול של $f_{n+1}(x)=x+\frac12\sin f_n(x)$:
+          $f(x)=x+\frac12\sin f(x)$.
+      - kind: check
+        text: >-
+          חישוב ב-$x=1$ (בדיקה מספרית): $f_1=1$, $f_2\approx1.42074$, $f_3\approx1.49438$, $f_4\approx1.49854$, והגבול בערך
+          $1.498701$; הצעדים $0.4207$, $0.0736$, $0.0042$ קטנים מ-$\frac12,\frac14,\frac18$, כמו ש-(א) אומר. את $f$ לא
+          כתבנו בנוסחה, ובכל זאת הוכחנו שההתכנסות במידה שווה.
+      - kind: result
+        text: >-
+          (א) $|f_{n+1}-f_n|\le2^{-n}$; (ב) $f_n\rightrightarrows f$ בישר, ו-$f(x)=x+\frac12\sin f(x)$.
+
+  - id: W-4.2-10
+    level: exam
+    objectives: [OBJ-4.2-1, OBJ-4.2-2]
+    prompt: >-
+      לכל $\alpha\ge0$ נגדיר בקרן $[0,\infty)$ את $f_n(x)=n^{\alpha}x^2e^{-nx}$.
+
+      (א) הוכיחו שלכל $\alpha\ge0$, $f_n\to0$ נקודתית בקרן.
+
+      (ב) מצאו את $d_n=\sup_{x\ge0}f_n(x)$.
+
+      (ג) לאילו ערכים של $\alpha$ ההתכנסות במידה שווה בקרן? הוכיחו.
+    answer: '(ב) $d_n=4e^{-2}n^{\alpha-2}$, בנקודה $x=\frac2n$; (ג) בדיוק כש-$\alpha<2$.'
+    solution:
+      - kind: idea
+        text: >-
+          בכל $x>0$ קבוע, $e^{-nx}$ דועכת מהר מכל חזקה של $n$. אבל ב-$n$ קבוע, הגבעה של $x^2e^{-nx}$ נמצאת ב-$x=\frac2n$,
+          וגובהה בסדר גודל $\frac1{n^2}$; הכפל ב-$n^\alpha$ מכריע אם הגובה שואף ל-$0$.
+      - kind: step
+        text: >-
+          (א) ב-$x=0$: $f_n(0)=0$. ל-$x>0$: נסמן $q=e^{x}>1$ ו-$k$ מספר טבעי עם $k\ge\alpha$. אז
+          $0<f_n(x)\le x^2\frac{n^k}{q^n}$, ו-$\frac{n^k}{q^n}\to0$ לפי מסקנה 2.8.7 (ג) באינפי 1. לפי כלל הסנדוויץ', $f_n(x)\to0$.
+      - kind: computation
+        text: >-
+          (ב) $f_n'(x)=n^\alpha xe^{-nx}(2-nx)$: חיובית ב-$\left(0,\frac2n\right)$ ושלילית ב-$\left(\frac2n,\infty\right)$. לפי משפט
+          6.7.1 באינפי 1, $f_n$ עולה ב-$\left[0,\frac2n\right]$ ויורדת ב-$\left[\frac2n,\infty\right)$, ולכן המקסימום ב-$\frac2n$:
+          $d_n=n^\alpha\cdot\frac4{n^2}e^{-2}=4e^{-2}n^{\alpha-2}$.
+      - kind: theorem
+        text: >-
+          (ג) אם $\alpha<2$: $n^{\alpha-2}=\frac1{n^{2-\alpha}}\to0$, ולכן $d_n\to0$, ולפי משפט 4.2.2 ההתכנסות במידה שווה.
+      - kind: step
+        text: >-
+          (ג) אם $\alpha\ge2$: הנקודות $x_n=\frac2n$ בקרן, ו-$f_n(x_n)=4e^{-2}n^{\alpha-2}\ge4e^{-2}$ לכל $n$. לפי טענה 4.2.3 עם
+          $c=4e^{-2}$, ההתכנסות אינה במידה שווה.
+      - kind: check
+        text: >-
+          $4e^{-2}\approx0.5413$; ב-$\alpha=0$ ו-$n=10$: $d_{10}\approx0.00541$. ב-$\alpha=2$ הגבעה שומרת על גובה $4e^{-2}$
+          ונעשית צרה, ובכל נקודה קבועה הערך עדיין שואף ל-$0$: (א) נכון לכל $\alpha$, ו-(ג) מפריד בין שתי ההתכנסויות.
+      - kind: result
+        text: '$d_n=4e^{-2}n^{\alpha-2}$; ההתכנסות במידה שווה בקרן אם ורק אם $\alpha<2$.'
+
+challenge:
+
+  - id: W-4.2-c1
+    stars: 1
+    objectives: [OBJ-4.2-1]
+    prompt: >-
+      תהי $h$ רציפה בקטע $[a,b]$. נרחיב אותה לישר: $g(x)=h(a)$ ל-$x<a$, $g(x)=h(x)$ ל-$a\le x\le b$, ו-$g(x)=h(b)$ ל-$x>b$. לכל
+      $n\in\mathbb{N}$ ולכל $x\in\mathbb{R}$ נגדיר את הממוצע של $g$ על הקטע ברוחב $\frac2n$ סביב $x$:
+
+      $$f_n(x)=\frac n2\int_{x-\frac1n}^{x+\frac1n}g(t)\,dt .$$
+
+      (א) הוכיחו ש-$g$ רציפה בישר ורציפה במידה שווה בקטע $[a-1,b+1]$, ושכל $f_n$ גזירה בישר עם
+      $f_n'(x)=\frac n2\Big(g\big(x+\tfrac1n\big)-g\big(x-\tfrac1n\big)\Big)$.
+
+      (ב) הוכיחו ש-$f_n\rightrightarrows h$ בקטע $[a,b]$.
+
+      (ג) עבור $h(x)=|x|$ בקטע $[-1,1]$, הוכיחו ש-$d_n=\sup_{[-1,1]}\big|f_n(x)-|x|\big|=\frac1{2n}$.
+    answer: >-
+      (א) $g=h\circ c$ עם $c(x)=\min\big(b,\max(a,x)\big)$, משפט קנטור, ומסקנה 1.5.6; (ב) $\big|f_n(x)-h(x)\big|\le\frac n2\int_{x-1/n}^{x+1/n}|g(t)-g(x)|\,dt$,
+      וחסם אחיד מרציפות במידה שווה; (ג) $d_n=\frac1{2n}$, בנקודה $x=0$.
+    solution:
+      - kind: idea
+        text: >-
+          $f_n(x)$ הוא ממוצע של $g$ על קטע קטן סביב $x$, ולכן $f_n(x)-h(x)$ הוא ממוצע של ההפרשים $g(t)-g(x)$ על הקטע. ההפרשים
+          קטנים כש-$t$ קרוב ל-$x$, ורציפות במידה שווה נותנת "קרוב" אחד שמתאים לכל $x$: זה בדיוק חסם שאינו תלוי ב-$x$. ההרחבה
+          של $h$ לישר נועדה רק לכך שהממוצע יהיה מוגדר גם ליד הקצוות.
+      - kind: step
+        text: >-
+          (א) תהי $c(x)=\min\big(b,\max(a,x)\big)$. לפי מסקנה 5.1.6א באינפי 1 $c$ רציפה בישר; ערכיה ב-$[a,b]$, ו-$c(x)=a$ ל-$x<a$,
+          $c(x)=x$ ל-$a\le x\le b$, $c(x)=b$ ל-$x>b$. לכן $g=h\circ c$, ולפי משפט 5.1.7 באינפי 1 (הרכבה) $g$ רציפה בכל נקודה של
+          הישר. בפרט היא רציפה בקטע הסגור והחסום $[a-1,b+1]$, ולפי משפט קנטור (משפט 5.7.8 באינפי 1) רציפה בו במידה שווה.
+      - kind: step
+        text: >-
+          (א) $g$ רציפה בקטע הפתוח $\mathbb{R}$, והגבולות $u(x)=x-\frac1n$ ו-$v(x)=x+\frac1n$ גזירים עם $u'=v'=1$. לפי מסקנה 1.5.6,
+          $f_n$ גזירה ו-$f_n'(x)=\frac n2\Big(g\big(x+\frac1n\big)-g\big(x-\frac1n\big)\Big)$. (בפרט $f_n'$ רציפה: כל $f_n$ גזירה ברציפות.)
+      - kind: computation
+        text: >-
+          (ב) יהי $x\in[a,b]$. האינטגרל של הקבוע $g(x)$ על קטע באורך $\frac2n$ הוא $\frac2n\,g(x)$, ולכן
+          $\frac n2\int_{x-1/n}^{x+1/n}g(x)\,dt=g(x)=h(x)$. לפי משפט 1.4.1:
+          $f_n(x)-h(x)=\frac n2\int_{x-1/n}^{x+1/n}\big(g(t)-g(x)\big)\,dt$, והאינטגרנד רציף, ולכן אינטגרבילי (משפט 1.3.2). לפי
+          מסקנה 1.4.6: $|f_n(x)-h(x)|\le\frac n2\int_{x-1/n}^{x+1/n}|g(t)-g(x)|\,dt$.
+      - kind: step
+        text: >-
+          (ב) יהי $\varepsilon>0$. לפי (א) יש $\delta>0$ כך שלכל $s,t\in[a-1,b+1]$ עם $|s-t|<\delta$: $|g(t)-g(s)|<\frac\varepsilon2$. יהי $N$
+          טבעי עם $N>\frac1\delta$. לכל $n>N$ ולכל $x\in[a,b]$: כל $t\in\left[x-\frac1n,x+\frac1n\right]$ נמצא ב-$[a-1,b+1]$ (כי
+          $\frac1n\le1$) ומקיים $|t-x|\le\frac1n<\delta$, ולכן $|g(t)-g(x)|<\frac\varepsilon2$.
+      - kind: theorem
+        text: >-
+          (ב) לפי משפט 1.4.2 (השוואה לקבוע $\frac\varepsilon2$) והחישוב: לכל $n>N$ ולכל $x\in[a,b]$,
+          $|f_n(x)-h(x)|\le\frac n2\cdot\frac2n\cdot\frac\varepsilon2=\frac\varepsilon2<\varepsilon$. ה-$N$ אינו תלוי ב-$x$, ולפי הגדרה 4.2.1
+          $f_n\rightrightarrows h$ ב-$[a,b]$.
+      - kind: step
+        text: >-
+          (ג) כאן $g(t)=\min\big(1,|t|\big)$. לכל $\alpha,\beta\ge0$: $\big|\min(1,\alpha)-\min(1,\beta)\big|\le|\alpha-\beta|$ (אם שניהם עד
+          $1$ זה שוויון; אם שניהם לפחות $1$ האגף השמאלי $0$; ואם $\alpha\le1\le\beta$, הוא $1-\alpha\le\beta-\alpha$). עם
+          $\alpha=|t|$, $\beta=|s|$: $|g(t)-g(s)|\le\big||t|-|s|\big|\le|t-s|$.
+      - kind: computation
+        text: >-
+          (ג) לכן, לפי החישוב של (ב), לכל $x\in[-1,1]$:
+          $\big|f_n(x)-|x|\big|\le\frac n2\int_{x-1/n}^{x+1/n}|t-x|\,dt=\frac n2\cdot2\int_0^{1/n}s\,ds=\frac n2\cdot\frac1{n^2}=\frac1{2n}$
+          (הזזה, טענה 1.4.4ב; אדיטיביות, משפט 1.4.3, בנקודה $x$; ומשפט 1.5.5 על כל חצי). וב-$x=0$: $f_n(0)=\frac n2\int_{-1/n}^{1/n}|t|\,dt=\frac1{2n}$, כלומר $\big|f_n(0)-0\big|=\frac1{2n}$. לכן
+          $d_n=\frac1{2n}$, והסופרמום הוא מקסימום, ב-$0$.
+      - kind: check
+        text: >-
+          בדיקה מספרית על רשת: $d_n=0.25$, $0.1667$, $0.1$, $0.05$ ב-$n=2,3,5,10$, כולם ב-$x=0$; ובקצה $f_n(1)=1-\frac1{4n}$ ($\frac{39}{40}$
+          ב-$n=10$). שימו לב למה שהתקבל: כל פונקציה רציפה בקטע סגור היא גבול במידה שווה של פונקציות גזירות ברציפות, גם
+          $|x|$, שאינה גזירה ב-$0$. בשיעור 4.4 נראה שזה לא סותר דבר: התכנסות במידה שווה אינה שומרת על גזירות.
+      - kind: result
+        text: >-
+          $f_n\rightrightarrows h$ ב-$[a,b]$, וכל $f_n$ גזירה ברציפות; עבור $h=|x|$ ב-$[-1,1]$, $d_n=\frac1{2n}$.
+    source:
+      name: 'J. Lebl, Basic Analysis I: Introduction to Real Analysis, Volume I (version 6.3)'
+      year: 2026
+      problem: Exercise 6.1.11 (with Exercise 5.3.7 for the derivative)
+      url: https://www.jirka.org/ra/realanal.pdf
+      verified: 2026-12-05
+      adapted: true
+    # The source asks to show that g is continuous and that f_n converges uniformly to h on [a, b]; the uniform continuity
+    # on [a - 1, b + 1], the derivative (its Exercise 5.3.7 (a)) and the computation of d_n for |x| (cf. its 5.3.7 (c)) are
+    # this workbook's.
+
+  - id: W-4.2-c2
+    stars: 1
+    objectives: [OBJ-4.2-1, OBJ-4.2-2]
+    prompt: >-
+      תהי $f_n(x)=\frac{1}{1+x^n}$ בקרן $[0,\infty)$.
+
+      (א) מצאו את פונקציית הגבול $f$.
+
+      (ב) יהי $J\subseteq[0,\infty)$ קטע שיש בו יותר מנקודה אחת. הוכיחו ש-$f_n\rightrightarrows f$ ב-$J$ אם ורק אם יש
+      $\delta>0$ כך ש-$J$ זר לקטע $(1-\delta,1+\delta)$.
+    answer: >-
+      (א) $f=1$ ב-$[0,1)$, $f(1)=\frac12$, $f=0$ ב-$(1,\infty)$; (ב) הרחק מ-$1$ ההפרש חסום ב-$\frac{b^n}{1+b^n}$ או
+      ב-$\frac1{1+a^n}$; קטע שמתקרב ל-$1$ מכיל את $2^{-1/n}$ או את $2^{1/n}$ מ-$n$ מסוים, והפער שם $\frac13$.
+    solution:
+      - kind: idea
+        text: >-
+          כל הבעיה נמצאת ליד $1$, שם הגבול קופץ. בצד שמאל ההפרש מהגבול $1$ הוא $\frac{x^n}{1+x^n}$, ובצד ימין ההפרש מ-$0$ הוא
+          $\frac1{1+x^n}$; בשני המקרים ההפרש גרוע יותר ככל שמתקרבים ל-$1$. קטע שמתרחק מ-$1$ שולט בגרוע ביותר; קטע שמתקרב
+          ל-$1$ מכיל נקודות זזות שתופסות $\frac13$.
+      - kind: step
+        text: >-
+          (א) ל-$0\le x<1$: $x^n\to0$ (טענה 4.1.2), ולכן $f_n(x)\to1$. ב-$x=1$: $f_n(1)=\frac12$. ל-$x>1$: $x^n\to\infty$ (טענה
+          2.8.1 (ב) באינפי 1), ולכן $f_n(x)\to0$.
+      - kind: step
+        text: >-
+          (ב, $\Leftarrow$) נניח ש-$J$ זר ל-$(1-\delta,1+\delta)$. $J$ קטע, ולכן הוא כולו משמאל ל-$1$, ואז $J\subseteq[0,b]$ עם
+          $b=1-\delta<1$, או כולו מימין, ואז $J\subseteq[a,\infty)$ עם $a=1+\delta>1$ (אילו היו בו נקודות משני הצדדים, היה
+          מכיל את $1$).
+      - kind: step
+        text: >-
+          (ב, $\Leftarrow$) ב-$[0,b]$: $|f_n(x)-1|=\frac{x^n}{1+x^n}=1-\frac1{1+x^n}$, עולה ב-$x$, ולכן
+          $d_n\le\frac{b^n}{1+b^n}\le b^n\to0$. ב-$[a,\infty)$: $|f_n(x)-0|=\frac1{1+x^n}$, יורדת ב-$x$, ולכן
+          $d_n\le\frac1{1+a^n}\le\frac1{a^n}\to0$. לפי משפטים 4.2.2 ו-4.2.4 (א), $f_n\rightrightarrows f$ ב-$J$.
+      - kind: step
+        text: >-
+          (ב, $\Rightarrow$) נניח שלכל $\delta>0$ הקטע $J$ פוגש את $(1-\delta,1+\delta)$. אם $1\in J$, ל-$J$ יש עוד נקודה, ולכן
+          הוא מכיל קטע $(1-r,1)$ או $(1,1+r)$ עם $r>0$. אם $1\notin J$, אז $J$ כולו בצד אחד של $1$ ונקודותיו מתקרבות ל-$1$; כיוון
+          ש-$J$ קטע, שוב הוא מכיל $(1-r,1)$ או $(1,1+r)$.
+      - kind: step
+        text: >-
+          (ב, $\Rightarrow$) במקרה $(1-r,1)\subseteq J$: $x_n=2^{-1/n}\to1$ (טענה 2.8.2 באינפי 1), ולכן $x_n\in(1-r,1)$ מ-$n_0$
+          מסוים, ו-$|f_n(x_n)-1|=1-\frac{1}{1+1/2}=\frac13$. במקרה $(1,1+r)\subseteq J$: $x_n=2^{1/n}$, ו-$|f_n(x_n)-0|=\frac1{1+2}=\frac13$.
+          לכל $n\le n_0$ מחליפים את $x_n$ בנקודה כלשהי של $J$, כך שכל הסדרה ב-$J$, וה-$\frac13$ נשאר לכל $n>n_0$.
+          לפי טענה 4.2.3 עם $c=\frac13$, ההתכנסות אינה במידה שווה ב-$J$.
+      - kind: check
+        text: >-
+          דוגמאות: ב-$[0,0.9]$ ההתכנסות במידה שווה ($d_{10}\approx0.2585$, $d_n\to0$); ב-$[0,1)$, ב-$(1,2]$ וב-$[1,2]$ היא
+          אינה במידה שווה, גם כשהגבול רציף בתחום (ב-$[0,1)$ הוא $1$ קבוע). הנקודה $1$ עצמה אינה הבעיה; הבעיה היא
+          הנקודות שמתקרבות אליה.
+      - kind: result
+        text: >-
+          (א) $f=1$ ב-$[0,1)$, $f(1)=\frac12$, $f=0$ ב-$(1,\infty)$; (ב) במידה שווה בקטע $J$ בדיוק כש-$J$ זר לסביבה כלשהי של
+          $1$.
+    source:
+      name: Stony Brook University, MAT 319 Foundations of Analysis, Midterm 2
+      year: 2024
+      problem: Problem 2
+      url: https://www.math.stonybrook.edu/~khuri/MAT%20319-Midterm%202%20Solutions.pdf
+      verified: 2026-12-05
+      adapted: true
+    # The source asks for the limit function and whether the convergence is uniform on [0, 1] (checked against the PDF 2026-12-05); part (ב) generalises it to
+    # every interval. The year comes from the PDF's creation date (2024-11-14); the exam sheet itself shows no date.
