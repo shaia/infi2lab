@@ -3,7 +3,7 @@
  *
  * System:        a sequence of real functions f_n on an interval I (n = 1 … nMax), its pointwise limit f, and three derived
  *                sequences of numbers: f_n(x₀) at one point, ∫_I f_n, and f_n′(x₀). Chapter 4's FunctionSequence figure
- *                (lessons 4.1 and 4.4) draws them; chapter 5 adds presets as one entry each.
+ *                (lessons 4.1, 4.5 and 4.6) draws them; chapter 5 adds presets as one entry each.
  * Dynamics:      none; the "time" is n.
  * Boundary:      n ∈ [1, nMax] (nMax per preset, 200 or 1000); x₀ in the preset's window; for the ray preset `tail-mass` the
  *                integral is over [0, ∞) by a closed form and the window shows [0, 60].

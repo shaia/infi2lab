@@ -5,6 +5,7 @@
 #   OBJ-4.5-2  on a ray, or without uniform convergence, the interchange can fail; it can also succeed without it
 #   OBJ-4.5-3  decide and compute in a given problem, including splitting off a small neighbourhood of a bad point
 # Nine questions renamed from Q-4.4-… (pre-split commit 9588398); Q-4.5-ray-every-interval and Q-4.5-split-choice are new.
+# The lesson's Check: statement, exp-integral, converse, split-choice, split-near-zero (exam level).
 # Recomputed 2026-12-06 (sympy/mpmath, scratchpad recompute45_kept.py / recompute45.py):
 #   ∫₀¹ eˣ dx = e − 1 = 1.71828; ∫₀¹ nx(1−x²)ⁿ dx = n/(2(n+1)); ∫₀¹ sin(nx)/n dx = (1 − cos n)/n²; ∫₀^{1/n} n sin(nπx) dx = 2/π;
 #   ∫₀¹ n²x(1−x)ⁿ dx = n²/((n+1)(n+2)); ∫₀¹ dx/(1+x) = ln 2 = 0.693147, 2 ln 2 = 1.386294, ∫₀¹ dx/(1+x)² = 1/2;
@@ -13,6 +14,11 @@
 #   F_n(π/2 + 1/n) = ∫₀^{π/2+1/n} n cos t/(n+t) dt: 0.942894 (n = 10), 0.994289 (n = 100); ∫₀^∞ e^{−x/n}/n dx = 1,
 #   ∫₀^b e^{−x/n}/n dx = 1 − e^{−b/n}; ∫₀¹ xⁿ dx = 1/(n+1).
 #   New: ∫₀¹ eˣ/(1+nx²) dx: 0.557455 (n = 10), 0.175407 (n = 100), 0.0161277 (n = 10⁴).
+# Revised 2026-12-06 after a student read (cas.py): which-swap's x^n choice → (1+x)^(−n) (x^n is now the lesson's
+#   figure for "the converse is false"): ∫₀¹ (1+x)^(−n) dx = (1 − 2^(1−n))/(n−1) for n ≥ 2 (0.5, 0.110894, 0.010101
+#   at n = 2, 10, 100), → 0; ∫₀¹ x(1−x)ⁿ dx = 1/((n+1)(n+2)); ∫₀¹ (n+1)(n+2) x(1−x)ⁿ dx = 1.
+#   integral-proof is now the split proof for cos x/(1+nx) on [0,1] (no closed form; ∫ = 0.219491, 0.0437994,
+#   0.00666943 at n = 10, 100, 1000), with a forced order δ → bound on [δ,1] → N → conclusion. unbounded relabelled basic.
 chapter: 4
 questions:
   - id: Q-4.5-exp-integral
@@ -56,7 +62,8 @@ questions:
         misconception: MC-c4-limit-integral-swap
       - text: '$f_n\to f$ נקודתית ו-$f$ רציפה'
         feedback: >-
-          הגבעה המשולשת בגובה $n$ על $\left[0,\frac2n\right]$: הגבול $0$ רציף, וכל האינטגרלים $1$.
+          לא מספיק: הגבעה המתחדדת $(n+1)(n+2)x^n(1-x)$ של טענה 4.1.5 (א) שואפת ל-$0$ בכל נקודה של $[0,1]$, הגבול
+          $0$ רציף, וכל האינטגרלים $1$.
         misconception: MC-c4-continuous-limit-enough
       - text: '$f_n\to f$ במידה שווה בכל קטע $[a+\delta,b]$ עם $\delta>0$'
         feedback: >-
@@ -90,28 +97,29 @@ questions:
 
   - id: Q-4.5-integral-proof
     type: rank
-    objectives: [OBJ-4.5-1]
+    objectives: [OBJ-4.5-3]
     level: mid
     prompt: >-
-      הוכחה: אם $f_n$ רציפות ב-$[a,b]$ ו-$f_n\to f$ במידה שווה ב-$[a,b]$, אז $\int_a^b f_n\to\int_a^b f$.
+      $f_n(x)=\frac{\cos x}{1+nx}$ בקטע $[0,1]$, ולכן $0\le f_n\le1$ שם. $f_n(0)=1$ לכל $n$, והגבול הנקודתי $0$
+      ב-$(0,1]$; הוא אינו רציף, ולכן ההתכנסות אינה במידה שווה, ומשפט 4.5.1 אינו חל על כל הקטע. לאינטגרלים
+      אין נוסחה סגורה. לפניכם הוכחה ש-$\int_0^1f_n\to0$, בשלבים מעורבבים.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
-      - id: integrable
-        label: '$f$ רציפה ב-$[a,b]$ (גבול במידה שווה של רציפות, שיעור 4.3), ולכן אינטגרבילית.'
-      - id: eps
-        label: 'יהי $\varepsilon>0$. יש $N$ כך ש-$\sup_{[a,b]}|f_n-f|<\frac{\varepsilon}{b-a}$ לכל $n>N$.'
-      - id: abs
-        label: 'לכל $n>N$: $\left|\int_a^b f_n-\int_a^b f\right|=\left|\int_a^b(f_n-f)\right|\le\int_a^b|f_n-f|$.'
-      - id: bound
-        label: '$\int_a^b|f_n-f|\le(b-a)\sup_{[a,b]}|f_n-f|<\varepsilon$.'
+      - id: delta
+        label: 'יהי $\varepsilon>0$, ונבחר $\delta=\min\left(1,\frac\varepsilon2\right)$.'
+      - id: far
+        label: 'לכל $x\in[\delta,1]$: $0\le f_n(x)\le\frac{1}{1+n\delta}<\frac{1}{n\delta}$, ולכן $\int_\delta^1f_n<\frac{1}{n\delta}$ לכל $n$.'
+      - id: choose-n
+        label: 'יש $N$ כך ש-$\frac{1}{N\delta}<\frac\varepsilon2$, ולכן $\int_\delta^1f_n<\frac\varepsilon2$ לכל $n>N$.'
       - id: done
-        label: 'לכן $\int_a^b f_n\to\int_a^b f$.'
-    order: [integrable, eps, abs, bound, done]
+        label: 'ב-$[0,\delta]$, $0\le f_n\le1$, ולכן $\int_0^\delta f_n\le\delta\le\frac\varepsilon2$; ביחד, $0\le\int_0^1f_n<\varepsilon$ לכל $n>N$.'
+    order: [delta, far, choose-n, done]
     correctFeedback: >-
-      נכון. החסם $(b-a)\sup|f_n-f|$ הוא כל הסוד: הוא דורש סופרמום קטן (במידה שווה) **וגם** קטע באורך סופי.
+      נכון. זה הסדר של הפיצול: קודם בוחרים את הסביבה הקטנה של הנקודה הרעה, ורק אחריה את $N$, כי $N$ תלוי
+      ב-$\delta$ דרך החסם $\frac1{n\delta}$. $N$ שנבחר לפני $\delta$ אינו מבטיח דבר כש-$\delta$ קטן.
     wrongFeedback: >-
-      קודם מוודאים שיש ל-$f$ אינטגרל, אחר כך בוחרים $\varepsilon$ ו-$N$, ורק אז מעריכים את ההפרש: ערך מוחלט
-      פנימה, ואחר כך הסופרמום החוצה.
+      כל שלב משתמש במה שהשלב שלפניו הכניס: החסם על $[\delta,1]$ משתמש ב-$\delta$; הבחירה של $N$ נשענת על החסם
+      $\frac1{n\delta}$; והמסקנה מדברת על $n>N$. לכן מתחילים בבחירת $\delta$.
 
   - id: Q-4.5-converse
     type: twotier
@@ -140,10 +148,11 @@ questions:
         feedback: >-
           זה ההיפוך של המשפט. $x^n$ מראה שהוא לא נכון.
         misconception: MC-c4-interchange-converse
-      - text: 'הגבול $f$ אינטגרבילי, ולכן ההתכנסות במידה שווה'
+      - text: 'בכל נקודה $|f_n(x)-f(x)|\to0$, ולכן ההפרש קטן בכל הקטע בבת אחת'
         feedback: >-
-          אינטגרביליות של הגבול לא קשורה למידה שווה: הגבול של $x^n$ אינטגרבילי, וההתכנסות אינה במידה שווה.
-        misconception: MC-c4-continuous-limit-uniform
+          התכנסות בכל נקודה אינה נותנת $N$ אחד לכל הנקודות. ב-$x^n$: הגבול ב-$[0,1)$ הוא $0$, ובנקודות
+          $x_n=2^{-1/n}$ הערך $x_n^{\,n}=\frac12$ לכל $n$, ולכן ההתכנסות אינה במידה שווה.
+        misconception: MC-c4-pointwise-is-uniform
 
   - id: Q-4.5-ray-every-interval
     type: mc
@@ -179,7 +188,7 @@ questions:
   - id: Q-4.5-unbounded
     type: twotier
     objectives: [OBJ-4.5-2]
-    level: exam
+    level: basic
     qualitative: true
     prompt: >-
       $f_n(x)=\frac1ne^{-x/n}$ בקרן $[0,\infty)$. נכון או לא נכון:
@@ -196,17 +205,19 @@ questions:
           $\int_0^\infty f_n=1$ לכל $n$.
         misconception: MC-c4-interchange-unbounded
     reasons:
-      - text: 'השטח $1$ נמרח על קטע באורך שגדל כמו $n$: הגובה $\frac1n$ קטן, אבל האורך גדל באותו קצב'
+      - text: 'הגובה של $f_n$ הוא $\frac1n$, אבל רוב השטח שלה בקטע שאורכו בסדר גודל $n$'
         correct: true
         feedback: >-
-          בדיוק. בקטע חסום $[0,b]$ ההחלפה כן מותרת: $\int_0^b f_n=1-e^{-b/n}\to0$.
-      - text: 'ההתכנסות אינה במידה שווה, כי הקרן אינה חסומה'
+          בדיוק. השטח $1$ נמרח ימינה. בקטע חסום $[0,b]$ ההחלפה כן מותרת: $\int_0^b f_n=1-e^{-b/n}\to0$.
+      - text: 'בקרן $\sup|f_n|$ אינו שואף ל-$0$, ולכן ההתכנסות אינה במידה שווה'
         feedback: >-
-          $\sup_{[0,\infty)}|f_n|=\frac1n\to0$: ההתכנסות במידה שווה. הבעיה היא באורך התחום, לא בסופרמום.
-        misconception: MC-c4-sup-at-wrong-point
-      - text: 'האינטגרלים המוכללים $\int_0^\infty f_n$ מתבדרים'
+          $\sup_{[0,\infty)}|f_n|=f_n(0)=\frac1n\to0$: ההתכנסות במידה שווה. הבעיה היא באורך התחום, לא בסופרמום.
+        misconception: MC-c4-interchange-converse
+      - text: 'בכל קטע $[0,b]$ ההחלפה מותרת, ולכן היא מותרת גם על כל הקרן'
         feedback: >-
-          $\int_0^\infty\frac1ne^{-x/n}dx=\left[-e^{-x/n}\right]_0^\infty=1$: כולם מתכנסים.
+          נכון ש-$\int_0^bf_n\to0$ לכל $b$, אבל על הקרן $\int_0^\infty f_n=1$ לכל $n$: האינטגרל על הקרן כולל את
+          $b\to\infty$ לפני ש-$n\to\infty$, וסדר הגבולות הזה משנה.
+        misconception: MC-c4-interchange-unbounded
 
   - id: Q-4.5-which-swap
     type: multi
@@ -220,11 +231,13 @@ questions:
         correct: true
         feedback: >-
           נכון. $\sup|f_n|\le\frac1n$: במידה שווה, ולכן מותר להחליף. ישירות: $\int_0^1f_n=\frac{1-\cos n}{n^2}\to0$.
-      - text: '$f_n(x)=x^n$'
+      - text: '$f_n(x)=\frac{1}{(1+x)^n}$'
         correct: true
         feedback: >-
-          נכון, אף שההתכנסות אינה במידה שווה: $\int_0^1x^n=\frac1{n+1}\to0$, והגבול $0$ פרט לנקודה $1$, כך שגם
-          האינטגרל שלו $0$. התכנסות במידה שווה אינה תנאי הכרחי.
+          נכון, אף שההתכנסות אינה במידה שווה: הגבול $1$ ב-$x=0$ ו-$0$ ב-$(0,1]$ (כי $0<\frac1{1+x}<1$), והוא אינו
+          רציף. לפי נוסחת ניוטון-לייבניץ עם $G(x)=-\frac{(1+x)^{1-n}}{n-1}$, לכל $n\ge2$
+          $\int_0^1f_n=\frac{1-2^{1-n}}{n-1}\to0$, וזה האינטגרל של הגבול (שינוי בנקודה אחת אינו משנה את האינטגרל).
+          התכנסות במידה שווה אינה תנאי הכרחי.
       - text: '$f_n(x)=n\sin(n\pi x)$ ב-$\left[0,\frac1n\right]$, ו-$f_n(x)=0$ ב-$\left(\frac1n,1\right]$'
         feedback: >-
           הגבול $0$ בכל נקודה: $f_n(0)=0$, ולכל $x>0$, $f_n(x)=0$ מרגע ש-$\frac1n<x$. אבל לפי נוסחת ניוטון-לייבניץ עם
@@ -233,7 +246,9 @@ questions:
         misconception: MC-c4-limit-integral-swap
       - text: '$f_n(x)=n^2x(1-x)^n$'
         feedback: >-
-          $\int_0^1f_n=\frac{n^2}{(n+1)(n+2)}\to1$, והגבול $0$.
+          הגבול $0$ בכל נקודה ($f_n(0)=0$, ול-$0<x\le1$, $n^2(1-x)^n\to0$ לפי סולם קצבי הגדילה). אבל בהצבה $u=1-x$:
+          $\int_0^1x(1-x)^n\,dx=\int_0^1(1-u)u^n\,du=\frac1{n+1}-\frac1{n+2}=\frac1{(n+1)(n+2)}$, ולכן
+          $\int_0^1f_n=\frac{n^2}{(n+1)(n+2)}\to1\ne0$.
         misconception: MC-c4-limit-integral-swap
 
   - id: Q-4.5-split-near-zero
@@ -296,8 +311,9 @@ questions:
         misconception: MC-c4-pointwise-is-uniform
       - text: 'הגבול $0$, כי $f_n\to0$ במידה שווה בכל קטע $[\delta,1]$, וזה לבדו מספיק'
         feedback: >-
-          לא מספיק: צריך גם לשלוט בקטע $[0,\delta]$. הגבעה המתחדדת, בשיקוף, מתכנסת במידה שווה בכל קטע שמתרחק מהנקודה
-          הרעה, וכל האינטגרלים שלה $1$. כאן החסם $f_n\le e$ ב-$[0,\delta]$ הוא מה שמשלים את ההוכחה.
+          לא מספיק: צריך גם לשלוט בקטע $[0,\delta]$. למשל $g_n(x)=(n+1)(n+2)x(1-x)^n$, הגבעה המתחדדת אחרי ההחלפה
+          $x\mapsto1-x$, מתכנסת ל-$0$ במידה שווה בכל $[\delta,1]$ (שם $0\le g_n\le(n+1)(n+2)(1-\delta)^n\to0$), וכל
+          האינטגרלים שלה $1$. כאן החסם $f_n\le e$ ב-$[0,\delta]$ הוא מה שמשלים את ההוכחה.
         misconception: MC-c4-uniform-on-pieces
 
   - id: Q-4.5-accumulation-moving
@@ -323,10 +339,11 @@ questions:
           $|F_n(x_n)-1|\le\sup_{[0,\pi]}|F_n-\sin|+|\sin x_n-1|\to0$.
         misconception: MC-c4-accumulation-pointwise
     reasons:
-      - text: 'לפי מסקנה 4.5.2 $F_n\to\sin$ במידה שווה ב-$[0,\pi]$, ו-$\sin$ רציפה ב-$\frac\pi2$; אי-שוויון המשולש מחבר את שתי העובדות'
+      - text: 'לפי מסקנה 4.5.2 $F_n\to\sin$ במידה שווה ב-$[0,\pi]$, ו-$\sin$ רציפה ב-$\frac\pi2$'
         correct: true
         feedback: >-
-          בדיוק. ההתכנסות במידה שווה מטפלת בכך שהנקודה זזה, והרציפות של הגבול מטפלת במרחק בין $x_n$ ל-$\frac\pi2$.
+          בדיוק. אי-שוויון המשולש מחבר את שתי העובדות: ההתכנסות במידה שווה מטפלת בכך שהנקודה זזה, והרציפות של
+          הגבול מטפלת במרחק בין $x_n$ ל-$\frac\pi2$.
           חישוב מספרי (בדיקה, לא הוכחה): $F_{100}\left(\frac\pi2+\frac1{100}\right)\approx0.99429$.
       - text: '$F_n(x)\to\sin x$ בכל נקודה קבועה $x$, ולכן גם לאורך כל סדרה $x_n\to\frac\pi2$'
         feedback: >-

@@ -115,10 +115,10 @@ test.describe('lesson 4.4: Dini’s theorem', () => {
     await page.goto(LESSON);
     for (const id of [
       'Q-4.4-dini-statement',
-      'Q-4.4-sqrt-sup',
       'Q-4.4-hypothesis-continuity',
-      'Q-4.4-hypothesis-compact',
-      'Q-4.4-broken-step',
+      'Q-4.4-sqrt-sup',
+      'Q-4.4-dini-atan',
+      'Q-4.4-abs-decreasing',
     ]) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }

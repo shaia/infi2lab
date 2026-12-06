@@ -10,7 +10,7 @@ const num = (fig: Locator, key: string) =>
 const nSlider = (fig: Locator) => fig.locator('input[type=range]').first();
 const task = async (page: Page, id: string) => (await progress(page))?.tasks?.[id];
 
-/** FunctionSequence: the n slider is logarithmic, positions 0 … 3000; nMax = 200 for the presets of this lesson. */
+/** FunctionSequence: the n slider is logarithmic, positions 0 … 3000; nMax = 200 for the presets the tasks use (xn has 1000; no test moves its slider). */
 const K = 3000;
 const nOfPos = (nMax: number, k: number) => Math.min(nMax, Math.max(1, Math.round(Math.exp((k / K) * Math.log(nMax)))));
 const posFor = (nMax: number, n: number) => {
@@ -76,7 +76,7 @@ test.describe('lesson 4.5: interchanging the limit and the integral', () => {
     await expect.poll(() => task(page, 'fig-4-5a:tail-mass')).toBeTruthy();
   });
 
-  test('text steps set the figure (bounded-interval: n = 10, sup 1/(10e), ∫ = 1; converse-remark: the bump, ∫ = 1), and no step ticks a task', async ({ page }) => {
+  test('text steps set the figure (bounded-interval: n = 10, sup 1/(10e), ∫ = 1; converse-remark: x^n, ∫ = 1/31), and no step ticks a task', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page);
     const bounded = page.locator('#bounded-interval');
@@ -92,7 +92,9 @@ test.describe('lesson 4.5: interchanging the limit and the integral', () => {
     await converse.scrollIntoViewIfNeeded();
     await converse.click();
     await expect.poll(() => num(fig, 'n')).toBe(30);
-    expect(await num(fig, 'integral')).toBeCloseTo(1, 10);
+    // x^n on [0, 1]: ∫ = 1/(n + 1), and the limit's integral is 0
+    expect(await num(fig, 'integral')).toBeCloseTo(1 / 31, 12);
+    expect(await num(fig, 'limitIntegral')).toBeCloseTo(0, 12);
 
     for (const s of await page.locator('.step[data-fig="fig-4-5a"]').all()) {
       await s.scrollIntoViewIfNeeded();
@@ -125,7 +127,7 @@ test.describe('lesson 4.5: interchanging the limit and the integral', () => {
 
   test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-4.5-statement', 'Q-4.5-exp-integral', 'Q-4.5-converse', 'Q-4.5-ray-every-interval', 'Q-4.5-split-choice']) {
+    for (const id of ['Q-4.5-statement', 'Q-4.5-exp-integral', 'Q-4.5-which-swap', 'Q-4.5-split-choice', 'Q-4.5-split-near-zero']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-4-5-"]');

@@ -140,9 +140,9 @@ test.describe('lesson 4.6: term-by-term differentiation', () => {
     expect((await progress(page))?.predictions?.['pred-4-6']?.choice).toBe('3');
   });
 
-  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('the Check has its five bank questions (one at exam level), and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-4.6-termwise-statement', 'Q-4.6-g-continuous', 'Q-4.6-sqrt-trap', 'Q-4.6-sin-expr', 'Q-4.6-arctan']) {
+    for (const id of ['Q-4.6-termwise-statement', 'Q-4.6-g-continuous', 'Q-4.6-arctan', 'Q-4.6-sin-expr', 'Q-4.6-integral-anchor']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-4-6-"]');

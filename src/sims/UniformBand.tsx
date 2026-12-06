@@ -41,6 +41,8 @@
  *   moving     draw the moving point x_n (presets xn, step, atan; a toggle chip is offered for them). Default false.
  *   showLimit  draw the limit, the band, the worst point and the bottom panel, and fill the read-outs d, xstar, N, inside,
  *              gap, bad. Default true. With false the figure shows only the graphs f_n (every read-out says "—").
+ *   hypotheses (mode dini) draw the line naming the failing hypothesis of Dini's theorem. Default true; lesson 4.3, which
+ *              shows the bad set before Dini is stated, passes false.
  *   tasks      task ids below.
  * STEP KEYS  mode, preset, n, eps, a, moving, showLimit. A step that changes the preset first resets a to the new preset's
  *   default, then applies its own keys. A step never ticks a task.
@@ -132,6 +134,7 @@ export interface UniformBandProps {
   a?: number;
   moving?: boolean;
   showLimit?: boolean;
+  hypotheses?: boolean;
   tasks?: string[];
 }
 
@@ -635,7 +638,7 @@ export default function UniformBand(props: UniformBandProps) {
         if (d.bad.intervals.length === 0) hlabel(ctx, col, 'ריקה', box.x + box.w, by + 11, col.ink2);
         else label(ctx, col, `E_n = ${badText(d.bad)}`, box.x, by + 44, { color: col.ink2, size: 11 });
         const info = diniFor(s.preset, a);
-        hlabel(ctx, col, info.ok ? 'כל ההנחות מתקיימות' : (FAILS[info.fails as Fails] ?? ''), box.x + box.w, by + 44, info.ok ? col.ink2 : col.ink);
+        if (props.hypotheses !== false) hlabel(ctx, col, info.ok ? 'כל ההנחות מתקיימות' : (FAILS[info.fails as Fails] ?? ''), box.x + box.w, by + 44, info.ok ? col.ink2 : col.ink);
       }
     }
 

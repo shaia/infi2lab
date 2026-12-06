@@ -125,7 +125,7 @@ test.describe('lesson 4.3: continuity of a uniform limit', () => {
       'Q-4.3-which-discontinuous',
       'Q-4.3-which-suffice',
       'Q-4.3-jump-shrinks',
-      'Q-4.3-local-continuity',
+      'Q-4.3-punctured-zero',
     ]) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }

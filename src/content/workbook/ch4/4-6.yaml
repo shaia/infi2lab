@@ -5,6 +5,10 @@
 #   OBJ-4.6-3  decide in a given problem whether term-by-term differentiation is allowed, and compute the derivative of the limit
 # Split of 2026-12-06: W-4.6-01…04 = old W-4.4-02, 05, 06, 10 (renumbered: 4.4.3 → 4.6.1, 4.4.2 → 4.5.2); 05…10 new;
 # c1 = old W-4.4-c1 (Rudin 7.17); c2 new.
+# Levels revised 2026-12-06 after a student read: W-01 (its part (ב) bounds an integral from below at a moving point)
+# basic -> mid, W-04 (close to W-01) exam -> mid, W-02 (each part one step) mid -> basic, W-08 (the theorem applied
+# twice, then a computation) mid -> exam. Infi 1 results are named before their number; c1 no longer says "שם" across
+# courses. W-10 (ב) writes out the left difference quotient.
 # Numbers evaluated with sympy / mpmath / plain floating point on 2026-12-06 (scratchpad rc46.py, rc46w.py):
 #   2√n − ∫₀^{2√n} e^{−t²/n} dt: 11.179 (n = 100), ≥ √n(1 − 1/e) = 6.3212 (n = 100).
 #   e^{1/n} − 1 = 0.10517 (n = 10); g₁₀(1) − 1 = 10(e^{0.1} − 1) − 1 = 0.0517.
@@ -28,7 +32,7 @@
 lesson: '4.6'
 practice:
   - id: W-4.6-01
-    level: basic
+    level: mid
     qualitative: true
     objectives: [OBJ-4.6-2, OBJ-4.6-3]
     prompt: >-
@@ -75,7 +79,7 @@ practice:
           (א) $f_n\rightrightarrows x$ בכל $[0,L]$; (ב) בקרן $[0,\infty)$ ההתכנסות נקודתית ולא במידה שווה.
 
   - id: W-4.6-02
-    level: mid
+    level: basic
     qualitative: true
     objectives: [OBJ-4.6-2, OBJ-4.6-3]
     prompt: >-
@@ -98,7 +102,7 @@ practice:
         text: '(א) $0\le\frac{x^{n+1}}{n+1}\le\frac1{n+1}$ ב-$[0,1]$, ולכן $d_n\le\frac1{n+1}\to0$ (משפט 4.2.2, מבחן הסופרמום). הגבול $f=0$.'
       - kind: step
         text: >-
-          (ב) $f_n'(x)=x^n$. ל-$0\le x<1$, $x^n\to0$ (טענה 2.8.1 באינפי 1, הסדרה $q^n$); ב-$x=1$, $f_n'(1)=1\to1$. הגבול $f=0$ גזיר עם $f'=0$,
+          (ב) $f_n'(x)=x^n$. ל-$0\le x<1$, $x^n\to0$ (הסדרה $q^n$, טענה 2.8.1 באינפי 1); ב-$x=1$, $f_n'(1)=1\to1$. הגבול $f=0$ גזיר עם $f'=0$,
           גם ב-$1$ (נגזרת משמאל). לכן $\lim f_n'(x)=f'(x)$ לכל $x<1$, ו-$\lim f_n'(1)=1\ne0=f'(1)$.
       - kind: step
         text: >-
@@ -154,13 +158,13 @@ practice:
       - kind: check
         text: >-
           (ג) $f_n(0)=0$, ו-$f_n'(x)=\frac{\sin nx}{n}$, ולכן $|f_n'-f_m'|\le\frac1n+\frac1m$: ההנחות מתקיימות. $|f_n(x)|\le\frac2{n^2}\to0$,
-          כלומר $f=0$. ל-$n\ge2$, $\sup|f_n-f|\le\frac2{n^2}\le\frac1n=\frac{1-0}{n}$; ול-$n=1$, $0\le1-\cos x\le\frac{x^2}2\le\frac12\le1$ (מסקנה 4.2.8 (ג) באינפי 1, חסם ל-$1-\cos x$). כמו ש-(ב) מבטיח.
+          כלומר $f=0$. ל-$n\ge2$, $\sup|f_n-f|\le\frac2{n^2}\le\frac1n=\frac{1-0}{n}$; ול-$n=1$, $0\le1-\cos x\le\frac{x^2}2\le\frac12\le1$ (החסם על $1-\cos x$, מסקנה 4.2.8 (ג) באינפי 1). כמו ש-(ב) מבטיח.
       - kind: result
         text: >-
           (א) $f_n\rightrightarrows f$, $f$ גזירה ברציפות, $f(a)=0$; (ב) $\sup|f_n-f|\le\frac{b-a}n$; (ג) מתקיים.
 
   - id: W-4.6-04
-    level: exam
+    level: mid
     qualitative: true
     objectives: [OBJ-4.6-2, OBJ-4.6-3]
     prompt: >-
@@ -185,7 +189,7 @@ practice:
           לכן $\sup_{[-L,L]}|g_n'-1|\le e^{L/n}-1$.
       - kind: step
         text: >-
-          (א) $\frac Ln\to0$ והמעריכית רציפה ב-$0$, ולכן $e^{L/n}\to1$ (מסקנה 5.1.8 באינפי 1, גבול נכנס לפונקציה רציפה): $g_n'\rightrightarrows1$ ב-$[-L,L]$.
+          (א) $\frac Ln\to0$ והמעריכית רציפה ב-$0$, ולכן $e^{L/n}\to1$ (גבול נכנס לפונקציה רציפה, מסקנה 5.1.8 באינפי 1): $g_n'\rightrightarrows1$ ב-$[-L,L]$.
       - kind: theorem
         text: >-
           (א) לפי משפט 4.6.1 עם $x_0=0$, $c=0$: $g_n\rightrightarrows f$ ב-$[-L,L]$, עם $f(x)=0+\int_0^x1\,dt=x$.
@@ -237,7 +241,9 @@ practice:
       - kind: check
         text: >-
           ב-(ג) ההנחה של משפט 4.6.1 שנכשלת היא ההתכנסות במידה שווה של $f_n'$: הן אינן מתכנסות אפילו בנקודה $0$. הגבול בדוגמה
-          אפילו חלק לחלוטין, ובכל זאת השיפועים בורחים: זה מה שטענה 4.6.2 (ב) הראתה עם $\frac{\sin nx}{\sqrt n}$.
+          אפילו חלק לחלוטין, ובכל זאת השיפועים בורחים. גם $\frac{\sin nx}{\sqrt n}$ של טענה 4.6.2 (ב) היא דוגמה נגדית
+          תקינה ל-(ג): היא גזירה ברציפות, $d_n\le\frac1{\sqrt n}\to0$, ו-$f_n'(0)=\sqrt n\to\infty$. כל סדרה שבה הגובה שואף
+          ל-$0$ והשיפוע ב-$0$ אינו שואף ל-$0$ מתאימה.
       - kind: result
         text: '(א) נכון; (ב) נכון; (ג) לא נכון.'
 
@@ -255,7 +261,7 @@ practice:
           $f(x)=e+\int_0^xe^t\,dt$, ואת הערך ב-$1$ קוראים מהנוסחה.
       - kind: step
         text: >-
-          לפי מסקנה 2.7.7 (א) באינפי 1 (עם $k=0$), $f_n(0)=\left(1+\frac1n\right)^n\to e$. כלומר $x_0=0$ ו-$c=e$.
+          לפי מסקנה 2.7.7 (א) באינפי 1 (קרובי משפחה של $e$, עם $k=0$), $f_n(0)=\left(1+\frac1n\right)^n\to e$. כלומר $x_0=0$ ו-$c=e$.
       - kind: step
         text: >-
           ל-$x\in[-1,1]$, $\left|f_n'(x)-e^x\right|=\frac{|x|^n}{n}\le\frac1n$. החסם אינו תלוי ב-$x$, ולפי משפט 4.2.2 (מבחן הסופרמום)
@@ -329,7 +335,7 @@ practice:
           של $f_n'$ ב-$[-1,1]$; ב-$[\delta,1]$ כל ההנחות מתקיימות.
 
   - id: W-4.6-08
-    level: mid
+    level: exam
     objectives: [OBJ-4.6-1, OBJ-4.6-3]
     prompt: >-
       (א) תהיינה $f_n$ גזירות פעמיים בקטע $[a,b]$, עם $f_n''$ רציפות, ונניח שיש $x_0\in[a,b]$ שבה $f_n(x_0)\to c$ ו-$f_n'(x_0)\to d$,
@@ -350,7 +356,7 @@ practice:
           $\varphi'=h$ ו-$\varphi(x_0)=d$.
       - kind: theorem
         text: >-
-          (א) כל $f_n$ גזירה, ו-$f_n'$ גזירה ולכן רציפה (משפט 6.1.6 באינפי 1, גזירה גוררת רציפה): $f_n$ גזירות ברציפות. $f_n(x_0)\to c$
+          (א) כל $f_n$ גזירה, ו-$f_n'$ גזירה ולכן רציפה (גזירה גוררת רציפה, משפט 6.1.6 באינפי 1): $f_n$ גזירות ברציפות. $f_n(x_0)\to c$
           ו-$f_n'=\varphi_n\rightrightarrows\varphi$. לפי משפט 4.6.1 שוב, $f_n\rightrightarrows f$, $f'=\varphi$ ו-$f(x_0)=c$. $\varphi$
           גזירה, ולכן $f$ גזירה פעמיים, $f''=\varphi'=h$ ו-$f'(x_0)=\varphi(x_0)=d$.
       - kind: step
@@ -449,8 +455,9 @@ practice:
           (ב) ב-$\frac1n<|x|\le1$, $h_n=|x|$ גזירה עם $h_n'(x)=1$ ל-$x>0$ ו-$h_n'(x)=-1$ ל-$x<0$. ב-$|x|<\frac1n$, $h_n'(x)=nx$. בנקודה
           $\frac1n$, ששייכת לחלק הימני ($h_n=x$ על $\left[\frac1n,1\right]$): $h_n\left(\frac1n\right)=\frac1n$, והפרבולה $G(x)=\frac{nx^2}{2}+\frac1{2n}$
           מקיימת $G\left(\frac1n\right)=\frac n{2n^2}+\frac1{2n}=\frac1n$, כלומר שני החלקים נפגשים. לפי טענה 6.2.5 (ה) באינפי 1 (הנקודה בחלק
-          הימני): הנגזרת מימין היא הנגזרת מימין של $x$, כלומר $1$; ומשמאל מחסירים את $h_n\left(\frac1n\right)=\frac1n=G\left(\frac1n\right)$,
-          ולכן הנגזרת משמאל היא $G'\left(\frac1n\right)=n\cdot\frac1n=1$. שתי הנגזרות החד-צדדיות קיימות ושוות ל-$1$, ולפי טענה 6.1.5א באינפי 1
+          הימני): הנגזרת מימין היא הנגזרת מימין של $x$, כלומר $1$. משמאל, ל-$-\frac1n<t<0$ הנקודה $\frac1n+t$ בחלק של
+          הפרבולה, ולכן מנת ההפרשים היא $\frac{h_n\left(\frac1n+t\right)-h_n\left(\frac1n\right)}{t}=\frac{G\left(\frac1n+t\right)-G\left(\frac1n\right)}{t}$,
+          כי $h_n\left(\frac1n\right)=\frac1n=G\left(\frac1n\right)$. זו מנת ההפרשים של $G$, והיא שואפת ל-$G'\left(\frac1n\right)=n\cdot\frac1n=1$. שתי הנגזרות החד-צדדיות קיימות ושוות ל-$1$, ולפי טענה 6.1.5א באינפי 1
           $h_n$ גזירה ב-$\frac1n$ ו-$h_n'\left(\frac1n\right)=1$.
           $h_n$ זוגית, $h_n(x)=h_n(-x)$, ולכן לפי כלל השרשרת $h_n$ גזירה גם ב-$-\frac1n$ ו-$h_n'\left(-\frac1n\right)=-h_n'\left(\frac1n\right)=-1$.
       - kind: step
@@ -499,12 +506,12 @@ challenge:
     solution:
       - kind: idea
         text: >-
-          בלי רציפות של $f_n'$ אין נוסחת ניוטון-לייבניץ, ולכן לא עוברים דרך האינטגרל. במקומו משפט לגרנז' חוסם את השינוי של
+          בלי רציפות של $f_n'$ הנגזרת אינה חייבת להיות אינטגרבילית (למשל $x^2\sin\frac1{x^2}$, עם הערך $0$ ב-$0$, גזירה ב-$[-1,1]$ ונגזרתה אינה חסומה שם), ולכן לא עוברים דרך האינטגרל. במקומו משפט לגרנז' חוסם את השינוי של
           $f_n-f_m$ בעזרת הנגזרת שלה. הנגזרת עצמה היא גבול של מנות הפרשים, ולכן $f'=g$ היא החלפה של שני גבולות: $t\to x$
           ו-$n\to\infty$. (ב) מראה שמותר להחליף שני גבולות כשאחד מהם במידה שווה.
       - kind: step
         text: >-
-          (א) $u=f_n-f_m$ גזירה ב-$[a,b]$, ולכן רציפה בקטע שבין $t$ ל-$x$ וגזירה בפנים שלו. לפי משפט לגרנז' (משפט 6.6.1 באינפי 1)
+          (א) $u=f_n-f_m$ גזירה ב-$[a,b]$, ולכן רציפה בקטע הסגור שבין $t$ ל-$x$ וגזירה בקטע הפתוח שביניהן. לפי משפט לגרנז' (משפט 6.6.1 באינפי 1)
           יש $c$ ביניהם עם $u(x)-u(t)=u'(c)(x-t)$, ו-$|u'(c)|\le\sup_{[a,b]}|f_n'-f_m'|$. (כש-$x=t$ שני האגפים $0$.)
       - kind: step
         text: >-
@@ -514,7 +521,7 @@ challenge:
       - kind: step
         text: >-
           (ב) לכל $n,m$ ולכל $t\in E$: $|h_n(t)-h_m(t)|\le s_{n,m}$, כאשר $s_{n,m}=\sup_E|h_n-h_m|$. כש-$t\to t_0$,
-          $|h_n(t)-h_m(t)|\to|A_n-A_m|$, ולפי שימור אי-שוויון חלש בגבול (משפט 4.5.4 באינפי 1, ובקצה, לגבול חד-צדדי, טענה 4.6.2 (ג) שם)
+          $|h_n(t)-h_m(t)|\to|A_n-A_m|$, ולפי שימור אי-שוויון חלש בגבול (משפט 4.5.4 באינפי 1; ובקצה, לגבול חד-צדדי, לפי כללי הגבול החד-צדדי, טענה 4.6.2 (ג) באינפי 1)
           $|A_n-A_m|\le s_{n,m}$. $h_n$ מתכנסות במידה שווה ב-$E$, ולפי משפט 4.2.5 עם $\frac\varepsilon2$,
           $s_{n,m}\le\frac\varepsilon2<\varepsilon$ לכל $n,m$ גדולים מספיק: $(A_n)$ סדרת קושי, ולפי משפט
           2.10.5 באינפי 1 (קריטריון קושי) היא מתכנסת לגבול $A$.

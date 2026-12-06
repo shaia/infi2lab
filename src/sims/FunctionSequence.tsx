@@ -1,5 +1,5 @@
 /**
- * FunctionSequence: chapter 4's figure of a sequence of functions f_n and its pointwise limit f (lessons 4.1 and 4.4). Two
+ * FunctionSequence: chapter 4's figure of a sequence of functions f_n and its pointwise limit f (lessons 4.1, 4.5 and 4.6). Two
  * stacked panels. Top (every mode): the graphs f_k for k < n as faint ink (at most 8, evenly spaced in k, lighter for small
  * k), the current f_n bold ink, the limit f green (dashed in mode `integral`, to keep the shaded area readable) with its
  * discontinuities drawn as a hollow green point (the limit of the graph) and a filled green point (the value), and a dashed
