@@ -1,21 +1,16 @@
-# Videos of lesson 4.4 (interchanging the limit with the integral and the derivative). Verified by YouTube oEmbed on
-# 2026-12-05 (HTTP 200, title and channel as below). The lecturer (Casey Rodriguez, MIT 18.100A, Fall 2020) comes from
-# the OCW page of the lecture; the segment and its content come from the chapter list of the video as listed on
-# rosetta.to/u/mitocw (Interchange of Limits 24:28, Integration 30:37, Uniform Convergence of the Derivatives 58:55, the
-# M-test from 1:09:11), read in this session; the YouTube watch page itself did not show the description to the fetcher.
-# The video was not watched. No Hebrew video on the interchange theorems was found by search in this session.
-- id: v-4-4-mit-interchange
-  youtubeId: gXPX29KfEc4
-  title: 'Lecture 24: Uniform Convergence, the Weierstrass M-Test, and Interchanging Limits'
-  channel: MIT OpenCourseWare
+# Videos of lesson 4.4 (Dini's theorem). Verified by YouTube oEmbed on 2026-12-06 (HTTP 200, title "Dini's Theorem",
+# channel "Mike, the Mathematician"). The length (520 s) and the description were read from the watch page on 2026-12-05;
+# the video itself was not watched. No Hebrew video on Dini's theorem was found by search (2026-12-05).
+- id: v-4-4-dini-proof
+  youtubeId: a_qt9ZxdFLc
+  title: Dini's Theorem
+  channel: Mike, the Mathematician
   lang: en
   captions: []
-  start: 1468
-  end: 4151
-  minutes: 45
+  start: 0
+  minutes: 9
   why: >-
-    הרצאה של קייסי רודריגז בקורס 18.100A של MIT (באנגלית). לפי רשימת הפרקים של הסרטון: מ-24:28 השאלה מתי מותר להחליף
-    שני גבולות, מ-30:37 ההחלפה של גבול ואינטגרל בהתכנסות במידה שווה, ומ-58:55 התכנסות במידה שווה של הנגזרות והגזירות של
-    הגבול, עד 1:09:11. אלה משפט 4.4.1 ומשפט 4.4.3 של השיעור. מ-1:09:11 ההרצאה עוברת למבחן ה-M של ויירשטראס לטורים, החומר
-    של שיעור 5.1.
-  verified: 2026-12-05
+    לפי התיאור של הסרטון הוא מוכיח את משפט דיני לסדרה יורדת של פונקציות רציפות שמתכנסת נקודתית לגבול רציף, ומראה
+    שההתכנסות אז במידה שווה. התיאור אינו מזכיר שהתחום סגור וחסום: כדאי לחפש בהוכחה איפה ההנחה הזו נכנסת, ולהשוות
+    לשלבים 3–5 של ההוכחה של משפט 4.4.1.
+  verified: 2026-12-06

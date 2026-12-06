@@ -26,7 +26,7 @@ async function viaStep(page: Page, stepId: string) {
   return fig;
 }
 
-test.describe('lesson 4.3: continuity of the limit and Dini’s theorem', () => {
+test.describe('lesson 4.3: continuity of a uniform limit', () => {
   test('the figure draws, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
     const canvases = page.locator('.sim-stage canvas');
@@ -49,31 +49,41 @@ test.describe('lesson 4.3: continuity of the limit and Dini’s theorem', () => 
     expect(await num(fig, 'd')).toBeCloseTo(Math.PI / 2, 6);
   });
 
-  test('the Dini step sets x^(1+1/n) at n = 18, ε = 0.02: the bad set is empty and d₁₈ = (18/19)^18/19', async ({ page }) => {
+  test('the first Explore step shows the moving point 1/n with the gap π/4; the learner’s n ≥ 20 ticks “moving”', async ({ page }) => {
     await page.goto(LESSON);
-    const fig = await viaStep(page, 'dini');
-    await expect.poll(() => num(fig, 'n')).toBe(18);
-    await expect(ro(fig, 'bad')).toHaveAttribute('data-empty', 'true');
-    expect(await num(fig, 'd')).toBeCloseTo((18 / 19) ** 18 / 19, 8);
-    // the step's own state never ticks the task; one step to the right by the learner does
-    expect(await taskDone(page, 'dini-ok')).toBe(false);
+    const fig = await viaStep(page, 'explore-moving');
+    await expect.poll(() => num(fig, 'n')).toBe(10);
+    expect(await num(fig, 'gap')).toBeCloseTo(Math.PI / 4, 8);
+    // the step's own state never ticks the task; the learner's move to n = 20 does
+    expect(await taskDone(page, 'moving')).toBe(false);
     await fig.locator('canvas').focus();
-    await page.keyboard.press('ArrowRight');
-    await expect.poll(() => num(fig, 'n')).toBe(19);
-    await expect.poll(() => taskDone(page, 'dini-ok')).toBe(true);
+    await page.keyboard.press('Shift+ArrowRight');
+    await expect.poll(() => num(fig, 'n')).toBe(20);
+    expect(await num(fig, 'gap')).toBeCloseTo(Math.PI / 4, 8);
+    await expect.poll(() => taskDone(page, 'moving')).toBe(true);
   });
 
-  test('the hypotheses step sets 1/(1 + nx) on (0, 1] at n = 50: the exact bad set (0, 0.18] never empties', async ({ page }) => {
+  test('the converse step sets the tent at n = 4: d = 1, the bad set never empties, and the learner’s n ≥ 50 ticks “dini-fail”', async ({ page }) => {
     await page.goto(LESSON);
-    const fig = await viaStep(page, 'dini-hypotheses');
-    await expect.poll(() => num(fig, 'n')).toBe(50);
+    const fig = await viaStep(page, 'converse-false');
+    await expect.poll(() => num(fig, 'n')).toBe(4);
+    expect(await num(fig, 'd')).toBeCloseTo(1, 10);
     await expect(ro(fig, 'bad')).toHaveAttribute('data-empty', 'false');
-    await expect(ro(fig, 'bad')).toHaveAttribute('data-exact', 'true');
     expect(await taskDone(page, 'dini-fail')).toBe(false);
     await setN(fig, 200);
     await expect.poll(() => num(fig, 'n')).toBe(100);
+    expect(await num(fig, 'd')).toBeCloseTo(1, 10);
     await expect(ro(fig, 'bad')).toHaveAttribute('data-empty', 'false');
     await expect.poll(() => taskDone(page, 'dini-fail')).toBe(true);
+  });
+
+  test('the local-continuity step restricts arctan(nx) to [0.5, 3]: d₁₀ = π/2 − arctan 5, attained at the end', async ({ page }) => {
+    await page.goto(LESSON);
+    const fig = await viaStep(page, 'local-continuity');
+    await expect.poll(() => num(fig, 'n')).toBe(10);
+    await expect(ro(fig, 'd')).toHaveAttribute('data-attained', 'true');
+    expect(await num(fig, 'd')).toBeCloseTo(Math.PI / 2 - Math.atan(5), 8);
+    expect(await num(fig, 'xstar')).toBeCloseTo(0.5, 8);
   });
 
   test('walking every text step ticks no task', async ({ page }) => {
@@ -86,16 +96,35 @@ test.describe('lesson 4.3: continuity of the limit and Dini’s theorem', () => 
       await page.waitForTimeout(120);
     }
     await page.waitForTimeout(400);
-    for (const t of ['dini-ok', 'dini-fail']) expect(await taskDone(page, t)).toBe(false);
+    for (const t of ['moving', 'dini-fail']) expect(await taskDone(page, t)).toBe(false);
+  });
+
+  test('the prediction is stored as a commitment and opens its flap', async ({ page }) => {
+    await page.goto(LESSON);
+    const pred = page.locator('[data-predict-id="pred-4-3"]');
+    await pred.scrollIntoViewIfNeeded();
+    await hydrated(pred);
+    await expect(pred).not.toHaveClass(/is-open/);
+    await pred.locator('.q-choice').nth(0).click();
+    await pred.getByRole('button', { name: 'זה החיזוי שלי' }).click();
+    await expect(pred).toHaveClass(/is-open/);
+    expect((await progress(page))?.predictions?.['pred-4-3']?.choice).toBe('0');
+    // a commitment survives a new visit and cannot be changed
+    await page.goto(LESSON);
+    const again = page.locator('[data-predict-id="pred-4-3"]');
+    await again.scrollIntoViewIfNeeded();
+    await hydrated(again);
+    await expect(again).toHaveClass(/is-open/);
+    await expect(again.locator('input[type=radio]').first()).toBeDisabled();
   });
 
   test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
     for (const id of [
-      'Q-4.3-dini-statement',
-      'Q-4.3-sqrt-sup',
-      'Q-4.3-converse',
-      'Q-4.3-hypothesis-continuity',
+      'Q-4.3-value-at-gap',
+      'Q-4.3-which-discontinuous',
+      'Q-4.3-which-suffice',
+      'Q-4.3-jump-shrinks',
       'Q-4.3-local-continuity',
     ]) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);

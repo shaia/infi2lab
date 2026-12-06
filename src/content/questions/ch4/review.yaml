@@ -107,7 +107,7 @@ questions:
 
   - id: Q-4-review-05
     type: twotier
-    objectives: [OBJ-4.2-2, OBJ-4.3-1]
+    objectives: [OBJ-4.2-2, OBJ-4.3-2]
     level: mid
     qualitative: true
     prompt: >-
@@ -160,7 +160,7 @@ questions:
 
   - id: Q-4-review-07
     type: numeric
-    objectives: [OBJ-4.3-2, OBJ-4.4-1]
+    objectives: [OBJ-4.4-2, OBJ-4.5-1]
     level: mid
     prompt: >-
       חשבו את $\lim_{n\to\infty}\int_{-1}^{1}\sqrt{x^2+\frac1n}\,dx$. תשובה מדויקת.
@@ -179,7 +179,7 @@ questions:
         feedback: >-
           $\frac12=\int_0^1|x|\,dx$ הוא חצי מהקטע. הקטע הוא $[-1,1]$.
     hints:
-      - 'חזרו לשיעור 4.3 (משפט דיני) ולשיעור 4.4 (החלפת גבול ואינטגרל).'
+      - 'חזרו לשיעור 4.4 (משפט דיני) ולשיעור 4.5 (החלפת גבול ואינטגרל).'
 
   - id: Q-4-review-08
     type: numeric
@@ -236,7 +236,7 @@ questions:
 
   - id: Q-4-review-10
     type: expr
-    objectives: [OBJ-4.3-2, OBJ-4.4-1, OBJ-1.5-1]
+    objectives: [OBJ-4.4-2, OBJ-4.5-1, OBJ-1.5-1]
     level: mid
     prompt: >-
       $F_n(x)=\int_0^x\left(1+\frac tn\right)^n dt$ בקטע $[0,1]$. מצאו את $\lim_{n\to\infty}F_n(x)$ (במשתנה x).
@@ -258,11 +258,11 @@ questions:
           $\left(1+\frac tn\right)^n$ לא שואפת ל-$1$: צורה לא מוגדרת, והגבול $e^t$.
         misconception: MC-c4-indeterminate-form
     hints:
-      - 'חזרו לשיעור 4.3 (דיני), לשיעור 4.4 (החלפה) ולשיעור 1.5 (הפונקציה הצוברת).'
+      - 'חזרו לשיעור 4.4 (דיני), לשיעור 4.5 (החלפה) ולשיעור 1.5 (הפונקציה הצוברת).'
 
   - id: Q-4-review-11
     type: twotier
-    objectives: [OBJ-4.4-2, OBJ-4.2-1]
+    objectives: [OBJ-4.6-1, OBJ-4.2-1]
     level: mid
     qualitative: true
     prompt: >-
@@ -293,7 +293,7 @@ questions:
           לא נכון באופן כללי: $|x|$ הוא גבול במידה שווה של $\sqrt{x^2+\frac1n}$.
         misconception: MC-c4-uniform-allows-derivative
     hints:
-      - 'חזרו לשיעור 4.4: ההנחות של המשפט על גזירה איבר-איבר.'
+      - 'חזרו לשיעור 4.6: ההנחות של המשפט על גזירה איבר-איבר.'
 
   - id: Q-4-review-12
     type: twotier
@@ -333,7 +333,7 @@ questions:
 
   - id: Q-4-review-13
     type: numeric
-    objectives: [OBJ-4.2-1, OBJ-4.4-3]
+    objectives: [OBJ-4.2-1, OBJ-4.5-3]
     level: exam
     prompt: >-
       $f_n(x)=nx^n(1-x)$ בקטע $[0,1]$. חשבו את $\lim_{n\to\infty}\sup_{x\in[0,1]}f_n(x)$. תשובה מדויקת (אפשר
@@ -356,4 +356,4 @@ questions:
           $\left(\frac{n}{n+1}\right)^{n+1}=\left(1-\frac1{n+1}\right)^{n+1}$: צורה $1^\infty$, והגבול $e^{-1}$.
         misconception: MC-c4-indeterminate-form
     hints:
-      - 'חזרו לשיעור 4.2 (חישוב הסופרמום) ולשיעור 4.4 (מתי ההחלפה מותרת).'
+      - 'חזרו לשיעור 4.2 (חישוב הסופרמום) ולשיעור 4.5 (מתי ההחלפה מותרת).'

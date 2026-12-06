@@ -11,7 +11,7 @@
 # 1/4, 1/6, 1/10, 1/20 at n = 2, 3, 5, 10, attained at x = 0, f_n(0) = 1/(2n), f_n(1) = 1 − 1/(4n) (7/8, 39/40 at n = 2, 10);
 # 0.9¹⁰/(1 + 0.9¹⁰) ≈ 0.2585.
 # Challenge sources: J. Lebl, Basic Analysis I, version 6.3, Exercise 6.1.11 (PDF opened and read 2026-12-05) and Stony
-# Brook MAT 319 Midterm 2 (opened 2026-12-05), cited below. Rudin's |x| iteration (Ch. 7, Ex. 23) is W-4.3-c2 only.
+# Brook MAT 319 Midterm 2 (opened 2026-12-05), cited below. Rudin's |x| iteration (Ch. 7, Ex. 23) is W-4.4-c1 only.
 lesson: '4.2'
 practice:
   - id: W-4.2-01
@@ -451,7 +451,7 @@ challenge:
         text: >-
           בדיקה מספרית על רשת: $d_n=0.25$, $0.1667$, $0.1$, $0.05$ ב-$n=2,3,5,10$, כולם ב-$x=0$; ובקצה $f_n(1)=1-\frac1{4n}$ ($\frac{39}{40}$
           ב-$n=10$). שימו לב למה שהתקבל: כל פונקציה רציפה בקטע סגור היא גבול במידה שווה של פונקציות גזירות ברציפות, גם
-          $|x|$, שאינה גזירה ב-$0$. בשיעור 4.4 נראה שזה לא סותר דבר: התכנסות במידה שווה אינה שומרת על גזירות.
+          $|x|$, שאינה גזירה ב-$0$. בשיעור 4.6 נראה שזה לא סותר דבר: התכנסות במידה שווה אינה שומרת על גזירות.
       - kind: result
         text: >-
           $f_n\rightrightarrows h$ ב-$[a,b]$, וכל $f_n$ גזירה ברציפות; עבור $h=|x|$ ב-$[-1,1]$, $d_n=\frac1{2n}$.

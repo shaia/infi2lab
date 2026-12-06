@@ -1,0 +1,22 @@
+# Videos of lesson 4.6 (term-by-term differentiation). Verified by YouTube oEmbed on 2026-12-06 (HTTP 200, title and
+# channel as below). The lecturer (Casey Rodriguez, MIT 18.100A, Fall 2020) comes from the OCW page of the lecture
+# (ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/18100a-lecture-24-multicam/, read 2026-12-06); the
+# segment comes from the chapter list of the video as listed on
+# rosetta.to/u/mitocw/lecture-24-uniform-convergence-the-weierstrass-m-test-and-interchanging-limits (read 2026-12-06):
+# 00:58:55 "Uniform Convergence of the Derivatives", 01:05:52 "Conclusion", 01:09:11 "The Uniform Limit of the Partial
+# Sums". The YouTube watch page itself did not show the description to the fetcher. The video was not watched. The
+# integral part of the same lecture (24:28-58:55) is lesson 4.5's v-4-5-mit-interchange.
+- id: v-4-6-mit-derivatives
+  youtubeId: gXPX29KfEc4
+  title: 'Lecture 24: Uniform Convergence, the Weierstrass M-Test, and Interchanging Limits'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 3535
+  end: 4151
+  minutes: 10
+  why: >-
+    הרצאה של קייסי רודריגז בקורס 18.100A של MIT (באנגלית). לפי רשימת הפרקים של הסרטון, הפרק שמתחיל ב-58:55 עוסק
+    בהתכנסות במידה שווה של הנגזרות, ו-1:05:52 הוא הסיכום שלו; זה הנושא של משפט 4.6.1. מ-1:09:11 ההרצאה עוברת לטורי
+    פונקציות, החומר של שיעור 5.1.
+  verified: 2026-12-06

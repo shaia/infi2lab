@@ -1,0 +1,11 @@
+# Terms first defined in lesson 4.6 (term-by-term differentiation). Moved from glossary/4-4.yaml in the split of
+# 2026-12-06.
+- id: term-by-term
+  term: איבר-איבר
+  en: term by term
+  definition: >-
+    פעולה (גזירה, אינטגרציה) על כל איבר של סדרה או של טור לחוד, ואחר כך מעבר לגבול: גזירה איבר-איבר של $f_n$
+    פירושה לחשב את $\lim f_n'$ במקום את $\left(\lim f_n\right)'$. לפי משפט 4.6.1 מותר לגזור איבר-איבר כשהנגזרות
+    רציפות ומתכנסות במידה שווה בקטע סגור וחסום, והסדרה מתכנסת בנקודה אחת שלו.
+  reject: []
+  lesson: '4.6'

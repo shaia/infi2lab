@@ -50,7 +50,7 @@ questions:
 
   - id: Q-5-review-03
     type: twotier
-    objectives: [OBJ-5.3-1, OBJ-4.3-1]
+    objectives: [OBJ-5.3-1, OBJ-4.3-2]
     level: basic
     qualitative: true
     prompt: >-
@@ -300,7 +300,7 @@ questions:
 
   - id: Q-5-review-12
     type: twotier
-    objectives: [OBJ-5.3-2, OBJ-4.4-2]
+    objectives: [OBJ-5.3-2, OBJ-4.6-2]
     level: exam
     qualitative: true
     prompt: >-
@@ -330,7 +330,7 @@ questions:
           לא מספיקה: הדוגמה הטלסקופית מראה זאת.
         misconception: MC-c4-uniform-allows-derivative
     hints:
-      - 'חזרו לשיעור 5.3 (גזירה איבר-איבר של טור) ולשיעור 4.4.'
+      - 'חזרו לשיעור 5.3 (גזירה איבר-איבר של טור) ולשיעור 4.6.'
 
   - id: Q-5-review-13
     type: mc

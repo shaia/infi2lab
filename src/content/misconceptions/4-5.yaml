@@ -1,0 +1,35 @@
+# Misconceptions first detected in lesson 4.5 (interchanging the limit and the integral). Moved from 4-4.yaml in the
+# split of 2026-12-06; the truths use the lesson's own examples (the tent T_n, x e^(-x/n)/n²), so that they do not
+# give away the bank's questions.
+- id: MC-c4-interchange-converse
+  title: חושבים שאם החלפת הגבול והאינטגרל הצליחה, ההתכנסות הייתה במידה שווה
+  belief: >-
+    משפט ההחלפה הוא "אם ורק אם": אם $\int_a^b f_n\to\int_a^b f$, ההתכנסות במידה שווה; ואם ההתכנסות אינה במידה שווה,
+    אי אפשר להחליף.
+  truth: >-
+    התכנסות במידה שווה היא תנאי מספיק בלבד. האוהל $T_n(x)=\max\left(0,1-|nx-1|\right)$ ב-$[0,1]$: $\int_0^1T_n=\frac1n\to0$,
+    וזה האינטגרל של פונקציית הגבול $0$, אף ש-$T_n\left(\frac1n\right)=1$ לכל $n$. כשהמשפט אינו חל, ההחלפה עדיין
+    יכולה להיות נכונה, ומוכיחים אותה בכלים אחרים, למשל בפיצול לסביבה קטנה של הנקודה הרעה.
+  remedy: { lesson: '4.5', anchor: 'converse-remark', label: 'משפט 4.5.1: תנאי מספיק, לא הכרחי' }
+
+- id: MC-c4-interchange-unbounded
+  title: מחליפים גבול ואינטגרל מוכלל בקרן אינסופית בגלל התכנסות במידה שווה
+  belief: >-
+    אם $f_n\to f$ במידה שווה ב-$[0,\infty)$, אז $\int_0^\infty f_n\to\int_0^\infty f$.
+  truth: >-
+    ההוכחה משתמשת בחסם $(b-a)\sup|f_n-f|$, וכשאורך הקטע אינסופי החסם הזה חסר ערך. $f_n(x)=\frac{x}{n^2}e^{-x/n}$:
+    $\sup_{[0,\infty)}f_n=\frac{1}{en}\to0$, ו-$\int_0^\infty f_n=1$ לכל $n$ (טענה 4.5.3). בכל קטע חסום $[0,b]$
+    ההחלפה כן מותרת.
+  remedy: { lesson: '4.5', anchor: 'bounded-interval', label: 'טענה 4.5.3: למה המשפט דורש קטע חסום' }
+
+- id: MC-c4-accumulation-pointwise
+  title: חושבים שהתכנסות במידה שווה של הפונקציות נותנת לפונקציות הצוברות רק התכנסות בכל נקודה קבועה
+  belief: >-
+    אם $f_n\to f$ במידה שווה ב-$[a,b]$, אז $\int_{x_0}^xf_n\to\int_{x_0}^xf$ לכל $x$ קבוע, אבל בנקודה $x_n$ שזזה עם $n$
+    אי אפשר לומר דבר.
+  truth: >-
+    החסם של מסקנה 4.5.2, $\sup_{x\in[a,b]}|F_n(x)-F(x)|\le(b-a)\sup_{[a,b]}|f_n-f|$, אינו תלוי ב-$x$: הפונקציות הצוברות
+    $F_n$ מתכנסות ל-$F$ במידה שווה. לכן לכל סדרה $x_n\to x^*$ בקטע,
+    $|F_n(x_n)-F(x^*)|\le|F_n(x_n)-F(x_n)|+|F(x_n)-F(x^*)|\to0$: המחובר הראשון לפי המסקנה, והשני כי $F$ רציפה
+    (משפט 1.5.2, הפונקציה הצוברת ליפשיצית).
+  remedy: { lesson: '4.5', anchor: 'accumulation-corollary', label: 'מסקנה 4.5.2: הפונקציות הצוברות מתכנסות במידה שווה' }

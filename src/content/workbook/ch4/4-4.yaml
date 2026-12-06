@@ -1,437 +1,467 @@
-# Workbook of lesson 4.4 — interchanging the limit with the integral and the derivative.
+# Workbook of lesson 4.4 — Dini's theorem.
 # Objectives (src/course.ts):
-#   OBJ-4.4-1  uniform convergence on a closed interval lets the limit and the integral be interchanged
-#   OBJ-4.4-2  state and prove term-by-term differentiation: convergence at one point + uniform convergence of the derivatives
-#   OBJ-4.4-3  check which hypotheses hold in a given problem and decide whether the interchange is allowed
-# Written 2026-12-05. Numbers evaluated with sympy / plain floating point on 2026-12-05:
-#   ∫₀² nx/(n+x) dx = n(2 − n ln(1 + 2/n)): 1.76784 (n = 10), 1.97373 (n = 100); x − nx/(n+x) = x²/(n+x).
-#   2√n − ∫₀^{2√n} e^{−t²/n} dt: 1.1179 (n = 1), 11.179 (n = 100), ≥ √n(1 − 1/e).
-#   ∫₀¹ max(0, 1 − n(1 − x)) dx = 1/(2n) (n = 7: 0.0714286).
-#   ∫₀^{π/2} sinⁿx dx: 0.38656 (n = 10), 0.12502 (n = 100).
-#   ∫₀^R n/(n+x)² dx = R/(n+R); ∫₀^∞ = 1; ∫₀¹ = 1/(n+1).
-#   ∫₀¹ cos(xⁿ) dx: 0.97718 (n = 10), 0.99761 (n = 100).
-#   n^a x e^{−n²x²}: derivative factor (1 − 2n²x²); max √2e^{−1/2}/(2n) · n^a at x = 1/(n√2); e^{−1/2}/√2 = 0.428882;
-#     ∫₀¹ = n^a(1 − e^{−n²})/(2n²).
-#   n(e^{x/n} − 1): at x = n the gap is n(e − 2); e^{1/n} − 1 = 0.10517 (n = 10).
-#   ∫₀¹ k x^{k−1}/(1+x) dx: 0.52488 (k = 10), 0.50250 (k = 100).
-# Challenge sources (opened 2026-12-05): Rudin's Theorem 7.17, quoted as "7.17 Theorem Suppose {f_n} is a sequence of
-# functions, differentiable on [a,b] and such that {f_n(x_0)} converges for some point x_0 on [a,b]. If {f_n'} converges
-# uniformly on [a,b], then {f_n} converges uniformly on [a,b], to a function f, and f'(x) = lim f_n'(x)" in Physics Forums
-# thread 1064972 (2024-08-09); Bergman's supplement to Rudin (PDF read 2026-12-05) places Theorem 7.17 in Rudin's section
-# "Uniform convergence and differentiation (pp. 152-154)". Thread 455339 only paraphrases the theorem and adds a
-# continuity hypothesis that Rudin's statement does not have, so it is not cited. UGA Real Analysis Qualifying
-# Examination, Spring 2020, Problem 1 (the .docx on math.uga.edu, read in an earlier session).
+#   OBJ-4.4-1  state and prove Dini's theorem
+#   OBJ-4.4-2  apply Dini's theorem: check every hypothesis, monotonicity at every point
+#   OBJ-4.4-3  show that each hypothesis of Dini's theorem is needed
+# W-4.4-01…06 are the pre-split W-4.3-02, 03, 06, 07, 09, 10 (commit 9588398), renumbered; W-4.4-06 (ב) was replaced on
+# 2026-12-06 (the old (ב), monotonicity from one common index, is now מסקנה 4.4.1א of the lesson) by "monotone except at
+# finitely many points". W-4.4-07…10 and c2 are new (2026-12-06); c1 is the pre-split W-4.3-c2.
+# Numbers recomputed on 2026-12-06 (python/sympy, scratchpad recompute44.py): 1 − e^{−1} = 0.632121; 2^{0.1} − 1 =
+# 0.071773 > 1 − 2^{−0.1} = 0.066967; iterated sine at 1: 1, 0.841471, 0.745624, 0.678430, …, f₁₀(1) = 0.481329;
+# (nx + 1)/(n + x) − x = (1 − x²)/(n + x), f_{n+1} − f_n = (x² − 1)/((n + x)(n + x + 1)), d/dx (x² − 1)/(n + x) =
+# (x² + 2nx + 1)/(n + x)², d_n = 3/(n + 2) on [0, 2] (grid agrees at n = 1, 2, 5, 10; at n = 10 the values at 0, 1, 2
+# are 0.1, 1, 1.75); ln(1 + e^{nx})/n − x = ln(1 + e^{−nx})/n (sympy), grid sup of ln(1 + e^{nx})/n − max(x, 0) on
+# [−5, 5] = ln 2/n at n = 1, 2, 10; 1/(1 + e^{n−x}) at x = n is 1/2; tent T_m, T_{m±1} at 1/m: 1 − 1/m, 1, 1 − 1/m
+# (m = 5: 0.8, 1, 0.8). Rudin's polynomials (c1): P₁ = x²/2, P₂ = x² − x⁴/8, a grid probe of sup |(|x| − P_n)| on
+# [−1, 1] gives 0.5, 0.259, 0.176 at n = 1, 2, 3 and 0.0547 at n = 10 (< 2/11).
+# Challenge sources: c1 (Rudin, Chapter 7, Exercise 23) was opened on 2026-12-05 (see the pre-split workbook); c2 was
+# opened on 2026-12-06 (WebSearch, then WebFetch of the PDF, text extracted with pdftotext): Florida Atlantic University,
+# "Analysis Qualifier, Fall 2023", problem 7, in the collection https://math.fau.edu/analysisexams-through-2024spring.pdf:
+# "For each n ∈ N assume f_n : [0, 1] → [0, 1] and assume there exists a constant M [sign lost in the text layer] 0 such that |f_n(x) − f_n(y)| ≤
+# M|x − y| for all x, y ∈ [0, 1] and n ∈ N. Assume also that lim_n f_n(x) exists for all x ∈ [0, 1]. Defining f by
+# f(x) = lim f_n(x) for x ∈ [0, 1], prove that the sequence {f_n} converges uniformly to f." Parts (ב) and (ג) are added.
+# c2 numbers: min(1, x/n) at x = n is 1; T_n(1/n) = 1 and T_n has Lipschitz constant n.
 lesson: '4.4'
 practice:
   - id: W-4.4-01
     level: basic
-    objectives: [OBJ-4.4-1]
+    objectives: [OBJ-4.4-2, OBJ-4.4-3]
     prompt: >-
-      הוכיחו ש-$\displaystyle\lim_{n\to\infty}\int_0^2\frac{nx}{n+x}\,dx=2$, בלי לחשב את האינטגרלים.
-    answer: '$2$: $\frac{nx}{n+x}\to x$ במידה שווה ב-$[0,2]$, ו-$\int_0^2x\,dx=2$.'
+      יהי $L>0$.
+
+      (א) הוכיחו בעזרת משפט דיני ש-$e^{-x/n}\to1$ במידה שווה בקטע $[0,L]$.
+
+      (ב) חשבו את $\sup_{x\in[0,L]}\left|e^{-x/n}-1\right|$, ובדקו ישירות שהוא שואף ל-$0$.
+
+      (ג) הוכיחו שההתכנסות אינה במידה שווה בקרן $[0,\infty)$. איזו הנחה של משפט דיני נכשלת שם?
+    answer: '(א) כל ההנחות מתקיימות; (ב) $1-e^{-L/n}\to0$; (ג) $x_n=n$ נותן פער $1-e^{-1}$; הקרן אינה חסומה.'
     solution:
       - kind: idea
         text: >-
-          ל-$n$ גדול $\frac{nx}{n+x}=\frac{x}{1+x/n}$ קרוב ל-$x$. מחשבים את ההפרש וחוסמים אותו בביטוי שאינו תלוי ב-$x$; אז משפט
-          4.4.1 מעביר את הגבול לאינטגרל.
-      - kind: computation
-        text: >-
-          לכל $x\in[0,2]$: $x-\frac{nx}{n+x}=\frac{x(n+x)-nx}{n+x}=\frac{x^2}{n+x}$, ולכן
-          $0\le x-\frac{nx}{n+x}\le\frac{x^2}{n}\le\frac4n$.
+          ההנחות של משפט 4.4.1: קטע סגור וחסום, $f_n$ רציפות, גבול רציף, ומונוטוניות ב-$n$ בכל נקודה. המונוטוניות
+          באה מכך ש-$\exp$ עולה ו-$-\frac xn$ עולה ב-$n$. בקרן, נקודה זזה $x_n=n$ שומרת על פער קבוע.
       - kind: step
         text: >-
-          לכן $d_n=\sup_{x\in[0,2]}\left|\frac{nx}{n+x}-x\right|\le\frac4n\to0$, ולפי משפט 4.2.2 (מבחן הסופרמום) $\frac{nx}{n+x}\rightrightarrows x$ ב-$[0,2]$.
-          בפרט הגבול הנקודתי הוא $x$ בכל נקודה, גם ב-$x=0$.
+          (א) לכל $x$ קבוע, $-\frac xn\to0$, ו-$\exp$ רציפה ב-$0$; לפי מסקנה 5.1.8 באינפי 1 $e^{-x/n}\to e^0=1$. הגבול
+          (הפונקציה הקבועה $1$) רציף, וכל $e^{-x/n}$ רציפה.
+      - kind: step
+        text: >-
+          (א) ל-$x\ge0$: $-\frac{x}{n+1}\ge-\frac xn$, ו-$\exp$ עולה, ולכן $e^{-x/(n+1)}\ge e^{-x/n}$: בכל נקודה הסדרה עולה.
       - kind: theorem
+        text: '(א) $[0,L]$ סגור וחסום. לפי משפט 4.4.1, $e^{-x/n}\rightrightarrows1$ ב-$[0,L]$.'
+      - kind: computation
         text: >-
-          כל $f_n$ רציפה ב-$[0,2]$ (מנה של רציפות, המכנה חיובי), ולכן אינטגרבילית. לפי משפט 4.4.1 (ב),
-          $\left|\int_0^2f_n-\int_0^2x\,dx\right|\le2\cdot\frac4n\to0$, ו-$\int_0^2x\,dx=2$ (משפט 1.5.5, נוסחת ניוטון-לייבניץ).
-      - kind: check
+          (ב) $\left|e^{-x/n}-1\right|=1-e^{-x/n}$, שעולה ב-$x$; המקסימום ב-$x=L$: $d_n=1-e^{-L/n}$. כש-$n\to\infty$,
+          $-\frac Ln\to0$ ו-$d_n\to1-e^0=0$.
+      - kind: step
         text: >-
-          החישוב הישיר נותן $\int_0^2f_n=n\left(2-n\ln\left(1+\frac2n\right)\right)$: בערך $1.76784$ ב-$n=10$ ו-$1.97373$ ב-$n=100$.
-          הפער ב-$n=10$, בערך $0.232$, אכן קטן מהחסם $\frac8{10}$.
+          (ג) $x_n=n\in[0,\infty)$: $1-e^{-x_n/n}=1-e^{-1}\approx0.632$ לכל $n$. לפי טענה 4.2.3 ההתכנסות אינה במידה שווה.
+          כל ההנחות האחרות של דיני עדיין מתקיימות (רציפות, גבול רציף, מונוטוניות, הקצה $0$ בתחום); נכשלת החסימות של
+          התחום.
       - kind: result
-        text: '$\lim_{n\to\infty}\int_0^2\frac{nx}{n+x}\,dx=2$.'
+        text: '(א) במידה שווה ב-$[0,L]$; (ב) $d_n=1-e^{-L/n}\to0$; (ג) לא במידה שווה ב-$[0,\infty)$: התחום אינו חסום.'
 
   - id: W-4.4-02
     level: basic
     qualitative: true
-    objectives: [OBJ-4.4-2]
+    objectives: [OBJ-4.4-2, OBJ-4.4-3]
     prompt: >-
-      לכל $n$ ולכל $x\ge0$ נגדיר $f_n(x)=\int_0^xe^{-t^2/n}\,dt$.
+      לכל אחת מהסדרות הבאות קבעו אילו מההנחות של משפט דיני מתקיימות, והכריעו (עם הוכחה) אם ההתכנסות לגבול הנקודתי
+      במידה שווה.
 
-      (א) הוכיחו בעזרת משפט 4.4.3 שלכל $L>0$, $f_n(x)\to x$ במידה שווה בקטע $[0,L]$.
+      (א) $e^{-nx}$ בקטע $[1,2]$.
 
-      (ב) הוכיחו שההתכנסות אינה במידה שווה בקרן $[0,\infty)$.
-    answer: >-
-      (א) $f_n'=e^{-x^2/n}\rightrightarrows1$ ב-$[0,L]$ ו-$f_n(0)=0$, ולכן $f_n\rightrightarrows x$; (ב) ב-$x=2\sqrt n$ הפער לפחות
-      $\sqrt n\left(1-e^{-1}\right)$.
+      (ב) $e^{-nx}$ בקטע $[0,1]$.
+
+      (ג) $e^{-nx}$ בקטע $(0,1]$.
+
+      (ד) $\frac xn$ בקטע $[0,5]$.
+    answer: '(א) כל ההנחות, במידה שווה; (ב) הגבול אינו רציף, לא במידה שווה; (ג) הקטע אינו סגור, לא במידה שווה; (ד) כל ההנחות, במידה שווה.'
     solution:
       - kind: idea
         text: >-
-          את $f_n$ אי אפשר לכתוב בנוסחה סגורה, אבל את הנגזרת שלה כן, לפי המשפט היסודי. הנגזרות מתכנסות במידה שווה ל-$1$ בכל קטע
-          חסום, והערך ב-$0$ ידוע, ולכן משפט 4.4.3 נותן את הגבול. בקרן הפער מצטבר על קטע ארוך.
-      - kind: theorem
+          קודם הגבול, נקודה נקודה, עם $x=0$ בנפרד; אחר כך ההנחות אחת אחת. כשכל ההנחות מתקיימות, דיני נותן את התשובה. כשאחת
+          נכשלת, זה עדיין לא מוכיח שההתכנסות אינה במידה שווה: את זה מוכיחים בנפרד, בגבול לא רציף או בנקודה זזה.
+      - kind: computation
         text: >-
-          $e^{-t^2/n}$ רציפה, ולפי המשפט היסודי (משפט 1.5.3) $f_n$ גזירה עם $f_n'(x)=e^{-x^2/n}$, רציפה. כלומר כל $f_n$ גזירה
-          ברציפות ב-$[0,L]$, ו-$f_n(0)=0\to0$.
+          $e^{-nx}=\left(e^{-x}\right)^n$. ל-$x>0$, $q=e^{-x}\in(0,1)$ ולפי טענה 2.8.1 באינפי 1 $q^n\to0$; ב-$x=0$ כל הערכים
+          $1$. ל-$x\ge0$, $e^{-(n+1)x}=e^{-x}\cdot e^{-nx}\le e^{-nx}$: הסדרה יורדת בכל נקודה. כל $e^{-nx}$ רציפה.
       - kind: step
         text: >-
-          לפי משפט 5.6.8 (ב) באינפי 1 ($e^t\ge1+t$ לכל $t$), $e^{-s}\ge1-s$, ולכן ל-$x\in[0,L]$: $0\le1-e^{-x^2/n}\le\frac{x^2}n\le\frac{L^2}n$.
-          לכן $\sup_{[0,L]}|f_n'-1|\le\frac{L^2}n\to0$, כלומר $f_n'\rightrightarrows1$ ב-$[0,L]$.
-      - kind: theorem
-        text: >-
-          (א) לפי משפט 4.4.3 עם $x_0=0$, $c=0$, $g\equiv1$: $f_n\rightrightarrows f$ ב-$[0,L]$ עם $f(x)=0+\int_0^x1\,dt=x$. ולפי שלב 4
-          בהוכחה שם, $|f_n(x)-x|\le L\cdot\frac{L^2}{n}$.
+          (א) ב-$[1,2]$ הגבול $0$ רציף, והקטע סגור וחסום: לפי משפט 4.4.1 ההתכנסות במידה שווה. ישירות: $e^{-nx}$ יורדת ב-$x$,
+          ולכן $d_n=e^{-n}\to0$.
       - kind: step
         text: >-
-          (ב) לכל $x\ge0$, $x-f_n(x)=\int_0^x\left(1-e^{-t^2/n}\right)dt$, והאינטגרנד אי-שלילי. ב-$x=2\sqrt n$: ל-$t\in\left[\sqrt n,2\sqrt n\right]$,
-          $\frac{t^2}n\ge1$ ולכן $1-e^{-t^2/n}\ge1-e^{-1}$. לפי משפט 1.4.3 (אדיטיביות) ומשפט 1.4.2 (מונוטוניות),
-          $2\sqrt n-f_n\left(2\sqrt n\right)\ge\int_{\sqrt n}^{2\sqrt n}\left(1-e^{-1}\right)dt=\sqrt n\left(1-e^{-1}\right)$.
+          (ב) ב-$[0,1]$ הגבול הוא $1$ ב-$0$ ו-$0$ בשאר הנקודות; הנקודות $\frac1k\to0$ נותנות $0\not\to1$, והגבול אינו רציף
+          ב-$0$. זו ההנחה שנכשלת, ולפי מסקנה 4.3.2 (א) ההתכנסות אינה במידה שווה.
       - kind: step
         text: >-
-          (ב) הגבול הנקודתי בקרן הוא $x$ (כל $x$ נמצא בקטע $[0,L]$ עם $L=x$). הנקודות $x_n=2\sqrt n$ נותנות פער
-          $\ge\sqrt n\left(1-e^{-1}\right)\ge1-e^{-1}>0$ לכל $n$, ולפי טענה 4.2.3 (נקודות זזות) ההתכנסות בקרן אינה במידה שווה.
+          (ג) ב-$(0,1]$ הגבול $0$ רציף, הסדרה יורדת ו-$f_n$ רציפות, אבל הקטע אינו סגור. $x_n=\frac1n\in(0,1]$ נותן
+          $e^{-1}$ לכל $n$, ולפי טענה 4.2.3 ההתכנסות אינה במידה שווה.
+      - kind: step
+        text: >-
+          (ד) $\frac{x}{n+1}\le\frac xn$ ל-$x\ge0$, $\frac xn\to0$, הכול רציף, והקטע סגור וחסום: לפי משפט 4.4.1 במידה שווה.
+          ישירות: $d_n=\frac5n\to0$.
       - kind: check
         text: >-
-          חישוב מספרי: ב-$n=100$ הפער בנקודה $20$ הוא בערך $11.18$, יותר מהחסם $10\left(1-e^{-1}\right)\approx6.32$. וב-(ב) מה
-          שנכשל הוא בדיוק החלק של "קטע חסום" במשפט 4.4.3: הנגזרות מתכנסות ל-$1$ בכל נקודה, אבל לא במידה שווה בקרן.
+          ב-(ב) וב-(ג) ההכרעה לא נשענה על "הנחה נכשלה", אלא על מסקנה 4.3.2 ועל נקודה זזה. ב-(ד) אותה סדרה $\frac xn$ שנכשלת
+          בקרן $[0,\infty)$ (טענה 4.4.2 (ב)) מתכנסת במידה שווה בקטע חסום.
       - kind: result
-        text: >-
-          (א) $f_n\rightrightarrows x$ בכל $[0,L]$; (ב) בקרן $[0,\infty)$ ההתכנסות נקודתית ולא במידה שווה.
+        text: '(א) במידה שווה; (ב) לא (הגבול אינו רציף); (ג) לא (הקטע אינו סגור); (ד) במידה שווה.'
 
   - id: W-4.4-03
-    level: basic
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.4-2, OBJ-4.4-3]
+    prompt: >-
+      תהיינה $f_n$ רציפות בקטע $[a,b]$, ונניח שלכל $x\in[a,b]$ הסדרה $f_n(x)$ יורדת ומתכנסת ל-$f(x)$.
+
+      (א) הוכיחו: $f_n\rightrightarrows f$ ב-$[a,b]$ אם ורק אם $f$ רציפה ב-$[a,b]$.
+
+      (ב) הוכיחו או הפריכו: (א) נשאר נכון בקטע $(a,b]$.
+    answer: '(א) נכון: משפט 4.3.1 בכיוון אחד ומשפט דיני בשני; (ב) לא נכון: $\frac1{1+nx}$ ב-$(0,1]$.'
+    solution:
+      - kind: idea
+        text: >-
+          שני משפטים משלימים זה את זה: משפט 4.3.1 (שיעור 4.3) מעביר רציפות מהתכנסות במידה שווה לגבול, ודיני מחזיר מגבול
+          רציף (עם מונוטוניות וקטע סגור) להתכנסות במידה שווה. בקטע לא סגור רק הכיוון הראשון שורד.
+      - kind: theorem
+        text: >-
+          (א) "אם": $f$ רציפה, $f_n$ רציפות, הסדרה יורדת בכל נקודה והקטע סגור וחסום. לפי משפט 4.4.1,
+          $f_n\rightrightarrows f$.
+      - kind: theorem
+        text: '(א) "רק אם": $f_n$ רציפות ו-$f_n\rightrightarrows f$; לפי משפט 4.3.1, $f$ רציפה ב-$[a,b]$.'
+      - kind: step
+        text: >-
+          (ב) הכיוון "רק אם" נשאר נכון, כי משפט 4.3.1 חל בכל תחום $I$. הכיוון "אם" נכשל: לפי טענה 4.4.2 (א), $\frac1{1+nx}$
+          ב-$(0,1]$ רציפות, יורדות בכל נקודה לגבול $0$ הרציף, וההתכנסות אינה במידה שווה ($x_n=\frac1n$ נותן $\frac12$).
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון: ב-$(a,b]$ גבול רציף אינו מבטיח התכנסות במידה שווה.'
+
+  - id: W-4.4-04
+    level: mid
+    objectives: [OBJ-4.4-2]
+    prompt: >-
+      (א) הוכיחו בעזרת משפט דיני ש-$\sqrt[n]{x}\to1$ במידה שווה בקטע $\left[\frac12,2\right]$. שימו לב: בחלק מהנקודות
+      הסדרה עולה ובחלק יורדת.
+
+      (ב) חשבו את $\sup_{x\in[1/2,2]}\left|\sqrt[n]x-1\right|$.
+
+      (ג) הוכיחו שההתכנסות אינה במידה שווה בקטע $(0,2]$.
+    answer: '(א) עולה ב-$\left[\frac12,1\right)$, יורדת ב-$(1,2]$, ודיני חל; (ב) $2^{1/n}-1$; (ג) $x_n=2^{-n}$ נותן פער $\frac12$.'
+    solution:
+      - kind: idea
+        text: >-
+          $\sqrt[n]x=e^{(\ln x)/n}$. כש-$x<1$ המעריך שלילי ועולה ל-$0$, וכש-$x>1$ הוא חיובי ויורד ל-$0$. משפט 4.4.1 מרשה
+          לכיוון להשתנות מנקודה לנקודה. בחישוב הסופרמום משווים את שני הקצוות.
+      - kind: step
+        text: >-
+          (א) לפי טענה 2.8.2 באינפי 1, $\sqrt[n]x\to1$ לכל $x>0$; הגבול רציף, וכל $\sqrt[n]x$ רציפה. אם $\frac12\le x<1$,
+          $\ln x<0$ ו-$\frac{\ln x}{n+1}>\frac{\ln x}{n}$, ו-$\exp$ עולה: הסדרה עולה. אם $1<x\le2$, $\ln x>0$ והסדרה יורדת.
+          ב-$x=1$ היא קבועה.
+      - kind: theorem
+        text: '(א) הקטע סגור וחסום; לפי משפט 4.4.1 ההתכנסות במידה שווה.'
+      - kind: computation
+        text: >-
+          (ב) ב-$\left[\frac12,1\right]$ ההפרש $1-\sqrt[n]x$ יורד ב-$x$, והמקסימום $1-2^{-1/n}$ ב-$x=\frac12$. ב-$[1,2]$ ההפרש
+          $\sqrt[n]x-1$ עולה, והמקסימום $2^{1/n}-1$ ב-$x=2$. עם $u=2^{1/n}>1$:
+          $(u-1)-\left(1-\frac1u\right)=u+\frac1u-2=\frac{(u-1)^2}{u}>0$. לכן $d_n=2^{1/n}-1\to0$.
+      - kind: step
+        text: >-
+          (ג) $x_n=2^{-n}\in(0,2]$: $\sqrt[n]{x_n}=\frac12$, והפער $\frac12$ לכל $n$. לפי טענה 4.2.3 ההתכנסות אינה במידה שווה.
+          ההנחה שנכשלה: הקטע אינו סגור (והנקודות $x_n$ בורחות אל $0$, שאינו בתחום).
+      - kind: check
+        text: >-
+          ב-$n=10$: $2^{0.1}-1\approx0.07177$ ו-$1-2^{-0.1}\approx0.06697$, כמו בחישוב: הקצה הימני רחוק יותר.
+      - kind: result
+        text: '(א) במידה שווה ב-$\left[\frac12,2\right]$; (ב) $d_n=2^{1/n}-1$; (ג) לא במידה שווה ב-$(0,2]$.'
+
+  - id: W-4.4-05
+    level: exam
+    objectives: [OBJ-4.4-2]
+    prompt: >-
+      נגדיר בקטע $[0,1]$: $f_1(x)=x$, ולכל $n$, $f_{n+1}(x)=\sin\big(f_n(x)\big)$.
+
+      (א) הוכיחו שלכל $x\in[0,1]$ הסדרה $f_n(x)$ יורדת ושואפת ל-$0$.
+
+      (ב) הוכיחו בעזרת משפט דיני ש-$f_n\to0$ במידה שווה ב-$[0,1]$.
+
+      (ג) הוכיחו את המסקנה של (ב) ישירות, בלי משפט דיני.
+    answer: '(א) $0\le\sin t\le t$, והגבול $L$ מקיים $\sin L=L$, ולכן $L=0$; (ב) כל ההנחות מתקיימות; (ג) $f_n$ עולה ב-$x$, ולכן $d_n=f_n(1)\to0$.'
+    solution:
+      - kind: idea
+        text: >-
+          ב-$[0,1]$ מתקיים $0\le\sin t\le t$, ולכן הפעלה חוזרת של $\sin$ רק מקטינה; הגבול הוא נקודת שבת של $\sin$, וזו
+          רק $0$. כל $f_n$ היא הרכבה של רציפות, והקטע סגור: דיני. ישירות: $f_n$ עולה ב-$x$, אז הסופרמום בקצה $x=1$.
+      - kind: step
+        text: >-
+          (א) באינדוקציה, $0\le f_n(x)\le1$: $f_1(x)=x\in[0,1]$, ואם $f_n(x)\in[0,1]\subseteq[0,\pi]$, אז
+          $\sin f_n(x)\in[0,1]$, כי $\sin\ge0$ ב-$[0,\pi]$ (טענה 4.2.5 באינפי 1) ו-$\sin\le1$. לפי מסקנה 4.2.8 (א) באינפי 1,
+          $\sin t\le|\sin t|\le t$ ל-$t\ge0$, ולכן $f_{n+1}(x)=\sin f_n(x)\le f_n(x)$: הסדרה יורדת.
+      - kind: step
+        text: >-
+          (א) הסדרה יורדת וחסומה מלרע ב-$0$, ולפי משפט 2.7.1 (ב) באינפי 1 היא מתכנסת ל-$L\in[0,1]$. $\sin$ רציפה (משפט 5.1.10
+          שם), ולכן $f_{n+1}(x)=\sin f_n(x)\to\sin L$ (מסקנה 5.1.8 שם); אבל $f_{n+1}(x)$ היא הסדרה המוזזת, ששואפת ל-$L$. לפי
+          יחידות הגבול $\sin L=L$. לפי מסקנה 4.2.8 (א) באינפי 1, $\sin L<L$ כש-$L>0$; לכן $L=0$.
+      - kind: theorem
+        text: >-
+          (ב) $f_1$ רציפה, ואם $f_n$ רציפה אז $f_{n+1}=\sin\circ f_n$ רציפה (משפט 5.1.7 באינפי 1). הגבול $0$ רציף, הקטע
+          $[0,1]$ סגור וחסום, והסדרה יורדת בכל נקודה (א). לפי משפט 4.4.1, $f_n\rightrightarrows0$.
+      - kind: step
+        text: >-
+          (ג) באינדוקציה, $f_n$ עולה ב-$[0,1]$ עם ערכים ב-$[0,1]$: $f_1(x)=x$; ואם $f_n$ כזו, אז $\sin$ עולה ב-$[0,1]\subseteq\left[0,\frac\pi2\right]$
+          (טענה 4.2.9א (א) באינפי 1), ולכן גם $f_{n+1}=\sin\circ f_n$ עולה. לכן $d_n=\sup_{[0,1]}|f_n|=f_n(1)$, ולפי (א) עם
+          $x=1$, $f_n(1)\to0$. לפי משפט 4.2.2, $f_n\rightrightarrows0$.
+      - kind: check
+        text: >-
+          חישוב מספרי (בדיקה, לא הוכחה): $f_n(1)$ הוא $1,\ 0.8415,\ 0.7456,\ 0.6784,\dots$, ו-$f_{10}(1)\approx0.4813$. הדעיכה
+          איטית מאוד, ושני הנימוקים לא אמרו דבר על הקצב; הם אמרו רק שהוא שואף ל-$0$, אחיד בכל הקטע.
+      - kind: result
+        text: '(א) $f_n(x)$ יורדת ל-$0$; (ב) ו-(ג) $f_n\rightrightarrows0$ ב-$[0,1]$.'
+
+  - id: W-4.4-06
+    level: exam
     qualitative: true
     objectives: [OBJ-4.4-1, OBJ-4.4-3]
     prompt: >-
       הוכיחו או הפריכו:
 
-      (א) אם $f_n$ רציפות ב-$[0,1]$ ו-$f_n\rightrightarrows f$ שם, אז $\int_0^xf_n\to\int_0^xf$ לכל $x\in[0,1]$, וההתכנסות במידה
-      שווה ב-$x$.
+      (א) משפט דיני נשאר נכון אם מחליפים את הנחת המונוטוניות בהנחה חלשה יותר: לכל $x\in[a,b]$ יש אינדקס $n_0(x)$,
+      שעשוי להיות תלוי ב-$x$, כך שהסדרה $f_{n_0(x)}(x),f_{n_0(x)+1}(x),\dots$ מונוטונית.
 
-      (ב) אם $f_n$ רציפות ב-$[0,1]$ ו-$\int_0^1|f_n|\to0$, אז $f_n(x)\to0$ לכל $x\in[0,1]$.
-    answer: '(א) נכון (מסקנה 4.4.2); (ב) לא נכון: $g_n(x)=\max\left(0,1-n(1-x)\right)$.'
+      (ב) משפט דיני נשאר נכון אם המונוטוניות ידועה בכל נקודה של $[a,b]$ פרט למספר סופי של נקודות $c_1,\dots,c_p$, שבהן
+      לא מניחים דבר על הסדרה מלבד $f_n(c_i)\to f(c_i)$.
+    answer: '(א) לא נכון: האוהל $T_n$; (ב) נכון: הנקודות הרעות שבהוכחת משפט 4.4.1 נמנעות מ-$c_1,\dots,c_p$ מאינדקס מסוים, והשאר כמו בהוכחה.'
     solution:
       - kind: idea
         text: >-
-          (א) היא מסקנה 4.4.2 עם $x_0=0$. ב-(ב) כיוון הפוך: אינטגרל קטן אומר רק שהשטח קטן, ופונקציה יכולה להיות $1$ בנקודה
-          אחת ובכל זאת בעלת שטח קטן: משולש צר ליד $x=1$.
+          האוהל $T_n$ נודד אל $0$: בכל נקודה $x>0$ הוא עובר פעם אחת ונעלם, ומאז הסדרה קבועה $0$, אבל הרגע שבו הוא עובר
+          תלוי ב-$x$. ב-(ב) עוברים על ההוכחה של משפט 4.4.1 ובודקים איפה בדיוק נכנסה המונוטוניות: בשלב 4, ורק בנקודות הרעות
+          $x_k$. בנקודה $c_i$ הסדרה $g_n(c_i)$ שואפת ל-$0$, ולכן היא יכולה להיות נקודה רעה רק מספר סופי של פעמים.
+      - kind: step
+        text: >-
+          (א) $T_n(x)=\max\big(0,1-|nx-1|\big)$ בקטע $[0,1]$: $T_n(0)=0$ לכל $n$, ול-$x>0$, $T_n(x)=0$ לכל $n\ge\frac2x$ (חושב
+          בהוכחה של טענה 4.4.2 (ה)). לכן עם $n_0(x)$ הטבעי הראשון שגדול או שווה ל-$\frac2x$ (ו-$n_0(0)=1$), הסדרה קבועה
+          מ-$n_0(x)$ והלאה, ובפרט מונוטונית. $T_n$ רציפות, הגבול $0$ רציף, והקטע סגור וחסום.
+      - kind: step
+        text: >-
+          (א) $T_n\left(\frac1n\right)=1$ לכל $n$, ולפי טענה 4.2.3 ההתכנסות אינה במידה שווה. לכן (א) אינו נכון. בהוכחה של
+          משפט 4.4.1 נשבר שלב 4: הנקודות הרעות הן $x_k=\frac1{n_k}$, ו-$n_0(x_k)=2n_k\to\infty$, כך שאין $m$ קבוע שממנו
+          $g_m(x_k)\ge g_{n_k}(x_k)$ לכל $k$. (במסקנה 4.4.1א האינדקס משותף לכל הנקודות, וזה מה שמציל אותה.)
+      - kind: step
+        text: >-
+          (ב) נסמן $g_n=|f_n-f|$: רציפות, $g_n\to0$ בכל נקודה, ולפי שלב 0 בהוכחה של משפט 4.4.1 $g_{n+1}(x)\le g_n(x)$ בכל
+          $x\notin\{c_1,\dots,c_p\}$. נניח בשלילה שאין התכנסות במידה שווה; כמו בשלב 2 שם, יש $\varepsilon>0$, אינדקסים
+          $n_1<n_2<\cdots$ ונקודות $x_k$ עם $g_{n_k}(x_k)\ge\varepsilon$.
+      - kind: step
+        text: >-
+          (ב) לכל $i$, $g_n(c_i)\to0$, ולכן יש $K_i$ עם $g_{n_k}(c_i)<\varepsilon$ לכל $k>K_i$ (כי $n_k\ge k$). לכל
+          $k>K=\max(K_1,\dots,K_p)$, אילו $x_k=c_i$ היינו מקבלים $g_{n_k}(c_i)\ge\varepsilon$, בסתירה. לכן $x_k\notin\{c_1,\dots,c_p\}$
+          לכל $k>K$. נשמיט את $K$ האיברים הראשונים; הסדרות שנשארו, $(n_k)$ עולה ממש ו-$(x_k)$, מקיימות את אותו אי-שוויון.
+      - kind: step
+        text: >-
+          (ב) מכאן ההוכחה של משפט 4.4.1 ממשיכה כמו שהיא: בשלב 3 בולצאנו-ויירשטראס והקטע הסגור נותנים $x_k\to x_0\in[a,b]$
+          (אחרי מעבר לתת-סדרה, שגם היא נמנעת מ-$c_1,\dots,c_p$); בשלב 4 המונוטוניות נדרשת רק בנקודות $x_k$, ושם היא מתקיימת:
+          $g_m(x_k)\ge g_{n_k}(x_k)\ge\varepsilon$ כש-$n_k\ge m$; בשלבים 5–6 משתמשים ברציפות $g_m$ ב-$x_0$ וב-$g_m(x_0)\to0$,
+          שנכונים בכל נקודה, גם אם $x_0$ היא אחת מ-$c_i$. הסתירה מוכיחה ש-$f_n\rightrightarrows f$.
+      - kind: check
+        text: >-
+          "מספר סופי" הכרחי בנימוק של (ב): באוהל, ב-$x=\frac1m$ לכל $m\ge2$, הערכים $T_{m-1},T_m,T_{m+1}$ הם $1-\frac1m,1,1-\frac1m$:
+          עלו ואחר כך ירדו. כלומר הסדרה אינה מונוטונית באינסוף נקודות, וההתכנסות אינה במידה שווה.
+      - kind: result
+        text: '(א) לא נכון; (ב) נכון.'
+
+  - id: W-4.4-07
+    level: basic
+    objectives: [OBJ-4.4-2, OBJ-4.4-3]
+    prompt: >-
+      $f_n(x)=\frac{nx+1}{n+x}$.
+
+      (א) מצאו את פונקציית הגבול בקרן $[0,\infty)$, ומצאו באילו נקודות הסדרה $f_n(x)$ עולה ובאילו יורדת.
+
+      (ב) הוכיחו בעזרת משפט דיני שההתכנסות במידה שווה בקטע $[0,2]$, וחשבו את $\sup_{x\in[0,2]}|f_n(x)-f(x)|$.
+
+      (ג) הוכיחו שההתכנסות אינה במידה שווה בקרן $[0,\infty)$. איזו הנחה של משפט דיני נכשלת שם?
+    answer: '(א) $f(x)=x$; יורדת ב-$[0,1)$, עולה ב-$(1,\infty)$, קבועה ב-$1$; (ב) $d_n=\frac3{n+2}$; (ג) $x_n=2n$ נותן פער לפחות $n$; הקרן אינה חסומה.'
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים את ההפרש מהגבול בצורה סגורה: $f_n(x)-x=\frac{1-x^2}{n+x}$. הסימן שלו אינו תלוי ב-$n$, והגודל שלו יורד
+          ב-$n$; לכן הכיוון של הסדרה נקבע לפי הצד של $1$ שבו $x$ נמצא. משפט 4.4.1 מרשה כיוון שמשתנה מנקודה לנקודה.
+      - kind: computation
+        text: >-
+          (א) $f_n(x)=\frac{x+1/n}{1+x/n}\to\frac{x}{1}=x$ (משפט 2.4.4 באינפי 1, גבול של מנה). ההפרש:
+          $f_n(x)-x=\frac{nx+1-nx-x^2}{n+x}=\frac{1-x^2}{n+x}$, ולכן
+          $f_{n+1}(x)-f_n(x)=(1-x^2)\left(\frac1{n+1+x}-\frac1{n+x}\right)=-\frac{1-x^2}{(n+x)(n+1+x)}$.
+      - kind: step
+        text: >-
+          (א) כש-$0\le x<1$, $1-x^2>0$ וההפרש שלילי: הסדרה יורדת. כש-$x>1$ היא עולה, וב-$x=1$ היא קבועה $1$.
       - kind: theorem
         text: >-
-          (א) כל $f_n$ רציפה ולכן אינטגרבילית. לפי מסקנה 4.4.2 עם $x_0=0$, $\sup_{x\in[0,1]}\left|\int_0^xf_n-\int_0^xf\right|\le(1-0)d_n\to0$.
-          נכון.
+          (ב) כל $f_n$ רציפה ב-$[0,2]$ (מנה של פולינומים, והמכנה חיובי), הגבול $x$ רציף, הקטע סגור וחסום, ובכל נקודה הסדרה
+          מונוטונית (א). לפי משפט 4.4.1, $f_n\rightrightarrows x$ ב-$[0,2]$.
+      - kind: computation
+        text: >-
+          (ב) ב-$[0,1]$: $|f_n(x)-x|=\frac{1-x^2}{n+x}$, מונה שיורד ב-$x$ ומכנה חיובי שעולה, ולכן המקסימום $\frac1n$ ב-$x=0$.
+          ב-$[1,2]$: $|f_n(x)-x|=\frac{x^2-1}{n+x}$, והנגזרת שלו $\frac{x^2+2nx+1}{(n+x)^2}>0$, ולכן לפי משפט 6.7.1 באינפי 1
+          הוא עולה, והמקסימום $\frac3{n+2}$ ב-$x=2$. $\frac3{n+2}\ge\frac1n$ כי $3n\ge n+2$ לכל $n\ge1$. לכן
+          $d_n=\frac3{n+2}\to0$.
       - kind: step
         text: >-
-          (ב) $g_n(x)=\max\left(0,1-n(1-x)\right)$ רציפה ב-$[0,1]$ ואי-שלילית, $g_n=0$ ב-$\left[0,1-\frac1n\right]$ ו-$g_n(x)=1-n(1-x)$
-          ב-$\left[1-\frac1n,1\right]$. לפי משפט 1.5.5 (נוסחת ניוטון-לייבניץ, עם $G(x)=x-n\left(x-\frac{x^2}2\right)$, $G'=1-n+nx$):
-          $\int_0^1g_n=G(1)-G\left(1-\frac1n\right)=\frac1{2n}\to0$.
-      - kind: step
-        text: '(ב) אבל $g_n(1)=1$ לכל $n$, ולכן $g_n(1)\not\to0$. לא נכון.'
+          (ג) $x_n=2n$: $|f_n(x_n)-x_n|=\frac{4n^2-1}{3n}\ge\frac{3n^2}{3n}=n\ge1$ לכל $n$. לפי טענה 4.2.3 ההתכנסות אינה במידה
+          שווה. כל שאר ההנחות מתקיימות גם בקרן (רציפות, גבול רציף, מונוטוניות בכל נקודה, הקצה $0$ בתחום); נכשלת החסימות.
       - kind: check
         text: >-
-          (ב) ב-$n=7$ חישוב מספרי של $\int_0^1g_7$ נותן $0.0714286=\frac1{14}$. ושימו לב: ב-(ב) הסדרה אפילו מתכנסת נקודתית, ל-$0$
-          ב-$[0,1)$ ול-$1$ ב-$1$, והגבול אינו רציף; משפט 4.4.1 מעביר אינטגרלים רק מהפונקציות אל הגבול, לא בכיוון ההפוך.
+          ב-$n=10$: $f_{10}(0)=0.1$, $f_{10}(1)=1$, $f_{10}(2)=\frac{21}{12}=1.75$, והפערים $0.1$, $0$, $0.25=\frac3{12}$, כמו
+          בנוסחה. בדיקה על רשת ב-$n=1,2,5,10$ נותנת בדיוק $\frac3{n+2}$.
       - kind: result
-        text: '(א) נכון; (ב) לא נכון.'
+        text: '(א) $f(x)=x$, יורדת משמאל ל-$1$ ועולה מימין לו; (ב) במידה שווה ב-$[0,2]$, $d_n=\frac3{n+2}$; (ג) לא במידה שווה בקרן: התחום אינו חסום.'
 
-  - id: W-4.4-04
-    level: mid
-    objectives: [OBJ-4.4-1, OBJ-4.4-3]
-    prompt: >-
-      הוכיחו ש-$\displaystyle\lim_{n\to\infty}\int_0^{\pi/2}\sin^nx\,dx=0$, והוכיחו שההתכנסות של $\sin^nx$ לגבול שלה בקטע
-      $\left[0,\frac\pi2\right]$ אינה במידה שווה.
-    answer: 'הגבול $0$; הגבול הנקודתי $0$ ב-$\left[0,\frac\pi2\right)$ ו-$1$ ב-$\frac\pi2$, ולכן ההתכנסות אינה במידה שווה.'
-    solution:
-      - kind: idea
-        text: >-
-          משפט 4.4.1 אינו חל על כל הקטע. מפרידים קטע קצר ליד $\frac\pi2$, שתורם שטח קטן בגלל האורך, ועל השאר $\sin x$ רחוקה
-          מ-$1$, ולכן $\sin^nx$ קטנה במידה שווה.
-      - kind: step
-        text: >-
-          הגבול נקודה-נקודה: ל-$x\in\left[0,\frac\pi2\right)$, $0\le\sin x<1$, ולכן $\sin^nx\to0$ (טענה 2.8.1 באינפי 1, הסדרה $q^n$); ב-$\frac\pi2$,
-          $\sin^n\frac\pi2=1$. כל $\sin^nx$ רציפה והגבול אינו רציף ב-$\frac\pi2$; לפי מסקנה 4.3.2 (גבול לא רציף של פונקציות רציפות) ההתכנסות אינה במידה שווה.
-      - kind: step
-        text: >-
-          יהי $0<\delta<\frac\pi2$. $\sin$ עולה ב-$\left[0,\frac\pi2\right]$, ולכן ב-$\left[0,\frac\pi2-\delta\right]$:
-          $0\le\sin^nx\le\sin^n\left(\frac\pi2-\delta\right)=\cos^n\delta$, ו-$0<\cos\delta<1$. לפי משפט 1.4.2 (מונוטוניות) האינטגרל שם לכל
-          היותר $\frac\pi2\cos^n\delta$.
-      - kind: step
-        text: 'ב-$\left[\frac\pi2-\delta,\frac\pi2\right]$, $0\le\sin^nx\le1$, והאינטגרל שם לכל היותר $\delta$.'
-      - kind: step
-        text: >-
-          יהי $\varepsilon>0$, ונבחר $\delta=\min\left(1,\frac\varepsilon2\right)$. $\cos^n\delta\to0$, ולכן יש $N$ עם
-          $\frac\pi2\cos^n\delta<\frac\varepsilon2$ לכל $n>N$. לפי משפט 1.4.3 (אדיטיביות), לכל $n>N$: $0\le\int_0^{\pi/2}\sin^nx\,dx<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$.
-      - kind: check
-        text: >-
-          חישוב מספרי (בדיקה): $0.38656$ ב-$n=10$ ו-$0.12502$ ב-$n=100$. הירידה איטית: השטח שנשאר מרוכז ליד $\frac\pi2$, בקטע
-          שהולך וקטן אבל לאט. והאינטגרל של הגבול הוא $0$ (הגבול שונה מ-$0$ רק בנקודה אחת; טענה 1.3.3, שינוי במספר סופי של נקודות): ההחלפה מצליחה בלי
-          מידה שווה.
-      - kind: result
-        text: '$\lim_{n\to\infty}\int_0^{\pi/2}\sin^nx\,dx=0$, וההתכנסות אינה במידה שווה.'
-
-  - id: W-4.4-05
+  - id: W-4.4-08
     level: mid
     qualitative: true
     objectives: [OBJ-4.4-2, OBJ-4.4-3]
     prompt: >-
-      $f_n(x)=\frac{x^{n+1}}{n+1}$ בקטע $[0,1]$.
+      $f_n(x)=\frac1n\ln\left(1+e^{nx}\right)$ בישר, ו-$f(x)=\max(x,0)$.
 
-      (א) הוכיחו ש-$f_n\rightrightarrows0$ ב-$[0,1]$.
+      (א) הוכיחו ש-$f_n(x)-f(x)=\frac1n\ln\left(1+e^{-n|x|}\right)$ לכל $x$, והסיקו ש-$f_n\to f$ נקודתית.
 
-      (ב) מצאו את $\lim f_n'(x)$ לכל $x\in[0,1]$, והשוו לנגזרת של הגבול.
+      (ב) הוכיחו בעזרת משפט דיני שההתכנסות במידה שווה בכל קטע $[-L,L]$.
 
-      (ג) איזו הנחה של משפט 4.4.3 נכשלת ב-$[0,1]$? הוכיחו שבקטע $[0,a]$, $0<a<1$, כל ההנחות מתקיימות.
-    answer: >-
-      (א) $0\le f_n\le\frac1{n+1}$; (ב) $f_n'(x)=x^n\to0$ ב-$[0,1)$ ו-$1$ ב-$1$, ואילו $f'(1)=0$; (ג) $f_n'$ אינן מתכנסות במידה
-      שווה ב-$[0,1]$, וב-$[0,a]$ הן כן.
+      (ג) הוכיחו שההתכנסות במידה שווה בכל הישר. האם זה סותר את טענה 4.4.2 (ב)?
+    answer: '(א) מפרקים לפי סימן $x$; (ב) $f_n-f$ יורדת ב-$n$ בכל נקודה; (ג) $d_n=\frac{\ln2}n\to0$; לא סותר: דיני הוא תנאי מספיק.'
     solution:
       - kind: idea
         text: >-
-          הפונקציות מתכנסות במידה שווה לגבול גזיר, ובכל זאת בנקודה אחת גבול הנגזרות אינו הנגזרת של הגבול. מחפשים את ההנחה
-          החסרה: הנגזרות $x^n$ מתכנסות לגבול לא רציף.
-      - kind: step
-        text: '(א) $0\le\frac{x^{n+1}}{n+1}\le\frac1{n+1}$ ב-$[0,1]$, ולכן $d_n\le\frac1{n+1}\to0$ (משפט 4.2.2, מבחן הסופרמום). הגבול $f=0$.'
-      - kind: step
-        text: >-
-          (ב) $f_n'(x)=x^n$. ל-$0\le x<1$, $x^n\to0$ (טענה 2.8.1 באינפי 1, הסדרה $q^n$); ב-$x=1$, $f_n'(1)=1\to1$. הגבול $f=0$ גזיר עם $f'=0$,
-          גם ב-$1$ (נגזרת משמאל). לכן $\lim f_n'(x)=f'(x)$ לכל $x<1$, ו-$\lim f_n'(1)=1\ne0=f'(1)$.
-      - kind: step
-        text: >-
-          (ג) ב-$[0,1]$: $f_n$ גזירות ברציפות (מתקיים); $f_n(0)=0\to0$ (מתקיים); $f_n'\rightrightarrows g$ (נכשל: כל $x^n$ רציפה
-          והגבול אינו רציף ב-$1$, ולפי מסקנה 4.3.2 (גבול לא רציף של פונקציות רציפות) ההתכנסות אינה במידה שווה).
-      - kind: step
-        text: >-
-          (ג) ב-$[0,a]$: $x^n$ עולה ב-$x$, ולכן $\sup_{[0,a]}|f_n'-0|=a^n\to0$: $f_n'\rightrightarrows0$. שאר ההנחות כמו קודם, ולפי
-          משפט 4.4.3 $f'=0=\lim f_n'$ בכל $[0,a]$, כמו שמצאנו ב-(ב).
-      - kind: check
-        text: >-
-          שימו לב מה המשפט אינו אומר: הוא אינו אומר שכשהנגזרות אינן מתכנסות במידה שווה, המסקנה נכשלת בכל מקום. כאן היא נכשלת
-          רק ב-$x=1$, ושם בדיוק גבול הנגזרות קופץ.
-      - kind: result
-        text: >-
-          (א) $f_n\rightrightarrows0$; (ב) $\lim f_n'=f'$ ב-$[0,1)$ ולא ב-$1$; (ג) נכשלת ההתכנסות במידה שווה של $f_n'$ ב-$[0,1]$;
-          ב-$[0,a]$ כל ההנחות מתקיימות.
-
-  - id: W-4.4-06
-    level: mid
-    objectives: [OBJ-4.4-2]
-    prompt: >-
-      תהיינה $f_n$ גזירות ברציפות בקטע $[a,b]$, עם $f_n(a)=0$ לכל $n$, ונניח ש-$|f_n'(x)-f_m'(x)|\le\frac1n+\frac1m$ לכל
-      $x\in[a,b]$ ולכל $n,m$.
-
-      (א) הוכיחו ש-$f_n$ מתכנסות במידה שווה ב-$[a,b]$ לפונקציה $f$ שגזירה ברציפות, עם $f(a)=0$.
-
-      (ב) הוכיחו ש-$\sup_{x\in[a,b]}|f_n(x)-f(x)|\le\frac{b-a}{n}$.
-
-      (ג) בדקו את (ב) על $f_n(x)=\frac{1-\cos nx}{n^2}$ בקטע $[0,1]$.
-    answer: '(א) לפי קריטריון קושי $f_n''\rightrightarrows g$, ואז משפט 4.4.3; (ב) $|f_n''-g|\le\frac1n$; (ג) $f=0$ ו-$|f_n|\le\frac2{n^2}\le\frac1n$.'
-    solution:
-      - kind: idea
-        text: >-
-          הנתון הוא קריטריון קושי במידה שווה לנגזרות, עם קצב מפורש. לכן הנגזרות מתכנסות במידה שווה, משפט 4.4.3 נותן את הגבול,
-          והקצב עובר לחסם של שלב 4 בהוכחה שלו.
-      - kind: step
-        text: >-
-          (א) יהי $\varepsilon>0$ ו-$N>\frac2\varepsilon$. לכל $n,m>N$ ולכל $x$: $|f_n'(x)-f_m'(x)|\le\frac1n+\frac1m<\frac2N<\varepsilon$.
-          לפי משפט 4.2.5 (קריטריון קושי להתכנסות במידה שווה, בכיוון ההפוך) $f_n'$ מתכנסות במידה שווה ב-$[a,b]$ לפונקציה $g$.
-      - kind: theorem
-        text: >-
-          (א) $f_n$ גזירות ברציפות, $f_n(a)=0\to0$ ו-$f_n'\rightrightarrows g$: לפי משפט 4.4.3 עם $x_0=a$, $c=0$, $f_n\rightrightarrows f$,
-          $f$ גזירה ברציפות, $f'=g$ ו-$f(a)=0$.
-      - kind: step
-        text: >-
-          (ב) נקבע $n$ ו-$x$. לכל $m$: $|f_n'(x)-f_m'(x)|\le\frac1n+\frac1m$. כש-$m\to\infty$, $f_m'(x)\to g(x)$, ולפי משפט 2.5.1
-          באינפי 1 (שימור אי-שוויון חלש) $|f_n'(x)-g(x)|\le\frac1n$. כלומר $\sup_{[a,b]}|f_n'-g|\le\frac1n$.
-      - kind: step
-        text: >-
-          (ב) לפי שלב 3 בהוכחת משפט 4.4.3, $f_n(x)-f(x)=\left(f_n(a)-0\right)+\int_a^x\left(f_n'-g\right)$, והאיבר הראשון $0$. לפי
-          מסקנה 4.4.2 (או ישירות לפי משפט 1.4.2, מונוטוניות), $|f_n(x)-f(x)|\le(x-a)\cdot\frac1n\le\frac{b-a}{n}$.
-      - kind: check
-        text: >-
-          (ג) $f_n(0)=0$, ו-$f_n'(x)=\frac{\sin nx}{n}$, ולכן $|f_n'-f_m'|\le\frac1n+\frac1m$: ההנחות מתקיימות. $|f_n(x)|\le\frac2{n^2}\to0$,
-          כלומר $f=0$. ל-$n\ge2$, $\sup|f_n-f|\le\frac2{n^2}\le\frac1n=\frac{1-0}{n}$; ול-$n=1$, $0\le1-\cos x\le\frac{x^2}2\le\frac12\le1$ (מסקנה 4.2.8 (ג) באינפי 1, חסם ל-$1-\cos x$). כמו ש-(ב) מבטיח.
-      - kind: result
-        text: >-
-          (א) $f_n\rightrightarrows f$, $f$ גזירה ברציפות, $f(a)=0$; (ב) $\sup|f_n-f|\le\frac{b-a}n$; (ג) מתקיים.
-
-  - id: W-4.4-07
-    level: mid
-    qualitative: true
-    objectives: [OBJ-4.4-1, OBJ-4.4-3]
-    prompt: >-
-      $f_n(x)=\frac{n}{(n+x)^2}$ בקרן $[0,\infty)$.
-
-      (א) הוכיחו ש-$f_n\rightrightarrows0$ בקרן.
-
-      (ב) חשבו את $\int_0^\infty f_n$ לכל $n$, והשוו ל-$\int_0^\infty\lim f_n$.
-
-      (ג) הוכיחו ש-$\int_0^bf_n\to0$ לכל $b>0$, והסבירו איזו הנחה של משפט 4.4.1 חסרה בקרן.
-    answer: '(א) $\sup f_n=\frac1n$; (ב) $\int_0^\infty f_n=1$ לכל $n$, והאינטגרל של הגבול $0$; (ג) $\int_0^bf_n=\frac{b}{n+b}\to0$; חסר קטע חסום.'
-    solution:
-      - kind: idea
-        text: >-
-          כמו הזנב של השיעור: הגובה קטן כמו $\frac1n$, אבל הפונקציה "רחבה" בסדר גודל $n$, והשטח נשאר $1$. בכל קטע חסום השטח
-          כן נעלם.
-      - kind: step
-        text: >-
-          (א) ל-$x\ge0$, $(n+x)^2\ge n^2$, ולכן $0<f_n(x)\le\frac1n$, בשוויון ב-$x=0$. $d_n=\frac1n\to0$ (משפט 4.2.2, מבחן הסופרמום).
+          כש-$x>0$ מוציאים את $e^{nx}$ מהלוגריתם, וכש-$x\le0$ הנוסחה כבר בצורה הנדרשת. ההפרש $\frac1n\ln\left(1+e^{-n|x|}\right)$
+          הוא מכפלה של שני גורמים חיוביים שיורדים ב-$n$, ולכן יורד: מונוטוניות. אותה נוסחה נותנת גם חסם שאינו תלוי ב-$x$,
+          בכל הישר.
       - kind: computation
         text: >-
-          (ב) $G(x)=-\frac{n}{n+x}$ מקיימת $G'=f_n$. לפי משפט 1.5.5 (נוסחת ניוטון-לייבניץ), $\int_0^Rf_n=1-\frac{n}{n+R}=\frac{R}{n+R}\to1$ כש-$R\to\infty$,
-          ולפי טענה 3.1.6 (ניוטון-לייבניץ לאינטגרל מוכלל) $\int_0^\infty f_n=1$ לכל $n$. הגבול הנקודתי $0$, ו-$\int_0^\infty0=0\ne1$.
+          (א) אם $x>0$: לפי חוקי הלוגריתם (משפט 5.6.5 באינפי 1)
+          $\ln\left(1+e^{nx}\right)=\ln\left(e^{nx}\left(e^{-nx}+1\right)\right)=nx+\ln\left(1+e^{-nx}\right)$, ולכן
+          $f_n(x)-x=\frac1n\ln\left(1+e^{-n|x|}\right)$. אם $x\le0$: $f(x)=0$ ו-$e^{nx}=e^{-n|x|}$, ושוב
+          $f_n(x)-f(x)=\frac1n\ln\left(1+e^{-n|x|}\right)$.
       - kind: step
         text: >-
-          (ג) $\int_0^bf_n=\frac{b}{n+b}\le\frac bn\to0$, כמו שמשפט 4.4.1 (ב) מבטיח: $(b-0)\,d_n=\frac bn$.
+          (א) $0<e^{-n|x|}\le1$, ו-$\ln$ עולה (טענה 5.6.4א באינפי 1), ולכן $0<f_n(x)-f(x)\le\frac{\ln2}{n}\to0$: לפי כלל
+          הסנדוויץ' $f_n(x)\to f(x)$ בכל $x$.
       - kind: step
         text: >-
-          (ג) בקרן "האורך" $b-a$ אינסופי, והחסם $(b-a)d_n$ חסר ערך. השטח בורח: $\int_n^\infty f_n=0-\left(-\frac{n}{n+n}\right)=\frac12$ לכל $n$,
-          כלומר חצי מהשטח נמצא תמיד מימין ל-$n$.
+          (ב) $f_n$ רציפות (הרכבה של רציפות), $f=\max(x,0)$ רציפה (מסקנה 5.1.6א באינפי 1). ההפרש $g_n(x)=\frac1n\cdot\ln\left(1+e^{-n|x|}\right)$:
+          $\frac1{n+1}<\frac1n$, ו-$e^{-(n+1)|x|}\le e^{-n|x|}$ (כי $\exp$ עולה), ולכן $0<\ln\left(1+e^{-(n+1)|x|}\right)\le\ln\left(1+e^{-n|x|}\right)$.
+          מכפלה של שני גורמים חיוביים שכל אחד מהם קטן או שווה לקודמו: $g_{n+1}(x)\le g_n(x)$. כלומר $f_n(x)=f(x)+g_n(x)$ יורדת
+          ב-$n$ בכל נקודה.
+      - kind: theorem
+        text: '(ב) $[-L,L]$ סגור וחסום. לפי משפט 4.4.1, $f_n\rightrightarrows f$ ב-$[-L,L]$.'
+      - kind: step
+        text: >-
+          (ג) לפי (א), $0<f_n(x)-f(x)\le\frac{\ln2}n$ לכל $x\in\mathbb{R}$, עם שוויון ב-$x=0$. לכן $d_n=\sup_{\mathbb{R}}|f_n-f|=\frac{\ln2}n\to0$,
+          ולפי משפט 4.2.2 $f_n\rightrightarrows f$ בכל הישר.
+      - kind: step
+        text: >-
+          (ג) אין סתירה. בישר כל ההנחות של דיני מתקיימות פרט לחסימות, ולכן משפט 4.4.1 לא אומר כאן דבר. טענה 4.4.2 (ב)
+          מראה שבלי חסימות המסקנה **יכולה** להיכשל ($\frac xn$ בקרן), לא שהיא תמיד נכשלת.
       - kind: check
         text: >-
-          (ב) ב-$n=1$: $\int_0^R\frac{dx}{(1+x)^2}=\frac{R}{1+R}$, וב-$R=99$ זה $0.99$. ו-$\int_0^1f_n=\frac1{n+1}$, למשל $\frac1{11}$ ב-$n=10$.
+          בדיקה מספרית על רשת ב-$[-5,5]$ נותנת $\sup(f_n-f)=\frac{\ln2}{n}$ בדיוק ב-$n=1,2,10$. ב-$n=1,2,3$: ב-$x=1$ הערכים
+          $1.3133$, $1.0635$, $1.0162$ יורדים אל $1$ (וב-$n=10$ הערך $1.0000045$); ב-$x=-1$ הערכים $0.3133$, $0.0635$, $0.0162$
+          יורדים אל $0$.
       - kind: result
-        text: >-
-          (א) $f_n\rightrightarrows0$; (ב) $\lim\int_0^\infty f_n=1\ne0=\int_0^\infty\lim f_n$; (ג) $\int_0^bf_n\to0$; משפט 4.4.1 דורש
-          קטע חסום.
-
-  - id: W-4.4-08
-    level: exam
-    objectives: [OBJ-4.4-1, OBJ-4.4-3]
-    prompt: >-
-      תהי $f$ רציפה בקטע $[0,1]$.
-
-      (א) הוכיחו ש-$\displaystyle\lim_{n\to\infty}\int_0^1f\left(x^n\right)dx=f(0)$.
-
-      (ב) הוכיחו שאם $f(1)\ne f(0)$, הסדרה $f\left(x^n\right)$ אינה מתכנסת במידה שווה בקטע $[0,1]$.
-    answer: '(א) $f(0)$; (ב) הגבול הנקודתי $f(0)$ ב-$[0,1)$ ו-$f(1)$ ב-$1$, אינו רציף, ולכן לא במידה שווה.'
-    solution:
-      - kind: given
-        text: '$f$ רציפה ב-$[0,1]$; $g_n(x)=f\left(x^n\right)$.'
-      - kind: goal
-        text: '(א) $\int_0^1g_n\to f(0)$; (ב) אם $f(1)\ne f(0)$, ההתכנסות אינה במידה שווה.'
-      - kind: idea
-        text: >-
-          ב-$[0,1-\delta]$ הערכים $x^n$ קטנים במידה שווה, ולכן $f\left(x^n\right)$ קרובה ל-$f(0)$ בכל הקטע; ליד $1$ מפרידים קטע
-          קצר שתורם מעט בזכות האורך, כי $f$ חסומה. בוחרים קודם $\delta$, אחר כך $n$.
-      - kind: step
-        text: >-
-          לפי משפט 5.4.1 באינפי 1 (משפט ויירשטראס הראשון) יש $M>0$ עם $|f|\le M$ ב-$[0,1]$. כל $g_n$ רציפה (הרכבה), ולכן אינטגרבילית. נכתוב
-          $\int_0^1g_n-f(0)=\int_0^1\left(g_n-f(0)\right)$ (משפט 1.4.1, לינאריות, וטענה 1.1.9, פונקציה קבועה).
-      - kind: step
-        text: >-
-          יהי $\varepsilon>0$. $f$ רציפה ב-$0$: יש $\eta>0$ עם $|f(t)-f(0)|<\frac\varepsilon2$ לכל $t\in[0,\eta)$. נבחר
-          $\delta=\min\left(\frac12,\frac{\varepsilon}{8M}\right)$, כך ש-$2M\delta<\frac\varepsilon2$.
-      - kind: step
-        text: >-
-          ב-$[0,1-\delta]$: $0\le x^n\le(1-\delta)^n$. $(1-\delta)^n\to0$ (טענה 2.8.1 באינפי 1, הסדרה $q^n$), ולכן יש $N$ עם $(1-\delta)^n<\eta$
-          לכל $n>N$. אז לכל $n>N$ ולכל $x\in[0,1-\delta]$: $\left|g_n(x)-f(0)\right|<\frac\varepsilon2$, ולפי מסקנה 1.4.6 (ד) ($\left|\int f\right|\le\int|f|$)
-          ומשפט 1.4.2 (מונוטוניות) האינטגרל של $|g_n-f(0)|$ שם קטן מ-$(1-\delta)\frac\varepsilon2\le\frac\varepsilon2$.
-      - kind: step
-        text: >-
-          ב-$[1-\delta,1]$: $|g_n(x)-f(0)|\le|f(x^n)|+|f(0)|\le2M$, והאינטגרל שם לכל היותר $2M\delta<\frac\varepsilon2$.
-      - kind: step
-        text: >-
-          (א) לפי משפט 1.4.3 (אדיטיביות) ושני השלבים, לכל $n>N$: $\left|\int_0^1g_n-f(0)\right|<\varepsilon$.
-      - kind: step
-        text: >-
-          (ב) הגבול הנקודתי: ל-$x\in[0,1)$, $x^n\to0$ ולכן $g_n(x)\to f(0)$ (מסקנה 5.1.8 באינפי 1, גבול נכנס לפונקציה רציפה); ב-$x=1$, $g_n(1)=f(1)$. אם
-          $f(1)\ne f(0)$, הגבול אינו רציף ב-$1$, וכל $g_n$ רציפה; לפי מסקנה 4.3.2 (גבול לא רציף של פונקציות רציפות) ההתכנסות אינה במידה שווה.
-      - kind: check
-        text: >-
-          עם $f=\cos$: חישוב מספרי נותן $\int_0^1\cos\left(x^n\right)dx\approx0.97718$ ב-$n=10$ ו-$0.99761$ ב-$n=100$, מתקרב
-          ל-$\cos0=1$. ובשלב 3 השתמשנו ברציפות של $f$ רק בנקודה $0$, ובשלב 4 רק בחסימות שלה.
-      - kind: result
-        text: '(א) $\lim_{n\to\infty}\int_0^1f\left(x^n\right)dx=f(0)$; (ב) כש-$f(1)\ne f(0)$ ההתכנסות אינה במידה שווה.'
+        text: '(א) $f_n-f=\frac1n\ln\left(1+e^{-n|x|}\right)$; (ב) במידה שווה בכל $[-L,L]$ (דיני); (ג) במידה שווה בכל הישר, $d_n=\frac{\ln2}n$, בלי סתירה.'
 
   - id: W-4.4-09
-    level: exam
-    objectives: [OBJ-4.4-1, OBJ-4.4-3]
+    level: mid
+    objectives: [OBJ-4.4-2, OBJ-4.4-3]
     prompt: >-
-      יהי $a\ge0$, ולכל $n$ נגדיר $f_n(x)=n^ax\,e^{-n^2x^2}$ בקטע $[0,1]$.
+      תהי $h$ רציפה בקטע $[0,1]$, ונגדיר $f_n=h^n$.
 
-      (א) הוכיחו ש-$f_n\to0$ נקודתית ב-$[0,1]$ לכל $a\ge0$.
+      (א) נניח ש-$0\le h(x)<1$ לכל $x\in[0,1]$. הוכיחו ש-$f_n\to0$ במידה שווה ב-$[0,1]$ בשתי דרכים: בעזרת משפט דיני,
+      וישירות.
 
-      (ב) לאילו $a$ ההתכנסות במידה שווה?
-
-      (ג) לאילו $a$ מתקיים $\int_0^1f_n\to0$?
-
-      (ד) לאילו $a$ ההחלפה $\lim\int_0^1f_n=\int_0^1\lim f_n$ נכונה אף שההתכנסות אינה במידה שווה?
-    answer: '(ב) $a<1$; (ג) $a<2$ (ב-$a=2$ הגבול $\frac12$, וב-$a>2$ האינטגרלים שואפים לאינסוף); (ד) $1\le a<2$.'
+      (ב) נניח ש-$0\le h(x)<1$ ל-$0\le x<1$ ו-$h(1)=1$. הוכיחו שההתכנסות אינה במידה שווה, לא ב-$[0,1]$ ולא ב-$[0,1)$,
+      וקבעו בכל אחד מהמקרים איזו הנחה של משפט דיני נכשלת.
+    answer: '(א) דיני, או $d_n=M^n$ עם $M=\max h<1$; (ב) ב-$[0,1]$ הגבול אינו רציף; ב-$[0,1)$ הקטע אינו סגור, ו-$d_n=1$.'
     solution:
       - kind: idea
         text: >-
-          לכל $a$ הגבעה נמצאת ב-$x=\frac{1}{n\sqrt2}$, ברוחב בסדר גודל $\frac1n$ ובגובה בסדר גודל $n^{a-1}$; השטח שלה בסדר גודל
-          $n^{a-2}$. מידה שווה דורשת שהגובה ישאף לאפס, וההחלפה רק שהשטח ישאף לאפס.
+          בכל נקודה $h(x)^n$ היא סדרה הנדסית עם מנה ב-$[0,1]$: יורדת. בדרך הישירה, ויירשטראס נותן ל-$h$ מקסימום $M$,
+          והוא קטן מ-$1$ כי הוא **ערך** של $h$. ב-(ב) הערך $1$ מתקבל בקצה, והגבול קופץ שם; אם מוציאים את הקצה, ערכים
+          קרובים ל-$1$ עדיין נמצאים בתחום.
+      - kind: theorem
+        text: >-
+          (א, דיני) $h^{n+1}=h\cdot h^n\le h^n$ כי $0\le h<1$: יורדת בכל נקודה. לפי טענה 2.8.1 באינפי 1 $h(x)^n\to0$. כל $h^n$
+          רציפה (מכפלה), הגבול $0$ רציף, הקטע סגור וחסום. לפי משפט 4.4.1, $h^n\rightrightarrows0$.
       - kind: step
         text: >-
-          (א) ב-$x=0$: $f_n(0)=0$. ל-$x>0$: יהי $m$ שלם עם $2m>a$. לפי למה 6.10.2א (א) באינפי 1 (מעריכית מול חזקה), $e^{s}\ge\frac{s^m}{m!}$ ל-$s\ge0$,
-          ועם $s=n^2x^2$: $0<f_n(x)\le n^ax\cdot\frac{m!}{n^{2m}x^{2m}}=\frac{m!}{x^{2m-1}}\,n^{a-2m}\to0$, כי $a-2m<0$.
-      - kind: computation
-        text: >-
-          $f_n'(x)=n^a\left(1-2n^2x^2\right)e^{-n^2x^2}$: חיובית ב-$\left[0,\frac1{n\sqrt2}\right)$ ושלילית ב-$\left(\frac1{n\sqrt2},1\right]$
-          (והנקודה בקטע, כי $\frac1{n\sqrt2}<1$). לפי משפט 6.7.1 באינפי 1 (סימן הנגזרת ומונוטוניות) המקסימום
-          $f_n\left(\frac1{n\sqrt2}\right)=n^{a-1}\frac{e^{-1/2}}{\sqrt2}$.
+          (א, ישירות) לפי משפט 5.4.2 באינפי 1 (ויירשטראס) יש $x^*$ עם $h(x^*)=M=\max_{[0,1]}h$, ו-$M<1$ לפי ההנחה. לכל $x$:
+          $0\le h(x)^n\le M^n$, עם שוויון ב-$x^*$. לכן $d_n=M^n\to0$ (טענה 2.8.1), ולפי משפט 4.2.2 $h^n\rightrightarrows0$.
       - kind: step
         text: >-
-          (ב) לפי משפט 4.2.2 (מבחן הסופרמום), $d_n=n^{a-1}\frac{e^{-1/2}}{\sqrt2}$: שואף ל-$0$ כש-$a<1$; קבוע $\frac{e^{-1/2}}{\sqrt2}\approx0.42888$ כש-$a=1$;
-          שואף לאינסוף כש-$a>1$. ההתכנסות במידה שווה בדיוק כש-$a<1$.
-      - kind: computation
-        text: >-
-          (ג) $G(x)=-\frac{n^a}{2n^2}e^{-n^2x^2}$ מקיימת $G'=f_n$, ולפי משפט 1.5.5 (נוסחת ניוטון-לייבניץ)
-          $\int_0^1f_n=\frac{n^{a-2}}{2}\left(1-e^{-n^2}\right)$. $1-e^{-n^2}\to1$, ולכן הגבול $0$ כש-$a<2$, $\frac12$ כש-$a=2$,
-          ואינסוף כש-$a>2$.
+          (ב) ב-$[0,1]$: הגבול הוא $0$ ב-$[0,1)$ ו-$1$ ב-$1$. הנקודות $1-\frac1k\to1$ נותנות ערכי גבול $0\not\to1$, ולפי צורת
+          היינה (טענה 5.1.2 באינפי 1) הגבול אינו רציף ב-$1$. נכשלת ההנחה "$f$ רציפה", ולפי מסקנה 4.3.2 (א) ההתכנסות אינה
+          במידה שווה.
       - kind: step
         text: >-
-          (ד) הגבול הנקודתי $0$, והאינטגרל שלו $0$. ההחלפה נכונה בדיוק כש-$a<2$; כש-$a<1$ היא נובעת ממשפט 4.4.1, וכש-$1\le a<2$
-          היא נכונה בלי התכנסות במידה שווה.
+          (ב) ב-$[0,1)$: הגבול $0$ רציף, הסדרה יורדת, $h^n$ רציפות; נכשל רק "הקטע סגור". נקבע $n$. $h^n$ רציפה ב-$1$ ו-$h(1)^n=1$,
+          ולכן לפי צורת היינה $h\left(1-\frac1k\right)^n\to1$; יש $k$ עם $h\left(1-\frac1k\right)^n>\frac12$, ונקודה זו ב-$[0,1)$.
+          לכן $d_n=\sup_{[0,1)}h^n\ge\frac12$ לכל $n$, ולפי משפט 4.2.2 ההתכנסות אינה במידה שווה. (למעשה $d_n=1$: $h^n<1$
+          ב-$[0,1)$ וערכיה מתקרבים ל-$1$.)
       - kind: check
         text: >-
-          חישוב מספרי של $\int_0^1f_n$: ב-$a=1$, $0.05$ ב-$n=10$ ו-$0.005$ ב-$n=100$; ב-$a=2$, $0.5$ בשניהם. ושימו לב שב-$a=1$
-          הגובה קבוע והשטח שואף לאפס: הגבעה נעשית צרה.
+          עם $h(x)=x$, (ב) הוא $x^n$: ב-$[0,1]$ טענה 4.4.2 (ד), וב-$[0,1)$ הסופרמום $1$ שאינו מתקבל. עם $h(x)=\frac x2$, (א)
+          נותן $d_n=2^{-n}$, בקצה $x=1$.
       - kind: result
-        text: '(ב) $a<1$; (ג) $a<2$; (ד) $1\le a<2$.'
+        text: '(א) $h^n\rightrightarrows0$, $d_n=M^n$; (ב) לא במידה שווה: ב-$[0,1]$ הגבול אינו רציף, וב-$[0,1)$ הקטע אינו סגור.'
 
   - id: W-4.4-10
     level: exam
     qualitative: true
-    objectives: [OBJ-4.4-2, OBJ-4.4-3]
+    objectives: [OBJ-4.4-1, OBJ-4.4-3]
     prompt: >-
-      $g_n(x)=n\left(e^{x/n}-1\right)$, $x\in\mathbb{R}$.
+      תהיינה $f_n$ רציפות בקרן $[0,\infty)$, ונניח שלכל $x\ge0$: $f_n(x)\ge f_{n+1}(x)\ge0$ ו-$f_n(x)\to0$.
 
-      (א) הוכיחו בעזרת משפט 4.4.3, בלי לחשב גבול של $g_n(x)$ ישירות, שלכל $L>0$, $g_n(x)\to x$ במידה שווה בקטע $[-L,L]$.
+      (א) הוכיחו: אם בנוסף $\lim_{x\to\infty}f_1(x)=0$, אז $f_n\to0$ במידה שווה בקרן.
 
-      (ב) הוכיחו שההתכנסות אינה במידה שווה בישר.
-    answer: '(א) $g_n''=e^{x/n}\rightrightarrows1$ ב-$[-L,L]$ ו-$g_n(0)=0$; (ב) $g_n(n)-n=n(e-2)\to\infty$.'
+      (ב) הראו בעזרת $f_n(x)=\frac1{1+e^{n-x}}$ שבלי התוספת של (א) המסקנה אינה נכונה.
+
+      (ג) הראו בעזרת $f_n(x)=\max\big(0,1-|x-n|\big)$ שהתוספת "לכל $n$, $\lim_{x\to\infty}f_n(x)=0$" אינה מחליפה את
+      המונוטוניות ב-$n$.
+    answer: '(א) זנב הקרן נשלט על ידי $f_1$, ובקטע $[0,R]$ חל דיני; (ב) $f_n(n)=\frac12$; (ג) $f_n(n)=1$, והסדרה אינה מונוטונית ב-$x=2$.'
     solution:
       - kind: idea
         text: >-
-          את הנגזרות קל לשלוט: $g_n'(x)=e^{x/n}$, קרובה ל-$1$ בכל קטע חסום. יחד עם $g_n(0)=0$, משפט 4.4.3 נותן גם את הגבול
-          וגם את המידה השווה בבת אחת. בישר כולו הנקודה $x=n$ בורחת.
+          משפט דיני צריך קטע חסום כדי שהנקודות הרעות לא יברחו לאינסוף. ההנחה על $f_1$ סוגרת את הבריחה: רחוק מספיק, כל
+          ה-$f_n$ קטנות מ-$f_1$, שכבר קטנה. על החלק החסום שנשאר מפעילים את דיני.
       - kind: step
         text: >-
-          (א) כל $g_n$ גזירה ברציפות, $g_n'(x)=e^{x/n}$ (כלל השרשרת), ו-$g_n(0)=0\to0$.
-      - kind: step
-        text: >-
-          (א) ל-$|x|\le L$: אם $x\ge0$, $0\le e^{x/n}-1\le e^{L/n}-1$ (המעריכית עולה); אם $x<0$,
-          $0<1-e^{x/n}\le1-e^{-L/n}\le e^{L/n}-1$, כי $e^{L/n}+e^{-L/n}\ge2$ (אי-שוויון הממוצעים, או $\left(e^{L/(2n)}-e^{-L/(2n)}\right)^2\ge0$).
-          לכן $\sup_{[-L,L]}|g_n'-1|\le e^{L/n}-1$.
-      - kind: step
-        text: >-
-          (א) $\frac Ln\to0$ והמעריכית רציפה ב-$0$, ולכן $e^{L/n}\to1$ (מסקנה 5.1.8 באינפי 1, גבול נכנס לפונקציה רציפה): $g_n'\rightrightarrows1$ ב-$[-L,L]$.
+          (א) יהי $\varepsilon>0$. לפי הגדרת הגבול באינסוף (הגדרה 4.6.4 באינפי 1) יש $R>0$ עם $f_1(x)<\varepsilon$ לכל $x>R$.
+          לכל $n$ ולכל $x$: $0\le f_n(x)\le f_{n-1}(x)\le\cdots\le f_1(x)$, ולכן $0\le f_n(x)<\varepsilon$ לכל $x>R$ ולכל $n$.
       - kind: theorem
         text: >-
-          (א) לפי משפט 4.4.3 עם $x_0=0$, $c=0$: $g_n\rightrightarrows f$ ב-$[-L,L]$, עם $f(x)=0+\int_0^x1\,dt=x$.
+          (א) ב-$[0,R]$ מתקיימות כל ההנחות של משפט 4.4.1 (קטע סגור וחסום, $f_n$ רציפות, הגבול $0$ רציף, הסדרה יורדת בכל
+          נקודה). לכן יש $N$ עם $0\le f_n(x)<\varepsilon$ לכל $n>N$ ולכל $x\in[0,R]$.
       - kind: step
         text: >-
-          (ב) לפי (א) הגבול הנקודתי בישר הוא $x$ (כל $x$ נמצא בקטע $[-L,L]$ עם $L=|x|$). בנקודות $x_n=n$:
-          $g_n(n)-n=n(e-1)-n=n(e-2)\to\infty$, ולפי טענה 4.2.3 (נקודות זזות) ההתכנסות בישר אינה במידה שווה.
+          (א) יחד: לכל $n>N$ ולכל $x\ge0$, $|f_n(x)-0|<\varepsilon$, ו-$N$ אינו תלוי ב-$x$. לכן $f_n\rightrightarrows0$ בקרן.
+      - kind: step
+        text: >-
+          (ב) $f_n$ רציפות וחיוביות. $e^{n+1-x}>e^{n-x}$ (כי $\exp$ עולה), ולכן $f_{n+1}(x)<f_n(x)$. לכל $x$ קבוע,
+          $e^{n-x}=e^{-x}e^n\ge e^{-x}(1+n)\to\infty$ (משפט 5.6.8 (ב) באינפי 1), ולכן $0<f_n(x)<\frac1{e^{n-x}}\to0$. כל ההנחות
+          מתקיימות פרט לתוספת: $f_1(x)=\frac1{1+e^{1-x}}\to1$ כש-$x\to\infty$. ו-$f_n(n)=\frac1{1+e^0}=\frac12$ לכל $n$, ולפי
+          טענה 4.2.3 ההתכנסות אינה במידה שווה.
+      - kind: step
+        text: >-
+          (ג) $f_n$ רציפות (מסקנה 5.1.6א באינפי 1), אי-שליליות, ו-$f_n(x)=0$ לכל $x\ge n+1$, כך ש-$\lim_{x\to\infty}f_n(x)=0$
+          לכל $n$. לכל $x$ קבוע, $f_n(x)=0$ כש-$n\ge x+1$, ולכן $f_n\to0$ נקודתית. אבל $f_n(n)=1$ לכל $n$: ההתכנסות אינה במידה
+          שווה (טענה 4.2.3). ההנחה שנכשלה היא המונוטוניות: ב-$x=2$ הערכים $f_1(2)=0$, $f_2(2)=1$, $f_3(2)=0$.
       - kind: check
         text: >-
-          ב-$L=1$, $n=10$: $\sup_{[-1,1]}|g_{10}'-1|=e^{0.1}-1\approx0.10517$, ולפי שלב 4 בהוכחת משפט 4.4.3 $|g_{10}(x)-x|\le2\cdot0.10517$.
-          בפועל $g_{10}(1)-1\approx0.0517$. ובישר מה שנכשל הוא אורך הקטע: $\sup_{\mathbb{R}}|g_n'-1|=\infty$.
+          (ב) ו-(ג) הן שתי דרכים שבהן גבעה בורחת לאינסוף: ב-(ב) "מדרגה" שבורחת ימינה, והסדרה עדיין יורדת בכל נקודה; ב-(ג)
+          אוהל שנודד, ומשאיר מאחוריו נקודות שבהן הערך עלה וירד. בחלק (א) שתי הבריחות חסומות: המונוטוניות מונעת את הנדידה,
+          והתוספת על $f_1$ מונעת את המדרגה.
       - kind: result
-        text: '(א) $g_n\rightrightarrows x$ בכל $[-L,L]$; (ב) בישר ההתכנסות אינה במידה שווה.'
+        text: '(א) $f_n\rightrightarrows0$ בקרן; (ב) בלי התוספת זה לא נכון; (ג) התוספת אינה מחליפה את המונוטוניות.'
 
 challenge:
 
@@ -439,118 +469,122 @@ challenge:
     stars: 1
     objectives: [OBJ-4.4-2]
     prompt: >-
-      בבעיה הזו מוכיחים את משפט 4.4.3 בלי ההנחה שהנגזרות רציפות. תהיינה $f_n$ גזירות בקטע $[a,b]$ (חד-צדדית בקצוות), נניח
-      שיש $x_0\in[a,b]$ שבה הסדרה $f_n(x_0)$ מתכנסת, ו-$f_n'\rightrightarrows g$ ב-$[a,b]$.
+      נגדיר פולינומים: $P_0(x)=0$, ולכל $n\ge0$, $P_{n+1}(x)=P_n(x)+\frac{x^2-P_n(x)^2}{2}$.
 
-      (א) הוכיחו שלכל $n,m$ ולכל $x,t\in[a,b]$:
-      $\left|\big(f_n-f_m\big)(x)-\big(f_n-f_m\big)(t)\right|\le|x-t|\sup_{[a,b]}|f_n'-f_m'|$, והסיקו ש-$f_n$ מתכנסות במידה
-      שווה ב-$[a,b]$ לפונקציה $f$.
+      (א) הוכיחו את הזהות $|x|-P_{n+1}(x)=\big(|x|-P_n(x)\big)\left(1-\frac{|x|+P_n(x)}{2}\right)$, והסיקו ש-$0\le
+      P_n(x)\le P_{n+1}(x)\le|x|$ לכל $x\in[-1,1]$.
 
-      (ב) (החלפת גבולות.) תהי $E=[a,b]\setminus\{t_0\}$ עם $t_0\in[a,b]$, תהיינה $h_n\rightrightarrows h$ ב-$E$, ונניח שלכל $n$
-      הגבול $A_n=\lim_{t\to t_0}h_n(t)$ קיים (חד-צדדי אם $t_0$ קצה). הוכיחו ש-$(A_n)$ מתכנסת ו-$\lim_{t\to t_0}h(t)=\lim_{n\to\infty}A_n$.
+      (ב) הוכיחו בעזרת משפט דיני ש-$P_n\to|x|$ במידה שווה בקטע $[-1,1]$.
 
-      (ג) הוכיחו ש-$f$ גזירה ב-$[a,b]$ ו-$f'=g$.
-    answer: >-
-      (א) לגרנז' על $f_n-f_m$, ואז קריטריון קושי במידה שווה; (ב) $|A_n-A_m|\le\sup_E|h_n-h_m|$ ואז $\frac\varepsilon3$; (ג) (ב)
-      על מנות ההפרשים $h_n(t)=\frac{f_n(t)-f_n(x)}{t-x}$.
+      (ג) הוכיחו ש-$|x|-P_n(x)\le|x|\left(1-\frac{|x|}{2}\right)^n<\frac{2}{n+1}$ לכל $x\in[-1,1]$ ו-$n\ge1$, וקבלו את
+      (ב) שוב, עם קצב.
+    answer: '(א) אינדוקציה על הזהות; (ב) הגבול $L$ מקיים $L^2=x^2$ ו-$L\ge0$, ודיני; (ג) $\sup_{[-1,1]}\big||x|-P_n(x)\big|<\frac2{n+1}$.'
     solution:
       - kind: idea
         text: >-
-          בלי רציפות של $f_n'$ אין נוסחת ניוטון-לייבניץ, ולכן לא עוברים דרך האינטגרל. במקומו משפט לגרנז' חוסם את השינוי של
-          $f_n-f_m$ בעזרת הנגזרת שלה. הנגזרת עצמה היא גבול של מנות הפרשים, ולכן $f'=g$ היא החלפה של שני גבולות: $t\to x$
-          ו-$n\to\infty$. (ב) מראה שמותר להחליף שני גבולות כשאחד מהם במידה שווה.
+          הזהות אומרת שבכל צעד הפער $|x|-P_n$ מוכפל בגורם בין $0$ ל-$1$. מכאן שהפער נשאר אי-שלילי ורק קטן: סדרה עולה של
+          פולינומים, חסומה ב-$|x|$. הגבול נקבע מהנוסחה, ודיני הופך את ההתכנסות הנקודתית לאחידה. ל-(ג) מחליפים את הגורם
+          בחסם שאינו תלוי ב-$n$, ומוצאים את המקסימום בנגזרת.
+      - kind: computation
+        text: >-
+          (א) כיוון ש-$x^2=|x|^2$: $|x|-P_{n+1}=\big(|x|-P_n\big)-\frac{\big(|x|-P_n\big)\big(|x|+P_n\big)}{2}=\big(|x|-P_n\big)\left(1-\frac{|x|+P_n}{2}\right)$.
       - kind: step
         text: >-
-          (א) $u=f_n-f_m$ גזירה ב-$[a,b]$, ולכן רציפה בקטע שבין $t$ ל-$x$ וגזירה בפנים שלו. לפי משפט לגרנז' (משפט 6.6.1 באינפי 1)
-          יש $c$ ביניהם עם $u(x)-u(t)=u'(c)(x-t)$, ו-$|u'(c)|\le\sup_{[a,b]}|f_n'-f_m'|$. (כש-$x=t$ שני האגפים $0$.)
+          (א) אינדוקציה על $0\le P_n(x)\le|x|$, ל-$|x|\le1$. $P_0=0$. אם $0\le P_n\le|x|\le1$, אז $0\le\frac{|x|+P_n}{2}\le|x|\le1$,
+          ולכן הגורם השני בזהות בין $0$ ל-$1$, ו-$|x|-P_{n+1}\ge0$. בנוסף
+          $P_{n+1}-P_n=\frac{(|x|-P_n)(|x|+P_n)}{2}\ge0$, ולכן $P_{n+1}\ge P_n\ge0$.
       - kind: step
         text: >-
-          (א) עם $t=x_0$: $|f_n(x)-f_m(x)|\le|f_n(x_0)-f_m(x_0)|+(b-a)\sup|f_n'-f_m'|$. יהי $\varepsilon>0$. $f_n(x_0)$ מתכנסת, ולכן
-          סדרת קושי (טענה 2.10.2 באינפי 1, מתכנסת גוררת קושי); ו-$f_n'$ מקיימות את תנאי קושי במידה שווה (משפט 4.2.5, קריטריון קושי להתכנסות במידה שווה). לכן יש $N$ שמעבר לו שני
-          המחוברים קטנים מ-$\frac\varepsilon2$ לכל $x$. לפי משפט 4.2.5, $f_n\rightrightarrows f$ ב-$[a,b]$.
+          (ב) לכל $x\in[-1,1]$ הסדרה $P_n(x)$ עולה וחסומה ב-$|x|$, ולפי משפט 2.7.1 באינפי 1 מתכנסת ל-$L\ge0$. בנוסחת הנסיגה,
+          כש-$n\to\infty$ (חשבון גבולות, משפטים 2.4.1–2.4.2 שם): $L=L+\frac{x^2-L^2}{2}$, כלומר $L^2=x^2$, ועם $L\ge0$:
+          $L=|x|$.
+      - kind: theorem
+        text: >-
+          (ב) $P_n$ פולינומים ולכן רציפים, הגבול $|x|$ רציף, $[-1,1]$ סגור וחסום, והסדרה עולה בכל נקודה. לפי משפט 4.4.1,
+          $P_n\rightrightarrows|x|$ ב-$[-1,1]$.
       - kind: step
         text: >-
-          (ב) לכל $n,m$ ולכל $t\in E$: $|h_n(t)-h_m(t)|\le s_{n,m}$, כאשר $s_{n,m}=\sup_E|h_n-h_m|$. כש-$t\to t_0$,
-          $|h_n(t)-h_m(t)|\to|A_n-A_m|$, ולפי שימור אי-שוויון חלש בגבול (משפט 4.5.4 באינפי 1, ובקצה, לגבול חד-צדדי, טענה 4.6.2 (ג) שם)
-          $|A_n-A_m|\le s_{n,m}$. $h_n$ מתכנסות במידה שווה ב-$E$, ולפי משפט 4.2.5 עם $\frac\varepsilon2$,
-          $s_{n,m}\le\frac\varepsilon2<\varepsilon$ לכל $n,m$ גדולים מספיק: $(A_n)$ סדרת קושי, ולפי משפט
-          2.10.5 באינפי 1 (קריטריון קושי) היא מתכנסת לגבול $A$.
-      - kind: step
+          (ג) $P_n\ge0$, ולכן $0\le1-\frac{|x|+P_n}{2}\le1-\frac{|x|}{2}$. לפי הזהות, באינדוקציה,
+          $0\le|x|-P_n(x)\le\big(|x|-P_0(x)\big)\left(1-\frac{|x|}2\right)^n=|x|\left(1-\frac{|x|}2\right)^n$.
+      - kind: computation
         text: >-
-          (ב) יהי $\varepsilon>0$. נבחר $N$ עם $|h_N(t)-h(t)|<\frac\varepsilon3$ לכל $t\in E$ (הגדרה 4.2.1, התכנסות במידה שווה) ו-$|A_N-A|<\frac\varepsilon3$
-          (שניהם נכונים לכל $n$ גדול מספיק). יש $\delta>0$ כך ש-$|h_N(t)-A_N|<\frac\varepsilon3$ לכל $t\in E$ עם $|t-t_0|<\delta$. לכל $t$ כזה:
-          $|h(t)-A|\le|h(t)-h_N(t)|+|h_N(t)-A_N|+|A_N-A|<\varepsilon$. לכן $\lim_{t\to t_0}h(t)=A$.
-      - kind: step
-        text: >-
-          (ג) נקבע $x\in[a,b]$, ונגדיר על $E=[a,b]\setminus\{x\}$: $h_n(t)=\frac{f_n(t)-f_n(x)}{t-x}$ ו-$h(t)=\frac{f(t)-f(x)}{t-x}$.
-          לפי (א), $|h_n(t)-h_m(t)|=\frac{\left|(f_n-f_m)(t)-(f_n-f_m)(x)\right|}{|t-x|}\le\sup_{[a,b]}|f_n'-f_m'|$, ולכן $(h_n)$
-          מקיימת את תנאי קושי במידה שווה ב-$E$, ולפי משפט 4.2.5 מתכנסת במידה שווה. הגבול הנקודתי הוא $h$, כי $f_n\to f$.
-      - kind: step
-        text: >-
-          (ג) $A_n=\lim_{t\to x}h_n(t)=f_n'(x)$ (חד-צדדי בקצה), ו-$A_n\to g(x)$. לפי (ב), $\lim_{t\to x}h(t)=g(x)$, כלומר $f$ גזירה
-          ב-$x$ ו-$f'(x)=g(x)$.
+          (ג) $h(t)=t\left(1-\frac t2\right)^n$ ב-$[0,1]$: $h'(t)=\left(1-\frac t2\right)^{n-1}\left(1-\frac{(n+1)t}{2}\right)$, חיובית
+          משמאל ל-$t=\frac2{n+1}$ ושלילית מימין לו (ו-$\frac2{n+1}\le1$). לפי משפט 6.7.1 באינפי 1 המקסימום ב-$\frac2{n+1}$:
+          $h\left(\frac2{n+1}\right)=\frac2{n+1}\left(\frac n{n+1}\right)^n<\frac2{n+1}$. לכן $\sup_{[-1,1]}\big||x|-P_n(x)\big|<\frac2{n+1}\to0$,
+          ולפי משפט 4.2.2 שוב $P_n\rightrightarrows|x|$.
       - kind: check
         text: >-
-          כשה-$f_n'$ רציפות, מקבלים את משפט 4.4.3; ההבדל הוא שכאן אין אינטגרל, ולכן גם אין צורך ש-$g$ תהיה אינטגרבילית. שימו
-          לב היכן נכנסה המידה השווה של $f_n'$: פעמיים, ב-(א) לקבלת $f$, וב-(ג) כדי שמנות ההפרשים יתכנסו במידה שווה, בלי תלות
-          ב-$t$.
+          $P_1=\frac{x^2}2$, $P_2=x^2-\frac{x^4}8$. בדיקה מספרית על רשת: $\sup\big||x|-P_n\big|$ הוא $0.5$, $0.259$, $0.176$
+          ב-$n=1,2,3$, ובערך $0.0547$ ב-$n=10$, מתחת ל-$\frac2{11}\approx0.18$. כך הערך המוחלט, שאינו גזיר ב-$0$, הוא גבול
+          במידה שווה של פולינומים.
       - kind: result
-        text: '$f_n\rightrightarrows f$ ב-$[a,b]$, $f$ גזירה, ו-$f''=g=\lim f_n''$.'
+        text: '(א) $0\le P_n\le P_{n+1}\le|x|$; (ב) $P_n\rightrightarrows|x|$ ב-$[-1,1]$; (ג) $\sup\big||x|-P_n\big|<\frac2{n+1}$.'
     source:
-      name: 'W. Rudin, Principles of Mathematical Analysis, 3rd ed. (statement quoted with its number in a Physics Forums thread, 2024)'
+      name: "Walter Rudin, Principles of Mathematical Analysis, 3rd ed. (the exercise quoted with its number in W. Wu, Selected Solutions to Rudin's Principles of Mathematical Analysis)"
       year: 1976
-      problem: Theorem 7.17
-      url: https://www.physicsforums.com/threads/uniform-convergence-and-derivatives-difference-between-two-theorems.1064972
-      verified: 2026-12-05
+      problem: 'Chapter 7, Exercise 23'
+      url: 'https://pages.cs.wisc.edu/~wentaowu/other-docs/POMA_Solution_Sheet.pdf'
+      verified: '2026-12-05'
       adapted: true
 
   - id: W-4.4-c2
     stars: 1
-    objectives: [OBJ-4.4-3, OBJ-4.4-1]
+    objectives: [OBJ-4.4-1, OBJ-4.4-3]
     prompt: >-
-      תהי $f$ רציפה בקטע $[0,1]$.
+      לכל $n\in\mathbb{N}$ תהי $f_n:[0,1]\to[0,1]$, ונניח שיש קבוע $M\ge0$ אחד, משותף לכל $n$, כך ש-$|f_n(x)-f_n(y)|\le
+      M|x-y|$ לכל $x,y\in[0,1]$ ולכל $n$. נניח גם שלכל $x\in[0,1]$ הגבול $f(x)=\lim_{n\to\infty}f_n(x)$ קיים.
 
-      (א) הוכיחו ש-$\displaystyle\lim_{k\to\infty}\int_0^1kx^{k-1}f(x)\,dx=f(1)$.
+      (א) הוכיחו ש-$f_n\to f$ במידה שווה ב-$[0,1]$.
 
-      (ב) הוכיחו ש-$kx^{k-1}f(x)\to0$ לכל $x\in[0,1)$, והסבירו למה אין כאן סתירה ל-(א) גם כש-$f(1)\ne0$.
+      (ב) הראו שאי אפשר להחליף את $[0,1]$ בקרן $[0,\infty)$: מצאו $f_n:[0,\infty)\to[0,1]$ עם קבוע ליפשיץ משותף, שמתכנסות
+      נקודתית ולא במידה שווה.
 
-      (ג) חשבו את $\displaystyle\lim_{k\to\infty}\int_0^1\frac{kx^{k-1}}{1+x}\,dx$.
-    answer: '(א) $f(1)$; (ב) המסה של $kx^{k-1}$ מתרכזת ליד $1$, וההתכנסות אינה במידה שווה ב-$[0,1)$; (ג) $\frac12$.'
+      (ג) הראו שאי אפשר לוותר על כך שהקבוע משותף, גם כשכל $f_n$ מקיימת תנאי ליפשיץ (עם קבוע משלה) והגבול רציף.
+    answer: '(א) רשת סופית עם $\frac Mk<\frac\varepsilon3$ ו-$N$ אחד לנקודות הרשת; (ב) $\min\left(1,\frac xn\right)$ בקרן; (ג) האוהל $T_n$, עם קבוע $n$.'
     solution:
       - kind: idea
         text: >-
-          $kx^{k-1}\ge0$ והאינטגרל שלו $1$: זו "התפלגות מסה" שמתרכזת ליד $x=1$. האינטגרל של $kx^{k-1}f$ הוא ממוצע משוקלל של
-          $f$, ולכן הוא מתקרב ל-$f(1)$. בהוכחה מפרידים קטע קצר $[1-\delta,1]$, שבו $f$ קרובה ל-$f(1)$, ומשאירים ל-$[0,1-\delta]$
-          רק מעט מסה.
+          כמו בדוגמה 3 של השיעור (מונוטוניות ב-$x$): במספר סופי של נקודות יש $N$ אחד לכולן, ובין נקודות הרשת משהו
+          צריך לשלוט בפונקציות, באותו אופן לכל $n$. שם שלטה המונוטוניות ב-$x$; כאן שולט הקבוע המשותף $M$. הקטע הסגור
+          והחסום מבטיח שרשת סופית מכסה את כל התחום, כמו בהוכחה של משפט 4.4.1, שבה הוא נתן נקודת הצטברות בתחום.
       - kind: step
         text: >-
-          (א) לפי משפט 1.5.5 (נוסחת ניוטון-לייבניץ), $\int_0^1kx^{k-1}dx=1$ ו-$\int_0^{1-\delta}kx^{k-1}dx=(1-\delta)^k$. לכן
-          $\int_0^1kx^{k-1}f(x)\,dx-f(1)=\int_0^1kx^{k-1}\big(f(x)-f(1)\big)dx$. לפי משפט 5.4.1 באינפי 1 (משפט ויירשטראס הראשון) יש $M$ עם $|f|\le M$.
+          (א) הגבול מקיים את אותו תנאי: לכל $x,y$, $|f_n(x)-f_n(y)|\le M|x-y|$, ו-$|f_n(x)-f_n(y)|\to|f(x)-f(y)|$ (חשבון
+          גבולות ורציפות הערך המוחלט); לפי משפט 2.5.1 (א) באינפי 1, $|f(x)-f(y)|\le M|x-y|$.
       - kind: step
         text: >-
-          (א) יהי $\varepsilon>0$. $f$ רציפה ב-$1$: יש $\delta\in(0,1)$ עם $|f(x)-f(1)|<\frac\varepsilon2$ ל-$x\in[1-\delta,1]$. שם, לפי
-          מסקנה 1.4.6 (ד) ($\left|\int f\right|\le\int|f|$) ומשפט 1.4.2 (מונוטוניות), האינטגרל בערך מוחלט לכל היותר $\frac\varepsilon2\int_{1-\delta}^1kx^{k-1}dx\le\frac\varepsilon2$.
+          (א) יהי $\varepsilon>0$. לפי תכונת ארכימדס (מסקנה 1.6.2 באינפי 1) יש $k\in\mathbb{N}$ עם $k>\frac{3M}{\varepsilon}$,
+          כלומר $\frac Mk<\frac\varepsilon3$. נסמן $t_i=\frac ik$, $i=0,\dots,k$. לכל $i$ יש $N_i$ עם
+          $|f_n(t_i)-f(t_i)|<\frac\varepsilon3$ לכל $n>N_i$; נסמן $N=\max(N_0,\dots,N_k)$.
       - kind: step
         text: >-
-          (א) ב-$[0,1-\delta]$: $|f(x)-f(1)|\le2M$, והאינטגרל בערך מוחלט לכל היותר $2M(1-\delta)^k$, ששואף ל-$0$ (טענה 2.8.1
-          באינפי 1, הסדרה $q^n$). יש $K$ שמעבר לו $2M(1-\delta)^k<\frac\varepsilon2$, ולכל $k>K$ ההפרש הכולל קטן מ-$\varepsilon$ (משפט 1.4.3, אדיטיביות).
+          (א) יהיו $n>N$ ו-$x\in[0,1]$, ויהי $i$ עם $x\in[t_{i-1},t_i]$, כך ש-$|x-t_i|\le\frac1k$. לפי אי-שוויון המשולש:
+          $|f_n(x)-f(x)|\le|f_n(x)-f_n(t_i)|+|f_n(t_i)-f(t_i)|+|f(t_i)-f(x)|<\frac Mk+\frac\varepsilon3+\frac Mk<\varepsilon$.
+          $N$ אינו תלוי ב-$x$, ולכן $f_n\rightrightarrows f$.
       - kind: step
         text: >-
-          (ב) ב-$x=0$, $kx^{k-1}=0$ ל-$k\ge2$. ל-$0<x<1$: לפי מסקנה 2.8.7 (ג) באינפי 1 (סולם קצבי הגדילה) עם $a=\frac1x>1$, $\frac{k}{(1/x)^k}=kx^k\to0$,
-          ולכן $kx^{k-1}=\frac{kx^k}{x}\to0$, ו-$kx^{k-1}f(x)\to0$. האינטגרל של הגבול ב-$[0,1)$ הוא $0$, ואילו לפי (א) גבול
-          האינטגרלים $f(1)$. אין סתירה: אין התכנסות במידה שווה ב-$[0,1)$ (ב-$x_k=1-\frac1k$ הערך $k\left(1-\frac1k\right)^{k-1}$
-          גדל בלי חסם), ומשפט 4.4.1 אינו חל; המסה $1$ נדחסת לנקודה $1$.
-      - kind: computation
-        text: '(ג) לפי (א) עם $f(x)=\frac1{1+x}$, רציפה ב-$[0,1]$: הגבול $f(1)=\frac12$.'
+          (ב) $f_n(x)=\min\left(1,\frac xn\right)$ בקרן $[0,\infty)$: ערכים ב-$[0,1]$. מינימום של שתי פונקציות שמקיימות
+          תנאי ליפשיץ עם קבוע $1$ (הקבועה $1$, והפונקציה $\frac xn$ עם קבוע $\frac1n\le1$) מקיים אותו תנאי עם קבוע $1$:
+          $\min(a,b)=\frac{a+b-|a-b|}{2}$, ולפי אי-שוויון המשולש ההפרש של שני מינימומים קטן או שווה למקסימום ההפרשים.
+          לכל $x$ קבוע, $\frac xn\to0$ ולכן $f_n(x)=\frac xn\to0$ מאינדקס מסוים. אבל $f_n(n)=1$ לכל $n$, ולפי טענה 4.2.3
+          ההתכנסות אינה במידה שווה. ב-(א) נכנס הקטע החסום בכך שרשת **סופית** כיסתה אותו.
+      - kind: step
+        text: >-
+          (ג) האוהל $T_n(x)=\max\big(0,1-|nx-1|\big)$ ב-$[0,1]$: ערכים ב-$[0,1]$, ו-$|T_n(x)-T_n(y)|\le n|x-y|$ (מקסימום של
+          $0$ ושל פונקציה עם שיפוע $\pm n$), כך שלכל $n$ יש קבוע, אבל הקבועים $n$ אינם חסומים. לפי טענה 4.4.2 (ה), $T_n\to0$
+          נקודתית, הגבול רציף, ו-$T_n\left(\frac1n\right)=1$: ההתכנסות אינה במידה שווה. בהוכחה של (א) אין $k$ אחד עם
+          $\frac nk<\frac\varepsilon3$ לכל $n$.
       - kind: check
         text: >-
-          (ג) חישוב מספרי: $0.52488$ ב-$k=10$ ו-$0.50250$ ב-$k=100$. ו-(א) עם $f\equiv1$ נותן $1$, בדיוק $\int_0^1kx^{k-1}dx$.
+          שלושה משפטים מאותה משפחה, שכולם הופכים התכנסות נקודתית בקטע סגור וחסום להתכנסות במידה שווה: משפט דיני
+          (מונוטוניות ב-$n$ וגבול רציף), דוגמה 3 (מונוטוניות ב-$x$ וגבול רציף), והתרגיל הזה (קבוע ליפשיץ משותף; רציפות הגבול
+          כאן נובעת מההנחה, בשלב הראשון). ההנחה $f_n(x)\in[0,1]$ לא שימשה בהוכחה של (א).
       - kind: result
-        text: '(א) $\lim_{k\to\infty}\int_0^1kx^{k-1}f(x)\,dx=f(1)$; (ב) אין התכנסות במידה שווה, והמסה מתרכזת ב-$1$; (ג) $\frac12$.'
+        text: '(א) $f_n\rightrightarrows f$ ב-$[0,1]$; (ב) בקרן זה לא נכון: $\min\left(1,\frac xn\right)$; (ג) בלי קבוע משותף זה לא נכון: $T_n$.'
     source:
-      name: University of Georgia, Real Analysis Qualifying Examination
-      year: 2020
-      problem: Spring 2020, Problem 1
-      url: https://www.math.uga.edu/sites/default/files/Quals/Real%20Analysis%20%5BSpring%202020%5D.docx
-      verified: 2026-12-05
+      name: 'Florida Atlantic University, Department of Mathematical Sciences, Analysis Qualifier (in the collection "Analysis qualifying exams through Spring 2024")'
+      year: 2023
+      problem: 'Fall 2023, Problem 7'
+      url: 'https://math.fau.edu/analysisexams-through-2024spring.pdf'
+      verified: '2026-12-06'
       adapted: true

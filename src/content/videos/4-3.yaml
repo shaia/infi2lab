@@ -1,7 +1,6 @@
-# Videos of lesson 4.3 (continuity of the limit, Dini's theorem). Both verified by YouTube oEmbed on 2026-12-05 (HTTP 200,
-# title and channel as below). Lengths (759 s and 520 s) and the descriptions were read from the watch pages in this
-# session; the chapter list of the first video comes from its description. The videos themselves were not watched.
-# No Hebrew video on Dini's theorem was found by search in this session.
+# Video of lesson 4.3 (continuity of a uniform limit). Re-verified by YouTube oEmbed on 2026-12-06 (HTTP 200, title and
+# channel as below). The length (759 s) and the chapter list of the description were read from the watch page on
+# 2026-12-05; the video itself was not watched. The Dini video of the old lesson moved to lesson 4.4.
 - id: v-4-3-sheiner-continuity
   youtubeId: IpE97-gLUuU
   title: ארז שיינר מציג - פונקציות רציפות המתכנסות במ"ש, מתכנסות לפונקציה רציפה
@@ -14,17 +13,4 @@
     לפי רשימת הפרקים בתיאור הסרטון: רציפות הגבול בהתכנסות במידה שווה, דוגמת החזקות עם גבול שאינו רציף (מ-3:37), רעיון
     ההוכחה ולמה ההתכנסות במידה שווה חיונית (מ-4:51), והוכחה בחלוקת אפסילון לשלושה (מ-6:53). זה משפט 4.3.1 ושלבי ההוכחה
     שלו. הקטע 1:31–3:37 עוסק בטורי פונקציות, החומר של פרק 5.
-  verified: 2026-12-05
-- id: v-4-3-dini-proof
-  youtubeId: a_qt9ZxdFLc
-  title: Dini's Theorem
-  channel: Mike, the Mathematician
-  lang: en
-  captions: []
-  start: 0
-  minutes: 9
-  why: >-
-    לפי התיאור של הסרטון הוא מוכיח את משפט דיני לסדרה יורדת של פונקציות רציפות שמתכנסת נקודתית לגבול רציף, ומראה
-    שההתכנסות אז במידה שווה. התיאור אינו מזכיר שהתחום סגור וחסום: כדאי לחפש בהוכחה איפה ההנחה הזו נכנסת, ולהשוות
-    לשלבים 3–5 של ההוכחה של משפט 4.3.4.
-  verified: 2026-12-05
+  verified: 2026-12-06

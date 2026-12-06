@@ -1,0 +1,549 @@
+# Workbook of lesson 4.5 — interchanging the limit and the integral (split from the old 4.4 on 2026-12-06).
+# Objectives (src/course.ts):
+#   OBJ-4.5-1  uniform convergence on a closed bounded interval lets the limit and the integral be interchanged;
+#              the accumulation functions converge uniformly
+#   OBJ-4.5-2  on a ray, or without uniform convergence, the interchange can fail; it can also succeed without it
+#   OBJ-4.5-3  decide and compute in a given problem, including splitting off a small neighbourhood of a bad point
+# W-4.5-01…06 = old W-4.4-01, 03, 04, 07, 08, 09 (pre-split commit 9588398); 07…10 new; c1 = old W-4.4-c2; c2 new.
+# Numbers recomputed 2026-12-06 with sympy/mpmath (scratchpad recompute45.py, recompute45_kept.py):
+#   ∫₀² nx/(n+x) dx = n(2 − n ln(1 + 2/n)): 1.76784 (n = 10), 1.97373 (n = 100).
+#   ∫₀¹ max(0, 1 − n(1 − x)) dx = 1/(2n) (n = 7: 1/14 = 0.0714286).
+#   ∫₀^{π/2} sinⁿx dx: 0.38656 (n = 10), 0.12502 (n = 100).
+#   ∫₀^∞ n/(n+x)² dx = 1; ∫₀¹ = 1/(n+1); ∫ₙ^∞ = 1/2.
+#   ∫₀¹ cos(xⁿ) dx: 0.97718 (n = 10), 0.99761 (n = 100).
+#   n^a x e^{−n²x²}: max √2 e^{−1/2} n^{a−1}/2 at x = 1/(n√2); e^{−1/2}/√2 = 0.428882; ∫₀¹ = n^{a−2}(1 − e^{−n²})/2
+#     (a = 1: 0.05, 0.005 at n = 10, 100; a = 2: 0.5).
+#   ∫_{−1}^{1} |x − 1/n| dx = 1 + 1/n² (W-07 check).
+#   ∫₀² n|x−1|eˣ/(1+n|x−1|) dx: 4.96506 (n = 10), 6.12425 (n = 100), 6.38391 (n = 10⁴); e² − 1 = 6.38906.
+#   x e^{−x/n}/n² at x = 10: 0.000454 (n = 1), 0.0168449 (n = 2).
+#   ∫₀¹ xⁿ(1 − xⁿ) dx = n/((n+1)(2n+1)); c_n = (n+1)(2n+1)/n gives ∫ c_n u_n = 1 (n = 1, 2, 10 checked).
+#   ∫₀¹ k x^{k−1}/(1+x) dx: 0.52488 (k = 10), 0.50250 (k = 100).
+#   ∫_{−1}^{1} n/(1+n²x²) dx = 2 arctan n (2.94226 at n = 10); ∫_{−1}^{1} n eˣ/(1+n²x²) dx: 3.03031, 3.13172, 3.14062
+#     (n = 10, 100, 1000); ∫_{−1}^{1} n cos x/(1+n²x²) dx: 2.85962, 3.11202, 3.13862 (n = 10, 100, 1000).
+# Challenge sources, opened 2026-12-06:
+#   c1: University of Georgia, Real Analysis Qualifying Examination, Spring 2020, Problem 1 (the .docx on math.uga.edu,
+#     downloaded and read: "Prove that if f:[0,1]→R is continuous, then lim_{k→∞} ∫₀¹ k x^{k−1} f(x) dx = f(1).").
+#   c2: The Ohio State University, Analysis Qualifying Exams (compiled solutions PDF on math.osu.edu), Autumn 2008,
+#     Exercise 6: "Let f : [−1, 1] → R be continuous. Prove that ∫_{−1}^{1} u f(x)/(u² + x²) dx → π f(0) as u → 0+"
+#     (the π is lost in the PDF's text layer; the printed solution computes f(0)(arctan(1/u) − arctan(−1/u)) → π f(0)).
+#     The same problem is Spring 2004, Exercise 1 there. Adapted to the sequence u = 1/n.
+lesson: '4.5'
+practice:
+  - id: W-4.5-01
+    level: basic
+    objectives: [OBJ-4.5-1]
+    prompt: >-
+      הוכיחו ש-$\displaystyle\lim_{n\to\infty}\int_0^2\frac{nx}{n+x}\,dx=2$, בלי לחשב את האינטגרלים.
+    answer: '$2$: $\frac{nx}{n+x}\to x$ במידה שווה ב-$[0,2]$, ו-$\int_0^2x\,dx=2$.'
+    solution:
+      - kind: idea
+        text: >-
+          ל-$n$ גדול $\frac{nx}{n+x}=\frac{x}{1+x/n}$ קרוב ל-$x$. מחשבים את ההפרש וחוסמים אותו בביטוי שאינו תלוי ב-$x$; אז משפט
+          4.5.1 מעביר את הגבול לאינטגרל.
+      - kind: computation
+        text: >-
+          לכל $x\in[0,2]$: $x-\frac{nx}{n+x}=\frac{x(n+x)-nx}{n+x}=\frac{x^2}{n+x}$, ולכן
+          $0\le x-\frac{nx}{n+x}\le\frac{x^2}{n}\le\frac4n$.
+      - kind: step
+        text: >-
+          לכן $d_n=\sup_{x\in[0,2]}\left|\frac{nx}{n+x}-x\right|\le\frac4n\to0$, ולפי משפט 4.2.2 (מבחן הסופרמום) $\frac{nx}{n+x}\rightrightarrows x$ ב-$[0,2]$.
+          בפרט הגבול הנקודתי הוא $x$ בכל נקודה, גם ב-$x=0$.
+      - kind: theorem
+        text: >-
+          כל $f_n$ רציפה ב-$[0,2]$ (מנה של רציפות, המכנה חיובי), ולכן אינטגרבילית. לפי משפט 4.5.1 (ב),
+          $\left|\int_0^2f_n-\int_0^2x\,dx\right|\le2\cdot\frac4n\to0$, ו-$\int_0^2x\,dx=2$ (משפט 1.5.5, נוסחת ניוטון-לייבניץ).
+      - kind: check
+        text: >-
+          החישוב הישיר נותן $\int_0^2f_n=n\left(2-n\ln\left(1+\frac2n\right)\right)$: בערך $1.76784$ ב-$n=10$ ו-$1.97373$ ב-$n=100$.
+          הפער ב-$n=10$, בערך $0.232$, אכן קטן מהחסם $\frac8{10}$.
+      - kind: result
+        text: '$\lim_{n\to\infty}\int_0^2\frac{nx}{n+x}\,dx=2$.'
+
+  - id: W-4.5-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.5-1, OBJ-4.5-2]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) אם $f_n$ רציפות ב-$[0,1]$ ו-$f_n\rightrightarrows f$ שם, אז $\int_0^xf_n\to\int_0^xf$ לכל $x\in[0,1]$, וההתכנסות במידה
+      שווה ב-$x$.
+
+      (ב) אם $f_n$ רציפות ב-$[0,1]$ ו-$\int_0^1|f_n|\to0$, אז $f_n(x)\to0$ לכל $x\in[0,1]$.
+    answer: '(א) נכון (מסקנה 4.5.2); (ב) לא נכון: $g_n(x)=\max\left(0,1-n(1-x)\right)$.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) היא מסקנה 4.5.2 עם $x_0=0$. ב-(ב) כיוון הפוך: אינטגרל קטן אומר רק שהשטח קטן, ופונקציה יכולה להיות $1$ בנקודה
+          אחת ובכל זאת בעלת שטח קטן: משולש צר ליד $x=1$.
+      - kind: theorem
+        text: >-
+          (א) כל $f_n$ רציפה ולכן אינטגרבילית. לפי מסקנה 4.5.2 עם $x_0=0$, $\sup_{x\in[0,1]}\left|\int_0^xf_n-\int_0^xf\right|\le(1-0)d_n\to0$.
+          נכון.
+      - kind: step
+        text: >-
+          (ב) $g_n(x)=\max\left(0,1-n(1-x)\right)$ רציפה ב-$[0,1]$ ואי-שלילית, $g_n=0$ ב-$\left[0,1-\frac1n\right]$ ו-$g_n(x)=1-n(1-x)$
+          ב-$\left[1-\frac1n,1\right]$. לפי משפט 1.5.5 (נוסחת ניוטון-לייבניץ, עם $G(x)=x-n\left(x-\frac{x^2}2\right)$, $G'=1-n+nx$):
+          $\int_0^1g_n=G(1)-G\left(1-\frac1n\right)=\frac1{2n}\to0$.
+      - kind: step
+        text: '(ב) אבל $g_n(1)=1$ לכל $n$, ולכן $g_n(1)\not\to0$. לא נכון.'
+      - kind: check
+        text: >-
+          (ב) ב-$n=7$ חישוב מספרי של $\int_0^1g_7$ נותן $0.0714286=\frac1{14}$. ושימו לב: ב-(ב) הסדרה אפילו מתכנסת נקודתית, ל-$0$
+          ב-$[0,1)$ ול-$1$ ב-$1$, והגבול אינו רציף; משפט 4.5.1 מעביר אינטגרלים רק מהפונקציות אל הגבול, לא בכיוון ההפוך.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון.'
+
+  - id: W-4.5-03
+    level: mid
+    objectives: [OBJ-4.5-2, OBJ-4.5-3]
+    prompt: >-
+      הוכיחו ש-$\displaystyle\lim_{n\to\infty}\int_0^{\pi/2}\sin^nx\,dx=0$, והוכיחו שההתכנסות של $\sin^nx$ לגבול שלה בקטע
+      $\left[0,\frac\pi2\right]$ אינה במידה שווה.
+    answer: 'הגבול $0$; הגבול הנקודתי $0$ ב-$\left[0,\frac\pi2\right)$ ו-$1$ ב-$\frac\pi2$, ולכן ההתכנסות אינה במידה שווה.'
+    solution:
+      - kind: idea
+        text: >-
+          משפט 4.5.1 אינו חל על כל הקטע. מפרידים קטע קצר ליד $\frac\pi2$, שתורם שטח קטן בגלל האורך, ועל השאר $\sin x$ רחוקה
+          מ-$1$, ולכן $\sin^nx$ קטנה במידה שווה.
+      - kind: step
+        text: >-
+          הגבול נקודה-נקודה: ל-$x\in\left[0,\frac\pi2\right)$, $0\le\sin x<1$, ולכן $\sin^nx\to0$ (טענה 2.8.1 באינפי 1, הסדרה $q^n$); ב-$\frac\pi2$,
+          $\sin^n\frac\pi2=1$. כל $\sin^nx$ רציפה והגבול אינו רציף ב-$\frac\pi2$; לפי מסקנה 4.3.2 (גבול לא רציף של פונקציות רציפות) ההתכנסות אינה במידה שווה.
+      - kind: step
+        text: >-
+          יהי $0<\delta<\frac\pi2$. $\sin$ עולה ב-$\left[0,\frac\pi2\right]$, ולכן ב-$\left[0,\frac\pi2-\delta\right]$:
+          $0\le\sin^nx\le\sin^n\left(\frac\pi2-\delta\right)=\cos^n\delta$, ו-$0<\cos\delta<1$. לפי משפט 1.4.2 (מונוטוניות) האינטגרל שם לכל
+          היותר $\frac\pi2\cos^n\delta$.
+      - kind: step
+        text: 'ב-$\left[\frac\pi2-\delta,\frac\pi2\right]$, $0\le\sin^nx\le1$, והאינטגרל שם לכל היותר $\delta$.'
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$, ונבחר $\delta=\min\left(1,\frac\varepsilon2\right)$. $\cos^n\delta\to0$, ולכן יש $N$ עם
+          $\frac\pi2\cos^n\delta<\frac\varepsilon2$ לכל $n>N$. לפי משפט 1.4.3 (אדיטיביות), לכל $n>N$: $0\le\int_0^{\pi/2}\sin^nx\,dx<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$.
+      - kind: check
+        text: >-
+          חישוב מספרי (בדיקה): $0.38656$ ב-$n=10$ ו-$0.12502$ ב-$n=100$. הירידה איטית: השטח שנשאר מרוכז ליד $\frac\pi2$, בקטע
+          שהולך וקטן אבל לאט. והאינטגרל של הגבול הוא $0$ (הגבול שונה מ-$0$ רק בנקודה אחת; טענה 1.3.3, שינוי במספר סופי של נקודות): ההחלפה מצליחה בלי
+          מידה שווה.
+      - kind: result
+        text: '$\lim_{n\to\infty}\int_0^{\pi/2}\sin^nx\,dx=0$, וההתכנסות אינה במידה שווה.'
+
+  - id: W-4.5-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.5-2]
+    prompt: >-
+      $f_n(x)=\frac{n}{(n+x)^2}$ בקרן $[0,\infty)$.
+
+      (א) הוכיחו ש-$f_n\rightrightarrows0$ בקרן.
+
+      (ב) חשבו את $\int_0^\infty f_n$ לכל $n$, והשוו ל-$\int_0^\infty\lim f_n$.
+
+      (ג) הוכיחו ש-$\int_0^bf_n\to0$ לכל $b>0$, והסבירו איזו הנחה של משפט 4.5.1 חסרה בקרן.
+    answer: '(א) $\sup f_n=\frac1n$; (ב) $\int_0^\infty f_n=1$ לכל $n$, והאינטגרל של הגבול $0$; (ג) $\int_0^bf_n=\frac{b}{n+b}\to0$; חסר קטע חסום.'
+    solution:
+      - kind: idea
+        text: >-
+          כמו הזנב של טענה 4.5.3: הגובה קטן כמו $\frac1n$, אבל הפונקציה "רחבה" בסדר גודל $n$, והשטח נשאר $1$. בכל קטע חסום השטח
+          כן נעלם.
+      - kind: step
+        text: >-
+          (א) ל-$x\ge0$, $(n+x)^2\ge n^2$, ולכן $0<f_n(x)\le\frac1n$, בשוויון ב-$x=0$. $d_n=\frac1n\to0$ (משפט 4.2.2, מבחן הסופרמום).
+      - kind: computation
+        text: >-
+          (ב) $G(x)=-\frac{n}{n+x}$ מקיימת $G'=f_n$. לפי משפט 1.5.5 (נוסחת ניוטון-לייבניץ), $\int_0^Rf_n=1-\frac{n}{n+R}=\frac{R}{n+R}\to1$ כש-$R\to\infty$,
+          ולפי טענה 3.1.6 (ניוטון-לייבניץ לאינטגרל מוכלל) $\int_0^\infty f_n=1$ לכל $n$. הגבול הנקודתי $0$, ו-$\int_0^\infty0=0\ne1$.
+      - kind: step
+        text: >-
+          (ג) $\int_0^bf_n=\frac{b}{n+b}\le\frac bn\to0$, כמו שמשפט 4.5.1 (ב) מבטיח: $(b-0)\,d_n=\frac bn$.
+      - kind: step
+        text: >-
+          (ג) בקרן "האורך" $b-a$ אינסופי, והחסם $(b-a)d_n$ חסר ערך. השטח בורח: $\int_n^\infty f_n=0-\left(-\frac{n}{n+n}\right)=\frac12$ לכל $n$,
+          כלומר חצי מהשטח נמצא תמיד מימין ל-$n$.
+      - kind: check
+        text: >-
+          (ב) ב-$n=1$: $\int_0^R\frac{dx}{(1+x)^2}=\frac{R}{1+R}$, וב-$R=99$ זה $0.99$. ו-$\int_0^1f_n=\frac1{n+1}$, למשל $\frac1{11}$ ב-$n=10$.
+      - kind: result
+        text: >-
+          (א) $f_n\rightrightarrows0$; (ב) $\lim\int_0^\infty f_n=1\ne0=\int_0^\infty\lim f_n$; (ג) $\int_0^bf_n\to0$; משפט 4.5.1 דורש
+          קטע חסום.
+
+  - id: W-4.5-05
+    level: exam
+    objectives: [OBJ-4.5-3, OBJ-4.5-2]
+    prompt: >-
+      תהי $f$ רציפה בקטע $[0,1]$.
+
+      (א) הוכיחו ש-$\displaystyle\lim_{n\to\infty}\int_0^1f\left(x^n\right)dx=f(0)$.
+
+      (ב) הוכיחו שאם $f(1)\ne f(0)$, הסדרה $f\left(x^n\right)$ אינה מתכנסת במידה שווה בקטע $[0,1]$.
+    answer: '(א) $f(0)$; (ב) הגבול הנקודתי $f(0)$ ב-$[0,1)$ ו-$f(1)$ ב-$1$, אינו רציף, ולכן לא במידה שווה.'
+    solution:
+      - kind: given
+        text: '$f$ רציפה ב-$[0,1]$; $g_n(x)=f\left(x^n\right)$.'
+      - kind: goal
+        text: '(א) $\int_0^1g_n\to f(0)$; (ב) אם $f(1)\ne f(0)$, ההתכנסות אינה במידה שווה.'
+      - kind: idea
+        text: >-
+          ב-$[0,1-\delta]$ הערכים $x^n$ קטנים במידה שווה, ולכן $f\left(x^n\right)$ קרובה ל-$f(0)$ בכל הקטע; ליד $1$ מפרידים קטע
+          קצר שתורם מעט בזכות האורך, כי $f$ חסומה. בוחרים קודם $\delta$, אחר כך $n$.
+      - kind: step
+        text: >-
+          לפי משפט 5.4.1 באינפי 1 (משפט ויירשטראס הראשון) יש $M>0$ עם $|f|\le M$ ב-$[0,1]$. כל $g_n$ רציפה (הרכבה), ולכן אינטגרבילית. נכתוב
+          $\int_0^1g_n-f(0)=\int_0^1\left(g_n-f(0)\right)$ (משפט 1.4.1, לינאריות, וטענה 1.1.9, פונקציה קבועה).
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. $f$ רציפה ב-$0$: יש $\eta>0$ עם $|f(t)-f(0)|<\frac\varepsilon2$ לכל $t\in[0,\eta)$. נבחר
+          $\delta=\min\left(\frac12,\frac{\varepsilon}{8M}\right)$, כך ש-$2M\delta<\frac\varepsilon2$.
+      - kind: step
+        text: >-
+          ב-$[0,1-\delta]$: $0\le x^n\le(1-\delta)^n$. $(1-\delta)^n\to0$ (טענה 2.8.1 באינפי 1, הסדרה $q^n$), ולכן יש $N$ עם $(1-\delta)^n<\eta$
+          לכל $n>N$. אז לכל $n>N$ ולכל $x\in[0,1-\delta]$: $\left|g_n(x)-f(0)\right|<\frac\varepsilon2$, ולפי מסקנה 1.4.6 (ד) ($\left|\int f\right|\le\int|f|$)
+          ומשפט 1.4.2 (מונוטוניות) האינטגרל של $|g_n-f(0)|$ שם קטן מ-$(1-\delta)\frac\varepsilon2\le\frac\varepsilon2$.
+      - kind: step
+        text: >-
+          ב-$[1-\delta,1]$: $|g_n(x)-f(0)|\le|f(x^n)|+|f(0)|\le2M$, והאינטגרל שם לכל היותר $2M\delta<\frac\varepsilon2$.
+      - kind: step
+        text: >-
+          (א) לפי משפט 1.4.3 (אדיטיביות) ושני השלבים, לכל $n>N$: $\left|\int_0^1g_n-f(0)\right|<\varepsilon$.
+      - kind: step
+        text: >-
+          (ב) הגבול הנקודתי: ל-$x\in[0,1)$, $x^n\to0$ ולכן $g_n(x)\to f(0)$ (מסקנה 5.1.8 באינפי 1, גבול נכנס לפונקציה רציפה); ב-$x=1$, $g_n(1)=f(1)$. אם
+          $f(1)\ne f(0)$, הגבול אינו רציף ב-$1$, וכל $g_n$ רציפה; לפי מסקנה 4.3.2 (גבול לא רציף של פונקציות רציפות) ההתכנסות אינה במידה שווה.
+      - kind: check
+        text: >-
+          עם $f=\cos$: חישוב מספרי נותן $\int_0^1\cos\left(x^n\right)dx\approx0.97718$ ב-$n=10$ ו-$0.99761$ ב-$n=100$, מתקרב
+          ל-$\cos0=1$. ובשלב 3 השתמשנו ברציפות של $f$ רק בנקודה $0$, ובשלב 4 רק בחסימות שלה.
+      - kind: result
+        text: '(א) $\lim_{n\to\infty}\int_0^1f\left(x^n\right)dx=f(0)$; (ב) כש-$f(1)\ne f(0)$ ההתכנסות אינה במידה שווה.'
+
+  - id: W-4.5-06
+    level: exam
+    objectives: [OBJ-4.5-2, OBJ-4.5-3]
+    prompt: >-
+      יהי $a\ge0$, ולכל $n$ נגדיר $f_n(x)=n^ax\,e^{-n^2x^2}$ בקטע $[0,1]$.
+
+      (א) הוכיחו ש-$f_n\to0$ נקודתית ב-$[0,1]$ לכל $a\ge0$.
+
+      (ב) לאילו $a$ ההתכנסות במידה שווה?
+
+      (ג) לאילו $a$ מתקיים $\int_0^1f_n\to0$?
+
+      (ד) לאילו $a$ ההחלפה $\lim\int_0^1f_n=\int_0^1\lim f_n$ נכונה אף שההתכנסות אינה במידה שווה?
+    answer: '(ב) $a<1$; (ג) $a<2$ (ב-$a=2$ הגבול $\frac12$, וב-$a>2$ האינטגרלים שואפים לאינסוף); (ד) $1\le a<2$.'
+    solution:
+      - kind: idea
+        text: >-
+          לכל $a$ הגבעה נמצאת ב-$x=\frac{1}{n\sqrt2}$, ברוחב בסדר גודל $\frac1n$ ובגובה בסדר גודל $n^{a-1}$; השטח שלה בסדר גודל
+          $n^{a-2}$. מידה שווה דורשת שהגובה ישאף לאפס, וההחלפה רק שהשטח ישאף לאפס.
+      - kind: step
+        text: >-
+          (א) ב-$x=0$: $f_n(0)=0$. ל-$x>0$: יהי $m$ שלם עם $2m>a$. לפי למה 6.10.2א (א) באינפי 1 (מעריכית מול חזקה), $e^{s}\ge\frac{s^m}{m!}$ ל-$s\ge0$,
+          ועם $s=n^2x^2$: $0<f_n(x)\le n^ax\cdot\frac{m!}{n^{2m}x^{2m}}=\frac{m!}{x^{2m-1}}\,n^{a-2m}\to0$, כי $a-2m<0$.
+      - kind: computation
+        text: >-
+          $f_n'(x)=n^a\left(1-2n^2x^2\right)e^{-n^2x^2}$: חיובית ב-$\left[0,\frac1{n\sqrt2}\right)$ ושלילית ב-$\left(\frac1{n\sqrt2},1\right]$
+          (והנקודה בקטע, כי $\frac1{n\sqrt2}<1$). לפי משפט 6.7.1 באינפי 1 (סימן הנגזרת ומונוטוניות) המקסימום
+          $f_n\left(\frac1{n\sqrt2}\right)=n^{a-1}\frac{e^{-1/2}}{\sqrt2}$.
+      - kind: step
+        text: >-
+          (ב) לפי משפט 4.2.2 (מבחן הסופרמום), $d_n=n^{a-1}\frac{e^{-1/2}}{\sqrt2}$: שואף ל-$0$ כש-$a<1$; קבוע $\frac{e^{-1/2}}{\sqrt2}\approx0.42888$ כש-$a=1$;
+          שואף לאינסוף כש-$a>1$. ההתכנסות במידה שווה בדיוק כש-$a<1$.
+      - kind: computation
+        text: >-
+          (ג) $G(x)=-\frac{n^a}{2n^2}e^{-n^2x^2}$ מקיימת $G'=f_n$, ולפי משפט 1.5.5 (נוסחת ניוטון-לייבניץ)
+          $\int_0^1f_n=\frac{n^{a-2}}{2}\left(1-e^{-n^2}\right)$. $1-e^{-n^2}\to1$, ולכן הגבול $0$ כש-$a<2$, $\frac12$ כש-$a=2$,
+          ואינסוף כש-$a>2$.
+      - kind: step
+        text: >-
+          (ד) הגבול הנקודתי $0$, והאינטגרל שלו $0$. ההחלפה נכונה בדיוק כש-$a<2$; כש-$a<1$ היא נובעת ממשפט 4.5.1, וכש-$1\le a<2$
+          היא נכונה בלי התכנסות במידה שווה.
+      - kind: check
+        text: >-
+          חישוב מספרי של $\int_0^1f_n$: ב-$a=1$, $0.05$ ב-$n=10$ ו-$0.005$ ב-$n=100$; ב-$a=2$, $0.5$ בשניהם. ושימו לב שב-$a=1$
+          הגובה קבוע והשטח שואף לאפס: הגבעה נעשית צרה.
+      - kind: result
+        text: '(ב) $a<1$; (ג) $a<2$; (ד) $1\le a<2$.'
+
+  - id: W-4.5-07
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.5-1]
+    prompt: >-
+      תהיינה $f_n$ אינטגרביליות בקטע $[a,b]$, ו-$f_n\rightrightarrows f$ שם. הוכיחו או הפריכו:
+
+      (א) $\int_a^b|f_n|\to\int_a^b|f|$.
+
+      (ב) $\int_a^bf_n\,g\to\int_a^bf\,g$ לכל פונקציה $g$ שאינטגרבילית ב-$[a,b]$.
+    answer: '(א) נכון: $\big||f_n|-|f|\big|\le|f_n-f|$; (ב) נכון: $|f_ng-fg|\le G\,|f_n-f|$ כש-$|g|\le G$.'
+    solution:
+      - kind: idea
+        text: >-
+          בשני הסעיפים הסדרה החדשה מתכנסת במידה שווה בעצמה, כי ההפרש שלה מהגבול חסום בכפולה של $|f_n-f|$. אז משפט 4.5.1
+          חל עליה.
+      - kind: step
+        text: >-
+          לפי משפט 4.5.1 (א), $f$ אינטגרבילית ב-$[a,b]$. נסמן $d_n=\sup_{[a,b]}|f_n-f|$; לפי משפט 4.2.2 (מבחן הסופרמום)
+          $d_n\to0$.
+      - kind: step
+        text: >-
+          (א) לפי מסקנה 1.4.6 (א), $|f_n|$ ו-$|f|$ אינטגרביליות. לפי אי-שוויון המשולש, לכל $x$:
+          $\big||f_n(x)|-|f(x)|\big|\le|f_n(x)-f(x)|\le d_n$. החסם אינו תלוי ב-$x$, ולכן $|f_n|\rightrightarrows|f|$ (משפט 4.2.2),
+          ולפי משפט 4.5.1, $\int_a^b|f_n|\to\int_a^b|f|$. נכון.
+      - kind: step
+        text: >-
+          (ב) $g$ אינטגרבילית ולכן חסומה (הגדרה 1.1.8): יש $G$ עם $|g|\le G$. לפי מסקנה 1.4.6, המכפלות $f_ng$ ו-$fg$
+          אינטגרביליות. לכל $x$: $|f_n(x)g(x)-f(x)g(x)|=|g(x)|\,|f_n(x)-f(x)|\le G\,d_n\to0$, ולכן $f_ng\rightrightarrows fg$,
+          ולפי משפט 4.5.1, $\int_a^bf_ng\to\int_a^bfg$. נכון.
+      - kind: check
+        text: >-
+          (א) עם $f_n(x)=x-\frac1n$ ב-$[-1,1]$: $\int_{-1}^1\left|x-\frac1n\right|dx=1+\frac1{n^2}\to1=\int_{-1}^1|x|\,dx$. ושימו לב
+          ש-(א) עוסק ב-$\int|f_n|$, לא ב-$\left|\int f_n\right|$; זה האחרון מתכנס ל-$\left|\int f\right|$ כבר מכיוון שהערך המוחלט
+          רציף.
+      - kind: result
+        text: '(א) נכון; (ב) נכון.'
+
+  - id: W-4.5-08
+    level: mid
+    objectives: [OBJ-4.5-3]
+    prompt: >-
+      לכל $n$ נגדיר $g_n(x)=\frac{n|x-1|}{1+n|x-1|}\,e^x$ בקטע $[0,2]$.
+
+      (א) מצאו את הגבול הנקודתי של $g_n$, והוכיחו שההתכנסות אינה במידה שווה ב-$[0,2]$.
+
+      (ב) הוכיחו ש-$\displaystyle\lim_{n\to\infty}\int_0^2g_n(x)\,dx=e^2-1$.
+    answer: '(א) $e^x$ ל-$x\ne1$, ו-$0$ ב-$x=1$; לא רציף, ולכן לא במידה שווה; (ב) פיצול סביב $1$.'
+    solution:
+      - kind: idea
+        text: >-
+          הנקודה הרעה היא $1$, בתוך הקטע: שם $g_n(1)=0$ לכל $n$, ומסביב $g_n$ קרובה ל-$e^x$. מפרידים את הקטע
+          $[1-\delta,1+\delta]$, שבו ההפרש רק חסום והאינטגרל קטן בגלל האורך, ובשאר הקטע ההתכנסות במידה שווה.
+      - kind: step
+        text: >-
+          (א) ב-$x=1$: $g_n(1)=0$. ל-$x\ne1$: $e^x-g_n(x)=\frac{e^x}{1+n|x-1|}$, ו-$0<\frac{e^x}{1+n|x-1|}\le\frac{e^x}{n|x-1|}\to0$.
+          לכן הגבול הנקודתי $h$ הוא $e^x$ ל-$x\ne1$ ו-$h(1)=0$. כל $g_n$ רציפה, ו-$h$ אינה רציפה ב-$1$; לפי מסקנה 4.3.2
+          (גבול לא רציף של פונקציות רציפות) ההתכנסות אינה במידה שווה.
+      - kind: step
+        text: >-
+          (ב) בכל $[0,2]$: $0\le e^x-g_n(x)=\frac{e^x}{1+n|x-1|}\le e^2$, כי $e^x$ עולה. יהי $\varepsilon>0$, ונבחר
+          $\delta=\min\left(\frac12,\frac{\varepsilon}{4e^2}\right)$. לפי משפט 1.4.2 (מונוטוניות), האינטגרל של $e^x-g_n$ על
+          $[1-\delta,1+\delta]$ לכל היותר $2\delta e^2\le\frac\varepsilon2$, לכל $n$.
+      - kind: step
+        text: >-
+          (ב) ב-$[0,1-\delta]$ וב-$[1+\delta,2]$: $|x-1|\ge\delta$, ולכן $0\le e^x-g_n(x)\le\frac{e^2}{1+n\delta}<\frac{e^2}{n\delta}$, חסם שאינו
+          תלוי ב-$x$. אורך שני הקטעים יחד קטן מ-$2$, ולכן האינטגרל של $e^x-g_n$ עליהם קטן מ-$\frac{2e^2}{n\delta}$. יש $N$ כך
+          ש-$\frac{2e^2}{N\delta}<\frac\varepsilon2$.
+      - kind: step
+        text: >-
+          (ב) לפי משפט 1.4.1 (לינאריות) ומשפט 1.4.3 (אדיטיביות) על שלושת הקטעים, לכל $n>N$:
+          $0\le\int_0^2e^x\,dx-\int_0^2g_n<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$. ולפי משפט 1.5.5 (נוסחת ניוטון-לייבניץ)
+          $\int_0^2e^x\,dx=e^2-1$.
+      - kind: check
+        text: >-
+          חישוב מספרי (בדיקה, לא הוכחה): $\int_0^2g_n$ בערך $4.96506$ ב-$n=10$, $6.12425$ ב-$n=100$ ו-$6.38391$ ב-$n=10^4$, ו-$e^2-1\approx6.38906$.
+          ההתכנסות איטית, כי ההפרש $\frac{e^x}{1+n|x-1|}$ קטן לאט ליד $1$. האינטגרל של הגבול הנקודתי $h$ הוא $e^2-1$ (טענה 1.3.3: שינוי בנקודה
+          אחת), ולכן ההחלפה מצליחה בלי מידה שווה.
+      - kind: result
+        text: '(א) הגבול $e^x$ ל-$x\ne1$ ו-$0$ ב-$1$, לא במידה שווה; (ב) $\lim_{n\to\infty}\int_0^2g_n=e^2-1$.'
+
+  - id: W-4.5-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-4.5-1, OBJ-4.5-2, OBJ-4.5-3]
+    prompt: >-
+      תהיינה $f_n$ רציפות ואי-שליליות בקרן $[0,\infty)$, ונניח ש-$f_n(x)\to0$ לכל $x\ge0$. הוכיחו או הפריכו:
+
+      (א) אם $f_{n+1}(x)\le f_n(x)$ לכל $n$ ולכל $x\ge0$, אז $\int_0^1f_n\to0$.
+
+      (ב) גם בלי ההנחה של (א) על הסדר, $\int_0^1f_n\to0$.
+
+      (ג) אם $f_{n+1}(x)\le f_n(x)$ לכל $n$ ולכל $x\ge0$, והאינטגרל המוכלל $\int_0^\infty f_1$ מתכנס, אז כל $\int_0^\infty f_n$
+      מתכנס, ו-$\int_0^\infty f_n\to0$.
+    answer: '(א) נכון (דיני ומשפט 4.5.1); (ב) לא נכון (הגבעה המתחדדת); (ג) נכון: $[0,R]$ לפי דיני, והזנב חסום ב-$\int_R^\infty f_1$.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) משפט דיני הופך התכנסות מונוטונית בקטע סגור וחסום להתכנסות במידה שווה, ואז משפט 4.5.1. (ב) בלי מונוטוניות הגבעה
+          המתחדדת מפריכה. (ג) בקרן דיני ומשפט 4.5.1 אינם חלים, ולכן מפצלים כמו בדוגמה 3 של השיעור: על $[0,R]$ דיני ומשפט 4.5.1,
+          ובזנב $0\le f_n\le f_1$, פונקציה אחת שהזנב שלה קטן. בוחרים קודם $R$, ואחר כך $n$.
+      - kind: theorem
+        text: >-
+          (א) ב-$[0,1]$: כל $f_n$ רציפה, בכל נקודה הסדרה $f_n(x)$ יורדת, והגבול $0$ רציף. לפי משפט דיני (משפט 4.4.1)
+          $f_n\rightrightarrows0$ ב-$[0,1]$, ולפי משפט 4.5.1, $\int_0^1f_n\to0$. נכון.
+      - kind: step
+        text: >-
+          (ב) $f_n(x)=(n+1)(n+2)x^n(1-x)$ ב-$[0,1]$ ו-$f_n(x)=0$ ל-$x>1$. $f_n$ רציפה (ב-$1$ שני הביטויים $0$), אי-שלילית, ו-$f_n\to0$
+          בכל נקודה (טענה 4.1.5 (א), ומחוץ ל-$[0,1]$ הערך $0$). אבל $\int_0^1f_n=1$ לכל $n$. לא נכון.
+      - kind: step
+        text: >-
+          (ג) **התכנסות.** $0\le f_n\le f_1$, ולפי משפט 3.4.1 (מבחן ההשוואה) כל $\int_0^\infty f_n$ מתכנס. לכל $R\ge0$ ולכל $R_2>R$,
+          $0\le\int_R^{R_2}f_n\le\int_R^{R_2}f_1\le\int_R^\infty f_1$ (משפט 1.4.2, ו-$f_1\ge0$), ובמעבר לגבול $R_2\to\infty$ (טענה 4.6.5 (ג)
+          באינפי 1, אי-שוויון חלש בגבול באינסוף): $0\le\int_R^\infty f_n\le\int_R^\infty f_1$.
+      - kind: step
+        text: >-
+          (ג) **בחירת $R$.** יהי $\varepsilon>0$. לפי הגדרה 3.1.1 וטענה 3.1.5, $\int_R^\infty f_1=\int_0^\infty f_1-\int_0^Rf_1\to0$ כש-$R\to\infty$,
+          ולכן יש $R>0$ עם $\int_R^\infty f_1<\frac\varepsilon2$.
+      - kind: step
+        text: >-
+          (ג) **בחירת $N$.** ב-$[0,R]$, כמו ב-(א): לפי משפט דיני $f_n\rightrightarrows0$, ולפי משפט 4.5.1 יש $N$ עם
+          $\int_0^Rf_n<\frac\varepsilon2$ לכל $n>N$. לפי טענה 3.1.5, לכל $n>N$:
+          $0\le\int_0^\infty f_n=\int_0^Rf_n+\int_R^\infty f_n<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$. נכון.
+      - kind: check
+        text: >-
+          למה (ג) אינו סותר את טענה 4.5.3: הזנב $\frac{x}{n^2}e^{-x/n}$ אינו יורד ב-$n$. למשל ב-$x=10$ הערך ב-$n=1$ הוא
+          $10e^{-10}\approx0.000454$, וב-$n=2$ הוא $\frac{10}{4}e^{-5}\approx0.0168$. המונוטוניות היא שנותנת את הפונקציה האחת
+          $f_1$ שחוסמת את כל הזנבות.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון; (ג) נכון.'
+
+  - id: W-4.5-10
+    level: mid
+    objectives: [OBJ-4.5-2]
+    prompt: >-
+      לכל $n$ תהי $u_n(x)=x^n\left(1-x^n\right)$ בקטע $[0,1]$.
+
+      (א) הוכיחו ש-$u_n\to0$ נקודתית ב-$[0,1]$, ושההתכנסות אינה במידה שווה.
+
+      (ב) הוכיחו ש-$\int_0^1u_n\to0$.
+
+      (ג) מצאו מספרים חיוביים $c_n$ כך ש-$c_nu_n\to0$ נקודתית ב-$[0,1]$ ו-$\int_0^1c_nu_n=1$ לכל $n$, והוכיחו את שתי התכונות.
+    answer: '(א) $u_n\left(2^{-1/n}\right)=\frac14$; (ב) $\int_0^1u_n=\frac{n}{(n+1)(2n+1)}$; (ג) $c_n=\frac{(n+1)(2n+1)}{n}$.'
+    solution:
+      - kind: idea
+        text: >-
+          לכל $n$ הגרף של $u_n$ הוא גבעה בגובה $\frac14$ שנדחקת אל $1$ ונעשית צרה: ההתכנסות אינה במידה שווה, אבל השטח נעלם, ולכן
+          ההחלפה מצליחה. אם מגביהים את הגבעה בדיוק בקצב שבו היא נעשית צרה, השטח נשאר $1$ וההחלפה נכשלת.
+      - kind: step
+        text: >-
+          (א) ל-$0\le x<1$: $x^n\to0$ (טענה 2.8.1 באינפי 1), ולכן $u_n(x)=x^n(1-x^n)\to0\cdot1=0$. ב-$x=1$: $u_n(1)=1\cdot0=0$.
+          בנקודות $x_n=2^{-1/n}\in[0,1]$: $x_n^{\,n}=\frac12$, ולכן $u_n(x_n)=\frac12\cdot\frac12=\frac14$ לכל $n$. לפי טענה 4.2.3 (נקודות זזות)
+          ההתכנסות אינה במידה שווה.
+      - kind: computation
+        text: >-
+          (ב) לפי משפט 1.5.5 (נוסחת ניוטון-לייבניץ), $\int_0^1u_n=\int_0^1\left(x^n-x^{2n}\right)dx=\frac1{n+1}-\frac1{2n+1}=\frac{n}{(n+1)(2n+1)}$,
+          ו-$\frac{n}{(n+1)(2n+1)}\le\frac{n}{2n^2}=\frac1{2n}\to0$.
+      - kind: step
+        text: >-
+          (ג) עם $c_n=\frac{(n+1)(2n+1)}{n}$: $\int_0^1c_nu_n=c_n\cdot\frac{n}{(n+1)(2n+1)}=1$. הגבול הנקודתי: ב-$x=0$ וב-$x=1$, $u_n=0$.
+          ל-$0<x<1$: $(n+1)(2n+1)=2n^2+3n+1\le6n^2$, ולכן $0\le c_nu_n(x)\le6n\,x^n=\frac{6n}{a^n}$ עם $a=\frac1x>1$, ולפי מסקנה 2.8.7 (ג)
+          באינפי 1 (סולם קצבי הגדילה, $n\ll a^n$) זה שואף ל-$0$.
+      - kind: check
+        text: >-
+          ב-$n=2$: $c_2=\frac{15}2$ ו-$\int_0^1\frac{15}2\left(x^2-x^4\right)dx=\frac{15}2\cdot\frac2{15}=1$. הגובה המרבי של $c_nu_n$ הוא
+          $\frac{c_n}4$, ששואף לאינסוף, ולכן גם (ג) אינה במידה שווה. ההבדל בין (ב) ל-(ג) הוא רק קצב הגובה מול קצב הרוחב.
+      - kind: result
+        text: '(א) $u_n\to0$ נקודתית ולא במידה שווה; (ב) $\int_0^1u_n\to0$; (ג) $c_n=\frac{(n+1)(2n+1)}{n}$.'
+
+challenge:
+  - id: W-4.5-c1
+    stars: 1
+    objectives: [OBJ-4.5-3, OBJ-4.5-1]
+    prompt: >-
+      תהי $f$ רציפה בקטע $[0,1]$.
+
+      (א) הוכיחו ש-$\displaystyle\lim_{k\to\infty}\int_0^1kx^{k-1}f(x)\,dx=f(1)$.
+
+      (ב) הוכיחו ש-$kx^{k-1}f(x)\to0$ לכל $x\in[0,1)$, והסבירו למה אין כאן סתירה ל-(א) גם כש-$f(1)\ne0$.
+
+      (ג) חשבו את $\displaystyle\lim_{k\to\infty}\int_0^1\frac{kx^{k-1}}{1+x}\,dx$.
+    answer: '(א) $f(1)$; (ב) המסה של $kx^{k-1}$ מתרכזת ליד $1$, וההתכנסות אינה במידה שווה ב-$[0,1)$; (ג) $\frac12$.'
+    solution:
+      - kind: idea
+        text: >-
+          $kx^{k-1}\ge0$ והאינטגרל שלו $1$: זו "התפלגות מסה" שמתרכזת ליד $x=1$. האינטגרל של $kx^{k-1}f$ הוא ממוצע משוקלל של
+          $f$, ולכן הוא מתקרב ל-$f(1)$. בהוכחה מפרידים קטע קצר $[1-\delta,1]$, שבו $f$ קרובה ל-$f(1)$, ומשאירים ל-$[0,1-\delta]$
+          רק מעט מסה.
+      - kind: step
+        text: >-
+          (א) לפי משפט 1.5.5 (נוסחת ניוטון-לייבניץ), $\int_0^1kx^{k-1}dx=1$ ו-$\int_0^{1-\delta}kx^{k-1}dx=(1-\delta)^k$. לכן
+          $\int_0^1kx^{k-1}f(x)\,dx-f(1)=\int_0^1kx^{k-1}\big(f(x)-f(1)\big)dx$. לפי משפט 5.4.1 באינפי 1 (משפט ויירשטראס הראשון) יש $M$ עם $|f|\le M$.
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$. $f$ רציפה ב-$1$: יש $\delta\in(0,1)$ עם $|f(x)-f(1)|<\frac\varepsilon2$ ל-$x\in[1-\delta,1]$. שם, לפי
+          מסקנה 1.4.6 (ד) ($\left|\int f\right|\le\int|f|$) ומשפט 1.4.2 (מונוטוניות), האינטגרל בערך מוחלט לכל היותר $\frac\varepsilon2\int_{1-\delta}^1kx^{k-1}dx\le\frac\varepsilon2$.
+      - kind: step
+        text: >-
+          (א) ב-$[0,1-\delta]$: $|f(x)-f(1)|\le2M$, והאינטגרל בערך מוחלט לכל היותר $2M(1-\delta)^k$, ששואף ל-$0$ (טענה 2.8.1
+          באינפי 1, הסדרה $q^n$). יש $K$ שמעבר לו $2M(1-\delta)^k<\frac\varepsilon2$, ולכל $k>K$ ההפרש הכולל קטן מ-$\varepsilon$ (משפט 1.4.3, אדיטיביות).
+      - kind: step
+        text: >-
+          (ב) ב-$x=0$, $kx^{k-1}=0$ ל-$k\ge2$. ל-$0<x<1$: לפי מסקנה 2.8.7 (ג) באינפי 1 (סולם קצבי הגדילה) עם $a=\frac1x>1$, $\frac{k}{(1/x)^k}=kx^k\to0$,
+          ולכן $kx^{k-1}=\frac{kx^k}{x}\to0$, ו-$kx^{k-1}f(x)\to0$. האינטגרל של הגבול ב-$[0,1)$ הוא $0$, ואילו לפי (א) גבול
+          האינטגרלים $f(1)$. אין סתירה: אין התכנסות במידה שווה ב-$[0,1)$ (ב-$x_k=1-\frac1k$ הערך $k\left(1-\frac1k\right)^{k-1}$
+          גדל בלי חסם), ומשפט 4.5.1 אינו חל; המסה $1$ נדחסת לנקודה $1$.
+      - kind: computation
+        text: '(ג) לפי (א) עם $f(x)=\frac1{1+x}$, רציפה ב-$[0,1]$: הגבול $f(1)=\frac12$.'
+      - kind: check
+        text: >-
+          (ג) חישוב מספרי: $0.52488$ ב-$k=10$ ו-$0.50250$ ב-$k=100$. ו-(א) עם $f\equiv1$ נותן $1$, בדיוק $\int_0^1kx^{k-1}dx$.
+      - kind: result
+        text: '(א) $\lim_{k\to\infty}\int_0^1kx^{k-1}f(x)\,dx=f(1)$; (ב) אין התכנסות במידה שווה, והמסה מתרכזת ב-$1$; (ג) $\frac12$.'
+    source:
+      name: University of Georgia, Real Analysis Qualifying Examination
+      year: 2020
+      problem: Spring 2020, Problem 1
+      url: https://www.math.uga.edu/sites/default/files/Quals/Real%20Analysis%20%5BSpring%202020%5D.docx
+      verified: 2026-12-06
+      adapted: true
+
+  - id: W-4.5-c2
+    stars: 1
+    objectives: [OBJ-4.5-3, OBJ-4.5-2]
+    prompt: >-
+      תהי $f$ רציפה בקטע $[-1,1]$, ולכל $n$ תהי $k_n(x)=\frac{n}{1+n^2x^2}$.
+
+      (א) הוכיחו ש-$\int_{-1}^1k_n=2\arctan n$, ש-$k_n(x)\to0$ לכל $x\ne0$, ושלכל $0<\delta<1$, $k_n\rightrightarrows0$ בקבוצה
+      $\delta\le|x|\le1$. לאן הולך השטח?
+
+      (ב) הוכיחו ש-$\displaystyle\lim_{n\to\infty}\int_{-1}^1\frac{n\,f(x)}{1+n^2x^2}\,dx=\pi f(0)$.
+
+      (ג) חשבו את $\displaystyle\lim_{n\to\infty}\int_{-1}^1\frac{n\cos x}{1+n^2x^2}\,dx$.
+    answer: '(א) השטח $2\arctan n\to\pi$ מתרכז ליד $0$; (ב) פיצול ל-$|x|<\delta$ ול-$|x|\ge\delta$; (ג) $\pi$.'
+    solution:
+      - kind: idea
+        text: >-
+          $k_n\ge0$ היא גבעה בגובה $n$ וברוחב בסדר גודל $\frac1n$ סביב $0$, והשטח שלה שואף ל-$\pi$. לכן
+          $\int k_nf$ הוא בערך $\pi$ כפול ממוצע משוקלל של $f$ ליד $0$, ושואף ל-$\pi f(0)$. מפצלים: ב-$|x|<\delta$ הרציפות של
+          $f$ ב-$0$ שולטת ב-$f-f(0)$, וב-$|x|\ge\delta$ ההתכנסות של $k_n$ ל-$0$ במידה שווה. בניגוד לדוגמה 6 של השיעור,
+          כאן אין חסם משותף ל-$k_n$ ליד הנקודה הרעה, ולכן הקטע הקצר נושא את כל השטח, והגבול אינו $\int\lim k_nf=0$.
+      - kind: computation
+        text: >-
+          (א) $G(x)=\arctan(nx)$ מקיימת $G'(x)=\frac{n}{1+n^2x^2}$ (כלל השרשרת, ו-$\arctan'(y)=\frac1{1+y^2}$, משפט 6.3.5 באינפי 1).
+          לפי משפט 1.5.5 (נוסחת ניוטון-לייבניץ), $\int_{-1}^1k_n=\arctan n-\arctan(-n)=2\arctan n$, ו-$2\arctan n\to\pi$
+          (מסקנה 5.5.7 באינפי 1: $\arctan x\to\frac\pi2$ כש-$x\to\infty$).
+      - kind: step
+        text: >-
+          (א) ל-$x\ne0$: $0<k_n(x)\le\frac{n}{n^2x^2}=\frac1{nx^2}\to0$. ובקבוצה $\delta\le|x|\le1$: $0<k_n(x)\le\frac1{n\delta^2}$, חסם שאינו
+          תלוי ב-$x$, ולכן $k_n\rightrightarrows0$ שם (משפט 4.2.2). השטח, שואף ל-$\pi$, מתרכז בכל סביבה של $0$:
+          $\int_{\delta\le|x|\le1}k_n\le\frac{2}{n\delta^2}\to0$. וב-$0$ עצמה $k_n(0)=n\to\infty$.
+      - kind: step
+        text: >-
+          (ב) לפי משפט 5.4.1 באינפי 1 יש $M$ עם $|f|\le M$. לפי משפט 1.4.1 (לינאריות),
+          $\int_{-1}^1k_nf-2\arctan(n)\,f(0)=\int_{-1}^1k_n\big(f-f(0)\big)$.
+      - kind: step
+        text: >-
+          (ב) יהי $\varepsilon>0$. $f$ רציפה ב-$0$: יש $\delta\in(0,1)$ עם $|f(x)-f(0)|<\frac{\varepsilon}{3\pi}$ ל-$|x|<\delta$. לפי
+          מסקנה 1.4.6 (ד) ומשפט 1.4.2, ומכיוון ש-$k_n\ge0$, האינטגרל של $k_n|f-f(0)|$ על $[-\delta,\delta]$ לכל היותר
+          $\frac{\varepsilon}{3\pi}\int_{-1}^1k_n=\frac{\varepsilon}{3\pi}\cdot2\arctan n<\frac\varepsilon3$, לכל $n$.
+      - kind: step
+        text: >-
+          (ב) ב-$[-1,-\delta]$ וב-$[\delta,1]$: $k_n|f-f(0)|\le\frac{2M}{n\delta^2}$, ואורך שני הקטעים יחד קטן מ-$2$, ולכן האינטגרל
+          שם לכל היותר $\frac{4M}{n\delta^2}$. ובנוסף $2\arctan(n)f(0)\to\pi f(0)$. יש $N$ כך שלכל $n>N$ גם
+          $\frac{4M}{n\delta^2}<\frac\varepsilon3$ וגם $\left|2\arctan(n)f(0)-\pi f(0)\right|<\frac\varepsilon3$. לפי משפט 1.4.3 (אדיטיביות)
+          ואי-שוויון המשולש, לכל $n>N$: $\left|\int_{-1}^1k_nf-\pi f(0)\right|<\varepsilon$.
+      - kind: computation
+        text: '(ג) לפי (ב) עם $f=\cos$, רציפה ב-$[-1,1]$: הגבול $\pi\cos0=\pi$.'
+      - kind: check
+        text: >-
+          חישוב מספרי (בדיקה, לא הוכחה): $2\arctan10\approx2.94226$; ב-(ג) האינטגרל בערך $2.85962$, $3.11202$ ו-$3.13862$
+          ב-$n=10,100,1000$, ועם $f(x)=e^x$ בערך $3.03031$, $3.13172$ ו-$3.14062$, ושניהם מתקרבים ל-$\pi\approx3.14159$.
+      - kind: result
+        text: '(א) השטח $2\arctan n\to\pi$ מתרכז ב-$0$; (ב) $\lim_{n\to\infty}\int_{-1}^1\frac{nf(x)}{1+n^2x^2}\,dx=\pi f(0)$; (ג) $\pi$.'
+    source:
+      name: The Ohio State University, Analysis Qualifying Exams (compiled problems and solutions)
+      year: 2008
+      problem: Autumn 2008, Exercise 6
+      url: https://math.osu.edu/sites/default/files/AnalysisQualSolutions.pdf
+      verified: 2026-12-06
+      adapted: true

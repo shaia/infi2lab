@@ -1,17 +1,18 @@
-# Lesson 4.3 — continuity of the limit and Dini's theorem.
+# Lesson 4.3 — continuity of a uniform limit (split from the old 4.3 on 2026-12-06; Dini moved to 4.4).
 # Objectives (src/course.ts):
-#   OBJ-4.3-1  a uniform limit of continuous functions is continuous; use it to prove a convergence is not uniform
-#   OBJ-4.3-2  state and prove Dini's theorem
-#   OBJ-4.3-3  show that each hypothesis of Dini's theorem is needed
-# Every sup recomputed by screens/tools/recompute-ch4.py. Recomputed with sympy on 2026-12-05: nx/(1+n²x²) has
-# 1/2 − f_n = (nx−1)²/(2(1+n²x²)) and f_n(1/n) = 1/2, values at x = 1/3: 3/10, 6/13, 1/2, 12/25; Q-4.3-dini-atan:
-# lim n atan(x/n) = x, ψ'(u)u² = u/(1+u²) − atan u = k(u), k(0) = 0, k'(u) = −2u²/(1+u²)², f_1..3(1) = 0.7854,
-# 0.9273, 0.9653, d/dx(x − n atan(x/n)) = x²/(n²+x²), d_10 = 1 − 10 atan(1/10) ≈ 0.003313.
+#   OBJ-4.3-1  a uniform limit of continuous functions is continuous
+#   OBJ-4.3-2  disprove uniform convergence by a discontinuous limit, also on a subset; a continuous limit proves nothing
+#   OBJ-4.3-3  continuity of the limit from uniform convergence on every closed bounded subinterval
+# Kept from the old bank: xn-not-uniform, which-discontinuous, converse (their Dini reasons replaced: Dini is later),
+# local-continuity, eps3-proof. Recomputed with sympy / plain floating point on 2026-12-06: nx/(1+n²x²) has
+# 1/2 − f_n = (nx−1)²/(2(1+n²x²)) and f_n(1/n) = 1/2; lim_{x→1} (x³−1)/(x−1) = 3 (x³ − 1 = (x − 1)(x² + x + 1));
+# lim_{x→0} (1 − cos x)/x² = 1/2; (2x)ⁿ/(1+(2x)ⁿ) on [1, ∞): |f_n − 1| ≤ 1/(1 + 2ⁿ) (0.333 at n = 1, 0.00098 at n = 10);
+# the step 1/n·[x ≥ 0] on [−1, 1]: d_n = 1/n. New functions checked absent from every ch4 lesson, bank and workbook.
 chapter: 4
 questions:
   - id: Q-4.3-xn-not-uniform
     type: twotier
-    objectives: [OBJ-4.3-1]
+    objectives: [OBJ-4.3-2]
     level: basic
     qualitative: true
     prompt: >-
@@ -33,11 +34,11 @@ questions:
         feedback: >-
           בדיוק: זה הקונטרפוזיטיב של המשפט, הצורה השקולה שלו: אם הגבול אינו רציף, ההתכנסות אינה במידה שווה. מספיק
           לבדוק שהגבול אינו רציף, בלי לחשב סופרמום.
-      - text: 'הסדרה $x^n$ אינה מונוטונית ב-$n$, ולכן משפט דיני לא חל'
+      - text: 'יש נקודה קבועה $x\in[0,1)$ שבה $x^n$ אינה שואפת ל-$0$'
         feedback: >-
-          ב-$[0,1]$ מתקיים $x^{n+1}\le x^n$: הסדרה **כן** מונוטונית. משפט דיני לא חל מסיבה אחרת (הגבול אינו רציף),
-          ובכל מקרה כשמשפט לא חל זה לא מוכיח שהמסקנה שלו נכשלת.
-        misconception: MC-c4-dini-drop-hypothesis
+          אין נקודה כזו: לכל $x\in[0,1)$ קבוע, $x^n\to0$ (טענה 4.1.2). כשההתכנסות אינה במידה שווה, הכשל נראה רק בנקודות
+          שזזות עם $n$, למשל $2^{-1/n}$, או, כמו כאן, בקפיצה של הגבול. השלילה של "במידה שווה" אינה "יש נקודה קבועה רעה".
+        misconception: MC-c4-negation-quantifiers
       - text: 'כל $x^n$ רציפה ב-$[0,1]$, ולכן הגבול רציף וההתכנסות במידה שווה'
         feedback: >-
           גבול נקודתי של רציפות אינו בהכרח רציף, וזה בדיוק מה שקורה כאן: הגבול קופץ ב-$1$.
@@ -45,7 +46,7 @@ questions:
 
   - id: Q-4.3-which-discontinuous
     type: multi
-    objectives: [OBJ-4.3-1]
+    objectives: [OBJ-4.3-2]
     level: basic
     prompt: >-
       באילו מהסדרות הבאות אפשר להוכיח שההתכנסות **אינה** במידה שווה רק מכך שפונקציית הגבול אינה רציפה? סמנו את
@@ -69,59 +70,34 @@ questions:
           בקטע הזה הגבול $0$ רציף, וההתכנסות אף במידה שווה: $\sup_{[0,1/2]}x^n=2^{-n}\to0$.
         misconception: MC-c4-limit-ignores-endpoint
 
-  - id: Q-4.3-dini-statement
-    type: mc
-    objectives: [OBJ-4.3-2]
-    level: basic
-    qualitative: true
-    prompt: >-
-      מהו הניסוח הנכון של משפט דיני?
-    choices:
-      - text: 'אם $f_n$ רציפות ב-$[a,b]$, $f_n\to f$ נקודתית, $f$ רציפה, ולכל $x$ הסדרה $f_n(x)$ מונוטונית, אז $f_n\to f$ במידה שווה ב-$[a,b]$'
-        correct: true
-        feedback: >-
-          נכון. ההנחות: קטע סגור וחסום, $f_n$ רציפות, $f$ רציפה, מונוטוניות ב-$n$ בכל נקודה. (הכיוון יכול אפילו
-          להשתנות מנקודה לנקודה: בכל מקרה $|f_n(x)-f(x)|$ יורדת ב-$n$, ומפעילים את המקרה היורד על $|f_n-f|$.)
-      - text: 'אם $f_n$ רציפות בקטע $I$ כלשהו, $f_n\to f$ נקודתית ומונוטונית, ו-$f$ רציפה, אז ההתכנסות במידה שווה ב-$I$'
-        feedback: >-
-          בלי קטע סגור וחסום המשפט נכשל: $x^n$ ב-$[0,1)$ יורדת, רציפה, הגבול $0$ רציף, ו-$\sup_{[0,1)}x^n=1$.
-        misconception: MC-c4-dini-any-interval
-      - text: 'אם $f_n$ רציפות ב-$[a,b]$ ו-$f_n\to f$ נקודתית לפונקציה רציפה $f$, אז ההתכנסות במידה שווה'
-        feedback: >-
-          חסרה המונוטוניות: $\frac{nx}{1+n^2x^2}$ ב-$[0,1]$ רציפות, הגבול $0$ רציף, והסופרמום $\frac12$ לכל $n$
-          ($f_n\left(\frac1n\right)=\frac12$, ו-$2nx\le1+n^2x^2$ כי $(nx-1)^2\ge0$, כלומר $f_n\le\frac12$).
-        misconception: MC-c4-continuous-limit-uniform
-      - text: 'אם $f_n$ רציפות ב-$[a,b]$ ומונוטוניות ב-$n$, ו-$f_n\to f$ נקודתית, אז $f$ רציפה'
-        feedback: >-
-          רציפות $f$ היא **הנחה** של דיני, לא מסקנה: $x^n$ ב-$[0,1]$ רציפות ויורדות, והגבול קופץ ב-$1$.
-        misconception: MC-c4-dini-drop-hypothesis
-
-  - id: Q-4.3-sqrt-sup
+  - id: Q-4.3-value-at-gap
     type: numeric
-    objectives: [OBJ-4.3-2]
+    objectives: [OBJ-4.3-1]
     level: basic
     prompt: >-
-      $f_n(x)=\sqrt{x^2+\frac1n}$ יורדות ב-$n$ ושואפות ל-$|x|$ בקטע $[-1,1]$, ולפי משפט דיני ההתכנסות במידה שווה.
-      בדקו ישירות: חשבו את $\sup_{x\in[-1,1]}\left(\sqrt{x^2+\frac1n}-|x|\right)$ עבור $n=100$.
-    answer: 0.1
+      הפונקציות $f_n$ רציפות בקטע $[0,2]$, ומתכנסות במידה שווה בקטע הזה לפונקציה $f$. ידוע שלכל $x\in[0,2]$ עם $x\ne1$
+      מתקיים $f(x)=\frac{x^3-1}{x-1}$. חשבו את $f(1)$.
+    answer: 3
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $\sqrt{x^2+\frac1n}-|x|=\frac{1/n}{\sqrt{x^2+1/n}+|x|}$, והמכנה הכי קטן ב-$x=0$; לכן הסופרמום
-      $\frac{1}{\sqrt n}$, וב-$n=100$ זה $\frac1{10}$. $\frac{1}{\sqrt n}\to0$, בהתאם למשפט דיני.
+      נכון. לפי משפט 4.3.1, $f$ רציפה ב-$[0,2]$, ובפרט ב-$1$; לכן הערך שלה שם הוא הגבול של הערכים הסמוכים. מכיוון
+      ש-$x^3-1=(x-1)(x^2+x+1)$, לכל $x\ne1$ מתקיים $f(x)=x^2+x+1$, ולכן $f(1)=\lim_{x\to1}(x^2+x+1)=3$.
     wrongFeedback: >-
-      כפלו בצמוד: $\sqrt{x^2+\frac1n}-|x|=\frac{1/n}{\sqrt{x^2+1/n}+|x|}$. איפה המכנה הכי קטן?
+      מה משפט 4.3.1 אומר על $f$ בנקודה $1$? אם $f$ רציפה שם, $f(1)$ הוא הגבול של $f(x)$ כש-$x\to1$. פרקו את $x^3-1$
+      לגורמים.
     commonWrong:
-      - value: 0.00498756211
+      - value: 0
         feedback: >-
-          זה הערך בקצה $x=1$. ההפרש הכי גדול דווקא ב-$x=0$, שם המכנה $\sqrt{x^2+\frac1n}+|x|$ הכי קטן.
-        misconception: MC-c4-sup-at-wrong-point
-      - value: 0.01
+          הערך ב-$1$ אינו חופשי, ואינו $0$ "כי הנוסחה לא מוגדרת שם". הגבול במידה שווה של פונקציות רציפות רציף, ולכן
+          $f(1)$ חייב להיות הגבול של $f(x)$ כש-$x\to1$.
+        misconception: MC-c4-limit-ignores-endpoint
+      - value: 2
         feedback: >-
-          ב-$x=0$ ההפרש הוא $\sqrt{\frac1n}$, לא $\frac1n$: שכחתם את השורש.
+          הפירוק שגוי: $x^3-1=(x-1)(x^2+x+1)$, לא $(x-1)(x^2+1)$. בדקו בהצבה $x=2$: $7=1\cdot7$.
 
   - id: Q-4.3-converse
     type: twotier
-    objectives: [OBJ-4.3-1]
+    objectives: [OBJ-4.3-2]
     level: mid
     qualitative: true
     prompt: >-
@@ -144,12 +120,12 @@ questions:
         feedback: >-
           בדיוק. הטענה בשאלה היא הטענה ההפוכה, "אם הגבול רציף, אז ההתכנסות במידה שווה", והיא אינה שקולה למשפט. גבול
           לא רציף מוכיח שההתכנסות אינה במידה שווה (הקונטרפוזיטיב), וגבול רציף לא מוכיח שום דבר בלי הנחות נוספות (כמו
-          אלה של דיני).
-      - text: 'הקטע $[0,1]$ סגור וחסום, ולכן לפי משפט דיני ההתכנסות במידה שווה'
+          אלה של משפט דיני, בשיעור 4.4).
+      - text: 'הקטע $[0,1]$ סגור וחסום, ובקטע כזה התכנסות נקודתית של פונקציות רציפות לגבול רציף היא במידה שווה'
         feedback: >-
-          דיני דורש גם מונוטוניות ב-$n$. ב-$x=\frac13$ הערכים הם $0.3,\ 0.46,\ 0.5,\ 0.48,\dots$: עולים ואחר כך
-          יורדים.
-        misconception: MC-c4-dini-drop-hypothesis
+          הקטע לא מציל דבר: הדוגמה הנגדית חיה בתוך $[0,1]$ עצמו. ב-$\frac{nx}{1+n^2x^2}$ הגבעה בגובה $\frac12$ נודדת אל
+          $0$, ו-$\sup_{[0,1]}f_n=\frac12$ לכל $n$, אף שהקטע סגור וחסום והגבול רציף.
+        misconception: MC-c4-continuous-limit-uniform
       - text: 'אם ההתכנסות לא הייתה במידה שווה, הגבול לא היה רציף'
         feedback: >-
           זו לא הצורה השקולה של המשפט. המשפט אומר "אם ההתכנסות במידה שווה, אז הגבול רציף", והצורה השקולה שלו
@@ -158,114 +134,103 @@ questions:
           בודקת, והיא אינה נכונה.
         misconception: MC-c4-continuous-limit-uniform
 
-  - id: Q-4.3-dini-apply
-    type: multi
-    objectives: [OBJ-4.3-2, OBJ-4.3-3]
+  - id: Q-4.3-jump-shrinks
+    type: twotier
+    objectives: [OBJ-4.3-1]
     level: mid
+    qualitative: true
     prompt: >-
-      לאילו מהסדרות הבאות משפט דיני **חל** (כל ההנחות מתקיימות)? סמנו את כולן. (ידוע ש-$\left(1+\frac xn\right)^n$
-      עולה ב-$n$ לכל $x\ge0$.)
+      $f_n\to f$ במידה שווה בקטע $[-1,1]$, ואף אחת מהפונקציות $f_n$ אינה רציפה בנקודה $0$. נכון או לא נכון: $f$ אינה
+      רציפה ב-$0$.
     choices:
-      - text: '$\left(1+\frac xn\right)^n\to e^x$ בקטע $[0,1]$'
+      - text: לא נכון
         correct: true
         feedback: >-
-          נכון: קטע סגור, $f_n$ ו-$e^x$ רציפות, והסדרה עולה. לכן ההתכנסות במידה שווה.
-      - text: '$\sqrt{x^2+\frac1n}\to|x|$ בקטע $[-1,1]$'
+          נכון. משפט 4.3.1 אומר מה קורה כש-$f_n$ **רציפות**; כשהן אינן רציפות הוא לא אומר דבר, והגבול יכול להיות רציף
+          (ראו את הנימוק הנכון).
+      - text: נכון
+        feedback: >-
+          כשהנחה של משפט נכשלת, המשפט פשוט לא אומר דבר. כאן הקפיצות של $f_n$ יכולות לקטון לאפס: $f_n=\frac1n$
+          ב-$[0,1]$ ו-$f_n=0$ ב-$[-1,0)$ קופצות ב-$0$, ומתכנסות במידה שווה לפונקציה $0$, שהיא רציפה.
+        misconception: MC-c4-lost-hypothesis-disproves
+    reasons:
+      - text: 'הקפיצות יכולות לקטון לאפס: $f_n=\frac1n$ ב-$[0,1]$ ו-$f_n=0$ ב-$[-1,0)$ קופצות ב-$0$, ומתכנסות במידה שווה ל-$0$'
         correct: true
         feedback: >-
-          נכון: הסדרה יורדת ב-$n$, כולן רציפות, $|x|$ רציפה, והקטע סגור.
-      - text: '$x^n\to0$ בקטע $[0,1)$'
+          בדיוק. $|f_n(x)-0|\le\frac1n$ לכל $x$, כלומר $d_n=\frac1n\to0$, ולפי משפט 4.2.2 ההתכנסות במידה שווה. כל $f_n$
+          קופצת ב-$0$ בגובה $\frac1n$ (מימין הערכים $\frac1n$, משמאל $0$), והגבול $0$ רציף.
+      - text: 'זה הקונטרפוזיטיב של משפט 4.3.1: אם $f_n$ אינן רציפות, גם הגבול אינו רציף'
         feedback: >-
-          הקטע אינו סגור. ואכן ההתכנסות שם אינה במידה שווה: $\sup_{[0,1)}x^n=1$.
-        misconception: MC-c4-dini-any-interval
-      - text: '$x^n$ בקטע $[0,1]$'
+          זה לא הקונטרפוזיטיב. ההנחות של המשפט הן "$f_n$ רציפות" ו"ההתכנסות במידה שווה", והמסקנה "$f$ רציפה". הקונטרפוזיטיב:
+          אם $f$ אינה רציפה ב-$x_0$, אז לפחות אחת ההנחות נכשלת. מכך ש**הנחה** נכשלת לא נובע דבר על המסקנה.
+        misconception: MC-c4-lost-hypothesis-disproves
+      - text: 'התכנסות במידה שווה מעבירה לגבול כל תכונה של הפונקציות $f_n$, ולכן גם את הקפיצה'
         feedback: >-
-          פונקציית הגבול אינה רציפה ב-$1$, ולכן דיני לא חל (וההתכנסות אכן אינה במידה שווה).
-        misconception: MC-c4-dini-drop-hypothesis
-      - text: '$nxe^{-nx^2}\to0$ בקטע $[0,1]$'
-        feedback: >-
-          הסדרה אינה מונוטונית ב-$n$: ב-$x=\frac12$ הערכים $0.39,\ 0.61,\ 0.71,\ 0.74,\ 0.72,\dots$ עולים ואחר כך
-          יורדים. והסופרמום $\sqrt{\frac{n}{2e}}\to\infty$.
-        misconception: MC-c4-dini-drop-hypothesis
+          היא מעבירה תכונות מסוימות, כמו רציפות, ולא כל תכונה. קפיצה שגודלה $\frac1n$ נעלמת בגבול: הגבול של
+          $f_n=\frac1n$ ב-$[0,1]$, $0$ ב-$[-1,0)$, הוא הפונקציה $0$.
+        misconception: MC-c4-lost-hypothesis-disproves
 
-  - id: Q-4.3-dini-numeric
+  - id: Q-4.3-limit-at-zero
     type: numeric
-    objectives: [OBJ-4.3-2]
+    objectives: [OBJ-4.3-3]
     level: mid
     prompt: >-
-      לפי משפט דיני $\left(1+\frac xn\right)^n\to e^x$ במידה שווה בקטע $[0,1]$. חשבו את
-      $\sup_{x\in[0,1]}\left|e^x-\left(1+\frac xn\right)^n\right|$ עבור $n=10$. תשובה מדויקת (אפשר לכתוב e, ו-^
-      לחזקה).
-    answer: 0.124539368359
+      הפונקציות $f_n$ רציפות בכל הישר, ומתכנסות ל-$f$ במידה שווה בכל קטע סגור וחסום (אבל לא בהכרח בכל הישר). ידוע
+      שלכל $x\ne0$ מתקיים $f(x)=\frac{1-\cos x}{x^2}$. חשבו את $f(0)$. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.5
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $e-\left(\frac{11}{10}\right)^{10}=e-1.1^{10}\approx0.12454$. ההפרש $h(x)=e^x-\left(1+\frac xn\right)^n$ עולה ב-$[0,1]$:
-      $h'(x)=e^x-\left(1+\frac xn\right)^{n-1}\ge e^x-\left(1+\frac xn\right)^n\ge0$. לכן הסופרמום הוא
-      $h(1)=e-\left(1+\frac1n\right)^n\to0$.
+      נכון, $f(0)=\frac12$. לפי מסקנה 4.3.3 $f$ רציפה בכל הישר: ההתכנסות במידה שווה בקטע $[-1,1]$, שמכיל סביבה של $0$,
+      מספיקה. לכן $f(0)=\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12$ (מסקנה 4.5.11 (ג) באינפי 1).
     wrongFeedback: >-
-      הראו ש-$e^x-\left(1+\frac xn\right)^n$ עולה ב-$x$ (גזרו), ולכן המקסימום בקצה $x=1$.
+      האם $f$ רציפה ב-$0$? ההתכנסות במידה שווה רק בקטעים סגורים וחסומים, אבל אחד מהם מכיל סביבה של $0$. ואם $f$ רציפה
+      שם, $f(0)$ הוא הגבול של $\frac{1-\cos x}{x^2}$ כש-$x\to0$.
     commonWrong:
       - value: 0
         feedback: >-
-          ב-$x=0$ ההפרש $0$, אבל זו נקודת המינימום. הסופרמום מתקבל בקצה השני.
-        misconception: MC-c4-sup-at-wrong-point
-      - value: 2.59374246
+          הערך ב-$0$ אינו חופשי. רציפות היא תכונה מקומית: לא צריך התכנסות במידה שווה בכל הישר כדי ש-$f$ תהיה רציפה ב-$0$;
+          מספיק הקטע $[-1,1]$. לכן $f(0)$ חייב להיות הגבול של $f(x)$ כש-$x\to0$.
+        misconception: MC-c4-continuity-needs-global-uniform
+      - value: 1
         feedback: >-
-          $1.1^{10}\approx2.594$ הוא $f_{10}(1)$ עצמו. השאלה היא על ההפרש מ-$e$.
+          זה הגבול של $\frac{\sin x}{x}$. כאן $1-\cos x=2\sin^2\frac x2$, ולכן $\frac{1-\cos x}{x^2}=\frac12\left(\frac{\sin(x/2)}{x/2}\right)^2\to\frac12$.
+      - value: 2
+        feedback: >-
+          הפכתם את המנה: $\frac{x^2}{1-\cos x}\to2$, אבל $f(x)=\frac{1-\cos x}{x^2}\to\frac12$.
 
-  - id: Q-4.3-hypothesis-continuity
-    type: mc
+  - id: Q-4.3-which-suffice
+    type: multi
     objectives: [OBJ-4.3-3]
-    level: basic
+    level: mid
     qualitative: true
     prompt: >-
-      $f_n$ היא הפונקציה המציינת של $\left(0,\frac1n\right)$ בקטע $[0,1]$ (שווה $1$ בקטע הזה ו-$0$ מחוצה לו). הסדרה
-      יורדת ב-$n$, שואפת ל-$0$ בכל נקודה, ו-$\sup_{[0,1]}f_n=1$. איזו הנחה של משפט דיני נכשלת?
+      הפונקציות $f_n$ רציפות בקרן $(0,\infty)$ ומתכנסות נקודתית ל-$f$ בקרן הזו. אילו מהתנאים הבאים מבטיחים, כל אחד
+      לבדו, ש-$f$ רציפה **בכל** $(0,\infty)$? סמנו את כולם.
     choices:
-      - text: 'הפונקציות $f_n$ אינן רציפות'
+      - text: '$f_n\to f$ במידה שווה בכל קטע $[a,b]$ עם $0<a<b$'
         correct: true
         feedback: >-
-          נכון. $f_n$ קופצת ב-$0$ וב-$\frac1n$. כל שאר ההנחות מתקיימות, וההתכנסות אינה במידה שווה: לכן רציפות $f_n$
-          הכרחית.
-      - text: 'הסדרה אינה מונוטונית ב-$n$'
-        feedback: >-
-          $\left(0,\frac1{n+1}\right)\subset\left(0,\frac1n\right)$, ולכן $f_{n+1}\le f_n$ בכל נקודה: הסדרה יורדת.
-        misconception: MC-c4-dini-drop-hypothesis
-      - text: 'פונקציית הגבול אינה רציפה'
-        feedback: >-
-          הגבול הוא $0$ בכל נקודה, כולל $0$ (כי $0\notin\left(0,\frac1n\right)$): פונקציה רציפה.
-        misconception: MC-c4-limit-ignores-endpoint
-      - text: 'כל ההנחות מתקיימות, ולכן ההתכנסות במידה שווה'
-        feedback: >-
-          הסופרמום $1$ לכל $n$, ולכן ההתכנסות אינה במידה שווה, ומכאן שאחת ההנחות חייבת להיכשל: $f_n$ אינן רציפות.
-        misconception: MC-c4-dini-drop-hypothesis
-
-  - id: Q-4.3-hypothesis-compact
-    type: mc
-    objectives: [OBJ-4.3-3]
-    level: basic
-    qualitative: true
-    prompt: >-
-      $x^n\to0$ בקטע $[0,1)$: הסדרה יורדת ב-$n$, כל $x^n$ רציפה והגבול $0$ רציף, ובכל זאת ההתכנסות אינה במידה שווה.
-      איזו הנחה של משפט דיני נכשלת?
-    choices:
-      - text: 'הקטע אינו סגור'
+          נכון. זה ה"בפרט" של מסקנה 4.3.3: $(0,\infty)$ הוא קטע, וההתכנסות במידה שווה בכל קטע סגור וחסום שמוכל בו.
+      - text: '$f_n\to f$ במידה שווה בכל קרן $[a,\infty)$ עם $a>0$'
         correct: true
         feedback: >-
-          נכון. בהוכחת דיני בוחרים נקודות $x_k$ עם $f_{n_k}(x_k)\ge\varepsilon$ ומשתמשים בבולצאנו-ויירשטראס כדי
-          שגבול תת-סדרה יהיה **בתחום**. כאן $x_k\to1\notin[0,1)$.
-      - text: 'הגבול אינו רציף'
+          נכון. לכל $x_0>0$ ניקח $a=\frac{x_0}2$ ו-$r=\frac{x_0}2$: הסביבה $(x_0-r,x_0+r)$ מוכלת ב-$[a,\infty)$, ושם
+          ההתכנסות במידה שווה. לפי מסקנה 4.3.3, $f$ רציפה ב-$x_0$.
+      - text: '$f_n\to f$ במידה שווה בקרן $[1,\infty)$'
         feedback: >-
-          בתחום $[0,1)$ הגבול הוא $0$, רציף. הנקודה $1$, שבה הגבול של $x^n$ קופץ, אינה בתחום.
-        misconception: MC-c4-limit-ignores-endpoint
-      - text: 'אף הנחה לא נכשלת: ההתכנסות במידה שווה'
+          זה אומר משהו רק ליד נקודות של $(1,\infty)$. ב-$(0,1)$ ההתכנסות עשויה להיות נקודתית בלבד, וגבול נקודתי של רציפות
+          יכול לקפוץ: $f_n(x)=\frac{(2x)^n}{1+(2x)^n}$ מקיימות $|f_n(x)-1|=\frac{1}{1+(2x)^n}\le\frac1{1+2^n}$ ב-$[1,\infty)$,
+          כלומר במידה שווה שם, והגבול ($0$ ב-$\left(0,\frac12\right)$, $\frac12$ ב-$\frac12$, $1$ אחר כך) קופץ ב-$\frac12$.
+        misconception: MC-c4-pointwise-keeps-continuity
+      - text: 'כל $f_n$ חסומה ב-$(0,\infty)$, וגם $f$ חסומה'
         feedback: >-
-          $x_n=2^{-1/n}\in[0,1)$ נותנת $x_n^{\,n}=\frac12$, ולכן הסופרמום לא שואף לאפס. דיני דורש קטע סגור.
-        misconception: MC-c4-dini-any-interval
+          חסימות אינה קשורה לרציפות של הגבול: הפונקציות $\frac{(2x)^n}{1+(2x)^n}$ מקבלות ערכים בין $0$ ל-$1$, וגם הגבול
+          שלהן, ובכל זאת הוא קופץ ב-$\frac12$. גבול נקודתי של רציפות אינו בהכרח רציף.
+        misconception: MC-c4-pointwise-keeps-continuity
 
   - id: Q-4.3-local-continuity
     type: twotier
-    objectives: [OBJ-4.3-1]
+    objectives: [OBJ-4.3-3]
     level: exam
     qualitative: true
     prompt: >-
@@ -323,89 +288,3 @@ questions:
     wrongFeedback: >-
       הסדר: $\varepsilon$, אחריו $N$ (במידה שווה), אחריו $\delta$ (רציפות של $f_N$ האחת שנבחרה), ובסוף אי-שוויון
       המשולש.
-
-  - id: Q-4.3-dini-atan
-    type: twotier
-    objectives: [OBJ-4.3-2]
-    level: exam
-    qualitative: true
-    prompt: >-
-      $f_n(x)=n\arctan\frac xn$ בקטע $[0,1]$. האם $f_n$ מתכנסות ל-$x$ במידה שווה בקטע $[0,1]$?
-    choices:
-      - text: כן
-        correct: true
-        feedback: >-
-          נכון. כל ההנחות של משפט דיני מתקיימות (ראו את הנימוק הנכון). בדיקה מספרית: ב-$x=1$ הערכים
-          $\arctan1\approx0.7854$, $2\arctan\frac12\approx0.9273$, $3\arctan\frac13\approx0.9653$ עולים אל $1$. כאן אפשר גם
-          ישירות: ההפרש $x-f_n(x)$ עולה ב-$x$ (הנגזרת שלו $\frac{x^2}{n^2+x^2}\ge0$), ולכן
-          $d_n=1-n\arctan\frac1n$, ששואף ל-$0$ (שלב (2) של הנימוק הנכון, עם $x=1$).
-      - text: לא
-        feedback: >-
-          $f_n$ רציפות, הגבול $x$ רציף, הקטע סגור וחסום, ובכל נקודה הסדרה עולה ב-$n$: משפט דיני חל, וההתכנסות במידה
-          שווה. ואם חשבתם שהגבול אינו $x$ כי $\arctan\frac xn\to0$: זו צורה $\infty\cdot0$, ו-$n\arctan\frac xn=x\cdot\frac{\arctan(x/n)}{x/n}\to x$
-          ל-$x>0$.
-        misconception: MC-c4-indeterminate-form
-    reasons:
-      - text: 'משפט דיני: כל $f_n$ רציפה, הגבול הנקודתי $x$ רציף, $[0,1]$ סגור וחסום, ובכל $x$ הסדרה $f_n(x)$ עולה ב-$n$, כי $f_n(x)=x\,\psi\left(\frac xn\right)$ ו-$\psi(u)=\frac{\arctan u}{u}$ יורדת ב-$u>0$'
-        correct: true
-        feedback: >-
-          בדיוק, וכך בודקים כל הנחה.
-
-          (1) כל $f_n$ רציפה: הרכבה ומכפלה של רציפות.
-
-          (2) ב-$x=0$ כל הערכים $n\arctan0=0$. ל-$x>0$, $\frac xn\to0$. לפי הגדרת הנגזרת (הגדרה 6.1.1 באינפי 1) ו-$\arctan'0=1$
-          (משפט 6.3.5 שם), $\frac{\arctan h}{h}\to1$ כש-$h\to0$; לפי צורת היינה, $f_n(x)=x\,\psi\left(\frac xn\right)\to x$.
-          הגבול $x$ רציף.
-
-          (3) $[0,1]$ סגור וחסום.
-
-          (4) $\psi'(u)=\frac{k(u)}{u^2}$ עם $k(u)=\frac{u}{1+u^2}-\arctan u$. $k(0)=0$ ו-$k'(u)=-\frac{2u^2}{(1+u^2)^2}\le0$, ולכן
-          $k(u)\le0$ ל-$u\ge0$ (משפט 6.7.1 באינפי 1: נגזרת אי-חיובית, פונקציה יורדת), ו-$\psi$ יורדת ב-$(0,\infty)$. כש-$n$
-          גדל, $\frac xn$ קטן, $\psi\left(\frac xn\right)$ גדל, ולכן $f_n(x)$ עולה; ב-$x=0$ הסדרה קבועה.
-
-          לפי משפט 4.3.4, $f_n\rightrightarrows x$ ב-$[0,1]$.
-      - text: 'כן, כי $f_n$ רציפות והגבול $x$ רציף, וגבול רציף של פונקציות רציפות מבטיח התכנסות במידה שווה'
-        feedback: >-
-          זו הטענה ההפוכה של משפט 4.3.1, "אם הגבול רציף, אז ההתכנסות במידה שווה", והיא אינה נכונה: האוהל $T_n$ רציף,
-          גבולו $0$ רציף, ו-$T_n\left(\frac1n\right)=1$ לכל $n$. המסקנה כאן נכונה, אבל רק כי גם שאר ההנחות של דיני
-          מתקיימות, ובפרט המונוטוניות.
-        misconception: MC-c4-continuous-limit-uniform
-      - text: 'לא, כי $\frac{\arctan u}{u}$ אינה מוגדרת ב-$u=0$, ולכן הגבול קופץ ב-$x=0$'
-        feedback: >-
-          $f_n(0)=n\arctan0=0$ מוגדרת, והגבול ב-$0$ הוא $0$, בדיוק הערך של $x$ שם. המנה $\psi$ היא רק כלי לחישוב ב-$x>0$;
-          את הנקודה $x=0$ בודקים לחוד, והגבול $x$ רציף בכל $[0,1]$.
-        misconception: MC-c4-limit-ignores-endpoint
-      - text: 'לא, כי הסדרה עולה ב-$n$ ולא יורדת, ולכן משפט דיני אינו חל, וההתכנסות אינה במידה שווה'
-        feedback: >-
-          שתי טעויות. משפט 4.3.4 מרשה מונוטוניות בכל כיוון, ואפילו כיוון שמשתנה מנקודה לנקודה. ובכל מקרה, כשהנחה של
-          משפט נכשלת המשפט פשוט לא אומר דבר; זו אינה הוכחה שההתכנסות אינה במידה שווה (דוגמה 6 בשיעור).
-        misconception: MC-c4-dini-drop-hypothesis
-
-  - id: Q-4.3-dini-proof
-    type: rank
-    objectives: [OBJ-4.3-2]
-    level: exam
-    prompt: >-
-      הוכחת משפט דיני למקרה היורד: $f_n$ רציפות ב-$[a,b]$, $f_n(x)\ge f_{n+1}(x)$ לכל $x$, $f_n\to f$ נקודתית ו-$f$
-      רציפה. נסמן $g_n=f_n-f$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: g
-        label: '$g_n$ רציפות, $g_n\ge g_{n+1}\ge0$, ו-$g_n(x)\to0$ לכל $x$.'
-      - id: negate
-        label: 'נניח בשלילה שאין התכנסות במידה שווה: יש $\varepsilon>0$, אינדקסים $n_1<n_2<\cdots$ ונקודות $x_k\in[a,b]$ עם $g_{n_k}(x_k)\ge\varepsilon$.'
-      - id: bw
-        label: 'לפי בולצאנו-ויירשטראס יש תת-סדרה של $x_k$ שמתכנסת לנקודה $x_0$, ו-$x_0\in[a,b]$ כי הקטע סגור. נעבור אליה.'
-      - id: mono
-        label: 'נקבע $m$. לכל $k$ עם $n_k\ge m$: $g_m(x_k)\ge g_{n_k}(x_k)\ge\varepsilon$ (מונוטוניות).'
-      - id: cont
-        label: 'נשאיף $k\to\infty$; $g_m$ רציפה ב-$x_0$, ולכן $g_m(x_0)\ge\varepsilon$, לכל $m$.'
-      - id: contra
-        label: 'זה סותר את $g_m(x_0)\to0$. לכן $f_n\to f$ במידה שווה ב-$[a,b]$.'
-    order: [g, negate, bw, mono, cont, contra]
-    correctFeedback: >-
-      נכון. כל הנחה נכנסת במקום אחד: הקטע הסגור ב-$x_0\in[a,b]$, המונוטוניות במעבר מ-$g_{n_k}$ ל-$g_m$, הרציפות של
-      $f_n$ ושל $f$ ברציפות של $g_m$, וההתכנסות הנקודתית בסתירה.
-    wrongFeedback: >-
-      זו הוכחה בשלילה: קודם שוללים את ההתכנסות במידה שווה ומקבלים נקודות "רעות", אחר כך מוצאים להן נקודת הצטברות,
-      ורק אז משתמשים במונוטוניות וברציפות כדי להגיע לסתירה בנקודה הזאת.

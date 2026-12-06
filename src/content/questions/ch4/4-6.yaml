@@ -1,0 +1,314 @@
+# Lesson 4.6 — term-by-term differentiation.
+# Objectives (src/course.ts):
+#   OBJ-4.6-1  state and prove term-by-term differentiation (continuous derivatives converging uniformly, convergence at one point)
+#   OBJ-4.6-2  every hypothesis is needed; uniform convergence of the functions themselves does not allow it
+#   OBJ-4.6-3  decide in a given problem whether term-by-term differentiation is allowed, and compute the derivative of the limit
+# Split of 2026-12-06: six questions moved from the old bank of 4.4 (Q-4.4-termwise-statement, sqrt-trap, sin-expr,
+# deriv-at-zero, arctan, termwise-proof), renamed Q-4.6-…; four new ones (g-continuous, which-drop, integral-anchor,
+# moving-anchor).
+# Recomputed 2026-12-06 (sympy / mpmath, scratchpad rc46.py and screens/tools/cas.py):
+#   (x/(1+nx²))' = (1 − nx²)/(1 + nx²)², sup_{x≥0} x/(1+4x²) = 1/4 = 1/(2√4); (arctan(nx)/n)' = 1/(1 + n²x²);
+#   (√(x² + 1/n))' = x/√(x² + 1/n); 2 + ∫₀ˣ cos t dt = 2 + sin x; sup_{[0,1]} xⁿ/n = 1/n.
+#   moving-anchor: f(x) = π/2 + ∫₁ˣ dt/(1+t²) = π/4 + arctan x; f(0) = π/4 = 0.785398; f_n(1/n) by quadrature: 0.986138
+#   (n = 10), 0.805409 (n = 100), 0.787398 (n = 1000); |cos(t/n) − 1|/(1+t²) ≤ t²/(2n²) ≤ 2/n² on [0, 2].
+#   Format hint values 3π/8 = 1.1781, ln5/2 = 0.8047, 2√3 = 3.4641, e − 1 = 1.7183: none within 0.001 of π/4, π/2, 0, −π/4.
+chapter: 4
+questions:
+  - id: Q-4.6-termwise-statement
+    type: mc
+    objectives: [OBJ-4.6-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f_n$ גזירות ברציפות בקטע $[a,b]$ (כל $f_n'$ רציפה). אילו הנחות מבטיחות ש-$f_n$ מתכנסות לפונקציה גזירה $f$
+      עם $f'=\lim f_n'$?
+    choices:
+      - text: 'יש נקודה $x_0\in[a,b]$ שבה $f_n(x_0)$ מתכנסת, ו-$f_n''$ מתכנסות במידה שווה ב-$[a,b]$'
+        correct: true
+        feedback: >-
+          נכון: זה המשפט על גזירה איבר-איבר, בגרסה עם נגזרות רציפות שמוכחת דרך המשפט היסודי. המסקנה: $f_n\to f$ במידה
+          שווה ב-$[a,b]$, $f$ גזירה, ו-$f'=\lim f_n'$. (המשפט נכון גם כש-$f_n$ רק גזירות, בהוכחה אחרת דרך משפט
+          לגרנז'.)
+      - text: '$f_n\to f$ במידה שווה ב-$[a,b]$'
+        feedback: >-
+          לא מספיק: $\sqrt{x^2+\frac1n}\to|x|$ במידה שווה ב-$[-1,1]$, והגבול אינו גזיר ב-$0$.
+        misconception: MC-c4-uniform-allows-derivative
+      - text: '$f_n\to f$ נקודתית ו-$f_n''$ מתכנסות נקודתית'
+        feedback: >-
+          $\frac{x}{1+nx^2}\to0$ ו-$f_n'(0)=1\to1$, בעוד $f'(0)=0$. התכנסות נקודתית של הנגזרות לא מספיקה.
+        misconception: MC-c4-limit-derivative-swap
+      - text: '$f_n''$ מתכנסות במידה שווה ב-$[a,b]$ (בלי שום תנאי על $f_n$ עצמן)'
+        feedback: >-
+          $f_n=n$ (קבועות): $f_n'=0$ מתכנסות במידה שווה, ו-$f_n$ אינן מתכנסות בשום נקודה. הנגזרות קובעות את $f_n$ רק
+          עד קבוע.
+        misconception: MC-c4-termwise-forget-value
+
+  - id: Q-4.6-g-continuous
+    type: mc
+    objectives: [OBJ-4.6-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      בהוכחת המשפט על גזירה איבר-איבר ($f_n$ גזירות ברציפות ב-$[a,b]$, $f_n(x_0)\to c$, $f_n'\to g$ במידה שווה) משתמשים
+      בכך ש-$g$ רציפה. מאיפה זה נובע, ולמה צריך את זה?
+    choices:
+      - text: 'כל $f_n''$ רציפה ו-$f_n''\to g$ במידה שווה, ולכן $g$ רציפה; בזכות זה $g$ אינטגרבילית, והפונקציה הצוברת שלה גזירה עם נגזרת $g$'
+        correct: true
+        feedback: >-
+          נכון. זה משפט 4.3.1 על הנגזרות. הרציפות משמשת פעמיים: כדי שהמועמד $f(x)=c+\int_{x_0}^xg$ יהיה מוגדר, וכדי
+          שהמשפט היסודי ייתן $f'=g$ בכל נקודה.
+      - text: '$g$ רציפה כי היא גבול נקודתי של הפונקציות הרציפות $f_n''$'
+        feedback: >-
+          גבול נקודתי של פונקציות רציפות אינו חייב להיות רציף: $x^n$ בקטע $[0,1]$ קופצת בגבול ב-$1$. הרציפות של $g$
+          נובעת מכך שההתכנסות של $f_n'$ **במידה שווה**.
+        misconception: MC-c4-pointwise-keeps-continuity
+      - text: '$g$ רציפה כי היא הנגזרת של פונקציית הגבול $f$'
+        feedback: >-
+          זה מעגלי: ש-$f$ גזירה ו-$f'=g$ זו המסקנה של המשפט, וההוכחה משתמשת ברציפות של $g$ כדי להגיע אליה. וחוץ מזה,
+          גם נגזרת של פונקציה גזירה אינה חייבת להיות רציפה ($x^2\sin\frac1x$ עם הערך $0$ ב-$0$).
+        misconception: MC-c4-limit-derivative-swap
+      - text: 'לא צריך שום רציפות: המשפט היסודי נותן $\left(\int_{x_0}^xg\right)''=g(x)$ לכל $g$ אינטגרבילית'
+        feedback: >-
+          המשפט היסודי נותן את הנגזרת רק בנקודות שבהן $g$ רציפה. עם $g=\operatorname{sgn}$ בקטע $[-1,1]$ הפונקציה
+          הצוברת היא $|x|-1$, שאינה גזירה ב-$0$.
+        misconception: MC-c4-uniform-allows-derivative
+
+  - id: Q-4.6-termwise-proof
+    type: rank
+    objectives: [OBJ-4.6-1]
+    level: mid
+    prompt: >-
+      הוכחת המשפט על גזירה איבר-איבר בגרסה עם נגזרות רציפות: $f_n$ גזירות ברציפות ב-$[a,b]$, $f_n(x_0)\to c$ עבור
+      $x_0\in[a,b]$, ו-$f_n'\to g$ במידה שווה ב-$[a,b]$. צריך: $f_n\to f$ במידה שווה, ו-$f'=g$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: gcont
+        label: '$g$ רציפה: גבול במידה שווה של הפונקציות הרציפות $f_n''$ (שיעור 4.3).'
+      - id: define
+        label: '$g$ רציפה ולכן אינטגרבילית; נגדיר $f(x)=c+\int_{x_0}^x g(t)\,dt$.'
+      - id: ftc
+        label: 'לפי נוסחת ניוטון-לייבניץ $f_n(x)=f_n(x_0)+\int_{x_0}^x f_n''(t)\,dt$, ולכן $f_n(x)-f(x)=\left(f_n(x_0)-c\right)+\int_{x_0}^x\left(f_n''-g\right)dt$.'
+      - id: estimate
+        label: '$|f_n(x)-f(x)|\le|f_n(x_0)-c|+(b-a)\sup_{[a,b]}|f_n''-g|$, וזה לא תלוי ב-$x$ ושואף ל-$0$: $f_n\to f$ במידה שווה.'
+      - id: derivative
+        label: '$g$ רציפה, ולכן לפי המשפט היסודי $f$ גזירה ו-$f''=g=\lim f_n''$.'
+    order: [gcont, define, ftc, estimate, derivative]
+    correctFeedback: >-
+      נכון. ההוכחה עוברת דרך האינטגרל: החלפת גבול ואינטגרל (התכנסות במידה שווה של הנגזרות) ואחריה המשפט היסודי.
+      הנקודה $x_0$ נותנת את הקבוע $c$.
+    wrongFeedback: >-
+      קודם מבטיחים ש-$g$ רציפה (כדי שיהיה לה אינטגרל, והוא יהיה גזיר), אחר כך מגדירים את המועמד $f$, כותבים את
+      ההפרש $f_n-f$ בעזרת המשפט היסודי, מעריכים אותו במידה שווה, ובסוף גוזרים.
+
+  - id: Q-4.6-sqrt-trap
+    type: twotier
+    objectives: [OBJ-4.6-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם $f_n$ גזירות בקטע $[-1,1]$ ו-$f_n\to f$ במידה שווה שם, אז $f$ גזירה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $f_n(x)=\sqrt{x^2+\frac1n}$ גזירות, $\sup_{[-1,1]}\left|f_n-|x|\right|=\frac{1}{\sqrt n}\to0$ (בנקודה
+          $0$), והגבול $|x|$ אינו גזיר ב-$0$.
+      - text: נכון
+        feedback: >-
+          התכנסות במידה שווה שולטת בערכים, לא בשיפועים. $\sqrt{x^2+\frac1n}$ קרובות ל-$|x|$ במידה שווה, והפינה של
+          $|x|$ ב-$0$ נשארת.
+        misconception: MC-c4-uniform-allows-derivative
+    reasons:
+      - text: 'במשפט על גזירה איבר-איבר צריך ש-$f_n''$ יתכנסו במידה שווה; כאן $f_n''(x)=\frac{x}{\sqrt{x^2+1/n}}$ שואפות לפונקציית הסימן, שאינה רציפה'
+        correct: true
+        feedback: >-
+          בדיוק. ולכן (שיעור 4.3) ההתכנסות של הנגזרות אינה במידה שווה, וההנחה של המשפט נכשלת.
+      - text: 'גבול במידה שווה של פונקציות רציפות הוא רציף, וכך גם עם גזירות'
+        feedback: >-
+          המשפט על רציפות לא עובר לגזירות. $|x|$ רציפה (כמו שהמשפט מבטיח) ואינה גזירה.
+        misconception: MC-c4-uniform-allows-derivative
+      - text: 'ההתכנסות אינה במידה שווה, כי ב-$0$ ההפרש הוא $\frac1{\sqrt n}$'
+        feedback: >-
+          $\frac1{\sqrt n}\to0$, וזה הסופרמום: ההתכנסות **כן** במידה שווה. הכשל הוא בגזירות.
+        misconception: MC-c4-sup-at-wrong-point
+
+  - id: Q-4.6-arctan
+    type: mc
+    objectives: [OBJ-4.6-2, OBJ-4.6-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f_n(x)=\frac{\arctan(nx)}{n}$ בקטע $[-1,1]$: $\sup_{[-1,1]}|f_n|=\frac{\arctan n}{n}\to0$, ו-$f_n'(0)=1$ לכל
+      $n$ בעוד הגבול $0$. כל $f_n$ גזירה ברציפות. איזו הנחה של המשפט על גזירה איבר-איבר נכשלת?
+    choices:
+      - text: 'הנגזרות $f_n''(x)=\frac{1}{1+n^2x^2}$ אינן מתכנסות במידה שווה'
+        correct: true
+        feedback: >-
+          נכון. הן שואפות ל-$1$ ב-$0$ ול-$0$ בשאר הנקודות: גבול לא רציף של פונקציות רציפות, ולכן ההתכנסות אינה במידה
+          שווה (שיעור 4.3).
+      - text: 'הפונקציות $f_n$ אינן מתכנסות במידה שווה'
+        feedback: >-
+          הן כן: הסופרמום $\frac{\arctan n}{n}\le\frac{\pi}{2n}\to0$. וזה לא מה שהמשפט דורש: התכנסות במידה שווה של
+          $f_n$ לא מספיקה.
+        misconception: MC-c4-uniform-allows-derivative
+      - text: 'אין נקודה שבה $f_n$ מתכנסות'
+        feedback: >-
+          $f_n(0)=0$ לכל $n$: יש נקודה כזו, ולמעשה $f_n$ מתכנסות בכל נקודה.
+        misconception: MC-c4-termwise-forget-value
+      - text: 'כל ההנחות מתקיימות; המשפט מתיר להחליף רק בפנים הקטע, ו-$0$ היא נקודה מיוחדת'
+        feedback: >-
+          $0$ היא נקודה פנימית של $[-1,1]$, ולמשפט אין חריגים. כשהמסקנה נכשלת, אחת ההנחות נכשלת: כאן ההתכנסות של
+          הנגזרות.
+        misconception: MC-c4-limit-derivative-swap
+
+  - id: Q-4.6-which-drop
+    type: multi
+    objectives: [OBJ-4.6-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      במשפט על גזירה איבר-איבר ההנחות הן: $f_n$ גזירות ברציפות בקטע $[a,b]$, יש $x_0$ שבה $f_n(x_0)$ מתכנסת, ו-$f_n'$
+      מתכנסות במידה שווה ב-$[a,b]$. נתמקד רק בחלק הזה של המסקנה: $f_n$ מתכנסת נקודתית לפונקציה $f$ גזירה, ו-$f'=\lim f_n'$.
+      באילו מהשינויים הבאים בהנחות החלק הזה של המסקנה נשאר נכון תמיד? סמנו את כולם.
+    choices:
+      - text: 'מוותרים על ההנחה ש-$f_n''$ רציפות (ו-$f_n$ רק גזירות, חד-צדדית בקצוות)'
+        correct: true
+        feedback: >-
+          נכון. זו הגרסה הכללית (משפט 7.17 של רודין, בעיית האתגר הראשונה של שיעור 4.6): ההוכחה עוברת דרך משפט לגרנז'
+          במקום דרך האינטגרל, והמסקנה נשארת, ואפילו עם "במידה שווה".
+      - text: 'מחליפים את $[a,b]$ בישר כולו: $f_n$ גזירות ברציפות בישר, $f_n(x_0)$ מתכנסת, ו-$f_n''$ מתכנסות במידה שווה בישר'
+        correct: true
+        feedback: >-
+          נכון. התכנסות במידה שווה בישר נותנת התכנסות במידה שווה בכל קטע סגור וחסום, ולפי מסקנה 4.6.3 $f_n\to f$
+          נקודתית בישר ו-$f'=g$. מה שעלול להיכשל הוא רק "במידה שווה" של $f_n$ בישר כולו: $\frac xn$.
+      - text: 'מוותרים על ההנחה שיש נקודה שבה $f_n(x_0)$ מתכנסת'
+        feedback: >-
+          $f_n\equiv n$: $f_n'=0$ מתכנסות במידה שווה, ו-$f_n$ אינה מתכנסת באף נקודה. אין פונקציית גבול שאפשר לגזור.
+        misconception: MC-c4-termwise-forget-value
+      - text: 'מחליפים "$f_n''$ מתכנסות במידה שווה" ב"$f_n''$ מתכנסות נקודתית לפונקציה רציפה $g$"'
+        feedback: >-
+          לא מספיק: $F_n(x)=(n+2)x^{n+1}-(n+1)x^{n+2}$ ב-$[0,1]$ מקיימות $F_n(0)=0$ ו-$F_n'(x)=(n+1)(n+2)x^n(1-x)\to0$ בכל
+          נקודה (הגבעות של טענה 4.1.5 (א)), והגבול $0$ רציף. אבל $F_n\to0$ ב-$[0,1)$ ו-$F_n(1)=1$: הגבול קופץ ב-$1$, ולכן
+          אינו גזיר שם.
+        misconception: MC-c4-limit-derivative-swap
+      - text: 'מחליפים "$f_n''$ מתכנסות במידה שווה" ב"$f_n$ מתכנסות במידה שווה"'
+        feedback: >-
+          $|x|^{1+\frac1n}\to|x|$ במידה שווה ב-$[-1,1]$, כל אחת גזירה ברציפות, והגבול אינו גזיר ב-$0$ (טענה 4.6.2 (א)).
+        misconception: MC-c4-uniform-allows-derivative
+
+  - id: Q-4.6-sin-expr
+    type: expr
+    objectives: [OBJ-4.6-3]
+    level: mid
+    prompt: >-
+      $f_n$ גזירות ברציפות בקטע $[0,1]$, $f_n(0)=2+\frac1n$, ו-$f_n'(x)=\cos x+\frac{x^n}{n}$. מצאו את
+      $f=\lim_{n\to\infty}f_n$ (במשתנה x).
+    answer: '2 + sin(x)'
+    answerTex: '$f(x)=\lim f_n(0)+\int_0^x\cos t\,dt=2+\sin x$'
+    variables: [x]
+    domain: [0, 1]
+    correctFeedback: >-
+      נכון. $\sup_{[0,1]}\left|f_n'-\cos x\right|=\sup\frac{x^n}{n}=\frac1n\to0$, ו-$f_n(0)\to2$. לפי המשפט $f_n\to f$
+      במידה שווה, $f'=\cos x$ ו-$f(0)=2$, ולכן $f=2+\sin x$.
+    wrongFeedback: >-
+      בדקו ש-$f_n'\to\cos x$ במידה שווה ו-$f_n(0)$ מתכנסת; אז $f'=\cos x$, ואת הקבוע קובע $\lim f_n(0)$.
+    commonWrong:
+      - expr: 'sin(x)'
+        feedback: >-
+          הנגזרת קובעת את $f$ רק עד קבוע. $f(0)=\lim f_n(0)=2$, ולכן $f=2+\sin x$.
+        misconception: MC-c4-termwise-forget-value
+      - expr: 'cos(x)'
+        feedback: >-
+          $\cos x$ הוא הגבול של הנגזרות, כלומר $f'$. השאלה מבקשת את $f$ עצמה.
+
+  - id: Q-4.6-deriv-at-zero
+    type: numeric
+    objectives: [OBJ-4.6-3]
+    level: basic
+    prompt: >-
+      $f_n(x)=\frac{x}{1+nx^2}$ מתכנסות ל-$0$ במידה שווה בכל הישר (הסופרמום $\frac1{2\sqrt n}$). חשבו את
+      $\lim_{n\to\infty}f_n'(0)$.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f_n'(x)=\frac{1-nx^2}{(1+nx^2)^2}$, ולכן $f_n'(0)=1$ לכל $n$, בעוד $f'(0)=0$. ההנחה שנכשלת: $f_n'$ שואפות
+      לפונקציה שהיא $1$ ב-$0$ ו-$0$ בשאר הנקודות, לא רציפה, ולכן ההתכנסות שלהן אינה במידה שווה.
+    wrongFeedback: >-
+      גזרו לפי $x$ ב-$n$ קבוע והציבו $x=0$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $0=f'(0)$ הוא הנגזרת של הגבול. התכנסות במידה שווה של $f_n$ לא מעבירה את הנגזרות: $f_n'(0)=1$ לכל $n$.
+        misconception: MC-c4-uniform-allows-derivative
+
+  - id: Q-4.6-integral-anchor
+    type: twotier
+    objectives: [OBJ-4.6-1, OBJ-4.6-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f_n$ גזירות ברציפות בקטע $[0,1]$, $f_n'\to g$ במידה שווה ב-$[0,1]$, והסדרה $\int_0^1f_n$ מתכנסת. אין שום נתון על
+      הערכים של $f_n$ בנקודה מסוימת. נכון או לא נכון: $f_n$ מתכנסות במידה שווה ב-$[0,1]$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. נסמן $G_n(x)=\int_0^xf_n'$, $G(x)=\int_0^xg$. לפי נוסחת ניוטון-לייבניץ $f_n(x)=f_n(0)+G_n(x)$, ובאינטגרציה
+          על $[0,1]$: $f_n(0)=\int_0^1f_n-\int_0^1G_n$. לפי מסקנה 4.5.2 $G_n\to G$ במידה שווה, ולפי משפט 4.5.1
+          $\int_0^1G_n\to\int_0^1G$. לכן $f_n(0)$ מתכנסת, ומשפט 4.6.1 חל עם $x_0=0$.
+      - text: לא נכון
+        feedback: >-
+          ההנחה "$f_n(x_0)$ מתכנסת" אינה נתונה במפורש, אבל אפשר להוכיח אותה מהנתונים: $f_n(0)=\int_0^1f_n-\int_0^1G_n$
+          עם $G_n(x)=\int_0^xf_n'$, ושני המחוברים מתכנסים. הנגזרות קובעות את $f_n$ עד קבוע, והאינטגרל קובע את הקבוע.
+        misconception: MC-c4-lost-hypothesis-disproves
+    reasons:
+      - text: 'האינטגרל של $f_n$ קובע את הקבוע: $f_n(0)=\int_0^1f_n-\int_0^1\int_0^xf_n''(t)\,dt\,dx$, ושני המחוברים מתכנסים (שיעור 4.5), ולכן אפשר להפעיל את משפט 4.6.1'
+        correct: true
+        feedback: >-
+          בדיקה בדוגמה: $f_n(x)=x+c_n$, $f_n'=1$, ו-$\int_0^1f_n=\frac12+c_n$. אם האינטגרלים מתכנסים, גם
+          $f_n(0)=c_n=\int_0^1f_n-\frac12$ מתכנסת. בשאלה הכללית אותו חישוב, עם $\int_0^1G_n$ במקום $\frac12$.
+      - text: 'בלי נקודה שבה $f_n(x_0)$ מתכנסת המשפט אינו חל, ו-$f_n\equiv n$ מראה שהמסקנה נכשלת'
+        feedback: >-
+          ב-$f_n\equiv n$ גם $\int_0^1f_n=n$ מתבדרת, ולכן היא אינה עומדת בנתונים. "המשפט אינו חל ישירות" אינו "המסקנה
+          נכשלת": כאן אפשר להוכיח את ההנחה החסרה.
+        misconception: MC-c4-lost-hypothesis-disproves
+      - text: 'אם $\int_0^1f_n$ מתכנסת, $f_n$ מתכנסת נקודתית, ואז משפט 4.6.1 חל'
+        feedback: >-
+          התכנסות של האינטגרלים אינה נותנת התכנסות נקודתית: $f_n(x)=(-1)^n(2x-1)$ מקיימות $\int_0^1f_n=0$ לכל $n$, ו-$f_n(0)=(-1)^{n+1}$
+          אינה מתכנסת. כאן מה שמציל הוא ש-$f_n'$ מתכנסות במידה שווה.
+        misconception: MC-c4-limit-integral-swap
+
+  - id: Q-4.6-moving-anchor
+    type: numeric
+    objectives: [OBJ-4.6-3]
+    level: exam
+    prompt: >-
+      לכל $n$ ולכל $x\in[0,2]$ נגדיר $f_n(x)=\frac\pi2+\frac1n+\int_1^x\frac{\cos(t/n)}{1+t^2}\,dt$ (לאינטגרל אין נוסחה
+      סגורה). חשבו את $\lim_{n\to\infty}f_n\left(\frac1n\right)$, והצדיקו לעצמכם כל מעבר לגבול. תשובה מדויקת (למשל בכתיב
+      3pi/8, ln(5)/2, 2sqrt(3) או e-1).
+    answer: 0.785398163397
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי המשפט היסודי $f_n'(x)=\frac{\cos(x/n)}{1+x^2}$, רציפה, ו-$f_n(1)=\frac\pi2+\frac1n\to\frac\pi2$. לפי מסקנה
+      4.2.8 (ג) באינפי 1, $0\le1-\cos\frac xn\le\frac{x^2}{2n^2}$, ולכן $\sup_{[0,2]}\left|f_n'(x)-\frac1{1+x^2}\right|\le\frac{2}{n^2}\to0$.
+      לפי משפט 4.6.1 $f_n\to f$ **במידה שווה** ב-$[0,2]$, עם $f(x)=\frac\pi2+\int_1^x\frac{dt}{1+t^2}=\frac\pi4+\arctan x$.
+      הנקודה $\frac1n$ זזה, ולכן לא מספיק לדעת ש-$f_n(x)\to f(x)$ בכל $x$ קבוע:
+      $\left|f_n\left(\frac1n\right)-f(0)\right|\le\sup_{[0,2]}|f_n-f|+\left|f\left(\frac1n\right)-f(0)\right|\to0$, כי $f$ רציפה.
+      הגבול $f(0)=\frac\pi4$. (חישוב מספרי, בדיקה ולא הוכחה: $f_{100}\left(\frac1{100}\right)\approx0.80541$.)
+    wrongFeedback: >-
+      בדקו את שלוש ההנחות של משפט 4.6.1 עם $x_0=1$, מצאו את $f$ כ-$\lim f_n(1)+\int_1^xg$, ואז השתמשו בכך שההתכנסות
+      במידה שווה כדי לטפל בנקודה $\frac1n$ שזזה.
+    commonWrong:
+      - value: 1.5707963268
+        feedback: >-
+          $\frac\pi2=\lim f_n(1)$ הוא הערך של הגבול בנקודה $1$, לא ב-$0$. $f(0)=\frac\pi2+\int_1^0\frac{dt}{1+t^2}=\frac\pi2-\frac\pi4$.
+        misconception: MC-c4-termwise-forget-value
+      - value: 0
+        feedback: >-
+          זה $\arctan0$: הפונקציה הקדומה של $\frac1{1+x^2}$ שמתאפסת ב-$0$, בלי הקבוע. את הקבוע קובעת הנקודה $1$, שבה
+          $f(1)=\lim f_n(1)=\frac\pi2$.
+        misconception: MC-c4-termwise-forget-value
+      - value: -0.785398163397
+        feedback: >-
+          זה $\int_1^0\frac{dt}{1+t^2}$ לבדו. שכחתם להוסיף את $c=\lim f_n(1)=\frac\pi2$.
+        misconception: MC-c4-termwise-forget-value

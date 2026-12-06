@@ -79,7 +79,7 @@ questions:
       - label: ג
         points: 8
         type: twotier
-        objectives: [OBJ-4.4-3, OBJ-4.4-1]
+        objectives: [OBJ-4.5-3, OBJ-4.5-1]
         prompt: >-
           נכון או לא נכון: $\lim_{n\to\infty}\int_0^1f_n(x)\,dx=\int_0^1\lim_{n\to\infty}f_n(x)\,dx$.
         choices:
@@ -115,7 +115,7 @@ questions:
       - label: א
         points: 12
         type: open
-        objectives: [OBJ-4.1-1, OBJ-4.3-2]
+        objectives: [OBJ-4.1-1, OBJ-4.4-2]
         prompt: >-
           הוכיחו ש-$f_n(x)\to\ln x$ לכל $x>0$, ושההתכנסות במידה שווה בקטע $[1,2]$.
         solution:
@@ -158,7 +158,7 @@ questions:
       - label: ב
         points: 6
         type: numeric
-        objectives: [OBJ-4.4-1]
+        objectives: [OBJ-4.5-1]
         standalone: false
         prompt: >-
           חשבו את $\lim_{n\to\infty}\int_1^2f_n(x)\,dx$. תשובה מדויקת (אפשר לכתוב ln).
@@ -184,7 +184,7 @@ questions:
       - label: ג
         points: 7
         type: twotier
-        objectives: [OBJ-4.2-1, OBJ-4.3-3]
+        objectives: [OBJ-4.2-1, OBJ-4.4-3]
         prompt: >-
           האם $f_n\to\ln x$ במידה שווה בקטע $(0,1]$?
         choices:
@@ -265,7 +265,7 @@ questions:
       - label: ג
         points: 10
         type: open
-        objectives: [OBJ-4.4-3, OBJ-4.4-2, OBJ-4.2-2]
+        objectives: [OBJ-4.6-3, OBJ-4.6-1, OBJ-4.2-2]
         prompt: >-
           הוכיחו: (1) $f_n\to0$ במידה שווה ב-$[-1,1]$; (2) $f_n'(x)\to0$ לכל $x\in[-1,1]$, אבל לא במידה שווה; (3) בכל
           זאת $f'(x)=\lim_{n\to\infty}f_n'(x)$ לכל $x$, כאשר $f=\lim f_n$. הסבירו מה זה אומר על המשפט על גזירה
@@ -313,7 +313,7 @@ questions:
       - label: ד
         points: 5
         type: twotier
-        objectives: [OBJ-4.4-2]
+        objectives: [OBJ-4.6-2]
         prompt: >-
           נכון או לא נכון: אם $f_n$ גזירות ברציפות ב-$[a,b]$, $f_n\to f$ במידה שווה, $f$ גזירה ו-$f'(x)=\lim f_n'(x)$ לכל $x$, אז
           $f_n'\to f'$ במידה שווה.

@@ -1,0 +1,340 @@
+# Lesson 4.5 — interchanging the limit and the integral (split from the old 4.4 on 2026-12-06).
+# Objectives (src/course.ts):
+#   OBJ-4.5-1  uniform convergence on a closed bounded interval lets the limit and the integral be interchanged;
+#              the accumulation functions converge uniformly
+#   OBJ-4.5-2  on a ray, or without uniform convergence, the interchange can fail; it can also succeed without it
+#   OBJ-4.5-3  decide and compute in a given problem, including splitting off a small neighbourhood of a bad point
+# Nine questions renamed from Q-4.4-… (pre-split commit 9588398); Q-4.5-ray-every-interval and Q-4.5-split-choice are new.
+# Recomputed 2026-12-06 (sympy/mpmath, scratchpad recompute45_kept.py / recompute45.py):
+#   ∫₀¹ eˣ dx = e − 1 = 1.71828; ∫₀¹ nx(1−x²)ⁿ dx = n/(2(n+1)); ∫₀¹ sin(nx)/n dx = (1 − cos n)/n²; ∫₀^{1/n} n sin(nπx) dx = 2/π;
+#   ∫₀¹ n²x(1−x)ⁿ dx = n²/((n+1)(n+2)); ∫₀¹ dx/(1+x) = ln 2 = 0.693147, 2 ln 2 = 1.386294, ∫₀¹ dx/(1+x)² = 1/2;
+#   ∫₀¹ (1 + sin(nx)/(nx))/(1+x) dx: 0.844854 (n = 10), 0.708712 (n = 100), 0.694717 (n = 1000;
+#   mpmath.quad split at multiples of π/n);
+#   F_n(π/2 + 1/n) = ∫₀^{π/2+1/n} n cos t/(n+t) dt: 0.942894 (n = 10), 0.994289 (n = 100); ∫₀^∞ e^{−x/n}/n dx = 1,
+#   ∫₀^b e^{−x/n}/n dx = 1 − e^{−b/n}; ∫₀¹ xⁿ dx = 1/(n+1).
+#   New: ∫₀¹ eˣ/(1+nx²) dx: 0.557455 (n = 10), 0.175407 (n = 100), 0.0161277 (n = 10⁴).
+chapter: 4
+questions:
+  - id: Q-4.5-exp-integral
+    type: numeric
+    objectives: [OBJ-4.5-1]
+    level: basic
+    prompt: >-
+      $\left(1+\frac xn\right)^n\to e^x$ במידה שווה בקטע $[0,1]$ (משפט דיני, משפט 4.4.1). חשבו את
+      $\lim_{n\to\infty}\int_0^1\left(1+\frac xn\right)^n dx$. תשובה מדויקת (אפשר לכתוב e).
+    answer: 1.71828182846
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. ההתכנסות במידה שווה בקטע סגור, ולכן מותר להחליף: $\lim\int_0^1 f_n=\int_0^1 e^x\,dx=e-1$.
+    wrongFeedback: >-
+      ההתכנסות במידה שווה בקטע סגור וחסום: החליפו גבול ואינטגרל וחשבו $\int_0^1 e^x\,dx$.
+    commonWrong:
+      - value: 2.71828182846
+        feedback: >-
+          $\int_0^1 e^x\,dx=e^1-e^0=e-1$: שכחתם את הגבול התחתון.
+      - value: 1
+        feedback: >-
+          $\left(1+\frac xn\right)^n$ לא שואפת ל-$1$: זו צורה לא מוגדרת, והגבול הוא $e^x$.
+        misconception: MC-c4-indeterminate-form
+
+  - id: Q-4.5-statement
+    type: mc
+    objectives: [OBJ-4.5-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f_n$ רציפות בקטע $[a,b]$. מה מבטיח ש-$\int_a^b f_n\to\int_a^b f$?
+    choices:
+      - text: '$f_n\to f$ במידה שווה ב-$[a,b]$'
+        correct: true
+        feedback: >-
+          נכון. $\left|\int_a^b f_n-\int_a^b f\right|\le(b-a)\sup_{[a,b]}|f_n-f|\to0$. (ו-$f$ רציפה לפי שיעור 4.3, ולכן
+          אינטגרבילית.)
+      - text: '$f_n\to f$ נקודתית ב-$[a,b]$'
+        feedback: >-
+          לא מספיק: $nxe^{-nx^2}\to0$ נקודתית ב-$[0,1]$, והאינטגרלים $\frac{1-e^{-n}}{2}\to\frac12$.
+        misconception: MC-c4-limit-integral-swap
+      - text: '$f_n\to f$ נקודתית ו-$f$ רציפה'
+        feedback: >-
+          הגבעה המשולשת בגובה $n$ על $\left[0,\frac2n\right]$: הגבול $0$ רציף, וכל האינטגרלים $1$.
+        misconception: MC-c4-continuous-limit-enough
+      - text: '$f_n\to f$ במידה שווה בכל קטע $[a+\delta,b]$ עם $\delta>0$'
+        feedback: >-
+          לא מספיק: $nxe^{-nx^2}$ מתכנסת במידה שווה בכל $[\delta,1]$ (הסופרמום שם $n\delta e^{-n\delta^2}$ מ-$n$ מסוים
+          והלאה), והאינטגרלים על $[0,1]$ שואפים ל-$\frac12$, לא ל-$0$.
+        misconception: MC-c4-uniform-on-pieces
+
+  - id: Q-4.5-nx1x2
+    type: numeric
+    objectives: [OBJ-4.5-3]
+    level: mid
+    prompt: >-
+      $f_n(x)=nx\left(1-x^2\right)^n$ שואפות ל-$0$ בכל נקודה של $[0,1]$. חשבו את
+      $\lim_{n\to\infty}\int_0^1 f_n(x)\,dx$. תשובה מדויקת.
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. בהצבה $u=1-x^2$: $\int_0^1 nx(1-x^2)^n dx=\frac{n}{2(n+1)}\to\frac12\ne0$. מכאן (בשלילת המשפט) ההתכנסות
+      **אינה** במידה שווה; ואכן $\sup_{[0,1]}f_n=f_n\left(\frac{1}{\sqrt{2n+1}}\right)$ גדל כמו $\sqrt n$.
+    wrongFeedback: >-
+      הציבו $u=1-x^2$ ($du=-2x\,dx$), חשבו ב-$n$ קבוע, ורק אחר כך עברו לגבול.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          זה $\int_0^1\lim f_n$. ההחלפה מותרת רק בהתכנסות במידה שווה, וכאן אין כזו:
+          $\int_0^1f_n=\frac{n}{2(n+1)}\to\frac12$.
+        misconception: MC-c4-limit-integral-swap
+      - value: 1
+        feedback: >-
+          $nx\,dx=-\frac n2\,du$: שכחתם את החצי. $\int_0^1f_n=\frac n2\cdot\frac{1}{n+1}$.
+
+  - id: Q-4.5-integral-proof
+    type: rank
+    objectives: [OBJ-4.5-1]
+    level: mid
+    prompt: >-
+      הוכחה: אם $f_n$ רציפות ב-$[a,b]$ ו-$f_n\to f$ במידה שווה ב-$[a,b]$, אז $\int_a^b f_n\to\int_a^b f$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: integrable
+        label: '$f$ רציפה ב-$[a,b]$ (גבול במידה שווה של רציפות, שיעור 4.3), ולכן אינטגרבילית.'
+      - id: eps
+        label: 'יהי $\varepsilon>0$. יש $N$ כך ש-$\sup_{[a,b]}|f_n-f|<\frac{\varepsilon}{b-a}$ לכל $n>N$.'
+      - id: abs
+        label: 'לכל $n>N$: $\left|\int_a^b f_n-\int_a^b f\right|=\left|\int_a^b(f_n-f)\right|\le\int_a^b|f_n-f|$.'
+      - id: bound
+        label: '$\int_a^b|f_n-f|\le(b-a)\sup_{[a,b]}|f_n-f|<\varepsilon$.'
+      - id: done
+        label: 'לכן $\int_a^b f_n\to\int_a^b f$.'
+    order: [integrable, eps, abs, bound, done]
+    correctFeedback: >-
+      נכון. החסם $(b-a)\sup|f_n-f|$ הוא כל הסוד: הוא דורש סופרמום קטן (במידה שווה) **וגם** קטע באורך סופי.
+    wrongFeedback: >-
+      קודם מוודאים שיש ל-$f$ אינטגרל, אחר כך בוחרים $\varepsilon$ ו-$N$, ורק אז מעריכים את ההפרש: ערך מוחלט
+      פנימה, ואחר כך הסופרמום החוצה.
+
+  - id: Q-4.5-converse
+    type: twotier
+    objectives: [OBJ-4.5-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: אם $f_n$ רציפות ב-$[0,1]$, $f_n\to f$ נקודתית, $f$ אינטגרבילית ו-$\int_0^1f_n\to\int_0^1f$, אז
+      ההתכנסות במידה שווה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $x^n$: $\int_0^1x^n=\frac1{n+1}\to0=\int_0^1f$ (הגבול $0$ פרט לנקודה אחת), וההתכנסות אינה במידה שווה.
+      - text: נכון
+        feedback: >-
+          המשפט נותן רק "במידה שווה $\Leftarrow$ החלפה". ב-$x^n$ ההחלפה מצליחה, וההתכנסות אינה במידה שווה (הגבול
+          קופץ ב-$1$).
+        misconception: MC-c4-interchange-converse
+    reasons:
+      - text: 'התכנסות במידה שווה מספיקה להחלפה ואינה הכרחית; $x^n$ ב-$[0,1]$ היא דוגמה'
+        correct: true
+        feedback: >-
+          בדיוק. האינטגרל "לא רואה" את הקפיצה בנקודה אחת, ולכן ההחלפה מצליחה גם בלי התכנסות במידה שווה.
+      - text: 'אם ההתכנסות לא הייתה במידה שווה, האינטגרלים לא היו מתכנסים לאינטגרל של הגבול'
+        feedback: >-
+          זה ההיפוך של המשפט. $x^n$ מראה שהוא לא נכון.
+        misconception: MC-c4-interchange-converse
+      - text: 'הגבול $f$ אינטגרבילי, ולכן ההתכנסות במידה שווה'
+        feedback: >-
+          אינטגרביליות של הגבול לא קשורה למידה שווה: הגבול של $x^n$ אינטגרבילי, וההתכנסות אינה במידה שווה.
+        misconception: MC-c4-continuous-limit-uniform
+
+  - id: Q-4.5-ray-every-interval
+    type: mc
+    objectives: [OBJ-4.5-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f_n$ רציפות בקרן $[0,\infty)$, $f_n\to0$ במידה שווה בקרן, וכל אחד מהאינטגרלים המוכללים $\int_0^\infty f_n$ מתכנס
+      ושווה $1$. מה נכון בהכרח?
+    choices:
+      - text: 'לכל $b>0$, $\int_0^bf_n\to0$'
+        correct: true
+        feedback: >-
+          נכון. לפי טענה 4.2.4 (א) $f_n\to0$ במידה שווה גם ב-$[0,b]$, ולפי משפט 4.5.1
+          $\left|\int_0^bf_n\right|\le b\sup_{[0,b]}|f_n|\to0$. השטח $1$ אינו נעלם: הוא בורח ימינה, ו-$\int_b^\infty f_n\to1$
+          לכל $b$.
+      - text: 'אין סדרה כזו: התכנסות במידה שווה ל-$0$ גוררת $\int_0^\infty f_n\to0$'
+        feedback: >-
+          יש: הזנב של טענה 4.5.3 מתכנס במידה שווה ל-$0$ בקרן, וכל האינטגרלים שלו $1$. החסם $(b-a)\sup|f_n-f|$
+          חסר ערך כשאורך התחום אינסופי.
+        misconception: MC-c4-interchange-unbounded
+      - text: 'יש $b>0$ שבו $\int_0^bf_n\to1$: השטח נשאר בקטע חסום אחד'
+        feedback: >-
+          בכל קטע חסום $[0,b]$ ההחלפה מותרת, ולכן $\int_0^bf_n\to0$, לא ל-$1$. השטח אינו נשאר באף קטע חסום; הוא בורח
+          לאינסוף.
+        misconception: MC-c4-interchange-unbounded
+      - text: 'ל-$n$ גדול, $\sup_{x\ge0}f_n(x)\ge1$: שטח $1$ דורש גובה $1$'
+        feedback: >-
+          גובה ושטח הם שני דברים שונים. ההתכנסות במידה שווה ל-$0$ אומרת ש-$\sup f_n\to0$; בזנב של טענה 4.5.3 הגובה
+          $\frac1{en}$ והרוחב בסדר גודל $n$.
+        misconception: MC-c4-sup-at-wrong-point
+
+  - id: Q-4.5-unbounded
+    type: twotier
+    objectives: [OBJ-4.5-2]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f_n(x)=\frac1ne^{-x/n}$ בקרן $[0,\infty)$. נכון או לא נכון:
+      $\lim_{n\to\infty}\int_0^\infty f_n(x)\,dx=\int_0^\infty\lim_{n\to\infty}f_n(x)\,dx$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\int_0^\infty\frac1ne^{-x/n}dx=1$ לכל $n$, והגבול $0$, שהאינטגרל שלו $0$. וזאת אף ש-$f_n\to0$ במידה
+          שווה: $\sup_{x\ge0}f_n(x)=\frac1n$.
+      - text: נכון
+        feedback: >-
+          ההתכנסות אכן במידה שווה, אבל המשפט דורש קטע **חסום**: החסם $(b-a)\sup|f_n-f|$ חסר ערך כש-$b=\infty$. כאן
+          $\int_0^\infty f_n=1$ לכל $n$.
+        misconception: MC-c4-interchange-unbounded
+    reasons:
+      - text: 'השטח $1$ נמרח על קטע באורך שגדל כמו $n$: הגובה $\frac1n$ קטן, אבל האורך גדל באותו קצב'
+        correct: true
+        feedback: >-
+          בדיוק. בקטע חסום $[0,b]$ ההחלפה כן מותרת: $\int_0^b f_n=1-e^{-b/n}\to0$.
+      - text: 'ההתכנסות אינה במידה שווה, כי הקרן אינה חסומה'
+        feedback: >-
+          $\sup_{[0,\infty)}|f_n|=\frac1n\to0$: ההתכנסות במידה שווה. הבעיה היא באורך התחום, לא בסופרמום.
+        misconception: MC-c4-sup-at-wrong-point
+      - text: 'האינטגרלים המוכללים $\int_0^\infty f_n$ מתבדרים'
+        feedback: >-
+          $\int_0^\infty\frac1ne^{-x/n}dx=\left[-e^{-x/n}\right]_0^\infty=1$: כולם מתכנסים.
+
+  - id: Q-4.5-which-swap
+    type: multi
+    objectives: [OBJ-4.5-3]
+    level: exam
+    prompt: >-
+      בכל הסעיפים $f_n\to f$ נקודתית בקטע $[0,1]$. באילו מהם
+      $\lim_{n\to\infty}\int_0^1f_n=\int_0^1f$? סמנו את כולם.
+    choices:
+      - text: '$f_n(x)=\frac{\sin nx}{n}$'
+        correct: true
+        feedback: >-
+          נכון. $\sup|f_n|\le\frac1n$: במידה שווה, ולכן מותר להחליף. ישירות: $\int_0^1f_n=\frac{1-\cos n}{n^2}\to0$.
+      - text: '$f_n(x)=x^n$'
+        correct: true
+        feedback: >-
+          נכון, אף שההתכנסות אינה במידה שווה: $\int_0^1x^n=\frac1{n+1}\to0$, והגבול $0$ פרט לנקודה $1$, כך שגם
+          האינטגרל שלו $0$. התכנסות במידה שווה אינה תנאי הכרחי.
+      - text: '$f_n(x)=n\sin(n\pi x)$ ב-$\left[0,\frac1n\right]$, ו-$f_n(x)=0$ ב-$\left(\frac1n,1\right]$'
+        feedback: >-
+          הגבול $0$ בכל נקודה: $f_n(0)=0$, ולכל $x>0$, $f_n(x)=0$ מרגע ש-$\frac1n<x$. אבל לפי נוסחת ניוטון-לייבניץ עם
+          $G(x)=-\frac{\cos(n\pi x)}{\pi}$ על $\left[0,\frac1n\right]$, $\int_0^1f_n=\frac{1-\cos\pi}{\pi}=\frac2\pi$ לכל $n$,
+          ולכן $\lim\int_0^1f_n=\frac2\pi\ne0$. הגובה $f_n\left(\frac1{2n}\right)=n$ גדל, וההתכנסות אינה במידה שווה.
+        misconception: MC-c4-limit-integral-swap
+      - text: '$f_n(x)=n^2x(1-x)^n$'
+        feedback: >-
+          $\int_0^1f_n=\frac{n^2}{(n+1)(n+2)}\to1$, והגבול $0$.
+        misconception: MC-c4-limit-integral-swap
+
+  - id: Q-4.5-split-near-zero
+    type: numeric
+    objectives: [OBJ-4.5-3]
+    level: exam
+    prompt: >-
+      לכל $n$ נגדיר בקטע $[0,1]$: $f_n(x)=\frac{1}{1+x}\left(1+\frac{\sin nx}{nx}\right)$ ל-$0<x\le1$, ו-$f_n(0)=2$ (כך
+      $f_n$ רציפה ב-$[0,1]$). את $\int_0^1f_n$ אי אפשר לחשב בנוסחה סגורה. חשבו את
+      $\lim_{n\to\infty}\int_0^1f_n(x)\,dx$, והצדיקו לעצמכם כל מעבר לגבול. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2,
+      2sqrt(3) או e-1).
+    answer: 0.69314718056
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. הגבול הנקודתי: ל-$x>0$, $\left|\frac{\sin nx}{nx}\right|\le\frac1{nx}\to0$, ולכן $f_n(x)\to\frac1{1+x}$;
+      וב-$0$, $f_n(0)=2$. הגבול אינו רציף ב-$0$ וכל $f_n$ רציפה, ולכן ההתכנסות אינה במידה שווה ב-$[0,1]$ (מסקנה 4.3.2),
+      ומשפט 4.5.1 אינו חל על כל הקטע. מפצלים, כמו בדוגמה 2: נסמן $g(x)=\frac1{1+x}$ ויהי $0<\delta<1$. ב-$[\delta,1]$,
+      $|f_n-g|\le\frac{1}{n\delta}$, חסם שאינו תלוי ב-$x$; וב-$[0,\delta]$, $|f_n-g|\le1$, כי $|\sin t|\le|t|$. לכן
+      $\left|\int_0^1f_n-\int_0^1g\right|\le\delta+\frac{1}{n\delta}$: בוחרים קודם $\delta<\frac\varepsilon2$, ואחר כך $n$
+      גדול. והגבול הוא $\int_0^1\frac{dx}{1+x}=\ln2$.
+    wrongFeedback: >-
+      מצאו קודם את הגבול הנקודתי ב-$x>0$: מה עושה $\frac{\sin nx}{nx}$ כש-$x$ קבוע ו-$n\to\infty$? אחר כך הפרידו קטע קצר
+      $[0,\delta]$, שבו כל $f_n$ חסומות באותו חסם, מהקטע $[\delta,1]$, שבו ההתכנסות במידה שווה, כמו בדוגמה 2 של
+      השיעור.
+    commonWrong:
+      - value: 1.38629436112
+        feedback: >-
+          זה $\int_0^1\frac{2}{1+x}dx$: חשבתם ש-$\frac{\sin nx}{nx}\to1$. אבל $\frac{\sin t}{t}\to1$ כש-$t\to0$, וכאן $x>0$
+          קבוע ו-$t=nx\to\infty$, ולכן $\left|\frac{\sin nx}{nx}\right|\le\frac1{nx}\to0$. רק ב-$x=0$ הערך $2$, ושינוי
+          בנקודה אחת אינו משנה את האינטגרל.
+      - value: 0.5
+        feedback: >-
+          $\frac12$ הוא $\int_0^1\frac{dx}{(1+x)^2}$. הפונקציה הקדומה של $\frac1{1+x}$ היא $\ln(1+x)$, ולכן
+          $\int_0^1\frac{dx}{1+x}=\ln2$.
+
+  - id: Q-4.5-split-choice
+    type: mc
+    objectives: [OBJ-4.5-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f_n(x)=\frac{e^x}{1+nx^2}$ בקטע $[0,1]$. לאינטגרלים $\int_0^1f_n$ אין נוסחה סגורה. איזה נימוק נכון ושלם?
+    choices:
+      - text: 'הגבול $0$: ב-$[0,\delta]$, $0\le f_n\le e$ והאינטגרל שם לכל היותר $e\delta$; ב-$[\delta,1]$, $0\le f_n\le\frac{e}{n\delta^2}$. בוחרים קודם $\delta$, ואחר כך $n$'
+        correct: true
+        feedback: >-
+          נכון. כך מוכיחים שהגבול $0$: $0\le\int_0^1f_n\le e\delta+\frac{e}{n\delta^2}$, וכל אחד מהמחוברים נעשה קטן
+          מ-$\frac\varepsilon2$ בסדר הנכון. ההתכנסות אינה במידה שווה ($f_n(0)=1$ לכל $n$, והגבול $0$ ב-$(0,1]$), ובכל זאת
+          ההחלפה מצליחה.
+      - text: 'אי אפשר לדעת את הגבול: ההתכנסות אינה במידה שווה, ולכן אסור להחליף גבול ואינטגרל'
+        feedback: >-
+          התכנסות במידה שווה מספיקה להחלפה ואינה הכרחית. כשהמשפט אינו חל, בודקים ישירות: מפרידים סביבה קטנה של $0$,
+          שבה $f_n$ חסומות, מהשאר, שבו ההתכנסות במידה שווה.
+        misconception: MC-c4-interchange-converse
+      - text: 'הגבול $0$ לפי משפט 4.5.1, כי $f_n(x)\to0$ לכל $x\in(0,1]$ ונקודה אחת אינה משנה'
+        feedback: >-
+          משפט 4.5.1 דורש התכנסות במידה שווה בכל $[0,1]$, וכאן אין כזו: הגבול קופץ ב-$0$ ($f(0)=1$, ו-$f=0$
+          ב-$(0,1]$), וכל $f_n$ רציפה, ולכן לפי מסקנה 4.3.2 ההתכנסות אינה במידה שווה. התכנסות בכל נקודה אינה מספיקה;
+          צריך לפצל.
+        misconception: MC-c4-pointwise-is-uniform
+      - text: 'הגבול $0$, כי $f_n\to0$ במידה שווה בכל קטע $[\delta,1]$, וזה לבדו מספיק'
+        feedback: >-
+          לא מספיק: צריך גם לשלוט בקטע $[0,\delta]$. הגבעה המתחדדת, בשיקוף, מתכנסת במידה שווה בכל קטע שמתרחק מהנקודה
+          הרעה, וכל האינטגרלים שלה $1$. כאן החסם $f_n\le e$ ב-$[0,\delta]$ הוא מה שמשלים את ההוכחה.
+        misconception: MC-c4-uniform-on-pieces
+
+  - id: Q-4.5-accumulation-moving
+    type: twotier
+    objectives: [OBJ-4.5-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      לכל $n$ תהי $f_n(t)=\frac{n\cos t}{n+t}$ בקטע $[0,\pi]$, ו-$F_n(x)=\int_0^xf_n(t)\,dt$ (ל-$F_n$ אין נוסחה סגורה).
+      נכון או לא נכון: $\lim_{n\to\infty}F_n\left(\frac\pi2+\frac1n\right)=1$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $|f_n(t)-\cos t|=\frac{t\,|\cos t|}{n+t}\le\frac\pi n$ לכל $t\in[0,\pi]$, ולכן $f_n\to\cos$ במידה שווה.
+          לפי מסקנה 4.5.2, $\sup_{x\in[0,\pi]}|F_n(x)-\sin x|\le\pi\cdot\frac\pi n$. עם $x_n=\frac\pi2+\frac1n$:
+          $|F_n(x_n)-1|\le|F_n(x_n)-\sin x_n|+|\sin x_n-1|\le\frac{\pi^2}{n}+\left(1-\sin x_n\right)\to0$, כי $\sin$ רציפה
+          ב-$\frac\pi2$.
+      - text: לא נכון
+        feedback: >-
+          הנקודה $\frac\pi2+\frac1n$ אמנם זזה עם $n$, אבל $F_n\to\sin$ **במידה שווה** ב-$[0,\pi]$ (מסקנה 4.5.2, כי
+          $|f_n-\cos|\le\frac\pi n$), ולכן נקודה שזזה אינה מפריעה:
+          $|F_n(x_n)-1|\le\sup_{[0,\pi]}|F_n-\sin|+|\sin x_n-1|\to0$.
+        misconception: MC-c4-accumulation-pointwise
+    reasons:
+      - text: 'לפי מסקנה 4.5.2 $F_n\to\sin$ במידה שווה ב-$[0,\pi]$, ו-$\sin$ רציפה ב-$\frac\pi2$; אי-שוויון המשולש מחבר את שתי העובדות'
+        correct: true
+        feedback: >-
+          בדיוק. ההתכנסות במידה שווה מטפלת בכך שהנקודה זזה, והרציפות של הגבול מטפלת במרחק בין $x_n$ ל-$\frac\pi2$.
+          חישוב מספרי (בדיקה, לא הוכחה): $F_{100}\left(\frac\pi2+\frac1{100}\right)\approx0.99429$.
+      - text: '$F_n(x)\to\sin x$ בכל נקודה קבועה $x$, ולכן גם לאורך כל סדרה $x_n\to\frac\pi2$'
+        feedback: >-
+          התכנסות בכל נקודה קבועה אינה מספיקה לנקודה שזזה. ב-$x^n$ בקטע $[0,1]$: הגבול ב-$1$ הוא $1$, ובנקודות
+          $x_n=2^{-1/n}\to1$ הערך $x_n^{\,n}=\frac12$ לכל $n$. כאן מה שמציל הוא שההתכנסות של $F_n$ במידה שווה.
+        misconception: MC-c4-moving-point
+      - text: '$F_n''=f_n$ שואפות ל-$\cos$ בכל נקודה, ולכן הגבול של $F_n$ הוא $\sin$, וגם $F_n(x_n)\to1$'
+        feedback: >-
+          התכנסות נקודתית של הנגזרות אינה מספיקה כדי לדעת מה הגבול של הפונקציות (טענה 4.1.6). וגם כשידוע ש-$F_n(x)\to\sin x$
+          בכל $x$ קבוע, נקודה שזזה דורשת התכנסות במידה שווה. הנימוק הנכון עובר דרך ההתכנסות **במידה שווה** של $f_n$.
+        misconception: MC-c4-limit-derivative-swap

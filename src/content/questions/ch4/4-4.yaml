@@ -1,434 +1,323 @@
-# Lesson 4.4 — interchanging the limit with the integral and with the derivative.
+# Lesson 4.4 — Dini's theorem.
 # Objectives (src/course.ts):
-#   OBJ-4.4-1  uniform convergence on a closed interval lets the limit and the integral be interchanged
-#   OBJ-4.4-2  state and prove term-by-term differentiation: convergence at one point + uniform convergence of the derivatives
-#   OBJ-4.4-3  check which hypotheses hold in a given problem and decide whether the interchange is allowed
-# Numbers recomputed by screens/tools/recompute-ch4.py.
-# 2026-12-05 (sympy/mpmath): ∫₀^{1/n} n sin(nπx) dx = 2/π (0.63662); ∫₀¹ dx/(1+x) = ln 2 (0.693147), 2 ln 2 = 1.386294,
-#   ∫₀¹ dx/(1+x)² = 1/2; ∫₀¹ (1 + sin(nx)/(nx))/(1+x) dx: 0.844854 (n = 10), 0.708712 (n = 100), 0.694717 (n = 1000);
-#   n cos t/(n+t) − cos t = −t cos t/(n+t); F_n(π/2 + 1/n) = ∫₀^{π/2+1/n} n cos t/(n+t) dt: 0.942894 (n = 10), 0.994289 (n = 100).
+#   OBJ-4.4-1  state and prove Dini's theorem
+#   OBJ-4.4-2  apply Dini's theorem: check every hypothesis, monotonicity at every point
+#   OBJ-4.4-3  show that each hypothesis of Dini's theorem is needed
+# Eight questions moved from the pre-split bank of 4.3 (commit 9588398), renamed Q-4.3-… → Q-4.4-…; two added on
+# 2026-12-06 (Q-4.4-broken-step, Q-4.4-abs-decreasing). Recomputed on 2026-12-06 (python/sympy, scratchpad
+# recompute44.py): √(1/100) = 0.1 and √1.01 − 1 = 0.0049876; e − 1.1¹⁰ = 0.1245394, 1.1¹⁰ = 2.5937425; nx e^{−nx²} at
+# x = 1/2: 0.3894, 0.6065, 0.7085, 0.7358, 0.7163, sup √(n/(2e)); nx/(1 + n²x²) at x = 1/3: 3/10, 6/13, 1/2, 12/25;
+# n arctan(1/n) = 0.7854, 0.9273, 0.9653; d/dx(x − n arctan(x/n)) = x²/(n² + x²), d₁₀ = 1 − 10 arctan(1/10) = 0.003313;
+# k'(u) = −2u²/(1 + u²)².
 chapter: 4
 questions:
-  - id: Q-4.4-exp-integral
-    type: numeric
-    objectives: [OBJ-4.4-1]
-    level: basic
-    prompt: >-
-      $\left(1+\frac xn\right)^n\to e^x$ במידה שווה בקטע $[0,1]$ (משפט דיני, שיעור 4.3). חשבו את
-      $\lim_{n\to\infty}\int_0^1\left(1+\frac xn\right)^n dx$. תשובה מדויקת (אפשר לכתוב e).
-    answer: 1.71828182846
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. ההתכנסות במידה שווה בקטע סגור, ולכן מותר להחליף: $\lim\int_0^1 f_n=\int_0^1 e^x\,dx=e-1$.
-    wrongFeedback: >-
-      ההתכנסות במידה שווה בקטע סגור וחסום: החליפו גבול ואינטגרל וחשבו $\int_0^1 e^x\,dx$.
-    commonWrong:
-      - value: 2.71828182846
-        feedback: >-
-          $\int_0^1 e^x\,dx=e^1-e^0=e-1$: שכחתם את הגבול התחתון.
-      - value: 1
-        feedback: >-
-          $\left(1+\frac xn\right)^n$ לא שואפת ל-$1$: זו צורה לא מוגדרת, והגבול הוא $e^x$.
-        misconception: MC-c4-indeterminate-form
-
-  - id: Q-4.4-statement
+  - id: Q-4.4-dini-statement
     type: mc
     objectives: [OBJ-4.4-1]
     level: basic
     qualitative: true
     prompt: >-
-      $f_n$ רציפות בקטע $[a,b]$. מה מבטיח ש-$\int_a^b f_n\to\int_a^b f$?
+      מהו הניסוח הנכון של משפט דיני?
     choices:
-      - text: '$f_n\to f$ במידה שווה ב-$[a,b]$'
+      - text: 'אם $f_n$ רציפות ב-$[a,b]$, $f_n\to f$ נקודתית, $f$ רציפה, ולכל $x$ הסדרה $f_n(x)$ מונוטונית, אז $f_n\to f$ במידה שווה ב-$[a,b]$'
         correct: true
         feedback: >-
-          נכון. $\left|\int_a^b f_n-\int_a^b f\right|\le(b-a)\sup_{[a,b]}|f_n-f|\to0$. (ו-$f$ רציפה לפי שיעור 4.3, ולכן
-          אינטגרבילית.)
-      - text: '$f_n\to f$ נקודתית ב-$[a,b]$'
+          נכון. ההנחות: קטע סגור וחסום, $f_n$ רציפות, $f$ רציפה, מונוטוניות ב-$n$ בכל נקודה. הכיוון יכול להשתנות
+          מנקודה לנקודה (שלב 0 בהוכחה).
+      - text: 'אם $f_n$ רציפות בקטע $I$ כלשהו, $f_n\to f$ נקודתית ומונוטונית, ו-$f$ רציפה, אז ההתכנסות במידה שווה ב-$I$'
         feedback: >-
-          לא מספיק: $nxe^{-nx^2}\to0$ נקודתית ב-$[0,1]$, והאינטגרלים $\frac{1-e^{-n}}{2}\to\frac12$.
-        misconception: MC-c4-limit-integral-swap
-      - text: '$f_n\to f$ נקודתית ו-$f$ רציפה'
+          בלי קטע סגור וחסום המשפט נכשל: $x^n$ ב-$[0,1)$ יורדת, רציפה, הגבול $0$ רציף, ו-$\sup_{[0,1)}x^n=1$.
+        misconception: MC-c4-dini-any-interval
+      - text: 'אם $f_n$ רציפות ב-$[a,b]$ ו-$f_n\to f$ נקודתית לפונקציה רציפה $f$, אז ההתכנסות במידה שווה'
         feedback: >-
-          הגבעה המשולשת בגובה $n$ על $\left[0,\frac2n\right]$: הגבול $0$ רציף, וכל האינטגרלים $1$.
-        misconception: MC-c4-continuous-limit-enough
-      - text: '$f_n\to f$ במידה שווה בכל קטע $[a+\delta,b]$ עם $\delta>0$'
-        feedback: >-
-          לא מספיק: $nxe^{-nx^2}$ מתכנסת במידה שווה בכל $[\delta,1]$ (הסופרמום שם $n\delta e^{-n\delta^2}$ מ-$n$ מסוים
-          והלאה), והאינטגרלים על $[0,1]$ שואפים ל-$\frac12$, לא ל-$0$.
-        misconception: MC-c4-uniform-on-pieces
-
-  - id: Q-4.4-termwise-statement
-    type: mc
-    objectives: [OBJ-4.4-2]
-    level: basic
-    qualitative: true
-    prompt: >-
-      $f_n$ גזירות ברציפות בקטע $[a,b]$ (כל $f_n'$ רציפה). אילו הנחות מבטיחות ש-$f_n$ מתכנסות לפונקציה גזירה $f$
-      עם $f'=\lim f_n'$?
-    choices:
-      - text: 'יש נקודה $x_0\in[a,b]$ שבה $f_n(x_0)$ מתכנסת, ו-$f_n''$ מתכנסות במידה שווה ב-$[a,b]$'
-        correct: true
-        feedback: >-
-          נכון: זה המשפט על גזירה איבר-איבר, בגרסה עם נגזרות רציפות שמוכחת דרך המשפט היסודי. המסקנה: $f_n\to f$ במידה
-          שווה ב-$[a,b]$, $f$ גזירה, ו-$f'=\lim f_n'$. (המשפט נכון גם כש-$f_n$ רק גזירות, בהוכחה אחרת דרך משפט
-          לגרנז'.)
-      - text: '$f_n\to f$ במידה שווה ב-$[a,b]$'
-        feedback: >-
-          לא מספיק: $\sqrt{x^2+\frac1n}\to|x|$ במידה שווה ב-$[-1,1]$, והגבול אינו גזיר ב-$0$.
-        misconception: MC-c4-uniform-allows-derivative
-      - text: '$f_n\to f$ נקודתית ו-$f_n''$ מתכנסות נקודתית'
-        feedback: >-
-          $\frac{x}{1+nx^2}\to0$ ו-$f_n'(0)=1\to1$, בעוד $f'(0)=0$. התכנסות נקודתית של הנגזרות לא מספיקה.
-        misconception: MC-c4-limit-derivative-swap
-      - text: '$f_n''$ מתכנסות במידה שווה ב-$[a,b]$ (בלי שום תנאי על $f_n$ עצמן)'
-        feedback: >-
-          $f_n=n$ (קבועות): $f_n'=0$ מתכנסות במידה שווה, ו-$f_n$ אינן מתכנסות בשום נקודה. הנגזרות קובעות את $f_n$ רק
-          עד קבוע.
-        misconception: MC-c4-termwise-forget-value
-
-  - id: Q-4.4-nx1x2
-    type: numeric
-    objectives: [OBJ-4.4-1, OBJ-4.4-3]
-    level: mid
-    prompt: >-
-      $f_n(x)=nx\left(1-x^2\right)^n$ שואפות ל-$0$ בכל נקודה של $[0,1]$. חשבו את
-      $\lim_{n\to\infty}\int_0^1 f_n(x)\,dx$. תשובה מדויקת.
-    answer: 0.5
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. בהצבה $u=1-x^2$: $\int_0^1 nx(1-x^2)^n dx=\frac{n}{2(n+1)}\to\frac12\ne0$. מכאן (בשלילת המשפט) ההתכנסות
-      **אינה** במידה שווה; ואכן $\sup_{[0,1]}f_n=f_n\left(\frac{1}{\sqrt{2n+1}}\right)$ גדל כמו $\sqrt n$.
-    wrongFeedback: >-
-      הציבו $u=1-x^2$ ($du=-2x\,dx$), חשבו ב-$n$ קבוע, ורק אחר כך עברו לגבול.
-    commonWrong:
-      - value: 0
-        feedback: >-
-          זה $\int_0^1\lim f_n$. ההחלפה מותרת רק בהתכנסות במידה שווה, וכאן אין כזו:
-          $\int_0^1f_n=\frac{n}{2(n+1)}\to\frac12$.
-        misconception: MC-c4-limit-integral-swap
-      - value: 1
-        feedback: >-
-          $nx\,dx=-\frac n2\,du$: שכחתם את החצי. $\int_0^1f_n=\frac n2\cdot\frac{1}{n+1}$.
-
-  - id: Q-4.4-integral-proof
-    type: rank
-    objectives: [OBJ-4.4-1]
-    level: mid
-    prompt: >-
-      הוכחה: אם $f_n$ רציפות ב-$[a,b]$ ו-$f_n\to f$ במידה שווה ב-$[a,b]$, אז $\int_a^b f_n\to\int_a^b f$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: integrable
-        label: '$f$ רציפה ב-$[a,b]$ (גבול במידה שווה של רציפות, שיעור 4.3), ולכן אינטגרבילית.'
-      - id: eps
-        label: 'יהי $\varepsilon>0$. יש $N$ כך ש-$\sup_{[a,b]}|f_n-f|<\frac{\varepsilon}{b-a}$ לכל $n>N$.'
-      - id: abs
-        label: 'לכל $n>N$: $\left|\int_a^b f_n-\int_a^b f\right|=\left|\int_a^b(f_n-f)\right|\le\int_a^b|f_n-f|$.'
-      - id: bound
-        label: '$\int_a^b|f_n-f|\le(b-a)\sup_{[a,b]}|f_n-f|<\varepsilon$.'
-      - id: done
-        label: 'לכן $\int_a^b f_n\to\int_a^b f$.'
-    order: [integrable, eps, abs, bound, done]
-    correctFeedback: >-
-      נכון. החסם $(b-a)\sup|f_n-f|$ הוא כל הסוד: הוא דורש סופרמום קטן (במידה שווה) **וגם** קטע באורך סופי.
-    wrongFeedback: >-
-      קודם מוודאים שיש ל-$f$ אינטגרל, אחר כך בוחרים $\varepsilon$ ו-$N$, ורק אז מעריכים את ההפרש: ערך מוחלט
-      פנימה, ואחר כך הסופרמום החוצה.
-
-  - id: Q-4.4-converse
-    type: twotier
-    objectives: [OBJ-4.4-1]
-    level: mid
-    qualitative: true
-    prompt: >-
-      נכון או לא נכון: אם $f_n$ רציפות ב-$[0,1]$, $f_n\to f$ נקודתית, $f$ אינטגרבילית ו-$\int_0^1f_n\to\int_0^1f$, אז
-      ההתכנסות במידה שווה.
-    choices:
-      - text: לא נכון
-        correct: true
-        feedback: >-
-          נכון. $x^n$: $\int_0^1x^n=\frac1{n+1}\to0=\int_0^1f$ (הגבול $0$ פרט לנקודה אחת), וההתכנסות אינה במידה שווה.
-      - text: נכון
-        feedback: >-
-          המשפט נותן רק "במידה שווה $\Leftarrow$ החלפה". ב-$x^n$ ההחלפה מצליחה, וההתכנסות אינה במידה שווה (הגבול
-          קופץ ב-$1$).
-        misconception: MC-c4-interchange-converse
-    reasons:
-      - text: 'התכנסות במידה שווה מספיקה להחלפה ואינה הכרחית; $x^n$ ב-$[0,1]$ היא דוגמה'
-        correct: true
-        feedback: >-
-          בדיוק. האינטגרל "לא רואה" את הקפיצה בנקודה אחת, ולכן ההחלפה מצליחה גם בלי התכנסות במידה שווה.
-      - text: 'אם ההתכנסות לא הייתה במידה שווה, האינטגרלים לא היו מתכנסים לאינטגרל של הגבול'
-        feedback: >-
-          זה ההיפוך של המשפט. $x^n$ מראה שהוא לא נכון.
-        misconception: MC-c4-interchange-converse
-      - text: 'הגבול $f$ אינטגרבילי, ולכן ההתכנסות במידה שווה'
-        feedback: >-
-          אינטגרביליות של הגבול לא קשורה למידה שווה: הגבול של $x^n$ אינטגרבילי, וההתכנסות אינה במידה שווה.
+          חסרה המונוטוניות: $\frac{nx}{1+n^2x^2}$ ב-$[0,1]$ רציפות, הגבול $0$ רציף, והסופרמום $\frac12$ לכל $n$
+          ($f_n\left(\frac1n\right)=\frac12$, ו-$2nx\le1+n^2x^2$ כי $(nx-1)^2\ge0$, כלומר $f_n\le\frac12$).
         misconception: MC-c4-continuous-limit-uniform
+      - text: 'אם $f_n$ רציפות ב-$[a,b]$ ומונוטוניות ב-$n$, ו-$f_n\to f$ נקודתית, אז $f$ רציפה'
+        feedback: >-
+          רציפות $f$ היא **הנחה** של דיני, לא מסקנה: $x^n$ ב-$[0,1]$ רציפות ויורדות, והגבול קופץ ב-$1$.
+        misconception: MC-c4-dini-drop-hypothesis
 
-  - id: Q-4.4-sqrt-trap
-    type: twotier
-    objectives: [OBJ-4.4-2]
-    level: mid
-    qualitative: true
-    prompt: >-
-      נכון או לא נכון: אם $f_n$ גזירות בקטע $[-1,1]$ ו-$f_n\to f$ במידה שווה שם, אז $f$ גזירה.
-    choices:
-      - text: לא נכון
-        correct: true
-        feedback: >-
-          נכון. $f_n(x)=\sqrt{x^2+\frac1n}$ גזירות, $\sup_{[-1,1]}\left|f_n-|x|\right|=\frac{1}{\sqrt n}\to0$ (בנקודה
-          $0$), והגבול $|x|$ אינו גזיר ב-$0$.
-      - text: נכון
-        feedback: >-
-          התכנסות במידה שווה שולטת בערכים, לא בשיפועים. $\sqrt{x^2+\frac1n}$ קרובות ל-$|x|$ במידה שווה, והפינה של
-          $|x|$ ב-$0$ נשארת.
-        misconception: MC-c4-uniform-allows-derivative
-    reasons:
-      - text: 'במשפט על גזירה איבר-איבר צריך ש-$f_n''$ יתכנסו במידה שווה; כאן $f_n''(x)=\frac{x}{\sqrt{x^2+1/n}}$ שואפות לפונקציית הסימן, שאינה רציפה'
-        correct: true
-        feedback: >-
-          בדיוק. ולכן (שיעור 4.3) ההתכנסות של הנגזרות אינה במידה שווה, וההנחה של המשפט נכשלת.
-      - text: 'גבול במידה שווה של פונקציות רציפות הוא רציף, וכך גם עם גזירות'
-        feedback: >-
-          המשפט על רציפות לא עובר לגזירות. $|x|$ רציפה (כמו שהמשפט מבטיח) ואינה גזירה.
-        misconception: MC-c4-uniform-allows-derivative
-      - text: 'ההתכנסות אינה במידה שווה, כי ב-$0$ ההפרש הוא $\frac1{\sqrt n}$'
-        feedback: >-
-          $\frac1{\sqrt n}\to0$, וזה הסופרמום: ההתכנסות **כן** במידה שווה. הכשל הוא בגזירות.
-        misconception: MC-c4-sup-at-wrong-point
-
-  - id: Q-4.4-sin-expr
-    type: expr
-    objectives: [OBJ-4.4-2]
-    level: mid
-    prompt: >-
-      $f_n$ גזירות ברציפות בקטע $[0,1]$, $f_n(0)=2+\frac1n$, ו-$f_n'(x)=\cos x+\frac{x^n}{n}$. מצאו את
-      $f=\lim_{n\to\infty}f_n$ (במשתנה x).
-    answer: '2 + sin(x)'
-    answerTex: '$f(x)=\lim f_n(0)+\int_0^x\cos t\,dt=2+\sin x$'
-    variables: [x]
-    domain: [0, 1]
-    correctFeedback: >-
-      נכון. $\sup_{[0,1]}\left|f_n'-\cos x\right|=\sup\frac{x^n}{n}=\frac1n\to0$, ו-$f_n(0)\to2$. לפי המשפט $f_n\to f$
-      במידה שווה, $f'=\cos x$ ו-$f(0)=2$, ולכן $f=2+\sin x$.
-    wrongFeedback: >-
-      בדקו ש-$f_n'\to\cos x$ במידה שווה ו-$f_n(0)$ מתכנסת; אז $f'=\cos x$, ואת הקבוע קובע $\lim f_n(0)$.
-    commonWrong:
-      - expr: 'sin(x)'
-        feedback: >-
-          הנגזרת קובעת את $f$ רק עד קבוע. $f(0)=\lim f_n(0)=2$, ולכן $f=2+\sin x$.
-        misconception: MC-c4-termwise-forget-value
-      - expr: 'cos(x)'
-        feedback: >-
-          $\cos x$ הוא הגבול של הנגזרות, כלומר $f'$. השאלה מבקשת את $f$ עצמה.
-
-  - id: Q-4.4-deriv-at-zero
+  - id: Q-4.4-sqrt-sup
     type: numeric
-    objectives: [OBJ-4.4-3]
+    objectives: [OBJ-4.4-2]
     level: basic
     prompt: >-
-      $f_n(x)=\frac{x}{1+nx^2}$ מתכנסות ל-$0$ במידה שווה בכל הישר (הסופרמום $\frac1{2\sqrt n}$). חשבו את
-      $\lim_{n\to\infty}f_n'(0)$.
-    answer: 1
+      $f_n(x)=\sqrt{x^2+\frac1n}$ יורדות ב-$n$ ושואפות ל-$|x|$ בקטע $[-1,1]$, ולפי משפט דיני ההתכנסות במידה שווה.
+      בדקו ישירות: חשבו את $\sup_{x\in[-1,1]}\left(\sqrt{x^2+\frac1n}-|x|\right)$ עבור $n=100$.
+    answer: 0.1
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $f_n'(x)=\frac{1-nx^2}{(1+nx^2)^2}$, ולכן $f_n'(0)=1$ לכל $n$, בעוד $f'(0)=0$. ההנחה שנכשלת: $f_n'$ שואפות
-      לפונקציה שהיא $1$ ב-$0$ ו-$0$ בשאר הנקודות, לא רציפה, ולכן ההתכנסות שלהן אינה במידה שווה.
+      נכון. $\sqrt{x^2+\frac1n}-|x|=\frac{1/n}{\sqrt{x^2+1/n}+|x|}$, והמכנה הכי קטן ב-$x=0$; לכן הסופרמום
+      $\frac{1}{\sqrt n}$, וב-$n=100$ זה $\frac1{10}$. $\frac{1}{\sqrt n}\to0$, בהתאם למשפט דיני.
     wrongFeedback: >-
-      גזרו לפי $x$ ב-$n$ קבוע והציבו $x=0$.
+      כפלו בצמוד: $\sqrt{x^2+\frac1n}-|x|=\frac{1/n}{\sqrt{x^2+1/n}+|x|}$. איפה המכנה הכי קטן?
     commonWrong:
-      - value: 0
+      - value: 0.00498756211
         feedback: >-
-          $0=f'(0)$ הוא הנגזרת של הגבול. התכנסות במידה שווה של $f_n$ לא מעבירה את הנגזרות: $f_n'(0)=1$ לכל $n$.
-        misconception: MC-c4-uniform-allows-derivative
+          זה הערך בקצה $x=1$. ההפרש הכי גדול דווקא ב-$x=0$, שם המכנה $\sqrt{x^2+\frac1n}+|x|$ הכי קטן.
+        misconception: MC-c4-sup-at-wrong-point
+      - value: 0.01
+        feedback: >-
+          ב-$x=0$ ההפרש הוא $\sqrt{\frac1n}$, לא $\frac1n$: שכחתם את השורש.
 
-  - id: Q-4.4-arctan
-    type: mc
+  - id: Q-4.4-dini-apply
+    type: multi
     objectives: [OBJ-4.4-2, OBJ-4.4-3]
     level: mid
-    qualitative: true
     prompt: >-
-      $f_n(x)=\frac{\arctan(nx)}{n}$ בקטע $[-1,1]$: $\sup_{[-1,1]}|f_n|=\frac{\arctan n}{n}\to0$, ו-$f_n'(0)=1$ לכל
-      $n$ בעוד הגבול $0$. כל $f_n$ גזירה ברציפות. איזו הנחה של המשפט על גזירה איבר-איבר נכשלת?
+      לאילו מהסדרות הבאות משפט דיני **חל** (כל ההנחות מתקיימות)? סמנו את כולן. (ידוע ש-$\left(1+\frac xn\right)^n$
+      עולה ב-$n$ לכל $x\ge0$.)
     choices:
-      - text: 'הנגזרות $f_n''(x)=\frac{1}{1+n^2x^2}$ אינן מתכנסות במידה שווה'
+      - text: '$\left(1+\frac xn\right)^n\to e^x$ בקטע $[0,1]$'
         correct: true
         feedback: >-
-          נכון. הן שואפות ל-$1$ ב-$0$ ול-$0$ בשאר הנקודות: גבול לא רציף של פונקציות רציפות, ולכן ההתכנסות אינה במידה
-          שווה (שיעור 4.3).
-      - text: 'הפונקציות $f_n$ אינן מתכנסות במידה שווה'
+          נכון: קטע סגור, $f_n$ ו-$e^x$ רציפות, והסדרה עולה. לכן ההתכנסות במידה שווה.
+      - text: '$\sqrt{x^2+\frac1n}\to|x|$ בקטע $[-1,1]$'
+        correct: true
         feedback: >-
-          הן כן: הסופרמום $\frac{\arctan n}{n}\le\frac{\pi}{2n}\to0$. וזה לא מה שהמשפט דורש: התכנסות במידה שווה של
-          $f_n$ לא מספיקה.
-        misconception: MC-c4-uniform-allows-derivative
-      - text: 'אין נקודה שבה $f_n$ מתכנסות'
+          נכון: הסדרה יורדת ב-$n$, כולן רציפות, $|x|$ רציפה, והקטע סגור.
+      - text: '$x^n\to0$ בקטע $[0,1)$'
         feedback: >-
-          $f_n(0)=0$ לכל $n$: יש נקודה כזו, ולמעשה $f_n$ מתכנסות בכל נקודה.
-        misconception: MC-c4-termwise-forget-value
-      - text: 'כל ההנחות מתקיימות; המשפט מתיר להחליף רק בפנים הקטע, ו-$0$ היא נקודה מיוחדת'
+          הקטע אינו סגור. ואכן ההתכנסות שם אינה במידה שווה: $\sup_{[0,1)}x^n=1$.
+        misconception: MC-c4-dini-any-interval
+      - text: '$x^n$ בקטע $[0,1]$'
         feedback: >-
-          $0$ היא נקודה פנימית של $[-1,1]$, ולמשפט אין חריגים. כשהמסקנה נכשלת, אחת ההנחות נכשלת: כאן ההתכנסות של
-          הנגזרות.
-        misconception: MC-c4-limit-derivative-swap
+          פונקציית הגבול אינה רציפה ב-$1$, ולכן דיני לא חל (וההתכנסות אכן אינה במידה שווה).
+        misconception: MC-c4-dini-drop-hypothesis
+      - text: '$nxe^{-nx^2}\to0$ בקטע $[0,1]$'
+        feedback: >-
+          הסדרה אינה מונוטונית ב-$n$: ב-$x=\frac12$ הערכים $0.39,\ 0.61,\ 0.71,\ 0.74,\ 0.72,\dots$ עולים ואחר כך
+          יורדים. והסופרמום $\sqrt{\frac{n}{2e}}\to\infty$.
+        misconception: MC-c4-dini-drop-hypothesis
 
-  - id: Q-4.4-unbounded
-    type: twotier
-    objectives: [OBJ-4.4-1, OBJ-4.4-3]
-    level: exam
-    qualitative: true
-    prompt: >-
-      $f_n(x)=\frac1ne^{-x/n}$ בקרן $[0,\infty)$. נכון או לא נכון:
-      $\lim_{n\to\infty}\int_0^\infty f_n(x)\,dx=\int_0^\infty\lim_{n\to\infty}f_n(x)\,dx$.
-    choices:
-      - text: לא נכון
-        correct: true
-        feedback: >-
-          נכון. $\int_0^\infty\frac1ne^{-x/n}dx=1$ לכל $n$, והגבול $0$, שהאינטגרל שלו $0$. וזאת אף ש-$f_n\to0$ במידה
-          שווה: $\sup_{x\ge0}f_n(x)=\frac1n$.
-      - text: נכון
-        feedback: >-
-          ההתכנסות אכן במידה שווה, אבל המשפט דורש קטע **חסום**: החסם $(b-a)\sup|f_n-f|$ חסר ערך כש-$b=\infty$. כאן
-          $\int_0^\infty f_n=1$ לכל $n$.
-        misconception: MC-c4-interchange-unbounded
-    reasons:
-      - text: 'השטח $1$ נמרח על קטע באורך שגדל כמו $n$: הגובה $\frac1n$ קטן, אבל האורך גדל באותו קצב'
-        correct: true
-        feedback: >-
-          בדיוק. בקטע חסום $[0,b]$ ההחלפה כן מותרת: $\int_0^b f_n=1-e^{-b/n}\to0$.
-      - text: 'ההתכנסות אינה במידה שווה, כי הקרן אינה חסומה'
-        feedback: >-
-          $\sup_{[0,\infty)}|f_n|=\frac1n\to0$: ההתכנסות במידה שווה. הבעיה היא באורך התחום, לא בסופרמום.
-        misconception: MC-c4-sup-at-wrong-point
-      - text: 'האינטגרלים המוכללים $\int_0^\infty f_n$ מתבדרים'
-        feedback: >-
-          $\int_0^\infty\frac1ne^{-x/n}dx=\left[-e^{-x/n}\right]_0^\infty=1$: כולם מתכנסים.
-
-  - id: Q-4.4-which-swap
-    type: multi
-    objectives: [OBJ-4.4-3]
-    level: exam
-    prompt: >-
-      בכל הסעיפים $f_n\to f$ נקודתית בקטע $[0,1]$. באילו מהם
-      $\lim_{n\to\infty}\int_0^1f_n=\int_0^1f$? סמנו את כולם.
-    choices:
-      - text: '$f_n(x)=\frac{\sin nx}{n}$'
-        correct: true
-        feedback: >-
-          נכון. $\sup|f_n|\le\frac1n$: במידה שווה, ולכן מותר להחליף. ישירות: $\int_0^1f_n=\frac{1-\cos n}{n^2}\to0$.
-      - text: '$f_n(x)=x^n$'
-        correct: true
-        feedback: >-
-          נכון, אף שההתכנסות אינה במידה שווה: $\int_0^1x^n=\frac1{n+1}\to0$, והגבול $0$ פרט לנקודה $1$, כך שגם
-          האינטגרל שלו $0$. התכנסות במידה שווה אינה תנאי הכרחי.
-      - text: '$f_n(x)=n\sin(n\pi x)$ ב-$\left[0,\frac1n\right]$, ו-$f_n(x)=0$ ב-$\left(\frac1n,1\right]$'
-        feedback: >-
-          הגבול $0$ בכל נקודה: $f_n(0)=0$, ולכל $x>0$, $f_n(x)=0$ מרגע ש-$\frac1n<x$. אבל לפי נוסחת ניוטון-לייבניץ עם
-          $G(x)=-\frac{\cos(n\pi x)}{\pi}$ על $\left[0,\frac1n\right]$, $\int_0^1f_n=\frac{1-\cos\pi}{\pi}=\frac2\pi$ לכל $n$,
-          ולכן $\lim\int_0^1f_n=\frac2\pi\ne0$. הגובה $f_n\left(\frac1{2n}\right)=n$ גדל, וההתכנסות אינה במידה שווה.
-        misconception: MC-c4-limit-integral-swap
-      - text: '$f_n(x)=n^2x(1-x)^n$'
-        feedback: >-
-          $\int_0^1f_n=\frac{n^2}{(n+1)(n+2)}\to1$, והגבול $0$.
-        misconception: MC-c4-limit-integral-swap
-
-  - id: Q-4.4-termwise-proof
-    type: rank
+  - id: Q-4.4-dini-numeric
+    type: numeric
     objectives: [OBJ-4.4-2]
     level: mid
     prompt: >-
-      הוכחת המשפט על גזירה איבר-איבר בגרסה עם נגזרות רציפות: $f_n$ גזירות ברציפות ב-$[a,b]$, $f_n(x_0)\to c$ עבור
-      $x_0\in[a,b]$, ו-$f_n'\to g$ במידה שווה ב-$[a,b]$. צריך: $f_n\to f$ במידה שווה, ו-$f'=g$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: gcont
-        label: '$g$ רציפה: גבול במידה שווה של הפונקציות הרציפות $f_n''$ (שיעור 4.3).'
-      - id: define
-        label: '$g$ רציפה ולכן אינטגרבילית; נגדיר $f(x)=c+\int_{x_0}^x g(t)\,dt$.'
-      - id: ftc
-        label: 'לפי נוסחת ניוטון-לייבניץ $f_n(x)=f_n(x_0)+\int_{x_0}^x f_n''(t)\,dt$, ולכן $f_n(x)-f(x)=\left(f_n(x_0)-c\right)+\int_{x_0}^x\left(f_n''-g\right)dt$.'
-      - id: estimate
-        label: '$|f_n(x)-f(x)|\le|f_n(x_0)-c|+(b-a)\sup_{[a,b]}|f_n''-g|$, וזה לא תלוי ב-$x$ ושואף ל-$0$: $f_n\to f$ במידה שווה.'
-      - id: derivative
-        label: '$g$ רציפה, ולכן לפי המשפט היסודי $f$ גזירה ו-$f''=g=\lim f_n''$.'
-    order: [gcont, define, ftc, estimate, derivative]
-    correctFeedback: >-
-      נכון. ההוכחה עוברת דרך האינטגרל: החלפת גבול ואינטגרל (התכנסות במידה שווה של הנגזרות) ואחריה המשפט היסודי.
-      הנקודה $x_0$ נותנת את הקבוע $c$.
-    wrongFeedback: >-
-      קודם מבטיחים ש-$g$ רציפה (כדי שיהיה לה אינטגרל, והוא יהיה גזיר), אחר כך מגדירים את המועמד $f$, כותבים את
-      ההפרש $f_n-f$ בעזרת המשפט היסודי, מעריכים אותו במידה שווה, ובסוף גוזרים.
-
-  - id: Q-4.4-split-near-zero
-    type: numeric
-    objectives: [OBJ-4.4-1, OBJ-4.4-3]
-    level: exam
-    prompt: >-
-      לכל $n$ נגדיר בקטע $[0,1]$: $f_n(x)=\frac{1}{1+x}\left(1+\frac{\sin nx}{nx}\right)$ ל-$0<x\le1$, ו-$f_n(0)=2$ (כך
-      $f_n$ רציפה ב-$[0,1]$). את $\int_0^1f_n$ אי אפשר לחשב בנוסחה סגורה. חשבו את
-      $\lim_{n\to\infty}\int_0^1f_n(x)\,dx$, והצדיקו לעצמכם כל מעבר לגבול. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2,
-      2sqrt(3) או e-1).
-    answer: 0.69314718056
+      לפי משפט דיני $\left(1+\frac xn\right)^n\to e^x$ במידה שווה בקטע $[0,1]$. חשבו את
+      $\sup_{x\in[0,1]}\left|e^x-\left(1+\frac xn\right)^n\right|$ עבור $n=10$. תשובה מדויקת (אפשר לכתוב e, ו-^
+      לחזקה).
+    answer: 0.124539368359
     tolerance: 0.001
     correctFeedback: >-
-      נכון. הגבול הנקודתי: ל-$x>0$, $\left|\frac{\sin nx}{nx}\right|\le\frac1{nx}\to0$, ולכן $f_n(x)\to\frac1{1+x}$;
-      וב-$0$, $f_n(0)=2$. הגבול אינו רציף ב-$0$ וכל $f_n$ רציפה, ולכן ההתכנסות אינה במידה שווה ב-$[0,1]$ (מסקנה 4.3.2),
-      ומשפט 4.4.1 אינו חל על כל הקטע. מפצלים, כמו בדוגמה 3: נסמן $g(x)=\frac1{1+x}$ ויהי $0<\delta<1$. ב-$[\delta,1]$,
-      $|f_n-g|\le\frac{1}{n\delta}$, חסם שאינו תלוי ב-$x$; וב-$[0,\delta]$, $|f_n-g|\le1$, כי $|\sin t|\le|t|$. לכן
-      $\left|\int_0^1f_n-\int_0^1g\right|\le\delta+\frac{1}{n\delta}$: בוחרים קודם $\delta<\frac\varepsilon2$, ואחר כך $n$
-      גדול. והגבול הוא $\int_0^1\frac{dx}{1+x}=\ln2$.
+      נכון, $e-\left(\frac{11}{10}\right)^{10}=e-1.1^{10}\approx0.12454$. ההפרש $h(x)=e^x-\left(1+\frac xn\right)^n$ עולה ב-$[0,1]$:
+      $h'(x)=e^x-\left(1+\frac xn\right)^{n-1}\ge e^x-\left(1+\frac xn\right)^n\ge0$. לכן הסופרמום הוא
+      $h(1)=e-\left(1+\frac1n\right)^n\to0$.
     wrongFeedback: >-
-      מצאו קודם את הגבול הנקודתי ב-$x>0$: מה עושה $\frac{\sin nx}{nx}$ כש-$x$ קבוע ו-$n\to\infty$? אחר כך הפרידו קטע קצר
-      $[0,\delta]$, שבו כל $f_n$ חסומות באותו חסם, מהקטע $[\delta,1]$, שבו ההתכנסות במידה שווה, כמו בדוגמה 3 של
-      השיעור.
+      הראו ש-$e^x-\left(1+\frac xn\right)^n$ עולה ב-$x$ (גזרו), ולכן המקסימום בקצה $x=1$.
     commonWrong:
-      - value: 1.38629436112
+      - value: 0
         feedback: >-
-          זה $\int_0^1\frac{2}{1+x}dx$: חשבתם ש-$\frac{\sin nx}{nx}\to1$. אבל $\frac{\sin t}{t}\to1$ כש-$t\to0$, וכאן $x>0$
-          קבוע ו-$t=nx\to\infty$, ולכן $\left|\frac{\sin nx}{nx}\right|\le\frac1{nx}\to0$. רק ב-$x=0$ הערך $2$, ושינוי
-          בנקודה אחת אינו משנה את האינטגרל.
-      - value: 0.5
+          ב-$x=0$ ההפרש $0$, אבל זו נקודת המינימום. הסופרמום מתקבל בקצה השני.
+        misconception: MC-c4-sup-at-wrong-point
+      - value: 2.59374246
         feedback: >-
-          $\frac12$ הוא $\int_0^1\frac{dx}{(1+x)^2}$. הפונקציה הקדומה של $\frac1{1+x}$ היא $\ln(1+x)$, ולכן
-          $\int_0^1\frac{dx}{1+x}=\ln2$.
+          $1.1^{10}\approx2.594$ הוא $f_{10}(1)$ עצמו. השאלה היא על ההפרש מ-$e$.
 
-  - id: Q-4.4-accumulation-moving
+  - id: Q-4.4-hypothesis-continuity
+    type: mc
+    objectives: [OBJ-4.4-3]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f_n$ היא הפונקציה המציינת של $\left(0,\frac1n\right)$ בקטע $[0,1]$ (שווה $1$ בקטע הזה ו-$0$ מחוצה לו). הסדרה
+      יורדת ב-$n$, שואפת ל-$0$ בכל נקודה, ו-$\sup_{[0,1]}f_n=1$. איזו הנחה של משפט דיני נכשלת?
+    choices:
+      - text: 'הפונקציות $f_n$ אינן רציפות'
+        correct: true
+        feedback: >-
+          נכון. $f_n$ קופצת ב-$0$ וב-$\frac1n$. כל שאר ההנחות מתקיימות, וההתכנסות אינה במידה שווה: לכן רציפות $f_n$
+          הכרחית.
+      - text: 'הסדרה אינה מונוטונית ב-$n$'
+        feedback: >-
+          $\left(0,\frac1{n+1}\right)\subset\left(0,\frac1n\right)$, ולכן $f_{n+1}\le f_n$ בכל נקודה: הסדרה יורדת.
+        misconception: MC-c4-dini-drop-hypothesis
+      - text: 'פונקציית הגבול אינה רציפה'
+        feedback: >-
+          הגבול הוא $0$ בכל נקודה, כולל $0$ (כי $0\notin\left(0,\frac1n\right)$): פונקציה רציפה.
+        misconception: MC-c4-limit-ignores-endpoint
+      - text: 'כל ההנחות מתקיימות, ולכן ההתכנסות במידה שווה'
+        feedback: >-
+          הסופרמום $1$ לכל $n$, ולכן ההתכנסות אינה במידה שווה, ומכאן שאחת ההנחות חייבת להיכשל: $f_n$ אינן רציפות.
+        misconception: MC-c4-dini-drop-hypothesis
+
+  - id: Q-4.4-hypothesis-compact
+    type: mc
+    objectives: [OBJ-4.4-3]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $x^n\to0$ בקטע $[0,1)$: הסדרה יורדת ב-$n$, כל $x^n$ רציפה והגבול $0$ רציף, ובכל זאת ההתכנסות אינה במידה שווה.
+      איזו הנחה של משפט דיני נכשלת?
+    choices:
+      - text: 'הקטע אינו סגור'
+        correct: true
+        feedback: >-
+          נכון. בהוכחת דיני בוחרים נקודות $x_k$ עם $f_{n_k}(x_k)\ge\varepsilon$ ומשתמשים בבולצאנו-ויירשטראס כדי
+          שגבול תת-סדרה יהיה **בתחום**. כאן $x_k\to1\notin[0,1)$.
+      - text: 'הגבול אינו רציף'
+        feedback: >-
+          בתחום $[0,1)$ הגבול הוא $0$, רציף. הנקודה $1$, שבה הגבול של $x^n$ קופץ, אינה בתחום.
+        misconception: MC-c4-limit-ignores-endpoint
+      - text: 'אף הנחה לא נכשלת: ההתכנסות במידה שווה'
+        feedback: >-
+          $x_n=2^{-1/n}\in[0,1)$ נותנת $x_n^{\,n}=\frac12$, ולכן הסופרמום לא שואף לאפס. דיני דורש קטע סגור.
+        misconception: MC-c4-dini-any-interval
+
+  - id: Q-4.4-dini-atan
     type: twotier
-    objectives: [OBJ-4.4-1, OBJ-4.4-3]
+    objectives: [OBJ-4.4-2]
     level: exam
     qualitative: true
     prompt: >-
-      לכל $n$ תהי $f_n(t)=\frac{n\cos t}{n+t}$ בקטע $[0,\pi]$, ו-$F_n(x)=\int_0^xf_n(t)\,dt$ (ל-$F_n$ אין נוסחה סגורה).
-      נכון או לא נכון: $\lim_{n\to\infty}F_n\left(\frac\pi2+\frac1n\right)=1$.
+      $f_n(x)=n\arctan\frac xn$ בקטע $[0,1]$. האם $f_n$ מתכנסות ל-$x$ במידה שווה בקטע $[0,1]$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: >-
+          נכון. כל ההנחות של משפט דיני מתקיימות (ראו את הנימוק הנכון). בדיקה מספרית: ב-$x=1$ הערכים
+          $\arctan1\approx0.7854$, $2\arctan\frac12\approx0.9273$, $3\arctan\frac13\approx0.9653$ עולים אל $1$. כאן אפשר גם
+          ישירות: ההפרש $x-f_n(x)$ עולה ב-$x$ (הנגזרת שלו $\frac{x^2}{n^2+x^2}\ge0$), ולכן
+          $d_n=1-n\arctan\frac1n$, ששואף ל-$0$ (שלב (2) של הנימוק הנכון, עם $x=1$).
+      - text: לא
+        feedback: >-
+          $f_n$ רציפות, הגבול $x$ רציף, הקטע סגור וחסום, ובכל נקודה הסדרה עולה ב-$n$: משפט דיני חל, וההתכנסות במידה
+          שווה. ואם חשבתם שהגבול אינו $x$ כי $\arctan\frac xn\to0$: זו צורה $\infty\cdot0$, ו-$n\arctan\frac xn=x\cdot\frac{\arctan(x/n)}{x/n}\to x$
+          ל-$x>0$.
+        misconception: MC-c4-indeterminate-form
+    reasons:
+      - text: 'משפט דיני: כל $f_n$ רציפה, הגבול הנקודתי $x$ רציף, $[0,1]$ סגור וחסום, ובכל $x$ הסדרה $f_n(x)$ עולה ב-$n$, כי $f_n(x)=x\,\psi\left(\frac xn\right)$ ו-$\psi(u)=\frac{\arctan u}{u}$ יורדת ב-$u>0$'
+        correct: true
+        feedback: >-
+          בדיוק, וכך בודקים כל הנחה.
+
+          (1) כל $f_n$ רציפה: הרכבה ומכפלה של רציפות.
+
+          (2) ב-$x=0$ כל הערכים $n\arctan0=0$. ל-$x>0$, $\frac xn\to0$. לפי הגדרת הנגזרת (הגדרה 6.1.1 באינפי 1) ו-$\arctan'0=1$
+          (משפט 6.3.5 שם), $\frac{\arctan h}{h}\to1$ כש-$h\to0$; לפי צורת היינה, $f_n(x)=x\,\psi\left(\frac xn\right)\to x$.
+          הגבול $x$ רציף.
+
+          (3) $[0,1]$ סגור וחסום.
+
+          (4) $\psi'(u)=\frac{k(u)}{u^2}$ עם $k(u)=\frac{u}{1+u^2}-\arctan u$. $k(0)=0$ ו-$k'(u)=-\frac{2u^2}{(1+u^2)^2}\le0$, ולכן
+          $k(u)\le0$ ל-$u\ge0$ (משפט 6.7.1 באינפי 1: נגזרת אי-חיובית, פונקציה יורדת), ו-$\psi$ יורדת ב-$(0,\infty)$. כש-$n$
+          גדל, $\frac xn$ קטן, $\psi\left(\frac xn\right)$ גדל, ולכן $f_n(x)$ עולה; ב-$x=0$ הסדרה קבועה.
+
+          לפי משפט 4.4.1, $f_n\rightrightarrows x$ ב-$[0,1]$.
+      - text: 'כן, כי $f_n$ רציפות והגבול $x$ רציף, וגבול רציף של פונקציות רציפות מבטיח התכנסות במידה שווה'
+        feedback: >-
+          זו הטענה ההפוכה של משפט 4.3.1, "אם הגבול רציף, אז ההתכנסות במידה שווה", והיא אינה נכונה: האוהל $T_n$ רציף,
+          גבולו $0$ רציף, ו-$T_n\left(\frac1n\right)=1$ לכל $n$. המסקנה כאן נכונה, אבל רק כי גם שאר ההנחות של דיני
+          מתקיימות, ובפרט המונוטוניות.
+        misconception: MC-c4-continuous-limit-uniform
+      - text: 'לא, כי $\frac{\arctan u}{u}$ אינה מוגדרת ב-$u=0$, ולכן הגבול קופץ ב-$x=0$'
+        feedback: >-
+          $f_n(0)=n\arctan0=0$ מוגדרת, והגבול ב-$0$ הוא $0$, בדיוק הערך של $x$ שם. המנה $\psi$ היא רק כלי לחישוב ב-$x>0$;
+          את הנקודה $x=0$ בודקים לחוד, והגבול $x$ רציף בכל $[0,1]$.
+        misconception: MC-c4-limit-ignores-endpoint
+      - text: 'לא, כי הסדרה עולה ב-$n$ ולא יורדת, ולכן משפט דיני אינו חל, וההתכנסות אינה במידה שווה'
+        feedback: >-
+          שתי טעויות. משפט 4.4.1 מרשה מונוטוניות בכל כיוון, ואפילו כיוון שמשתנה מנקודה לנקודה. ובכל מקרה, כשהנחה של
+          משפט נכשלת המשפט פשוט לא אומר דבר; זו אינה הוכחה שההתכנסות אינה במידה שווה (דוגמה 4 בשיעור 4.4).
+        misconception: MC-c4-dini-drop-hypothesis
+
+  - id: Q-4.4-dini-proof
+    type: rank
+    objectives: [OBJ-4.4-1]
+    level: exam
+    prompt: >-
+      הוכחת משפט דיני למקרה היורד: $f_n$ רציפות ב-$[a,b]$, $f_n(x)\ge f_{n+1}(x)$ לכל $x$, $f_n\to f$ נקודתית ו-$f$
+      רציפה. נסמן $g_n=f_n-f$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: g
+        label: '$g_n$ רציפות, $g_n\ge g_{n+1}\ge0$, ו-$g_n(x)\to0$ לכל $x$.'
+      - id: negate
+        label: 'נניח בשלילה שאין התכנסות במידה שווה: יש $\varepsilon>0$, אינדקסים $n_1<n_2<\cdots$ ונקודות $x_k\in[a,b]$ עם $g_{n_k}(x_k)\ge\varepsilon$.'
+      - id: bw
+        label: 'לפי בולצאנו-ויירשטראס יש תת-סדרה של $x_k$ שמתכנסת לנקודה $x_0$, ו-$x_0\in[a,b]$ כי הקטע סגור. נעבור אליה.'
+      - id: mono
+        label: 'נקבע $m$. לכל $k$ עם $n_k\ge m$: $g_m(x_k)\ge g_{n_k}(x_k)\ge\varepsilon$ (מונוטוניות).'
+      - id: cont
+        label: 'נשאיף $k\to\infty$; $g_m$ רציפה ב-$x_0$, ולכן $g_m(x_0)\ge\varepsilon$, לכל $m$.'
+      - id: contra
+        label: 'זה סותר את $g_m(x_0)\to0$. לכן $f_n\to f$ במידה שווה ב-$[a,b]$.'
+    order: [g, negate, bw, mono, cont, contra]
+    correctFeedback: >-
+      נכון. כל הנחה נכנסת במקום אחד: הקטע הסגור ב-$x_0\in[a,b]$, המונוטוניות במעבר מ-$g_{n_k}$ ל-$g_m$, הרציפות של
+      $f_n$ ושל $f$ ברציפות של $g_m$, וההתכנסות הנקודתית בסתירה.
+    wrongFeedback: >-
+      זו הוכחה בשלילה: קודם שוללים את ההתכנסות במידה שווה ומקבלים נקודות "רעות", אחר כך מוצאים להן נקודת הצטברות,
+      ורק אז משתמשים במונוטוניות וברציפות כדי להגיע לסתירה בנקודה הזאת.
+
+  - id: Q-4.4-broken-step
+    type: mc
+    objectives: [OBJ-4.4-1, OBJ-4.4-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      מנסים להעתיק את ההוכחה של משפט דיני (בשלילה: נקודות רעות $x_k$ עם $g_{n_k}(x_k)\ge\varepsilon$, תת-סדרה מתכנסת,
+      מונוטוניות, רציפות בנקודת הגבול) לשני תחומים: לקרן $[0,\infty)$, ולקטע $(a,b]$. בשני המקרים הפונקציות רציפות,
+      יורדות בכל נקודה, והגבול רציף. איזה תיאור נכון לשניהם?
+    choices:
+      - text: 'בקרן נשבר השלב של בולצאנו-ויירשטראס: הנקודות הרעות עלולות לברוח לאינסוף, בלי תת-סדרה מתכנסת. ב-$(a,b]$ יש תת-סדרה מתכנסת, אבל הגבול שלה עלול להיות $a$, שאינו בתחום, והשלבים שמשתמשים בנקודת הגבול נשברים'
+        correct: true
+        feedback: >-
+          נכון. שתי הנחות שונות, ושני מקומות שונים בהוכחה. בקרן חסרה החסימות: ב-$\frac xn$ על $[0,\infty)$ הנקודות הרעות
+          $x_n=n$ אינן חסומות. ב-$(a,b]$ חסרה הסגירות: ב-$\frac1{1+nx}$ על $(0,1]$ הנקודות הרעות $\frac1n$ חסומות, ותת-הסדרה
+          שלהן שואפת ל-$0$, שם $g_m$ אינה מוגדרת, ואין בנקודה הזו סתירה.
+      - text: 'בשני המקרים נשבר השלב של בולצאנו-ויירשטראס'
+        feedback: >-
+          ב-$(a,b]$ הנקודות הרעות חסומות, ולכן לפי בולצאנו-ויירשטראס יש להן תת-סדרה מתכנסת. מה שאבד שם הוא שהגבול שלה
+          נמצא בתחום. רק בקרן, שאינה חסומה, השלב הזה עצמו נשבר.
+        misconception: MC-c4-dini-any-interval
+      - text: 'בשני המקרים יש תת-סדרה מתכנסת, וגבולה פשוט אינו בתחום'
+        feedback: >-
+          בקרן אין בהכרח תת-סדרה מתכנסת: $x_n=n$ אינה חסומה, ואף תת-סדרה שלה אינה מתכנסת. "גבול מחוץ לתחום" הוא הבעיה
+          של $(a,b]$ בלבד.
+        misconception: MC-c4-dini-any-interval
+      - text: 'בשני המקרים נשבר שלב המונוטוניות, $g_m(x_k)\ge g_{n_k}(x_k)$'
+        feedback: >-
+          המונוטוניות נתונה בכל נקודה של התחום, וכל $x_k$ בתחום; אי-השוויון נכון כש-$m\le n_k$ בשני המקרים. מה שחסר הוא
+          תכונה של התחום, לא של הסדרה.
+        misconception: MC-c4-dini-drop-hypothesis
+
+  - id: Q-4.4-abs-decreasing
+    type: twotier
+    objectives: [OBJ-4.4-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $f_n$ ו-$f$ רציפות בקטע $[a,b]$, $f_n\to f$ נקודתית, ולכל $x\in[a,b]$ הסדרה $|f_n(x)-f(x)|$ יורדת ב-$n$ (הסדרה
+      $f_n(x)$ עצמה אינה בהכרח מונוטונית). נכון או לא נכון: $f_n\to f$ במידה שווה ב-$[a,b]$.
     choices:
       - text: נכון
         correct: true
         feedback: >-
-          נכון. $|f_n(t)-\cos t|=\frac{t\,|\cos t|}{n+t}\le\frac\pi n$ לכל $t\in[0,\pi]$, ולכן $f_n\to\cos$ במידה שווה.
-          לפי מסקנה 4.4.2, $\sup_{x\in[0,\pi]}|F_n(x)-\sin x|\le\pi\cdot\frac\pi n$. עם $x_n=\frac\pi2+\frac1n$:
-          $|F_n(x_n)-1|\le|F_n(x_n)-\sin x_n|+|\sin x_n-1|\le\frac{\pi^2}{n}+\left(1-\sin x_n\right)\to0$, כי $\sin$ רציפה
-          ב-$\frac\pi2$.
+          נכון. ההוכחה של משפט דיני עוברת כמו שהיא עבור $g_n=|f_n-f|$: היא משתמשת רק בכך ש-$g_n$ רציפות, יורדות בכל נקודה
+          ושואפות ל-$0$ נקודתית, בקטע סגור וחסום. מונוטוניות של $f_n(x)$ עצמה נכנסה רק בשלב 0, כדי לקבל ש-$g_n$ יורדת,
+          וכאן זו ההנחה. למשל $f_n(x)=\frac{(-1)^nx}{n}$ ב-$[0,1]$: ב-$x=1$ הערכים $-1,\frac12,-\frac13,\dots$ אינם
+          מונוטוניים, אבל $|f_n(x)|=\frac xn$ יורדת.
       - text: לא נכון
         feedback: >-
-          הנקודה $\frac\pi2+\frac1n$ אמנם זזה עם $n$, אבל $F_n\to\sin$ **במידה שווה** ב-$[0,\pi]$ (מסקנה 4.4.2, כי
-          $|f_n-\cos|\le\frac\pi n$), ולכן נקודה שזזה אינה מפריעה:
-          $|F_n(x_n)-1|\le\sup_{[0,\pi]}|F_n-\sin|+|\sin x_n-1|\to0$.
-        misconception: MC-c4-accumulation-pointwise
+          מה שההוכחה של משפט דיני צריכה הוא ש-$g_n=|f_n-f|$ רציפות, יורדות ושואפות ל-$0$, בקטע סגור וחסום; כל זה מתקיים
+          כאן. מונוטוניות של $f_n(x)$ עצמה היא רק דרך אחת לקבל ש-$g_n$ יורדת.
+        misconception: MC-c4-dini-drop-hypothesis
     reasons:
-      - text: 'לפי מסקנה 4.4.2 $F_n\to\sin$ במידה שווה ב-$[0,\pi]$, ו-$\sin$ רציפה ב-$\frac\pi2$; אי-שוויון המשולש מחבר את שתי העובדות'
+      - text: 'שלבים 1–6 של ההוכחה של משפט 4.4.1 משתמשים רק בכך ש-$g_n=|f_n-f|$ רציפות, יורדות ב-$n$ ושואפות ל-$0$ בכל נקודה של $[a,b]$'
         correct: true
         feedback: >-
-          בדיוק. ההתכנסות במידה שווה מטפלת בכך שהנקודה זזה, והרציפות של הגבול מטפלת במרחק בין $x_n$ ל-$\frac\pi2$.
-          חישוב מספרי (בדיקה, לא הוכחה): $F_{100}\left(\frac\pi2+\frac1{100}\right)\approx0.99429$.
-      - text: '$F_n(x)\to\sin x$ בכל נקודה קבועה $x$, ולכן גם לאורך כל סדרה $x_n\to\frac\pi2$'
+          בדיוק. מונוטוניות של $f_n(x)$ נכנסה רק בשלב 0, שתפקידו להראות ש-$g_n$ יורדת. כשהירידה של $g_n$ נתונה, שלב 0
+          מיותר, ושאר ההוכחה (נקודות רעות, בולצאנו-ויירשטראס, מונוטוניות של $g_n$, רציפות) עובדת כמו שהיא.
+      - text: 'בלי מונוטוניות של $f_n(x)$ האוהל $T_n$ הוא דוגמה נגדית'
         feedback: >-
-          התכנסות בכל נקודה קבועה אינה מספיקה לנקודה שזזה. ב-$x^n$ בקטע $[0,1]$: הגבול ב-$1$ הוא $1$, ובנקודות
-          $x_n=2^{-1/n}\to1$ הערך $x_n^{\,n}=\frac12$ לכל $n$. כאן מה שמציל הוא שההתכנסות של $F_n$ במידה שווה.
-        misconception: MC-c4-moving-point
-      - text: '$F_n''=f_n$ שואפות ל-$\cos$ בכל נקודה, ולכן הגבול של $F_n$ הוא $\sin$, וגם $F_n(x_n)\to1$'
+          באוהל $T_n$ גם $|T_n(x)-0|=T_n(x)$ אינה יורדת: ב-$x=\frac12$ הערכים $\frac12,1,\frac12$. הוא אינו מקיים את
+          ההנחה של השאלה, ולכן אינו דוגמה נגדית לה.
+        misconception: MC-c4-dini-drop-hypothesis
+      - text: 'כל $g_n=|f_n-f|$ רציפה והגבול $0$ רציף, ולכן ההתכנסות במידה שווה'
         feedback: >-
-          התכנסות נקודתית של הנגזרות אינה מספיקה כדי לדעת מה הגבול של הפונקציות (טענה 4.1.6). וגם כשידוע ש-$F_n(x)\to\sin x$
-          בכל $x$ קבוע, נקודה שזזה דורשת התכנסות במידה שווה. הנימוק הנכון עובר דרך ההתכנסות **במידה שווה** של $f_n$.
-        misconception: MC-c4-limit-derivative-swap
+          גבול רציף של פונקציות רציפות אינו מבטיח התכנסות במידה שווה (האוהל $T_n$). מה שמציל כאן הוא הירידה של $g_n$
+          בכל נקודה, יחד עם הקטע הסגור והחסום.
+        misconception: MC-c4-continuous-limit-uniform

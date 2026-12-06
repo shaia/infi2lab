@@ -2,134 +2,124 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { freezeSteps, hydrated, inked, progress } from './helpers';
 
 const LESSON = '/lessons/4-4/';
+const FIG = 'fig-4-4a';
 
-/** The exact number behind a read-out (both figures put it in [data-num]). */
+/** The exact number behind a read-out (UniformBand puts it in [data-num]). */
 const num = (fig: Locator, key: string) =>
   fig.locator(`[data-readout="${key}"] [data-num]`).first().getAttribute('data-num').then(Number);
+const ro = (fig: Locator, key: string) => fig.locator(`[data-readout="${key}"]`);
+const taskDone = async (page: Page, t: string) => !!(await progress(page))?.tasks?.[`${FIG}:${t}`];
 
-const nSlider = (fig: Locator) => fig.locator('input[type=range]').first();
-const task = async (page: Page, id: string) => (await progress(page))?.tasks?.[id];
+/** The n slider is logarithmic: position v gives n = round(10^(v/100)). */
+const setN = (fig: Locator, v: number) => fig.locator('input[type=range]').first().fill(String(v));
 
-/** FunctionSequence: the n slider is logarithmic, positions 0 … 3000; nMax = 200 for the presets of this lesson. */
-const K = 3000;
-const nOfPos = (nMax: number, k: number) => Math.min(nMax, Math.max(1, Math.round(Math.exp((k / K) * Math.log(nMax)))));
-const posFor = (nMax: number, n: number) => {
-  let k = 0;
-  while (nOfPos(nMax, k) < n) k++;
-  return k;
-};
-/** UniformBand: the n slider position v gives n = round(10^(v/100)). */
-const bandPos = (n: number) => {
-  let v = 0;
-  while (Math.round(10 ** (v / 100)) < n) v++;
-  return v;
-};
+/** d_n of x^(1 + 1/n) on [0, 1]: (n/(n+1))^n/(n+1) (lesson 4.4, example 1). */
+const dTilt = (n: number) => (n / (n + 1)) ** n / (n + 1);
 
-/** ∫₀¹ n ln(1 + x/n) dx, the exact read-out of the n-log preset. */
-const nLog = (n: number) => n * ((n + 1) * Math.log1p(1 / n) - 1);
-/** d_n of |x|^(1+1/n) on [−1, 1]. */
-const dAbs = (n: number) => (n / (n + 1)) ** n / (n + 1);
-
-async function ready(page: Page, fig: string) {
-  const f = page.locator(`#${fig}`);
-  await f.scrollIntoViewIfNeeded();
-  await hydrated(f.locator('canvas'));
-  return f;
+/** Click a text step (it drives the figure), wait for the figure to follow, then stop the text from driving it. */
+async function viaStep(page: Page, stepId: string) {
+  const fig = page.locator(`#${FIG}`);
+  await fig.scrollIntoViewIfNeeded();
+  await hydrated(fig.locator('canvas'));
+  const step = page.locator(`#${stepId}`);
+  await step.scrollIntoViewIfNeeded();
+  await step.click();
+  await page.waitForTimeout(300);
+  await freezeSteps(page);
+  return fig;
 }
 
-test.describe('lesson 4.4: interchanging the limit with the integral and the derivative', () => {
-  test('both figures draw, in LTR math space', async ({ page }) => {
+test.describe('lesson 4.4: Dini’s theorem', () => {
+  test('the figure draws, in LTR math space', async ({ page }) => {
     await page.goto(LESSON);
     const canvases = page.locator('.sim-stage canvas');
-    await expect(canvases).toHaveCount(2);
-    for (let i = 0; i < 2; i++) {
-      const c = canvases.nth(i);
-      await c.scrollIntoViewIfNeeded();
-      await expect(c).toHaveCSS('direction', 'ltr');
-      await expect.poll(() => inked(c)).toBeGreaterThan(50);
-    }
+    await expect(canvases).toHaveCount(1);
+    const c = canvases.first();
+    await c.scrollIntoViewIfNeeded();
+    await expect(c).toHaveCSS('direction', 'ltr');
+    await expect.poll(() => inked(c)).toBeGreaterThan(50);
   });
 
-  test('n log(1 + x/n): the integral read-out is exact, and only the gap below 0.005 (n = 33) ticks uniform-area', async ({ page }) => {
+  test('the starting state is x^(1+1/n) at n = 3, ε = 0.02, in Dini mode: the bad set is not empty', async ({ page }) => {
     await page.goto(LESSON);
-    const fig = await ready(page, 'fig-4-4a');
-    await freezeSteps(page);
-    await fig.getByRole('button', { name: 'איפוס' }).click();
-    await expect.poll(() => num(fig, 'n')).toBe(5);
-    expect(await num(fig, 'integral')).toBeCloseTo(nLog(5), 10);
-    expect(await num(fig, 'limitIntegral')).toBeCloseTo(0.5, 12);
-    await nSlider(fig).fill(String(posFor(200, 32)));
-    await expect.poll(() => num(fig, 'n')).toBe(32);
-    expect(await num(fig, 'gap')).toBeGreaterThan(0.005);
-    expect(await task(page, 'fig-4-4a:uniform-area')).toBeFalsy();
-    await nSlider(fig).fill(String(posFor(200, 33)));
-    await expect.poll(() => num(fig, 'n')).toBe(33);
-    expect(await num(fig, 'gap')).toBeLessThan(0.005);
-    await expect.poll(() => task(page, 'fig-4-4a:uniform-area')).toBeTruthy();
-  });
-
-  test('the tail: the sup is 1/(en), the integral stays 1, and the learner moving n to 20 ticks tail-mass', async ({ page }) => {
-    await page.goto(LESSON);
-    const fig = await ready(page, 'fig-4-4a');
-    const step = page.locator('.step[data-fig="fig-4-4a"][data-state*="tail-mass"]').first();
-    await step.scrollIntoViewIfNeeded();
-    await step.click();
-    await expect.poll(() => num(fig, 'sup')).toBeCloseTo(1 / (5 * Math.E), 10);
-    expect(await num(fig, 'integral')).toBeCloseTo(1, 12);
-    await freezeSteps(page);
-    expect(await task(page, 'fig-4-4a:tail-mass')).toBeFalsy();
+    const fig = page.locator(`#${FIG}`);
     await fig.scrollIntoViewIfNeeded();
-    await nSlider(fig).fill(String(posFor(200, 20)));
-    await expect.poll(() => num(fig, 'n')).toBeGreaterThanOrEqual(20);
-    expect(await num(fig, 'sup')).toBeLessThanOrEqual(1 / (20 * Math.E) + 1e-12);
-    expect(await num(fig, 'integral')).toBeCloseTo(1, 12);
-    await expect.poll(() => task(page, 'fig-4-4a:tail-mass')).toBeTruthy();
-  });
-
-  test('|x|^(1+1/n): d_n is the closed form, and only d_n < 0.02 (n = 18) ticks corner', async ({ page }) => {
-    await page.goto(LESSON);
-    const fig = await ready(page, 'fig-4-4b');
+    await hydrated(fig.locator('canvas'));
     await freezeSteps(page);
     await fig.getByRole('button', { name: 'איפוס' }).click();
-    await expect.poll(() => num(fig, 'n')).toBe(5);
-    expect(await num(fig, 'd')).toBeCloseTo(dAbs(5), 8);
-    await nSlider(fig).fill(String(bandPos(17)));
-    await expect.poll(() => num(fig, 'n')).toBe(17);
-    expect(await num(fig, 'd')).toBeGreaterThan(0.02);
-    expect(await task(page, 'fig-4-4b:corner')).toBeFalsy();
-    await nSlider(fig).fill(String(bandPos(18)));
-    await expect.poll(() => num(fig, 'n')).toBe(18);
-    expect(await num(fig, 'd')).toBeLessThan(0.02);
-    await expect.poll(() => task(page, 'fig-4-4b:corner')).toBeTruthy();
+    await expect.poll(() => num(fig, 'n')).toBe(3);
+    expect(await num(fig, 'd')).toBeCloseTo(dTilt(3), 8);
+    await expect(ro(fig, 'bad')).toHaveAttribute('data-empty', 'false');
   });
 
-  test('text steps set the figures, and walking the Explore steps ticks no task', async ({ page }) => {
+  test('the Dini step sets x^(1+1/n) at n = 18, ε = 0.02: the bad set is empty and d₁₈ = (18/19)^18/19', async ({ page }) => {
     await page.goto(LESSON);
-    const figB = await ready(page, 'fig-4-4b');
-    const hyp = page.locator('#termwise-hypotheses');
-    await hyp.scrollIntoViewIfNeeded();
-    await hyp.click();
-    await expect.poll(() => num(figB, 'n')).toBe(10);
-    expect(await num(figB, 'd')).toBeCloseTo(dAbs(10), 8);
-    const figA = await ready(page, 'fig-4-4a');
-    const bounded = page.locator('#bounded-interval');
-    await bounded.scrollIntoViewIfNeeded();
-    await bounded.click();
-    await expect.poll(() => num(figA, 'n')).toBe(10);
-    expect(await num(figA, 'sup')).toBeCloseTo(1 / (10 * Math.E), 10);
-    expect(await num(figA, 'integral')).toBeCloseTo(1, 12);
-    for (const s of await page.locator('.step[data-fig="fig-4-4a"]').all()) {
+    const fig = await viaStep(page, 'dini');
+    await expect.poll(() => num(fig, 'n')).toBe(18);
+    await expect(ro(fig, 'bad')).toHaveAttribute('data-empty', 'true');
+    expect(await num(fig, 'd')).toBeCloseTo(dTilt(18), 8);
+    // the step's own state never ticks the task; one step to the right by the learner does
+    expect(await taskDone(page, 'dini-ok')).toBe(false);
+    await fig.locator('canvas').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => num(fig, 'n')).toBe(19);
+    await expect.poll(() => taskDone(page, 'dini-ok')).toBe(true);
+  });
+
+  test('the hypotheses step sets 1/(1 + nx) on (0, 1] at n = 50: the exact bad set (0, 0.18] never empties', async ({ page }) => {
+    await page.goto(LESSON);
+    const fig = await viaStep(page, 'dini-hypotheses');
+    await expect.poll(() => num(fig, 'n')).toBe(50);
+    await expect(ro(fig, 'bad')).toHaveAttribute('data-empty', 'false');
+    await expect(ro(fig, 'bad')).toHaveAttribute('data-exact', 'true');
+    expect(await taskDone(page, 'dini-fail')).toBe(false);
+    await setN(fig, 200);
+    await expect.poll(() => num(fig, 'n')).toBe(100);
+    await expect(ro(fig, 'bad')).toHaveAttribute('data-empty', 'false');
+    await expect.poll(() => taskDone(page, 'dini-fail')).toBe(true);
+  });
+
+  test('walking every text step ticks no task', async ({ page }) => {
+    await page.goto(LESSON);
+    const fig = page.locator(`#${FIG}`);
+    await fig.scrollIntoViewIfNeeded();
+    await hydrated(fig.locator('canvas'));
+    for (const s of await page.locator(`.step[data-fig="${FIG}"]`).all()) {
       await s.scrollIntoViewIfNeeded();
       await page.waitForTimeout(120);
     }
     await page.waitForTimeout(400);
-    const tasks = (await progress(page))?.tasks ?? {};
-    for (const t of ['fig-4-4a:uniform-area', 'fig-4-4a:tail-mass', 'fig-4-4b:corner']) expect(tasks[t]).toBeFalsy();
+    for (const t of ['dini-ok', 'dini-fail']) expect(await taskDone(page, t)).toBe(false);
+  });
+
+  test('the prediction is stored as a commitment and opens its flap', async ({ page }) => {
+    await page.goto(LESSON);
+    const pred = page.locator('[data-predict-id="pred-4-4"]');
+    await pred.scrollIntoViewIfNeeded();
+    await hydrated(pred);
+    await expect(pred).not.toHaveClass(/is-open/);
+    await pred.locator('.q-choice').nth(1).click();
+    await pred.getByRole('button', { name: 'זה החיזוי שלי' }).click();
+    await expect(pred).toHaveClass(/is-open/);
+    expect((await progress(page))?.predictions?.['pred-4-4']?.choice).toBe('1');
+    // a commitment survives a new visit and cannot be changed
+    await page.goto(LESSON);
+    const again = page.locator('[data-predict-id="pred-4-4"]');
+    await again.scrollIntoViewIfNeeded();
+    await hydrated(again);
+    await expect(again).toHaveClass(/is-open/);
+    await expect(again.locator('input[type=radio]').first()).toBeDisabled();
   });
 
   test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-4.4-statement', 'Q-4.4-termwise-statement', 'Q-4.4-converse', 'Q-4.4-sqrt-trap', 'Q-4.4-sin-expr']) {
+    for (const id of [
+      'Q-4.4-dini-statement',
+      'Q-4.4-sqrt-sup',
+      'Q-4.4-hypothesis-continuity',
+      'Q-4.4-hypothesis-compact',
+      'Q-4.4-broken-step',
+    ]) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-4-4-"]');

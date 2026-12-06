@@ -1,0 +1,22 @@
+# Videos of lesson 4.5 (interchanging the limit and the integral). Verified by YouTube oEmbed on 2026-12-06 (HTTP 200,
+# title "Lecture 24: Uniform Convergence, the Weierstrass M-Test, and Interchanging Limits", author MIT OpenCourseWare).
+# The description (read from the watch page on 2026-12-06) names the course (MIT 18.100A Real Analysis, Fall 2020) and the
+# instructor (Dr. Casey Rodriguez). The segment comes from the video's chapter list on YouTube, read on 2026-12-06:
+# Interchanging limits 22:59, Analysis questions 26:51, Limits of integrals 30:32, Uniform convergence answers 35:54,
+# Failure of pointwise 39:27, Integral non-example 42:12, Continuity theorem 45:29, Integral theorem 52:11,
+# Differentiability theorem 56:39 (the end of this segment), Fundamental theorem proof 59:44, Weierstrass M-test 1:03:14.
+# (The pre-split file used other timestamps from a third-party listing; these replace them.) The video was not watched.
+- id: v-4-5-mit-interchange
+  youtubeId: gXPX29KfEc4
+  title: 'Lecture 24: Uniform Convergence, the Weierstrass M-Test, and Interchanging Limits'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 1379
+  end: 3399
+  minutes: 34
+  why: >-
+    הרצאה של קייסי רודריגז בקורס 18.100A של MIT (באנגלית). לפי רשימת הפרקים של הסרטון ביוטיוב: מ-22:59 החלפה של שני
+    גבולות, מ-30:32 גבולות של אינטגרלים, מ-42:12 דוגמה שבה ההחלפה נכשלת, מ-45:29 המשפט על רציפות (שיעור 4.3), ומ-52:11
+    המשפט על האינטגרל, משפט 4.5.1 של השיעור. מ-56:39 ההרצאה עוברת למשפט על גזירות, החומר של שיעור 4.6.
+  verified: 2026-12-06

@@ -1,0 +1,22 @@
+# Misconceptions first detected in lesson 4.6 (term-by-term differentiation). Moved from misconceptions/4-4.yaml in the
+# split of 2026-12-06; remedies now point at lesson 4.6. The truths use the lesson's own examples (|x|^(1+1/n),
+# sin(nx)/√n), so that they do not give away the bank's questions.
+- id: MC-c4-uniform-allows-derivative
+  title: חושבים שהתכנסות במידה שווה של הפונקציות מתירה לגזור איבר-איבר
+  belief: >-
+    אם $f_n\to f$ במידה שווה ו-$f_n$ גזירות, אז $f$ גזירה ו-$f_n'\to f'$.
+  truth: >-
+    המשפט על גזירה איבר-איבר דורש התכנסות במידה שווה של **הנגזרות** (ועוד התכנסות בנקודה אחת). $|x|^{1+\frac1n}\to|x|$
+    במידה שווה ב-$[-1,1]$, כל אחת גזירה ברציפות, והגבול אינו גזיר ב-$0$. ו-$\frac{\sin nx}{\sqrt n}\to0$ במידה שווה
+    בישר, בעוד $f_n'(0)=\sqrt n\to\infty$.
+  remedy: { lesson: '4.6', anchor: 'termwise-hypotheses', label: 'טענה 4.6.2: מה צריך להתכנס במידה שווה' }
+
+- id: MC-c4-termwise-forget-value
+  title: בגזירה איבר-איבר שוכחים את הערך בנקודה שבה הסדרה מתכנסת
+  belief: >-
+    אם $f_n'\to g$ במידה שווה, אז $f_n$ מתכנסות לפונקציה הקדומה של $g$ שמתאפסת ב-$x_0$ (או בקצה השמאלי של הקטע).
+  truth: >-
+    הנגזרות קובעות את הגבול רק עד קבוע; את הקבוע קובע הגבול $\lim f_n(x_0)$ בנקודה שבה הסדרה מתכנסת, והאינטגרל מתחיל
+    באותה נקודה: $f(x)=\lim_{n\to\infty} f_n(x_0)+\int_{x_0}^x g$. ובלי נקודה כזו אין גבול כלל: $f_n\equiv n$ מקיימות
+    $f_n'=0$, ואינן מתכנסות באף נקודה.
+  remedy: { lesson: '4.6', anchor: 'termwise-theorem', label: 'משפט 4.6.1: למה צריך נקודה אחת' }

@@ -1,0 +1,614 @@
+# Workbook of lesson 4.6 — term-by-term differentiation.
+# Objectives (src/course.ts):
+#   OBJ-4.6-1  state and prove term-by-term differentiation (continuous derivatives converging uniformly, convergence at one point)
+#   OBJ-4.6-2  every hypothesis is needed; uniform convergence of the functions themselves does not allow it
+#   OBJ-4.6-3  decide in a given problem whether term-by-term differentiation is allowed, and compute the derivative of the limit
+# Split of 2026-12-06: W-4.6-01…04 = old W-4.4-02, 05, 06, 10 (renumbered: 4.4.3 → 4.6.1, 4.4.2 → 4.5.2); 05…10 new;
+# c1 = old W-4.4-c1 (Rudin 7.17); c2 new.
+# Numbers evaluated with sympy / mpmath / plain floating point on 2026-12-06 (scratchpad rc46.py, rc46w.py):
+#   2√n − ∫₀^{2√n} e^{−t²/n} dt: 11.179 (n = 100), ≥ √n(1 − 1/e) = 6.3212 (n = 100).
+#   e^{1/n} − 1 = 0.10517 (n = 10); g₁₀(1) − 1 = 10(e^{0.1} − 1) − 1 = 0.0517.
+#   W-05: (sin(n²x)/n)′ = n cos(n²x).  W-06: e + ∫₀ˣ eᵗ dt = eˣ + e − 1, f(1) = 2e − 1 = 4.43656; (1 + 1/10)¹⁰ = 2.59374.
+#   W-07: |x|(1 − |x|^{1/n}) ≤ 1/(en); probe sup 0.066980 (n = 5) ≤ 1/(5e) = 0.073576.
+#   W-08: 1 + ∫₀ˣ(−sin t)dt = cos x, ∫₀ˣ cos t dt = sin x.
+#   W-09 (replaced 2026-12-06: √n arctan(x/√n) is 4.5's example 4): f_n = 2n(√(1 + x/n) − 1), f_n′ = √n/√(n + x),
+#     ∂/∂n of (1 + x/n)^{−1/2} = x/(2√n (n + x)^{3/2}) ≥ 0; gap at x = n: n(3 − 2√2), 3 − 2√2 = 0.171573;
+#     sup_{[0,2]}(x − f_n) = 2 − f_n(2) (the gap increases in x): 0.091098 (n = 10), 0.009901 (n = 100) ≤ L²/(4n) = 0.1, 0.01;
+#     (1 + s)(1 − s/2)² = 1 − 3s²/4 + s³/4.
+#   W-10: h_n(1/n) = 1/n, h_n′(1/n) = 1 from both sides (infilab 6.2.5 (ה), 6.1.5א); h_n(x) − x = (nx − 1)²/(2n) on [0, 1/n]; d_n = 1/(2n).
+#   c2: |y|(1 − |y|^{1/n}) ≤ 1/(en); |u|/(1 + n²u²) ≤ 1/(2n); ((u)/(1 + n²u²))′ = (1 − n²u²)/(1 + n²u²)².
+# Challenge sources (opened 2026-12-06): c1, Rudin's Theorem 7.17, quoted with its number ("7.17 Theorem Suppose {f_n} is
+# a sequence of functions, differentiable on [a,b] and such that {f_n(x_0)} converges for some point x_0 on [a,b]. If
+# {f_n'} converges uniformly on [a,b], then {f_n} converges uniformly on [a,b], to a function f, and
+# f'(x) = lim f_n'(x) (a ≤ x ≤ b)") in Physics Forums thread 1064972 (2024-08-09), re-read 2026-12-06. c2, University of
+# Arizona, Analysis Qualifying Exam, January 2022, Problem 1 (the PDF read 2026-12-06): "Let f_n(x) be a sequence of
+# differentiable functions on the interval [0, 1]. Suppose that f_n(x) converge to a function f(x) uniformly on [0, 1]
+# and that for every x ∈ [0, 1] the limit of f_n'(x) exists. Prove or give the counter example to the following
+# statement: the function f(x) is differentiable." Parts (ב)–(ג) are added.
+lesson: '4.6'
+practice:
+  - id: W-4.6-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.6-2, OBJ-4.6-3]
+    prompt: >-
+      לכל $n$ ולכל $x\ge0$ נגדיר $f_n(x)=\int_0^xe^{-t^2/n}\,dt$.
+
+      (א) הוכיחו בעזרת משפט 4.6.1 שלכל $L>0$, $f_n(x)\to x$ במידה שווה בקטע $[0,L]$.
+
+      (ב) הוכיחו שההתכנסות אינה במידה שווה בקרן $[0,\infty)$.
+    answer: >-
+      (א) $f_n'=e^{-x^2/n}\rightrightarrows1$ ב-$[0,L]$ ו-$f_n(0)=0$, ולכן $f_n\rightrightarrows x$; (ב) ב-$x=2\sqrt n$ הפער לפחות
+      $\sqrt n\left(1-e^{-1}\right)$.
+    solution:
+      - kind: idea
+        text: >-
+          את $f_n$ אי אפשר לכתוב בנוסחה סגורה, אבל את הנגזרת שלה כן, לפי המשפט היסודי. הנגזרות מתכנסות במידה שווה ל-$1$ בכל קטע
+          חסום, והערך ב-$0$ ידוע, ולכן משפט 4.6.1 נותן את הגבול. בקרן הפער מצטבר על קטע ארוך.
+      - kind: theorem
+        text: >-
+          $e^{-t^2/n}$ רציפה, ולפי המשפט היסודי (משפט 1.5.3) $f_n$ גזירה עם $f_n'(x)=e^{-x^2/n}$, רציפה. כלומר כל $f_n$ גזירה
+          ברציפות ב-$[0,L]$, ו-$f_n(0)=0\to0$.
+      - kind: step
+        text: >-
+          לפי משפט 5.6.8 (ב) באינפי 1 ($e^t\ge1+t$ לכל $t$), $e^{-s}\ge1-s$, ולכן ל-$x\in[0,L]$: $0\le1-e^{-x^2/n}\le\frac{x^2}n\le\frac{L^2}n$.
+          לכן $\sup_{[0,L]}|f_n'-1|\le\frac{L^2}n\to0$, כלומר $f_n'\rightrightarrows1$ ב-$[0,L]$.
+      - kind: theorem
+        text: >-
+          (א) לפי משפט 4.6.1 עם $x_0=0$, $c=0$, $g\equiv1$: $f_n\rightrightarrows f$ ב-$[0,L]$ עם $f(x)=0+\int_0^x1\,dt=x$. ולפי שלב 4
+          בהוכחה שם, $|f_n(x)-x|\le L\cdot\frac{L^2}{n}$.
+      - kind: step
+        text: >-
+          (ב) לכל $x\ge0$, $x-f_n(x)=\int_0^x\left(1-e^{-t^2/n}\right)dt$, והאינטגרנד אי-שלילי. ב-$x=2\sqrt n$: ל-$t\in\left[\sqrt n,2\sqrt n\right]$,
+          $\frac{t^2}n\ge1$ ולכן $1-e^{-t^2/n}\ge1-e^{-1}$. לפי משפט 1.4.3 (אדיטיביות) ומשפט 1.4.2 (מונוטוניות),
+          $2\sqrt n-f_n\left(2\sqrt n\right)\ge\int_{\sqrt n}^{2\sqrt n}\left(1-e^{-1}\right)dt=\sqrt n\left(1-e^{-1}\right)$.
+      - kind: step
+        text: >-
+          (ב) הגבול הנקודתי בקרן הוא $x$ (כל $x$ נמצא בקטע $[0,L]$ עם $L=x$; זו גם מסקנה 4.6.3). הנקודות $x_n=2\sqrt n$ נותנות פער
+          $\ge\sqrt n\left(1-e^{-1}\right)\ge1-e^{-1}>0$ לכל $n$, ולפי טענה 4.2.3 (נקודות זזות) ההתכנסות בקרן אינה במידה שווה.
+      - kind: check
+        text: >-
+          חישוב מספרי: ב-$n=100$ הפער בנקודה $20$ הוא בערך $11.18$, יותר מהחסם $10\left(1-e^{-1}\right)\approx6.32$. וב-(ב) מה
+          שנכשל הוא בדיוק החלק של "קטע חסום" במשפט 4.6.1: הנגזרות מתכנסות ל-$1$ בכל נקודה, אבל לא במידה שווה בקרן.
+      - kind: result
+        text: >-
+          (א) $f_n\rightrightarrows x$ בכל $[0,L]$; (ב) בקרן $[0,\infty)$ ההתכנסות נקודתית ולא במידה שווה.
+
+  - id: W-4.6-02
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.6-2, OBJ-4.6-3]
+    prompt: >-
+      $f_n(x)=\frac{x^{n+1}}{n+1}$ בקטע $[0,1]$.
+
+      (א) הוכיחו ש-$f_n\rightrightarrows0$ ב-$[0,1]$.
+
+      (ב) מצאו את $\lim f_n'(x)$ לכל $x\in[0,1]$, והשוו לנגזרת של הגבול.
+
+      (ג) איזו הנחה של משפט 4.6.1 נכשלת ב-$[0,1]$? הוכיחו שבקטע $[0,a]$, $0<a<1$, כל ההנחות מתקיימות.
+    answer: >-
+      (א) $0\le f_n\le\frac1{n+1}$; (ב) $f_n'(x)=x^n\to0$ ב-$[0,1)$ ו-$1$ ב-$1$, ואילו $f'(1)=0$; (ג) $f_n'$ אינן מתכנסות במידה
+      שווה ב-$[0,1]$, וב-$[0,a]$ הן כן.
+    solution:
+      - kind: idea
+        text: >-
+          הפונקציות מתכנסות במידה שווה לגבול גזיר, ובכל זאת בנקודה אחת גבול הנגזרות אינו הנגזרת של הגבול. מחפשים את ההנחה
+          החסרה: הנגזרות $x^n$ מתכנסות לגבול לא רציף.
+      - kind: step
+        text: '(א) $0\le\frac{x^{n+1}}{n+1}\le\frac1{n+1}$ ב-$[0,1]$, ולכן $d_n\le\frac1{n+1}\to0$ (משפט 4.2.2, מבחן הסופרמום). הגבול $f=0$.'
+      - kind: step
+        text: >-
+          (ב) $f_n'(x)=x^n$. ל-$0\le x<1$, $x^n\to0$ (טענה 2.8.1 באינפי 1, הסדרה $q^n$); ב-$x=1$, $f_n'(1)=1\to1$. הגבול $f=0$ גזיר עם $f'=0$,
+          גם ב-$1$ (נגזרת משמאל). לכן $\lim f_n'(x)=f'(x)$ לכל $x<1$, ו-$\lim f_n'(1)=1\ne0=f'(1)$.
+      - kind: step
+        text: >-
+          (ג) ב-$[0,1]$: $f_n$ גזירות ברציפות (מתקיים); $f_n(0)=0\to0$ (מתקיים); $f_n'\rightrightarrows g$ (נכשל: כל $x^n$ רציפה
+          והגבול אינו רציף ב-$1$, ולפי מסקנה 4.3.2 (א) (גבול לא רציף של פונקציות רציפות) ההתכנסות אינה במידה שווה).
+      - kind: step
+        text: >-
+          (ג) ב-$[0,a]$: $x^n$ עולה ב-$x$, ולכן $\sup_{[0,a]}|f_n'-0|=a^n\to0$: $f_n'\rightrightarrows0$. שאר ההנחות כמו קודם, ולפי
+          משפט 4.6.1 $f'=0=\lim f_n'$ בכל $[0,a]$, כמו שמצאנו ב-(ב).
+      - kind: check
+        text: >-
+          שימו לב מה המשפט אינו אומר: הוא אינו אומר שכשהנגזרות אינן מתכנסות במידה שווה, המסקנה נכשלת בכל מקום. כאן היא נכשלת
+          רק ב-$x=1$, ושם בדיוק גבול הנגזרות קופץ.
+      - kind: result
+        text: >-
+          (א) $f_n\rightrightarrows0$; (ב) $\lim f_n'=f'$ ב-$[0,1)$ ולא ב-$1$; (ג) נכשלת ההתכנסות במידה שווה של $f_n'$ ב-$[0,1]$;
+          ב-$[0,a]$ כל ההנחות מתקיימות.
+
+  - id: W-4.6-03
+    level: mid
+    objectives: [OBJ-4.6-1]
+    prompt: >-
+      תהיינה $f_n$ גזירות ברציפות בקטע $[a,b]$, עם $f_n(a)=0$ לכל $n$, ונניח ש-$|f_n'(x)-f_m'(x)|\le\frac1n+\frac1m$ לכל
+      $x\in[a,b]$ ולכל $n,m$.
+
+      (א) הוכיחו ש-$f_n$ מתכנסות במידה שווה ב-$[a,b]$ לפונקציה $f$ שגזירה ברציפות, עם $f(a)=0$.
+
+      (ב) הוכיחו ש-$\sup_{x\in[a,b]}|f_n(x)-f(x)|\le\frac{b-a}{n}$.
+
+      (ג) בדקו את (ב) על $f_n(x)=\frac{1-\cos nx}{n^2}$ בקטע $[0,1]$.
+    answer: '(א) לפי קריטריון קושי $f_n''\rightrightarrows g$, ואז משפט 4.6.1; (ב) $|f_n''-g|\le\frac1n$; (ג) $f=0$ ו-$|f_n|\le\frac2{n^2}\le\frac1n$.'
+    solution:
+      - kind: idea
+        text: >-
+          הנתון הוא קריטריון קושי במידה שווה לנגזרות, עם קצב מפורש. לכן הנגזרות מתכנסות במידה שווה, משפט 4.6.1 נותן את הגבול,
+          והקצב עובר לחסם של שלב 4 בהוכחה שלו.
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$ ו-$N>\frac2\varepsilon$. לכל $n,m>N$ ולכל $x$: $|f_n'(x)-f_m'(x)|\le\frac1n+\frac1m<\frac2N<\varepsilon$.
+          לפי משפט 4.2.5 (קריטריון קושי להתכנסות במידה שווה, בכיוון ההפוך) $f_n'$ מתכנסות במידה שווה ב-$[a,b]$ לפונקציה $g$.
+      - kind: theorem
+        text: >-
+          (א) $f_n$ גזירות ברציפות, $f_n(a)=0\to0$ ו-$f_n'\rightrightarrows g$: לפי משפט 4.6.1 עם $x_0=a$, $c=0$, $f_n\rightrightarrows f$,
+          $f$ גזירה ברציפות, $f'=g$ ו-$f(a)=0$.
+      - kind: step
+        text: >-
+          (ב) נקבע $n$ ו-$x$. לכל $m$: $|f_n'(x)-f_m'(x)|\le\frac1n+\frac1m$. כש-$m\to\infty$, $f_m'(x)\to g(x)$, ולפי משפט 2.5.1
+          באינפי 1 (שימור אי-שוויון חלש) $|f_n'(x)-g(x)|\le\frac1n$. כלומר $\sup_{[a,b]}|f_n'-g|\le\frac1n$.
+      - kind: step
+        text: >-
+          (ב) לפי שלב 3 בהוכחת משפט 4.6.1, $f_n(x)-f(x)=\left(f_n(a)-0\right)+\int_a^x\left(f_n'-g\right)$, והאיבר הראשון $0$. לפי
+          מסקנה 4.5.2 (או ישירות לפי משפט 1.4.2, מונוטוניות), $|f_n(x)-f(x)|\le(x-a)\cdot\frac1n\le\frac{b-a}{n}$.
+      - kind: check
+        text: >-
+          (ג) $f_n(0)=0$, ו-$f_n'(x)=\frac{\sin nx}{n}$, ולכן $|f_n'-f_m'|\le\frac1n+\frac1m$: ההנחות מתקיימות. $|f_n(x)|\le\frac2{n^2}\to0$,
+          כלומר $f=0$. ל-$n\ge2$, $\sup|f_n-f|\le\frac2{n^2}\le\frac1n=\frac{1-0}{n}$; ול-$n=1$, $0\le1-\cos x\le\frac{x^2}2\le\frac12\le1$ (מסקנה 4.2.8 (ג) באינפי 1, חסם ל-$1-\cos x$). כמו ש-(ב) מבטיח.
+      - kind: result
+        text: >-
+          (א) $f_n\rightrightarrows f$, $f$ גזירה ברציפות, $f(a)=0$; (ב) $\sup|f_n-f|\le\frac{b-a}n$; (ג) מתקיים.
+
+  - id: W-4.6-04
+    level: exam
+    qualitative: true
+    objectives: [OBJ-4.6-2, OBJ-4.6-3]
+    prompt: >-
+      $g_n(x)=n\left(e^{x/n}-1\right)$, $x\in\mathbb{R}$.
+
+      (א) הוכיחו בעזרת משפט 4.6.1, בלי לחשב גבול של $g_n(x)$ ישירות, שלכל $L>0$, $g_n(x)\to x$ במידה שווה בקטע $[-L,L]$.
+
+      (ב) הוכיחו שההתכנסות אינה במידה שווה בישר.
+    answer: '(א) $g_n''=e^{x/n}\rightrightarrows1$ ב-$[-L,L]$ ו-$g_n(0)=0$; (ב) $g_n(n)-n=n(e-2)\to\infty$.'
+    solution:
+      - kind: idea
+        text: >-
+          את הנגזרות קל לשלוט: $g_n'(x)=e^{x/n}$, קרובה ל-$1$ בכל קטע חסום. יחד עם $g_n(0)=0$, משפט 4.6.1 נותן גם את הגבול
+          וגם את המידה השווה בבת אחת. בישר כולו הנקודה $x=n$ בורחת.
+      - kind: step
+        text: >-
+          (א) כל $g_n$ גזירה ברציפות, $g_n'(x)=e^{x/n}$ (כלל השרשרת), ו-$g_n(0)=0\to0$.
+      - kind: step
+        text: >-
+          (א) ל-$|x|\le L$: אם $x\ge0$, $0\le e^{x/n}-1\le e^{L/n}-1$ (המעריכית עולה); אם $x<0$,
+          $0<1-e^{x/n}\le1-e^{-L/n}\le e^{L/n}-1$, כי $e^{L/n}+e^{-L/n}\ge2$ (אי-שוויון הממוצעים, או $\left(e^{L/(2n)}-e^{-L/(2n)}\right)^2\ge0$).
+          לכן $\sup_{[-L,L]}|g_n'-1|\le e^{L/n}-1$.
+      - kind: step
+        text: >-
+          (א) $\frac Ln\to0$ והמעריכית רציפה ב-$0$, ולכן $e^{L/n}\to1$ (מסקנה 5.1.8 באינפי 1, גבול נכנס לפונקציה רציפה): $g_n'\rightrightarrows1$ ב-$[-L,L]$.
+      - kind: theorem
+        text: >-
+          (א) לפי משפט 4.6.1 עם $x_0=0$, $c=0$: $g_n\rightrightarrows f$ ב-$[-L,L]$, עם $f(x)=0+\int_0^x1\,dt=x$.
+      - kind: step
+        text: >-
+          (ב) לפי (א) הגבול הנקודתי בישר הוא $x$ (כל $x$ נמצא בקטע $[-L,L]$ עם $L=|x|$; זו גם מסקנה 4.6.3). בנקודות $x_n=n$:
+          $g_n(n)-n=n(e-1)-n=n(e-2)\to\infty$, ולפי טענה 4.2.3 (נקודות זזות) ההתכנסות בישר אינה במידה שווה.
+      - kind: check
+        text: >-
+          ב-$L=1$, $n=10$: $\sup_{[-1,1]}|g_{10}'-1|=e^{0.1}-1\approx0.10517$, ולפי שלב 4 בהוכחת משפט 4.6.1 $|g_{10}(x)-x|\le2\cdot0.10517$.
+          בפועל $g_{10}(1)-1\approx0.0517$. ובישר מה שנכשל הוא אורך הקטע: $\sup_{\mathbb{R}}|g_n'-1|=\infty$.
+      - kind: result
+        text: '(א) $g_n\rightrightarrows x$ בכל $[-L,L]$; (ב) בישר ההתכנסות אינה במידה שווה.'
+
+  - id: W-4.6-05
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.6-1, OBJ-4.6-2]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) אם $f_n$ מקיימות את כל ההנחות של משפט 4.6.1 בקטע $[a,b]$, ו-$f$ היא פונקציית הגבול, אז $f_n'\rightrightarrows f'$
+      ב-$[a,b]$.
+
+      (ב) אם בנוסף $f_n(x_0)=0$ לכל $n$, אז $f(x_0)=0$.
+
+      (ג) אם $f_n$ גזירות ברציפות בקטע $[0,1]$, $f_n\rightrightarrows f$ שם, ו-$f$ גזירה ברציפות, אז $f_n'(x)\to f'(x)$ לכל
+      $x\in[0,1]$.
+    answer: '(א) נכון; (ב) נכון; (ג) לא נכון: $f_n(x)=\frac{\sin\left(n^2x\right)}{n}$.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) ו-(ב) נקראות מתוך המסקנה של משפט 4.6.1: $f'=g$ ו-$f(x_0)=c$. (ג) מבקשת את המסקנה מהנחה אחרת, התכנסות במידה שווה
+          של $f_n$ ולא של $f_n'$. דוגמה נגדית: תנודה מהירה מאוד בגובה קטן, גובה $\frac1n$ ותדירות $n^2$, כך שהשיפוע הוא בערך
+          $\frac1n\cdot n^2=n$.
+      - kind: theorem
+        text: >-
+          (א) לפי משפט 4.6.1, $f$ גזירה ו-$f'=g$, כאשר $g$ הגבול במידה שווה של $f_n'$ שבהנחה. לכן $f_n'\rightrightarrows g=f'$. נכון.
+      - kind: theorem
+        text: >-
+          (ב) לפי משפט 4.6.1, $f(x_0)=c=\lim f_n(x_0)$, וכאן $f_n(x_0)=0$ לכל $n$, ולכן $c=0$. נכון.
+      - kind: step
+        text: >-
+          (ג) $f_n(x)=\frac{\sin\left(n^2x\right)}{n}$ גזירה ברציפות, ולפי כלל השרשרת $f_n'(x)=n\cos\left(n^2x\right)$. $|f_n(x)|\le\frac1n$
+          לכל $x$, ולכן $d_n\le\frac1n\to0$ ו-$f_n\rightrightarrows0$ (משפט 4.2.2, מבחן הסופרמום). הגבול $f=0$ גזיר ברציפות עם $f'=0$.
+      - kind: step
+        text: >-
+          (ג) אבל $f_n'(0)=n\to\infty$, ולכן $f_n'(0)\not\to0=f'(0)$. לא נכון.
+      - kind: check
+        text: >-
+          ב-(ג) ההנחה של משפט 4.6.1 שנכשלת היא ההתכנסות במידה שווה של $f_n'$: הן אינן מתכנסות אפילו בנקודה $0$. הגבול בדוגמה
+          אפילו חלק לחלוטין, ובכל זאת השיפועים בורחים: זה מה שטענה 4.6.2 (ב) הראתה עם $\frac{\sin nx}{\sqrt n}$.
+      - kind: result
+        text: '(א) נכון; (ב) נכון; (ג) לא נכון.'
+
+  - id: W-4.6-06
+    level: basic
+    objectives: [OBJ-4.6-3]
+    prompt: >-
+      לכל $n$ תהי $f_n$ גזירה ברציפות בקטע $[-1,1]$, עם $f_n(0)=\left(1+\frac1n\right)^n$ ועם $f_n'(x)=e^x+\frac{x^n}{n}$.
+      הוכיחו ש-$f_n$ מתכנסות במידה שווה ב-$[-1,1]$, ומצאו את $\lim_{n\to\infty}f_n(1)$.
+    answer: '$2e-1$: $f(x)=e^x+e-1$.'
+    solution:
+      - kind: idea
+        text: >-
+          הנגזרות מתכנסות במידה שווה ל-$e^x$ (התיקון $\frac{x^n}n$ קטן מ-$\frac1n$), והסדרה מתכנסת בנקודה $0$ ל-$e$. משפט 4.6.1 נותן
+          $f(x)=e+\int_0^xe^t\,dt$, ואת הערך ב-$1$ קוראים מהנוסחה.
+      - kind: step
+        text: >-
+          לפי מסקנה 2.7.7 (א) באינפי 1 (עם $k=0$), $f_n(0)=\left(1+\frac1n\right)^n\to e$. כלומר $x_0=0$ ו-$c=e$.
+      - kind: step
+        text: >-
+          ל-$x\in[-1,1]$, $\left|f_n'(x)-e^x\right|=\frac{|x|^n}{n}\le\frac1n$. החסם אינו תלוי ב-$x$, ולפי משפט 4.2.2 (מבחן הסופרמום)
+          $f_n'\rightrightarrows e^x$ ב-$[-1,1]$.
+      - kind: theorem
+        text: >-
+          לפי משפט 4.6.1, $f_n\rightrightarrows f$ ב-$[-1,1]$ עם $f(x)=e+\int_0^xe^t\,dt$. לפי משפט 1.5.5 (נוסחת ניוטון-לייבניץ, עם
+          $G(t)=e^t$), $f(x)=e+e^x-1$.
+      - kind: computation
+        text: '$f_n(1)\to f(1)=e+e-1=2e-1\approx4.43656$.'
+      - kind: check
+        text: >-
+          $f(0)=e+1-1=e$, כמו שצריך. שתי טעויות אפשריות: בלי הקבוע מקבלים $f(x)=e^x-1$ ו-$f(1)=e-1$; ועם $f(x)=e+e^x$ (שכחו
+          להחסיר את $G(0)=1$) מקבלים $f(0)=e+1\ne e$. ב-$n=10$, $f_{10}(0)\approx2.59374$, עדיין רחוק מ-$e\approx2.71828$: ההתכנסות
+          של $f_n(0)$ איטית, אבל המשפט צריך רק שהיא תתכנס.
+      - kind: result
+        text: '$\lim_{n\to\infty}f_n(1)=2e-1$.'
+
+  - id: W-4.6-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.6-2, OBJ-4.6-3]
+    prompt: >-
+      לכל $n$ נגדיר $f_n(x)=x|x|^{1/n}$ בקטע $[-1,1]$.
+
+      (א) הוכיחו ש-$f_n$ גזירות ברציפות ב-$[-1,1]$, ושהן מתכנסות במידה שווה ל-$f(x)=x$.
+
+      (ב) חשבו את $\lim_{n\to\infty}f_n'(x)$ לכל $x\in[-1,1]$, והשוו ל-$f'(x)$.
+
+      (ג) איזו הנחה של משפט 4.6.1 נכשלת ב-$[-1,1]$? הוכיחו שבקטע $[\delta,1]$, לכל $0<\delta<1$, כל ההנחות מתקיימות.
+    answer: >-
+      (א) $|f_n(x)-x|\le\frac1{en}$; (ב) הגבול $1$ ב-$x\ne0$ ו-$0$ ב-$x=0$, ואילו $f'\equiv1$; (ג) נכשלת ההתכנסות במידה שווה של
+      $f_n'$; ב-$[\delta,1]$, $|f_n'-1|\le\frac1n+1-\delta^{1/n}$.
+    solution:
+      - kind: idea
+        text: >-
+          זו "האחות האי-זוגית" של $|x|^{1+\frac1n}$ מטענה 4.6.2 (א): אותם מרחקים מהגבול, אבל הגבול $x$ חלק לגמרי. ובכל זאת לכל
+          $f_n$ יש משיק אופקי ב-$0$, ולכן גבול הנגזרות שם $0$, ולא $f'(0)=1$. הגבול גזיר, והמסקנה $f'=\lim f_n'$ נכשלת בנקודה אחת.
+      - kind: step
+        text: >-
+          (א) ל-$x>0$, $f_n(x)=x^{1+\frac1n}$, ולפי משפט 6.3.4 (א) באינפי 1 $f_n'(x)=\left(1+\frac1n\right)x^{1/n}$. ל-$x<0$,
+          $f_n(x)=-(-x)^{1+\frac1n}$, ולפי כלל השרשרת $f_n'(x)=\left(1+\frac1n\right)(-x)^{1/n}$. כלומר $f_n'(x)=\left(1+\frac1n\right)|x|^{1/n}$
+          ל-$x\ne0$.
+      - kind: step
+        text: >-
+          (א) ב-$0$: $\frac{f_n(h)-f_n(0)}{h}=|h|^{1/n}\to0$ כש-$h\to0$ (כמו בשלב 2 בהוכחת טענה 4.1.6 (א)), ולכן $f_n'(0)=0$, ו-$f_n'(x)=\left(1+\frac1n\right)|x|^{1/n}$
+          בכל $[-1,1]$. זו בדיוק $\left|f_n'\right|$ של טענה 4.6.2 (א), שהוכחנו שם שהיא רציפה, גם ב-$0$.
+      - kind: step
+        text: >-
+          (א) $|f_n(x)-x|=|x|\left(1-|x|^{1/n}\right)=|x|-|x|^{1+\frac1n}$, ולפי שלב 2 בהוכחת טענה 4.6.2 (א) זה בין $0$ ל-$\frac1{en}$
+          לכל $x\in[-1,1]$. לפי משפט 4.2.2 (מבחן הסופרמום), $f_n\rightrightarrows x$.
+      - kind: step
+        text: >-
+          (ב) ל-$x\ne0$, $|x|^{1/n}\to1$ (טענה 2.8.2 באינפי 1), ולכן $f_n'(x)\to1=f'(x)$. ב-$x=0$, $f_n'(0)=0\to0\ne1=f'(0)$.
+      - kind: step
+        text: >-
+          (ג) ב-$[-1,1]$: $f_n$ גזירות ברציפות (מתקיים); $f_n(0)=0\to0$ (מתקיים); $f_n'\rightrightarrows g$ (נכשל: הגבול $g$ שווה $1$
+          ב-$x\ne0$ ו-$0$ ב-$0$, אינו רציף, וכל $f_n'$ רציפה; לפי מסקנה 4.3.2 (א) ההתכנסות אינה במידה שווה).
+      - kind: step
+        text: >-
+          (ג) ב-$[\delta,1]$: $\delta\le x\le1$ נותן $\delta^{1/n}\le x^{1/n}\le1$, ולכן
+          $|f_n'(x)-1|\le\frac1nx^{1/n}+\left(1-x^{1/n}\right)\le\frac1n+1-\delta^{1/n}$, חסם שאינו תלוי ב-$x$. $\delta^{1/n}\to1$ (טענה 2.8.2
+          באינפי 1), ולכן $f_n'\rightrightarrows1$ ב-$[\delta,1]$. עם $x_0=1$, $f_n(1)=1$, ולפי משפט 4.6.1 הגבול שם $1+\int_1^x1\,dt=x$, כמו ב-(א).
+      - kind: check
+        text: >-
+          חישוב מספרי (בדיקה): ב-$n=5$ המרחק המדויק $d_5\approx0.06698$, מתחת לחסם $\frac1{5e}\approx0.07358$. ההשוואה לטענה 4.6.2 (א):
+          שם אותן נגזרות בערך מוחלט, הגבול $|x|$ אינו גזיר ב-$0$; כאן הגבול גזיר, והכשל הוא רק בשוויון $f'(0)=\lim f_n'(0)$.
+      - kind: result
+        text: >-
+          (א) $f_n\rightrightarrows x$; (ב) $\lim f_n'(x)=f'(x)$ ל-$x\ne0$, ו-$\lim f_n'(0)=0\ne1=f'(0)$; (ג) נכשלת ההתכנסות במידה שווה
+          של $f_n'$ ב-$[-1,1]$; ב-$[\delta,1]$ כל ההנחות מתקיימות.
+
+  - id: W-4.6-08
+    level: mid
+    objectives: [OBJ-4.6-1, OBJ-4.6-3]
+    prompt: >-
+      (א) תהיינה $f_n$ גזירות פעמיים בקטע $[a,b]$, עם $f_n''$ רציפות, ונניח שיש $x_0\in[a,b]$ שבה $f_n(x_0)\to c$ ו-$f_n'(x_0)\to d$,
+      ו-$f_n''\rightrightarrows h$ ב-$[a,b]$. הוכיחו ש-$f_n\rightrightarrows f$ ב-$[a,b]$, ש-$f$ גזירה פעמיים, ו-$f''=h$, $f'(x_0)=d$,
+      $f(x_0)=c$.
+
+      (ב) מצאו את $f$ כאשר $[a,b]=[0,1]$, $x_0=0$, $f_n(0)=\frac1n$, $f_n'(0)=1+\frac1n$ ו-$f_n''(x)=-\sin x+\frac{x^n}{n}$.
+    answer: '(א) מפעילים את משפט 4.6.1 פעמיים: על $f_n''$ ואחר כך על $f_n$; (ב) $f(x)=\sin x$.'
+    solution:
+      - kind: idea
+        text: >-
+          הנגזרות $f_n'$ הן סדרת פונקציות בפני עצמה, והנגזרות שלהן הן $f_n''$. לכן מפעילים את משפט 4.6.1 קודם על $f_n'$ (עם הנקודה
+          $x_0$ והערך $d$) ומקבלים התכנסות במידה שווה של $f_n'$, ואז שוב על $f_n$.
+      - kind: theorem
+        text: >-
+          (א) נסמן $\varphi_n=f_n'$. כל $\varphi_n$ גזירה ו-$\varphi_n'=f_n''$ רציפה, כלומר $\varphi_n$ גזירה ברציפות; $\varphi_n(x_0)\to d$;
+          ו-$\varphi_n'\rightrightarrows h$. לפי משפט 4.6.1, $\varphi_n\rightrightarrows\varphi$ ב-$[a,b]$, $\varphi$ גזירה ברציפות,
+          $\varphi'=h$ ו-$\varphi(x_0)=d$.
+      - kind: theorem
+        text: >-
+          (א) כל $f_n$ גזירה, ו-$f_n'$ גזירה ולכן רציפה (משפט 6.1.6 באינפי 1, גזירה גוררת רציפה): $f_n$ גזירות ברציפות. $f_n(x_0)\to c$
+          ו-$f_n'=\varphi_n\rightrightarrows\varphi$. לפי משפט 4.6.1 שוב, $f_n\rightrightarrows f$, $f'=\varphi$ ו-$f(x_0)=c$. $\varphi$
+          גזירה, ולכן $f$ גזירה פעמיים, $f''=\varphi'=h$ ו-$f'(x_0)=\varphi(x_0)=d$.
+      - kind: step
+        text: >-
+          (ב) $\sup_{[0,1]}\left|f_n''(x)+\sin x\right|=\sup_{[0,1]}\frac{x^n}{n}=\frac1n\to0$, ולכן $h=-\sin$; $c=\lim\frac1n=0$ ו-$d=\lim\left(1+\frac1n\right)=1$.
+      - kind: computation
+        text: >-
+          (ב) לפי הוכחת משפט 4.6.1, $\varphi(x)=d+\int_0^xh=1+\int_0^x(-\sin t)\,dt=1+\cos x-1=\cos x$, ו-$f(x)=c+\int_0^x\varphi=\int_0^x\cos t\,dt=\sin x$
+          (משפט 1.5.5, נוסחת ניוטון-לייבניץ).
+      - kind: check
+        text: >-
+          $f''=-\sin=h$, $f'(0)=\cos0=1=d$, $f(0)=0=c$. ובלי הנתון על $f_n'(0)$ אי אפשר להסיק דבר: $f_n(x)=\sin x+nx$ מקיימות
+          $f_n(0)=0$ ו-$f_n''=-\sin$, ו-$f_n(x)\to\infty$ בכל $x>0$.
+      - kind: result
+        text: '(א) $f_n\rightrightarrows f$, $f''''=h$, $f''(x_0)=d$, $f(x_0)=c$; (ב) $f(x)=\sin x$.'
+
+  - id: W-4.6-09
+    level: exam
+    objectives: [OBJ-4.6-1, OBJ-4.6-3]
+    prompt: >-
+      (א) תהיינה $f_n$ גזירות ברציפות בקטע $[a,b]$, $f_n(x_0)\to c$ בנקודה $x_0\in[a,b]$, ו-$f_n'\to g$ נקודתית ב-$[a,b]$, כאשר $g$
+      רציפה ולכל $x\in[a,b]$ הסדרה $\big(f_n'(x)\big)$ מונוטונית. הוכיחו ש-$f_n\rightrightarrows f$ ב-$[a,b]$, $f$ גזירה ו-$f'=g$.
+
+      (ב) לכל $n$ ולכל $x\ge0$ נגדיר $f_n(x)=2n\left(\sqrt{1+\frac xn}-1\right)$. הוכיחו בעזרת (א) ש-$f_n(x)\to x$ במידה שווה בכל
+      קטע $[0,L]$, $L>0$.
+
+      (ג) הוכיחו שבקרן $[0,\infty)$ ההתכנסות של (ב) אינה במידה שווה.
+    answer: '(א) משפט דיני על $f_n''$ ואחר כך משפט 4.6.1; (ב) $f_n''(x)=\left(1+\frac xn\right)^{-1/2}$ עולה ב-$n$ ושואפת ל-$1$; (ג) ב-$x=n$ הפער $n\left(3-2\sqrt2\right)$.'
+    solution:
+      - kind: idea
+        text: >-
+          ההנחה היחידה של משפט 4.6.1 שחסרה היא ההתכנסות במידה שווה של $f_n'$. משפט דיני (שיעור 4.4) נותן אותה מהתכנסות נקודתית
+          מונוטונית של פונקציות רציפות לגבול רציף בקטע סגור. ב-(ב) הנגזרות $\left(1+\frac xn\right)^{-1/2}$ עולות ב-$n$, ולכן אין
+          צורך לחשב סופרמום.
+      - kind: theorem
+        text: >-
+          (א) $f_n'$ רציפות בקטע הסגור והחסום $[a,b]$, $f_n'\to g$ נקודתית, $g$ רציפה, ובכל נקודה הסדרה $\big(f_n'(x)\big)$ מונוטונית.
+          לפי משפט 4.4.1 (משפט דיני), $f_n'\rightrightarrows g$ ב-$[a,b]$. עכשיו כל ההנחות של משפט 4.6.1 מתקיימות, והוא נותן
+          $f_n\rightrightarrows f$, $f$ גזירה (ברציפות) ו-$f'=g$.
+      - kind: step
+        text: >-
+          (ב) לפי כלל השרשרת ומשפט 6.3.4 (א) באינפי 1 ($\left(t^{1/2}\right)'=\frac12t^{-1/2}$),
+          $f_n'(x)=2n\cdot\frac12\left(1+\frac xn\right)^{-1/2}\cdot\frac1n=\left(1+\frac xn\right)^{-1/2}$, רציפה ב-$[0,\infty)$. $f_n(0)=0\to0$.
+      - kind: step
+        text: >-
+          (ב) נקבע $x\in[0,L]$. $1+\frac xn$ יורדת ב-$n$ (כי $x\ge0$), והפונקציה $t^{-1/2}$ יורדת ב-$(0,\infty)$ (הנגזרת
+          $-\frac12t^{-3/2}<0$, משפט 6.3.4 (א) ומשפט 6.7.1 באינפי 1); לכן $f_n'(x)$ עולה ב-$n$: מונוטונית. $1+\frac xn\to1$ ו-$t^{-1/2}$
+          רציפה ב-$1$, ולפי מסקנה 5.1.8 באינפי 1 (גבול נכנס לפונקציה רציפה) $f_n'(x)\to1$. הגבול $g\equiv1$ רציף.
+      - kind: theorem
+        text: >-
+          (ב) לפי (א) על $[0,L]$ עם $x_0=0$, $c=0$: $f_n\rightrightarrows f$ ב-$[0,L]$ עם $f(x)=0+\int_0^x1\,dt=x$.
+      - kind: step
+        text: >-
+          (ג) לפי (ב) הגבול הנקודתי בקרן הוא $x$ (כל $x\ge0$ נמצא בקטע $[0,L]$ עם $L=\max(x,1)$). בנקודות $x_n=n$:
+          $x_n-f_n(x_n)=n-2n\left(\sqrt2-1\right)=n\left(3-2\sqrt2\right)\ge3-2\sqrt2>0$, כי $\left(2\sqrt2\right)^2=8<9=3^2$. לפי טענה 4.2.3
+          (נקודות זזות) ההתכנסות בקרן אינה במידה שווה.
+      - kind: check
+        text: >-
+          חסם ישיר: $\left(x-f_n(x)\right)'=1-f_n'(x)\ge0$, ולכן הפער עולה ב-$x$, והסופרמום שלו ב-$[0,L]$ מתקבל ב-$L$. ב-$L=2$ הוא
+          $2-20\left(\sqrt{1.2}-1\right)\approx0.09110$ ב-$n=10$ ו-$2-200\left(\sqrt{1.02}-1\right)\approx0.00990$ ב-$n=100$, מתחת לחסם
+          $\frac{L^2}{4n}$ (שנובע מ-$1-(1+s)^{-1/2}\le\frac s2$ ל-$s\ge0$; ל-$s\le2$ זה $(1+s)\left(1-\frac s2\right)^2=1-\frac{s^2(3-s)}4\le1$).
+          ולמה צריך את המונוטוניות ב-(א): בלעדיה, הגבעות של W-4.1-08 הן נגזרות שמתכנסות נקודתית ל-$0$ הרציפה, והגבול של
+          הפונקציות קופץ.
+      - kind: result
+        text: >-
+          (א) $f_n\rightrightarrows f$ ו-$f'=g$; (ב) $2n\left(\sqrt{1+\frac xn}-1\right)\rightrightarrows x$ בכל $[0,L]$; (ג) בקרן לא במידה שווה.
+
+  - id: W-4.6-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-4.6-2, OBJ-4.6-3]
+    prompt: >-
+      (א) הוכיחו שאין סדרה $(f_n)$ של פונקציות גזירות ברציפות בקטע $[-1,1]$ כך ש-$f_n'$ מתכנסות במידה שווה ב-$[-1,1]$
+      ו-$f_n(x)\to|x|$ לכל $x\in[-1,1]$.
+
+      (ב) לכל $n$ נגדיר $h_n(x)=|x|$ כש-$\frac1n\le|x|\le1$, ו-$h_n(x)=\frac{nx^2}{2}+\frac1{2n}$ כש-$|x|<\frac1n$. הוכיחו ש-$h_n$
+      גזירות ברציפות ב-$[-1,1]$ וש-$h_n\rightrightarrows|x|$.
+
+      (ג) חשבו את $g(x)=\lim_{n\to\infty}h_n'(x)$ לכל $x$, והראו במפורש ש-$\sup_{[-1,1]}|h_n'-g|$ אינו שואף ל-$0$.
+    answer: >-
+      (א) אילו הייתה, הגבול היה גזיר לפי משפט 4.6.1; (ב) $\sup|h_n-|x||=\frac1{2n}$; (ג) $g(x)$ הוא $1$, $0$ או מינוס $1$ לפי הסימן של
+      $x$, ו-$\left|h_n'\left(\frac1{2n}\right)-g\left(\frac1{2n}\right)\right|=\frac12$.
+    solution:
+      - kind: idea
+        text: >-
+          (א) היא משפט 4.6.1 בכיוון ההפוך: אם כל ההנחות היו מתקיימות, הגבול היה גזיר, ו-$|x|$ אינו גזיר. לכן בכל סדרה של פונקציות
+          גזירות ברציפות ששואפת ל-$|x|$ ההתכנסות של הנגזרות **אינה** במידה שווה. (ב) נותנת סדרה כזו, שמעגלת את הפינה בקשת של
+          פרבולה, ו-(ג) מראה במפורש איפה הנגזרות נכשלות.
+      - kind: step
+        text: >-
+          (א) נניח בשלילה שיש סדרה כזו. כל $f_n$ גזירה ברציפות; $f_n(0)\to|0|=0$, כלומר יש נקודה שבה הסדרה מתכנסת; ו-$f_n'\rightrightarrows g$
+          לפונקציה כלשהי $g$. לפי משפט 4.6.1, $f_n\to F$ ב-$[-1,1]$ ו-$F$ גזירה. לפי יחידות הגבול (משפט 2.3.1 באינפי 1) $F(x)=|x|$ לכל $x$,
+          אבל $|x|$ אינה גזירה ב-$0$. סתירה.
+      - kind: step
+        text: >-
+          (ב) ב-$\frac1n<|x|\le1$, $h_n=|x|$ גזירה עם $h_n'(x)=1$ ל-$x>0$ ו-$h_n'(x)=-1$ ל-$x<0$. ב-$|x|<\frac1n$, $h_n'(x)=nx$. בנקודה
+          $\frac1n$, ששייכת לחלק הימני ($h_n=x$ על $\left[\frac1n,1\right]$): $h_n\left(\frac1n\right)=\frac1n$, והפרבולה $G(x)=\frac{nx^2}{2}+\frac1{2n}$
+          מקיימת $G\left(\frac1n\right)=\frac n{2n^2}+\frac1{2n}=\frac1n$, כלומר שני החלקים נפגשים. לפי טענה 6.2.5 (ה) באינפי 1 (הנקודה בחלק
+          הימני): הנגזרת מימין היא הנגזרת מימין של $x$, כלומר $1$; ומשמאל מחסירים את $h_n\left(\frac1n\right)=\frac1n=G\left(\frac1n\right)$,
+          ולכן הנגזרת משמאל היא $G'\left(\frac1n\right)=n\cdot\frac1n=1$. שתי הנגזרות החד-צדדיות קיימות ושוות ל-$1$, ולפי טענה 6.1.5א באינפי 1
+          $h_n$ גזירה ב-$\frac1n$ ו-$h_n'\left(\frac1n\right)=1$.
+          $h_n$ זוגית, $h_n(x)=h_n(-x)$, ולכן לפי כלל השרשרת $h_n$ גזירה גם ב-$-\frac1n$ ו-$h_n'\left(-\frac1n\right)=-h_n'\left(\frac1n\right)=-1$.
+      - kind: step
+        text: >-
+          (ב) לכן $h_n'(x)=nx$ ב-$\left[-\frac1n,\frac1n\right]$, $1$ ב-$\left[\frac1n,1\right]$ ו-$-1$ ב-$\left[-1,-\frac1n\right]$: שלושה חלקים
+          רציפים שמסכימים בנקודות $\pm\frac1n$, ולכן $h_n'$ רציפה, ו-$h_n$ גזירה ברציפות.
+      - kind: step
+        text: >-
+          (ב) ב-$|x|\ge\frac1n$, $h_n(x)-|x|=0$. ב-$|x|<\frac1n$: $h_n(x)-|x|=\frac{nx^2-2|x|+\frac1n}{2}=\frac{\left(n|x|-1\right)^2}{2n}$, בין
+          $0$ ל-$\frac1{2n}$, ושווה $\frac1{2n}$ ב-$0$. לכן $d_n=\frac1{2n}\to0$, ולפי משפט 4.2.2 (מבחן הסופרמום) $h_n\rightrightarrows|x|$.
+      - kind: step
+        text: >-
+          (ג) ל-$x>0$: לכל $n>\frac1x$, $x>\frac1n$ ולכן $h_n'(x)=1$, ו-$h_n'(x)\to1$. ל-$x<0$: לכל $n>\frac1{|x|}$, $x<-\frac1n$ ולכן $h_n'(x)=-1$, ו-$h_n'(x)\to-1$.
+          ב-$0$: $h_n'(0)=0$. כלומר $g(x)=1$ ל-$x>0$, $g(0)=0$ ו-$g(x)=-1$ ל-$x<0$.
+      - kind: step
+        text: >-
+          (ג) בנקודות $x_n=\frac1{2n}$: $h_n'(x_n)=\frac12$ ו-$g(x_n)=1$, ולכן $\sup_{[-1,1]}|h_n'-g|\ge\frac12$ לכל $n$, ואינו שואף ל-$0$.
+      - kind: check
+        text: >-
+          ב-(ג) ראינו במפורש את מה ש-(א) מבטיח לכל סדרה: הנגזרות אינן מתכנסות במידה שווה. ב-$n=10$: $d_{10}=0.05$, הגרף בתוך
+          רצועה צרה, והנגזרות עוברות מ-$-1$ ל-$1$ בקטע $\left[-\frac1{10},\frac1{10}\right]$. אותה תמונה כמו $|x|^{1+\frac1n}$ בטענה 4.6.2 (א).
+      - kind: result
+        text: >-
+          (א) אין סדרה כזו; (ב) $h_n$ גזירות ברציפות ו-$h_n\rightrightarrows|x|$, עם $d_n=\frac1{2n}$; (ג) $h_n'\to g$ נקודתית, ו-$\sup|h_n'-g|\ge\frac12$.
+
+challenge:
+
+  - id: W-4.6-c1
+    stars: 1
+    objectives: [OBJ-4.6-1]
+    prompt: >-
+      בבעיה הזו מוכיחים את משפט 4.6.1 בלי ההנחה שהנגזרות רציפות. תהיינה $f_n$ גזירות בקטע $[a,b]$ (חד-צדדית בקצוות), נניח
+      שיש $x_0\in[a,b]$ שבה הסדרה $f_n(x_0)$ מתכנסת, ו-$f_n'\rightrightarrows g$ ב-$[a,b]$.
+
+      (א) הוכיחו שלכל $n,m$ ולכל $x,t\in[a,b]$:
+      $\left|\big(f_n-f_m\big)(x)-\big(f_n-f_m\big)(t)\right|\le|x-t|\sup_{[a,b]}|f_n'-f_m'|$, והסיקו ש-$f_n$ מתכנסות במידה
+      שווה ב-$[a,b]$ לפונקציה $f$.
+
+      (ב) (החלפת גבולות.) תהי $E=[a,b]\setminus\{t_0\}$ עם $t_0\in[a,b]$, תהיינה $h_n\rightrightarrows h$ ב-$E$, ונניח שלכל $n$
+      הגבול $A_n=\lim_{t\to t_0}h_n(t)$ קיים (חד-צדדי אם $t_0$ קצה). הוכיחו ש-$(A_n)$ מתכנסת ו-$\lim_{t\to t_0}h(t)=\lim_{n\to\infty}A_n$.
+
+      (ג) הוכיחו ש-$f$ גזירה ב-$[a,b]$ ו-$f'=g$.
+    answer: >-
+      (א) לגרנז' על $f_n-f_m$, ואז קריטריון קושי במידה שווה; (ב) $|A_n-A_m|\le\sup_E|h_n-h_m|$ ואז $\frac\varepsilon3$; (ג) (ב)
+      על מנות ההפרשים $h_n(t)=\frac{f_n(t)-f_n(x)}{t-x}$.
+    solution:
+      - kind: idea
+        text: >-
+          בלי רציפות של $f_n'$ אין נוסחת ניוטון-לייבניץ, ולכן לא עוברים דרך האינטגרל. במקומו משפט לגרנז' חוסם את השינוי של
+          $f_n-f_m$ בעזרת הנגזרת שלה. הנגזרת עצמה היא גבול של מנות הפרשים, ולכן $f'=g$ היא החלפה של שני גבולות: $t\to x$
+          ו-$n\to\infty$. (ב) מראה שמותר להחליף שני גבולות כשאחד מהם במידה שווה.
+      - kind: step
+        text: >-
+          (א) $u=f_n-f_m$ גזירה ב-$[a,b]$, ולכן רציפה בקטע שבין $t$ ל-$x$ וגזירה בפנים שלו. לפי משפט לגרנז' (משפט 6.6.1 באינפי 1)
+          יש $c$ ביניהם עם $u(x)-u(t)=u'(c)(x-t)$, ו-$|u'(c)|\le\sup_{[a,b]}|f_n'-f_m'|$. (כש-$x=t$ שני האגפים $0$.)
+      - kind: step
+        text: >-
+          (א) עם $t=x_0$: $|f_n(x)-f_m(x)|\le|f_n(x_0)-f_m(x_0)|+(b-a)\sup|f_n'-f_m'|$. יהי $\varepsilon>0$. $f_n(x_0)$ מתכנסת, ולכן
+          סדרת קושי (טענה 2.10.2 באינפי 1, מתכנסת גוררת קושי); ו-$f_n'$ מקיימות את תנאי קושי במידה שווה (משפט 4.2.5, קריטריון קושי להתכנסות במידה שווה). לכן יש $N$ שמעבר לו שני
+          המחוברים קטנים מ-$\frac\varepsilon2$ לכל $x$. לפי משפט 4.2.5, $f_n\rightrightarrows f$ ב-$[a,b]$.
+      - kind: step
+        text: >-
+          (ב) לכל $n,m$ ולכל $t\in E$: $|h_n(t)-h_m(t)|\le s_{n,m}$, כאשר $s_{n,m}=\sup_E|h_n-h_m|$. כש-$t\to t_0$,
+          $|h_n(t)-h_m(t)|\to|A_n-A_m|$, ולפי שימור אי-שוויון חלש בגבול (משפט 4.5.4 באינפי 1, ובקצה, לגבול חד-צדדי, טענה 4.6.2 (ג) שם)
+          $|A_n-A_m|\le s_{n,m}$. $h_n$ מתכנסות במידה שווה ב-$E$, ולפי משפט 4.2.5 עם $\frac\varepsilon2$,
+          $s_{n,m}\le\frac\varepsilon2<\varepsilon$ לכל $n,m$ גדולים מספיק: $(A_n)$ סדרת קושי, ולפי משפט
+          2.10.5 באינפי 1 (קריטריון קושי) היא מתכנסת לגבול $A$.
+      - kind: step
+        text: >-
+          (ב) יהי $\varepsilon>0$. נבחר $N$ עם $|h_N(t)-h(t)|<\frac\varepsilon3$ לכל $t\in E$ (הגדרה 4.2.1, התכנסות במידה שווה) ו-$|A_N-A|<\frac\varepsilon3$
+          (שניהם נכונים לכל $n$ גדול מספיק). יש $\delta>0$ כך ש-$|h_N(t)-A_N|<\frac\varepsilon3$ לכל $t\in E$ עם $|t-t_0|<\delta$. לכל $t$ כזה:
+          $|h(t)-A|\le|h(t)-h_N(t)|+|h_N(t)-A_N|+|A_N-A|<\varepsilon$. לכן $\lim_{t\to t_0}h(t)=A$.
+      - kind: step
+        text: >-
+          (ג) נקבע $x\in[a,b]$, ונגדיר על $E=[a,b]\setminus\{x\}$: $h_n(t)=\frac{f_n(t)-f_n(x)}{t-x}$ ו-$h(t)=\frac{f(t)-f(x)}{t-x}$.
+          לפי (א), $|h_n(t)-h_m(t)|=\frac{\left|(f_n-f_m)(t)-(f_n-f_m)(x)\right|}{|t-x|}\le\sup_{[a,b]}|f_n'-f_m'|$, ולכן $(h_n)$
+          מקיימת את תנאי קושי במידה שווה ב-$E$, ולפי משפט 4.2.5 מתכנסת במידה שווה. הגבול הנקודתי הוא $h$, כי $f_n\to f$.
+      - kind: step
+        text: >-
+          (ג) $A_n=\lim_{t\to x}h_n(t)=f_n'(x)$ (חד-צדדי בקצה), ו-$A_n\to g(x)$. לפי (ב), $\lim_{t\to x}h(t)=g(x)$, כלומר $f$ גזירה
+          ב-$x$ ו-$f'(x)=g(x)$.
+      - kind: check
+        text: >-
+          כשה-$f_n'$ רציפות, מקבלים את משפט 4.6.1; ההבדל הוא שכאן אין אינטגרל, ולכן גם אין צורך ש-$g$ תהיה אינטגרבילית. שימו
+          לב היכן נכנסה המידה השווה של $f_n'$: פעמיים, ב-(א) לקבלת $f$, וב-(ג) כדי שמנות ההפרשים יתכנסו במידה שווה, בלי תלות
+          ב-$t$.
+      - kind: result
+        text: '$f_n\rightrightarrows f$ ב-$[a,b]$, $f$ גזירה, ו-$f''=g=\lim f_n''$.'
+    source:
+      name: 'W. Rudin, Principles of Mathematical Analysis, 3rd ed. (statement quoted with its number in a Physics Forums thread, 2024)'
+      year: 1976
+      problem: Theorem 7.17
+      url: https://www.physicsforums.com/threads/uniform-convergence-and-derivatives-difference-between-two-theorems.1064972
+      verified: 2026-12-06
+      adapted: true
+
+  - id: W-4.6-c2
+    stars: 1
+    objectives: [OBJ-4.6-2, OBJ-4.6-3]
+    prompt: >-
+      (א) תהיינה $f_n$ גזירות בקטע $[0,1]$ (חד-צדדית בקצוות), $f_n\rightrightarrows f$ ב-$[0,1]$, ולכל $x\in[0,1]$ הגבול
+      $\lim_{n\to\infty}f_n'(x)$ קיים. הוכיחו או הפריכו: $f$ גזירה ב-$[0,1]$.
+
+      (ב) נניח בנוסף שכל $f_n$ גזירה ברציפות, נסמן $g(x)=\lim_{n\to\infty}f_n'(x)$, ותהי $c\in(0,1)$. נניח שלכל $\delta>0$
+      ההתכנסות $f_n'\to g$ במידה שווה בקבוצה $[0,1]\setminus(c-\delta,c+\delta)$. הוכיחו ש-$f$ גזירה בכל $x\in[0,1]$ עם $x\ne c$,
+      ו-$f'(x)=g(x)$.
+
+      (ג) הראו בדוגמה שבתנאים של (ב) ייתכן ש-$f$ גזירה גם ב-$c$, ובכל זאת $f'(c)\ne g(c)$.
+    answer: >-
+      (א) לא נכון: $\left|x-\frac12\right|^{1+\frac1n}$; (ב) משפט 4.6.1 בקטע סגור שאינו מכיל את $c$, והנגזרת תכונה מקומית; (ג)
+      $f_n(x)=\frac{x-\frac12}{1+n^2\left(x-\frac12\right)^2}$, עם $f=0$ ו-$g\left(\frac12\right)=1$.
+    solution:
+      - kind: idea
+        text: >-
+          (א) שואלת אם אפשר להחליף "הנגזרות מתכנסות במידה שווה" ב"הנגזרות מתכנסות בכל נקודה", כשהפונקציות עצמן מתכנסות במידה
+          שווה. הפינה של טענה 4.6.2 (א), מוזזת לאמצע הקטע, עונה בשלילה. (ב) מראה שהנזק מקומי: רחוק מהנקודה הרעה משפט 4.6.1 חל.
+          (ג) מראה שבנקודה הרעה עצמה הגבול יכול להיות גזיר, עם נגזרת אחרת מגבול הנגזרות.
+      - kind: step
+        text: >-
+          (א) $f_n(x)=\left|x-\frac12\right|^{1+\frac1n}=\psi_n\left(x-\frac12\right)$ עם $\psi_n(y)=|y|^{1+\frac1n}$. לפי טענה 4.1.6 (א) $\psi_n$
+          גזירה בכל הישר, ולפי כלל השרשרת $f_n$ גזירה ב-$[0,1]$. לפי שלב 2 בהוכחת טענה 4.6.2 (א) (עם $|y|\le\frac12\le1$),
+          $0\le\left|x-\frac12\right|-f_n(x)\le\frac1{en}$, ולכן $f_n\rightrightarrows f=\left|x-\frac12\right|$.
+      - kind: step
+        text: >-
+          (א) $f_n'(x)=\psi_n'\left(x-\frac12\right)$, ולפי שלב 4 בהוכחת טענה 4.6.2 (א) הגבול קיים בכל נקודה: $1$ ל-$x>\frac12$, מינוס $1$
+          ל-$x<\frac12$, ו-$0$ ב-$\frac12$. כל ההנחות של (א) מתקיימות, ו-$f$ אינה גזירה ב-$\frac12$ (מנת ההפרשים שם $\frac{|h|}h$). לא נכון.
+      - kind: step
+        text: >-
+          (ב) יהי $x\in[0,1]$, $x\ne c$, ונסמן $\delta=\frac{|x-c|}2>0$. אם $x>c$, נגדיר $J=[c+\delta,1]$; אם $x<c$, $J=[0,c-\delta]$. בשני
+          המקרים $J$ קטע סגור ולא ריק (הוא מכיל את $x$), $J\subseteq[0,1]\setminus(c-\delta,c+\delta)$, ולפי ההנחה וטענה 4.2.4 (א) (תת-תחום)
+          $f_n'\rightrightarrows g$ ב-$J$. $f_n(x)\to f(x)$, ולכן משפט 4.6.1 חל על $J$ עם $x_0=x$: הגבול $F$ ב-$J$ גזיר ו-$F'=g$. לפי
+          יחידות הגבול $F=f$ ב-$J$.
+      - kind: step
+        text: >-
+          (ב) $x$ נמצאת בפנים של $J$ (המרחק שלה מהקצה הקרוב ל-$c$ הוא $\delta$), אלא אם $x$ היא $0$ או $1$, ואז הנגזרת היא ממילא
+          חד-צדדית. לפי טענה 6.2.5 (א) באינפי 1 (הנגזרת תכונה מקומית), $f'(x)=F'(x)=g(x)$.
+      - kind: step
+        text: >-
+          (ג) $c=\frac12$, $u=x-\frac12$, $f_n(x)=\frac{u}{1+n^2u^2}$, הסדרה של טענה 4.1.6 (ג) מוזזת. $1+n^2u^2\ge2n|u|$ (כי
+          $(1-n|u|)^2\ge0$), ולכן $|f_n(x)|\le\frac1{2n}$ ו-$f_n\rightrightarrows f=0$, גזירה עם $f'\left(\frac12\right)=0$. לפי כלל המנה
+          $f_n'(x)=\frac{1-n^2u^2}{(1+n^2u^2)^2}$, רציפה, ו-$f_n'\left(\frac12\right)=1$ לכל $n$, ולכן $g\left(\frac12\right)=1\ne0=f'\left(\frac12\right)$.
+      - kind: step
+        text: >-
+          (ג) ההנחה של (ב): כש-$|u|\ge\delta$, $\left|f_n'(x)\right|\le\frac{1+n^2u^2}{(1+n^2u^2)^2}=\frac{1}{1+n^2u^2}\le\frac1{1+n^2\delta^2}$,
+          חסם שאינו תלוי ב-$x$ ושואף ל-$0$. לכן $f_n'\rightrightarrows0$ מחוץ ל-$\left(\frac12-\delta,\frac12+\delta\right)$, ו-$g=0$
+          פרט לנקודה $\frac12$.
+      - kind: check
+        text: >-
+          ב-(א) הגבול אינו גזיר ב-$c=\frac12$, וב-(ג) הוא גזיר שם אבל עם נגזרת אחרת; שתי הדוגמאות מקיימות את ההנחות של (ב). לכן
+          (ב) הוא כל מה שאפשר לומר בנקודה $c$: כלום. וב-(ב) השתמשנו בגזירות ברציפות כדי להפעיל את משפט 4.6.1; עם הגרסה הכללית
+          (W-4.6-c1) מספיקה גזירות.
+      - kind: result
+        text: >-
+          (א) לא נכון; (ב) $f'(x)=g(x)$ לכל $x\ne c$; (ג) $f_n=\frac{x-\frac12}{1+n^2\left(x-\frac12\right)^2}$: $f=0$, $f'\left(\frac12\right)=0\ne1=g\left(\frac12\right)$.
+    source:
+      name: University of Arizona, Analysis Qualifying Exam
+      year: 2022
+      problem: January 2022, Problem 1
+      url: https://www.math.arizona.edu/sites/default/files/2024-04/Anal-Jan2022.pdf
+      verified: 2026-12-06
+      adapted: true
