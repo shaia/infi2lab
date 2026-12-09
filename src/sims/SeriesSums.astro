@@ -1,0 +1,7 @@
+---
+/** Lesson-5.1–5.3 figure: <Spread figure={SeriesSums} figureProps={{…}}>. The API is in the header of SeriesSums.tsx. */
+import SeriesSums, { type SeriesSumsProps } from './SeriesSums';
+type Props = SeriesSumsProps;
+---
+
+<SeriesSums client:visible {...Astro.props} />

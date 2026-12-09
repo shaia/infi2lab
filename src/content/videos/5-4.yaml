@@ -1,0 +1,29 @@
+# Videos of lesson 5.4 (a continuous nowhere differentiable function; enrichment). Both verified by YouTube oEmbed on
+# 2026-12-09 (HTTP 200; title and channel as below). Durations (lengthSeconds) and descriptions were read from the watch pages
+# in this session; the videos themselves were not watched. No Hebrew video on the topic was found by search in this session.
+- id: v-5-4-blancmange
+  youtubeId: 1ajsX0Lw2zM
+  title: 'Continuous Functions that are Differentiable Nowhere'
+  channel: Sven Cattell
+  lang: en
+  captions: []
+  start: 0
+  minutes: 15
+  why: >-
+    לפי תיאור הסרטון: הוא בונה את פונקציית טקאגי (שם נקראת Blancmange curve) כסכום של אינסוף "גלי משולש", כלומר
+    הפונקציות $\frac{s(2^nx)}{2^n}$ של השיעור, ומביא הוכחה של הרציפות ושל אי-הגזירות שלה, ולצידה דרכים לא פורמליות לחשוב על
+    הפונקציה. השוו את ההוכחה שלו להוכחה של משפט 5.4.6.
+  verified: 2026-12-09
+- id: v-5-4-rudin-sawtooth
+  youtubeId: CNpQhgh5pYw
+  title: 'A Continuous, Nowhere Differentiable Function: Full Proof | Rudin Theorem 7.18'
+  channel: bhaskaran gopakumar
+  lang: en
+  captions: []
+  start: 0
+  minutes: 10
+  why: >-
+    לפי התיאור ורשימת הפרקים: הרצאה מונפשת של משפט 7.18 בספר של רודין, Principles of Mathematical Analysis, שבונה פונקציה
+    דומה משיני משור אחרות, $\sum\left(\frac34\right)^n\varphi(4^nx)$. הרציפות באה ממבחן ה-M, כמו בטענה 5.4.3. אי-הגזירות
+    מוכחת במנות הפרשים שגדלות בלי חסם, ומ-9:23 הסרטון מסביר למה אין בזה סתירה למשפט על גזירה איבר-איבר.
+  verified: 2026-12-09

@@ -1,0 +1,22 @@
+# Videos of lesson 5.1 (series of functions, the Weierstrass M-test). Verified by YouTube oEmbed on 2026-12-09 (HTTP 200,
+# title and channel as below). The segment comes from the chapter list of the video as listed on
+# rosetta.to/u/mitocw/lecture-24-uniform-convergence-the-weierstrass-m-test-and-interchanging-limits (read 2026-12-09):
+# 01:09:11 "The Uniform Limit of the Partial Sums", 01:10:23 "The Comparison Test", 01:10:56 "Partial Sums Converge to the
+# Limit Uniformly"; the video is about 1 h 15 min long. What `why` says comes from the English transcript of the lecture
+# (ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/1vu4GMg5v7TRTz-K943dU10R7KZuWqwZN_transcript.pdf, read 2026-12-09).
+# The video itself was not watched. Lessons 4.5 and 4.6 use earlier segments of the same lecture. No Hebrew lecture on the
+# M-test with a verifiable description was found by search in this session.
+- id: v-5-1-mit-m-test
+  youtubeId: gXPX29KfEc4
+  title: 'Lecture 24: Uniform Convergence, the Weierstrass M-Test, and Interchanging Limits'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 4151
+  minutes: 6
+  why: >-
+    הדקות האחרונות של הרצאה של קייסי רודריגז בקורס 18.100A של MIT (באנגלית), מ-1:09:11. לפי התמליל: הוא מנסח את מבחן
+    ה-M (חסמים $M_j$ שאינם תלויים ב-$x$ ו-$\sum M_j$ מתכנס), מוכיח התכנסות בהחלט בכל נקודה במבחן ההשוואה, ואז חוסם את
+    הזנב $\left|f(x)-\sum_{j\le n}f_j(x)\right|$ בזנב $\sum_{j>n}M_j$, שאינו תלוי ב-$x$. זה משפט 5.1.4 וחסם הזנב שלו. הוא
+    מזכיר גם שוויירשטראס בנה כך פונקציה רציפה שאינה גזירה באף נקודה, הנושא של שיעור 5.4.
+  verified: 2026-12-09

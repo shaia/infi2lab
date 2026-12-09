@@ -17,3 +17,12 @@
     ובהחלט ב-$I$. החסם הטוב ביותר הוא $M_n=\sup_{x\in I}|f_n(x)|$.
   reject: []
   lesson: '5.1'
+- id: absolute-convergence-series-of-functions
+  term: טור פונקציות מתכנס בהחלט
+  en: absolutely convergent series of functions
+  symbol: '\sum_{n=1}^{\infty}|f_n(x)|'
+  definition: >-
+    הטור $\sum f_n$ מתכנס בהחלט בתחום $I$ אם לכל $x\in I$ טור המספרים $\sum_{n=1}^\infty|f_n(x)|$ מתכנס. זו תכונה של כל
+    נקודה לחוד, כמו התכנסות נקודתית, ואינה גוררת התכנסות במידה שווה ואינה נגררת ממנה.
+  reject: []
+  lesson: '5.1'

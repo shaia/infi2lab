@@ -1,0 +1,32 @@
+# Videos of lesson 5.2 (the uniform Dirichlet and Abel tests). Both verified by YouTube oEmbed on 2026-12-09 (HTTP 200;
+# title and channel exactly as oEmbed returned them). The videos were not watched: `why`, `start` and `minutes` rest on
+# the description and chapter list of the watch page (read 2026-12-09) and its length (lengthSeconds: 491 and 6190).
+# The BIU lecture has no chapter list and no captions, so the segment on the uniform Dirichlet test is not located.
+- id: v-5-2-sheiner-dirichlet-proof
+  youtubeId: Ou3ixbIVfYI
+  title: ארז שיינר מציג - הוכחת מבחן דיריכלה
+  channel: Erez Sheiner
+  lang: he
+  captions: []
+  start: 0
+  minutes: 8
+  why: >-
+    לפי רשימת הפרקים בתיאור: הוכחה של מבחן דיריכלה לטורי מספרים, שלב אחר שלב: הפרש של סכומים חלקיים של טור המכפלה (1:45),
+    הצגת האיברים בעזרת סכומים חלקיים (2:35), איסוף מקדמים (3:26), אי-שוויון המשולש (4:36), ומונוטוניות שמצמצמת סכום
+    טלסקופי (5:43). זה בדיוק המנוע של משפט 5.2.1 ושל למה 5.2.2: שימו לב שכל חסם בהוכחה תלוי רק בחסם $M$ של הסכומים
+    החלקיים ובגודל של $a_{n+1}$, וזו הסיבה שאותה הוכחה נותנת התכנסות במידה שווה כשהחסמים האלה אחידים ב-$x$.
+  verified: 2026-12-09
+
+- id: v-5-2-biu-lecture-14
+  youtubeId: RMkQXHSspZ8
+  title: אינפי 2 הרצאה 14 BIU תשפ"א - פונקציית ויירשטראס, משפט דיריכלה ומשפט דיני, טורי חזקות ורדיוס התכנסות
+  channel: אלעד עטייא
+  lang: he
+  captions: []
+  start: 0
+  minutes: 103
+  why: >-
+    הרצאה מלאה (כשעה ושלושה רבעים) בקורס אינפי 2 באוניברסיטת בר-אילן. לפי התיאור שלה היא עוסקת בפונקציית ויירשטראס, במשפט
+    דיריכלה ובמשפט דיני להתכנסות במידה שווה של טור פונקציות, ובסופה בטורי חזקות. אין לה רשימת פרקים, ולכן לא ציינו היכן
+    בדיוק מתחיל החלק על דיריכלה; זו צפייה של רשות למי שרוצה לשמוע את החומר של שיעורים 5.2–5.4 בהרצאה רציפה.
+  verified: 2026-12-09

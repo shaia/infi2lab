@@ -1,0 +1,7 @@
+---
+/** Lesson-5.4 figure: <Spread figure={Takagi} figureProps={{…}}>. The API is in the header of Takagi.tsx. */
+import Takagi, { type TakagiProps } from './Takagi';
+type Props = TakagiProps;
+---
+
+<Takagi client:visible {...Astro.props} />

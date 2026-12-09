@@ -15,3 +15,22 @@
     פונקציה שאין לה נגזרת באף נקודה של התחום. דוגמה רציפה: פונקציית טקאגי $T(x)=\sum_{n=0}^\infty\frac{s(2^nx)}{2^n}$.
   reject: []
   lesson: '5.4'
+- id: takagi-function
+  term: פונקציית טקאגי
+  en: Takagi function (blancmange function)
+  symbol: 'T(x)=\sum_{n=0}^{\infty}\frac{s(2^nx)}{2^n}'
+  definition: >-
+    הסכום $T(x)=\sum_{n=0}^\infty\frac{s(2^nx)}{2^n}$, כאשר $s(x)$ המרחק מ-$x$ למספר השלם הקרוב. הטור מתכנס במידה שווה
+    בישר (מבחן ה-M עם $M_n=\frac{1}{2^{n+1}}$), ולכן $T$ רציפה; והיא אינה גזירה באף נקודה.
+  reject: []
+  lesson: '5.4'
+- id: dyadic-interval
+  term: קטע דיאדי
+  en: dyadic interval
+  symbol: '\left[\frac{k}{2^m},\frac{k+1}{2^m}\right]'
+  definition: >-
+    קטע מהצורה $\left[\frac{k}{2^m},\frac{k+1}{2^m}\right]$ עם $k$ שלם ו-$m\ge0$ שלם: אחד מ-$2^m$ החלקים השווים של קטע באורך
+    $1$ בין שני שלמים. לכל $x$ ולכל $m$ יש קטע דיאדי אחד מהרמה $m$ שמקיים $\frac{k}{2^m}\le x<\frac{k+1}{2^m}$, עם
+    $k=\lfloor2^mx\rfloor$. נקודה מהצורה $\frac{k}{2^m}$ נקראת נקודה דיאדית.
+  reject: []
+  lesson: '5.4'

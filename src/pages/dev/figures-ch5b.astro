@@ -1,0 +1,59 @@
+---
+/**
+ * Test-only page: mounts the chapter-5 figure Takagi (lesson 5.4) outside any lesson, so the e2e specs and the visual check
+ * can drive it before the lesson exists. It is linked from nowhere. The text steps are wired only with ?steps in the URL.
+ * Figure ids: fig-dev-tk-<key>, key one of base, preset, zoomed, deep, bare.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import Takagi from '~/sims/Takagi.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  { key: 'base', title: 'ברירת מחדל', props: { tasks: ['zoom', 'slopes', 'corner'] }, step: { N: 3, x0: 0.2, m: 6 } },
+  { key: 'preset', title: 'x₀ = 1/5', props: { x0Preset: '1/5', N: 3, m: 6 }, step: { x0Preset: '3/8', m: 3 } },
+  { key: 'zoomed', title: 'התקרבות', props: { x0Preset: '3/8', N: 6, m: 8, zoom: 3 }, step: { zoom: 6, N: 10 } },
+  { key: 'deep', title: 'חלון עמוק', props: { x0: 0, N: 12, m: 12, zoom: 8 }, step: { zoom: 0 } },
+  { key: 'bare', title: 'בלי T', props: { N: 2, showT: false }, step: { showT: true } },
+];
+---
+
+<BaseLayout title="איורי פרק 5, חלק ב (בדיקה)" description="דף בדיקה של איור פונקציית טקאגי">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 5, חלק ב: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור פונקציית טקאגי של שיעור 5.4 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-tk-${f.key}`}
+          n={`מ-${f.key}`}
+          caption="פונקציית טקאגי T, הסכום החלקי T_N והרצועה [T_N, T_N + 2^−(N+1)] שבה T נמצאת. הקווים של T מצוירים כ-T_{N*} עם N* = 22 + z, קרוב ל-T פחות מגודל פיקסל; הערכים של T בקצוות המיתר מדויקים."
+          figure={Takagi}
+          figureProps={f.props}
+        >
+          <h2>טקאגי: {f.title}</h2>
+          <Step fig={`fig-dev-tk-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

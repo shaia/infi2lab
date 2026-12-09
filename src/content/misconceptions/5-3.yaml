@@ -1,19 +1,23 @@
 # Misconceptions first detected in lesson 5.3 (continuity, integration and differentiation of series).
+# Anchors added 2026-12-09 with the lesson. The truths use the lesson's own series (Σ sin(nx)/√n, the geometric series
+# differentiated once), never a bank answer: Σ n xⁿ and Σ n/2ⁿ are bank questions (Q-5.3-nxn-expr, n-over-2n).
 - id: MC-c5-index-shift
   title: גוזרים טור הנדסי איבר-איבר ושוכחים את ההזזה של האינדקס או את הכפל ב-x
   belief: >-
-    $\sum_{n=1}^\infty nx^n=\frac{1}{(1-x)^2}$, כי זו הנגזרת של $\frac{1}{1-x}=\sum x^n$.
+    הנגזרת של $\sum_{n=0}^\infty x^n=\frac{1}{1-x}$ היא $\sum_{n=0}^\infty nx^n$, עם אותה חזקה $x^n$ ומאותו אינדקס.
   truth: >-
-    גזירה איבר-איבר של $\sum_{n=0}^\infty x^n$ נותנת $\sum_{n=1}^\infty nx^{n-1}=\frac{1}{(1-x)^2}$, עם $x^{n-1}$. כדי לקבל
-    $\sum nx^n$ כופלים ב-$x$: $\sum_{n=1}^\infty nx^n=\frac{x}{(1-x)^2}$. בדיקה ב-$x=\frac12$: $\sum\frac{n}{2^n}=2$, לא $4$.
-  remedy: { lesson: '5.3', label: 'גזירה איבר-איבר של הטור ההנדסי' }
+    גזירה מורידה את החזקה באחד: $(x^n)'=nx^{n-1}$, והאיבר הקבוע $n=0$ נעלם. לכן טור הנגזרות הוא
+    $\sum_{n=1}^\infty nx^{n-1}=\frac{1}{(1-x)^2}$ (טענה 5.3.4), וטור עם $x^n$ במקום $x^{n-1}$ הוא טור אחר, שסכומו אחר.
+    אחרי כל גזירה בודקים איזו חזקה התקבלה ומאיזה אינדקס הטור מתחיל; למשל, בגזירה נוספת מתקבל
+    $\sum_{n=2}^\infty n(n-1)x^{n-2}$, ואחרי ההצבה $n=m+2$ הטור $\sum_{m=0}^\infty(m+1)(m+2)x^m$.
+  remedy: { lesson: '5.3', anchor: 'geometric-derivative', label: 'טענה 5.3.4: גזירה של הטור ההנדסי' }
 
 - id: MC-c5-sum-continuous-means-uniform
   title: חושבים שאם סכום הטור רציף, הטור מתכנס במידה שווה
   belief: >-
     המשפט אומר שסכום של טור במידה שווה של פונקציות רציפות הוא רציף; לכן אם הסכום רציף, ההתכנסות במידה שווה.
   truth: >-
-    זה ההיפוך, והוא לא נכון. $\sum\frac{\sin nx}{n}$ מתכנס במידה שווה בכל $[\delta,2\pi-\delta]$, ולכן סכומו רציף בכל
-    $(0,2\pi)$ (רציפות היא מקומית; אפשר אף להראות שהסכום הוא $\frac{\pi-x}{2}$), וההתכנסות ב-$(0,2\pi)$ אינה במידה שווה. סכום לא רציף מוכיח שאין מידה שווה; סכום רציף מוכיח מידה שווה רק עם הנחות נוספות (למשל דיני, כשהאיברים
-    אי-שליליים והקטע סגור).
-  remedy: { lesson: '5.3', label: 'מה משפט הרציפות לטורים אומר ומה לא' }
+    זה ההיפוך של המשפט, והוא לא נכון. $\sum\frac{\sin nx}{\sqrt n}$ מתכנס במידה שווה בכל קטע $[\delta,2\pi-\delta]$, ולכן
+    סכומו רציף בכל $(0,2\pi)$ (רציפות היא תכונה מקומית), אבל ההתכנסות ב-$(0,2\pi)$ אינה במידה שווה (טענה 5.2.5 (א)). סכום
+    לא רציף מוכיח שאין מידה שווה; סכום רציף מוכיח מידה שווה רק עם הנחות נוספות, למשל של משפט דיני.
+  remedy: { lesson: '5.3', anchor: 'sum-continuous-converse', label: 'מה משפט הרציפות לטורים אומר ומה לא' }

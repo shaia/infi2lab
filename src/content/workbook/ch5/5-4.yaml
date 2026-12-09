@@ -1,0 +1,519 @@
+# Workbook of lesson 5.4 — a continuous nowhere differentiable function (the Takagi function; enrichment).
+# Objectives (src/course.ts):
+#   OBJ-5.4-1  build, with the M-test, a continuous function as a sum of sawtooth functions
+#   OBJ-5.4-2  prove that the function built is nowhere differentiable
+#   OBJ-5.4-3  explain why a uniform limit of differentiable functions need not be differentiable
+# Written 2026-12-09. Every value of T recomputed in exact rational arithmetic (Python fractions.Fraction, scratchpad
+# calc/t54.py): T(3/8) = T(5/8) = T(5/16) = 5/8; T(1/5) = 8/15, T(2/5) = 2/3, T(1/10) = 11/30; D_m(5/8) = -1, 0, -1, 0, 1, 2,
+# ..., = m - 4 for m >= 3; D_m(1/5) = 1, 2, 1, 0, ...; corners of T_N in (0, 1) counted from exact one-sided slopes:
+# 1, 2, 5, 11, 23, 47, 95 for N = 0..6 (= 3*2^(N-1) - 1 for N >= 1); V(1/4) = 3/10 for V = sum s(10^n x)/10^n; the
+# table-top bound max_y s(y) + s(2y)/2 = 1/2 on a grid of 1001 points (and proved below); Putnam 1997 B1: F_n = n for
+# n = 1..7 by exact summation.
+# The values 1/3 and 1/4 (bank answers Q-5.4-T-third, Q-5.4-dyadic-quotient) are never computed here.
+# Challenge sources (both opened 2026-12-09): P. C. Allaart and K. Kawamura, The Takagi function: a survey (arXiv:1110.1691,
+# PDF read, Theorem 3.1); the 58th Putnam (1997), problem B-1 (official problem sheet, kskedlaya.org PDF read).
+lesson: '5.4'
+practice:
+  - id: W-5.4-01
+    level: basic
+    objectives: [OBJ-5.4-1]
+    prompt: >-
+      (א) הוכיחו ש-$s(-y)=s(y)$ לכל $y\in\mathbb{R}$.
+
+
+      (ב) הוכיחו ש-$T(-x)=T(x)$ ו-$T(1-x)=T(x)$ לכל $x$.
+
+
+      (ג) חשבו את $T\left(\frac58\right)$ בלי לסכם את הטור מחדש.
+    answer: '(א) אותה קבוצת מרחקים; (ב) איבר-איבר; (ג) $T\left(\frac58\right)=T\left(\frac38\right)=\frac58$.'
+    solution:
+      - kind: idea
+        text: >-
+          $s(y)$ הוא מינימום של קבוצת מרחקים, ושיקוף $y\mapsto-y$ מעביר את קבוצת השלמים לעצמה. את (ב) מוכיחים איבר-איבר:
+          אם כל איברי שני טורים מתכנסים שווים, הסכומים שווים.
+      - kind: step
+        text: >-
+          (א) $\{|-y-k|:\ k\in\mathbb{Z}\}=\{|y+k|:\ k\in\mathbb{Z}\}=\{|y-k'|:\ k'\in\mathbb{Z}\}$, כי $k'=-k$ עובר על כל
+          השלמים כש-$k$ עובר עליהם. לשתי הקבוצות אותו מינימום, ולכן $s(-y)=s(y)$.
+      - kind: step
+        text: >-
+          (ב) לכל $n\ge0$: $s\left(2^n(-x)\right)=s\left(-2^nx\right)=s(2^nx)$ לפי (א), ולכן כל האיברים של הטור ב-$-x$ שווים
+          לאיברים ב-$x$, ו-$T(-x)=T(x)$. ולכל $n$: $s\left(2^n(1-x)\right)=s\left(2^n-2^nx\right)=s\left(-2^nx\right)=s(2^nx)$,
+          לפי המחזוריות (טענה 5.4.2 (א), $2^n$ פעמים) ולפי (א). לכן $T(1-x)=T(x)$.
+      - kind: computation
+        text: >-
+          (ג) $\frac58=1-\frac38$, ולפי (ב) ודוגמה 1 בשיעור: $T\left(\frac58\right)=T\left(\frac38\right)=\frac58$.
+      - kind: check
+        text: >-
+          ישירות: $s\left(\frac58\right)=\frac38$, $\frac{s(5/4)}{2}=\frac{1/4}{2}=\frac18$, $\frac{s(5/2)}{4}=\frac{1/2}4=\frac18$,
+          ומ-$n=3$ והלאה $2^n\cdot\frac58$ שלם. הסכום $\frac38+\frac18+\frac18=\frac58$. בגרף, (ב) היא הסימטריה של $T$ סביב
+          הישר $x=\frac12$.
+      - kind: result
+        text: '$T$ זוגית וסימטרית סביב $\frac12$; $T\left(\frac58\right)=\frac58$.'
+
+  - id: W-5.4-02
+    level: basic
+    objectives: [OBJ-5.4-1]
+    prompt: >-
+      (א) חשבו את $T\left(\frac{5}{16}\right)$ בדיוק.
+
+
+      (ב) חשבו את $T\left(\frac{1}{10}\right)$ בדיוק, בעזרת המשוואה הפונקציונלית $T(x)=s(x)+\frac{T(2x)}2$ ודוגמה 3 בשיעור.
+    answer: '(א) $\frac58$; (ב) $\frac{11}{30}$.'
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) הנקודה דיאדית, ומ-$n=4$ והלאה האיברים מתאפסים: הטור הוא סכום של ארבעה איברים. ב-(ב) הנקודה אינה דיאדית,
+          אבל הכפלה ב-$2$ מביאה אותה ל-$\frac15$, שאת הערך בה כבר חישבנו.
+      - kind: computation
+        text: >-
+          (א) $s\left(\frac5{16}\right)=\frac5{16}$; $\frac{s(5/8)}{2}=\frac{3/8}{2}=\frac3{16}$; $\frac{s(5/4)}{4}=\frac{1/4}{4}=\frac1{16}$;
+          $\frac{s(5/2)}{8}=\frac{1/2}{8}=\frac1{16}$; ולכל $n\ge4$, $2^n\cdot\frac5{16}=5\cdot2^{n-4}$ שלם ו-$s$ מתאפסת. הסכום:
+          $\frac{5+3+1+1}{16}=\frac{10}{16}=\frac58$.
+      - kind: computation
+        text: >-
+          (ב) $s\left(\frac1{10}\right)=\frac1{10}$, ו-$T\left(\frac15\right)=\frac8{15}$ (דוגמה 3). לפי המשוואה הפונקציונלית:
+          $T\left(\frac1{10}\right)=\frac1{10}+\frac12\cdot\frac8{15}=\frac{3}{30}+\frac{8}{30}=\frac{11}{30}$.
+      - kind: check
+        text: >-
+          הרצועה החד-צדדית: $T_2\left(\frac1{10}\right)=\frac1{10}+\frac{1/5}{2}+\frac{2/5}{4}=\frac3{10}$, ולכן
+          $\frac3{10}\le T\left(\frac1{10}\right)\le\frac3{10}+\frac18$; ואכן $\frac{11}{30}-\frac3{10}=\frac1{15}\le\frac18$. וב-(א),
+          $T_3\left(\frac5{16}\right)$ כבר שווה ל-$T\left(\frac5{16}\right)$, כי הזנב מ-$n=4$ הוא $0$.
+      - kind: result
+        text: '$T\left(\frac5{16}\right)=\frac58$, $T\left(\frac1{10}\right)=\frac{11}{30}$.'
+
+  - id: W-5.4-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.4-3]
+    prompt: >-
+      לכל $n\ge0$ תהי $g_n(x)=\frac{s(2^nx)}{2^n}$, איבר אחד של הטור של טקאגי.
+
+
+      (א) הוכיחו ש-$g_n\to0$ במידה שווה בישר.
+
+
+      (ב) הוכיחו שכל $g_n$ גזירה בנקודה $\frac15$, ו-$|g_n'(\frac15)|=1$.
+
+
+      (ג) הגבול $0$ גזיר, עם נגזרת $0$. האם $g_n'\left(\frac15\right)\to0$? מה זה אומר על הקשר בין התכנסות במידה שווה
+      לנגזרות?
+    answer: '(א) $\sup|g_n|=\frac1{2^{n+1}}$; (ב) $g_n''\left(\frac15\right)=\varepsilon_n=\pm1$; (ג) לא: $1,1,-1,-1,\dots$.'
+    solution:
+      - kind: idea
+        text: >-
+          הגובה של $g_n$ קטן פי $2$ בכל צעד, אבל גם הרוחב של כל שן, והשיפוע נשאר $\pm1$. התכנסות במידה שווה רואה רק את
+          הגובה.
+      - kind: step
+        text: >-
+          (א) לפי טענה 5.4.2 (א), $0\le g_n(x)\le\frac1{2^{n+1}}$ לכל $x$, ולכן $\sup_x|g_n(x)-0|\le\frac{1}{2^{n+1}}\to0$. לפי
+          משפט 4.2.2 (מבחן הסופרמום), $g_n\to0$ במידה שווה בישר.
+      - kind: step
+        text: >-
+          (ב) $2^{n+1}\cdot\frac15$ אינו שלם, כי $5$ אינו מחלק את $2^{n+1}$. לכן $2^n\cdot\frac15$ אינו כפולה של $\frac12$, והוא
+          בפנים של קטע $\left[\frac j2,\frac{j+1}2\right]$ עם $j=\left\lfloor\frac{2^{n+1}}5\right\rfloor$. שם $s$ לינארית עם
+          שיפוע $\pm1$ (טענה 5.4.2 (ב)), ולכן גזירה בנקודה $2^n\cdot\frac15$ עם נגזרת $\pm1$.
+      - kind: theorem
+        text: >-
+          לפי כלל השרשרת (משפט 6.3.1 באינפי 1), $g_n'\left(\frac15\right)=\frac{1}{2^n}\cdot2^n\cdot s'\left(\frac{2^n}5\right)=\pm1$: זה
+          $\varepsilon_n$ של למה 5.4.5 (ב).
+      - kind: computation
+        text: >-
+          (ג) הערכים של $\left\lfloor\frac{2^{n+1}}5\right\rfloor$ ל-$n=0,1,2,3$ הם $0,0,1,3$ (זוגי, זוגי, אי-זוגי, אי-זוגי), ולכן
+          $g_n'\left(\frac15\right)=1,1,-1,-1$, ובמחזור $4$ (כמו בשיעור, בסעיף על גזירה איבר-איבר). הסדרה אינה שואפת ל-$0$, ואינה
+          מתכנסת כלל.
+      - kind: check
+        text: >-
+          המשמעות: גם כשהגבול גזיר (כאן הוא $0$), התכנסות במידה שווה אינה גוררת שהנגזרות מתכנסות לנגזרת של הגבול. זו ההנחה
+          שמשפט 4.6.1 מוסיף: התכנסות במידה שווה של הנגזרות, ו-$g_n'$ אינן מתכנסות אפילו בנקודה אחת. (בטור של טקאגי, $T_N'$
+          הוא סכום של ה-$g_n'$, וכך אי-ההתכנסות עוברת לסכומים החלקיים.)
+      - kind: result
+        text: '$g_n\rightrightarrows0$, אבל $g_n''\left(\frac15\right)=\pm1$ ואינה שואפת ל-$0$.'
+
+  - id: W-5.4-04
+    level: mid
+    objectives: [OBJ-5.4-1, OBJ-5.4-3]
+    prompt: >-
+      יהי $N\ge0$.
+
+
+      (א) הוכיחו ש-$T_N\left(\frac{k}{2^{N+1}}\right)=T\left(\frac{k}{2^{N+1}}\right)$ לכל $k$ שלם, ושבכל קטע
+      $\left[\frac{k}{2^{N+1}},\frac{k+1}{2^{N+1}}\right]$ הפונקציה $T_N$ לינארית.
+
+
+      (ב) הסיקו ש-$T_N$ הוא הקו השבור שמחבר את הנקודות של הגרף של $T$ מעל הכפולות של $2^{-(N+1)}$, ושהשיפוע שלו על כל קטע
+      כזה הוא המיתר $D_{N+1}$ של $T$ מעליו.
+
+
+      (ג) מהו השיפוע של $T_5$ בנקודה $\frac15$?
+    answer: '(א) האיברים $n>N$ מתאפסים בכפולות; (ב) שני קווים שמסכימים בקצוות; (ג) $D_6\left(\frac15\right)=2$.'
+    solution:
+      - kind: idea
+        text: >-
+          הזנב $T-T_N$ מורכב מהאיברים $n\ge N+1$, וכולם מתאפסים בכפולות של $2^{-(N+1)}$. לכן $T_N$ ו-$T$ מסכימות שם, ובין שתי
+          כפולות סמוכות $T_N$ ישרה.
+      - kind: step
+        text: >-
+          (א) יהי $p=\frac{k}{2^{N+1}}$. לכל $n\ge N+1$, $2^np=k\,2^{n-N-1}$ שלם, ולכן $s(2^np)=0$ (טענה 5.4.2 (א)). הזנב
+          $T(p)-T_N(p)=\sum_{n>N}\frac{s(2^np)}{2^n}=0$. הלינאריות: לפי למה 5.4.5 (א) עם $m=N+1$, כל איבר $n\le N<m$ לינארי
+          בקטע $\left[\frac{k}{2^{N+1}},\frac{k+1}{2^{N+1}}\right]$, וסכום סופי של פונקציות לינאריות לינארי.
+      - kind: step
+        text: >-
+          (ב) על כל קטע כזה $T_N$ היא הפונקציה הלינארית שערכיה בקצוות הם $T$ בקצוות, כלומר המיתר של $T$. לכן הגרף של $T_N$
+          הוא קו שבור שקדקודיו הנקודות $\left(\frac{k}{2^{N+1}},T\left(\frac{k}{2^{N+1}}\right)\right)$, והשיפוע על הקטע
+          הוא $\frac{T(v)-T(u)}{v-u}=D_{N+1}=\sum_{n=0}^{N}\varepsilon_n$ (למה 5.4.5).
+      - kind: computation
+        text: >-
+          (ג) $\frac15$ אינה דיאדית, ולכן היא בפנים של הקטע מהרמה $6$ שמכיל אותה, $\left[\frac{12}{64},\frac{13}{64}\right]$
+          ($\left\lfloor\frac{64}{5}\right\rfloor=12$). שם $T_5$ לינארית עם שיפוע $D_6\left(\frac15\right)=\varepsilon_0+\dots+\varepsilon_5=1+1-1-1+1+1=2$.
+      - kind: check
+        text: >-
+          באיור 5.4א, עם $x_0=\frac15$ ו-$m=6$, שורת הקריאה מציגה את הקטע $\left[\frac{12}{64},\frac{13}{64}\right]$ ו-$D=2$;
+          עם $N=5$ הקו הדיו המודגש עובר בקצות המיתר הכתום ומתלכד איתו בקטע. הסדרה $T_N'\left(\frac15\right)=D_{N+1}$ היא
+          $1,2,1,0,1,2,\dots$, ובפרט ב-$N=5$ היא $2$.
+      - kind: result
+        text: '$T_N$ הוא הקו השבור דרך הנקודות של $T$ בכפולות של $2^{-(N+1)}$; $T_5''\left(\frac15\right)=2$.'
+
+  - id: W-5.4-05
+    level: mid
+    objectives: [OBJ-5.4-2]
+    prompt: >-
+      הוכיחו ש-$T$ אינה גזירה בנקודה $\frac58$, וגם אין לה שם נגזרת ימנית סופית: חשבו את המיתרים $D_m\left(\frac58\right)$ לכל
+      $m\ge1$, וזהו את הקטעים הדיאדיים שמכילים את $\frac58$.
+    answer: '$D_m=-1,0,-1,0,1,2,\dots$, כלומר $D_m=m-4$ ל-$m\ge3$; מ-$m=3$ הקטע הוא $\left[\frac58,\frac58+2^{-m}\right]$, והמנות הימניות שואפות לאינסוף.'
+    solution:
+      - kind: idea
+        text: >-
+          $\frac58$ היא נקודה דיאדית, ולכן מרמה $3$ והלאה היא הקצה השמאלי של הקטע הדיאדי שלה. המיתרים על הקטעים האלה הם
+          מנות ההפרשים הימניות עצמן. הסימנים $\varepsilon_n$ מ-$n=3$ כולם $+1$, ולכן המיתרים גדלים בלי חסם.
+      - kind: computation
+        text: >-
+          לפי למה 5.4.5 (ב), $\varepsilon_n$ נקבע לפי הזוגיות של $\left\lfloor2^{n+1}\cdot\frac58\right\rfloor$: ב-$n=0$
+          $\lfloor1.25\rfloor=1$ ($\varepsilon_0=-1$); ב-$n=1$ $\lfloor2.5\rfloor=2$ ($\varepsilon_1=1$); ב-$n=2$ $\lfloor5\rfloor=5$
+          ($\varepsilon_2=-1$); ולכל $n\ge3$, $2^{n+1}\cdot\frac58=5\cdot2^{n-2}$ זוגי ($\varepsilon_n=1$).
+      - kind: computation
+        text: >-
+          לכן $D_1,D_2,D_3,D_4,\dots=-1,0,-1,0,1,2,\dots$, ולכל $m\ge3$: $D_m=(-1+1-1)+(m-3)=m-4$.
+      - kind: step
+        text: >-
+          הקטעים: ל-$m\ge3$, $k=\left\lfloor2^m\cdot\frac58\right\rfloor=5\cdot2^{m-3}$, ולכן $u_m=\frac{5\cdot2^{m-3}}{2^m}=\frac58$
+          ו-$v_m=\frac58+2^{-m}$. כלומר $D_m=\frac{T\left(\frac58+h_m\right)-T\left(\frac58\right)}{h_m}$ עם $h_m=2^{-m}$.
+      - kind: step
+        text: >-
+          לא גזירה: $|D_{m+1}-D_m|=1$, ולכן $(D_m)$ אינה מתכנסת, ולפי למה 5.4.4 $T$ אינה גזירה ב-$\frac58$ (זה משפט 5.4.6 בנקודה
+          הזו). אין נגזרת ימנית סופית: אילו $T'_+\left(\frac58\right)=L$ הייתה קיימת (הגדרה 6.1.5 באינפי 1), עם $\varepsilon=1$
+          היה $\delta>0$ כך שכל מנת הפרשים ימנית עם $0<h<\delta$ רחוקה מ-$L$ פחות מ-$1$; לכל $m$ גדול מספיק $h_m=2^{-m}<\delta$,
+          ולכן $|D_m-L|<1$, כלומר $D_m<L+1$. אבל $D_m=m-4$ אינה חסומה.
+      - kind: check
+        text: >-
+          הנקודה $\frac58=\frac{5}{2^3}$ היא פינה של $T_2$ (בעיה 8 (א) עם $k=5$, $a=0$: השיפוע קופץ ב-$2a-2\ne0$), אבל
+          ההוכחה לא השתמשה בכך: היא זהה להוכחה בנקודה לא דיאדית. ולפי בעיה 1, $T(1-x)=T(x)$, ולכן ב-$\frac38$ מנות ההפרשים
+          השמאליות יורדות בלי חסם: $\frac{T(3/8)-T(3/8-h)}{h}=\frac{T(5/8)-T(5/8+h)}{h}$, וב-$h=2^{-m}$ זה $4-m$.
+      - kind: result
+        text: '$D_m\left(\frac58\right)=m-4\to\infty$ ל-$m\ge3$: אין נגזרת, ואין נגזרת ימנית סופית.'
+
+  - id: W-5.4-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.4-2]
+    prompt: >-
+      הוכיחו או הפריכו: אם $f$ מוגדרת בסביבה של $x$, והגבול $\lim_{h\to0^+}\frac{f(x+h)-f(x-h)}{2h}$ (המנה הסימטרית) קיים
+      וסופי, אז $f$ גזירה ב-$x$. מה אומרת התשובה על $T$ בנקודה $0$, ולמה אין בזה סתירה ללמה 5.4.4?
+    answer: 'לא נכון: $|x|$ ב-$0$, ו-$T$ ב-$0$ (המנה הסימטרית $0$ לכל $h$). למה 5.4.4 נותנת כיוון אחד בלבד.'
+    solution:
+      - kind: idea
+        text: >-
+          המנה הסימטרית היא מיתר מעל קטע שמרכזו $x$, משפחה מיוחדת של מיתרים סביב $x$. למה 5.4.4 אומרת: אם יש נגזרת, **כל**
+          המיתרים סביב $x$ מתכנסים אליה. ההפך אינו נכון: משפחה אחת שמתכנסת אינה מבטיחה דבר, ופונקציה זוגית נותנת מנה
+          סימטרית $0$ תמיד.
+      - kind: step
+        text: >-
+          הפרכה: $f(x)=|x|$ ב-$x=0$. לכל $h>0$, $\frac{|h|-|-h|}{2h}=0$, ולכן הגבול קיים ושווה $0$. אבל $|x|$ אינה גזירה ב-$0$:
+          המנות החד-צדדיות הן $1$ מימין ו-$-1$ משמאל (טענה 6.1.7 באינפי 1).
+      - kind: step
+        text: >-
+          ב-$T$: לפי בעיה 1, $T(-h)=T(h)$, ולכן $\frac{T(h)-T(-h)}{2h}=0$ לכל $h>0$, והמנה הסימטרית שואפת ל-$0$. ובכל זאת, לפי
+          משפט 5.4.6, $T$ אינה גזירה ב-$0$.
+      - kind: step
+        text: >-
+          אין סתירה: למה 5.4.4 מניחה ש-$f$ גזירה ב-$x$ ומסיקה שכל סדרת מיתרים סביב $x$ (עם אורך ששואף ל-$0$) מתכנסת. היא אינה
+          אומרת שהתכנסות של סדרת מיתרים **אחת** גוררת גזירות. ההוכחה של משפט 5.4.6 משתמשת בה בכיוון הנכון: סדרת מיתרים
+          אחת **שאינה** מתכנסת, $D_m$ על הקטעים הדיאדיים, מספיקה כדי לשלול גזירות.
+      - kind: check
+        text: >-
+          ב-$0$ הקטעים הדיאדיים הם $\left[0,2^{-m}\right]$: חד-צדדיים, לא סימטריים. לפי למה 5.4.5, $D_{m+1}-D_m=\pm1$ גם שם,
+          ולכן מיתרים כאלה אינם מתכנסים, בעוד המיתרים הסימטריים כולם $0$.
+      - kind: result
+        text: 'הטענה אינה נכונה; ב-$T$ המנה הסימטרית ב-$0$ היא $0$ לכל $h$, ו-$T$ אינה גזירה שם.'
+
+  - id: W-5.4-07
+    level: mid
+    objectives: [OBJ-5.4-1]
+    prompt: >-
+      (הגרסה של ואן דר וורדן.) תהי $V(x)=\sum_{n=0}^\infty\frac{s(10^nx)}{10^n}$.
+
+
+      (א) הוכיחו שהטור מתכנס במידה שווה בישר, ש-$V$ רציפה, ושלכל $N$:
+      $\sup_x\left|V(x)-\sum_{n=0}^{N}\frac{s(10^nx)}{10^n}\right|\le\frac{10^{-N}}{18}$.
+
+
+      (ב) חשבו את $V\left(\frac14\right)$ בדיוק.
+
+
+      (ג) מהו ה-$N$ הקטן ביותר שעבורו החסם של (א) קטן מ-$10^{-6}$?
+    answer: '(א) מבחן ה-M עם $M_n=\frac{1}{2\cdot10^n}$; (ב) $\frac{3}{10}$; (ג) $N=5$.'
+    solution:
+      - kind: idea
+        text: >-
+          אותה בנייה, עם בסיס $10$ במקום $2$: שן המשור ה-$n$ צפופה פי $10^n$ ונמוכה פי $10^n$. מבחן ה-M עובד באותה דרך, עם
+          טור הנדסי במנה $\frac1{10}$.
+      - kind: step
+        text: >-
+          (א) לפי טענה 5.4.2 (א), $0\le\frac{s(10^nx)}{10^n}\le\frac{1}{2\cdot10^n}=M_n$. $\sum_{n\ge0}M_n=\frac12\cdot\frac{1}{1-\frac1{10}}=\frac59$
+          (טענה 3.2.2 באינפי 1), והזנב $\sum_{n>N}M_n=\frac{1}{2\cdot10^{N+1}}\cdot\frac{10}{9}=\frac{10^{-N}}{18}$.
+      - kind: theorem
+        text: >-
+          לפי משפט 5.1.4 (מבחן ה-M), הטור מתכנס במידה שווה בישר עם החסם הנדרש על הזנב. כל איבר רציף (טענה 5.4.2 (ג) והרכבה,
+          משפט 5.1.7 באינפי 1), ולפי משפט 5.3.1 (א) $V$ רציפה.
+      - kind: computation
+        text: >-
+          (ב) $s\left(\frac14\right)=\frac14$; $\frac{s(10/4)}{10}=\frac{s(5/2)}{10}=\frac{1/2}{10}=\frac1{20}$; ולכל $n\ge2$,
+          $\frac{10^n}4=25\cdot10^{n-2}$ שלם, ו-$s$ מתאפסת. לכן $V\left(\frac14\right)=\frac14+\frac1{20}=\frac{3}{10}$.
+      - kind: computation
+        text: >-
+          (ג) $\frac{10^{-N}}{18}<10^{-6}$ אם ורק אם $10^{6-N}<18$: ב-$N=4$, $10^2=100\ge18$; ב-$N=5$, $10^1=10<18$. לכן $N=5$.
+      - kind: check
+        text: >-
+          ב-$N=4$ החסם הוא $\frac{10^{-4}}{18}\approx5.6\cdot10^{-6}$, וב-$N=5$ הוא $\approx5.6\cdot10^{-7}$. ואן דר וורדן פרסם
+          ב-1930 את הפונקציה $V$ כדוגמה לפונקציה רציפה שאינה גזירה באף נקודה; את אי-הגזירות לא נוכיח כאן, והבעיה מבקשת רק
+          את הרציפות ואת הערכים.
+      - kind: result
+        text: '$V$ רציפה עם $\sup|V-V_N|\le\frac{10^{-N}}{18}$; $V\left(\frac14\right)=\frac3{10}$; $N=5$.'
+
+  - id: W-5.4-08
+    level: exam
+    objectives: [OBJ-5.4-1, OBJ-5.4-3]
+    prompt: >-
+      יהי $N\ge1$. הסכום החלקי $T_N$ לינארי בכל קטע $\left[\frac{k}{2^{N+1}},\frac{k+1}{2^{N+1}}\right]$ (בעיה 4), ולכן הפינות שלו,
+      הנקודות שבהן השיפוע משמאל שונה מהשיפוע מימין, הן מבין הנקודות $\frac{k}{2^{N+1}}$.
+
+
+      (א) הוכיחו שבנקודה $p=\frac{k}{2^{N+1}}$ עם $k=2^aq$, $q$ אי-זוגי ו-$0\le a\le N$, השיפוע מימין פחות השיפוע משמאל
+      הוא $2a-2$.
+
+
+      (ב) הוכיחו שמספר הפינות של $T_N$ בקטע הפתוח $(0,1)$ הוא $3\cdot2^{N-1}-1$.
+    answer: '(א) שבירה אחת "למטה" (האיבר $n=N-a$) ו-$a$ שבירות "למעלה"; (ב) $2^{N+1}-1$ מועמדות, פחות $2^{N-1}$ עם $a=1$.'
+    solution:
+      - kind: idea
+        text: >-
+          השינוי בשיפוע של סכום הוא סכום השינויים של האיברים. איבר משנה שיפוע רק בשבירות שלו: $s$ עוברת מ-$+1$ ל-$-1$ בכל
+          חצי שלם (קפיצה $-2$) ומ-$-1$ ל-$+1$ בכל שלם (קפיצה $+2$). בכפולות של $2^{-(N+1)}$ יש איבר אחד עם שבירה "למטה",
+          ובחלקן עוד שבירות "למעלה" שמבטלות אותה.
+      - kind: step
+        text: >-
+          (א) האיבר $g_n(x)=\frac{s(2^nx)}{2^n}$ שבור ב-$p$ רק אם $2^np$ כפולה של $\frac12$, כלומר $2^{n+1}p$ שלם (אחרת $2^np$ בפנים
+          של קטע שבו $s$ לינארית, טענה 5.4.2 (ב), ו-$g_n$ לינארית סביב $p$). לפי טענה 5.4.2 (ב), כש-$2^{n+1}p$ אי-זוגי
+          ($2^np$ חצי שלם) השיפוע של $g_n$ עובר מ-$1$ ל-$-1$: קפיצה $-2$; וכש-$2^{n+1}p$ זוגי ($2^np$ שלם) הוא עובר מ-$-1$
+          ל-$1$: קפיצה $+2$. (השיפוע של $g_n$ הוא השיפוע של $s$, לפי כלל השרשרת: $\frac{1}{2^n}\cdot2^n$.)
+      - kind: computation
+        text: >-
+          $2^{n+1}p=2^{n+1+a-(N+1)}q=2^{n+a-N}q$. זה שלם בדיוק כש-$n\ge N-a$; אי-זוגי בדיוק כש-$n=N-a$; וזוגי כש-$n>N-a$.
+          בין $n=0,\dots,N$: האיבר $n=N-a$ (קיים, כי $0\le a\le N$) קופץ ב-$-2$, ו-$a$ האיברים $n=N-a+1,\dots,N$ קופצים ב-$+2$.
+          השאר לינאריים סביב $p$. סכום הקפיצות: $-2+2a$.
+      - kind: step
+        text: >-
+          (ב) הנקודות $\frac{k}{2^{N+1}}$ ב-$(0,1)$ הן $k=1,\dots,2^{N+1}-1$, ולכל אחת $a\le N$ (כי $k<2^{N+1}$). לפי (א),
+          $p$ פינה אם ורק אם $2a-2\ne0$, כלומר $a\ne1$. הנקודות עם $a=1$ הן $k=2q$ עם $q$ אי-זוגי ו-$2q<2^{N+1}$, כלומר
+          $q=1,3,\dots,2^N-1$: $2^{N-1}$ נקודות. מספר הפינות: $\left(2^{N+1}-1\right)-2^{N-1}=3\cdot2^{N-1}-1$.
+      - kind: check
+        text: >-
+          $N=1$: $2$ פינות ב-$(0,1)$, ב-$\frac14$ וב-$\frac34$; ב-$\frac12$ ($a=1$) אין פינה, ו-$T_1$ קבועה ב-$\left[\frac14,\frac34\right]$
+          (שיפוע $1-1=0$ ו-$-1+1=0$ משני צדי $\frac12$). $N=2$: $5$ פינות. חישוב מדויק של השיפועים משני צדי כל כפולה, בשברים,
+          נותן $1,2,5,11,23,47,95$ פינות ל-$N=0,\dots,6$ (ל-$N=0$, $T_0=s$ עם פינה אחת, ב-$\frac12$). כלומר לא כל כפולה של
+          $2^{-(N+1)}$ היא פינה, ובכל זאת מספר הפינות גדל כמו $2^N$.
+      - kind: result
+        text: 'הקפיצה בשיפוע היא $2a-2$; ל-$T_N$ יש $3\cdot2^{N-1}-1$ פינות ב-$(0,1)$.'
+
+  - id: W-5.4-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-5.4-3]
+    prompt: >-
+      לכל $n\ge1$ יהי $h_n=4^{-n}$, ו-$F_n(x)=\frac{1}{h_n}\int_x^{x+h_n}T(t)\,dt$.
+
+
+      (א) הוכיחו שכל $F_n$ גזירה ברציפות בישר, עם $F_n'(x)=\frac{T(x+h_n)-T(x)}{h_n}$.
+
+
+      (ב) הוכיחו ש-$\sup_x|F_n(x)-T(x)|\le n4^{-n}+2^{-n}$, ולכן $F_n\to T$ במידה שווה בישר.
+
+
+      (ג) הסיקו: גבול במידה שווה של פונקציות גזירות ברציפות בכל נקודה יכול להיות לא גזיר באף נקודה; ובכל קטע $[a,b]$ עם
+      $a<b$, הנגזרות $F_n'$ אינן מתכנסות במידה שווה.
+    answer: '(א) המשפט היסודי; (ב) דוגמה 6 (ב) עם $m=n$; (ג) $T$ אינה גזירה (משפט 5.4.6), ומשפט 4.6.1 היה נותן שהיא גזירה.'
+    solution:
+      - kind: idea
+        text: >-
+          ממוצע של פונקציה רציפה על קטע קצר הוא פונקציה גזירה (המשפט היסודי), והוא קרוב לפונקציה כשהיא אינה משתנה הרבה על
+          קטעים קצרים. את השינוי של $T$ על קטע באורך $h$ חוסם אי-השוויון של דוגמה 6 (ב).
+      - kind: step
+        text: >-
+          (א) יהי $L>0$. $T$ רציפה (טענה 5.4.3), ולכן אינטגרבילית בכל קטע סגור (משפט 1.3.2). נגדיר $G(x)=\int_{-L}^xT$ ב-$[-L,L+1]$.
+          לפי המשפט היסודי (משפט 1.5.3), $G$ גזירה בכל נקודה של $(-L,L+1)$ עם $G'=T$. לכל $x\in[-L,L]$, לפי האדיטיביות
+          (מסקנה 1.4.4א): $F_n(x)=\frac{G(x+h_n)-G(x)}{h_n}$, כי $x+h_n\le L+1$.
+      - kind: step
+        text: >-
+          לכן ל-$x\in(-L,L)$: $F_n'(x)=\frac{G'(x+h_n)-G'(x)}{h_n}=\frac{T(x+h_n)-T(x)}{h_n}$, הפרש של פונקציות רציפות חלקי
+          קבוע: רציפה. $L$ היה כלשהו, ולכן זה נכון בכל הישר.
+      - kind: step
+        text: >-
+          (ב) $T(x)=\frac{1}{h_n}\int_x^{x+h_n}T(x)\,dt$ (אינטגרל של קבוע), ולכן לפי הלינאריות (משפט 1.4.1):
+          $F_n(x)-T(x)=\frac{1}{h_n}\int_x^{x+h_n}\big(T(t)-T(x)\big)\,dt$.
+      - kind: step
+        text: >-
+          לכל $t\in[x,x+h_n]$, לפי דוגמה 6 (ב) בשיעור עם $m=n$: $|T(t)-T(x)|\le n|t-x|+2^{-n}\le nh_n+2^{-n}$. לפי מסקנה 1.4.6
+          ($\left|\int f\right|\le\int|f|$) ומונוטוניות האינטגרל (משפט 1.4.2):
+          $|F_n(x)-T(x)|\le\frac{1}{h_n}\cdot h_n\left(nh_n+2^{-n}\right)=n4^{-n}+2^{-n}$.
+      - kind: step
+        text: >-
+          החסם אינו תלוי ב-$x$, ו-$n4^{-n}\to0$ (סולם קצבי הגדילה, מסקנה 2.8.7 (ג) באינפי 1) ו-$2^{-n}\to0$. לפי משפט 4.2.2, $F_n\to T$
+          במידה שווה בישר.
+      - kind: step
+        text: >-
+          (ג) הפונקציות $F_n$ גזירות ברציפות בכל נקודה, מתכנסות במידה שווה ל-$T$, ו-$T$ אינה גזירה באף נקודה (משפט 5.4.6). ואם
+          בקטע $[a,b]$ היה $F_n'\rightrightarrows g$, אז כל ההנחות של משפט 4.6.1 היו מתקיימות ב-$[a,b]$ ($F_n$ גזירות ברציפות,
+          $F_n(a)\to T(a)$), והגבול $T$ היה גזיר ב-$[a,b]$: סתירה.
+      - kind: check
+        text: >-
+          המספרים: ב-$n=5$ החסם הוא $5\cdot4^{-5}+2^{-5}\approx0.0049+0.0313=0.0361$. ו-(ג) מתאים לחישוב ישיר: $F_n'(x)$ הוא
+          מיתר של $T$ מעל $[x,x+4^{-n}]$, וב-$x=\frac58$, לכל $n\ge2$, זה המיתר $D_{2n}\left(\frac58\right)=2n-4$ של בעיה 5, שאינו חסום. זו
+          הדוגמה שהשיעור הזכיר: התנאי "פרט למספר סופי של נקודות" בדוגמה 5 אינו הסיבה לכישלון.
+      - kind: result
+        text: '$F_n$ גזירות ברציפות ו-$F_n\rightrightarrows T$, ו-$T$ אינה גזירה באף נקודה; $F_n''$ אינן מתכנסות במידה שווה באף קטע.'
+
+  - id: W-5.4-10
+    level: exam
+    objectives: [OBJ-5.4-2]
+    prompt: >-
+      הוכיחו ש-$T$ אינה מונוטונית באף קטע: לכל $a<b$ יש $x_1<x_2$ ו-$x_3<x_4$ ב-$(a,b)$ עם $T(x_1)<T(x_2)$ ו-$T(x_3)>T(x_4)$.
+    answer: 'בתוך $(a,b)$ יש קטע דיאדי $[u,v]$; תת-קטע דיאדי בקצה השמאלי שלו נותן מיתר חיובי, ובקצה הימני מיתר שלילי.'
+    solution:
+      - kind: idea
+        text: >-
+          המיתר של $T$ מעל קטע דיאדי $[u,v]$ הוא מספר שלם $D$. כשיורדים $J$ רמות נוספות, המיתר משתנה ב-$\varepsilon_n$ אחד לכל
+          רמה. בתת-הקטע הכי שמאלי כל הסימנים החדשים $+1$, ובתת-הקטע הכי ימני כולם $-1$: עם $J>|D|$ מקבלים מיתר חיובי ומיתר
+          שלילי.
+      - kind: step
+        text: >-
+          יהי $m$ עם $2^{-m}<\frac{b-a}{2}$, ויהי $k=\lfloor2^ma\rfloor+1$, $u=\frac{k}{2^m}$, $v=u+2^{-m}$. אז $a<u$ (כי
+          $\lfloor2^ma\rfloor+1>2^ma$) ו-$v\le a+2\cdot2^{-m}<b$, ולכן $[u,v]\subseteq(a,b)$. לפי למה 5.4.5, המיתר מעליו הוא מספר
+          שלם $D=\sum_{n<m}\varepsilon_n$, וה-$\varepsilon_n$, $n<m$, משותפים לכל $x\in[u,v)$ (למה 5.4.5 (ב)). נבחר $J=|D|+1$.
+      - kind: step
+        text: >-
+          (עולה.) $x_1=u$, $x_2=u+2^{-(m+J)}$: זה הקטע מהרמה $m+J$ שמכיל את $u$. לכל $m\le n<m+J$:
+          $2^{n+1}u=2^{n+1-m}k$ זוגי, ולכן $\varepsilon_n=1$. המיתר הוא $D+J\ge1$ (למה 5.4.5), ולכן $T(x_2)>T(x_1)$.
+      - kind: step
+        text: >-
+          (יורדת.) $x_3=v-2^{-(m+J)}$, $x_4=v$: הקטע מהרמה $m+J$ שמכיל את $x_3$ (כי $2^{m+J}x_3=2^J(k+1)-1$ שלם). לכל
+          $m\le n<m+J$: $2^{n+1}x_3=2^{n+1-m}(k+1)-2^{n+1-m-J}$, כאשר $2^{n+1-m}(k+1)$ שלם זוגי ו-$0<2^{n+1-m-J}\le1$. לכן
+          $\left\lfloor2^{n+1}x_3\right\rfloor=2^{n+1-m}(k+1)-1$, אי-זוגי, ו-$\varepsilon_n=-1$. ל-$n<m$, $x_3\in[u,v)$, ולכן
+          אותם $\varepsilon_n$ כמו של $[u,v]$. המיתר הוא $D-J\le-1$, ולכן $T(x_4)<T(x_3)$.
+      - kind: check
+        text: >-
+          המקרה $D=0$ אינו מיוחד: $J=1$ מספיק. ומונוטוניות במובן החלש נשללת גם היא: עלייה חזקה במקום אחד וירידה חזקה במקום
+          אחר. לעומת זאת, כל $T_N$ מונוטונית בכל קטע דיאדי מהרמה $N+1$ (היא לינארית שם): גם התכונה "מונוטונית בקטע כלשהו"
+          אינה עוברת בגבול במידה שווה.
+      - kind: result
+        text: 'בכל קטע $(a,b)$ יש מיתר חיובי ומיתר שלילי של $T$, ולכן $T$ אינה מונוטונית באף קטע.'
+
+challenge:
+  - id: W-5.4-c1
+    stars: 1
+    objectives: [OBJ-5.4-1]
+    prompt: >-
+      (המקסימום של $T$.) לכל $y$ יהי $\varphi(y)=s(y)+\frac{s(2y)}{2}$.
+
+
+      (א) הוכיחו ש-$\varphi(y)\le\frac12$ לכל $y\in\mathbb{R}$.
+
+
+      (ב) הוכיחו ש-$T(x)\le\frac23$ לכל $x$, והסיקו בעזרת דוגמה 3 בשיעור שהמקסימום של $T$ הוא $\frac23$.
+    answer: '(א) בדיקה על $\left[0,\frac14\right]$ ו-$\left[\frac14,\frac12\right]$, וסימטריה; (ב) $T=\sum_k4^{-k}\varphi(4^kx)\le\frac12\cdot\frac43$, ושוויון ב-$\frac25$.'
+    solution:
+      - kind: idea
+        text: >-
+          מקבצים את איברי הטור בזוגות: $s(y)+\frac{s(2y)}2$ היא "פונקציית שולחן", שאינה עולה על $\frac12$. הזוג ה-$k$ הוא
+          $\frac{\varphi(4^kx)}{4^k}$, ולכן $T$ חסומה על ידי טור הנדסי במנה $\frac14$.
+      - kind: step
+        text: >-
+          (א) $\varphi(y+1)=\varphi(y)$ (טענה 5.4.2 (א), גם $s(2y+2)=s(2y)$), ו-$\varphi(1-y)=\varphi(y)$ (כי $s(1-y)=s(-y)=s(y)$
+          ו-$s(2-2y)=s(2y)$, בעיה 1). לכן מספיק $y\in\left[0,\frac12\right]$, שם $s(y)=y$.
+      - kind: computation
+        text: >-
+          אם $0\le y\le\frac14$: $2y\in\left[0,\frac12\right]$, $s(2y)=2y$, ו-$\varphi(y)=2y\le\frac12$. אם $\frac14\le y\le\frac12$:
+          $2y\in\left[\frac12,1\right]$, $s(2y)=1-2y$, ו-$\varphi(y)=y+\frac12-y=\frac12$.
+      - kind: step
+        text: >-
+          (ב) לכל $K\ge0$: $T_{2K+1}(x)=\sum_{k=0}^{K}\left(\frac{s(4^kx)}{4^k}+\frac{s(2\cdot4^kx)}{2\cdot4^k}\right)=\sum_{k=0}^{K}\frac{\varphi(4^kx)}{4^k}\le\frac12\sum_{k=0}^{K}\frac1{4^k}<\frac12\cdot\frac43=\frac23$.
+          תת-הסדרה $T_{2K+1}(x)$ שואפת ל-$T(x)$ (טענה 5.4.3), ולפי משפט 2.5.1 באינפי 1, $T(x)\le\frac23$.
+      - kind: step
+        text: >-
+          לפי דוגמה 3, $T\left(\frac25\right)=\frac23$. לכן הערך $\frac23$ מתקבל, והוא המקסימום של $T$.
+      - kind: check
+        text: >-
+          בדיקה מספרית של (א): המקסימום של $\varphi$ על רשת של $1001$ נקודות ב-$[0,1]$, בשברים מדויקים, הוא $\frac12$. ב-$\frac25$
+          השוויון מתקבל בכל זוג: $4^k\cdot\frac25$ נופל תמיד ב-$\left[\frac14,\frac34\right]$ אחרי הורדת השלם ($\frac25$, $\frac35$,
+          $\frac25,\dots$), כלומר בקטע שבו $\varphi=\frac12$.
+      - kind: result
+        text: '$\max T=\frac23$, ומתקבל למשל ב-$\frac25$.'
+    source:
+      name: 'P. C. Allaart, K. Kawamura, The Takagi function: a survey (arXiv:1110.1691; Real Analysis Exchange)'
+      year: 2011
+      problem: Theorem 3.1 (Kahane 1959) and its proof
+      url: https://arxiv.org/pdf/1110.1691
+      verified: 2026-12-09
+      adapted: true
+
+  - id: W-5.4-c2
+    stars: 2
+    objectives: [OBJ-5.4-1]
+    prompt: >-
+      יהי $n$ טבעי, ו-$s(x)$ המרחק מ-$x$ לשלם הקרוב. חשבו את
+      $F_n=\sum_{m=1}^{6n-1}\min\left(s\left(\frac{m}{6n}\right),\,s\left(\frac{m}{3n}\right)\right)$.
+    answer: '$F_n=n$.'
+    solution:
+      - kind: idea
+        text: >-
+          עם $y=\frac{m}{6n}$ האיבר הוא $\min\big(s(y),s(2y)\big)$: שתי שיני משור מהטור של טקאגי, בלי החלוקה ב-$2$. מוצאים את
+          הפונקציה $\psi(y)=\min\big(s(y),s(2y)\big)$ על $[0,1]$ לפי טענה 5.4.2 (ב), מנצלים סימטריה, וסוכמים סדרות חשבוניות.
+      - kind: step
+        text: >-
+          סימטריה: $s(1-y)=s(y)$ ו-$s(2-2y)=s(2y)$ (בעיה 1), ולכן $\psi(1-y)=\psi(y)$, והאיברים $m$ ו-$6n-m$ שווים. האיבר
+          $m=3n$ ($y=\frac12$) הוא $\min\left(\frac12,s(1)\right)=0$. לכן $F_n=2\sum_{m=1}^{3n-1}\psi\left(\frac{m}{6n}\right)$.
+      - kind: computation
+        text: >-
+          ב-$\left[0,\frac12\right]$: $s(y)=y$; $s(2y)=2y$ ב-$\left[0,\frac14\right]$ ו-$1-2y$ ב-$\left[\frac14,\frac12\right]$. לכן
+          $\psi(y)=y$ ב-$\left[0,\frac14\right]$; וב-$\left[\frac14,\frac12\right]$, $\psi(y)=\min(y,1-2y)$, שהוא $y$ כש-$y\le\frac13$
+          ו-$1-2y$ כש-$y\ge\frac13$. כלומר $\psi(y)=y$ ב-$\left[0,\frac13\right]$ ו-$\psi(y)=1-2y$ ב-$\left[\frac13,\frac12\right]$.
+      - kind: computation
+        text: >-
+          $y=\frac{m}{6n}\le\frac13$ בדיוק כש-$m\le2n$: $\sum_{m=1}^{2n}\frac{m}{6n}=\frac{2n(2n+1)}{12n}=\frac{2n+1}{6}$. ול-$2n<m\le3n-1$:
+          $1-\frac{2m}{6n}=\frac{3n-m}{3n}$, ועם $j=3n-m$: $\sum_{j=1}^{n-1}\frac{j}{3n}=\frac{(n-1)n}{6n}=\frac{n-1}{6}$.
+      - kind: computation
+        text: >-
+          $F_n=2\left(\frac{2n+1}{6}+\frac{n-1}{6}\right)=2\cdot\frac{3n}{6}=n$.
+      - kind: check
+        text: >-
+          חישוב ישיר בשברים מדויקים: $F_1,\dots,F_7=1,2,\dots,7$. ב-$n=1$: האיברים ב-$m=1,\dots,5$ הם
+          $\min\left(\frac16,\frac13\right)=\frac16$, $\min\left(\frac13,\frac13\right)=\frac13$, $\min\left(\frac12,0\right)=0$,
+          $\frac13$, $\frac16$, וסכומם $1$.
+      - kind: result
+        text: '$F_n=n$ לכל $n$ טבעי.'
+    source:
+      name: The 58th William Lowell Putnam Mathematical Competition
+      year: 1997
+      problem: B-1
+      url: https://kskedlaya.org/putnam-archive/1997.pdf
+      verified: 2026-12-09
+      adapted: true

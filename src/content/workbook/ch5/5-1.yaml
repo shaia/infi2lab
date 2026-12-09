@@ -1,0 +1,571 @@
+# Workbook of lesson 5.1 — series of functions and the Weierstrass M-test.
+# Objectives (src/course.ts):
+#   OBJ-5.1-1  define pointwise and uniform convergence of a series of functions; the general term tends to 0 uniformly
+#   OBJ-5.1-2  state and prove the Weierstrass M-test and apply it
+#   OBJ-5.1-3  recognise a series that converges uniformly but not absolutely, or absolutely at each point but not uniformly
+# Written 2026-12-09. Numbers recomputed with sympy / mpmath on 2026-12-09 (scratchpad c51.py, c51b.py): d/dx of
+# x²/(1 + n³x³) = −x(n³x³ − 2)/(…)², maximum 2^(2/3)/(3n²) at x = 2^(1/3)/n; Σ_{n>N} 1/(n(n+1)) = 1/(N + 1); the block
+# Σ_{k=n+1}^{2n} x/(1 + k²x²) at x = 1/n: 0.2, 0.3070, 0.3203 at n = 1, 10, 100 (≥ 1/5); sup_x x/(1 + n²x²) = 1/(2n) at
+# x = 1/n; the block of x/(n^α(1 + nx²)) at x = 1/√n: α = 1/2: 0.3269, 0.3385, 0.3397 at n = 10, 100, 1000 (bound
+# 1/(3√2) ≈ 0.2357); α = 1/4: 0.640, 1.169, 2.084 (bound n^(1/4)/(3·2^(1/4))); Σ n/(n³ + 1) ≈ 1.1116 < 2;
+# c2: f(x) = Σ 1/(1 + n²x): f(0.01) ≈ 15.2080 ∈ [4.5, 15.708], f(0.0001) ≈ 156.580 ∈ [49.5, 157.080] (reviewer
+# 2026-12-09: was 156.050; recomputed by mpmath nsum and by (πa·coth(πa) − 1)/(2a²x), a = 1/√x);
+# ∫₀^∞ dt/(1 + t²x) = π/(2√x) (sympy).
+# Challenge sources (both opened 2026-12-09): J. Lebl, Basic Analysis II, version 6.3 (May 15, 2026), Exercise 11.2.9
+# (realanal2.pdf, read in this session; the HTML page sec_swaplim.html too), and W. Rudin, Principles of Mathematical
+# Analysis, 3rd ed., Chapter 7, Exercise 4, quoted with its number in W. Wu's solution sheet (PDF read in this session).
+lesson: '5.1'
+practice:
+  - id: W-5.1-01
+    level: basic
+    objectives: [OBJ-5.1-2]
+    prompt: >-
+      הוכיחו שהטור $\sum_{n=1}^{\infty}\frac{1}{n^2+x}$ מתכנס במידה שווה ובהחלט בקרן $[0,\infty)$, הוכיחו ש-$\sup_{x\ge0}|R_N(x)|<\frac1N$
+      לכל $N$, ומצאו $N$ כך ש-$S_N$ קרוב לסכום עד $0.001$ בכל הקרן.
+    answer: '$M_n=\frac1{n^2}$ (מתקבל ב-$x=0$); $\sup|R_N|=\sum_{n>N}\frac1{n^2}<\frac1N$; למשל $N=1000$.'
+    solution:
+      - kind: idea
+        text: >-
+          המכנה $n^2+x$ הכי קטן ב-$x=0$, ולכן האיבר הכי גדול שם: $M_n=\frac{1}{n^2}$, מספר שאינו תלוי ב-$x$. את הזנב של
+          $\sum\frac1{n^2}$ חוסמים בסכום טלסקופי.
+      - kind: step
+        text: >-
+          לכל $x\ge0$: $n^2+x\ge n^2>0$, ולכן $0<\frac{1}{n^2+x}\le\frac{1}{n^2}=M_n$, עם שוויון ב-$x=0$. כלומר
+          $M_n=\sup_{x\ge0}\frac{1}{n^2+x}$.
+      - kind: theorem
+        text: >-
+          $\sum\frac1{n^2}$ מתכנס (מסקנה 3.5.2 באינפי 1). לפי משפט 5.1.4 (מבחן ה-M) הטור מתכנס במידה שווה ובהחלט בקרן,
+          ו-$\sup_{x\ge0}|R_N(x)|\le\sum_{n>N}\frac1{n^2}$.
+      - kind: computation
+        text: >-
+          לכל $n\ge2$: $\frac1{n^2}<\frac1{n(n-1)}=\frac1{n-1}-\frac1n$. בסכום על $n=N+2,\dots,m$ האיברים מצטמצמים (טענה 3.2.3
+          באינפי 1): $\sum_{n=N+2}^{m}\frac1{n^2}<\frac1{N+1}-\frac1m<\frac1{N+1}$, וכש-$m\to\infty$ (משפט 2.5.1 באינפי 1)
+          $\sum_{n>N+1}\frac1{n^2}\le\frac1{N+1}$. נוסיף את האיבר $n=N+1$:
+          $\sum_{n>N}\frac1{n^2}\le\frac{1}{(N+1)^2}+\frac{1}{N+1}=\frac{N+2}{(N+1)^2}<\frac1N$, כי $N(N+2)=N^2+2N<(N+1)^2$.
+      - kind: computation
+        text: >-
+          עם $\varepsilon=0.001$: $\frac1N\le0.001$ כש-$N\ge1000$. לכן $N=1000$ מתאים: $|S(x)-S_{1000}(x)|<0.001$ לכל $x\ge0$.
+      - kind: check
+        text: >-
+          החסם הוא בדיוק הזנב בנקודה $x=0$: $R_N(0)=\sum_{n>N}\frac1{n^2}$, וכל $R_N(x)$ חיובי וקטן ממנו. לכן
+          $\sup_{x\ge0}R_N(x)=R_N(0)$, והסופרמום מתקבל בקצה, כמו בטור $\frac{\cos nx}{3^n}$ של השיעור.
+      - kind: result
+        text: 'הטור מתכנס במידה שווה ובהחלט ב-$[0,\infty)$, $\sup|R_N|<\frac1N$, ו-$N=1000$ מתאים ל-$0.001$.'
+
+  - id: W-5.1-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      הוכיחו או הפריכו כל טענה. $f_n,g_n:I\to\mathbb{R}$.
+
+      (א) אם $\sum f_n$ מתכנס במידה שווה ב-$I$ ו-$J\subseteq I$, אז $\sum f_n$ מתכנס במידה שווה ב-$J$.
+
+      (ב) אם $f_n\to0$ במידה שווה ב-$I$, אז $\sum f_n$ מתכנס לפחות נקודתית ב-$I$.
+
+      (ג) אם $\sum f_n$ ו-$\sum g_n$ מתכנסים במידה שווה ב-$I$, אז $\sum(f_n-2g_n)$ מתכנס במידה שווה ב-$I$.
+    answer: '(א) נכון; (ב) לא נכון ($f_n=\frac1n$ קבועות); (ג) נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          כל טענה על טור היא טענה על הסכומים החלקיים $S_N$, ופרק 4 כבר יודע מה עובר לתת-תחום ולצירוף ליניארי (טענה 4.2.4).
+          (ב) הוא הכיוון ההפוך של מסקנה 5.1.3, והוא נכשל כבר לטורי מספרים.
+      - kind: step
+        text: >-
+          (א) הסכומים החלקיים $S_N$ מתכנסים במידה שווה ב-$I$ לסכום $S$. לפי טענה 4.2.4 (א) הם מתכנסים במידה שווה גם
+          ב-$J$, כלומר הטור מתכנס במידה שווה ב-$J$.
+      - kind: step
+        text: >-
+          (ב) הפונקציות הקבועות $f_n(x)=\frac1n$ מקיימות $\sup_{x\in I}|f_n(x)|=\frac1n\to0$, ולכן $f_n\rightrightarrows0$
+          (משפט 4.2.2). אבל בכל $x$ הטור $\sum\frac1n$ הוא הטור ההרמוני, שמתבדר (טענה 3.2.5 באינפי 1).
+      - kind: step
+        text: >-
+          (ג) הסכום החלקי של $\sum(f_n-2g_n)$ הוא $S_N^f-2S_N^g$, צירוף ליניארי של הסכומים החלקיים של שני הטורים. לפי
+          טענה 4.2.4 (ג), $S_N^f-2S_N^g\rightrightarrows S^f-2S^g$ ב-$I$.
+      - kind: check
+        text: >-
+          ב-(ב) החסם $\sup|f_n|\to0$ הוא התנאי ההכרחי של מסקנה 5.1.3, לא תנאי מספיק. ובמה שונה (ג) ממכפלה של טורים: שם
+          הסכום החלקי של $\sum f_ng_n$ אינו פונקציה של $S_N^f$ ושל $S_N^g$, ודוגמה 4 של השיעור מראה שהמכפלה נכשלת.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון; (ג) נכון.'
+
+  - id: W-5.1-03
+    level: basic
+    objectives: [OBJ-5.1-2]
+    prompt: >-
+      תהי $f_n(x)=\frac{x^2}{1+n^3x^3}$ בקרן $[0,\infty)$. חשבו את $M_n=\sup_{x\ge0}f_n(x)$, והוכיחו שהטור $\sum_{n=1}^{\infty}f_n$
+      מתכנס במידה שווה בקרן.
+    answer: '$M_n=f_n\!\left(\frac{\sqrt[3]{2}}{n}\right)=\frac{\sqrt[3]{4}}{3n^2}$; $\sum M_n<\infty$, ולפי מבחן ה-M הטור מתכנס במידה שווה.'
+    solution:
+      - kind: idea
+        text: >-
+          ב-$n$ קבוע מחפשים את המקסימום של $f_n$ לפי סימן הנגזרת. נקודת המקסימום תזוז עם $n$, ולכן ערך בנקודה קבועה לא יספיק.
+      - kind: computation
+        text: >-
+          לפי כלל המנה:
+          $f_n'(x)=\frac{2x(1+n^3x^3)-x^2\cdot3n^3x^2}{(1+n^3x^3)^2}=\frac{x\,(2-n^3x^3)}{(1+n^3x^3)^2}$.
+      - kind: step
+        text: >-
+          ב-$(0,\infty)$ הסימן של $f_n'$ הוא הסימן של $2-n^3x^3$: חיובי כש-$x<\frac{\sqrt[3]2}{n}$ ושלילי כש-$x>\frac{\sqrt[3]2}{n}$.
+          לפי משפט 6.7.1 באינפי 1, $f_n$ עולה ב-$\left[0,\frac{\sqrt[3]2}{n}\right]$ ויורדת ב-$\left[\frac{\sqrt[3]2}{n},\infty\right)$,
+          ולכן הערך בנקודה הזו הוא המקסימום בקרן.
+      - kind: computation
+        text: >-
+          $M_n=f_n\!\left(\frac{\sqrt[3]2}{n}\right)=\frac{\sqrt[3]4/n^2}{1+2}=\frac{\sqrt[3]4}{3n^2}$.
+      - kind: theorem
+        text: >-
+          $\sum\frac{\sqrt[3]4}{3n^2}$ מתכנס (מסקנה 3.5.2 באינפי 1 וכפל בקבוע). לכל $x\ge0$: $0\le f_n(x)\le M_n$. לפי משפט 5.1.4,
+          הטור מתכנס במידה שווה (ובהחלט) ב-$[0,\infty)$.
+      - kind: check
+        text: >-
+          בנקודה קבועה, למשל $x=1$: $f_n(1)=\frac{1}{1+n^3}$, קטן בהרבה מ-$M_n$ כש-$n$ גדול; זה אינו חסם של $f_n$ בכל הקרן.
+          וב-$n=1$: $M_1=\frac{\sqrt[3]4}{3}\approx0.529$, וגם $f_1(1)=\frac12<M_1$, כצפוי.
+      - kind: result
+        text: '$M_n=\frac{\sqrt[3]4}{3n^2}$, והטור מתכנס במידה שווה בקרן $[0,\infty)$.'
+
+  - id: W-5.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-1, OBJ-5.1-2]
+    prompt: >-
+      נתבונן בטור $\sum_{n=1}^{\infty}\frac{x}{1+n^2x^2}$ בקרן $(0,\infty)$.
+
+      (א) הוכיחו שלכל $a>0$ הוא מתכנס במידה שווה בקרן $[a,\infty)$.
+
+      (ב) חשבו את $\sup_{x>0}\frac{x}{1+n^2x^2}$, והסבירו למה מבחן ה-M אינו חל בקרן $(0,\infty)$.
+
+      (ג) הוכיחו שהטור אינו מתכנס במידה שווה בקרן $(0,\infty)$, אף שזו האיחוד של הקרניים $\left[\frac1k,\infty\right)$, $k\in\mathbb{N}$.
+    answer: '(א) $M_n=\frac{1}{n^2a}$; (ב) $\frac{1}{2n}$ ב-$x=\frac1n$, ו-$\sum\frac1{2n}=\infty$; (ג) הבלוק $k=n+1,\dots,2n$ ב-$x=\frac1n$ לפחות $\frac15$.'
+    solution:
+      - kind: idea
+        text: >-
+          רחוק מ-$0$ האיבר קטן כמו $\frac{1}{n^2x}$. ליד $0$ הגבעה של $\frac{x}{1+n^2x^2}$ נמצאת ב-$x=\frac1n$ וגובהה $\frac{1}{2n}$:
+          האיברים שואפים לאפס במידה שווה, אבל מבחן ה-M נכשל. כשל של מבחן ה-M אינו מוכיח דבר, ולכן מכריעים בבלוק של קושי.
+      - kind: step
+        text: >-
+          (א) יהי $a>0$. לכל $x\ge a$: $\frac{x}{1+n^2x^2}\le\frac{x}{n^2x^2}=\frac{1}{n^2x}\le\frac{1}{n^2a}=M_n$, ו-$\sum M_n<\infty$.
+          לפי משפט 5.1.4 הטור מתכנס במידה שווה ב-$[a,\infty)$.
+      - kind: computation
+        text: >-
+          (ב) ב-$n$ קבוע: $\frac{d}{dx}\frac{x}{1+n^2x^2}=\frac{1-n^2x^2}{(1+n^2x^2)^2}$, חיובית ב-$\left(0,\frac1n\right)$ ושלילית
+          ב-$\left(\frac1n,\infty\right)$. לפי משפט 6.7.1 באינפי 1 המקסימום ב-$x=\frac1n$, והוא $\frac{1/n}{2}=\frac1{2n}$. כל
+          $M_n$ חוקי גדול או שווה לו, ו-$\sum\frac{1}{2n}=\infty$, ולכן אין חסמים סכימים.
+      - kind: step
+        text: >-
+          (ג) יהי $n\in\mathbb{N}$, ו-$x_n=\frac1n$. לכל $k=n+1,\dots,2n$: $k^2x_n^2=\frac{k^2}{n^2}\le4$, ולכן
+          $\frac{x_n}{1+k^2x_n^2}\ge\frac{1/n}{5}$. הבלוק $\sum_{k=n+1}^{2n}\frac{x_n}{1+k^2x_n^2}$ הוא $n$ איברים כאלה, ולכן
+          לפחות $\frac15$.
+      - kind: theorem
+        text: >-
+          לכל $N$, עם $n=N+1$, יש $m=2n>n>N$ ונקודה $x_n\in(0,\infty)$ שבה הבלוק לפחות $\frac15$. לפי טענה 5.1.2 (בשלילה,
+          עם $\varepsilon=\frac15$) הטור אינו מתכנס במידה שווה ב-$(0,\infty)$.
+      - kind: check
+        text: >-
+          בדיקה מספרית של הבלוק: $0.2$, $0.307$, $0.320$ ב-$n=1,10,100$, כולם לפחות $\frac15$. ובאיחוד: לפי (א) הטור
+          מתכנס במידה שווה בכל $\left[\frac1k,\infty\right)$, אבל ה-$N$ של הקרן ה-$k$ גדל עם $k$; טענה 4.2.4 (ב) על
+          הסכומים החלקיים מבטיחה רק איחוד סופי.
+      - kind: result
+        text: 'במידה שווה בכל $[a,\infty)$, $a>0$; מבחן ה-M אינו חל ב-$(0,\infty)$; ההתכנסות שם אינה במידה שווה.'
+
+  - id: W-5.1-05
+    level: mid
+    objectives: [OBJ-5.1-2]
+    prompt: >-
+      תהי $f_n(x)=\frac{\sin nx}{n(n+1)}$ בישר.
+
+      (א) הוכיחו שהטור $\sum_{n=1}^{\infty}f_n$ מתכנס במידה שווה בישר, עם $\sup_{x}|R_N(x)|\le\frac{1}{N+1}$, ומצאו את ה-$N$
+      הקטן ביותר שהחסם הזה מבטיח בעזרתו שגיאה קטנה מ-$0.001$ בכל הישר.
+
+      (ב) הוכיחו שלכל $x$ ולכל $N$ מתקיים $|R_N(x)|<\frac{1}{N+1}$ (אי-שוויון חזק), בניגוד לטור $\sum\frac{\cos nx}{3^n}$
+      של השיעור, שבו החסם של מבחן ה-M מתקבל.
+    answer: '(א) $\sum_{n>N}\frac{1}{n(n+1)}=\frac1{N+1}$; $N=1000$. (ב) אין $x$ שבו $|\sin nx|=1$ גם ב-$n=N+1$ וגם ב-$n=N+2$.'
+    solution:
+      - kind: idea
+        text: >-
+          $M_n=\frac{1}{n(n+1)}=\frac1n-\frac1{n+1}$, וזנב של טור טלסקופי מחושב בדיוק. החסם $\sum_{n>N}M_n$ יכול להתקבל רק אם
+          כל האיברים מגיעים לסופרמום שלהם באותה נקודה ובאותו סימן, וכאן זה בלתי אפשרי כבר לשני איברים סמוכים.
+      - kind: step
+        text: >-
+          (א) לכל $x$: $|f_n(x)|\le\frac{1}{n(n+1)}=M_n$ (ושוויון ב-$x=\frac{\pi}{2n}$, ולכן זה הסופרמום). לכל $m>N$, הסכום
+          הטלסקופי (טענה 3.2.3 באינפי 1): $\sum_{n=N+1}^{m}\left(\frac1n-\frac1{n+1}\right)=\frac1{N+1}-\frac1{m+1}\to\frac{1}{N+1}$.
+      - kind: theorem
+        text: >-
+          לפי משפט 5.1.4 הטור מתכנס במידה שווה ובהחלט בישר, ו-$\sup_x|R_N(x)|\le\sum_{n>N}M_n=\frac{1}{N+1}$.
+      - kind: computation
+        text: >-
+          $\frac{1}{N+1}<0.001$ בדיוק כש-$N+1>1000$, כלומר $N\ge1000$. ה-$N$ הקטן ביותר שהחסם מבטיח הוא $N=1000$.
+      - kind: step
+        text: >-
+          (ב) יהיו $x$ ו-$N$. נניח בשלילה ש-$|\sin((N+1)x)|=1$ וגם $|\sin((N+2)x)|=1$. אז $\cos((N+1)x)=0$, ולפי נוסחת
+          הסינוס של סכום $\sin((N+2)x)=\sin((N+1)x)\cos x+\cos((N+1)x)\sin x=\sin((N+1)x)\cos x$, ולכן $|\cos x|=1$ ו-$\sin x=0$,
+          כלומר $x$ כפולה שלמה של $\pi$. אבל אז $\sin((N+1)x)=0$, סתירה. לכן לפחות אחד משני האיברים $n=N+1$, $n=N+2$
+          מקיים $|f_n(x)|<M_n$.
+      - kind: step
+        text: >-
+          לכל $m\ge N+2$, לפי אי-שוויון המשולש:
+          $\left|\sum_{n=N+1}^{m}f_n(x)\right|\le\sum_{n=N+1}^{m}|f_n(x)|\le\sum_{n=N+1}^{m}M_n-\delta$, כאשר
+          $\delta=\left(M_{N+1}-|f_{N+1}(x)|\right)+\left(M_{N+2}-|f_{N+2}(x)|\right)>0$ לפי הצעד הקודם (כל ההפרשים
+          $M_n-|f_n(x)|$ אי-שליליים). כש-$m\to\infty$, לפי משפט 2.5.1 באינפי 1: $|R_N(x)|\le\frac{1}{N+1}-\delta<\frac{1}{N+1}$.
+      - kind: check
+        text: >-
+          ב-$\sum\frac{\cos nx}{3^n}$ כל האיברים מגיעים ל-$M_n=3^{-n}$ יחד ב-$x=0$, ולכן שם $R_N(0)=\sum_{n>N}M_n$ בדיוק.
+          כאן הסינוסים אינם יכולים להיות $\pm1$ יחד, והחסם של מבחן ה-M אינו מתקבל באף נקודה. הוא עדיין מוכיח התכנסות
+          במידה שווה: חסם עליון מספיק.
+      - kind: result
+        text: '(א) $\sup|R_N|\le\frac1{N+1}$, ו-$N=1000$; (ב) $|R_N(x)|<\frac{1}{N+1}$ לכל $x$.'
+
+  - id: W-5.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-3]
+    prompt: >-
+      תהי $f_n(x)=(-1)^{n+1}\frac{x}{nx+1}$ בקרן $[0,\infty)$. הוכיחו:
+
+      (א) $\sum_{n=1}^{\infty}f_n$ מתכנס במידה שווה בקרן, עם $\sup_{x\ge0}|R_N(x)|\le\frac{1}{N+1}$;
+
+      (ב) הוא מתכנס בהחלט ב-$x=0$ בלבד;
+
+      (ג) מבחן ה-M אינו חל בקרן.
+    answer: '(א) לייבניץ בכל $x$: $|R_N(x)|\le\frac{x}{(N+1)x+1}<\frac1{N+1}$; (ב) $\frac{x}{nx+1}\ge\frac{x}{1+x}\cdot\frac1n$; (ג) $\sup_x\frac{x}{nx+1}=\frac1n$.'
+    solution:
+      - kind: idea
+        text: >-
+          לכל $x>0$ זה טור לייבניץ, והחסם שלו, האיבר הראשון שהושמט, קטן מ-$\frac{1}{N+1}$ בלי קשר ל-$x$. בהחלט הוא אינו
+          מתכנס, כי $\frac{x}{nx+1}$ מתנהג כמו $\frac1n$ כפול קבוע. זה טור מאותו סוג כמו טענה 5.1.5 (א).
+      - kind: step
+        text: >-
+          (א) ב-$x=0$ כל האיברים $0$. יהי $x>0$, ו-$a_n=\frac{x}{nx+1}$. המכנה חיובי, עולה ב-$n$ ושואף ל-$\infty$, ולכן $(a_n)$
+          יורדת ו-$a_n\to0$. לפי משפט לייבניץ ומסקנה 3.7.2 (א) באינפי 1 הטור מתכנס, ו-$|R_N(x)|\le a_{N+1}=\frac{x}{(N+1)x+1}$.
+      - kind: step
+        text: >-
+          $\frac{x}{(N+1)x+1}<\frac{x}{(N+1)x}=\frac{1}{N+1}$, וגם $R_N(0)=0$. החסם $\frac1{N+1}$ אינו תלוי ב-$x$ ושואף ל-$0$, ולפי
+          משפט 4.2.2 ההתכנסות במידה שווה בקרן.
+      - kind: step
+        text: >-
+          (ב) ב-$x=0$ טור האפסים מתכנס בהחלט. יהי $x>0$. לכל $n$: $nx+1\le nx+n=n(x+1)$, ולכן $\frac{x}{nx+1}\ge\frac{x}{x+1}\cdot\frac1n$.
+          הטור ההרמוני מתבדר, ולפי מבחן ההשוואה (משפט 3.4.2 (ב) באינפי 1) $\sum|f_n(x)|=\infty$.
+      - kind: step
+        text: >-
+          (ג) ב-$n$ קבוע, $\frac{d}{dx}\frac{x}{nx+1}=\frac{1}{(nx+1)^2}>0$: הפונקציה עולה בקרן (משפט 6.7.1 באינפי 1), וחסומה
+          על ידי $\frac1n$. כש-$x\to\infty$ היא שואפת ל-$\frac1n$, ולכן $\sup_{x\ge0}|f_n(x)|=\frac1n$ (לא מתקבל). כל $M_n$ חוקי
+          לפחות $\frac1n$, ו-$\sum\frac1n=\infty$: מבחן ה-M אינו חל.
+      - kind: check
+        text: >-
+          המבחן היה חייב להיכשל: כשהוא חל, הטור מתכנס בהחלט בכל נקודה (משפט 5.1.4), וכאן הוא אינו מתכנס בהחלט ב-$x>0$. ובכל
+          זאת ההתכנסות במידה שווה. בדיקה מספרית ב-$x=1$: $R_9(1)\approx-0.0475$, בערכו המוחלט קטן מ-$a_{10}=\frac{1}{11}$ ומהחסם
+          האחיד $\frac{1}{10}$ של (א).
+      - kind: result
+        text: 'במידה שווה בקרן $[0,\infty)$, בהחלט רק ב-$0$, ומבחן ה-M אינו חל.'
+
+  - id: W-5.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      (א) הוכיחו: אם $\sum f_n$ מתכנס במידה שווה ב-$I$ וכל $f_n$ חסומה ב-$I$, אז סכום הטור $S$ חסום ב-$I$.
+
+      (ב) הראו שהמסקנה של (א) אינה נכונה כשהטור מתכנס רק נקודתית: מצאו בקטע $(0,1]$ פונקציות חסומות $f_n$ כך ש-$\sum f_n$
+      מתכנס נקודתית לפונקציה $\frac1x$.
+    answer: '(א) עם $\varepsilon=1$: $|S|\le|S_{N+1}|+1$; (ב) $f_1=1$, $f_n(x)=\min\left(n,\frac1x\right)-\min\left(n-1,\frac1x\right)$, ו-$S_N(x)=\min\left(N,\frac1x\right)$.'
+    solution:
+      - kind: idea
+        text: >-
+          כל סכום חלקי הוא סכום סופי של פונקציות חסומות, ולכן חסום. במידה שווה, סכום חלקי אחד קרוב ל-$S$ עד $1$ בכל
+          הנקודות, ומושך את $S$ לתוך רצועה חסומה. בהתכנסות נקודתית כל טור הוא סדרת הסכומים החלקיים שלו, ולכן מספיק לבנות
+          סכומים חלקיים חסומים עם גבול לא חסום, ולהגדיר $f_n$ כהפרשים שלהם.
+      - kind: step
+        text: >-
+          (א) נניח $|f_n(x)|\le B_n$ ב-$I$. לפי הגדרה 5.1.1 והגדרה 4.2.1 עם $\varepsilon=1$ יש $N$ כך ש-$|S(x)-S_n(x)|<1$ לכל
+          $n>N$ ולכל $x\in I$. בפרט, עם $n=N+1$ ולפי אי-שוויון המשולש:
+          $|S(x)|\le|S_{N+1}(x)|+1\le B_1+\dots+B_{N+1}+1$ לכל $x\in I$. החסם אינו תלוי ב-$x$.
+      - kind: step
+        text: >-
+          (ב) לכל $N\in\mathbb{N}$ ו-$x\in(0,1]$ נגדיר $g_N(x)=\min\left(N,\frac1x\right)$, ונגדיר $f_1=g_1$ ו-$f_n=g_n-g_{n-1}$
+          ל-$n\ge2$. אז $S_N=f_1+\dots+f_N=g_N$ (הסכום טלסקופי). כי $1\le\frac1x$ ב-$(0,1]$, $f_1=1$.
+      - kind: step
+        text: >-
+          כל $f_n$ חסומה: $g_n\ge g_{n-1}$, ו-$g_n-g_{n-1}\le1$ (אם $\frac1x\le n-1$ ההפרש $0$; אם $n-1<\frac1x\le n$ ההפרש
+          $\frac1x-(n-1)\le1$; ואם $\frac1x>n$ ההפרש $1$). לכן $0\le f_n\le1$.
+      - kind: step
+        text: >-
+          יהי $x\in(0,1]$. לכל $N\ge\frac1x$: $S_N(x)=g_N(x)=\frac1x$. לכן $S_N(x)\to\frac1x$, והטור מתכנס נקודתית לפונקציה
+          $\frac1x$, שאינה חסומה ב-$(0,1]$: $S\left(\frac1k\right)=k$.
+      - kind: check
+        text: >-
+          איפה השתמשנו במידה שווה ב-(א): $N$ אחד ל-$\varepsilon=1$ בכל הנקודות יחד. ולכן, לפי (א), הטור של (ב) **אינו** מתכנס
+          במידה שווה ב-$(0,1]$: אילו התכנס, סכומו היה חסום. בדקו זאת גם ישירות: $R_N(x)=\frac1x-N$ ל-$x<\frac1N$, ואינו חסום.
+      - kind: result
+        text: '(א) $S$ חסומה; (ב) $f_n$ חסומות (בין $0$ ל-$1$) וסכומן $\frac1x$, לא חסום.'
+
+  - id: W-5.1-08
+    level: exam
+    objectives: [OBJ-5.1-1, OBJ-5.1-2]
+    prompt: >-
+      יהי $\alpha>0$, ו-$f_n(x)=\frac{x}{n^{\alpha}(1+nx^2)}$ בישר.
+
+      (א) הוכיחו שהטור $\sum_{n=1}^{\infty}f_n$ מתכנס בהחלט בכל נקודה של הישר.
+
+      (ב) הוכיחו שאם $\alpha>\frac12$, הטור מתכנס במידה שווה בישר.
+
+      (ג) הוכיחו שאם $0<\alpha\le\frac12$, הטור אינו מתכנס במידה שווה בישר.
+    answer: '(ב) $M_n=\frac{1}{2n^{\alpha+1/2}}$; (ג) הבלוק $k=n+1,\dots,2n$ ב-$x=\frac1{\sqrt n}$ לפחות $\frac{1}{3\cdot2^{\alpha}}$.'
+    solution:
+      - kind: idea
+        text: >-
+          הגבעה של $\frac{|x|}{1+nx^2}$ גובהה $\frac{1}{2\sqrt n}$, ב-$x=\pm\frac{1}{\sqrt n}$, ולכן $\sup|f_n|=\frac{1}{2n^{\alpha+1/2}}$,
+          סכים בדיוק כש-$\alpha>\frac12$. כש-$\alpha\le\frac12$ מבחן ה-M נכשל, וזה לא מוכיח דבר: מוכיחים את הכשל בבלוק
+          של קושי בנקודה $\frac{1}{\sqrt n}$, שבה $n$ איברים רצופים כולם בגודל $\frac{n^{-1/2-\alpha}}{3\cdot2^\alpha}$ לפחות.
+      - kind: step
+        text: >-
+          (א) ב-$x=0$ כל האיברים $0$. יהי $x\ne0$. אז $1+nx^2>nx^2$, ולכן $|f_n(x)|<\frac{|x|}{n^{\alpha}\cdot nx^2}=\frac{1}{|x|}\cdot\frac{1}{n^{1+\alpha}}$.
+          $1+\alpha>1$, ולפי מסקנה 3.5.2 ומבחן ההשוואה באינפי 1, $\sum|f_n(x)|$ מתכנס.
+      - kind: computation
+        text: >-
+          (ב) $|f_n|$ זוגית. ב-$x\ge0$, $\frac{d}{dx}\frac{x}{1+nx^2}=\frac{1-nx^2}{(1+nx^2)^2}$: חיובית ב-$\left[0,\frac1{\sqrt n}\right)$ ושלילית
+          אחר כך, ולפי משפט 6.7.1 באינפי 1 המקסימום ב-$\frac{1}{\sqrt n}$: $\sup_x\frac{|x|}{1+nx^2}=\frac{1/\sqrt n}{2}$. לכן
+          $M_n=\sup_x|f_n(x)|=\frac{1}{2n^{\alpha+1/2}}$.
+      - kind: theorem
+        text: >-
+          אם $\alpha>\frac12$, אז $\alpha+\frac12>1$ ו-$\sum M_n<\infty$ (מסקנה 3.5.2 באינפי 1). לפי משפט 5.1.4 הטור מתכנס
+          במידה שווה בישר.
+      - kind: step
+        text: >-
+          (ג) יהי $0<\alpha\le\frac12$, יהי $n\in\mathbb{N}$, ו-$x_n=\frac{1}{\sqrt n}$. לכל $k=n+1,\dots,2n$: $k\le2n$, ולכן
+          $k^{\alpha}\le(2n)^{\alpha}$ ו-$1+kx_n^2=1+\frac kn\le3$. לכן $f_k(x_n)\ge\frac{1/\sqrt n}{(2n)^{\alpha}\cdot3}$.
+      - kind: computation
+        text: >-
+          הבלוק הוא $n$ איברים חיוביים כאלה:
+          $\sum_{k=n+1}^{2n}f_k(x_n)\ge n\cdot\frac{n^{-1/2}}{3\cdot2^{\alpha}n^{\alpha}}=\frac{n^{1/2-\alpha}}{3\cdot2^{\alpha}}\ge\frac{1}{3\cdot2^{\alpha}}$,
+          כי $\frac12-\alpha\ge0$ ו-$n\ge1$.
+      - kind: theorem
+        text: >-
+          עם $\varepsilon=\frac{1}{3\cdot2^{\alpha}}$: לכל $N$, עם $n=N+1$ ו-$m=2n$, הבלוק ב-$x_n$ לפחות $\varepsilon$. לפי טענה 5.1.2
+          (בשלילה) הטור אינו מתכנס במידה שווה בישר.
+      - kind: check
+        text: >-
+          בדיקה מספרית ב-$\alpha=\frac12$: הבלוק ב-$x_n$ הוא $0.327$, $0.339$, $0.340$ ב-$n=10,100,1000$, וכולם מעל
+          $\frac{1}{3\sqrt2}\approx0.236$. ב-$\alpha=\frac14$ הבלוק אף גדל עם $n$ ($0.64$, $1.17$, $2.08$). ב-$\alpha=1$ זו דוגמה 2 של
+          השיעור.
+      - kind: result
+        text: 'מתכנס בהחלט בכל נקודה לכל $\alpha>0$; במידה שווה בישר אם ורק אם $\alpha>\frac12$.'
+
+  - id: W-5.1-09
+    level: exam
+    objectives: [OBJ-5.1-1, OBJ-5.1-3]
+    prompt: >-
+      תהי $f_n(x)=(-1)^{n+1}\sin\frac xn$. הוכיחו:
+
+      (א) הטור $\sum_{n=1}^{\infty}f_n$ מתכנס בכל נקודה של הישר;
+
+      (ב) לכל $L>0$ הוא מתכנס במידה שווה בקטע $[-L,L]$;
+
+      (ג) הוא אינו מתכנס במידה שווה בישר;
+
+      (ד) הוא מתכנס בהחלט רק ב-$x=0$.
+    answer: '(ב) לייבניץ מ-$N\ge\frac{2L}{\pi}$: $|R_N(x)|\le\frac{L}{N+1}$; (ג) $\sup_x|f_n|=1$; (ד) $\left|\sin\frac xn\right|\ge\frac{|x|}{2n}$ ל-$n$ גדול.'
+    solution:
+      - kind: idea
+        text: >-
+          כש-$\frac{|x|}{n}\le\frac\pi2$, הסדרה $\sin\frac{|x|}{n}$ יורדת ושואפת ל-$0$, וזה טור לייבניץ מאינדקס מסוים. בקטע חסום
+          האינדקס הזה אחיד, $\frac{2L}{\pi}$, ובישר אינו: הנקודה $\frac{n\pi}{2}$ זזה ונותנת איבר בגודל $1$. ההתכנסות בהחלט
+          נכשלת כי $\sin t\approx t$ ליד $0$.
+      - kind: step
+        text: >-
+          (א) ב-$x=0$ כל האיברים $0$. יהי $x\ne0$, ויהי $n_0$ טבעי עם $n_0\ge\frac{2|x|}{\pi}$. לכל $n\ge n_0$:
+          $0<\frac{|x|}{n}\le\frac\pi2$. $\sin$ עולה ב-$\left[0,\frac\pi2\right]$ (נגזרתה $\cos\ge0$ שם, משפט 6.7.1 באינפי 1),
+          ולכן $a_n=\sin\frac{|x|}{n}$ חיובית ויורדת מ-$n_0$, ו-$0<a_n\le\frac{|x|}{n}\to0$. לפי משפט לייבניץ הטור
+          $\sum_{n\ge n_0}(-1)^{n+1}a_n$ מתכנס, ולפי טענה 3.2.7 באינפי 1 (שינוי מספר סופי של איברים) כך גם הטור כולו.
+          $f_n(x)=(-1)^{n+1}\,\mathrm{sign}(x)\,a_n$, וכפל בקבוע $\pm1$ אינו משנה התכנסות.
+      - kind: step
+        text: >-
+          (ב) יהי $L>0$, ו-$N_0\ge\frac{2L}{\pi}$ טבעי. לכל $x\in[-L,L]$ ו-$N\ge N_0$, הזנב $R_N(x)$ הוא $\mathrm{sign}(x)$ כפול
+          הזנב של טור לייבניץ שאיבריו $a_n$ יורדים מ-$N+1$ והלאה, ולכן לפי מסקנה 3.7.2 (א) באינפי 1:
+          $|R_N(x)|\le\sin\frac{|x|}{N+1}\le\frac{|x|}{N+1}\le\frac{L}{N+1}$ (מסקנה 4.2.8 (א) באינפי 1). החסם אינו תלוי ב-$x$ ושואף
+          ל-$0$; לפי משפט 4.2.2 ההתכנסות במידה שווה ב-$[-L,L]$.
+      - kind: step
+        text: >-
+          (ג) לכל $n$, ב-$x_n=\frac{n\pi}{2}$: $|f_n(x_n)|=\sin\frac\pi2=1$. לכן $\sup_{x\in\mathbb{R}}|f_n(x)|=1\not\to0$, ולפי מסקנה
+          5.1.3 הטור אינו מתכנס במידה שווה בישר.
+      - kind: step
+        text: >-
+          (ד) ב-$x=0$ הטור מתכנס בהחלט. יהי $x\ne0$. לכל $n\ge\frac{3|x|}{\pi}$: $0<t=\frac{|x|}{n}\le\frac\pi3$, ולפי מסקנה
+          4.2.8 (ב) באינפי 1, $\frac{\sin t}{t}>\cos t\ge\cos\frac\pi3=\frac12$. לכן $|f_n(x)|=\sin t>\frac{|x|}{2n}$, והטור
+          $\sum\frac{|x|}{2n}$ מתבדר; לפי מבחן ההשוואה (משפט 3.4.2 (ב) באינפי 1, מאינדקס מסוים) $\sum|f_n(x)|=\infty$.
+      - kind: check
+        text: >-
+          בדיקה מספרית ב-$x=1$: הסכום $\sum(-1)^{n+1}\sin\frac1n\approx0.5508$, והאיבר $\sin1\approx0.841$ מעליו, כמו שלייבניץ
+          אומר (הסכום בין $S_0=0$ ל-$S_1$). ב-(ב) ה-$N_0$ גדל עם $L$; זו שוב התכנסות במידה שווה בכל קטע חסום בלי הישר
+          כולו, והפעם בטור שאינו מתכנס בהחלט, כך שמבחן ה-M אינו חל באף קטע שמכיל נקודה $x\ne0$.
+      - kind: result
+        text: 'מתכנס בכל נקודה; במידה שווה בכל $[-L,L]$; לא במידה שווה בישר; בהחלט רק ב-$0$.'
+
+  - id: W-5.1-10
+    level: exam
+    objectives: [OBJ-5.1-2]
+    prompt: >-
+      תהי $f(x)=\sum_{n=1}^{\infty}\frac{\cos nx}{n^3+1}$.
+
+      (א) הוכיחו שהטור מתכנס במידה שווה ובהחלט בישר.
+
+      (ב) הוכיחו שלכל $x,y\in\mathbb{R}$: $|f(x)-f(y)|\le2|x-y|$. בפרט $f$ רציפה במידה שווה בישר.
+    answer: '(א) $M_n=\frac{1}{n^3+1}$; (ב) $|\cos nx-\cos ny|\le n|x-y|$ (לגרנז''), $\sum\frac{n}{n^3+1}<\sum\frac1{n^2}<2$, ומעבר לגבול.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) הוא מבחן ה-M. ב-(ב) לא גוזרים את $f$ (גזירה איבר-איבר היא נושא של שיעור 5.3); מספיק לחסום כל סכום חלקי:
+          כל איבר הוא פונקציה עם שיפוע לכל היותר $\frac{n}{n^3+1}$, והשיפועים האלה סכימים. אחר כך משאיפים $N\to\infty$ באי-שוויון
+          על $S_N$.
+      - kind: step
+        text: >-
+          (א) $\left|\frac{\cos nx}{n^3+1}\right|\le\frac{1}{n^3+1}\le\frac1{n^3}$, ו-$\sum\frac1{n^3}$ מתכנס (מסקנה 3.5.2 באינפי 1). לפי
+          משפט 5.1.4 הטור מתכנס במידה שווה ובהחלט בישר.
+      - kind: step
+        text: >-
+          (ב) יהיו $x\ne y$. לפי משפט לגרנז' (משפט 6.6.1 באינפי 1) על $t\mapsto\cos nt$, יש $c$ בין $x$ ל-$y$ עם
+          $\cos nx-\cos ny=-n\sin(nc)\,(x-y)$, ולכן $|\cos nx-\cos ny|\le n|x-y|$ (וזה נכון גם כש-$x=y$).
+      - kind: computation
+        text: >-
+          לכל $N$, לפי אי-שוויון המשולש:
+          $|S_N(x)-S_N(y)|\le\sum_{n=1}^{N}\frac{n}{n^3+1}|x-y|\le\sum_{n=1}^{N}\frac1{n^2}|x-y|$. ולכל $N$:
+          $\sum_{n=1}^{N}\frac1{n^2}\le1+\sum_{n=2}^{N}\left(\frac1{n-1}-\frac1n\right)=2-\frac1N<2$ (טלסקופי). לכן
+          $|S_N(x)-S_N(y)|<2|x-y|$ לכל $N$.
+      - kind: step
+        text: >-
+          לפי (א), $S_N(x)\to f(x)$ ו-$S_N(y)\to f(y)$, והערך המוחלט רציף, ולכן $|S_N(x)-S_N(y)|\to|f(x)-f(y)|$. לפי משפט 2.5.1
+          באינפי 1 (שימור אי-שוויון חלש): $|f(x)-f(y)|\le2|x-y|$.
+      - kind: step
+        text: >-
+          בפרט: לכל $\varepsilon>0$, עם $\delta=\frac\varepsilon2$, $|x-y|<\delta$ גורר $|f(x)-f(y)|<\varepsilon$, בלי קשר לנקודות:
+          $f$ רציפה במידה שווה בישר (הגדרה 5.7.1 באינפי 1).
+      - kind: check
+        text: >-
+          הקבוע אינו הדוק: $\sum\frac{n}{n^3+1}\approx1.1116$ (בדיקה מספרית). שימו לב שהשתמשנו רק בהתכנסות נקודתית ב-$x$ וב-$y$ כדי
+          לעבור לגבול; מבחן ה-M נחוץ ב-(א) כדי לדעת שהטור מתכנס, והחסם על השיפועים נחוץ כדי לחסום את ההפרשים. אותו טיעון עם
+          $\frac{\cos nx}{n^2}$ נכשל: $\sum\frac{n}{n^2}=\infty$.
+      - kind: result
+        text: '$f$ מוגדרת כסכום שמתכנס במידה שווה, ו-$|f(x)-f(y)|\le2|x-y|$ לכל $x,y$.'
+
+challenge:
+
+  - id: W-5.1-c1
+    stars: 1
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      (א) תהיינה $f_n:[a,b]\to\mathbb{R}$ פונקציות עולות, ונניח שהטור $\sum_{n=1}^{\infty}f_n$ מתכנס בכל נקודה של $[a,b]$. הוכיחו
+      שהוא מתכנס במידה שווה ב-$[a,b]$. (לא מניחים שהפונקציות רציפות או אי-שליליות.)
+
+      (ב) הראו שאי אפשר להחליף את $[a,b]$ בקרן $[0,\infty)$: מצאו פונקציות עולות $f_n$ בקרן, שהטור שלהן מתכנס בכל נקודה
+      שלה ואינו מתכנס בה במידה שווה.
+    answer: '(א) $R_N$ עולה, ולכן $|R_N(x)|\le\max\big(|R_N(a)|,|R_N(b)|\big)\to0$; (ב) $f_n(x)=\frac{x}{n^2}$.'
+    solution:
+      - kind: idea
+        text: >-
+          הזנב $R_N(x)=\sum_{n>N}f_n(x)$ הוא גבול של סכומים סופיים של פונקציות עולות, ולכן הוא עצמו עולה. פונקציה עולה בקטע
+          סגור כלואה בין ערכיה בקצוות, ולכן הזנב בכל הקטע נשלט על ידי שני מספרים בלבד, $R_N(a)$ ו-$R_N(b)$, ושניהם שואפים
+          ל-$0$ כי הטור מתכנס בשתי הנקודות האלה. זה $N$ אחד לכל הנקודות.
+      - kind: step
+        text: >-
+          (א) יהי $N$. לכל $x\in[a,b]$ הטור מתכנס, ולכן גם הזנב שלו, $R_N(x)=\sum_{n=N+1}^{\infty}f_n(x)=S(x)-S_N(x)$, מוגדר
+          (טענה 3.2.7 באינפי 1).
+      - kind: step
+        text: >-
+          $R_N$ עולה: יהיו $a\le x<y\le b$. לכל $m>N$, כל $f_n$ עולה, ולכן $\sum_{n=N+1}^{m}f_n(x)\le\sum_{n=N+1}^{m}f_n(y)$ (סכום
+          סופי של אי-שוויונות). כש-$m\to\infty$ שני האגפים שואפים ל-$R_N(x)$ ול-$R_N(y)$, ולפי משפט 2.5.1 באינפי 1
+          $R_N(x)\le R_N(y)$.
+      - kind: step
+        text: >-
+          לכן לכל $x\in[a,b]$: $R_N(a)\le R_N(x)\le R_N(b)$, ומכאן
+          $|R_N(x)|\le\max\big(|R_N(a)|,|R_N(b)|\big)=:d_N$, מספר שאינו תלוי ב-$x$.
+      - kind: step
+        text: >-
+          הטור מתכנס ב-$a$ וב-$b$, ולכן $R_N(a)\to0$ ו-$R_N(b)\to0$, ו-$d_N\to0$. לכן $\sup_{x\in[a,b]}|R_N(x)|\le d_N\to0$, ולפי
+          הגדרה 5.1.1 ומשפט 4.2.2 הטור מתכנס במידה שווה ב-$[a,b]$.
+      - kind: step
+        text: >-
+          (ב) $f_n(x)=\frac{x}{n^2}$ עולות בקרן. בכל $x\ge0$ הטור $x\sum\frac1{n^2}$ מתכנס (מסקנה 3.5.2 וטענה 3.2.6 באינפי 1),
+          והזנב הוא $R_N(x)=x\,r_N$ עם $r_N=\sum_{n>N}\frac1{n^2}>0$. לכן $\sup_{x\ge0}R_N(x)=\infty$ לכל $N$, ולפי משפט 4.2.2
+          ההתכנסות אינה במידה שווה בקרן.
+      - kind: check
+        text: >-
+          איפה השתמשנו בקטע **סגור וחסום**: בשלב שבו $R_N$ כלוא בין הערכים בשני הקצוות, ששניהם בתחום. בקרן $[0,\infty)$ אין
+          קצה ימני, ובדוגמה של (ב) $R_N(x)\to\infty$ כש-$x\to\infty$. גם קטע חצי-פתוח אינו מספיק, מאותה סיבה. ולא השתמשנו
+          ברציפות: הטענה נכונה גם לפונקציות מדרגה עולות.
+      - kind: result
+        text: '(א) מתכנס במידה שווה ב-$[a,b]$; (ב) $\sum\frac{x}{n^2}$ בקרן $[0,\infty)$ מתכנס נקודתית ולא במידה שווה.'
+    source:
+      name: 'J. Lebl, Basic Analysis II: Introduction to Real Analysis, Volume II (version 6.3)'
+      year: 2026
+      problem: Exercise 11.2.9
+      url: https://www.jirka.org/ra/realanal2.pdf
+      verified: 2026-12-09
+      adapted: true
+    # The source states (a) on [0, 1] with "monotone increasing" f_n and pointwise convergence (PDF and the HTML page
+    # jirka.org/ra/html/sec_swaplim.html, both read 2026-12-09). Part (b) and the interval [a, b] are added.
+
+  - id: W-5.1-c2
+    stars: 1
+    objectives: [OBJ-5.1-1, OBJ-5.1-2]
+    prompt: >-
+      תהי $f(x)=\sum_{n=1}^{\infty}\frac{1}{1+n^2x}$ ל-$x>0$.
+
+      (א) הוכיחו שהטור מתכנס בכל $x>0$, ושב-$x=0$ (שם כל האיברים מוגדרים) הוא מתבדר.
+
+      (ב) הוכיחו שלכל $a>0$ הטור מתכנס במידה שווה ב-$[a,\infty)$, ושאינו מתכנס במידה שווה ב-$(0,a]$.
+
+      (ג) הוכיחו ש-$f$ רציפה ב-$(0,\infty)$.
+
+      (ד) הוכיחו שלכל $x>0$: $\frac12\left(\frac{1}{\sqrt x}-1\right)<f(x)\le\frac{\pi}{2\sqrt x}$. בפרט $f$ אינה חסומה, אבל $\sqrt x\,f(x)$ חסומה.
+    answer: '(ב) $M_n=\frac{1}{n^2a}$ ב-$[a,\infty)$; ב-$(0,a]$ האיבר ב-$x=\frac1{n^2}$ הוא $\frac12$. (ג) מסקנה 4.3.3 על $S_N$. (ד) ספירת האיברים שלפחות $\frac12$, והשוואה לאינטגרל.'
+    solution:
+      - kind: idea
+        text: >-
+          רחוק מ-$0$ האיבר קטן כמו $\frac{1}{n^2x}$, ומבחן ה-M עובד. ליד $0$ הנקודה $\frac{1}{n^2}$ זזה עם $n$ ונותנת איבר $\frac12$,
+          והתנאי ההכרחי נכשל. הרציפות מקומית (מסקנה 4.3.3), ולכן מספיקה ההתכנסות במידה שווה הרחק מ-$0$. ב-(ד), כ-$\frac{1}{\sqrt x}$
+          איברים הם לפחות $\frac12$, ואת כולם יחד חוסם האינטגרל של $\frac{1}{1+t^2x}$, שהפונקציה הקדומה שלו היא $\arctan$.
+      - kind: step
+        text: >-
+          (א) יהי $x>0$. $0<\frac{1}{1+n^2x}<\frac{1}{n^2x}$, ו-$\sum\frac1{n^2}$ מתכנס; לפי מבחן ההשוואה הטור מתכנס. ב-$x=0$
+          כל האיברים $1$, ולכן הם אינם שואפים ל-$0$, והטור מתבדר (משפט 3.2.4 באינפי 1).
+      - kind: step
+        text: >-
+          (ב) יהי $a>0$. לכל $x\ge a$: $0<\frac{1}{1+n^2x}\le\frac{1}{n^2a}=M_n$, ו-$\sum M_n<\infty$; לפי משפט 5.1.4 הטור מתכנס
+          במידה שווה ב-$[a,\infty)$. ב-$(0,a]$: לכל $n\ge\frac{1}{\sqrt a}$, הנקודה $\frac{1}{n^2}$ נמצאת ב-$(0,a]$, והאיבר ה-$n$ שם
+          הוא $\frac{1}{1+1}=\frac12$. לכן $\sup_{(0,a]}|f_n|\ge\frac12$ לכל $n$ גדול, ולפי מסקנה 5.1.3 ההתכנסות ב-$(0,a]$ אינה
+          במידה שווה.
+      - kind: step
+        text: >-
+          (ג) כל $S_N$ רציפה ב-$(0,\infty)$ (סכום סופי של רציפות, משפט 5.1.6 באינפי 1). יהי $x_0>0$, ו-$r=\frac{x_0}{2}$. הסביבה
+          $(x_0-r,x_0+r)$ מוכלת בקרן $\left[\frac{x_0}{2},\infty\right)$, ולפי (ב) עם $a=\frac{x_0}{2}$ וטענה 4.2.4 (א)
+          $S_N\rightrightarrows f$ בה. לפי מסקנה 4.3.3 (רציפות היא תכונה מקומית), $f$ רציפה ב-$(0,\infty)$.
+      - kind: step
+        text: >-
+          (ד) מלמטה: יהי $x>0$, ו-$K=\left\lfloor\frac{1}{\sqrt x}\right\rfloor$, מספר האינדקסים $n\in\mathbb{N}$ עם $n\le\frac{1}{\sqrt x}$.
+          לכל $n$ כזה $n^2x\le1$, ולכן $\frac{1}{1+n^2x}\ge\frac12$. כל שאר האיברים חיוביים, ולכן $f(x)\ge\frac K2>\frac12\left(\frac1{\sqrt x}-1\right)$
+          (כי $K>\frac1{\sqrt x}-1$).
+      - kind: step
+        text: >-
+          מלמעלה: $g(t)=\frac{1}{1+t^2x}$ חיובית ויורדת ב-$[0,\infty)$. לכל $n\ge1$, על הקטע $[n-1,n]$ מתקיים $g\ge g(n)$, ולפי
+          משפט 1.4.7 (א): $g(n)\le\int_{n-1}^{n}g$. נסכם (משפט 1.4.3): $S_N(x)\le\int_0^Ng$. הפונקציה $\frac{\arctan(t\sqrt x)}{\sqrt x}$
+          היא פונקציה קדומה של $g$, ולפי משפט 1.5.5 (ניוטון-לייבניץ) $\int_0^Ng=\frac{\arctan(N\sqrt x)}{\sqrt x}<\frac{\pi}{2\sqrt x}$.
+      - kind: step
+        text: >-
+          לכן $S_N(x)<\frac{\pi}{2\sqrt x}$ לכל $N$, ו-$S_N(x)\to f(x)$; לפי משפט 2.5.1 באינפי 1 (שימור אי-שוויון חלש),
+          $f(x)\le\frac{\pi}{2\sqrt x}$. (בגבול אי-שוויון חזק יכול להפוך לשוויון, ולכן כאן כתוב $\le$.)
+      - kind: check
+        text: >-
+          בדיקה מספרית: $f(0.01)\approx15.208$, בין $4.5$ ל-$15.708$; $f(0.0001)\approx156.58$, בין $49.5$ ל-$157.08$. החסם העליון
+          כמעט הדוק ליד $0$, ו-$\sqrt x\,f(x)\to\frac\pi2$ לפי הבדיקה (לא הוכחנו את הגבול). ו-(ד) נותן הוכחה נוספת ל-(ב): אילו
+          ההתכנסות הייתה במידה שווה ב-$(0,a]$, הסכום, כגבול במידה שווה של הפונקציות החסומות $S_N$, היה חסום שם (תרגיל W-5.1-07).
+      - kind: result
+        text: 'מתכנס ב-$(0,\infty)$; במידה שווה בכל $[a,\infty)$ ולא ב-$(0,a]$; $f$ רציפה; $\frac12\left(\frac1{\sqrt x}-1\right)<f(x)\le\frac{\pi}{2\sqrt x}$.'
+    source:
+      name: "Walter Rudin, Principles of Mathematical Analysis, 3rd ed. (the exercise quoted with its number in W. Wu, Selected Solutions to Rudin's Principles of Mathematical Analysis)"
+      year: 1976
+      problem: 'Chapter 7, Exercise 4'
+      url: 'https://pages.cs.wisc.edu/~wentaowu/other-docs/POMA_Solution_Sheet.pdf'
+      verified: '2026-12-09'
+      adapted: true
+    # The source (read in Wu's sheet 2026-12-09) asks for which x the series converges absolutely, on which intervals it
+    # converges and fails to converge uniformly, whether f is continuous wherever the series converges, and whether f is
+    # bounded, with x on the whole line. Adapted: x > 0 only (for x < 0 a term is undefined at x = −1/k²), and the bounds
+    # of (ד) are added.

@@ -1,0 +1,539 @@
+# Workbook of lesson 5.2 — the uniform Dirichlet and Abel tests.
+# Objectives (src/course.ts):
+#   OBJ-5.2-1  state and prove the uniform Dirichlet test
+#   OBJ-5.2-2  state the uniform Abel test and apply it
+#   OBJ-5.2-3  decide uniform convergence of series like sum sin(nx)/n on different intervals
+# Written 2026-12-09. Numbers recomputed with mpmath / sympy on 2026-12-09 (scratchpad l52.py and inline runs):
+# W-01 2/(2N+1) = 0.0952 at N = 10; W-07 block Σ_{k=n+1}^{2n} cos(kπ/(6n))/√k = 0.35355 (= the bound √n/(2√2) at n = 1),
+# 1.2018, 2.5715, 5.8519 at n = 1, 5, 20, 100 (bounds 0.3536, 0.7906, 1.5811, 3.5355); W-08 with ε = 1/4: (n, m) = (1, 3),
+# (3, 9), (10, 50) give blocks 0.4689, 0.4029, 0.4293 at π/(3m), and the short block Σ_{k=n+1}^{2n} at π/(6n) is 0.1727,
+# 0.1007, 0.0691 at n = 10, 100, 1000 (tends to 0); W-09 block at 1 − 1/(2n): 0.1768 (= bound at n = 1), 0.7893, 1.7392,
+# 3.9864 at n = 1, 5, 20, 100, and (1 − 1/(2n))^{2n} ≥ 1/4 (0.25, 0.3487, 0.3632, 0.3670); W-10 f_1..f_5 = 0, 1.06066,
+# 0.38490, 0.625, 0.35777.
+# Challenge sources (both opened 2026-12-09): CUHK MATH 2068 Homework 11 solutions (PDF, posted 29 April 2022), Problem 2;
+# T. W. Chaundy and A. E. Jolliffe, Proc. London Math. Soc. 1916, pp. 214-216 (Zenodo scan, text layer read).
+lesson: '5.2'
+practice:
+  - id: W-5.2-01
+    level: basic
+    objectives: [OBJ-5.2-1]
+    prompt: >-
+      הוכיחו שהטור $\sum_{n=1}^{\infty}\frac{(-1)^n}{2n+\sin x}$ מתכנס במידה שווה בישר, עם
+      $\sup_{x\in\mathbb{R}}|R_N(x)|\le\frac{2}{2N+1}$, ושאינו מתכנס בהחלט באף נקודה.
+    answer: 'דיריכלה עם $g_n=(-1)^n$ ($|G_n|\le1$) ו-$f_n=\frac1{2n+\sin x}$ (יורדת, $\sup f_n=\frac1{2n-1}$); $\frac1{2n+\sin x}\ge\frac1{3n}$.'
+    solution:
+      - kind: idea
+        text: >-
+          הסימן המתחלף נותן סכומים חלקיים חסומים, ו-$\frac{1}{2n+\sin x}$ יורדת ב-$n$ בכל נקודה. נשאר לחסום את הגורם בלי
+          תלות ב-$x$: המכנה לפחות $2n-1$.
+      - kind: step
+        text: >-
+          $G_n=\sum_{k=1}^n(-1)^k$ שווה $-1$ כש-$n$ אי-זוגי ו-$0$ כש-$n$ זוגי, ולכן $|G_n|\le1=M$ לכל $n$ ולכל $x$: זו ההנחה
+          (א) של משפט 5.2.1.
+      - kind: step
+        text: >-
+          $\sin x\ge-1$, ולכן $2n+\sin x\ge2n-1\ge1>0$: $f_n(x)=\frac{1}{2n+\sin x}$ מוגדרת וחיובית. המכנה עולה ב-$n$, ולכן
+          $f_n(x)$ יורדת ב-$n$ בכל נקודה: ההנחה (ב).
+      - kind: step
+        text: >-
+          $0<f_n(x)\le\frac{1}{2n-1}$, עם שוויון כש-$\sin x=-1$ (למשל $x=-\frac\pi2$). לכן
+          $\sup_xf_n(x)=\frac1{2n-1}\to0$, ולפי משפט 4.2.2 $f_n\rightrightarrows0$: ההנחה (ג).
+      - kind: theorem
+        text: >-
+          לפי משפט 5.2.1 הטור מתכנס במידה שווה בישר, ו-$\sup|R_N|\le2M\sup f_{N+1}=\frac{2}{2(N+1)-1}=\frac{2}{2N+1}$.
+      - kind: step
+        text: >-
+          לא בהחלט: $2n+\sin x\le2n+1\le3n$, ולכן $\frac{1}{2n+\sin x}\ge\frac{1}{3n}$. $\sum\frac1{3n}=\infty$ (טענה 3.2.5 באינפי
+          1), ולפי מבחן ההשוואה (משפט 3.4.2 באינפי 1) $\sum\frac1{2n+\sin x}=\infty$ בכל $x$.
+      - kind: check
+        text: >-
+          ב-$N=10$ החסם הוא $\frac2{21}\approx0.095$. משפט לייבניץ בכל נקודה (מסקנה 3.7.2 (א) באינפי 1) נותן את החסם הטוב פי
+          $2$, $\frac{1}{2N+2+\sin x}\le\frac{1}{2N+1}$, וגם הוא אינו תלוי ב-$x$. ומבחן ה-M אינו חל: $\sum\frac1{2n-1}=\infty$.
+      - kind: result
+        text: 'הטור מתכנס במידה שווה בישר עם $\sup|R_N|\le\frac2{2N+1}$, ואינו מתכנס בהחלט באף נקודה.'
+
+  - id: W-5.2-02
+    level: basic
+    objectives: [OBJ-5.2-2]
+    prompt: >-
+      (א) הוכיחו שהטור $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}\,x^{1/n}$ מתכנס במידה שווה בקטע $[0,1]$.
+
+      (ב) באינפי 1 הוכחנו את מבחן אבל (משפט 3.8.6) כך: $a_n\to a$, ומפעילים את דיריכלה על $a_n-a$. הראו שכאן, עם
+      $f_n(x)=x^{1/n}$ ופונקציית הגבול שלה $f$, ההפרש $f_n-f$ אינו שואף ל-$0$ במידה שווה ב-$[0,1]$.
+    answer: '(א) אבל: $g_n=\frac{(-1)^{n+1}}n$, $f_n=x^{1/n}$ עולה ב-$n$ ו-$0\le f_n\le1$; (ב) $f=1$ ב-$(0,1]$ ו-$f(0)=0$: גבול לא רציף של פונקציות רציפות.'
+    solution:
+      - kind: idea
+        text: >-
+          את הסימנים ואת $\frac1n$ נותנים לטור המספרים $\sum\frac{(-1)^{n+1}}{n}$, שמתכנס במידה שווה כי אינו תלוי ב-$x$; הגורם
+          $x^{1/n}$ חסום ב-$1$ ועולה ב-$n$ בכל נקודה. ב-(ב): הגבול קופץ ב-$0$.
+      - kind: step
+        text: >-
+          (א) $\frac1n$ יורדת לאפס, ולכן $\sum\frac{(-1)^{n+1}}{n}$ מתכנס (משפט 3.7.1 באינפי 1). הזנב שלו הוא מספר שאינו תלוי
+          ב-$x$ ושואף ל-$0$, ולכן ההתכנסות במידה שווה ב-$[0,1]$ (משפט 4.2.2): ההנחה (א) של משפט 5.2.3.
+      - kind: step
+        text: >-
+          (א) מונוטוניות: ב-$x=0$, $f_n(0)=0$ לכל $n$; ב-$x=1$, $f_n(1)=1$. ב-$0<x<1$: $x^{1/n}=e^{(\ln x)/n}$ עם $\ln x<0$, ולכן
+          $\frac{\ln x}{n}$ עולה ב-$n$, ו-$e^t$ עולה: $f_n(x)$ עולה ב-$n$. בכל נקודה הסדרה מונוטונית.
+      - kind: step
+        text: >-
+          (א) חסימות: $0\le x^{1/n}\le1$ לכל $x\in[0,1]$ ולכל $n$, כלומר $K=1$. לפי משפט 5.2.3 הטור מתכנס במידה שווה ב-$[0,1]$.
+      - kind: step
+        text: >-
+          (ב) ל-$0<x\le1$: $x^{1/n}\to1$ (טענה 2.8.2 באינפי 1), ו-$f_n(0)=0$. לכן $f=1$ ב-$(0,1]$ ו-$f(0)=0$: $f$ אינה רציפה
+          ב-$0$. כל $f_n$ רציפה ב-$[0,1]$, ולפי מסקנה 4.3.2 (גבול לא רציף של רציפות מוכיח אי-התכנסות במידה שווה) $f_n\not\rightrightarrows f$,
+          כלומר $f_n-f$ אינו שואף ל-$0$ במידה שווה.
+      - kind: check
+        text: >-
+          לכן ההנחה (ג) של משפט 5.2.1 אינה מתקיימת עבור $f_n-f$, והדרך של אינפי 1 נחסמת. ההוכחה של משפט 5.2.3 אינה עוברת
+          דרך הגבול $f$ כלל: היא משתמשת רק בחסם $K$ ובמונוטוניות, בלמה 5.2.2.
+      - kind: result
+        text: '(א) הטור מתכנס במידה שווה ב-$[0,1]$ (מבחן אבל); (ב) $f_n\to f$ נקודתית ולא במידה שווה, כי $f$ קופצת ב-$0$.'
+
+  - id: W-5.2-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.2-1]
+    prompt: >-
+      תהיינה $f_n:I\to\mathbb{R}$, כך שלכל $x\in I$ הסדרה $f_n(x)$ יורדת ב-$n$, ו-$f_n\rightrightarrows0$ ב-$I$.
+
+      (א) הוכיחו שהטור $\sum_{n=1}^{\infty}(-1)^{n+1}f_n$ מתכנס במידה שווה ב-$I$, עם $\sup_{x\in I}|R_N(x)|\le2\sup_{x\in I}f_{N+1}(x)$.
+
+      (ב) הסבירו למה בעצם $\sup_{x\in I}|R_N(x)|\le\sup_{x\in I}f_{N+1}(x)$.
+
+      (ג) הוכיחו בעזרת (א) שהטור $\sum_{n=1}^{\infty}(-1)^{n+1}\frac{x^2}{1+nx^2}$ מתכנס במידה שווה בישר.
+    answer: '(א) משפט 5.2.1 עם $g_n=(-1)^{n+1}$, $M=1$; (ב) מסקנה 3.7.2 (א) באינפי 1 בכל נקודה; (ג) $f_n=\frac{x^2}{1+nx^2}$ יורדת ו-$\sup f_n=\frac1n$.'
+    solution:
+      - kind: idea
+        text: >-
+          זה מבחן לייבניץ לטורי פונקציות, והוא מקרה פרטי של מבחן דיריכלה במידה שווה עם $g_n=(-1)^{n+1}$. הערכת השגיאה של
+          לייבניץ בכל נקודה טובה פי $2$ מזו של דיריכלה.
+      - kind: step
+        text: >-
+          (א) $G_n=\sum_{k=1}^n(-1)^{k+1}$ שווה $1$ או $0$, ולכן $|G_n|\le1$. ההנחות (ב) ו-(ג) של משפט 5.2.1 נתונות. לפי המשפט
+          הטור מתכנס במידה שווה, עם $\sup|R_N|\le2\cdot1\cdot\sup|f_{N+1}|$. $f_n(x)$ יורדת ל-$0$, ולכן $f_n(x)\ge0$
+          (משפט 2.5.1 באינפי 1), ו-$|f_{N+1}|=f_{N+1}$.
+      - kind: step
+        text: >-
+          (ב) יהי $x\in I$. $f_n(x)$ יורדת ושואפת ל-$0$, ולפי מסקנה 3.7.2 (א) באינפי 1 $|R_N(x)|\le f_{N+1}(x)\le\sup_If_{N+1}$.
+          החסם אינו תלוי ב-$x$, ולכן הוא חוסם את $\sup_I|R_N|$.
+      - kind: step
+        text: >-
+          (ג) $f_n(x)=\frac{x^2}{1+nx^2}\ge0$. ב-$x=0$ כולן $0$; ב-$x\ne0$ המכנה עולה ב-$n$, ולכן $f_n(x)$ יורדת. ו-$1+nx^2>nx^2$,
+          ולכן $f_n(x)<\frac1n$ ל-$x\ne0$: $\sup_xf_n\le\frac1n\to0$, ולפי משפט 4.2.2 $f_n\rightrightarrows0$. לפי (א) הטור
+          מתכנס במידה שווה בישר, ולפי (ב) $\sup|R_N|\le\frac{1}{N+1}$.
+      - kind: check
+        text: >-
+          ב-(ג) הסופרמום $\frac1n$ אינו מתקבל: $\frac{x^2}{1+nx^2}=\frac{1}{n+1/x^2}$ עולה ב-$|x|$ ושואף ל-$\frac1n$ כש-$|x|\to\infty$.
+          ומבחן ה-M אינו חל ($\sum\frac1n=\infty$); בנקודה $x\ne0$ גם אין התכנסות בהחלט, כי $\frac{x^2}{1+nx^2}\ge\frac{x^2}{n(1+x^2)}$.
+      - kind: result
+        text: '(א) מתכנס במידה שווה, $\sup|R_N|\le2\sup f_{N+1}$; (ב) לייבניץ נותן $\sup f_{N+1}$; (ג) מתכנס במידה שווה בישר, $\sup|R_N|\le\frac{1}{N+1}$.'
+
+  - id: W-5.2-04
+    level: mid
+    objectives: [OBJ-5.2-1]
+    prompt: >-
+      נתון הטור $\sum_{n=1}^{\infty}\frac{(-1)^nx}{n+x}$.
+
+      (א) יהי $L>0$. הוכיחו שהטור מתכנס במידה שווה בקטע $[0,L]$, עם $\sup_{[0,L]}|R_N|\le\frac{L}{N+1+L}$.
+
+      (ב) הוכיחו שהטור מתכנס בכל נקודה של $[0,\infty)$, ושבקרן $[0,\infty)$ ההתכנסות אינה במידה שווה.
+    answer: '(א) $f_n=\frac{x}{n+x}$ יורדת ב-$n$, $\sup_{[0,L]}f_n=\frac{L}{n+L}$; (ב) לייבניץ בכל נקודה; האיבר ב-$x=n$ הוא $\pm\frac12$.'
+    solution:
+      - kind: idea
+        text: >-
+          לייבניץ במידה שווה (מבחן דיריכלה עם $g_n=(-1)^n$): $\frac{x}{n+x}$ יורדת ב-$n$, והסופרמום שלה ב-$[0,L]$ הוא הערך בקצה
+          $L$. בקרן כולה הנקודה $x=n$ מחזיקה את האיבר הכללי בגודל $\frac12$.
+      - kind: step
+        text: >-
+          (א) $f_n(x)=\frac{x}{n+x}$: ב-$x=0$ כולן $0$; ב-$x>0$ המכנה עולה ב-$n$, ולכן $f_n(x)$ יורדת. $f_n(x)=1-\frac{n}{n+x}$
+          עולה ב-$x$, ולכן $\sup_{[0,L]}f_n=\frac{L}{n+L}\le\frac Ln\to0$, ולפי משפט 4.2.2 $f_n\rightrightarrows0$ ב-$[0,L]$.
+      - kind: step
+        text: >-
+          (א) $G_n=\sum_{k=1}^n(-1)^k\in\{-1,0\}$, $|G_n|\le1$. לפי משפט 5.2.1 הטור מתכנס במידה שווה ב-$[0,L]$. ובכל נקודה,
+          לפי מסקנה 3.7.2 (א) באינפי 1 (הטור הוא מינוס טור לייבניץ), $|R_N(x)|\le f_{N+1}(x)\le\frac{L}{N+1+L}$.
+      - kind: step
+        text: >-
+          (ב) יהי $x\ge0$. לפי (א) עם $L=x+1$ (או ישירות לפי משפט 3.7.1 באינפי 1) הטור מתכנס ב-$x$.
+      - kind: step
+        text: >-
+          (ב) לכל $n$, הנקודה $x=n$ בקרן נותנת $\left|\frac{(-1)^nn}{n+n}\right|=\frac12$, ולכן
+          $\sup_{x\ge0}\left|\frac{(-1)^nx}{n+x}\right|\ge\frac12$ לכל $n$. האיבר הכללי אינו שואף ל-$0$ במידה שווה, ולפי מסקנה
+          5.1.3 ההתכנסות בקרן אינה במידה שווה.
+      - kind: check
+        text: >-
+          ב-$L=10$ ו-$N=99$: $\frac{10}{110}\approx0.091$. החסם גדל עם $L$ ושואף ל-$1$ כש-$L\to\infty$: בדיוק מה ש-(ב) צופה.
+          הטור מתכנס במידה שווה בכל קטע $[0,L]$, והאיחוד שלהם, הקרן, אינו שומר על זה (טענה 4.2.4 מדברת רק על איחוד סופי).
+      - kind: result
+        text: '(א) במידה שווה בכל $[0,L]$, $\sup|R_N|\le\frac{L}{N+1+L}$; (ב) מתכנס בכל $x\ge0$, ולא במידה שווה בקרן.'
+
+  - id: W-5.2-05
+    level: mid
+    objectives: [OBJ-5.2-2]
+    prompt: >-
+      הוכיחו שהטור $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n+x}\cdot\frac{nx}{1+nx}$ מתכנס במידה שווה בקרן $[0,\infty)$,
+      והוכיחו שבכל $x>0$ הוא אינו מתכנס בהחלט.
+    answer: 'אבל: $g_n=\frac{(-1)^{n+1}}{n+x}$ (טענה 5.1.5 (א)), $f_n=\frac{nx}{1+nx}$ עולה ב-$n$, $0\le f_n<1$; האיבר לפחות $\frac{x}{(1+x)^2n}$.'
+    solution:
+      - kind: idea
+        text: >-
+          $\sum\frac{(-1)^{n+1}}{n+x}$ כבר ידוע כמתכנס במידה שווה בקרן (טענה 5.1.5 (א)). הגורם $\frac{nx}{1+nx}$ עולה ב-$n$
+          וחסום ב-$1$: מבחן אבל, עם טור $\sum g_n$ שתלוי באמת ב-$x$.
+      - kind: step
+        text: >-
+          ההנחה (א) של משפט 5.2.3: לפי טענה 5.1.5 (א), $\sum\frac{(-1)^{n+1}}{n+x}$ מתכנס במידה שווה ב-$[0,\infty)$ עם
+          $\sup|R_N|\le\frac1{N+1}$.
+      - kind: step
+        text: >-
+          ההנחות (ב) ו-(ג): $f_n(x)=\frac{nx}{1+nx}=1-\frac{1}{1+nx}$. ב-$x=0$ כולן $0$; ב-$x>0$, $1+nx$ עולה ב-$n$, ולכן $f_n(x)$
+          עולה. ו-$0\le f_n(x)<1$, כלומר $K=1$.
+      - kind: theorem
+        text: 'לפי משפט 5.2.3 הטור מתכנס במידה שווה בקרן $[0,\infty)$.'
+      - kind: step
+        text: >-
+          לא בהחלט: יהי $x>0$. $f_n(x)\ge f_1(x)=\frac{x}{1+x}$ (עולה), ו-$n+x\le n(1+x)$, ולכן
+          $\left|\frac{(-1)^{n+1}}{n+x}f_n(x)\right|\ge\frac{x}{(1+x)^2}\cdot\frac1n$. לפי טענה 3.2.5 ומשפט 3.4.2 באינפי 1, הטור
+          של הערכים המוחלטים מתבדר.
+      - kind: check
+        text: >-
+          הגבול של $f_n$ הוא $1$ ב-$x>0$ ו-$0$ ב-$x=0$, וההתכנסות שלו אינה במידה שווה (דוגמה 3 בשיעור 4.2): הדרך של אינפי 1,
+          דיריכלה על $f_n-f$, אינה עובדת כאן, ולמה 5.2.2 כן. ב-$x=0$ כל האיברים $0$.
+      - kind: result
+        text: 'הטור מתכנס במידה שווה בקרן $[0,\infty)$, ובכל $x>0$ אינו מתכנס בהחלט.'
+
+  - id: W-5.2-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.2-2, OBJ-5.2-1]
+    prompt: >-
+      ההנחה (א) של מבחן אבל ($\sum g_n$ מתכנס במידה שווה) וההנחה (א) של מבחן דיריכלה (הסכומים החלקיים $G_n$ חסומים במשותף):
+      מה הקשר ביניהן?
+
+      (א) הפריכו: אם $\sum g_n$ מתכנס במידה שווה ב-$I$, אז $G_n$ חסומים במשותף ב-$I$.
+
+      (ב) הוכיחו: אם בנוסף כל $g_n$ חסומה ב-$I$, אז $G_n$ חסומים במשותף ב-$I$.
+
+      (ג) הפריכו את הכיוון ההפוך: יש $g_n$ חסומות שהסכומים החלקיים שלהן חסומים במשותף, ו-$\sum g_n$ אינו מתכנס אפילו נקודתית.
+    answer: '(א) $g_1(x)=x$, $g_n=0$ ל-$n\ge2$, בישר; (ב) $\varepsilon=1$ בקריטריון קושי ומקסימום של מספר סופי של חסמים; (ג) $g_n=(-1)^{n+1}$.'
+    solution:
+      - kind: idea
+        text: >-
+          התכנסות במידה שווה שולטת רק בזנב: מ-$N$ והלאה $G_n$ קרובים זה לזה בכל הנקודות. את מספר סופי של הסכומים הראשונים
+          היא לא חוסמת, ולכן צריך שכל אחד מהם יהיה חסום.
+      - kind: step
+        text: >-
+          (א) ב-$I=\mathbb{R}$: $g_1(x)=x$ ו-$g_n\equiv0$ ל-$n\ge2$. אז $G_n(x)=x$ לכל $n$, ו-$G_n\rightrightarrows x$ (ההפרש $0$),
+          כלומר $\sum g_n$ מתכנס במידה שווה. אבל $G_1(x)=x$ אינה חסומה בישר.
+      - kind: step
+        text: >-
+          (ב) כל $G_n$ סכום סופי של פונקציות חסומות, ולכן חסומה: $|G_n|\le C_n$ ב-$I$. לפי טענה 5.1.2 עם $\varepsilon=1$ יש $N$
+          כך ש-$|G_n(x)-G_{N+1}(x)|<1$ לכל $n>N+1$ ולכל $x\in I$ (זה בלוק של הטור).
+      - kind: step
+        text: >-
+          (ב) לכן לכל $n>N$ ולכל $x$: $|G_n(x)|\le|G_{N+1}(x)|+1\le C_{N+1}+1$. עם $M=\max(C_1,\dots,C_N,C_{N+1}+1)$, מקסימום של
+          מספר סופי של מספרים, $|G_n(x)|\le M$ לכל $n$ ולכל $x\in I$.
+      - kind: step
+        text: >-
+          (ג) $g_n=(-1)^{n+1}$ (פונקציות קבועות): $G_n\in\{0,1\}$, חסומים במשותף ב-$1$, אבל $g_n\not\to0$, ולפי משפט 3.2.4
+          באינפי 1 $\sum g_n$ מתבדר בכל נקודה.
+      - kind: check
+        text: >-
+          מסקנה: כשה-$g_n$ חסומות, ההנחה של אבל על $\sum g_n$ חזקה מזו של דיריכלה; את החולשה של $f_n$ (רק חסומות, לא שואפות
+          ל-$0$) היא משלמת בהתכנסות של $\sum g_n$. בהוכחה של משפט 5.2.3 השתמשנו בבלוקים של $\sum g_n$, לא ב-$G_n$ עצמם, ולכן
+          לא היינו צריכים את (ב).
+      - kind: result
+        text: '(א) לא נכון; (ב) נכון כשכל $g_n$ חסומה; (ג) הכיוון ההפוך לא נכון.'
+
+  - id: W-5.2-07
+    level: mid
+    objectives: [OBJ-5.2-3]
+    prompt: >-
+      באילו מהקבוצות הבאות הטור $\sum_{n=1}^{\infty}\frac{\cos nx}{\sqrt n}$ מתכנס במידה שווה? הוכיחו כל תשובה.
+
+      (א) $[1,6]$. (ב) $\left[2\pi+\frac12,\,4\pi-\frac12\right]$. (ג) $(0,1]$. (ד) $[3,7]$.
+    answer: '(א), (ב) כן (טענה 5.2.4 והזזה ב-$2\pi$); (ג) לא: הבלוק ב-$\frac{\pi}{6n}$ לפחות $\frac{\sqrt n}{2\sqrt2}$; (ד) לא: ב-$2\pi$ הטור מתבדר.'
+    solution:
+      - kind: idea
+        text: >-
+          הבעיה היחידה היא הכפולות של $2\pi$, שם $\sum\cos kx$ אינו חסום. קטע סגור שרחוק מהן מוכל, אחרי הזזה, ב-$[\delta,2\pi-\delta]$;
+          קטע שמתקרב לאחת מהן נכשל בבלוק; וקטע שמכיל אחת מהן נכשל כבר בנקודה.
+      - kind: step
+        text: >-
+          (א) $0<1$ ו-$6<2\pi\approx6.283$, ולכן עם $\delta=\min(1,2\pi-6)>0$ (וגם $\delta<\pi$): $[1,6]\subseteq[\delta,2\pi-\delta]$.
+          $\frac1{\sqrt n}$ יורדת לאפס, ולפי טענה 5.2.4 וטענה 4.2.4 (א) הטור מתכנס במידה שווה ב-$[1,6]$.
+      - kind: step
+        text: >-
+          (ב) כל איבר מחזורי במחזור $2\pi$, ולכן הזנב בנקודה $x$ שווה לזנב ב-$x-2\pi$, וההזזה מעבירה את הקטע ל-$\left[\frac12,2\pi-\frac12\right]$.
+          לפי טענה 5.2.4 עם $\delta=\frac12$ ההתכנסות שם במידה שווה, ולכן גם ב-(ב), עם אותו חסם $\frac{2}{\sqrt{N+1}\sin(1/4)}$.
+      - kind: step
+        text: >-
+          (ג) יהי $n\in\mathbb{N}$, ו-$x_n=\frac{\pi}{6n}\in(0,1]$ (כי $\frac\pi6<1$). ל-$n<k\le2n$: $\frac\pi6<kx_n\le\frac\pi3$, ו-$\cos$
+          יורדת ב-$[0,\pi]$ (טענה 4.2.9א (ב) באינפי 1), ולכן $\cos(kx_n)\ge\cos\frac\pi3=\frac12$; ו-$\frac1{\sqrt k}\ge\frac1{\sqrt{2n}}$.
+          הבלוק $\sum_{k=n+1}^{2n}\frac{\cos kx_n}{\sqrt k}\ge n\cdot\frac12\cdot\frac{1}{\sqrt{2n}}=\frac{\sqrt n}{2\sqrt2}\ge\frac{1}{2\sqrt2}$.
+      - kind: step
+        text: >-
+          (ג) לפי טענה 5.1.2 עם $\varepsilon=\frac1{2\sqrt2}$: לכל $N$, עם $n=N+1$, $m=2n$ והנקודה $x_n$, הבלוק אינו קטן מ-$\varepsilon$.
+          ההתכנסות ב-$(0,1]$ אינה במידה שווה (אף שהיא נקודתית, לפי טענה 3.8.7 (ב) באינפי 1).
+      - kind: step
+        text: >-
+          (ד) $2\pi\in[3,7]$, ושם $\cos(2\pi n)=1$, והטור הוא $\sum\frac1{\sqrt n}=\infty$ (מסקנה 3.5.2 באינפי 1). אין התכנסות
+          בנקודה הזו, ולכן אין התכנסות במידה שווה בקטע.
+      - kind: check
+        text: >-
+          בדיקה מספרית של הבלוק ב-(ג): $0.354$, $1.20$, $2.57$, $5.85$ ב-$n=1,5,20,100$, מול החסם $0.354$, $0.79$, $1.58$, $3.54$
+          (ב-$n=1$ יש שוויון: הבלוק הוא איבר אחד, $\frac{\cos(\pi/3)}{\sqrt2}$).
+      - kind: result
+        text: 'במידה שווה ב-(א) וב-(ב); לא ב-(ג) (בלוק) ולא ב-(ד) (התבדרות ב-$2\pi$).'
+
+  - id: W-5.2-08
+    level: exam
+    objectives: [OBJ-5.2-3, OBJ-5.2-1]
+    prompt: >-
+      נתון הטור $\sum_{n=1}^{\infty}\frac{\cos nx}{n\ln(n+1)}$.
+
+      (א) הוכיחו שהוא מתבדר ב-$x=0$.
+
+      (ב) הוכיחו שלכל $0<\delta<\pi$ הוא מתכנס במידה שווה ב-$[\delta,2\pi-\delta]$.
+
+      (ג) הוכיחו שבקטע $(0,\pi]$ הוא מתכנס בכל נקודה, אבל לא במידה שווה. (רמז: הבלוק מ-$n+1$ עד $2n$ אינו מספיק כאן; קחו
+      בלוק ארוך יותר.)
+    answer: '(א) השוואה ל-$\sum_{m\ge2}\frac{1}{m\ln m}=\infty$; (ב) טענה 5.2.4; (ג) לכל $n$ יש $m$ עם $\sum_{k=n+1}^m\frac{1}{k\ln(k+1)}\ge\frac12$, והבלוק ב-$\frac{\pi}{3m}$ לפחות $\frac14$.'
+    solution:
+      - kind: idea
+        text: >-
+          ב-$0$ הטור הוא טור חיובי שמתבדר לאט. זה גם מה שמפיל את המידה השווה ליד $0$: בנקודה קטנה מספיק, כל הקוסינוסים בבלוק
+          ארוך לפחות $\frac12$, והבלוק הוא חצי מקטע של טור מתבדר, שאפשר לבחור גדול כרצוננו.
+      - kind: step
+        text: >-
+          (א) ב-$x=0$ האיבר הוא $\frac{1}{n\ln(n+1)}\ge\frac{1}{(n+1)\ln(n+1)}$. עם $m=n+1$: $\sum_{m\ge2}\frac{1}{m\ln m}$ מתבדר
+          (מסקנה 3.5.3 (ב) באינפי 1 עם $p=1$), ולפי מבחן ההשוואה (משפט 3.4.2 באינפי 1) גם הטור שלנו.
+      - kind: step
+        text: >-
+          (ב) $a_n=\frac{1}{n\ln(n+1)}$: $n$ ו-$\ln(n+1)$ חיוביים ועולים, ולכן $a_n$ יורדת, ו-$a_n\le\frac{1}{n\ln2}\to0$. לפי טענה
+          5.2.4 הטור מתכנס במידה שווה ב-$[\delta,2\pi-\delta]$, עם $\sup|R_N|\le\frac{2}{(N+1)\ln(N+2)\sin(\delta/2)}$.
+      - kind: step
+        text: >-
+          (ג) בכל $x\in(0,\pi]$ הטור מתכנס לפי טענה 3.8.7 (ב) באינפי 1. נניח בשלילה שההתכנסות במידה שווה ב-$(0,\pi]$; לפי טענה
+          5.1.2 עם $\varepsilon=\frac14$ יש $N$ כך שכל בלוק $\sum_{k=n+1}^m$ עם $m>n>N$ קטן מ-$\frac14$ בכל $x\in(0,\pi]$.
+      - kind: step
+        text: >-
+          (ג) נקבע $n=N+1$. הטור החיובי $\sum\frac{1}{k\ln(k+1)}$ מתבדר (כמו ב-(א)), ולכן הסכומים החלקיים שלו אינם חסומים, ויש
+          $m>n$ עם $\sum_{k=n+1}^{m}\frac{1}{k\ln(k+1)}\ge\frac12$. נבחר $x=\frac{\pi}{3m}\in(0,\pi]$. לכל $n<k\le m$:
+          $0<kx\le\frac\pi3$, ולכן $\cos kx\ge\frac12$ ($\cos$ יורדת ב-$[0,\pi]$).
+      - kind: step
+        text: >-
+          (ג) לכן $\sum_{k=n+1}^{m}\frac{\cos kx}{k\ln(k+1)}\ge\frac12\sum_{k=n+1}^{m}\frac{1}{k\ln(k+1)}\ge\frac14$, בסתירה ל-$N$.
+          ההתכנסות ב-$(0,\pi]$ אינה במידה שווה.
+      - kind: check
+        text: >-
+          בדיקה מספרית: עם $(n,m)=(1,3)$, $(3,9)$, $(10,50)$ הבלוקים ב-$\frac{\pi}{3m}$ הם בערך $0.469$, $0.403$, $0.429$, כולם
+          לפחות $\frac14$. הבלוק הקצר ב-$\frac{\pi}{6n}$ הוא $0.173$, $0.101$, $0.069$ ב-$n=10,100,1000$ ושואף ל-$0$: הוא אינו
+          מכריע, וזו הסיבה לרמז. מבחן ה-M נכשל בכל קטע שמכיל את $\pi$ ($\sum\frac1{n\ln(n+1)}=\infty$), וזה לבדו לא היה מוכיח דבר.
+      - kind: result
+        text: '(א) מתבדר ב-$0$; (ב) במידה שווה בכל $[\delta,2\pi-\delta]$; (ג) נקודתית ב-$(0,\pi]$, לא במידה שווה.'
+
+  - id: W-5.2-09
+    level: exam
+    objectives: [OBJ-5.2-2, OBJ-5.2-3]
+    prompt: >-
+      (א) הוכיחו שהטור $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}x^n}{\sqrt n}$ מתכנס במידה שווה בקטע $[0,1]$.
+
+      (ב) הראו שמבחן ה-M אינו חל ב-$[0,1]$, ושב-$x=1$ הטור אינו מתכנס בהחלט.
+
+      (ג) הוכיחו שהטור $\sum_{n=1}^{\infty}\frac{x^n}{\sqrt n}$ מתכנס בכל נקודה של $[0,1)$, אבל לא במידה שווה.
+    answer: '(א) אבל: $g_n=\frac{(-1)^{n+1}}{\sqrt n}$, $f_n=x^n$ יורדת ו-$0\le x^n\le1$; (ב) $\sup\frac{x^n}{\sqrt n}=\frac1{\sqrt n}$; (ג) הבלוק ב-$1-\frac{1}{2n}$ לפחות $\frac{\sqrt n}{4\sqrt2}$.'
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) הסימן המתחלף ו-$\frac1{\sqrt n}$ הולכים לטור מספרים, ו-$x^n$ הוא גורם יורד וחסום: אבל. ב-(ג) אין סימן מתחלף, וליד
+          $1$ כל האיברים של בלוק ארוך גדולים בבת אחת; את $x^k$ חוסמים מלמטה באי-שוויון ברנולי.
+      - kind: step
+        text: >-
+          (א) $\sum\frac{(-1)^{n+1}}{\sqrt n}$ מתכנס (משפט 3.7.1 באינפי 1), ובמידה שווה כי אינו תלוי ב-$x$. לכל $x\in[0,1]$:
+          $x^{n+1}=x\cdot x^n\le x^n$, ו-$0\le x^n\le1$. לפי משפט 5.2.3, עם $K=1$, הטור מתכנס במידה שווה ב-$[0,1]$.
+      - kind: step
+        text: >-
+          (ב) $\frac{x^n}{\sqrt n}$ עולה ב-$x$, ולכן $\sup_{[0,1]}\frac{x^n}{\sqrt n}=\frac1{\sqrt n}$ (ב-$x=1$), ו-$\sum\frac1{\sqrt n}=\infty$
+          (מסקנה 3.5.2 באינפי 1): אין $M_n$ סכימים. אותו טור הוא הטור של הערכים המוחלטים ב-$x=1$.
+      - kind: step
+        text: >-
+          (ג) נקודתית: ל-$x\in[0,1)$, $0\le\frac{x^n}{\sqrt n}\le x^n$, ו-$\sum x^n$ מתכנס (טענה 3.2.2 באינפי 1); מבחן ההשוואה.
+      - kind: step
+        text: >-
+          (ג) יהי $n\in\mathbb{N}$, ו-$x_n=1-\frac{1}{2n}\in\left[\frac12,1\right)$. לפי אי-שוויון ברנולי (משפט 0.6.6 באינפי 1, עם
+          $-\frac{1}{2n}\ge-1$): $\left(1-\frac1{2n}\right)^n\ge1-\frac n{2n}=\frac12$, ולכן ל-$n<k\le2n$:
+          $x_n^k\ge x_n^{2n}=\left(\left(1-\frac1{2n}\right)^n\right)^2\ge\frac14$.
+      - kind: step
+        text: >-
+          (ג) הבלוק: $\sum_{k=n+1}^{2n}\frac{x_n^k}{\sqrt k}\ge n\cdot\frac14\cdot\frac{1}{\sqrt{2n}}=\frac{\sqrt n}{4\sqrt2}\ge\frac{1}{4\sqrt2}$.
+          לפי טענה 5.1.2 עם $\varepsilon=\frac1{4\sqrt2}$ (לכל $N$: $n=N+1$, $m=2n$, $x=x_n$) ההתכנסות ב-$[0,1)$ אינה במידה שווה.
+      - kind: check
+        text: >-
+          בדיקה מספרית של הבלוק ב-(ג): $0.177$, $0.789$, $1.74$, $3.99$ ב-$n=1,5,20,100$, מול החסם $0.177$, $0.395$, $0.791$, $1.77$.
+          ההשוואה בין (א) ל-(ג): אותם ערכים מוחלטים, ובכל זאת הסימן המתחלף הוא שמאפשר מידה שווה עד $1$, וגם ב-$1$ עצמו.
+      - kind: result
+        text: '(א) במידה שווה ב-$[0,1]$; (ב) מבחן ה-M אינו חל, ואין התכנסות בהחלט ב-$1$; (ג) נקודתית ב-$[0,1)$, לא במידה שווה.'
+
+  - id: W-5.2-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-5.2-1]
+    prompt: >-
+      במבחן דיריכלה אפשר להחליף את המונוטוניות בהנחה חלשה יותר. תהיינה $f_n,g_n:I\to\mathbb{R}$, ונניח: הסכומים החלקיים
+      $G_n$ חסומים במשותף ב-$M$; $f_n\rightrightarrows0$ ב-$I$; והטור $\sum_{n=1}^{\infty}|f_{n+1}-f_n|$ מתכנס במידה שווה ב-$I$.
+
+      (א) הוכיחו ש-$\sum f_ng_n$ מתכנס במידה שווה ב-$I$.
+
+      (ב) הוכיחו שמשפט 5.2.1 הוא מקרה פרטי: אם $f_n(x)$ מונוטונית בכל נקודה ו-$f_n\rightrightarrows0$, אז $\sum|f_{n+1}-f_n|$
+      מתכנס במידה שווה.
+
+      (ג) יהיו $f_n=\frac{1}{\sqrt n}+\frac{(-1)^n}{n^{3/2}}$ (מספרים). הראו ש-$(f_n)$ אינה מונוטונית, ובכל זאת (א) מוכיח
+      ש-$\sum f_n\sin nx$ מתכנס במידה שווה בכל $[\delta,2\pi-\delta]$.
+    answer: '(א) סכימה בחלקים: בלוק $\le M\big(|f_m|+|f_{n+1}|\big)+M\sum_{k=n+1}^{m-1}|f_{k+1}-f_k|$; (ב) הסכום טלסקופי, $|f_m-f_{n+1}|$; (ג) $f_1=0<f_2>f_3$, וסכום ההפרשים סופי.'
+    solution:
+      - kind: idea
+        text: >-
+          בהוכחה של דיריכלה המונוטוניות משמשת רק לחסום את $\sum|f_{k+1}-f_k|$ בבלוק. אם הסכום הזה קטן בבלוקים, בבת אחת לכל $x$,
+          אותה סכימה בחלקים עובדת.
+      - kind: step
+        text: >-
+          (א) יהיו $m>n\ge1$ ו-$x\in I$. לפי למה 3.8.4 (א) באינפי 1, עם $a_k=f_k(x)$, $b_k=g_k(x)$ ו-$B_k=G_k(x)$:
+          $\sum_{k=n+1}^mf_kg_k=f_mG_m-f_{n+1}G_n-\sum_{k=n+1}^{m-1}(f_{k+1}-f_k)G_k$, ולפי אי-שוויון המשולש ו-$|G_k|\le M$:
+          $\left|\sum_{k=n+1}^mf_k(x)g_k(x)\right|\le M\big(|f_m(x)|+|f_{n+1}(x)|\big)+M\sum_{k=n+1}^{m-1}|f_{k+1}(x)-f_k(x)|$.
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$, ו-$\eta=\frac{\varepsilon}{3M+1}$. לפי משפט 4.2.2 יש $N_1$ עם $\sup_I|f_k|<\eta$ לכל $k>N_1$. לפי
+          טענה 5.1.2 לטור $\sum_k|f_{k+1}-f_k|$ יש $N_2$ כך שכל בלוק שלו $\sum_{k=n+1}^{m-1}$ עם $m-1>n>N_2$ קטן מ-$\eta$ בכל $x$
+          (וכש-$m-1=n$ הבלוק ריק).
+      - kind: step
+        text: >-
+          (א) לכל $m>n>\max(N_1,N_2)$ ולכל $x$: הבלוק של $\sum f_ng_n$ קטן מ-$M(\eta+\eta)+M\eta=3M\eta<\varepsilon$. לפי טענה 5.1.2
+          הטור מתכנס במידה שווה ב-$I$.
+      - kind: step
+        text: >-
+          (ב) אם $f_n(x)$ מונוטונית, ההפרשים $f_{k+1}(x)-f_k(x)$ באותו סימן, ולכן
+          $\sum_{k=n+1}^{m-1}|f_{k+1}(x)-f_k(x)|=|f_m(x)-f_{n+1}(x)|\le|f_m(x)|+|f_{n+1}(x)|\le2\sup_{k>n}\sup_I|f_k|$. לפי $f_n\rightrightarrows0$ ומשפט
+          4.2.2 זה קטן מכל $\varepsilon$ מ-$n$ מסוים, לכל $x$: לפי טענה 5.1.2 $\sum|f_{k+1}-f_k|$ מתכנס במידה שווה.
+      - kind: step
+        text: >-
+          (ג) $f_1=1-1=0$, $f_2=\frac1{\sqrt2}+\frac{1}{2\sqrt2}=\frac{3}{2\sqrt2}\approx1.061$, $f_3=\frac{1}{\sqrt3}-\frac{1}{3\sqrt3}=\frac{2}{3\sqrt3}\approx0.385$:
+          $f_1<f_2>f_3$, ולכן $(f_n)$ אינה מונוטונית. $|f_n|\le\frac{2}{\sqrt n}\to0$, ולמספרים זה $f_n\rightrightarrows0$.
+      - kind: step
+        text: >-
+          (ג) $|f_{n+1}-f_n|\le\left(\frac{1}{\sqrt n}-\frac{1}{\sqrt{n+1}}\right)+\frac{1}{n^{3/2}}+\frac{1}{(n+1)^{3/2}}$. הסכום של
+          הסוגריים טלסקופי ולכל היותר $1$, והשאר סכים (מסקנה 3.5.2 באינפי 1); לפי מבחן ההשוואה $\sum|f_{n+1}-f_n|$ מתכנס, ובמידה
+          שווה כי אינו תלוי ב-$x$. לפי שלבים 1–2 בהוכחת טענה 5.2.4, $\left|\sum_{k=1}^n\sin kx\right|\le\frac1{\sin(\delta/2)}$
+          בקטע. לפי (א) הטור מתכנס במידה שווה ב-$[\delta,2\pi-\delta]$.
+      - kind: check
+        text: >-
+          בדיקה בדרך אחרת: $\sum\frac{\sin nx}{\sqrt n}$ מתכנס במידה שווה בקטע (טענה 5.2.4), ו-$\sum\frac{(-1)^n\sin nx}{n^{3/2}}$
+          בכל הישר (מבחן ה-M עם $M_n=n^{-3/2}$); לפי טענה 4.2.4 (ג) גם הסכום שלהם. אותה תשובה.
+      - kind: result
+        text: '(א) מתכנס במידה שווה; (ב) מונוטוניות ושאיפה לאפס במידה שווה גוררות את ההנחה החדשה; (ג) $(f_n)$ אינה מונוטונית, והטור מתכנס במידה שווה בכל $[\delta,2\pi-\delta]$.'
+
+challenge:
+  - id: W-5.2-c1
+    stars: 1
+    objectives: [OBJ-5.2-3]
+    prompt: >-
+      תהי $(c_n)$ סדרה יורדת של מספרים חיוביים, ונניח שהטור $\sum_{n=1}^{\infty}c_n\sin nx$ מתכנס במידה שווה בכל הישר. הוכיחו
+      ש-$nc_n\to0$.
+    answer: 'בלוק מ-$n+1$ עד $2n$ בנקודה $\frac{\pi}{4n}$ לפחות $\frac{\sqrt2}{2}nc_{2n}$; לכן $nc_{2n}\to0$, ומשם $kc_k\to0$.'
+    solution:
+      - kind: idea
+        text: >-
+          הבלוק של טענה 5.2.5 (א), עם מקדמים כלליים: בנקודה $\frac{\pi}{4n}$ כל הסינוסים בבלוק לפחות $\frac{\sqrt2}{2}$, והמקדמים
+          לפחות $c_{2n}$. מידה שווה מכריחה את הבלוק להיות קטן, ולכן גם את $nc_{2n}$.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. לפי טענה 5.1.2 יש $N$ כך ש-$\left|\sum_{k=n+1}^mc_k\sin kx\right|<\varepsilon$ לכל $m>n>N$ ולכל $x$.
+      - kind: step
+        text: >-
+          יהי $n>N$, ו-$x_n=\frac{\pi}{4n}$. ל-$n<k\le2n$: $\sin(kx_n)\ge\frac{\sqrt2}2$ (כמו בהוכחת טענה 5.2.5 (א)), ו-$c_k\ge c_{2n}>0$.
+          לכן $\varepsilon>\sum_{k=n+1}^{2n}c_k\sin kx_n\ge n\cdot c_{2n}\cdot\frac{\sqrt2}{2}$, כלומר $2nc_{2n}<2\sqrt2\,\varepsilon$
+          לכל $n>N$.
+      - kind: step
+        text: >-
+          אינדקסים אי-זוגיים: $c_{2n+1}\le c_{2n}$ ו-$2n+1\le4n$, ולכן $(2n+1)c_{2n+1}\le4nc_{2n}<4\sqrt2\,\varepsilon$ לכל $n>N$.
+      - kind: step
+        text: >-
+          לכן לכל $k>2N+1$ (זוגי או אי-זוגי) $0<kc_k<4\sqrt2\,\varepsilon$. $\varepsilon$ היה כלשהו, ולכן $kc_k\to0$.
+      - kind: check
+        text: >-
+          דוגמה: $c_n=\frac1{\sqrt n}$ נותן $nc_n=\sqrt n\to\infty$, ולכן לפי התרגיל $\sum\frac{\sin nx}{\sqrt n}$ אינו מתכנס במידה
+          שווה בישר; זה מתיישב עם טענה 5.2.5 (א). התרגיל לא מכריע מה קורה כש-$nc_n\to0$: זה W-5.2-c2.
+      - kind: result
+        text: '$nc_n\to0$.'
+    source:
+      name: The Chinese University of Hong Kong, MATH 2068, Homework 11 (solutions)
+      year: 2022
+      problem: Problem 2
+      url: https://www.math.cuhk.edu.hk/course_builder/2122/math2068/Math2068_HW11_Solutions.pdf
+      verified: 2026-12-09
+      adapted: true
+    # Opened 2026-12-09 (the PDF, "Posted on 29 April 2022"): "Let (c_n) be a decreasing sequence of positive numbers.
+    # Suppose Σ c_n sin nx converges uniformly. Show that lim n c_n = 0." The solution here is ours, with the block
+    # n+1..2n instead of the source's n..2n.
+
+  - id: W-5.2-c2
+    stars: 1
+    objectives: [OBJ-5.2-3, OBJ-5.2-1]
+    prompt: >-
+      תהי $(c_n)$ סדרה יורדת של מספרים אי-שליליים עם $nc_n\to0$. הוכיחו שהטור $\sum_{n=1}^{\infty}c_n\sin nx$ מתכנס במידה
+      שווה בכל הישר. (יחד עם W-5.2-c1: עבור מקדמים יורדים וחיוביים, מידה שווה בישר שקולה ל-$nc_n\to0$.)
+
+      רמז: נסמנו $\mu_p=\sup_{k\ge p}kc_k$, והוכיחו שכל בלוק $\sum_{k=p}^{m}c_k\sin kx$ חסום ב-$(\pi+2)\mu_p$. ב-$x\in(0,\pi)$
+      חלקו את הבלוק לפי $q=\left\lfloor\frac\pi x\right\rfloor$: עד $q$ השתמשו ב-$|\sin t|\le|t|$, ואחרי $q$ בלמה 5.2.2.
+    answer: 'כל בלוק $\sum_{k=p}^mc_k\sin kx$ חסום ב-$(\pi+2)\mu_p$, עם $\mu_p=\sup_{k\ge p}kc_k\to0$; לפי טענה 5.1.2 במידה שווה.'
+    solution:
+      - kind: idea
+        text: >-
+          הרחק מ-$0$ (כש-$x\ge\frac\pi p$) למה 5.2.2 נותנת $\frac{2c_p}{\sin(x/2)}$, וזה לכל היותר $2pc_p$. ליד $0$ האיברים
+          הראשונים של הבלוק קטנים בגלל $|\sin kx|\le kx$, כל עוד $kx\le\pi$; ומשם והלאה שוב למה 5.2.2, עם המקדם $c_{q+1}$ ו-$x\approx\frac{\pi}{q}$.
+          בשני המקרים החסם הוא כפולה של $\sup_{k\ge p}kc_k$, ששואף ל-$0$.
+      - kind: step
+        text: >-
+          הכנה. (1) $\sin(k(x+2\pi))=\sin kx$ ו-$\sin(k(-x))=-\sin kx$, ולכן כל בלוק בנקודה $x$ שווה, עד סימן, לבלוק בנקודה של
+          $[0,\pi]$; ב-$x=0$ וב-$x=\pi$ כל האיברים $0$. מספיק לחסום בלוקים ב-$x\in(0,\pi)$. (2) $\mu_p=\sup_{k\ge p}kc_k$ סופי (סדרה
+          מתכנסת חסומה), ו-$\mu_p\to0$: לכל $\varepsilon$ יש $K$ עם $kc_k<\varepsilon$ לכל $k>K$, ולכן $\mu_p\le\varepsilon$ לכל $p>K$.
+      - kind: step
+        text: >-
+          הכנה. (3) לכל $t\in\left[0,\frac\pi2\right]$: $\sin t\ge\frac{2t}{\pi}$. אכן, $h(t)=\sin t-\frac{2t}\pi$ מקיימת $h(0)=h\left(\frac\pi2\right)=0$,
+          ו-$h'(t)=\cos t-\frac2\pi$ יורדת ממש (טענה 4.2.9א (ב) באינפי 1), חיובית ב-$0$ ושלילית ב-$\frac\pi2$, ולכן מתאפסת בנקודה אחת $t_0$ (משפט 5.3.2 באינפי 1, ערך הביניים), חיובית לפניה ושלילית אחריה; לכן $h$ עולה ואחר כך
+          יורדת (משפט 6.7.1 באינפי 1), ו-$h\ge0$. עם $t=\frac x2$: $\sin\frac x2\ge\frac x\pi$ ל-$x\in(0,\pi]$. (4) לכל $j<k$:
+          $\left|\sum_{i=j+1}^{k}\sin ix\right|\le\left|\sum_{i=1}^{k}\sin ix\right|+\left|\sum_{i=1}^{j}\sin ix\right|\le\frac{2}{\sin(x/2)}$
+          (טענה 3.8.7 (א) באינפי 1).
+      - kind: step
+        text: >-
+          מקרה א: $x\ge\frac\pi p$. לפי למה 5.2.2 עם המספרים היורדים $c_p,\dots,c_m$ ועם $K=\frac{2}{\sin(x/2)}$ מ-(4):
+          $\left|\sum_{k=p}^mc_k\sin kx\right|\le\frac{2}{\sin(x/2)}\big(c_m+(c_p-c_m)\big)=\frac{2c_p}{\sin(x/2)}\le\frac{2\pi c_p}{x}\le2pc_p\le2\mu_p$.
+      - kind: step
+        text: >-
+          מקרה ב: $0<x<\frac\pi p$. יהי $q=\left\lfloor\frac\pi x\right\rfloor$; אז $q\ge p$ ו-$qx\le\pi<(q+1)x$. החלק $p\le k\le\min(m,q)$:
+          $|c_k\sin kx|\le c_k\cdot kx\le\mu_px$ (מסקנה 4.2.8 (א) באינפי 1), ויש לכל היותר $q$ איברים כאלה, ולכן הסכום שלהם בערך
+          מוחלט לכל היותר $q x\mu_p\le\pi\mu_p$.
+      - kind: step
+        text: >-
+          מקרה ב, המשך: אם $m>q$, החלק $q+1\le k\le m$ חסום לפי למה 5.2.2 ו-(3), (4) ב-$\frac{2c_{q+1}}{\sin(x/2)}\le\frac{2\pi c_{q+1}}{x}\le2(q+1)c_{q+1}\le2\mu_p$,
+          כי $\frac\pi x<q+1$ ו-$q+1>p$. ביחד: $\left|\sum_{k=p}^mc_k\sin kx\right|\le(\pi+2)\mu_p$.
+      - kind: step
+        text: >-
+          סיום: בכל המקרים, לכל $m\ge p$ ולכל $x\in\mathbb{R}$, הבלוק חסום ב-$(\pi+2)\mu_p$, שאינו תלוי ב-$x$ ושואף ל-$0$. לכל $\varepsilon>0$
+          יש $P$ עם $(\pi+2)\mu_p<\varepsilon$ לכל $p>P$, ולפי טענה 5.1.2 (עם $n=p-1$) הטור מתכנס במידה שווה בישר.
+      - kind: check
+        text: >-
+          המקדמים $c_n=\frac{1}{n\ln(n+1)}$ של W-5.2-08 מקיימים $nc_n=\frac1{\ln(n+1)}\to0$, ולכן $\sum\frac{\sin nx}{n\ln(n+1)}$ מתכנס
+          במידה שווה בכל הישר. אצל קוסינוסים זה לא כך: $\sum\frac{\cos nx}{n\ln(n+1)}$ מתבדר ב-$0$ (W-5.2-08). ההבדל: $\sin kx$
+          קטן כש-$kx$ קטן, ו-$\cos kx$ לא.
+      - kind: result
+        text: 'הטור $\sum c_n\sin nx$ מתכנס במידה שווה בישר.'
+    source:
+      name: T. W. Chaundy and A. E. Jolliffe, The uniform convergence of a certain class of trigonometrical series, Proceedings of the London Mathematical Society
+      year: 1916
+      problem: The theorem of section 1 (sufficiency, proposition (2) of section 2)
+      url: https://zenodo.org/record/1433498/files/article.pdf
+      verified: 2026-12-09
+      adapted: true
+    # Opened 2026-12-09 (Zenodo scan, OCR text layer read with pdftotext): "the condition n a_n -> 0 is both necessary and
+    # sufficient to secure the uniform convergence of the series throughout any interval whatever"; proposition (2): if
+    # r a_r <= M for r >= n, then |a_n sin nθ + ... + a_p sin pθ| < (π + 1)M. Our constant π + 2 comes from bounding the
+    # window sums by 2/sin(x/2) instead of the paper's cosec(θ/2) (we do not derive the closed form, which is Q-5.2-closed-form).

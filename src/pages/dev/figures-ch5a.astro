@@ -1,0 +1,71 @@
+---
+/**
+ * Test-only page: mounts every preset of both modes of the chapter-5 figure SeriesSums outside any lesson, so the e2e specs and
+ * the visual check can drive it before the lessons exist. It is linked from nowhere. The text steps are wired only with ?steps in
+ * the URL. Figure ids: fig-dev-ss-<key>, key one of cos3, xexp, xexp-a, alt, alt-abs, geom, geom-d (tail mode); dir-sin, dir-cos,
+ * dir-block (dirichlet mode); nosum (tail mode with showSum false).
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import SeriesSums from '~/sims/SeriesSums.astro';
+import { DIR_PRESETS, TAIL_PRESETS, type DirId, type TailId } from '~/math/seriessums';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  preset: TailId | DirId;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const labelOf = (id: TailId | DirId) => (id in TAIL_PRESETS ? TAIL_PRESETS[id as TailId].label : DIR_PRESETS[id as DirId].label);
+
+const figs: Fig[] = [
+  { key: 'cos3', preset: 'cos3', props: { mode: 'tail', band: true, eps: 0.01, presets: ['cos3', 'xexp', 'alt-xexp', 'geom'], tasks: ['m-bound'] }, step: { N: 6 } },
+  { key: 'xexp', preset: 'xexp', props: { mode: 'tail', band: true, tasks: ['escape', 'jump'] }, step: { N: 30 } },
+  { key: 'xexp-a', preset: 'xexp', props: { mode: 'tail', a: 0.1, eps: 0.01, band: true, tasks: ['shrink'] }, step: { N: 46 } },
+  { key: 'alt', preset: 'alt-xexp', props: { mode: 'tail', tasks: ['leibniz'] }, step: { N: 36 } },
+  { key: 'alt-abs', preset: 'alt-xexp', props: { mode: 'tail', absolute: true, N: 12 }, step: { N: 20 } },
+  { key: 'geom', preset: 'geom', props: { mode: 'tail', a: 0.9, N: 10 }, step: { a: 0.5 } },
+  { key: 'geom-d', preset: 'geom', props: { mode: 'tail', derivative: true, a: 0.9, N: 20, tasks: ['edge'] }, step: { N: 88 } },
+  { key: 'nosum', preset: 'cos3', props: { mode: 'tail', showSum: false, band: true }, step: { showSum: true } },
+  { key: 'dir-sin', preset: 'sin-sqrt', props: { mode: 'dirichlet', presets: ['sin-sqrt', 'cos-log'], tasks: ['inside'] }, step: { N: 256 } },
+  { key: 'dir-cos', preset: 'cos-log', props: { mode: 'dirichlet', delta: Math.PI / 6, N: 20 }, step: { N: 60 } },
+  { key: 'dir-block', preset: 'sin-sqrt', props: { mode: 'dirichlet', block: true, N: 10, tasks: ['block'] }, step: { N: 50 } },
+];
+---
+
+<BaseLayout title="איורי פרק 5, חלק א (בדיקה)" description="דף בדיקה של איור הסכומים החלקיים של טור פונקציות">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 5, חלק א: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור הסכומים החלקיים של שיעורים 5.1-5.3 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-ss-${f.key}`}
+          n={`מ-${f.key}`}
+          caption={`הסכומים החלקיים של ${labelOf(f.preset)}: הסופרמום של הזנב ושל הבלוק מדויק (נוסחה סגורה); מה שנמצא על רשת הוא בדיקה מספרית.`}
+          figure={SeriesSums}
+          figureProps={{ preset: f.preset, ...f.props }}
+        >
+          <h2>
+            סכומים חלקיים: {f.key} ({labelOf(f.preset)})
+          </h2>
+          <Step fig={`fig-dev-ss-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

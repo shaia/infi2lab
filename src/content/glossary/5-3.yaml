@@ -1,0 +1,10 @@
+# Terms first defined in lesson 5.3 (continuity, integration and differentiation of series).
+- id: riemann-zeta-function
+  term: פונקציית זטא של רימן
+  en: Riemann zeta function
+  symbol: '\zeta(x)=\sum_{n=1}^{\infty}\frac{1}{n^x}'
+  definition: >-
+    הפונקציה $\zeta(x)=\sum_{n=1}^\infty\frac{1}{n^x}$ ל-$x>1$. בשיעור 5.3 (דוגמה 5) מוכיחים שהיא גזירה ויורדת ממש
+    ב-$(1,\infty)$, עם $\zeta'(x)=-\sum_{n=1}^\infty\frac{\ln n}{n^x}$, ושהטור אינו מתכנס במידה שווה ב-$(1,\infty)$.
+  reject: []
+  lesson: '5.3'

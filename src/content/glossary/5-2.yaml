@@ -1,17 +1,20 @@
 # Terms first defined in lesson 5.2 (the uniform Dirichlet and Abel tests).
+# 2026-12-09 (lesson written): the definitions follow משפט 5.2.1 and משפט 5.2.3 word for word (the bound on the tail added).
 - id: uniform-dirichlet-test
   term: מבחן דיריכלה להתכנסות במידה שווה
   en: uniform Dirichlet test
   definition: >-
-    אם הסכומים החלקיים $G_n(x)=\sum_{k=1}^ng_k(x)$ חסומים במשותף ב-$I$, לכל $x$ הסדרה $f_n(x)$ מונוטונית ב-$n$, ו-$f_n\to0$
-    במידה שווה ב-$I$, אז $\sum f_ng_n$ מתכנס במידה שווה ב-$I$.
+    אם הסכומים החלקיים $G_n(x)=\sum_{k=1}^ng_k(x)$ חסומים במשותף ב-$I$ (יש $M$ אחד עם $|G_n(x)|\le M$ לכל $n$ ולכל $x\in I$),
+    לכל $x\in I$ הסדרה $f_n(x)$ מונוטונית ב-$n$, ו-$f_n\to0$ במידה שווה ב-$I$, אז $\sum f_ng_n$ מתכנס במידה שווה ב-$I$, והזנב
+    מקיים $\sup_{x\in I}|R_N(x)|\le2M\sup_{x\in I}|f_{N+1}(x)|$ (משפט 5.2.1).
   reject: []
   lesson: '5.2'
 - id: uniform-abel-test
   term: מבחן אבל להתכנסות במידה שווה
   en: uniform Abel test
   definition: >-
-    אם $\sum g_n$ מתכנס במידה שווה ב-$I$, לכל $x$ הסדרה $f_n(x)$ מונוטונית ב-$n$, והפונקציות $f_n$ חסומות במשותף ב-$I$, אז
-    $\sum f_ng_n$ מתכנס במידה שווה ב-$I$.
+    אם $\sum g_n$ מתכנס במידה שווה ב-$I$, לכל $x\in I$ הסדרה $f_n(x)$ מונוטונית ב-$n$, והפונקציות $f_n$ חסומות במשותף ב-$I$
+    (יש $K$ אחד עם $|f_n(x)|\le K$ לכל $n$ ולכל $x\in I$), אז $\sum f_ng_n$ מתכנס במידה שווה ב-$I$ (משפט 5.2.3). כיוון
+    המונוטוניות יכול להשתנות מנקודה לנקודה.
   reject: []
   lesson: '5.2'

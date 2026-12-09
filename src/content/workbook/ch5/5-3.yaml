@@ -1,0 +1,541 @@
+# Workbook of lesson 5.3 — continuity, integration and differentiation of series.
+# Objectives (src/course.ts):
+#   OBJ-5.3-1  the sum of a uniformly convergent series of continuous functions is continuous
+#   OBJ-5.3-2  integrate and differentiate a series term by term, checking the hypotheses
+#   OBJ-5.3-3  compute sums of numerical series by integrating or differentiating a series of functions
+# None of these is a bank question (questions/ch5/5-3.yaml, review.yaml, exam.yaml), a worked example or a Check question.
+# Numbers evaluated with sympy / mpmath on 2026-12-09 (scratchpad rc53w.py):
+#   W-02: ∫₀^π cos(nx) dx = 0.   W-03: S(2) = Σ 1/(n(n+2)) = 3/4; d/dx 1/(n(n+x)) = −1/(n(n+x)²).
+#   W-05: derivatives of sin(nx)/n^{7/2}: cos(nx)/n^{5/2}, −sin(nx)/n^{3/2}, −cos(nx)/√n.
+#   W-06: Σ cos(nx)/2ⁿ = (2cos x − 1)/(5 − 4cos x) (probe at 0.7: 0.2729444 both); ∫₀^π cos(nx)cos x dx = π/2, 0, 0
+#     (n = 1, 2, 3); ∫₀^π S(x)cos x dx = π/4 = 0.7853982 (quadrature of the closed form).
+#   W-08: Σ C(n+3,3)/3ⁿ = 81/16; (m+1)C(m+1+k,k) = (k+1)C(m+k+1,k+1) (sympy combsimp); Σ C(n+2,2)/2ⁿ = 8.
+#   W-09: the term at x = 1/n² is e^{−1} = 0.3679; Σ e^{−n²x} at 0.01: 8.3623, at 1: 0.3863.
+#   W-10: f_n′ = (1 − nx²)/(n(1 + nx²)²); max |x|/(1 + nx²) = 1/(2√n) at 1/√n; S(x)/x at 0.1, 0.01, 0.001: 5.1874, 9.7876, 14.3927
+#     (= H_100, H_10⁴, H_10⁶ exactly, since 1/(n(1 + n/K)) = 1/n − 1/(n + K); rechecked 2026-12-09 by 10⁶-term sums + tail).
+#   c1: ∫₀¹ (nx) dx = 1/2; jump at 1/2: f(1/2 − 10⁻⁹) − f(1/2) = 0.4112310 by exact fractional parts with 2·10⁵ terms (tail
+#     ≤ 5·10⁻⁶), against (1/4)Σ1/m² = 0.4112335.   c2: Σ_{n≥0} 2^{−n} = 2.
+# Challenge sources (opened 2026-12-09):
+#   c1: Rudin, Principles of Mathematical Analysis (3rd ed., 1976), chapter 7, exercise 10, quoted in Wentao Wu, "Selected
+#     Solutions to Rudin's Principles of Mathematical Analysis" (the PDF read 2026-12-09): "Letting (x) denote the
+#     fractional part of the real number x (see Exercise 16, Chap. 4, for the definition), consider the function
+#     f(x) = Σ_{n=1}^∞ (nx)/n² (x real). Find all discontinuities of f, and show that they form a countable dense set. Show
+#     that f is nevertheless Riemann-integrable on every bounded interval." Adapted: countability is chapter 7 of this
+#     course, so the problem asks for continuity at the irrationals, the one-sided limits at a rational, and the integral.
+#     (The solution in that PDF has a gap at the rationals; ours is our own.)
+#   c2: University of Georgia, Ph.D. Preliminary Examination: Real Analysis (Fall 1994), Problem 1 (the .docx read
+#     2026-12-09): "Show that the series Σ_{n=0}^∞ sin(x/2ⁿ) converges uniformly on [−1, 1] to a differentiable function
+#     f(x) with f′(0) = 2." Parts (ב)–(ג) are added.
+lesson: '5.3'
+practice:
+  - id: W-5.3-01
+    level: basic
+    objectives: [OBJ-5.3-1]
+    prompt: >-
+      הוכיחו שהפונקציה $S(x)=\sum_{n=1}^\infty\frac{\arctan(nx)}{n^2}$ מוגדרת ורציפה בכל הישר, וש-$\lim_{x\to0}S(x)=0$.
+    answer: >-
+      $\left|\frac{\arctan(nx)}{n^2}\right|\le\frac{\pi}{2n^2}$: מבחן ה-M בישר, ולפי משפט 5.3.1 $S$ רציפה; $S(0)=0$.
+    solution:
+      - kind: idea
+        text: >-
+          $\arctan$ חסומה ב-$\frac\pi2$, ולכן כל איבר חסום במספר $\frac{\pi}{2n^2}$ שאינו תלוי ב-$x$. מבחן ה-M נותן התכנסות
+          במידה שווה, ומשפט 5.3.1 נותן רציפות. הגבול ב-$0$ הוא אז הערך ב-$0$.
+      - kind: step
+        text: >-
+          כל איבר רציף: $\arctan$ רציפה (מסקנה 5.5.7 (ג) באינפי 1), ו-$x\mapsto nx$ רציפה; הרכבה של רציפות רציפה.
+      - kind: step
+        text: >-
+          לכל $t$, $|\arctan t|<\frac\pi2$. לכן לכל $x\in\mathbb{R}$: $\left|\frac{\arctan(nx)}{n^2}\right|\le\frac{\pi}{2n^2}=M_n$,
+          ו-$\sum M_n=\frac\pi2\sum\frac1{n^2}$ מתכנס (מסקנה 3.5.2 באינפי 1). לפי מבחן ה-M (משפט 5.1.4) הטור מתכנס במידה
+          שווה בישר; בפרט $S(x)$ מוגדרת לכל $x$.
+      - kind: theorem
+        text: >-
+          לפי משפט 5.3.1 (א), $S$ רציפה בכל הישר.
+      - kind: computation
+        text: >-
+          $S(0)=\sum\frac{\arctan0}{n^2}=0$, ולפי הרציפות ב-$0$, $\lim_{x\to0}S(x)=S(0)=0$.
+      - kind: result
+        text: '$S$ רציפה בישר, ו-$\lim_{x\to0}S(x)=0$.'
+
+  - id: W-5.3-02
+    level: basic
+    objectives: [OBJ-5.3-2, OBJ-5.3-3]
+    prompt: >-
+      הוכיחו ש-$\int_0^\pi\left(\sum_{n=1}^\infty\frac{\cos nx}{n^3}\right)dx=0$.
+    answer: >-
+      מבחן ה-M עם $\frac{1}{n^3}$ מתיר אינטגרציה איבר-איבר, ו-$\int_0^\pi\cos nx\,dx=0$ לכל $n\ge1$.
+    solution:
+      - kind: idea
+        text: >-
+          את הסכום לא צריך לדעת: אם מותר לבצע אינטגרציה איבר-איבר, האינטגרל הוא סכום של אינטגרלים של קוסינוסים, וכל אחד
+          מהם $0$.
+      - kind: step
+        text: >-
+          כל איבר רציף, ו-$\left|\frac{\cos nx}{n^3}\right|\le\frac{1}{n^3}$ עם $\sum\frac1{n^3}<\infty$ (מסקנה 3.5.2 באינפי 1).
+          לפי מבחן ה-M הטור מתכנס במידה שווה ב-$[0,\pi]$.
+      - kind: theorem
+        text: >-
+          לפי משפט 5.3.2, $\int_0^\pi S=\sum_{n=1}^\infty\int_0^\pi\frac{\cos nx}{n^3}dx$.
+      - kind: computation
+        text: >-
+          $\frac{\sin nx}{n}$ קדומה ל-$\cos nx$, ולפי נוסחת ניוטון-לייבניץ (משפט 1.5.5)
+          $\int_0^\pi\cos nx\,dx=\frac{\sin n\pi-\sin0}{n}=0$, כי $\sin n\pi=0$ לכל $n$ שלם.
+      - kind: check
+        text: >-
+          על הקטע $\left[0,\frac\pi2\right]$ התשובה כבר אינה $0$: $\int_0^{\pi/2}\cos nx\,dx=\frac{\sin(n\pi/2)}{n}$, שאינו $0$ ל-$n$
+          אי-זוגי. האפס כאן בא מהקטע, לא מהטור.
+      - kind: result
+        text: '$\int_0^\pi\sum_{n=1}^\infty\frac{\cos nx}{n^3}\,dx=0$.'
+
+  - id: W-5.3-03
+    level: basic
+    objectives: [OBJ-5.3-2]
+    prompt: >-
+      $S(x)=\sum_{n=1}^\infty\frac{1}{n(n+x)}$ ל-$x\ge0$.
+
+      (א) הוכיחו ש-$S$ גזירה ב-$[0,\infty)$ (חד-צדדית ב-$0$), ו-$S'(x)=-\sum_{n=1}^\infty\frac{1}{n(n+x)^2}$.
+
+      (ב) הוכיחו ש-$S$ יורדת ממש ב-$[0,\infty)$.
+    answer: >-
+      (א) טור הנגזרות חסום על ידי $\frac{1}{n^3}$: משפט 5.3.3 בקטע $[0,\infty)$; (ב) $S'(x)\le-\frac{1}{(1+x)^2}<0$.
+    solution:
+      - kind: idea
+        text: >-
+          גוזרים איבר-איבר, ומצדיקים במשפט 5.3.3: טור הנגזרות חסום, בלי תלות ב-$x$, על ידי טור מספרי מתכנס. הסימן של כל איבר
+          של טור הנגזרות שלילי, ולכן גם הסכום.
+      - kind: computation
+        text: >-
+          $f_n(x)=\frac{1}{n(n+x)}$ גזירה ברציפות ב-$[0,\infty)$, ולפי כלל השרשרת $f_n'(x)=-\frac{1}{n(n+x)^2}$. ל-$x\ge0$,
+          $|f_n'(x)|\le\frac{1}{n\cdot n^2}=\frac{1}{n^3}$.
+      - kind: step
+        text: >-
+          (א) $\sum\frac1{n^3}$ מתכנס, ולפי מבחן ה-M טור הנגזרות מתכנס במידה שווה ב-$[0,\infty)$, ובפרט בכל קטע סגור וחסום
+          שבו. הטור עצמו מתכנס ב-$x_0=0$ ($0<f_n(0)=\frac1{n^2}$).
+      - kind: theorem
+        text: >-
+          (א) לפי משפט 5.3.3, בחלק על קטע כלשהו עם $I=[0,\infty)$: $S$ גזירה ב-$[0,\infty)$ (חד-צדדית ב-$0$), ו-$S'=\sum f_n'$.
+      - kind: step
+        text: >-
+          (ב) יהי $x\ge0$. כל איבר של טור הנגזרות שלילי, והאיבר $n=1$ הוא $f_1'(x)=-\frac{1}{(1+x)^2}$. לכן כל סכום חלקי
+          $T_N(x)=\sum_{n=1}^Nf_n'(x)$ של טור הנגזרות מקיים $T_N(x)\le-\frac{1}{(1+x)^2}$, ולפי שימור אי-שוויון חלש בגבול (משפט 2.5.1 באינפי 1) $S'(x)\le-\frac{1}{(1+x)^2}<0$. לפי
+          משפט 6.7.1 באינפי 1, $S$ יורדת ממש.
+      - kind: check
+        text: >-
+          בדיקה בשתי נקודות שבהן הטור טלסקופי: $S(1)=\sum\left(\frac1n-\frac1{n+1}\right)=1$, ו-$S(2)=\frac12\sum\left(\frac1n-\frac{1}{n+2}\right)=\frac12\left(1+\frac12\right)=\frac34$
+          (נשארים שני איברים מההתחלה, טענה 3.2.3 באינפי 1). ואכן $S(2)<S(1)$.
+      - kind: result
+        text: '(א) $S''(x)=-\sum_{n=1}^\infty\frac{1}{n(n+x)^2}$ ב-$[0,\infty)$; (ב) $S$ יורדת ממש.'
+
+  - id: W-5.3-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.3-1]
+    prompt: >-
+      תהיינה $f_n$ רציפות בקטע $[0,1]$, ונניח שהטור $\sum f_n$ מתכנס במידה שווה בקטע $(0,1]$. הוכיחו או הפריכו:
+
+      (א) הטור מתכנס במידה שווה ב-$[0,1]$, ובפרט $\lim_{x\to0^+}\sum_{n=1}^\infty f_n(x)=\sum_{n=1}^\infty f_n(0)$.
+
+      (ב) הטענה של (א) נשארת נכונה אם מניחים ש-$f_n$ רציפות רק ב-$(0,1]$, והטור מתכנס בכל נקודה של $[0,1]$.
+    answer: >-
+      (א) נכון: את אי-השוויון של קושי ב-$(0,1]$ מעבירים ל-$0$ בגבול; (ב) לא נכון: $f_1=0$ ב-$0$ ו-$1$ ב-$(0,1]$, $f_n=0$ ל-$n\ge2$.
+    solution:
+      - kind: idea
+        text: >-
+          קריטריון קושי (טענה 5.1.2) נותן חסם על כל בלוק $\sum_{k=n+1}^mf_k(x)$ לכל $x\in(0,1]$. בלוק הוא סכום **סופי** של
+          פונקציות רציפות ב-$0$, ולכן החסם עובר לנקודה $0$ בגבול $x\to0^+$. בלי רציפות ב-$0$ אין מה שיעביר אותו.
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$. לפי טענה 5.1.2 יש $N$ כך שלכל $m>n>N$ ולכל $x\in(0,1]$:
+          $\left|\sum_{k=n+1}^mf_k(x)\right|<\frac\varepsilon2$.
+      - kind: step
+        text: >-
+          (א) נקבע $m>n>N$. הבלוק $B(x)=\sum_{k=n+1}^mf_k(x)$ רציף ב-$0$ (סכום סופי, משפט 5.1.6 באינפי 1), ולכן
+          $B\left(\frac1j\right)\to B(0)$ כש-$j\to\infty$ (היינה, טענה 5.1.2 באינפי 1). לכל $j$, $\left|B\left(\frac1j\right)\right|<\frac\varepsilon2$,
+          ולפי שימור אי-שוויון חלש בגבול (משפט 2.5.1 באינפי 1) $|B(0)|\le\frac\varepsilon2<\varepsilon$.
+      - kind: step
+        text: >-
+          (א) כלומר אותו $N$ עובד לכל $x\in[0,1]$, ולפי טענה 5.1.2 (בכיוון ההפוך) הטור מתכנס במידה שווה ב-$[0,1]$. לפי
+          משפט 5.3.1 הסכום רציף ב-$0$, ומכאן השוויון של הגבולות.
+      - kind: step
+        text: >-
+          (ב) $f_1(0)=0$, $f_1(x)=1$ ל-$x\in(0,1]$, ו-$f_n\equiv0$ ל-$n\ge2$. כל $f_n$ רציפה ב-$(0,1]$, הטור מתכנס בכל נקודה
+          (הסכום הוא $f_1$), וב-$(0,1]$ במידה שווה ($R_N\equiv0$ ל-$N\ge1$). אבל $\lim_{x\to0^+}S(x)=1\ne0=S(0)$.
+      - kind: check
+        text: >-
+          ב-(ב) ההתכנסות אפילו במידה שווה ב-$[0,1]$, ובכל זאת הסכום אינו רציף ב-$0$: מה שחסר הוא הרציפות של האיבר הראשון.
+          זה מתאים למשפט 5.3.1, שמניח שהאיברים רציפים בנקודה.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון.'
+
+  - id: W-5.3-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.3-2]
+    prompt: >-
+      $S(x)=\sum_{n=1}^\infty\frac{\sin nx}{n^{7/2}}$, $x\in\mathbb{R}$.
+
+      (א) הוכיחו ש-$S$ גזירה פעמיים בישר, ומצאו טורים ל-$S'$ ול-$S''$.
+
+      (ב) הסבירו למה משפט 5.3.3 אינו מאפשר לגזור פעם שלישית בשום קטע שמכיל את $0$.
+    answer: >-
+      (א) $S'=\sum\frac{\cos nx}{n^{5/2}}$, $S''=-\sum\frac{\sin nx}{n^{3/2}}$, בכל פעם במבחן ה-M; (ב) טור הנגזרות השלישיות
+      ב-$0$ הוא $\sum\left(-\frac{1}{\sqrt n}\right)$, שמתבדר.
+    solution:
+      - kind: idea
+        text: >-
+          כל גזירה כופלת את המקדם ב-$n$: $n^{-7/2}$, $n^{-5/2}$, $n^{-3/2}$, $n^{-1/2}$. כל עוד החזקה גדולה מ-$1$, מבחן ה-M
+          מצדיק את הגזירה הבאה; בפעם השלישית החזקה $\frac12$, וטור הנגזרות אינו מתכנס אפילו בנקודה אחת.
+      - kind: step
+        text: >-
+          (א) $f_n(x)=\frac{\sin nx}{n^{7/2}}$ גזירה ברציפות, $f_n'(x)=\frac{\cos nx}{n^{5/2}}$, ו-$|f_n'(x)|\le\frac{1}{n^{5/2}}$
+          עם $\sum n^{-5/2}<\infty$ (מסקנה 3.5.2 באינפי 1). הטור $\sum f_n$ מתכנס ב-$0$ (כל האיברים $0$). לפי מבחן ה-M
+          ומשפט 5.3.3 בכל קטע $[a,b]$: $S$ גזירה ו-$S'(x)=\sum\frac{\cos nx}{n^{5/2}}$.
+      - kind: step
+        text: >-
+          (א) פעם שנייה: $g_n(x)=\frac{\cos nx}{n^{5/2}}$ גזירה ברציפות, $g_n'(x)=-\frac{\sin nx}{n^{3/2}}$, $|g_n'|\le n^{-3/2}$,
+          ו-$\sum n^{-3/2}<\infty$. הטור $\sum g_n$ מתכנס בכל נקודה (לפי הצעד הקודם). לפי משפט 5.3.3, $S'$ גזירה ו-$S''(x)=-\sum\frac{\sin nx}{n^{3/2}}$.
+          כל נקודה של הישר נמצאת באיזה קטע $[a,b]$, ולכן הנוסחאות נכונות בכל הישר.
+      - kind: step
+        text: >-
+          (ב) הנגזרת של $g_n'(x)=-\frac{\sin nx}{n^{3/2}}$ היא $g_n''(x)=-\frac{\cos nx}{\sqrt n}$, ובנקודה $0$ טור הנגזרות הוא
+          $\sum\left(-\frac{1}{\sqrt n}\right)$,
+          שמתבדר (מסקנה 3.5.2 באינפי 1, $p=\frac12$). טור שמתבדר בנקודה של קטע אינו מתכנס במידה שווה בקטע, ולכן ההנחה של
+          משפט 5.3.3 נכשלת בכל קטע שמכיל את $0$.
+      - kind: check
+        text: >-
+          (ב) אינו אומר ש-$S''$ אינה גזירה ב-$0$: הוא אומר רק שהמשפט אינו מכריע. כשל של מבחן או של משפט אינו מוכיח את השלילה.
+      - kind: result
+        text: >-
+          (א) $S'(x)=\sum_{n=1}^\infty\frac{\cos nx}{n^{5/2}}$, $S''(x)=-\sum_{n=1}^\infty\frac{\sin nx}{n^{3/2}}$; (ב) טור
+          הנגזרות השלישיות מתבדר ב-$0$.
+
+  - id: W-5.3-06
+    level: mid
+    objectives: [OBJ-5.3-2, OBJ-5.3-3]
+    prompt: >-
+      $S(x)=\sum_{n=1}^\infty\frac{\cos nx}{2^n}$. חשבו את $\int_0^\pi S(x)\cos x\,dx$, ונמקו כל מעבר.
+    answer: '$\frac{\pi}{4}$'
+    solution:
+      - kind: idea
+        text: >-
+          כופלים את הטור ב-$\cos x$ ומבצעים אינטגרציה איבר-איבר. מכל האינטגרלים $\int_0^\pi\cos nx\cos x\,dx$ רק אחד שונה
+          מאפס, זה של $n=1$.
+      - kind: step
+        text: >-
+          לכל $x$, $\left|\frac{\cos nx\cos x}{2^n}\right|\le\frac1{2^n}$, ו-$\sum\frac{1}{2^n}=1$ (טענה 3.2.2 באינפי 1). לפי
+          מבחן ה-M הטור $\sum\frac{\cos nx\cos x}{2^n}$ מתכנס במידה שווה ב-$[0,\pi]$, וסכומו $S(x)\cos x$ (לינאריות של טורים,
+          טענה 3.2.6 באינפי 1).
+      - kind: theorem
+        text: >-
+          לפי משפט 5.3.2: $\int_0^\pi S(x)\cos x\,dx=\sum_{n=1}^\infty\frac{1}{2^n}\int_0^\pi\cos nx\cos x\,dx$.
+      - kind: computation
+        text: >-
+          $\cos nx\cos x=\frac12\big(\cos(n+1)x+\cos(n-1)x\big)$. ל-$n\ge2$ שני המחוברים הם קוסינוסים של כפולה שלמה שונה
+          מאפס של $x$, והאינטגרל של כל אחד על $[0,\pi]$ הוא $0$ (כמו ב-W-5.3-02). ל-$n=1$:
+          $\int_0^\pi\frac12(\cos2x+1)\,dx=\frac\pi2$.
+      - kind: computation
+        text: >-
+          לכן $\int_0^\pi S(x)\cos x\,dx=\frac12\cdot\frac\pi2=\frac\pi4$.
+      - kind: check
+        text: >-
+          בדיקה מספרית: הסכום הסגור $S(x)=\frac{2\cos x-1}{5-4\cos x}$ (מתאים לסכום החלקי הארוך ב-$x=0.7$, $0.27294$), ואינטגרציה
+          מספרית של $S(x)\cos x$ על $[0,\pi]$ נותנת $0.785398\approx\frac\pi4$. הטעות הנפוצה $\frac\pi2$ שוכחת את המקדם
+          $\frac{1}{2^1}$.
+      - kind: result
+        text: '$\int_0^\pi S(x)\cos x\,dx=\frac\pi4$.'
+
+  - id: W-5.3-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.3-2]
+    prompt: >-
+      תהיינה $f_n$ גזירות ברציפות בקטע $[0,1]$, ונניח שהטור $\sum f_n'$ מתכנס במידה שווה ב-$[0,1]$. הוכיחו או הפריכו:
+
+      (א) הטור $\sum f_n$ מתכנס במידה שווה ב-$[0,1]$.
+
+      (ב) אם בנוסף הטור $\sum f_n\left(\frac12\right)$ מתכנס, אז הטור המספרי $\sum_{n=1}^\infty\int_0^1f_n$ מתכנס, וסכומו
+      $\int_0^1S$, כאשר $S=\sum f_n$.
+    answer: >-
+      (א) לא נכון: $f_n\equiv1$; (ב) נכון: משפט 5.3.3 ואחריו משפט 5.3.2.
+    solution:
+      - kind: idea
+        text: >-
+          הנגזרות קובעות כל איבר רק עד קבוע, וקבועים יכולים להצטבר לטור מתבדר. נקודה אחת שבה הטור מתכנס קובעת את הקבועים,
+          ואז משפט 5.3.3 נותן התכנסות במידה שווה, שהיא מה שמשפט 5.3.2 צריך.
+      - kind: step
+        text: >-
+          (א) $f_n\equiv1$: כל $f_n$ גזירה ברציפות, $\sum f_n'=\sum0$ מתכנס במידה שווה, ו-$S_N(x)=N\to\infty$ בכל נקודה, ולכן
+          הטור אפילו אינו מתכנס.
+      - kind: theorem
+        text: >-
+          (ב) לפי משפט 5.3.3 עם $x_0=\frac12$: $\sum f_n$ מתכנס במידה שווה ב-$[0,1]$ לסכום $S$.
+      - kind: theorem
+        text: >-
+          (ב) כל $f_n$ רציפה (גזירה), והטור מתכנס במידה שווה ב-$[0,1]$. לפי משפט 5.3.2, $\sum\int_0^1f_n$ מתכנס ו-$\sum\int_0^1f_n=\int_0^1S$.
+      - kind: check
+        text: >-
+          ב-(א) אפשר גם טור שמתכנס בכל נקודה ובכל זאת לא במידה שווה? בקטע $[0,1]$ לא: אם הטור מתכנס אפילו בנקודה אחת, משפט
+          5.3.3 נותן מידה שווה. בקרן זה אפשרי (הדוגמה $S_N=\frac xN$ של שיעור 5.3).
+      - kind: result
+        text: '(א) לא נכון; (ב) נכון.'
+
+  - id: W-5.3-08
+    level: exam
+    objectives: [OBJ-5.3-2, OBJ-5.3-3]
+    prompt: >-
+      לכל $k\ge0$ שלם נסמן $\binom{n+k}{k}=\frac{(n+k)!}{n!\,k!}$.
+
+      (א) הוכיחו באינדוקציה על $k$ שלכל $x\in(-1,1)$: $\sum_{n=0}^\infty\binom{n+k}{k}x^n=\frac{1}{(1-x)^{k+1}}$.
+
+      (ב) חשבו את $\sum_{n=0}^\infty\frac{1}{3^n}\binom{n+3}{3}$. תשובה מדויקת.
+    answer: '(א) גזירה איבר-איבר על $[-a,a]$ בכל צעד; (ב) $\frac{81}{16}$.'
+    solution:
+      - kind: idea
+        text: >-
+          המקרה $k=0$ הוא הטור ההנדסי. בצעד האינדוקציה גוזרים את הטור של $k$ איבר-איבר על $[-a,a]$, ומקבלים, אחרי הזזת
+          אינדקס, את המקדמים של $k+1$, בזכות הזהות $(m+1)\binom{m+1+k}{k}=(k+1)\binom{m+k+1}{k+1}$.
+      - kind: step
+        text: >-
+          (א) $k=0$: $\binom{n}{0}=1$, וזו טענה 3.2.2 באינפי 1. נניח שהטענה נכונה ל-$k$, ויהי $0<a<1$. נסמן
+          $f_n(x)=\binom{n+k}{k}x^n$ ב-$[-a,a]$; לפי ההנחה הטור מתכנס שם לסכום $\frac{1}{(1-x)^{k+1}}$.
+      - kind: step
+        text: >-
+          (א) מבחן ה-M: ל-$n\ge1$, $|f_n'(x)|\le n\binom{n+k}{k}a^{n-1}=M_n$, ו-$f_0'=0$. היחס
+          $\frac{M_{n+1}}{M_n}=\frac{n+1}{n}\cdot\frac{n+k+1}{n+1}\cdot a\to a<1$, ולפי מבחן המנה (משפט 3.6.1 (ג) באינפי 1)
+          $\sum M_n$ מתכנס. לפי משפט 5.1.4 טור הנגזרות מתכנס במידה שווה ב-$[-a,a]$.
+      - kind: theorem
+        text: >-
+          (א) לפי משפט 5.3.3: $\sum_{n=1}^\infty n\binom{n+k}{k}x^{n-1}=\left((1-x)^{-(k+1)}\right)'=\frac{k+1}{(1-x)^{k+2}}$ ב-$[-a,a]$.
+      - kind: computation
+        text: >-
+          (א) נציב $n=m+1$: האיבר הוא $(m+1)\binom{m+1+k}{k}x^m$, ו-
+          $(m+1)\binom{m+1+k}{k}=\frac{(m+1)(m+k+1)!}{(m+1)!\,k!}=\frac{(m+k+1)!}{m!\,k!}=(k+1)\binom{m+k+1}{k+1}$.
+          מחלקים ב-$k+1$: $\sum_{m=0}^\infty\binom{m+k+1}{k+1}x^m=\frac{1}{(1-x)^{k+2}}$ ב-$[-a,a]$. כל $x\in(-1,1)$ נמצא
+          ב-$[-a,a]$ עם $a=\frac{1+|x|}2$, וזו הטענה ל-$k+1$.
+      - kind: computation
+        text: >-
+          (ב) לפי (א) עם $k=3$ ו-$x=\frac13$: $\frac{1}{(2/3)^4}=\left(\frac32\right)^4=\frac{81}{16}$.
+      - kind: check
+        text: >-
+          חישוב סימבולי של הטור נותן $\frac{81}{16}=5.0625$. ובדיקה של (א) ב-$k=2$, $x=\frac12$: $\sum\binom{n+2}{2}2^{-n}=\frac{1}{(1/2)^3}=8$,
+          וזה חצי מהסכום של דוגמה 3, כי $\binom{n+2}{2}=\frac{(n+1)(n+2)}{2}$.
+      - kind: result
+        text: '(א) $\sum_{n=0}^\infty\binom{n+k}{k}x^n=\frac{1}{(1-x)^{k+1}}$ ב-$(-1,1)$; (ב) $\frac{81}{16}$.'
+
+  - id: W-5.3-09
+    level: exam
+    objectives: [OBJ-5.3-1, OBJ-5.3-2]
+    prompt: >-
+      $S(x)=\sum_{n=1}^\infty e^{-n^2x}$ ל-$x>0$.
+
+      (א) הוכיחו ש-$S$ גזירה ב-$(0,\infty)$, ש-$S'(x)=-\sum_{n=1}^\infty n^2e^{-n^2x}$, וש-$S$ יורדת ממש.
+
+      (ב) הוכיחו שהטור אינו מתכנס במידה שווה ב-$(0,\infty)$.
+
+      (ג) הוכיחו ש-$\lim_{x\to0^+}S(x)=\infty$.
+    answer: >-
+      (א) מבחן ה-M על $[a,\infty)$ עם $n^2e^{-n^2a}$ ומשפט 5.3.3; (ב) האיבר ה-$n$-י ב-$x=\frac{1}{n^2}$ הוא $e^{-1}$;
+      (ג) $S(x)\ge\sum_{n\le K}e^{-n^2x}\to K$.
+    solution:
+      - kind: idea
+        text: >-
+          ליד $0$ האיברים כמעט $1$, ולכן אין חסם משותף טוב ב-$(0,\infty)$; בכל קרן $[a,\infty)$ עם $a>0$ האיברים דועכים מהר,
+          וגזירות היא תכונה מקומית. ליד $0$ הסכום גדל בלי חסם, כי כל מספר סופי של איברים מתקרב ל-$1$.
+      - kind: step
+        text: >-
+          (א) $f_n(x)=e^{-n^2x}$ גזירה ברציפות, $f_n'(x)=-n^2e^{-n^2x}$. יהי $a>0$. ל-$x\ge a$, $|f_n'(x)|\le n^2e^{-n^2a}=M_n$
+          ($e^{-t}$ יורדת). היחס $\frac{M_{n+1}}{M_n}=\frac{(n+1)^2}{n^2}e^{-(2n+1)a}\to0$, ולפי מבחן המנה $\sum M_n$ מתכנס;
+          לפי מבחן ה-M טור הנגזרות מתכנס במידה שווה ב-$[a,\infty)$. גם $0<f_n(x)\le e^{-na}$ (כי $n^2\ge n$), ולכן הטור עצמו
+          מתכנס בכל $x>0$ (טענה 3.2.2 באינפי 1 ומבחן ההשוואה).
+      - kind: theorem
+        text: >-
+          (א) כל קטע סגור וחסום שמוכל ב-$(0,\infty)$ מוכל באיזו קרן $[a,\infty)$. לפי משפט 5.3.3, בחלק על קטע כלשהו עם
+          $I=(0,\infty)$: $S$ גזירה ו-$S'=-\sum n^2e^{-n^2x}$. האיבר $n=1$ שלילי וכל השאר שליליים, ולכן (משפט 2.5.1 באינפי 1)
+          $S'(x)\le-e^{-x}<0$, ולפי משפט 6.7.1 באינפי 1 $S$ יורדת ממש.
+      - kind: step
+        text: >-
+          (ב) $\sup_{x>0}|f_n(x)|\ge f_n\left(\frac1{n^2}\right)=e^{-1}$ לכל $n$, ולכן האיברים אינם שואפים ל-$0$ במידה שווה.
+          לפי מסקנה 5.1.3 (התנאי ההכרחי) הטור אינו מתכנס במידה שווה ב-$(0,\infty)$.
+      - kind: step
+        text: >-
+          (ג) יהי $K\in\mathbb{N}$. כל האיברים חיוביים, ולכן לכל $x>0$, $S(x)\ge\sum_{n=1}^Ke^{-n^2x}$. האגף הימני רציף ושואף
+          ל-$K$ כש-$x\to0^+$, ולכן יש $\delta>0$ עם $S(x)>K-1$ לכל $0<x<\delta$. $K$ היה כלשהו, ולכן $S(x)\to\infty$.
+      - kind: check
+        text: >-
+          בדיקה מספרית: $S(1)\approx0.3863$ ו-$S(0.01)\approx8.3623$. (ג) נותן הוכחה שנייה ל-(ב): אילו ההתכנסות הייתה במידה
+          שווה ב-$(0,1]$, אז $|S-S_N|<1$ שם ל-$N$ מתאים, ו-$S\le S_N+1\le N+1$ הייתה חסומה, בסתירה ל-(ג).
+      - kind: result
+        text: >-
+          (א) $S'(x)=-\sum n^2e^{-n^2x}<0$; (ב) לא במידה שווה ב-$(0,\infty)$; (ג) $S(x)\to\infty$ כש-$x\to0^+$.
+
+  - id: W-5.3-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-5.3-1, OBJ-5.3-2]
+    prompt: >-
+      $S(x)=\sum_{n=1}^\infty\frac{x}{n(1+nx^2)}$, $x\in\mathbb{R}$.
+
+      (א) הוכיחו שהטור מתכנס במידה שווה בישר, ולכן $S$ רציפה.
+
+      (ב) הוכיחו ש-$S$ גזירה בכל $x\ne0$, עם $S'(x)=\sum_{n=1}^\infty\frac{1-nx^2}{n(1+nx^2)^2}$.
+
+      (ג) האם $S$ גזירה ב-$0$? הוכיחו.
+    answer: >-
+      (א) $M_n=\frac{1}{2n^{3/2}}$; (ב) משפט 5.3.3 על $(0,\infty)$ ועל $(-\infty,0)$ עם $|f_n'|\le\frac{1}{n^2a^2}$; (ג) לא:
+      $\frac{S(x)}{x}=\sum\frac{1}{n(1+nx^2)}\to\infty$.
+    solution:
+      - kind: idea
+        text: >-
+          כל איבר הוא גבעה בגובה $\frac{1}{2n^{3/2}}$, ולכן מבחן ה-M עובד בישר. טור הנגזרות ב-$0$ הוא הטור ההרמוני, ולכן משפט
+          5.3.3 לא עוזר שם; אבל את מנת ההפרשים של $S$ ב-$0$ אפשר לחשב ישירות, והיא טור חיובי שגדל בלי חסם כש-$x\to0$.
+      - kind: step
+        text: >-
+          (א) $1+nx^2\ge2\sqrt n|x|$, כי $\left(1-\sqrt n|x|\right)^2\ge0$. לכן $\left|\frac{x}{n(1+nx^2)}\right|\le\frac{1}{2n^{3/2}}=M_n$,
+          ו-$\sum M_n<\infty$ (מסקנה 3.5.2 באינפי 1). לפי מבחן ה-M הטור מתכנס במידה שווה בישר, ולפי משפט 5.3.1 $S$ רציפה.
+      - kind: computation
+        text: >-
+          (ב) לפי כלל המנה $f_n'(x)=\frac{1}{n}\cdot\frac{(1+nx^2)-2nx^2}{(1+nx^2)^2}=\frac{1-nx^2}{n(1+nx^2)^2}$. ל-$|x|\ge a>0$:
+          $|f_n'(x)|\le\frac{1+nx^2}{n(1+nx^2)^2}=\frac{1}{n(1+nx^2)}\le\frac{1}{n\cdot nx^2}\le\frac{1}{n^2a^2}$.
+      - kind: theorem
+        text: >-
+          (ב) כל קטע סגור וחסום שמוכל ב-$(0,\infty)$ מוכל באיזו קרן $[a,\infty)$, ושם טור הנגזרות מתכנס במידה שווה לפי מבחן
+          ה-M; הטור עצמו מתכנס בכל נקודה לפי (א). לפי משפט 5.3.3 עם $I=(0,\infty)$, $S$ גזירה שם ו-$S'=\sum f_n'$. עם
+          $I=(-\infty,0)$ והחסם $|x|\ge a$ מקבלים את אותה מסקנה ב-$(-\infty,0)$.
+      - kind: step
+        text: >-
+          (ג) $S(0)=0$. ל-$x\ne0$, לפי לינאריות של טורים (טענה 3.2.6 באינפי 1), $\frac{S(x)-S(0)}{x}=\sum_{n=1}^\infty\frac{1}{n(1+nx^2)}$.
+          יהי $K\in\mathbb{N}$. כל האיברים חיוביים, ולכן מנת ההפרשים גדולה או שווה ל-$\sum_{n=1}^K\frac{1}{n(1+nx^2)}$, שהוא סכום סופי
+          ששואף ל-$\sum_{n=1}^K\frac1n$ כש-$x\to0$.
+      - kind: step
+        text: >-
+          (ג) לכן לכל $K$ יש $\delta>0$ עם $\frac{S(x)-S(0)}{x}>\sum_{n=1}^K\frac1n-1$ לכל $0<|x|<\delta$. הסכומים ההרמוניים
+          שואפים לאינסוף (טענה 3.2.5 באינפי 1), ולכן מנת ההפרשים שואפת לאינסוף, ו-$S$ אינה גזירה ב-$0$.
+      - kind: check
+        text: >-
+          בדיקה מספרית של מנת ההפרשים: ב-$x=0.1,\,0.01,\,0.001$ היא בערך $5.19$, $9.79$, $14.39$, וגדלה לאט, כמו לוגריתם של
+          $\frac1{x^2}$. הדוגמה מראה שכשל של משפט 5.3.3 ב-$0$ (טור הנגזרות שם הוא $\sum\frac1n$) יכול לבוא עם כשל של הגזירות
+          עצמה; אבל את הכשל הוכחנו ישירות, לא מכשל המשפט.
+      - kind: result
+        text: >-
+          (א) במידה שווה בישר, $S$ רציפה; (ב) $S'(x)=\sum\frac{1-nx^2}{n(1+nx^2)^2}$ ל-$x\ne0$; (ג) $S$ אינה גזירה ב-$0$.
+
+challenge:
+
+  - id: W-5.3-c1
+    stars: 1
+    objectives: [OBJ-5.3-1, OBJ-5.3-2]
+    prompt: >-
+      לכל $y$ ממשי יהי $(y)=y-\lfloor y\rfloor$ החלק השברי של $y$, ונגדיר $f(x)=\sum_{n=1}^\infty\frac{(nx)}{n^2}$.
+
+      (א) הוכיחו ש-$f$ רציפה בכל נקודה אי-רציונלית.
+
+      (ב) יהי $x_0=\frac pq$ עם $p,q$ שלמים זרים ו-$q\ge1$. הוכיחו ש-$f$ רציפה מימין ב-$x_0$, ושהגבול משמאל הוא
+      $f(x_0)+\frac{1}{q^2}\sum_{m=1}^\infty\frac{1}{m^2}$. הסיקו ש-$f$ אינה רציפה באף נקודה רציונלית.
+
+      (ג) הוכיחו ש-$f$ אינטגרבילית בכל קטע $[a,b]$, ובטאו את $\int_0^1f$ בעזרת המספר $\sum_{m=1}^\infty\frac{1}{m^2}$.
+    answer: >-
+      (א) מבחן ה-M ומשפט 5.3.1 בנקודה; (ב) רק האיברים עם $q\mid n$ קופצים ב-$x_0$, כל אחד ב-$\frac1{n^2}$ משמאל; (ג) ההערה
+      על איברים אינטגרביליים במשפט 5.3.2, ו-$\int_0^1f=\frac12\sum\frac1{m^2}$.
+    solution:
+      - kind: idea
+        text: >-
+          כל איבר $\frac{(nx)}{n^2}$ רציף פרט לנקודות שבהן $nx$ שלם, ושם יש לו קפיצה בגובה $\frac{1}{n^2}$. מבחן ה-M נותן
+          התכנסות במידה שווה, ומשפט 5.3.1 עובד **בנקודה**: בנקודה שבה כל האיברים רציפים גם הסכום רציף. בנקודה רציונלית רק
+          חלק מהאיברים קופצים, וכדי לחשב את הגבולות החד-צדדיים מחליפים כל איבר בגרסה שלו "מצד אחד", שרציפה בנקודה.
+      - kind: step
+        text: >-
+          (א) $0\le\frac{(nx)}{n^2}<\frac1{n^2}$, ולפי מבחן ה-M (עם $M_n=\frac1{n^2}$, מסקנה 3.5.2 באינפי 1) הטור מתכנס במידה
+          שווה בישר. $(y)$ רציפה בכל $y$ שאינו שלם ($\lfloor y\rfloor$ קבועה בסביבה שלו). אם $x$ אי-רציונלי, $nx$ אינו שלם לכל
+          $n$, ולכן כל איבר רציף ב-$x$, ולפי משפט 5.3.1 גם $f$.
+      - kind: step
+        text: >-
+          (ב) **מימין.** $(y)$ רציפה מימין בכל $y$: ב-$[k,k+1)$ היא $y-k$. נפעיל את משפט 5.3.1 על התחום $I=[x_0,x_0+1]$: כל
+          איבר רציף ב-$x_0$ כפונקציה על $I$, ההתכנסות במידה שווה ב-$I$, ולכן $f$ (על $I$) רציפה ב-$x_0$, כלומר רציפה מימין.
+      - kind: step
+        text: >-
+          (ב) **משמאל.** $nx_0$ שלם אם ורק אם $q\mid n$ ($p,q$ זרים). נגדיר על $I=[x_0-1,x_0]$: $g_n=\frac{(nx)}{n^2}$ ב-$[x_0-1,x_0)$,
+          ו-$g_n(x_0)=\frac{(nx_0)}{n^2}$ אם $q\nmid n$, $g_n(x_0)=\frac{1}{n^2}$ אם $q\mid n$. בשני המקרים $g_n$ רציפה ב-$x_0$
+          על $I$: במקרה השני, משמאל לשלם $k=nx_0$ (ב-$[k-1,k)$) $(y)=y-k+1\to1$. גם $0\le g_n\le\frac{1}{n^2}$, ולפי מבחן ה-M ומשפט
+          5.3.1, $G=\sum g_n$ רציפה ב-$x_0$ על $I$. ב-$[x_0-1,x_0)$, $G=f$, ולכן הגבול של $f$ משמאל ב-$x_0$ הוא
+          $G(x_0)=f(x_0)+\sum_{q\mid n}\frac1{n^2}=f(x_0)+\sum_{m=1}^\infty\frac{1}{(mq)^2}$ (לינאריות של טורים מתכנסים).
+      - kind: step
+        text: >-
+          (ב) $\frac{1}{q^2}\sum\frac{1}{m^2}\ge\frac{1}{q^2}>0$, ולכן הגבולות החד-צדדיים שונים ו-$f$ אינה רציפה ב-$x_0$.
+      - kind: step
+        text: >-
+          (ג) בקטע $[a,b]$ יש מספר סופי של נקודות שבהן $nx$ שלם, וביניהן $\frac{(nx)}{n^2}$ לינארית; לכן כל איבר חסום ובעל מספר
+          סופי של נקודות אי-רציפות, ולפי משפט 1.3.4 אינטגרבילי. לפי ההערה שאחרי משפט 5.3.2 (איברים אינטגרביליים, עם משפט 4.5.1 (א)),
+          $f$ אינטגרבילית ב-$[a,b]$ ו-$\int_a^bf=\sum\int_a^b\frac{(nx)}{n^2}dx$.
+      - kind: computation
+        text: >-
+          (ג) ב-$\left[\frac kn,\frac{k+1}n\right)$, $(nx)=nx-k$, והאינטגרל שם $\int_0^{1/n}nt\,dt=\frac{1}{2n}$. יש $n$ קטעים כאלה
+          ב-$[0,1]$, ולכן $\int_0^1(nx)\,dx=\frac12$ ו-$\int_0^1f=\sum\frac{1}{2n^2}=\frac12\sum_{m=1}^\infty\frac1{m^2}$.
+      - kind: check
+        text: >-
+          בדיקה מספרית ב-$x_0=\frac12$ ($q=2$): עם חלקים שבריים מדויקים ו-$2\cdot10^5$ איברים, $f\left(\frac12-10^{-9}\right)-f\left(\frac12\right)\approx0.411231$,
+          לעומת $\frac14\sum\frac1{m^2}\approx0.411234$. הנקודות הרציונליות שבהן $f$ קופצת צפופות, ובכל זאת $f$ אינטגרבילית.
+      - kind: result
+        text: >-
+          (א) רציפה באי-רציונליים; (ב) ב-$\frac pq$ רציפה מימין, עם קפיצה $\frac{1}{q^2}\sum\frac1{m^2}$ משמאל; (ג)
+          אינטגרבילית, $\int_0^1f=\frac12\sum_{m=1}^\infty\frac1{m^2}$.
+    source:
+      name: Rudin, Principles of Mathematical Analysis (3rd ed.), quoted in Wentao Wu, Selected Solutions to Rudin's Principles of Mathematical Analysis
+      year: 1976
+      problem: Chapter 7, Exercise 10
+      url: https://pages.cs.wisc.edu/~wentaowu/other-docs/POMA_Solution_Sheet.pdf
+      verified: 2026-12-09
+      adapted: true
+
+  - id: W-5.3-c2
+    stars: 1
+    objectives: [OBJ-5.3-2]
+    prompt: >-
+      $f(x)=\sum_{n=0}^\infty\sin\frac{x}{2^n}$.
+
+      (א) הוכיחו שהטור מתכנס במידה שווה ב-$[-1,1]$ לפונקציה גזירה, ו-$f'(0)=2$.
+
+      (ב) הוכיחו ש-$f$ גזירה ברציפות בכל הישר, וש-$|f(x)-f(y)|\le2|x-y|$ לכל $x,y$.
+
+      (ג) הוכיחו שהטור אינו מתכנס במידה שווה בישר.
+    answer: >-
+      (א) $\left|\sin\frac{x}{2^n}\right|\le\frac{1}{2^n}$ ו-$\left|\frac{1}{2^n}\cos\frac{x}{2^n}\right|\le\frac{1}{2^n}$; $f'(0)=\sum\frac1{2^n}=2$;
+      (ב) $|f'|\le2$ ולגרנז'; (ג) האיבר ה-$n$-י ב-$x=2^{n-1}\pi$ הוא $1$.
+    solution:
+      - kind: idea
+        text: >-
+          $|\sin t|\le|t|$, ולכן בקטע חסום האיברים קטנים כמו $\frac{1}{2^n}$; הנגזרות $\frac{1}{2^n}\cos\frac{x}{2^n}$ חסומות
+          ב-$\frac1{2^n}$ בכל הישר. בישר עצמו האיברים אינם קטנים במשותף: לכל $n$ יש נקודה רחוקה שבה האיבר ה-$n$-י הוא $1$.
+      - kind: step
+        text: >-
+          (א) לכל $t$, $|\sin t|\le|t|$. ב-$[-1,1]$: $\left|\sin\frac{x}{2^n}\right|\le\frac{|x|}{2^n}\le\frac1{2^n}$, ו-$\sum_{n\ge0}\frac1{2^n}=2$
+          (טענה 3.2.2 באינפי 1). לפי מבחן ה-M הטור מתכנס במידה שווה ב-$[-1,1]$.
+      - kind: step
+        text: >-
+          (א) כל איבר גזיר ברציפות, עם נגזרת $\frac{1}{2^n}\cos\frac{x}{2^n}$ (כלל השרשרת), חסומה ב-$\frac1{2^n}$ בכל הישר. לפי
+          מבחן ה-M טור הנגזרות מתכנס במידה שווה בישר, ובפרט ב-$[-1,1]$; הטור עצמו מתכנס ב-$0$.
+      - kind: theorem
+        text: >-
+          (א) לפי משפט 5.3.3 ב-$[-1,1]$: $f$ גזירה ו-$f'(x)=\sum\frac{1}{2^n}\cos\frac{x}{2^n}$. ב-$x=0$: $f'(0)=\sum_{n\ge0}\frac1{2^n}=2$.
+      - kind: step
+        text: >-
+          (ב) בכל קטע $[-L,L]$: $\left|\sin\frac{x}{2^n}\right|\le\frac{L}{2^n}$, אז הטור מתכנס שם במידה שווה, והחסם על הנגזרות
+          אינו תלוי בקטע. לפי משפט 5.3.3 על $[-L,L]$, $f$ גזירה ברציפות שם, ו-$|f'(x)|\le\sum\frac1{2^n}=2$ (משפט 2.5.1 באינפי 1
+          על הסכומים החלקיים). כל $x$ נמצא באיזה $[-L,L]$. לפי משפט לגרנז' (משפט 6.6.1 באינפי 1), $|f(x)-f(y)|=|f'(c)||x-y|\le2|x-y|$.
+      - kind: step
+        text: >-
+          (ג) לכל $n\ge1$, בנקודה $x_n=2^{n-1}\pi$: $\sin\frac{x_n}{2^n}=\sin\frac\pi2=1$. לכן $\sup_{x\in\mathbb{R}}\left|\sin\frac{x}{2^n}\right|=1$
+          לכל $n$, והאיברים אינם שואפים ל-$0$ במידה שווה. לפי מסקנה 5.1.3 (התנאי ההכרחי) הטור אינו מתכנס במידה שווה בישר.
+      - kind: check
+        text: >-
+          זה המצב של סעיף (ד) בדוגמאות שאחרי משפט 5.3.3: טור הנגזרות מתכנס במידה שווה בכל הישר, והטור עצמו רק בכל קטע
+          חסום. גזירות ורציפות לא נפגעות, כי הן תכונות מקומיות.
+      - kind: result
+        text: >-
+          (א) במידה שווה ב-$[-1,1]$, $f'(0)=2$; (ב) $f$ גזירה ברציפות בישר ו-$2$-ליפשיצית; (ג) לא במידה שווה בישר.
+    source:
+      name: 'University of Georgia, Ph.D. Preliminary Examination: Real Analysis'
+      year: 1994
+      problem: 'Fall 1994, Problem 1'
+      url: https://www.math.uga.edu/sites/default/files/Quals/Real%20Analysis%20%5BFall%C2%A01994%5D.docx
+      verified: 2026-12-09
+      adapted: true

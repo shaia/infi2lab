@@ -1,0 +1,37 @@
+# Videos of lesson 5.3 (continuity, integration and differentiation of series). Verified by YouTube oEmbed on 2026-12-09
+# (HTTP 200, title and channel as below). Both are from Erez Sheiner's playlist "סדרות וטורי פונקציות והתכנסות במ"ש"
+# (PLHinTfsAOC-sEbSda0I3Onj1fskZnGNDa, listed 2026-12-09). The chapter lists and lengths come from the descriptions on the
+# watch pages, read 2026-12-09 (vtD_RQRQE74: 1368 s; fLqrKPT2xVw: 997 s). A Hebrew caption track ('iw') is listed for
+# both; whether it is auto-generated was not checked, so captions are left empty. The videos were not watched.
+#   vtD_RQRQE74 chapters: 0:00 דוגמה: גבול האינטגרלים שונה מאינטגרל הגבול; 3:40 חישוב האינטגרלים בדוגמה הנגדית; 4:52 משפט
+#     האינטגרציה לסדרת פונקציות; 6:20 אינטגרציה איבר איבר בטור פונקציות; 8:01 הוכחת התכנסות האינטגרלים; 11:21 הוכחת
+#     אינטגרביליות פונקציית הגבול; 13:39 …; 16:15 …; 19:33 הוכחת המשפט לטורי פונקציות.
+#   fLqrKPT2xVw chapters: 0:00 גזירות והתכנסות במידה שווה; 0:39 דוגמה נגדית: גבול שאינו גזיר; 2:04 …; 4:23 משפט הגזירה
+#     לסדרת פונקציות; 7:23 משפט הגזירה לטור פונקציות; 9:14 הוכחת המשפט בעזרת אינטגרציה; 12:15 גזירת פונקציית הגבול; 13:22
+#     הוכחת המשפט לטורי פונקציות.
+- id: v-5-3-sheiner-integration
+  youtubeId: vtD_RQRQE74
+  title: ארז שיינר מציג - אינטגרציה איבר איבר
+  channel: Erez Sheiner
+  lang: he
+  captions: []
+  start: 380
+  minutes: 16
+  why: >-
+    לפי רשימת הפרקים של הסרטון, מ-6:20 הוא מנסח את האינטגרציה איבר-איבר בטור פונקציות, מ-8:01 עד 19:33 מוכיח את
+    המשפט לסדרות (החומר של שיעור 4.5), ומ-19:33 מוכיח את המשפט לטורים. השוו להוכחה של משפט 5.3.2, שעוברת דרך הסכומים
+    החלקיים.
+  verified: 2026-12-09
+
+- id: v-5-3-sheiner-derivative
+  youtubeId: fLqrKPT2xVw
+  title: ארז שיינר מציג - גזירה איבר איבר
+  channel: Erez Sheiner
+  lang: he
+  captions: []
+  start: 443
+  minutes: 10
+  why: >-
+    לפי רשימת הפרקים, מ-7:23 הסרטון מנסח את משפט הגזירה לטור פונקציות: התכנסות בנקודה אחת והתכנסות במידה שווה של טור
+    הנגזרות הרציפות. מ-9:14 הוא מוכיח את המשפט בעזרת אינטגרציה, כמו בהוכחה של משפט 4.6.1, ומ-13:22 עובר לטורים.
+  verified: 2026-12-09
