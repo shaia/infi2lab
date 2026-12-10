@@ -1,0 +1,234 @@
+# Lesson 7.13 — higher-order derivatives and Schwarz's theorem.
+# Objectives (src/course.ts):
+#   OBJ-7.13-1  define higher-order partial derivatives and the classes C^k
+#   OBJ-7.13-2  state and prove Schwarz's theorem on the equality of mixed partials
+# Ported from advinfilab questions/ch5/5-7.yaml: compute, count, classes, c2-implies, schwarz, second-difference
+# (MC-c5-* → MC-c7-*; citations renumbered; the feedback that used the counterexample of 5.7.6 as an in-lesson fact
+# now cites טענה 7.14.2, or uses an example of this lesson). Q-7.13-count is tagged with both objectives: its answer
+# needs מסקנה 7.13.7. New: third-order, largest-k.
+# Order convention, stated in every question that needs it: ∂²f/∂y∂x = ∂/∂y (∂f/∂x), first x, then y.
+# Numbers recomputed with sympy on 2026-12-09: ∂²/∂y∂x (x³y² − xy) at (1,2) = 11, ∂²/∂x² = 24, ∂²/∂y² = 2;
+# C(3+1,2) = 6, 3² = 9; C(3+3,3) = 20, 4³ = 64, C(3+2,2) = 10; for (x−y)²|x−y|: k = 2.
+chapter: 7
+questions:
+  - id: Q-7.13-count
+    type: numeric
+    objectives: [OBJ-7.13-1, OBJ-7.13-2]
+    level: basic
+    prompt: >-
+      $f:\mathbb{R}^3\to\mathbb{R}$ מחלקה $C^2$. כמה נגזרות חלקיות מסדר שני **שונות זו מזו** יכולות להיות לה לכל
+      היותר?
+    answer: 6
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. יש $3\cdot3=9$ נגזרות מסדר שני כשסופרים את הסדר, אבל לפי מסקנה 7.13.7
+      $\frac{\partial^2 f}{\partial x_i\,\partial x_j}=\frac{\partial^2 f}{\partial x_j\,\partial x_i}$, ולכן נשארות 3
+      נגזרות "טהורות" ו-3 מעורבות: $\binom{3}{2}+3=6$. זה גם מספר האיברים השונים, לכל היותר, במטריצה סימטרית $3\times3$.
+    wrongFeedback: >-
+      ספרו זוגות $(i,j)$ ושימו לב שבפונקציה מחלקה $C^2$ הסדר של הגזירה אינו משנה.
+    commonWrong:
+      - value: 9
+        feedback: >-
+          9 סופר את $\frac{\partial^2f}{\partial x\,\partial y}$ ואת $\frac{\partial^2f}{\partial y\,\partial x}$ בנפרד. לפונקציה
+          מחלקה $C^2$ הן שוות (משפט שוורץ, מסקנה 7.13.7).
+        misconception: MC-c7-schwarz-unused
+      - value: 3
+        feedback: >-
+          3 הן רק הנגזרות הטהורות, $\frac{\partial^2f}{\partial x_i^2}$. הנגזרות המעורבות, כמו
+          $\frac{\partial^2f}{\partial x\,\partial y}$, הן נגזרות מסדר שני לגמרי.
+        misconception: MC-c7-ck-confusion
+
+  - id: Q-7.13-compute
+    type: numeric
+    objectives: [OBJ-7.13-1]
+    level: basic
+    prompt: >-
+      $f(x,y)=x^3y^2-xy$. חשבו את $\frac{\partial^2 f}{\partial y\,\partial x}(1,2)$, כלומר
+      $\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right)$ בנקודה $(1,2)$.
+    answer: 11
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{\partial f}{\partial x}=3x^2y^2-y$, ולפי $y$: $6x^2y-1$, וב-$(1,2)$: $12-1=11$. גזירה בסדר ההפוך
+      נותנת אותו דבר: $\frac{\partial f}{\partial y}=2x^3y-x$, ולפי $x$: $6x^2y-1$.
+    wrongFeedback: >-
+      קודם גזרו לפי $x$ (כש-$y$ קבוע), ואת התוצאה גזרו לפי $y$ (כש-$x$ קבוע).
+    commonWrong:
+      - value: 24
+        feedback: >-
+          $24=\frac{\partial^2f}{\partial x^2}(1,2)=6xy^2$: גזרתם פעמיים לפי $x$. הנגזרת המעורבת גוזרת פעם לפי כל משתנה.
+        misconception: MC-c7-mixed-order-convention
+      - value: 2
+        feedback: >-
+          $2=\frac{\partial^2f}{\partial y^2}(1,2)=2x^3$: גזרתם פעמיים לפי $y$.
+        misconception: MC-c7-mixed-order-convention
+
+  - id: Q-7.13-schwarz
+    type: mc
+    objectives: [OBJ-7.13-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מה אומר משפט שוורץ על פונקציה $f:U\to\mathbb{R}$, $U\subseteq\mathbb{R}^2$ פתוחה?
+    choices:
+      - text: 'אם $f\in C^2(U)$, אז $\frac{\partial^2f}{\partial y\,\partial x}=\frac{\partial^2f}{\partial x\,\partial y}$ בכל נקודה של $U$'
+        correct: true
+        feedback: >-
+          נכון. (משפט 7.13.6 דורש אפילו פחות: שהנגזרות הראשונות והמעורבות יהיו קיימות בכדור סביב הנקודה, והמעורבות
+          רציפות בנקודה עצמה.) הרציפות של הנגזרות המעורבות היא ההנחה שעושה את העבודה, בשלב האחרון של ההוכחה.
+      - text: 'בכל נקודה שבה שתי הנגזרות המעורבות קיימות, הן שוות'
+        feedback: >-
+          המשפט דורש רציפות של הנגזרות המעורבות בנקודה, ובלעדיה השוויון יכול להיכשל: ל-$xy\frac{x^2-y^2}{x^2+y^2}$ (ו-0
+          בראשית) שתיהן קיימות בראשית, ו-$\frac{\partial^2f}{\partial y\,\partial x}(0,0)=-1$ ואילו
+          $\frac{\partial^2f}{\partial x\,\partial y}(0,0)=1$ (טענה 7.14.2).
+        misconception: MC-c7-mixed-always-equal
+      - text: 'אם $f\in C^1(U)$, הנגזרות המעורבות שוות בכל נקודה שבה הן קיימות'
+        feedback: >-
+          $C^1$ היא הנחה על הנגזרות הראשונות, וההוכחה של משפט 7.13.6 משתמשת ברציפות של הנגזרות **המעורבות**. והיא
+          באמת נחוצה: $xy\frac{x^2-y^2}{x^2+y^2}$ (ו-0 בראשית) היא $C^1(\mathbb{R}^2)$, ובכל זאת הנגזרות המעורבות שלה
+          בראשית $-1$ ו-$1$ (טענה 7.14.2).
+        misconception: MC-c7-c1-enough-schwarz
+      - text: 'אם $f$ דיפרנציאבילית ב-$a$, הנגזרות המעורבות ב-$a$ שוות'
+        feedback: >-
+          דיפרנציאביליות של $f$ היא תכונה של הנגזרות **הראשונות**, ואינה אומרת דבר על השניות; אפילו לא שהן קיימות.
+          הדוגמה $xy\frac{x^2-y^2}{x^2+y^2}$ של שיעור 7.14 דיפרנציאבילית בכל מקום, והנגזרות המעורבות שלה בראשית שונות.
+        misconception: MC-c7-c1-enough-schwarz
+
+  - id: Q-7.13-classes
+    type: multi
+    objectives: [OBJ-7.13-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אילו מהפונקציות הבאות שייכות ל-$C^2(\mathbb{R}^2)$, כלומר כל הנגזרות החלקיות שלהן עד סדר 2 קיימות ורציפות בכל
+      המישור? סמנו את כולן.
+    choices:
+      - text: '$\sin(xy)$'
+        correct: true
+        feedback: 'נכון: הרכבה של $\sin\in C^\infty(\mathbb{R})$ עם פולינום (טענה 7.13.4 (ב)); כל הנגזרות מכל סדר קיימות ורציפות, כלומר היא $C^\infty$.'
+      - text: '$|x|^3+y$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{\partial}{\partial x}|x|^3=3x|x|$ ו-$\frac{\partial^2}{\partial x^2}|x|^3=6|x|$, רציפה; כל שאר הנגזרות
+          עד סדר 2 הן 0 או 1. היא אינה $C^3$: ל-$6|x|$ אין נגזרת לפי $x$ ב-$x=0$.
+      - text: '$x|x|+y^2$'
+        feedback: >-
+          היא $C^1$ בלבד: $\frac{\partial f}{\partial x}=2|x|$ רציפה, אבל אין לה נגזרת לפי $x$ ב-$x=0$ (טענה 7.13.4 (ג)).
+          לכן $\frac{\partial^2f}{\partial x^2}$ אינה קיימת על הציר $x=0$.
+        misconception: MC-c7-ck-confusion
+      - text: '$\sqrt{x^2+y^2}$'
+        feedback: >-
+          היא רציפה, אבל אין לה אפילו נגזרות חלקיות בראשית ($\frac{|t|}{t}$), ולכן היא לא $C^1$ ובוודאי לא $C^2$. מחוץ
+          לראשית היא $C^\infty$, אבל השאלה על כל המישור.
+        misconception: MC-c7-ck-confusion
+
+  - id: Q-7.13-c2-implies
+    type: twotier
+    objectives: [OBJ-7.13-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $f\in C^2(U)$ ($U\subseteq\mathbb{R}^n$ פתוחה), אז $f$ דיפרנציאבילית בכל $U$, וגם כל נגזרת
+      חלקית $\frac{\partial f}{\partial x_i}$ דיפרנציאבילית בכל $U$.
+    choices:
+      - text: 'נכון'
+        correct: true
+        feedback: 'נכון. כל מחלקה מכילה את הבאה אחריה: $C^2\subseteq C^1$, ו-$C^1$ גורר דיפרנציאביליות.'
+      - text: 'לא נכון'
+        feedback: >-
+          זה נכון: $\frac{\partial f}{\partial x_i}$ היא פונקציה שהנגזרות החלקיות שלה ($\frac{\partial^2 f}{\partial x_j\,\partial x_i}$)
+          קיימות ורציפות, ולכן היא מחלקה $C^1$, ולפי מסקנה 7.8.3 דיפרנציאבילית.
+        misconception: MC-c7-ck-confusion
+    reasons:
+      - text: 'כל $\frac{\partial f}{\partial x_i}$ היא $C^1$ (הנגזרות החלקיות שלה רציפות), ו-$f$ עצמה $C^1$; והתנאי המספיק של שיעור 7.8 נותן דיפרנציאביליות'
+        correct: true
+        feedback: >-
+          בדיוק: זו טענה 7.13.4 (א), שנשענת על למה 7.13.3 ועל מסקנה 7.8.3.
+      - text: 'כל פונקציה שיש לה בכל נקודה נגזרות חלקיות מסדר שני היא $C^2$, ולכן גם $C^1$'
+        feedback: >-
+          $C^2$ דורשת **רציפות** של הנגזרות עד סדר 2, לא רק קיום. כבר במשתנה אחד: ל-$x^4\sin\frac1x$ (ו-0 ב-0) יש נגזרת
+          שנייה בכל נקודה, והיא אינה רציפה ב-0.
+        misconception: MC-c7-ck-confusion
+      - text: '$C^2$ פירושו ש-$f$ והנגזרות החלקיות הראשונות רציפות'
+        feedback: >-
+          זו ההגדרה של $C^1$ (יחד עם הקיום). ב-$C^2$ גם הנגזרות מסדר **שני** קיימות ורציפות.
+        misconception: MC-c7-ck-confusion
+
+  - id: Q-7.13-largest-k
+    type: numeric
+    objectives: [OBJ-7.13-1]
+    level: mid
+    prompt: >-
+      תהי $f(x,y)=(x-y)^2\,|x-y|$. מהו ה-$k$ הגדול ביותר שעבורו $f\in C^k(\mathbb{R}^2)$?
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f=g\circ L$ עם $L(x,y)=x-y$ ו-$g(t)=t^2|t|$. $g\in C^2(\mathbb{R})$, כי $g'=3t|t|$ ו-$g''=6|t|$ רציפות, ולכן
+      לפי טענה 7.13.4 (ב) $f\in C^2(\mathbb{R}^2)$. אבל $\frac{\partial^2f}{\partial x^2}=6|x-y|$, ולפונקציה הזו אין נגזרת
+      לפי $x$ בנקודות של הישר $x=y$: $f\notin C^3(\mathbb{R}^2)$.
+    wrongFeedback: >-
+      כתבו את $f$ כהרכבה של $t^2|t|$ עם $x-y$, וגזרו לפי $x$ עד שמגיעים לערך מוחלט בלי חזקה לפניו.
+    commonWrong:
+      - value: 3
+        feedback: >-
+          המעלה של $t^2|t|$ היא 3, אבל זה לא המספר הנכון: הנגזרת השלישית לפי $x$ כבר לא קיימת על הישר $x=y$, כי
+          $\frac{\partial^2f}{\partial x^2}=6|x-y|$ ויש לה שם פינה. בסולם ההכלות, $x^k|x|\in C^k\setminus C^{k+1}$, וכאן $k=2$.
+        misconception: MC-c7-ck-confusion
+      - value: 1
+        feedback: >-
+          הנגזרת הראשונה $3(x-y)|x-y|$ גזירה שוב, עם נגזרת $6|x-y|$ רציפה. רק בנגזרת השלישית נוצרת בעיה.
+        misconception: MC-c7-ck-confusion
+
+  - id: Q-7.13-third-order
+    type: numeric
+    objectives: [OBJ-7.13-2]
+    level: mid
+    prompt: >-
+      $f:\mathbb{R}^4\to\mathbb{R}$ מחלקה $C^3$. כמה נגזרות חלקיות מסדר שלישי **שונות זו מזו** יכולות להיות לה לכל
+      היותר?
+    answer: 20
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי מסקנה 7.13.7 נגזרת מסדר 3 נקבעת על ידי מספר הגזירות לפי כל משתנה, $(a_1,a_2,a_3,a_4)$ שלמים אי-שליליים
+      עם סכום 3. לפי סוגים: 4 טהורות, $4\cdot3=12$ מהצורה "פעמיים לפי אחד ופעם לפי אחר", ו-$\binom43=4$ מהצורה "פעם לפי
+      שלושה משתנים שונים": $4+12+4=20=\binom{6}{3}$.
+    wrongFeedback: >-
+      ספרו רביעיות $(a_1,a_2,a_3,a_4)$ עם סכום 3, לפי סוגים: כמה גזירות לפי המשתנה שגוזרים לפיו הכי הרבה.
+    commonWrong:
+      - value: 64
+        feedback: >-
+          $4^3=64$ הוא מספר סדרי הגזירה, כשכל סדר נספר בנפרד. ל-$f\in C^3$ הסדר אינו משנה (מסקנה 7.13.7).
+        misconception: MC-c7-schwarz-unused
+      - value: 10
+        feedback: >-
+          10 הוא המספר ב-$\mathbb{R}^3$ (דוגמה 3). כאן יש ארבעה משתנים, ולכן יותר צירופים.
+      - value: 16
+        feedback: >-
+          שכחתם את הסוג "פעם לפי כל אחד משלושה משתנים שונים": יש 4 כאלה ($\binom43$), ובסך הכול $4+12+4=20$.
+        misconception: MC-c7-schwarz-unused
+
+  - id: Q-7.13-second-difference
+    type: rank
+    objectives: [OBJ-7.13-2]
+    level: exam
+    prompt: >-
+      סדרו את שלבי ההוכחה של משפט שוורץ בנקודה $(a,b)$, בהנחה ש-$\partial_xf$, $\partial_yf$ ושתי הנגזרות המעורבות
+      קיימות בכדור סביב $(a,b)$, והמעורבות רציפות ב-$(a,b)$.
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
+    items:
+      - id: a
+        label: 'מגדירים את ההפרש השני $\Delta(h,k)=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b)$.'
+      - id: b
+        label: 'עם $g(x)=f(x,b+k)-f(x,b)$: $\Delta=g(a+h)-g(a)=h\,g''(\xi_1)$ לפי לגרנז'' במשתנה $x$.'
+      - id: c
+        label: '$g''(\xi_1)=\partial_xf(\xi_1,b+k)-\partial_xf(\xi_1,b)$, ולגרנז'' במשתנה $y$ על $\partial_xf$ נותן $\Delta=hk\,\frac{\partial^2f}{\partial y\,\partial x}(P_1)$ לנקודה $P_1$ במלבן.'
+      - id: d
+        label: 'באותה דרך עם $y\mapsto f(a+h,y)-f(a,y)$, קודם ב-$y$ ואחר כך ב-$x$: $\Delta=hk\,\frac{\partial^2f}{\partial x\,\partial y}(P_2)$ לנקודה $P_2$ במלבן; משווים לביטוי של $\Delta$ דרך $P_1$.'
+      - id: e
+        label: 'מחלקים ב-$hk$, מציבים $h=k=t$ ושולחים $t\to0$: $P_1,P_2\to(a,b)$, ומהרציפות של הנגזרות המעורבות ב-$(a,b)$ הערכים שלהן שם שווים.'
+    order: [a, b, c, d, e]
+    correctFeedback: >-
+      נכון. הרעיון: ההפרש השני סימטרי ב-$x$ וב-$y$, ולכן אפשר לבטא אותו בשתי הנגזרות המעורבות; הרציפות מעבירה את
+      הערכים מהנקודות $P_1,P_2$ לנקודה $(a,b)$.
+    wrongFeedback: >-
+      ההוכחה מתחילה מאובייקט אחד, ההפרש השני, ומבטאת אותו פעמיים: פעם דרך $x$ ואז $y$, ופעם בסדר ההפוך. הרציפות
+      נכנסת רק בסוף, במעבר לגבול.

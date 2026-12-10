@@ -1,0 +1,383 @@
+# Lesson 8.3 — the Weierstrass approximation theorem (chapter 8, bridge to Advanced Infi 1, beyond the 80132 syllabus).
+# Objectives (src/course.ts):
+#   OBJ-8.3-1  state the Weierstrass approximation theorem and explain uniform approximation by polynomials
+#   OBJ-8.3-2  prove the theorem with Bernstein polynomials
+#   OBJ-8.3-3  draw consequences, e.g. a continuous function all of whose moments vanish is zero
+# Notation used in every prompt: B_n f(x) = sum_{k=0}^n f(k/n) C(n,k) x^k (1-x)^(n-k), p_{n,k}(x) = C(n,k) x^k (1-x)^(n-k).
+# Numbers recomputed in screens/tools/recompute-ch7.py.
+chapter: 8
+questions:
+  - id: Q-8.3-statement
+    type: mc
+    objectives: [OBJ-8.3-1]
+    level: basic
+    qualitative: true
+    prompt: 'איזה מהניסוחים הבאים הוא משפט הקירוב של ויירשטראס?'
+    choices:
+      - text: 'אם $f$ רציפה בקטע סגור וחסום $[a,b]$, אז לכל $\varepsilon>0$ יש פולינום $p$ עם $\sup_{x\in[a,b]}|f(x)-p(x)|<\varepsilon$'
+        correct: true
+        feedback: >-
+          נכון. פולינום **אחד** שקרוב ל-$f$ בכל הקטע בבת אחת; בשפה של פרק 4: יש סדרת פולינומים שמתכנסת ל-$f$ במידה
+          שווה ב-$[a,b]$.
+      - text: 'אם $f$ רציפה על $\mathbb{R}$, אז לכל $\varepsilon>0$ יש פולינום $p$ עם $\sup_{x\in\mathbb{R}}|f(x)-p(x)|<\varepsilon$'
+        feedback: >-
+          על הישר זה נכשל. עבור $f=\sin$ ו-$\varepsilon=\frac12$: $p$ היה חסום על $\mathbb{R}$, ולכן קבוע $c$; אבל
+          קבוע אינו יכול להיות במרחק פחות מ-$\frac12$ גם מ-$1$ וגם מ-$-1$.
+        misconception: MC-c8-approx-on-R
+      - text: 'לכל $x\in[a,b]$ ולכל $\varepsilon>0$ יש פולינום $p$ עם $|f(x)-p(x)|<\varepsilon$'
+        feedback: >-
+          זה טריוויאלי: הפולינום הקבוע $p\equiv f(x)$. המשפט נותן פולינום אחד שמתאים לכל הנקודות יחד.
+        misconception: MC-c8-approx-pointwise
+      - text: 'אם $f$ גזירה אינסוף פעמים ב-$[a,b]$, פולינומי הטיילור שלה מתכנסים אליה במידה שווה'
+        feedback: >-
+          לא נכון: ל-$e^{-1/x^2}$ (עם $0$ באפס) כל פולינומי הטיילור באפס הם $0$ (שיעור 6.4). ומשפט הקירוב אינו דורש
+          גזירות בכלל.
+        misconception: MC-c8-approx-is-taylor
+
+  - id: Q-8.3-pointwise
+    type: twotier
+    objectives: [OBJ-8.3-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      פולינומים $p_n$ מקיימים $p_n(x)\to f(x)$ לכל $x\in[0,1]$, ו-$f$ רציפה. האם בהכרח
+      $\sup_{x\in[0,1]}|p_n(x)-f(x)|\to0$?
+    choices:
+      - text: לא
+        correct: true
+        feedback: 'נכון. התכנסות נקודתית אינה במידה שווה, גם לגבול רציף וגם כשהפונקציות פולינומים.'
+      - text: כן
+        feedback: >-
+          $p_n(x)=nx(1-x)^n$ שואפים ל-$0$ בכל נקודה, ובנקודה $\frac1{n+1}$ ערכם
+          $\left(\frac{n}{n+1}\right)^{n+1}\to\frac1e$.
+        misconception: MC-c8-approx-pointwise
+    reasons:
+      - text: '$p_n(x)=nx(1-x)^n$ מתכנסים ל-$0$ בכל נקודה של $[0,1]$, ו-$\sup_{[0,1]}p_n=\left(\frac{n}{n+1}\right)^{n+1}\to\frac1e$'
+        correct: true
+        feedback: >-
+          בדיוק. הנגזרת $n(1-x)^{n-1}(1-(n+1)x)$ מתאפסת ב-$\frac1{n+1}$, וזה המקסימום. משפט הקירוב מבטיח שיש
+          **סדרה אחרת** של פולינומים שמתכנסת במידה שווה ל-$0$ (כאן, טריוויאלית, $0$ עצמו).
+      - text: 'התכנסות נקודתית לפונקציה רציפה היא תמיד במידה שווה'
+        feedback: >-
+          זה נכון רק בתנאים נוספים, כמו המונוטוניות של משפט דיני (שיעור 4.4). כאן אין מונוטוניות ב-$n$.
+        misconception: MC-c8-approx-pointwise
+      - text: 'פולינומים רציפים, והגבול רציף, ולכן ההתכנסות במידה שווה בקטע סגור'
+        feedback: >-
+          הכיוון ההפוך הוא המשפט: גבול **במידה שווה** של רציפות הוא רציף (שיעור 4.3). גבול רציף אינו מבטיח
+          התכנסות במידה שווה.
+        misconception: MC-c8-approx-pointwise
+
+  - id: Q-8.3-b2-square
+    type: expr
+    objectives: [OBJ-8.3-2]
+    level: basic
+    prompt: >-
+      פולינום ברנשטיין של $f$ הוא
+      $$B_nf(x)=\sum_{k=0}^{n}f\left(\tfrac kn\right)\binom nk x^k(1-x)^{n-k}.$$
+      חשבו את $B_2f$ עבור $f(x)=x^2$ (במשתנה x).
+    answer: 'x^2/2 + x/2'
+    answerTex: '$B_2f(x)=\frac{x^2+x}{2}=x^2+\frac{x(1-x)}{2}$'
+    variables: [x]
+    domain: [0, 1]
+    correctFeedback: >-
+      נכון. $f(0)=0$, $f\left(\frac12\right)=\frac14$, $f(1)=1$:
+      $B_2f(x)=\frac14\cdot2x(1-x)+x^2=\frac{x+x^2}{2}$. באופן כללי $B_n\left(x^2\right)=x^2+\frac{x(1-x)}{n}$.
+    wrongFeedback: >-
+      הציבו $k=0,1,2$: המחובר ה-$k$ הוא $f\left(\frac k2\right)\binom 2k x^k(1-x)^{2-k}$.
+    commonWrong:
+      - expr: 'x^2'
+        feedback: >-
+          $B_n$ אינו משחזר את $x^2$: הוא ממוצע משוקלל של הערכים $f\left(\frac kn\right)$, ומוסיף
+          $\frac{x(1-x)}{n}$.
+        misconception: MC-c8-bernstein-interpolates
+      - expr: 'x/4 + 3*x^2/4'
+        feedback: 'שכחתם את המקדם $\binom21=2$ במחובר האמצעי: $\frac14\cdot2x(1-x)$, לא $\frac14x(1-x)$.'
+    hints:
+      - '$\binom20=1$, $\binom21=2$, $\binom22=1$.'
+
+  - id: Q-8.3-sup-b2
+    type: numeric
+    objectives: [OBJ-8.3-1, OBJ-8.3-2]
+    level: basic
+    prompt: >-
+      עבור $f(x)=x^2$ ידוע ש-$B_2f(x)=x^2+\frac{x(1-x)}{2}$. חשבו את המרחק במידה שווה
+      $\sup_{x\in[0,1]}\left|B_2f(x)-f(x)\right|$. תשובה מדויקת.
+    answer: 0.125
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון: $\frac{x(1-x)}{2}$ מקבלת מקסימום ב-$x=\frac12$, שם ערכה $\frac18$. באופן כללי
+      $\sup\left|B_n\left(x^2\right)-x^2\right|=\frac1{4n}\to0$: התכנסות במידה שווה.
+    wrongFeedback: 'מצאו את המקסימום של $\frac{x(1-x)}{2}$ ב-$[0,1]$.'
+    commonWrong:
+      - value: 0.25
+        feedback: '$\frac14$ הוא המקסימום של $x(1-x)$; כאן מחלקים עוד ב-$n=2$.'
+      - value: 0
+        feedback: >-
+          $B_2f$ אינו שווה ל-$f$: ההפרש $\frac{x(1-x)}2$ מתאפס רק בקצוות.
+        misconception: MC-c8-bernstein-interpolates
+
+  - id: Q-8.3-b2-abs
+    type: expr
+    objectives: [OBJ-8.3-2]
+    level: mid
+    prompt: >-
+      חשבו את פולינום ברנשטיין
+      $B_2f(x)=\sum_{k=0}^{2}f\left(\tfrac k2\right)\binom 2k x^k(1-x)^{2-k}$ עבור $f(x)=\left|x-\frac12\right|$
+      (במשתנה x).
+    answer: 'x^2 - x + 1/2'
+    answerTex: '$B_2f(x)=\frac{(1-x)^2+x^2}{2}=x^2-x+\frac12$'
+    variables: [x]
+    domain: [0, 1]
+    correctFeedback: >-
+      נכון. $f(0)=f(1)=\frac12$ ו-$f\left(\frac12\right)=0$, ולכן המחובר האמצעי נעלם:
+      $B_2f(x)=\frac12(1-x)^2+\frac12x^2=x^2-x+\frac12$. בנקודה $\frac12$ ערכו $\frac14$, ו-$f\left(\frac12\right)=0$:
+      פולינום ברנשטיין אינו עובר דרך ערכי $f$.
+    wrongFeedback: 'חשבו את $f(0)$, $f\left(\frac12\right)$ ו-$f(1)$ והציבו בסכום.'
+    commonWrong:
+      - expr: 'abs(x-1/2)'
+        feedback: >-
+          $B_2f$ הוא פולינום (מדרגה $2$ לכל היותר); $\left|x-\frac12\right|$ אינו פולינום. הקירוב משתפר רק כש-$n$ גדל.
+        misconception: MC-c8-bernstein-interpolates
+      - expr: '(1-x)^2/2'
+        feedback: 'גם $k=2$ תורם: $f(1)x^2=\frac12x^2$.'
+    hints:
+      - 'המחובר עם $k=1$ מוכפל ב-$f\left(\frac12\right)=0$.'
+
+  - id: Q-8.3-b4-half
+    type: numeric
+    objectives: [OBJ-8.3-2]
+    level: mid
+    prompt: >-
+      עבור $f(x)=\left|x-\frac12\right|$ חשבו את $B_4f\left(\frac12\right)$, כלומר את המרחק בין פולינום ברנשטיין
+      הרביעי ל-$f$ בנקודה $\frac12$. תשובה מדויקת.
+    answer: 0.1875
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac3{16}$. ב-$x=\frac12$ כל המשקלים הם $\binom4k\frac1{16}$, והערכים
+      $f\left(\frac k4\right)=\frac12,\frac14,0,\frac14,\frac12$, ולכן
+      $B_4f\left(\frac12\right)=\frac{\frac12+4\cdot\frac14+0+4\cdot\frac14+\frac12}{16}=\frac{3}{16}$. ב-$n=2$ הערך
+      היה $\frac14$: השגיאה בנקודה הגרועה קטנה לאט, בערך כמו $\frac{1}{\sqrt n}$.
+    wrongFeedback: 'בנקודה $\frac12$: $\binom4k\left(\frac12\right)^k\left(\frac12\right)^{4-k}=\frac{\binom4k}{16}$.'
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $f\left(\frac12\right)=0$, אבל $B_4f\left(\frac12\right)$ הוא ממוצע משוקלל של **כל** הערכים
+          $f\left(\frac k4\right)$, ורובם חיוביים.
+        misconception: MC-c8-bernstein-interpolates
+      - value: 3
+        feedback: 'שכחתם את הגורם $\left(\frac12\right)^4=\frac1{16}$ שבמשקלים.'
+      - value: 0.25
+        feedback: 'זה $B_2f\left(\frac12\right)$. כאן $n=4$.'
+
+  - id: Q-8.3-variance
+    type: numeric
+    objectives: [OBJ-8.3-2]
+    level: mid
+    prompt: >-
+      בהוכחה משתמשים בזהות $\sum_{k=0}^{n}\left(\frac kn-x\right)^2\binom nk x^k(1-x)^{n-k}=\frac{x(1-x)}{n}$.
+      חשבו את הסכום עבור $n=10$ ו-$x=0.3$. תשובה מדויקת.
+    answer: 0.021
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון: $\frac{0.3\cdot0.7}{10}=0.021$. המשקלים מרוכזים סביב $\frac kn\approx x$, והפיזור קטן כמו $\frac1n$:
+      זה מה שמשתיק את הסכום ה"רחוק" בהוכחה.
+    wrongFeedback: 'הציבו בזהות: $\frac{x(1-x)}{n}$.'
+    commonWrong:
+      - value: 0.21
+        feedback: 'שכחתם לחלק ב-$n=10$.'
+    hints:
+      - 'אין צורך לסכום אחד עשר מחוברים: הזהות נותנת את התשובה.'
+
+  - id: Q-8.3-n-needed
+    type: numeric
+    objectives: [OBJ-8.3-2]
+    level: mid
+    prompt: >-
+      נתון שלפונקציה $f$ שמקיימת $|f(s)-f(t)|\le|s-t|$ ב-$[0,1]$ מתקיים
+      $\sup_{x\in[0,1]}|B_nf(x)-f(x)|\le\frac{1}{2\sqrt n}$. מהו ה-$n$ הקטן ביותר שעבורו החסם הזה מבטיח
+      $\sup|B_nf-f|\le0.01$?
+    answer: 2500
+    tolerance: 0.0001
+    correctFeedback: >-
+      נכון: $\frac{1}{2\sqrt n}\le\frac1{100}$ פירושו $\sqrt n\ge50$, כלומר $n\ge2500$. קירוב בפולינומי ברנשטיין הוא
+      הוכחה, לא שיטה חישובית מהירה.
+    wrongFeedback: 'פתרו $\frac{1}{2\sqrt n}\le0.01$ עבור $n$.'
+    commonWrong:
+      - value: 50
+        feedback: 'זה $\sqrt n$. צריך $n=50^2$.'
+      - value: 10000
+        feedback: 'זה מתאים לחסם $\frac1{\sqrt n}$. החסם כאן $\frac1{2\sqrt n}$, ולכן $\sqrt n\ge50$.'
+
+  - id: Q-8.3-why-uc
+    type: twotier
+    objectives: [OBJ-8.3-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: בהוכחה ש-$B_nf\to f$ במידה שווה צריך $\delta>0$ **אחד** כך ש-$|f(s)-f(x)|<\frac\varepsilon2$
+      לכל $s,x\in[0,1]$ עם $|s-x|<\delta$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. זו רציפות במידה שווה, ובקטע סגור היא נובעת ממשפט קנטור (מאינפי 1).'
+      - text: 'לא נכון: מספיק $\delta$ שתלוי בנקודה $x$'
+        feedback: >-
+          אז גם ה-$n$ שבוחרים בסוף היה תלוי ב-$x$ (הוא תלוי ב-$\delta$), והיינו מקבלים רק התכנסות נקודתית.
+        misconception: MC-c8-approx-pointwise
+    reasons:
+      - text: 'החסם על הסכום ה"רחוק", $\frac{M}{2n\delta^2}$, צריך להיות קטן לכל $x$ עם אותו $n$; לכן $\delta$ לא יכול להיות תלוי ב-$x$'
+        correct: true
+        feedback: >-
+          בדיוק. ה-$n$ נבחר לפי $\delta$ ו-$M$ בלבד, ולכן אותו $n$ עובד בכל הקטע: זו ההתכנסות במידה שווה.
+      - text: 'צריך את $\delta$ כדי לחסום את $|f|$ ב-$M$'
+        feedback: >-
+          החסם $M$ בא ממשפט ויירשטראס על פונקציה רציפה בקטע סגור (מאינפי 1), לא מ-$\delta$.
+      - text: 'הזהות $\sum\left(\frac kn-x\right)^2p_{n,k}(x)=\frac{x(1-x)}{n}$ נכונה רק כש-$|x|<\delta$'
+        feedback: 'הזהות היא חישוב אלגברי, נכון לכל $x$ ולכל $n$, ואין בה $\delta$.'
+
+  - id: Q-8.3-moments
+    type: twotier
+    objectives: [OBJ-8.3-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^k\,dx=0$ לכל $k=0,1,2,\dots$. האם $f\equiv0$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: 'נכון. זו המסקנה הקלאסית של משפט הקירוב.'
+      - text: לא בהכרח
+        feedback: >-
+          עם מספר סופי של מומנטים זה היה נכון, "לא בהכרח"; עם **כל** המומנטים, משפט הקירוב מכריח $f\equiv0$.
+        misconception: MC-c8-finite-moments
+    reasons:
+      - text: '$\int_0^1fp=0$ לכל פולינום $p$; לוקחים $p_n\to f$ במידה שווה, ואז $0=\int_0^1fp_n\to\int_0^1f^2$, ולכן $\int_0^1f^2=0$ ו-$f\equiv0$'
+        correct: true
+        feedback: >-
+          בדיוק. $fp_n\to f^2$ במידה שווה כי $|fp_n-f^2|\le\max|f|\cdot|p_n-f|$, ולכן מותר להחליף גבול ואינטגרל
+          (שיעור 4.5). פונקציה רציפה אי-שלילית עם אינטגרל $0$ היא אפס.
+      - text: 'כבר $k=0$ נותן $\int_0^1f=0$, ולכן $f\equiv0$'
+        feedback: >-
+          $f(x)=x-\frac12$ רציפה, $\int_0^1f=0$, ו-$f\not\equiv0$. אינטגרל אפס אינו פונקציה אפס.
+        misconception: MC-c8-finite-moments
+      - text: '$f$ היא סכום של טור חזקות, וכל המקדמים שלו מתאפסים'
+        feedback: >-
+          $f$ רציפה בלבד; היא לא חייבת להיות סכום של טור חזקות (למשל $\left|x-\frac12\right|$). משפט הקירוב עוקף את
+          זה: הוא דורש רק רציפות.
+        misconception: MC-c8-approx-is-taylor
+
+  - id: Q-8.3-consequences
+    type: multi
+    objectives: [OBJ-8.3-1, OBJ-8.3-3]
+    level: mid
+    qualitative: true
+    prompt: 'אילו מהטענות הבאות נכונות? סמנו את כולן.'
+    choices:
+      - text: 'יש סדרת פולינומים שמתכנסת במידה שווה ל-$|x|$ בקטע $[-1,1]$'
+        correct: true
+        feedback: >-
+          נכון: $|x|$ רציפה בקטע סגור וחסום. (אפשר גם במפורש: $q(x)=B_n g\left(\frac{x+1}{2}\right)$ עם
+          $g(t)=|2t-1|$.)
+      - text: 'לכל $f$ רציפה ב-$[0,1]$ ולכל $\varepsilon>0$ יש פולינום עם מקדמים **רציונליים** במרחק פחות מ-$\varepsilon$ מ-$f$ במידה שווה'
+        correct: true
+        feedback: >-
+          נכון. לוקחים $p(x)=\sum_{i=0}^{d}a_ix^i$ במרחק $\frac\varepsilon2$, ומחליפים כל $a_i$ ברציונלי $r_i$ עם
+          $|a_i-r_i|<\frac{\varepsilon}{2(d+1)}$; ב-$[0,1]$ מתקיים $|p-q|\le\sum|a_i-r_i|<\frac\varepsilon2$. קבוצת
+          הפולינומים האלה בת מנייה (שיעור 8.1): זה יהיה חשוב באינפי מתקדם 1.
+      - text: 'אם $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^k\,dx=0$ עבור $k=0$ ו-$k=1$ בלבד, אז $f\equiv0$'
+        feedback: >-
+          $f(x)=6x^2-6x+1$ מקיימת $\int_0^1f=0$ ו-$\int_0^1xf=0$, ואינה אפס. צריך את כל המומנטים.
+        misconception: MC-c8-finite-moments
+      - text: 'גבול במידה שווה ב-$[0,1]$ של סדרת פולינומים הוא פולינום'
+        feedback: >-
+          הסכומים החלקיים של $\sum\frac{x^k}{k!}$ מתכנסים במידה שווה ב-$[0,1]$ ל-$e^x$, שאינה פולינום. ולפי משפט
+          הקירוב, **כל** פונקציה רציפה היא גבול כזה.
+        misconception: MC-c8-polynomial-limit-is-polynomial
+      - text: 'לכל $f$ רציפה ב-$[0,1]$, פולינומי הטיילור שלה בנקודה $\frac12$ מתכנסים אליה במידה שווה'
+        feedback: >-
+          ל-$\left|x-\frac12\right|$ אין בכלל נגזרת ב-$\frac12$, ולכן אין לה פולינומי טיילור שם. הפולינומים של משפט
+          הקירוב אינם פולינומי טיילור.
+        misconception: MC-c8-approx-is-taylor
+
+  - id: Q-8.3-on-R
+    type: twotier
+    objectives: [OBJ-8.3-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: יש סדרת פולינומים $p_n$ שמתכנסת ל-$e^x$ במידה שווה על כל הישר $\mathbb{R}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הסכומים החלקיים של טור הטיילור מתכנסים במידה שווה בכל קטע חסום (שיעור 6.2), אבל לא על כל הישר, ואף
+          סדרת פולינומים אחרת לא תצליח.
+      - text: 'נכון: הסכומים החלקיים של $\sum\frac{x^k}{k!}$'
+        feedback: >-
+          הם מתכנסים ל-$e^x$ בכל נקודה ובמידה שווה בכל קטע חסום. על הישר, לכל $n$:
+          $e^x-\sum_{k\le n}\frac{x^k}{k!}\ge\frac{x^{n+1}}{(n+1)!}\to\infty$ כש-$x\to\infty$.
+        misconception: MC-c8-approx-on-R
+    reasons:
+      - text: 'אם $\sup_{\mathbb{R}}|p-e^x|<1$, אז $|p(x)|<2$ לכל $x\le0$; פולינום שחסום על קרן הוא קבוע $c$, ו-$|c-e^x|<1$ נכשל כש-$x\to\infty$'
+        correct: true
+        feedback: >-
+          בדיוק. פולינום ממעלה $d\ge1$ שואף ל-$\pm\infty$ כש-$x\to-\infty$, ולכן אינו חסום על הקרן. הבעיה היא שהישר
+          אינו קטע סגור וחסום.
+      - text: 'משפט הקירוב חל על כל קטע, גם לא חסום'
+        feedback: 'המשפט הוא על קטע סגור **וחסום**; ההוכחה משתמשת בקנטור ובחסם $M$ של $|f|$, ושניהם נכשלים על הישר.'
+        misconception: MC-c8-approx-on-R
+      - text: '$e^x$ אינה חסומה, ולכן אי אפשר לקרב אותה במידה שווה בשום דבר'
+        feedback: >-
+          חוסר חסימות אינו הבעיה: $x^2$ אינה חסומה ומקורבת בעצמה. הבעיה היא ש-$e^x$ שואפת ל-$0$ ב-$-\infty$, ופולינום
+          שאינו קבוע לא.
+
+  - id: Q-8.3-proof-rank
+    type: rank
+    objectives: [OBJ-8.3-2]
+    level: exam
+    prompt: >-
+      הוכחה ש-$B_nf\to f$ במידה שווה ב-$[0,1]$ לכל $f$ רציפה ב-$[0,1]$. מסמנים
+      $p_{n,k}(x)=\binom nk x^k(1-x)^{n-k}$; ידוע ש-$\sum_k p_{n,k}(x)=1$ ו-$\sum_k\left(\frac kn-x\right)^2p_{n,k}(x)=\frac{x(1-x)}{n}$,
+      ולכן (סכום המשקלים $1$) לכל $x\in[0,1]$:
+      $$|B_nf(x)-f(x)|\le\sum_{k=0}^{n}\left|f\left(\tfrac kn\right)-f(x)\right|p_{n,k}(x).$$
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון (שני האומדנים האמצעיים יכולים לבוא בכל סדר).'
+    items:
+      - id: given
+        label: 'יהי $\varepsilon>0$. לפי משפט קנטור (מאינפי 1) יש $\delta>0$ כך ש-$|f(s)-f(x)|<\frac\varepsilon2$ כש-$|s-x|<\delta$; ולפי משפט ויירשטראס $|f|\le M$ ב-$[0,1]$.'
+      - id: near
+        label: 'הסכום על ה-$k$ עם $\left|\frac kn-x\right|<\delta$ הוא לכל היותר $\frac\varepsilon2\sum_kp_{n,k}(x)=\frac\varepsilon2$.'
+      - id: far
+        label: 'בסכום על ה-$k$ עם $\left|\frac kn-x\right|\ge\delta$ כל מחובר לכל היותר $2M\frac{(k/n-x)^2}{\delta^2}p_{n,k}(x)$, והסכום לכל היותר $\frac{2M}{\delta^2}\cdot\frac{x(1-x)}{n}\le\frac{M}{2n\delta^2}$.'
+      - id: choose
+        label: 'נבחר $N$ עם $\frac{M}{2N\delta^2}<\frac\varepsilon2$; לכל $n>N$ ולכל $x\in[0,1]$ מתקיים $|B_nf(x)-f(x)|<\varepsilon$.'
+    order: [given, [near, far], choose]
+    correctFeedback: >-
+      נכון. ה-$N$ תלוי רק ב-$\varepsilon$, $\delta$ ו-$M$, ולא ב-$x$: זו בדיוק התכנסות במידה שווה. הזהות לפיזור
+      $\frac{x(1-x)}{n}$ היא מה שמשתיק את הסכום ה"רחוק".
+    wrongFeedback: >-
+      קודם מכינים את הכלים ($\delta$ ו-$M$), אחר כך מפצלים את הסכום המשוקלל שבנתון לקרוב ולרחוק, ורק בסוף בוחרים
+      $N$.
+
+  - id: Q-8.3-moments-rank
+    type: rank
+    objectives: [OBJ-8.3-3]
+    level: exam
+    prompt: >-
+      הוכחה: אם $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^k\,dx=0$ לכל $k\ge0$, אז $f\equiv0$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: approx
+        label: 'לפי משפט הקירוב יש פולינומים $p_n$ עם $\sup_{[0,1]}|p_n-f|\to0$.'
+      - id: unif
+        label: 'עם $M=\max_{[0,1]}|f|$: $|fp_n-f^2|\le M|p_n-f|$, ולכן $fp_n\to f^2$ במידה שווה ב-$[0,1]$.'
+      - id: swap
+        label: 'מלינאריות האינטגרל והנתון, $\int_0^1fp_n=0$ לכל $n$; ומותר להחליף גבול ואינטגרל (שיעור 4.5): $0=\int_0^1fp_n\to\int_0^1f^2$, ולכן $\int_0^1f^2=0$.'
+      - id: zero
+        label: '$f^2$ רציפה ואי-שלילית ואינטגרל שלה $0$, ולכן $f^2\equiv0$, כלומר $f\equiv0$.'
+    order: [approx, unif, swap, zero]
+    correctFeedback: >-
+      נכון. שימו לב לשלב האחרון: אילו $f^2(x_0)>0$, הרציפות הייתה נותנת קטע סביב $x_0$ שבו $f^2>\frac{f^2(x_0)}{2}$,
+      והאינטגרל היה חיובי.
+    wrongFeedback: >-
+      התחילו מהקירוב, הוכיחו התכנסות במידה שווה של המכפלה, החליפו גבול ואינטגרל (בעזרת מה שהנתון נותן לכל
+      פולינום), ורק בסוף הסיקו ש-$f\equiv0$.

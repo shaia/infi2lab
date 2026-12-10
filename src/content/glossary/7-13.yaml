@@ -1,0 +1,46 @@
+# Terms first defined in lesson 7.13 (higher-order derivatives and Schwarz's theorem). Ported from advinfilab
+# glossary/5-7.yaml, all five terms: lesson 7.13 is the first half of the pair 7.13-7.14 and takes the shared terms.
+# class-c-k is new to infi2lab (7.8 defined only continuously-differentiable, C¹).
+- id: higher-order-partial-derivatives
+  term: נגזרות חלקיות מסדר גבוה
+  en: higher-order partial derivatives
+  symbol: '\frac{\partial^2 f}{\partial x_j\,\partial x_i}=\frac{\partial}{\partial x_j}\left(\frac{\partial f}{\partial x_i}\right)'
+  definition: >-
+    נגזרות חלקיות של נגזרות חלקיות. בסימון של הקורס $\frac{\partial^2f}{\partial x_j\,\partial x_i}$ גוזרת קודם לפי
+    $x_i$ ואחר כך לפי $x_j$: המשתנה הקרוב ל-$f$ בכתיב הוא הראשון שגוזרים לפיו. נגזרת מסדר $m$ מתקבלת מ-$m$ גזירות
+    חלקיות בזו אחר זו, ובכל שלב הנגזרת הקודמת צריכה להיות קיימת בסביבה של הנקודה.
+  lesson: '7.13'
+- id: mixed-partial-derivatives
+  term: נגזרות חלקיות מעורבות
+  en: mixed partial derivatives
+  definition: >-
+    נגזרות מסדר גבוה שגוזרות לפי יותר ממשתנה אחד, כמו $\frac{\partial^2f}{\partial y\,\partial x}$ ו-$\frac{\partial^2f}{\partial x\,\partial y}$.
+    הן שוות כשהן קיימות בסביבה של הנקודה ורציפות בה (משפט שוורץ), ויכולות להיות שונות בלי רציפות.
+  lesson: '7.13'
+- id: class-c-k
+  term: גזירה ברציפות k פעמים
+  en: k times continuously differentiable (class C^k)
+  symbol: 'C^k(U)'
+  definition: >-
+    $f\in C^k(U)$ ($U\subseteq\mathbb{R}^n$ פתוחה) אם כל הנגזרות החלקיות של $f$ מכל סדר עד $k$ קיימות בכל נקודה של
+    $U$ ורציפות על $U$. $C^0(U)$ היא קבוצת הפונקציות הרציפות, $C^1(U)$ קבוצת הפונקציות הגזירות ברציפות, ו-$f\in C^\infty(U)$
+    אם $f\in C^k(U)$ לכל $k$. $C^{k+1}(U)\subseteq C^k(U)$, וההכלה ממש.
+  lesson: '7.13'
+- id: schwarz-theorem
+  term: משפט שוורץ
+  en: Schwarz's theorem (symmetry of second derivatives)
+  definition: >-
+    אם $\partial_xf$, $\partial_yf$ ושתי הנגזרות המעורבות $\frac{\partial^2f}{\partial y\,\partial x}$, $\frac{\partial^2f}{\partial x\,\partial y}$
+    קיימות בכדור סביב $(a,b)$, והנגזרות המעורבות רציפות ב-$(a,b)$ (בפרט אם $f\in C^2$), אז הן שוות ב-$(a,b)$.
+    ההוכחה מבטאת את ההפרש השני בשתי דרכים, בעזרת משפט לגרנז' פעמיים בכל סדר.
+  reject: [שווארץ]
+  lesson: '7.13'
+- id: second-difference
+  term: הפרש שני
+  en: second difference
+  symbol: '\Delta(h,k)=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b)'
+  definition: >-
+    הסכום עם סימנים מתחלפים של ערכי $f$ בארבעת הקדקודים של המלבן שקדקודיו $(a,b)$ ו-$(a+h,b+k)$. הוא הפרש ב-$x$ של
+    הפרשים ב-$y$, וגם הפרש ב-$y$ של הפרשים ב-$x$. שני הגבולות הנשנים של $\frac{\Delta(h,k)}{hk}$ הם שתי הנגזרות
+    המעורבות ב-$(a,b)$, וזה הכלי של ההוכחה של משפט שוורץ.
+  lesson: '7.13'

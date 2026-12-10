@@ -1,0 +1,595 @@
+# Workbook of lesson 7.13 — higher-order derivatives and Schwarz's theorem.
+# Objectives (src/course.ts):
+#   OBJ-7.13-1  define higher-order partial derivatives and the classes C^k
+#   OBJ-7.13-2  state and prove Schwarz's theorem on the equality of mixed partials
+# Ported from advinfilab workbook/ch5/5-7.yaml: W-5.7-01 → 01, 02 → 02, 03 → 03, 06 → 06 (its proof redone without
+# integrals). W-5.7-04 became worked example 5 of the lesson. W-5.7-05 and 07–10 and both challenges belong to lesson
+# 7.14 (equality without continuity at a counterexample, gradient conditions, the second-order chain rule, Euler).
+# New: 04, 05, 07, 08, 09, 10, c1, c2.
+# Numbers recomputed with sympy on 2026-12-09: W-01 values 2, e, e, −1; W-03 x^{y−1}(1 + y ln x) = 2 at (e, 1);
+# W-04 Q = 5 + h + 3k + k², 4r + r² = 0.008004 at r = 0.002 and 0.01000625 at r = 0.0025; W-05 ∂ₓ(xy|y|) = y|y|,
+# ∂_y = 2x|y|; W-07 ∂³f/∂z∂y∂x = −2y(1 + xz)e^{xz}/(1 + y²)², −1/2 at (0, 1, 0) in three orders; W-08 the matrix of
+# second partials of ‖x‖³ in ℝ³, [[10,2,2],[2,13,4],[2,4,13]] at (1,2,2), trace 12‖x‖ = 36; W-10 both mixed partials of
+# y²x² sin(1/x) equal 2y(2x sin(1/x) − cos(1/x)) off the y-axis; c1 ∂ₓf and ∂²f/∂y∂x of ρ⁴ sin(1/ρ), the diagonal values
+# → −1/2 and 1/2; c2 b(0) = e^{−1} = 0.36788, b(1/2) = e^{−16/9} = 0.16901.
+# Challenge sources opened on 2026-12-09: A. Máté, "On the equality of mixed partial derivatives" (Brooklyn College,
+# 2011), text read (Theorem 3, W. H. Young); M. Chien, Spivak Solutions (2024), text read (Exercise 2-26 as stated there).
+lesson: '7.13'
+practice:
+  - id: W-7.13-01
+    level: basic
+    objectives: [OBJ-7.13-1]
+    prompt: >-
+      תהי $f(x,y)=x^2\cos y+y\,e^x$. חשבו את ארבע הנגזרות החלקיות מסדר שני, ואת ערכיהן בנקודה $(1,0)$.
+    answer: >-
+      $\frac{\partial^2f}{\partial x^2}=2\cos y+y\,e^x$, $\frac{\partial^2f}{\partial y\,\partial x}=\frac{\partial^2f}{\partial x\,\partial y}=-2x\sin y+e^x$,
+      $\frac{\partial^2f}{\partial y^2}=-x^2\cos y$; ב-$(1,0)$: $2$, $e$, $e$, $-1$.
+    solution:
+      - kind: idea
+        text: >-
+          גוזרים לפי משתנה אחד כשהשני קבוע, בכללי הגזירה של אינפי 1. $\frac{\partial^2f}{\partial y\,\partial x}$ גוזרת קודם
+          לפי $x$ ואחר כך לפי $y$.
+      - kind: computation
+        text: >-
+          הנגזרות הראשונות: $\partial_xf=2x\cos y+y\,e^x$ ו-$\partial_yf=-x^2\sin y+e^x$.
+      - kind: computation
+        text: >-
+          גוזרים את $\partial_xf$: לפי $x$, $\frac{\partial^2f}{\partial x^2}=2\cos y+y\,e^x$; לפי $y$,
+          $\frac{\partial^2f}{\partial y\,\partial x}=-2x\sin y+e^x$.
+      - kind: computation
+        text: >-
+          גוזרים את $\partial_yf$: לפי $x$, $\frac{\partial^2f}{\partial x\,\partial y}=-2x\sin y+e^x$; לפי $y$,
+          $\frac{\partial^2f}{\partial y^2}=-x^2\cos y$.
+      - kind: computation
+        text: >-
+          ב-$(1,0)$: $\cos0=1$, $\sin0=0$, $e^1=e$. הערכים: $2+0=2$, $0+e=e$ (שתי המעורבות), $-1$.
+      - kind: check
+        text: >-
+          הנגזרות המעורבות יצאו שוות, כמו שמשפט 7.13.6 מבטיח ל-$f\in C^\infty(\mathbb{R}^2)$ (טענה 7.13.4 (ב)). חישוב
+          סימבולי במחשב נותן את אותם ערכים, $2$, $e\approx2.7183$, $e$, $-1$.
+      - kind: result
+        text: >-
+          $2$, $e$, $e$, $-1$.
+
+  - id: W-7.13-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.13-1]
+    prompt: >-
+      לכל פונקציה $F:\mathbb{R}\to\mathbb{R}$ מצאו את ה-$k$ הגדול ביותר שעבורו $F\in C^k(\mathbb{R})$ (כאשר $C^0$ הן הפונקציות
+      הרציפות), ונמקו.
+
+      (א) $F(x)=|x|^3$.
+
+      (ב) $F(x)=x^3\sin\frac1x$ ל-$x\ne0$, ו-$F(0)=0$.
+
+      (ג) $F(x)=e^{-|x|}$.
+    answer: >-
+      (א) $k=2$. (ב) $k=1$. (ג) $k=0$.
+    solution:
+      - kind: idea
+        text: >-
+          מחוץ ל-0 כל הפונקציות $C^\infty$ (טענה 7.13.4 (ב), על כל אחת משתי הקרניים הפתוחות); בנקודה 0 גוזרים מההגדרה,
+          שלב אחר שלב, עד שהנגזרת אינה קיימת או אינה רציפה.
+      - kind: step
+        text: >-
+          (א) מחוץ ל-0, $|x|^3=\pm x^3$ ולכן $F'(x)=3x|x|$; ב-0, $\frac{|t|^3}t\to0$. לכן $F'=3x|x|$ בכל $\mathbb{R}$, ולפי טענה 7.13.4 (ג)
+          $x|x|\in C^1\setminus C^2$. לכן $F''=6|x|$ קיימת ורציפה, ו-$F'''(0)$ אינה קיימת ($\frac{6|t|}t=\pm6$): $F\in C^2\setminus C^3$.
+      - kind: step
+        text: >-
+          (ב) מחוץ ל-0, $F'(x)=3x^2\sin\frac1x-x\cos\frac1x$; ב-0, $\frac{F(t)}t=t^2\sin\frac1t\to0$. $|F'(x)|\le3x^2+|x|\to0$, ולכן
+          $F'$ רציפה: $F\in C^1$.
+      - kind: step
+        text: >-
+          המנה $\frac{F'(t)-F'(0)}t=3t\sin\frac1t-\cos\frac1t$: האיבר הראשון שואף ל-0, ול-$\cos\frac1t$ אין גבול ב-0 (ב-$t=\frac1{2\pi j}$
+          הוא 1, ב-$t=\frac1{(2j+1)\pi}$ הוא $-1$). לכן $F''(0)$ אינה קיימת ו-$F\notin C^2$. (זה גם משפט 6.4.4 (ג) באינפי 1.)
+      - kind: step
+        text: >-
+          (ג) $F$ רציפה (הרכבה של רציפות). ב-0: $\frac{e^{-|t|}-1}t$ שואפת ל-$-1$ מימין ול-$1$ משמאל (הנגזרת של $e^{-t}$ ושל
+          $e^{t}$ ב-0), ולכן $F'(0)$ אינה קיימת ו-$F\notin C^1$.
+      - kind: result
+        text: >-
+          (א) $k=2$; (ב) $k=1$; (ג) $k=0$.
+
+  - id: W-7.13-03
+    level: basic
+    objectives: [OBJ-7.13-2]
+    prompt: >-
+      תהי $f(x,y)=x^y=e^{y\ln x}$ על הקבוצה הפתוחה $U=\{(x,y):x>0\}$. חשבו את שתי הנגזרות המעורבות, ובדקו שהן שוות
+      בנקודה $(e,1)$. הוכיחו, בלי לחשב, שהן שוות בכל נקודה של $U$.
+    answer: >-
+      שתיהן $x^{y-1}(1+y\ln x)$; ב-$(e,1)$ שתיהן $2$. $f\in C^\infty(U)$, ולכן לפי משפט שוורץ הן שוות בכל $U$.
+    solution:
+      - kind: computation
+        text: >-
+          $\partial_xf=y\,x^{y-1}$ (חזקה עם $y$ קבוע). גזירה לפי $y$, עם $x^{y-1}=e^{(y-1)\ln x}$:
+          $\frac{\partial^2f}{\partial y\,\partial x}=x^{y-1}+y\,x^{y-1}\ln x=x^{y-1}(1+y\ln x)$.
+      - kind: computation
+        text: >-
+          $\partial_yf=x^y\ln x$ (אקספוננט עם $x$ קבוע). גזירה לפי $x$, בכלל המכפלה:
+          $\frac{\partial^2f}{\partial x\,\partial y}=y\,x^{y-1}\ln x+x^y\cdot\frac1x=x^{y-1}(1+y\ln x)$.
+      - kind: computation
+        text: >-
+          ב-$(e,1)$: $x^{y-1}=e^0=1$ ו-$\ln e=1$, ולכן שתיהן $1\cdot(1+1)=2$.
+      - kind: theorem
+        text: >-
+          $U$ פתוחה (אם $x_0>0$, הכדור ברדיוס $x_0$ סביב $(x_0,y_0)$ מוכל ב-$U$, לפי טענה 7.1.4). $f=\exp\circ(y\ln x)$, ו-$y\ln x$ היא
+          מכפלה של $y$ ב-$\ln x$, הרכבה של $\ln\in C^\infty((0,\infty))$ עם $x$; לפי טענה 7.13.4 (ב), $f\in C^\infty(U)$, ובפרט
+          $f\in C^2(U)$. לפי משפט 7.13.6 הנגזרות המעורבות שוות בכל נקודה של $U$.
+      - kind: result
+        text: >-
+          שתיהן $x^{y-1}(1+y\ln x)$, ו-$2$ ב-$(e,1)$.
+
+  - id: W-7.13-04
+    level: mid
+    objectives: [OBJ-7.13-2]
+    prompt: >-
+      תהי $f(x,y)=x^2y+xy^3$ ו-$(a,b)=(1,1)$, ותהי $Q(h,k)=\frac{\Delta(h,k)}{hk}$ מנת ההפרש השני של למה 7.13.5.
+
+      (א) חשבו את $Q(h,k)$ במפורש.
+
+      (ב) חשבו את שני הגבולות הפנימיים, $\lim_{h\to0}Q(h,k)$ ו-$\lim_{k\to0}Q(h,k)$, ואת שני הגבולות הנשנים, והשוו לנגזרות
+      המעורבות של $f$ ב-$(1,1)$.
+
+      (ג) הוכיחו שכש-$r=0.002$ מתקיים $|Q(h,k)-5|<0.01$ לכל $h,k$ עם $0<|h|,|k|\le r$, ושכש-$r=0.0025$ זה כבר לא נכון.
+    answer: >-
+      (א) $Q(h,k)=5+h+3k+k^2$. (ב) $5+3k+k^2$ ו-$5+h$; שני הגבולות הנשנים $5=\frac{\partial^2f}{\partial y\,\partial x}(1,1)=\frac{\partial^2f}{\partial x\,\partial y}(1,1)$.
+      (ג) $|Q-5|\le4r+r^2$, עם שוויון בפינה $h=k=r$: $0.008004$ ו-$0.01000625$.
+    solution:
+      - kind: idea
+        text: >-
+          ההפרש השני לינארי ב-$f$: מחשבים אותו לכל מחובר בנפרד. ב-$x^2y$ וב-$xy^3$ ההפרש השני מתפרק למכפלה של הפרש ב-$x$
+          בהפרש ב-$y$.
+      - kind: computation
+        text: >-
+          (א) לפונקציה $u(x)w(y)$, $\Delta(h,k)=\big(u(1+h)-u(1)\big)\big(w(1+k)-w(1)\big)$ (פותחים את ארבעת המחוברים). ל-$x^2\cdot y$:
+          $\big((1+h)^2-1\big)\cdot k=(2h+h^2)k$, ולכן המנה $2+h$. ל-$x\cdot y^3$: $h\big((1+k)^3-1\big)=h(3k+3k^2+k^3)$, ולכן המנה
+          $3+3k+k^2$. בסך הכול $Q(h,k)=5+h+3k+k^2$.
+      - kind: computation
+        text: >-
+          (ב) $Q$ פולינום ב-$h$ וב-$k$, ולכן הגבולות הפנימיים מתקבלים בהצבה: $\lim_{h\to0}Q(h,k)=5+3k+k^2$ ו-$\lim_{k\to0}Q(h,k)=5+h$.
+          שני הגבולות הנשנים הם $5$.
+      - kind: computation
+        text: >-
+          הנגזרות המעורבות: $\partial_xf=2xy+y^3$, ו-$\frac{\partial^2f}{\partial y\,\partial x}=2x+3y^2$; $\partial_yf=x^2+3xy^2$, ו-$\frac{\partial^2f}{\partial x\,\partial y}=2x+3y^2$.
+          ב-$(1,1)$ שתיהן $5$, כמו שלמה 7.13.5 (ב), (ג) אומרת.
+      - kind: check
+        text: >-
+          לפי למה 7.13.5 (ב), $\lim_{h\to0}Q(h,k)=\frac{\partial_xf(1,1+k)-\partial_xf(1,1)}k$. כאן $\partial_xf(1,1+k)=2(1+k)+(1+k)^3$, ו-$\frac{2k+3k+3k^2+k^3}k=5+3k+k^2$:
+          אותה תוצאה.
+      - kind: step
+        text: >-
+          (ג) $Q(h,k)-5=h+3k+k^2$, ולפי אי-שוויון המשולש, כש-$|h|,|k|\le r$: $|Q-5|\le r+3r+r^2=4r+r^2$. ב-$r=0.002$:
+          $0.008+0.000004=0.008004<0.01$.
+      - kind: step
+        text: >-
+          ב-$r=0.0025$, בפינה $h=k=0.0025$: $Q-5=0.0025+0.0075+0.00000625=0.01000625>0.01$. לכן הרדיוס הזה כבר גדול מדי.
+      - kind: result
+        text: >-
+          (א) $5+h+3k+k^2$; (ב) $5+3k+k^2$, $5+h$, והגבולות הנשנים $5$, כמו שתי הנגזרות המעורבות; (ג) $r=0.002$ מתאים
+          ו-$r=0.0025$ לא.
+
+  - id: W-7.13-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.13-1, OBJ-7.13-2]
+    prompt: >-
+      תהי $f(x,y)=x\,y|y|$.
+
+      (א) הוכיחו ש-$f\in C^1(\mathbb{R}^2)$.
+
+      (ב) הוכיחו ששתי הנגזרות המעורבות קיימות בכל נקודה, רציפות ושוות זו לזו.
+
+      (ג) הוכיחו ש-$f\notin C^2(\mathbb{R}^2)$. מה הדוגמה אומרת על ההבדל בין ההנחות של משפט 7.13.6 לבין $f\in C^2$?
+    answer: >-
+      (א) $\partial_xf=y|y|$ ו-$\partial_yf=2x|y|$, רציפות. (ב) שתיהן $2|y|$. (ג) $\frac{\partial^2f}{\partial y^2}(x,0)$ אינה קיימת
+      כש-$x\ne0$. ההנחות של שוורץ מתקיימות בכל נקודה, ו-$f$ אינה $C^2$: המשפט דורש פחות מ-$C^2$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי $x$, $f$ היא $x$ כפול קבוע. לפי $y$, היא $x$ כפול $y|y|$, ו-$(y|y|)'=2|y|$ (טענה 6.4.5 באינפי 1). הנגזרות המעורבות
+          אינן רואות את הפינה של $|y|$, אבל הנגזרת השנייה לפי $y$ רואה אותה.
+      - kind: computation
+        text: >-
+          (א) נקבע $y$: $x\mapsto x\cdot y|y|$ לינארית, ו-$\partial_xf(x,y)=y|y|$. נקבע $x$: $y\mapsto x\cdot y|y|$, ולפי טענה 6.4.5 (א)
+          באינפי 1 וכפל בקבוע, $\partial_yf(x,y)=2x|y|$, לכל $(x,y)$, כולל $y=0$.
+      - kind: step
+        text: >-
+          $y|y|$, $2x|y|$ ו-$f$ עצמה רציפות על $\mathbb{R}^2$ (טענה 7.2.6 (ד), עם $|t|$ רציפה), ולכן $f\in C^1(\mathbb{R}^2)$.
+      - kind: computation
+        text: >-
+          (ב) $\frac{\partial^2f}{\partial y\,\partial x}=\partial_y(y|y|)=2|y|$ (שוב טענה 6.4.5 (א) באינפי 1), ו-$\frac{\partial^2f}{\partial x\,\partial y}=\partial_x(2x|y|)=2|y|$.
+          שתיהן קיימות בכל נקודה, שוות, ורציפות.
+      - kind: step
+        text: >-
+          (ג) נקבע $x\ne0$ ונגזור את $y\mapsto\partial_yf(x,y)=2x|y|$ ב-$y=0$: המנה $\frac{2x|t|-0}t=2x\frac{|t|}t$ היא $2x$ כש-$t>0$
+          ו-$-2x$ כש-$t<0$. הגבולות החד-צדדיים שונים, ולפי משפט 4.6.3 באינפי 1 $\frac{\partial^2f}{\partial y^2}(x,0)$ אינה קיימת.
+          לכן $f\notin C^2(\mathbb{R}^2)$ (ואפילו לא ב-$C^2$ של אף כדור שפוגש את ציר ה-$x$ מחוץ לראשית).
+      - kind: step
+        text: >-
+          המסקנה: בכל נקודה של המישור $\partial_xf$, $\partial_yf$ והנגזרות המעורבות קיימות בכל כדור, והמעורבות רציפות. אלה
+          כל ההנחות של משפט 7.13.6, ואין בהן דבר על $\frac{\partial^2f}{\partial x^2}$ ועל $\frac{\partial^2f}{\partial y^2}$. $f\in C^2$ היא
+          רק דרך נוחה לוודא אותן.
+      - kind: result
+        text: >-
+          (א) $\partial_xf=y|y|$, $\partial_yf=2x|y|$; (ב) שתי המעורבות $2|y|$; (ג) $\frac{\partial^2f}{\partial y^2}(x,0)$ אינה קיימת
+          כש-$x\ne0$, ומשפט שוורץ חל בכל נקודה בלי ש-$f\in C^2$.
+
+  - id: W-7.13-06
+    level: mid
+    objectives: [OBJ-7.13-2]
+    prompt: >-
+      הוכיחו ש-$f\in C^2(\mathbb{R}^2)$ מקיימת $\frac{\partial^2f}{\partial y\,\partial x}=0$ בכל המישור אם ורק אם
+      $f(x,y)=\varphi(x)+\psi(y)$ עם $\varphi,\psi\in C^2(\mathbb{R})$. הסיקו שלכל הפונקציות האלה גם $\frac{\partial^2f}{\partial x\,\partial y}=0$.
+    answer: >-
+      עם $\varphi(x)=f(x,0)$ ו-$\psi(y)=f(0,y)-f(0,0)$. לפי משפט שוורץ גם הנגזרת המעורבת השנייה 0.
+    solution:
+      - kind: idea
+        text: >-
+          $\frac{\partial^2f}{\partial y\,\partial x}=0$ אומר ש-$\partial_xf$ אינה תלויה ב-$y$. אז ההפרש $f(x,y)-f(x,0)$, כפונקציה של
+          $x$, הוא בעל נגזרת 0, ולכן תלוי רק ב-$y$.
+      - kind: step
+        text: >-
+          נסמן $g=\partial_xf$. לכל $x$ קבוע, $y\mapsto g(x,y)$ גזירה על $\mathbb{R}$ עם נגזרת $\frac{\partial^2f}{\partial y\,\partial x}=0$,
+          ולכן קבועה (מסקנה 6.6.3 (א) באינפי 1): $g(x,y)=g(x,0)$ לכל $x,y$.
+      - kind: step
+        text: >-
+          נקבע $y$ ונגדיר $u(x)=f(x,y)-f(x,0)$. $u$ גזירה, עם $u'(x)=\partial_xf(x,y)-\partial_xf(x,0)=g(x,y)-g(x,0)=0$, ולכן לפי
+          אותה מסקנה $u(x)=u(0)$, כלומר $f(x,y)=f(x,0)+f(0,y)-f(0,0)$.
+      - kind: step
+        text: >-
+          נגדיר $\varphi(x)=f(x,0)$ ו-$\psi(y)=f(0,y)-f(0,0)$. אז $\varphi'(x)=\partial_xf(x,0)$ ו-$\varphi''(x)=\frac{\partial^2f}{\partial x^2}(x,0)$,
+          ו-$x\mapsto\frac{\partial^2f}{\partial x^2}(x,0)$ רציפה (הרכבה של פונקציה רציפה עם $x\mapsto(x,0)$, טענה 7.2.6 (ג)). לכן
+          $\varphi\in C^2(\mathbb{R})$, ובאותה דרך $\psi\in C^2(\mathbb{R})$.
+      - kind: step
+        text: >-
+          להפך, אם $f=\varphi(x)+\psi(y)$ עם $\varphi,\psi\in C^2(\mathbb{R})$, אז $f\in C^2(\mathbb{R}^2)$ (טענה 7.13.4 (ב): $\varphi(x)$ היא
+          הרכבה של $\varphi$ עם הפולינום $x$), ו-$\partial_xf=\varphi'(x)$ אינה תלויה ב-$y$, ולכן $\frac{\partial^2f}{\partial y\,\partial x}=0$.
+      - kind: theorem
+        text: >-
+          $f\in C^2$, ולפי משפט 7.13.6 $\frac{\partial^2f}{\partial x\,\partial y}=\frac{\partial^2f}{\partial y\,\partial x}=0$. (גם ישירות:
+          $\partial_yf=\psi'(y)$ אינה תלויה ב-$x$.)
+      - kind: check
+        text: >-
+          דוגמה: $f=e^x+y^3$ היא מהצורה הזו, ו-$\partial_xf=e^x$, $\frac{\partial^2f}{\partial y\,\partial x}=0$. ו-$xy$ אינה מהצורה הזו,
+          ואכן $\frac{\partial^2(xy)}{\partial y\,\partial x}=1\ne0$.
+      - kind: result
+        text: >-
+          $f(x,y)=\varphi(x)+\psi(y)$ עם $\varphi,\psi\in C^2(\mathbb{R})$, ולכולן שתי הנגזרות המעורבות 0.
+
+  - id: W-7.13-07
+    level: mid
+    objectives: [OBJ-7.13-1, OBJ-7.13-2]
+    prompt: >-
+      תהי $f(x,y,z)=\frac{e^{xz}}{1+y^2}$.
+
+      (א) הוכיחו ש-$f\in C^\infty(\mathbb{R}^3)$.
+
+      (ב) חשבו את $\frac{\partial^3f}{\partial z\,\partial y\,\partial x}(0,1,0)$.
+
+      (ג) בלי לחשב: מה הערך של $\frac{\partial^3f}{\partial x\,\partial z\,\partial y}(0,1,0)$, ושל כל נגזרת מסדר 3 שגוזרת פעם אחת לפי כל
+      משתנה? בכמה סדרי גזירה מדובר? בדקו סדר אחד נוסף בחישוב.
+    answer: >-
+      (א) מנה של $C^\infty$ במכנה חיובי. (ב) $-\frac12$. (ג) $-\frac12$ בכל ששת הסדרים.
+    solution:
+      - kind: theorem
+        text: >-
+          (א) $e^{xz}$ היא הרכבה של $\exp\in C^\infty(\mathbb{R})$ עם הפולינום $xz$, ו-$1+y^2$ פולינום שאינו מתאפס. לפי טענה 7.13.4 (ב)
+          (הרכבה ומנה), $f\in C^k(\mathbb{R}^3)$ לכל $k$.
+      - kind: computation
+        text: >-
+          (ב) לפי $x$ ($y,z$ קבועים): $\partial_xf=\frac{z\,e^{xz}}{1+y^2}$. לפי $y$: $\frac{\partial^2f}{\partial y\,\partial x}=z\,e^{xz}\cdot\frac{-2y}{(1+y^2)^2}$.
+      - kind: computation
+        text: >-
+          לפי $z$, בכלל המכפלה: $\partial_z\big(z\,e^{xz}\big)=e^{xz}+xz\,e^{xz}$, ולכן
+          $$\frac{\partial^3f}{\partial z\,\partial y\,\partial x}=-\frac{2y\,(1+xz)\,e^{xz}}{(1+y^2)^2},$$
+          וב-$(0,1,0)$: $-\frac{2\cdot1\cdot1\cdot1}{4}=-\frac12$.
+      - kind: theorem
+        text: >-
+          (ג) $f\in C^3(\mathbb{R}^3)$, ולפי מסקנה 7.13.7 נגזרת מסדר 3 תלויה רק במספר הגזירות לפי כל משתנה. כל הסדרים של
+          $x,y,z$, פעם אחת כל אחד, נותנים את אותה נגזרת: $3!=6$ סדרים, כולם עם הערך $-\frac12$ ב-$(0,1,0)$.
+      - kind: check
+        text: >-
+          בסדר $z$, אחר כך $x$, אחר כך $y$: $\partial_zf=\frac{x\,e^{xz}}{1+y^2}$, $\partial_x$ של זה $\frac{(1+xz)e^{xz}}{1+y^2}$, ו-$\partial_y$ נותן
+          $-\frac{2y(1+xz)e^{xz}}{(1+y^2)^2}$: אותה נוסחה.
+      - kind: result
+        text: >-
+          (ב) $-\frac12$; (ג) $-\frac12$, בכל ששת הסדרים.
+
+  - id: W-7.13-08
+    level: exam
+    objectives: [OBJ-7.13-1, OBJ-7.13-2]
+    prompt: >-
+      תהי $f(x)=\|x\|^3$ על $\mathbb{R}^n$.
+
+      (א) הוכיחו ש-$\partial_if(x)=3x_i\|x\|$ לכל $x\in\mathbb{R}^n$ (כולל $x=0$) ולכל $i$.
+
+      (ב) הוכיחו ש-$f\in C^2(\mathbb{R}^n)$, ומצאו נוסחה ל-$\frac{\partial^2f}{\partial x_j\,\partial x_i}$ מחוץ לראשית. האם המטריצה של
+      הנגזרות השניות סימטרית, כמו שמסקנה 7.13.7 צופה?
+
+      (ג) הוכיחו ש-$\sum_{i=1}^n\frac{\partial^2f}{\partial x_i^2}=3(n+1)\|x\|$.
+
+      (ד) הוכיחו ש-$f\notin C^3(\mathbb{R}^n)$.
+    answer: >-
+      (ב) $\frac{\partial^2f}{\partial x_j\,\partial x_i}=3\delta_{ij}\|x\|+\frac{3x_ix_j}{\|x\|}$ מחוץ לראשית, ו-0 בראשית; סימטרית.
+      (ג) $3n\|x\|+3\|x\|$. (ד) $\frac{\partial^2f}{\partial x_1^2}(te_1)=6|t|$.
+    solution:
+      - kind: idea
+        text: >-
+          מחוץ לראשית $f=\psi(\|x\|^2)$ עם $\psi(s)=s^{3/2}$, ומשתמשים בכלל השרשרת. בראשית חוזרים להגדרה, ומראים רציפות בעזרת
+          חסם שתלוי רק ב-$\|x\|$, כמו ב-$\rho^3$ של טענה 7.13.4 (ג).
+      - kind: computation
+        text: >-
+          (א) מחוץ לראשית: לפי הדוגמה של הנורמה בשיעור 7.8, $\partial_i\|x\|=\frac{x_i}{\|x\|}$, ולפי כלל השרשרת (משפט 6.3.1 באינפי 1)
+          $\partial_i\|x\|^3=3\|x\|^2\cdot\frac{x_i}{\|x\|}=3x_i\|x\|$. בראשית: $\frac{f(te_i)-f(0)}t=\frac{|t|^3}t\to0=3\cdot0\cdot0$.
+      - kind: computation
+        text: >-
+          (ב) מחוץ לראשית, לפי כלל המכפלה: $\partial_j\big(3x_i\|x\|\big)=3\delta_{ij}\|x\|+3x_i\frac{x_j}{\|x\|}$, כש-$\delta_{ij}$ הוא 1 אם
+          $i=j$ ו-0 אחרת. הנוסחה סימטרית ב-$i$ וב-$j$.
+      - kind: step
+        text: >-
+          בראשית, מההגדרה: $\partial_if(te_j)=3t\delta_{ij}|t|$, ולכן המנה $\frac{\partial_if(te_j)-0}t=3\delta_{ij}|t|\to0$. כל הנגזרות
+          מסדר 2 בראשית הן 0.
+      - kind: step
+        text: >-
+          רציפות: לפי טענה 7.1.4, $|x_i|,|x_j|\le\|x\|$, ולכן מחוץ לראשית $\big|\frac{\partial^2f}{\partial x_j\,\partial x_i}\big|\le3\|x\|+3\|x\|=6\|x\|$,
+          וזה קטן מ-$\varepsilon$ כש-$\|x\|<\frac\varepsilon6$. לכן כל הנגזרות מסדר 2 רציפות גם בראשית. מחוץ לראשית הן רציפות
+          (טענה 7.2.6), וגם הנגזרות מסדר 1 ו-$f$ עצמה רציפות ($|3x_i\|x\||\le3\|x\|^2$). לכן $f\in C^2(\mathbb{R}^n)$, והמטריצה
+          סימטרית בכל נקודה, כצפוי.
+      - kind: computation
+        text: >-
+          (ג) מחוץ לראשית: $\sum_i\big(3\|x\|+\frac{3x_i^2}{\|x\|}\big)=3n\|x\|+\frac{3\|x\|^2}{\|x\|}=3(n+1)\|x\|$. בראשית שני האגפים 0.
+      - kind: step
+        text: >-
+          (ד) על הציר, $x=te_1$ עם $t\ne0$: $\frac{\partial^2f}{\partial x_1^2}(te_1)=3|t|+\frac{3t^2}{|t|}=6|t|$, וגם ב-$t=0$ הערך $0=6|0|$.
+          $t\mapsto6|t|$ אינה גזירה ב-0 (טענה 6.1.7 (א) באינפי 1), ולכן $\frac{\partial^3f}{\partial x_1^3}(0)$ אינה קיימת.
+      - kind: check
+        text: >-
+          ב-$\mathbb{R}^3$, בנקודה $(1,2,2)$ עם $\|x\|=3$, חישוב סימבולי נותן את המטריצה
+          $$\begin{pmatrix}10&2&2\\2&13&4\\2&4&13\end{pmatrix},$$
+          סימטרית, עם עקבה $36=3\cdot4\cdot3$, כמו (ג) עם $n=3$.
+      - kind: result
+        text: >-
+          (ב) $3\delta_{ij}\|x\|+\frac{3x_ix_j}{\|x\|}$, סימטרית; (ג) $3(n+1)\|x\|$; (ד) $f\in C^2\setminus C^3$.
+
+  - id: W-7.13-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.13-2]
+    prompt: >-
+      יהיו $m,n\in\mathbb{N}$.
+
+      (א) הוכיחו שלפונקציה ב-$C^m(\mathbb{R}^n)$ יש לכל היותר $\binom{m+n-1}{n-1}$ נגזרות חלקיות שונות מסדר $m$.
+
+      (ב) הוכיחו שכש-$n=2$ החסם מושג: לפונקציה $e^{x+2y}$ יש בדיוק $m+1$ נגזרות שונות מסדר $m$.
+
+      (ג) בדקו את החסם מול הספירה של דוגמה 3 בשיעור ($m=3$, $n=3$).
+    answer: >-
+      (א) נגזרת נקבעת על ידי $(a_1,\dots,a_n)$ עם סכום $m$, ויש $\binom{m+n-1}{n-1}$ כאלה. (ב) $\partial_x^a\partial_y^bf=2^be^{x+2y}$, עם
+      $b=0,\dots,m$. (ג) $\binom52=10$.
+    solution:
+      - kind: theorem
+        text: >-
+          (א) לפי מסקנה 7.13.7 ($f\in C^m$), נגזרת מסדר $m$ תלויה רק במספרי הגזירות $a_1,\dots,a_n$ לפי כל משתנה: שלמים
+          אי-שליליים עם $a_1+\dots+a_n=m$. לכן יש לכל היותר נגזרות שונות כמספר הסדרות האלה.
+      - kind: step
+        text: >-
+          ספירה: נתאים לסדרה $(a_1,\dots,a_n)$ שורה של $m$ כוכבים ו-$n-1$ קווים מפרידים: $a_1$ כוכבים, קו, $a_2$ כוכבים, קו, וכן
+          הלאה. ההתאמה הפיכה (מהשורה קוראים את $a_i$ כמספר הכוכבים בין הקו ה-$(i-1)$ לקו ה-$i$), ושורה כזו נקבעת על ידי בחירת
+          המקומות של $n-1$ הקווים מבין $m+n-1$ המקומות: $\binom{m+n-1}{n-1}$.
+      - kind: computation
+        text: >-
+          (ב) $f=e^{x+2y}$ היא $C^\infty$. לפי כלל השרשרת במשתנה אחד, $\partial_xf=f$ ו-$\partial_yf=2f$, ולכן באינדוקציה
+          $\partial_x^{a}\partial_y^{b}f=2^be^{x+2y}$. מסדר $m$: $a+b=m$, ו-$b\in\{0,\dots,m\}$.
+      - kind: step
+        text: >-
+          הערכים בראשית, $2^b$, שונים זה מזה עבור $b$ שונים, ולכן אלה $m+1$ פונקציות שונות. ו-$\binom{m+1}{1}=m+1$: החסם
+          של (א) מושג.
+      - kind: check
+        text: >-
+          (ג) $\binom{3+3-1}{3-1}=\binom52=10$, כמו הספירה לפי סוגים בדוגמה 3, $3+6+1=10$; ו-$n=2$, $m=3$ נותן $\binom41=4$, גם כמו
+          שם.
+      - kind: result
+        text: >-
+          (א) לכל היותר $\binom{m+n-1}{n-1}$; (ב) $m+1$, מושג על ידי $e^{x+2y}$; (ג) $10$.
+
+  - id: W-7.13-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.13-2]
+    prompt: >-
+      תהי $v(x)=x^2\sin\frac1x$ כש-$x\ne0$ ו-$v(0)=0$, ותהי $f(x,y)=y^2v(x)$ (הפונקציה של בעיה 9 בחוברת של שיעור 7.8).
+
+      (א) הוכיחו ששתי הנגזרות המעורבות של $f$ קיימות בכל נקודה של המישור, ושהן רציפות בראשית. מה נותן משפט 7.13.6 בראשית?
+
+      (ב) הוכיחו שלכל $r>0$, $f\notin C^2\big(B((0,0),r)\big)$.
+
+      (ג) הוכיחו שהנגזרות המעורבות שוות בכל נקודה של המישור, אף שבנקודות $(0,y)$ עם $y\ne0$ משפט 7.13.6 אינו חל.
+    answer: >-
+      (א) שתיהן $2y\,v'(x)$, עם $v'(0)=0$; $|2y\,v'(x)|\le2|y|(2|x|+1)\to0$. לכן הן שוות בראשית. (ב) $\frac{\partial^2f}{\partial x^2}(0,y)$
+      אינה קיימת כש-$y\ne0$. (ג) הנוסחה $2y\,v'(x)$ משותפת לשתיהן בכל נקודה; ב-$(0,y)$ עם $y\ne0$ היא אינה רציפה.
+    solution:
+      - kind: idea
+        text: >-
+          $f$ היא מכפלה $\varphi(x)\psi(y)$ עם $\varphi=v$, $\psi=y^2$, כמו בדוגמה 4 של השיעור, ולכן שתי הנגזרות המעורבות הן
+          $v'(x)\cdot2y$. הגורם $y$ מכבה את התנודות של $v'$ ליד הראשית, אבל לא ליד נקודות אחרות של ציר ה-$y$.
+      - kind: step
+        text: >-
+          (א) לפי משפט 6.4.4 (א) באינפי 1, $v$ גזירה בכל $\mathbb{R}$, עם $v'(0)=0$ ו-$v'(x)=2x\sin\frac1x-\cos\frac1x$ כש-$x\ne0$.
+          לפי דוגמה 4 בשיעור (עם $\varphi=v$ ו-$\psi(y)=y^2$), שתי הנגזרות המעורבות קיימות בכל נקודה ושוות ל-$2y\,v'(x)$.
+      - kind: step
+        text: >-
+          רציפות בראשית: הערך שם $2\cdot0\cdot v'(0)=0$, ו-$|v'(x)|\le2|x|+1$, ולכן $|2y\,v'(x)|\le2|y|(2|x|+1)\le2\rho(2\rho+1)$ עם
+          $\rho=\|(x,y)\|$ (טענה 7.1.4). זה שואף ל-0 כש-$\rho\to0$. גם $\partial_xf=y^2v'(x)$ ו-$\partial_yf=2y\,v(x)$ קיימות בכל
+          המישור, ולכן כל ההנחות של משפט 7.13.6 מתקיימות בראשית, והמשפט נותן ששתי הנגזרות המעורבות שוות שם (ואכן שתיהן 0).
+      - kind: step
+        text: >-
+          (ב) יהי $y\ne0$. $\partial_xf(x,y)=y^2v'(x)$, ולפי משפט 6.4.4 (ב) באינפי 1 ל-$v'$ אין גבול ב-0, ובפרט היא אינה גזירה ב-0
+          (משפט 6.1.6 באינפי 1: גזירה גוררת רציפה). לכן $\frac{\partial^2f}{\partial x^2}(0,y)$ אינה קיימת.
+      - kind: step
+        text: >-
+          בכל כדור $B((0,0),r)$ יש נקודה $(0,\frac r2)$ כזו, ולכן $f\notin C^2\big(B((0,0),r)\big)$: המשפט חל בראשית בלי ש-$f$ תהיה $C^2$
+          באף סביבה שלה.
+      - kind: step
+        text: >-
+          (ג) לפי (א) שתי הנגזרות המעורבות הן $2y\,v'(x)$ בכל נקודה, ולכן שוות בכל מקום. אבל ב-$(0,y_0)$ עם $y_0\ne0$ הן אינן
+          רציפות: עם $x_j=\frac1{2\pi j}$, $v'(x_j)=-1$, ולכן בנקודות $(x_j,y_0)\to(0,y_0)$ הערך $-2y_0$, שאינו הערך $0$ ב-$(0,y_0)$
+          (טענה 7.2.5 (ג)). שם ההנחה של משפט 7.13.6 נכשלת, והשוויון בא מהחישוב הישיר.
+      - kind: check
+        text: >-
+          חישוב סימבולי מחוץ לציר ה-$y$ נותן לשתי הנגזרות המעורבות את אותה נוסחה,
+          $2y\big(2x\sin\frac1x-\cos\frac1x\big)$, כמו בשלב הראשון.
+      - kind: result
+        text: >-
+          (א) שתיהן $2y\,v'(x)$, רציפות בראשית ושוות בה; (ב) $\frac{\partial^2f}{\partial x^2}(0,y)$ אינה קיימת כש-$y\ne0$; (ג) שוות בכל
+          מקום, ואינן רציפות בנקודות $(0,y)$ עם $y\ne0$.
+
+challenge:
+  - id: W-7.13-c1
+    stars: 1
+    objectives: [OBJ-7.13-2]
+    prompt: >-
+      (משפט יאנג.) תהי $U\subseteq\mathbb{R}^2$ פתוחה, $f:U\to\mathbb{R}$, ו-$B((a,b),\rho)\subseteq U$. נניח ש-$\partial_xf$ ו-$\partial_yf$ קיימות
+      בכל נקודה של הכדור, ושכל אחת מהן, כפונקציה על הכדור, דיפרנציאבילית בנקודה $(a,b)$ (הגדרה 7.6.1).
+
+      (א) הוכיחו ששתי הנגזרות המעורבות ב-$(a,b)$ קיימות ושוות. (רמז: $\lim_{t\to0}\frac{\Delta(t,t)}{t^2}$, בשתי דרכים.)
+
+      (ב) תהי $f=\rho^4\sin\frac1\rho$ מחוץ לראשית, עם $\rho=\sqrt{x^2+y^2}$, ו-$f(0,0)=0$. הוכיחו ש-(א) חל בראשית, ושמשפט 7.13.6
+      אינו חל שם: $\frac{\partial^2f}{\partial y\,\partial x}$ אינה רציפה בראשית.
+    answer: >-
+      (א) מכפיל את שלב 1 בהוכחה של משפט 7.13.6 בקירוב הלינארי של $\partial_xf$ ב-$(a,b)$: $\frac{\Delta(t,t)}{t^2}\to\frac{\partial^2f}{\partial y\,\partial x}(a,b)$,
+      ובאותה דרך גם ל-$\frac{\partial^2f}{\partial x\,\partial y}(a,b)$. (ב) $|\partial_xf|\le4\rho^3+\rho^2$, ועל האלכסון
+      $\frac{\partial^2f}{\partial y\,\partial x}(t,t)=8t^2s-\frac s2-\frac{5|t|}{\sqrt2}c$ עם $s=\sin\frac1{\sqrt2|t|}$, $c=\cos\frac1{\sqrt2|t|}$.
+    solution:
+      - kind: idea
+        text: >-
+          בהוכחה של משפט 7.13.6 הרציפות נכנסה רק בסוף, כדי שהנגזרת המעורבת בנקודת ביניים תהיה קרובה לזו שב-$(a,b)$. כאן
+          מוותרים על נקודת הביניים של השלב השני: את ההפרש $\partial_xf(\xi,b+t)-\partial_xf(\xi,b)$ מקרבים ישירות בעזרת הדיפרנציאל
+          של $\partial_xf$ ב-$(a,b)$.
+      - kind: step
+        text: >-
+          (א) **1.** לפי משפט 7.7.1, ל-$\partial_xf$ יש ב-$(a,b)$ נגזרות חלקיות, $A=\frac{\partial^2f}{\partial x^2}(a,b)$ ו-$B=\frac{\partial^2f}{\partial y\,\partial x}(a,b)$,
+          ולכל $(u,w)$ עם $\|(u,w)\|<\rho$:
+          $$\partial_xf(a+u,b+w)=\partial_xf(a,b)+Au+Bw+r(u,w),$$
+          עם $\frac{|r(u,w)|}{\|(u,w)\|}\to0$ כש-$(u,w)\to0$ (הגדרה 7.6.1). בפרט $B$ קיימת.
+      - kind: step
+        text: >-
+          **2.** יהי $0<|t|<\frac\rho2$. לפי שלב 1 בהוכחה של משפט 7.13.6 (עם $h=k=t$; הוא משתמש רק בקיום של $\partial_xf$ בכדור) יש
+          $\xi$ ממש בין $a$ ל-$a+t$ עם $\Delta(t,t)=t\big[\partial_xf(\xi,b+t)-\partial_xf(\xi,b)\big]$. נסמן $u=\xi-a$, ו-$0<|u|<|t|$.
+      - kind: computation
+        text: >-
+          **3.** לפי שלב 1, האיברים $\partial_xf(a,b)$ ו-$Au$ מתקזזים:
+          $$\frac{\Delta(t,t)}{t^2}=\frac{Bt+r(u,t)-r(u,0)}{t}=B+\frac{r(u,t)-r(u,0)}t .$$
+      - kind: step
+        text: >-
+          **4.** יהי $\varepsilon>0$, ו-$\delta>0$ כך ש-$|r(v)|\le\varepsilon\|v\|$ כש-$0<\|v\|<\delta$. אם $|t|<\min\big(\frac\rho2,\frac\delta{\sqrt2}\big)$, אז
+          $0<\|(u,t)\|\le\sqrt2|t|<\delta$ ו-$0<\|(u,0)\|=|u|<\delta$, ולכן
+          $$\Big|\frac{\Delta(t,t)}{t^2}-B\Big|\le\frac{\varepsilon\sqrt2|t|+\varepsilon|t|}{|t|}=(1+\sqrt2)\,\varepsilon .$$
+          כלומר $\frac{\Delta(t,t)}{t^2}\to B$ כש-$t\to0$.
+      - kind: step
+        text: >-
+          **5.** באותה דרך, עם שלב 3 בהוכחה של משפט 7.13.6 (לגרנז' ב-$y$ על $G(y)=f(a+t,y)-f(a,y)$) והדיפרנציאל של $\partial_yf$
+          ב-$(a,b)$: $C=\frac{\partial^2f}{\partial x\,\partial y}(a,b)$ קיימת, ו-$\frac{\Delta(t,t)}{t^2}\to C$. לגבול של פונקציה של משתנה
+          אחד יש לכל היותר ערך אחד (משפט 4.3.5 באינפי 1), ולכן $B=C$.
+      - kind: computation
+        text: >-
+          (ב) **6.** מחוץ לראשית, עם $s=\sin\frac1\rho$, $c=\cos\frac1\rho$, $\partial_x\rho=\frac x\rho$ ו-$\partial_x\frac1\rho=-\frac x{\rho^3}$, כלל
+          המכפלה וכלל השרשרת נותנים $\partial_xf=4x\rho^2s-x\rho\,c$. בראשית $\frac{f(t,0)}t=t^3\sin\frac1{|t|}\to0$, ולכן $\partial_xf(0,0)=0$;
+          $\partial_yf$ באותה דרך, עם $y$ במקום $x$.
+      - kind: step
+        text: >-
+          **7.** $\partial_xf$ דיפרנציאבילית בראשית עם דיפרנציאל 0: $|\partial_xf(x,y)|\le|x|(4\rho^2+\rho)\le4\rho^3+\rho^2$, ולכן
+          $\frac{|\partial_xf(h)-0-0|}{\|h\|}\le4\|h\|^2+\|h\|\to0$. כך גם $\partial_yf$. לכן (א) חל בראשית, ושתי הנגזרות המעורבות שוות
+          שם. (ואכן שתיהן 0: $\partial_xf(0,y)=0$ לכל $y$, בגלל הגורם $x$.)
+      - kind: computation
+        text: >-
+          **8.** גוזרים את $\partial_xf$ לפי $y$ מחוץ לראשית, עם $\partial_y\rho=\frac y\rho$ ו-$\partial_y\frac1\rho=-\frac y{\rho^3}$:
+          $\partial_y(4x\rho^2s)=8xys-\frac{4xy}\rho c$ ו-$\partial_y(-x\rho c)=-\frac{xy}\rho c-\frac{xy}{\rho^2}s$. בסך הכול
+          $$\frac{\partial^2f}{\partial y\,\partial x}=8xy\,s-\frac{5xy}\rho\,c-\frac{xy}{\rho^2}\,s .$$
+      - kind: step
+        text: >-
+          **9.** על האלכסון $x=y=t>0$: $xy=t^2$ ו-$\rho^2=2t^2$, ולכן הנגזרת שווה $8t^2s-\frac{5t}{\sqrt2}c-\frac s2$. בנקודות שבהן
+          $\frac1\rho=2\pi j+\frac\pi2$ ($s=1$, $c=0$) הערך $8t^2-\frac12\to-\frac12$, ולא $0$. לפי טענה 7.2.5 (ג), $\frac{\partial^2f}{\partial y\,\partial x}$
+          אינה רציפה בראשית, והנחת הרציפות של משפט 7.13.6 נכשלת.
+      - kind: check
+        text: >-
+          חישוב סימבולי מאשר את הנוסחאות של שלבים 6 ו-8, ואת הגבולות $-\frac12$ ו-$\frac12$ לאורך האלכסון, בנקודות שבהן $s=1$
+          ושבהן $s=-1$. משפט יאנג אומר יותר משוורץ: הוא דורש דיפרנציאביליות של הנגזרות הראשונות בנקודה אחת, ולא רציפות
+          של המעורבות.
+      - kind: result
+        text: >-
+          (א) $\frac{\Delta(t,t)}{t^2}$ שואפת לשתי הנגזרות המעורבות, ולכן הן שוות; (ב) (א) חל בראשית, והנגזרת המעורבת אינה רציפה
+          שם.
+    source:
+      name: 'A. Máté, On the equality of mixed partial derivatives (notes written for Mathematics 2201, Brooklyn College of CUNY), 2011'
+      year: 2011
+      problem: 'Theorem 3 (W. H. Young): if f_x and f_y exist on a disk around (a, b) and are totally differentiable at (a, b), then f_xy(a, b) = f_yx(a, b); posed here as an exercise, with the example (b) added'
+      url: 'https://www.sci.brooklyn.cuny.edu/~mate/misc/mixedpartial.pdf'
+      verified: '2026-12-09'
+      adapted: true
+
+  - id: W-7.13-c2
+    stars: 1
+    objectives: [OBJ-7.13-1]
+    prompt: >-
+      (ספיבק.) תהי $\varphi(x)=e^{-1/x^2}$ כש-$x\ne0$ ו-$\varphi(0)=0$. לפי טענה 7.2.6א באינפי 1, $\varphi$ גזירה כל מספר של פעמים
+      בכל $\mathbb{R}$, ו-$\varphi^{(n)}(0)=0$ לכל $n$.
+
+      (א) תהי $g(s)=\varphi(s)$ כש-$s>0$ ו-$g(s)=0$ כש-$s\le0$. הוכיחו ש-$g\in C^\infty(\mathbb{R})$.
+
+      (ב) תהי $b(t)=g(1-t^2)$. הוכיחו ש-$b\in C^\infty(\mathbb{R})$, ש-$b>0$ על $(-1,1)$ ו-$b=0$ מחוץ לו.
+
+      (ג) יהיו $a\in\mathbb{R}^n$ ו-$\varepsilon>0$, ו-$G(x)=\prod_{i=1}^nb\big(\frac{x_i-a_i}\varepsilon\big)$. הוכיחו ש-$G\in C^\infty(\mathbb{R}^n)$, ש-$G>0$ על הקובייה
+      הפתוחה $\prod_i(a_i-\varepsilon,a_i+\varepsilon)$ ו-$G=0$ מחוץ לה.
+
+      (ד) הוכיחו ש-$B(x)=g(1-\|x\|^2)$ היא $C^\infty(\mathbb{R}^n)$, חיובית בדיוק בכדור הפתוח $B(0,1)$.
+    answer: >-
+      (א) $g^{(n)}(0)=0$ לכל $n$, מהנגזרות החד-צדדיות. (ב)–(ד) הרכבות ומכפלות של פונקציות $C^\infty$ עם פולינומים (טענה 7.13.4 (ב)).
+    solution:
+      - kind: idea
+        text: >-
+          כל העבודה הקשה, נגזרות מכל סדר של $e^{-1/x^2}$ ב-0, נעשתה באינפי 1. מכאן הכול הרכבות ומכפלות, וטענה 7.13.4 (ב) שומרת
+          על $C^\infty$ בכל צעד.
+      - kind: step
+        text: >-
+          (א) על הקטע הפתוח $(0,\infty)$, $g=\varphi$, ועל $(-\infty,0)$, $g=0$. לפי המקומיות של הנגזרת (למה 6.4.2א (א) באינפי 1), לכל
+          $n$: $g^{(n)}=\varphi^{(n)}$ על $(0,\infty)$ ו-$g^{(n)}=0$ על $(-\infty,0)$.
+      - kind: step
+        text: >-
+          נוכיח באינדוקציה ש-$g^{(n)}$ קיימת בכל $\mathbb{R}$ ו-$g^{(n)}(0)=0$. בסיס: $g(0)=0$. צעד: אם זה נכון ל-$n$, אז ל-$h>0$
+          $\frac{g^{(n)}(h)-g^{(n)}(0)}h=\frac{\varphi^{(n)}(h)-\varphi^{(n)}(0)}h\to\varphi^{(n+1)}(0)=0$, ול-$h<0$ המנה 0. שני הגבולות החד-צדדיים
+          0, ולפי משפט 4.6.3 באינפי 1 $g^{(n+1)}(0)=0$.
+      - kind: step
+        text: >-
+          לכן $g$ גזירה כל מספר של פעמים בכל $\mathbb{R}$, ולפי הגדרה 6.4.2 (ג) באינפי 1 כל הנגזרות שלה רציפות: $g\in C^\infty(\mathbb{R})$
+          (במשתנה אחד הגדרה 7.13.2 היא זו של אינפי 1).
+      - kind: theorem
+        text: >-
+          (ב) $b=g\circ p$ עם הפולינום $p(t)=1-t^2$. לפי טענה 7.13.4 (ב), עם $U=V=\mathbb{R}$, $b\in C^k(\mathbb{R})$ לכל $k$. $b(t)>0$ אם ורק
+          אם $1-t^2>0$, כלומר $|t|<1$, כי $\varphi(s)=e^{-1/s^2}>0$ לכל $s>0$.
+      - kind: step
+        text: >-
+          (ג) כל גורם $x\mapsto b\big(\frac{x_i-a_i}\varepsilon\big)$ הוא הרכבה של $b$ עם פולינום ממעלה 1 ב-$x$, ולכן ב-$C^\infty(\mathbb{R}^n)$
+          (טענה 7.13.4 (ב)). מכפלה של שתי פונקציות ב-$C^k$ היא ב-$C^k$, ובאינדוקציה על מספר הגורמים גם מכפלה של $n$; לכל
+          $k$, ולכן $G\in C^\infty(\mathbb{R}^n)$.
+      - kind: step
+        text: >-
+          מכפלה של מספרים אי-שליליים חיובית אם ורק אם כל הגורמים חיוביים, כלומר $\big|\frac{x_i-a_i}\varepsilon\big|<1$ לכל $i$: $x$ בקובייה
+          הפתוחה. מחוץ לה גורם אחד לפחות 0.
+      - kind: step
+        text: >-
+          (ד) $1-\|x\|^2=1-\sum_ix_i^2$ הוא פולינום, ולכן $B=g\circ(1-\|x\|^2)\in C^\infty(\mathbb{R}^n)$, ו-$B(x)>0$ אם ורק אם $\|x\|<1$.
+      - kind: check
+        text: >-
+          $b(0)=g(1)=e^{-1}\approx0.3679$ ו-$b\big(\frac12\big)=g\big(\frac34\big)=e^{-16/9}\approx0.1690$. שימו לב: $B$ היא $C^\infty$, שווה 0 על
+          כל הקבוצה הפתוחה $\{\|x\|>1\}$, ואינה 0 בכל מקום.
+      - kind: result
+        text: >-
+          $g,b\in C^\infty(\mathbb{R})$; $G$ ו-$B$ ב-$C^\infty(\mathbb{R}^n)$, חיוביות בדיוק בקובייה ובכדור הפתוחים.
+    source:
+      name: 'M. Spivak, Calculus on Manifolds (1965), as stated in Max Chien, Spivak Solutions (2024)'
+      year: 1965
+      problem: 'Exercise 2-26 (a) and (c) (a C-infinity function positive on (-1, 1) and 0 elsewhere; the product g_a positive on a cube); built here from the half-flat function g, with the ball version (d) added'
+      url: 'https://maxlchien.github.io/downloads/Spivak%20Solutions%20Only.pdf'
+      verified: '2026-12-09'
+      adapted: true

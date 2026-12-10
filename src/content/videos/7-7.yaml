@@ -1,0 +1,26 @@
+# Videos of lesson 7.7. Both ids verified by oEmbed on 2026-12-09 (HTTP 200; title and channel exactly as below).
+# Durations from the watch pages' lengthSeconds (382 s and 468 s); `why` rests only on the titles and descriptions.
+- id: v-7-7-khan-jacobian
+  youtubeId: bohL918kXQk
+  title: The Jacobian matrix
+  channel: Khan Academy
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 7
+  why: >-
+    לפי תיאור הסרטון: איך מטריצת יעקובי מתארת את מה שפונקציה של כמה משתנים עושה מקרוב, בתור העתקה לינארית. זה התוכן של
+    משפט 7.7.1(ב): $Df(a)h=J_f(a)h$. בזמן הצפייה בדקו שהסידור הוא שורה לכל רכיב ועמודה לכל משתנה.
+  verified: '2026-12-09'
+- id: v-7-7-bprp-partials
+  youtubeId: GDCT7lGHWm8
+  title: You can have partial derivatives BUT the function itself is NOT differentiable!
+  channel: bprp calculus basics
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 8
+  why: >-
+    לפי תיאור הסרטון: דוגמה קלאסית מהקורס בחשבון דיפרנציאלי בכמה משתנים (מתוך ספר הלימוד של סטיוארט) לפונקציה שיש
+    לה נגזרות חלקיות והיא אינה דיפרנציאבילית. השוו לשלב (1) של המתכון, מסקנה 7.7.2, ולטענה 7.7.3(ג).
+  verified: '2026-12-09'

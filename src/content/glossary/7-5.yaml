@@ -1,0 +1,12 @@
+# Terms first defined in lesson 7.5 (what partial and directional derivatives do not give). The terms of partial
+# and directional derivatives belong to lesson 7.4.
+- id: directional-linearity
+  term: נגזרות כיווניות שתלויות לינארית בכיוון
+  en: directional derivatives depending linearly on the direction
+  symbol: 'D_vf(a)=\langle c,v\rangle'
+  definition: >-
+    הנגזרות הכיווניות של $f$ בנקודה $a$ תלויות לינארית בכיוון אם כולן קיימות ויש $c\in\mathbb{R}^n$ עם
+    $D_vf(a)=\langle c,v\rangle$ לכל וקטור יחידה $v$. אז בהכרח $c_i=D_{e_i}f(a)=\partial_if(a)$, כלומר
+    $D_vf(a)=\sum_i v_i\,\partial_if(a)$. זה אינו נכון לכל פונקציה: ל-$\frac{x^2y}{x^4+y^2}$ (ו-0 בראשית) כל
+    הנגזרות הכיווניות בראשית קיימות ואינן תלויות לינארית בכיוון.
+  lesson: '7.5'

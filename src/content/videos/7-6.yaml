@@ -1,0 +1,18 @@
+# Videos of lesson 7.6 (differentiability). Verified by YouTube oEmbed on 2026-12-09 (HTTP 200; title and channel
+# exactly as below). The duration (875 s) and what `why` says come from the watch page's lengthSeconds and description,
+# read in this session; the video itself was not watched. advinfilab's v-5-3-yovel (3cRXVCG4CM0, also HTTP 200 today)
+# computes differentials of vector functions with the Jacobian matrix, which is lesson 7.7's material, and is left to it.
+- id: v-7-6-bazett
+  youtubeId: 9n0cRmmxkJw
+  title: What is differentiability for multivariable functions??
+  channel: Dr. Trefor Bazett
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 15
+  why: >-
+    לפי תיאור הסרטון: נגזרות חלקיות אינן מספיקות (יש פונקציה לא רציפה שיש לה נגזרות חלקיות), ולכן חוזרים לאינפי 1,
+    מנסחים מחדש את הגדרת הנגזרת במונחים של השגיאה של קירוב לינארי, ומכלילים את הניסוח הזה להגדרה של דיפרנציאביליות
+    בכמה משתנים. זו הדרך מדוגמה 7.6.3(ה) להגדרה 7.6.1. בסוף הסרטון הוא מזכיר תנאי מספיק, נגזרות חלקיות רציפות: זה
+    שיעור 7.8.
+  verified: '2026-12-09'

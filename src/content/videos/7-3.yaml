@@ -1,0 +1,30 @@
+# Videos of lesson 7.3 (deciding limits: paths, bounds and polar coordinates). Both re-verified by YouTube oEmbed on
+# 2026-12-09 (HTTP 200; title and channel as below). Durations (3282 s and 578 s), the Frenkel description and the bprp
+# chapter list were read from the watch pages in this session; the videos themselves were not watched. advinfilab 5.1
+# used the same two videos.
+- id: v-7-3-frenkel
+  youtubeId: EozXSDqBmMQ
+  title: חדוא 2 - שיעור 2 - חלק 1 - גבול של פונקציה של מספר משתנים
+  channel: Gady Frenkel
+  lang: he
+  captions: []
+  start: 0
+  minutes: 55
+  why: >-
+    לפי תיאור הסרטון: הגדרת הגבול בשני משתנים, דוגמה פורמלית באפסילון ודלתא, הוכחת אי-קיום גבול בהליכה על עקומים
+    שונים, כללי הגבולות, כלל הסנדוויץ' ושימוש בקואורדינטות פולריות (קוטביות). לשיעור הזה שייכים העקומים (מסקנה 7.3.1),
+    הסנדוויץ' (טענה 7.3.4 (א)) והקוטביות; שימו לב אם החסם בקוטביות שנבנה בהרצאה אינו תלוי בזווית.
+  verified: '2026-12-09'
+- id: v-7-3-bprp-polar
+  youtubeId: 8ek_v0zikP0
+  title: Be careful when using polar coordinates (limit of a multivariable function)
+  channel: bprp calculus basics
+  lang: en
+  captions: []
+  start: 0
+  minutes: 10
+  why: >-
+    לפי פרקי הסרטון: מ-0:00 הגבול של $\frac{3x^2y}{x^2+y^2}$ בראשית בקואורדינטות קוטביות; מ-3:37 הפונקציה
+    $\frac{3x^2y}{x^4+y^2}$, שבה אותו מעבר לקוטביות מטעה; ומ-6:42 הוכחה שהגבול שלה אינו קיים. זו מלכודת הקוטביות של
+    טענה 7.3.5, עם הפונקציה של טענה 7.3.2 (ב) כפול 3.
+  verified: '2026-12-09'

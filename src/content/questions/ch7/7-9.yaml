@@ -1,0 +1,268 @@
+# Lesson 7.9 — the gradient and tangent planes (chapter 7, beyond the 80132 syllabus).
+# Objectives (src/course.ts):
+#   OBJ-7.9-1  define the gradient; prove it is the direction of steepest ascent and orthogonal to the level curves
+#   OBJ-7.9-2  the tangent plane to a graph and to a level surface
+# Ported from advinfilab questions/ch5/5-4.yaml (slugs kept): rate, descent, cs, orthogonal, recover, path, plane,
+# level-plane, cone. Dropped: Q-5.4-sup-norm (the ∞-norm, general); c1, converse, oscillate and rank-c1 are lesson 7.8's.
+# Changed: ‖·‖₂ → ‖·‖ and x·y → ⟨x,y⟩; the commonWrong 7 of rate and recover no longer name ‖·‖₁; Q-7.9-rate moved
+# from xy at (4,3) (the lesson's own example) to (12,5), and Q-7.9-orthogonal from x² + 4y² at (2,1) (the lesson's
+# prediction) to x² + 3y² at (3,1). The lesson's level-surface example is xy + yz + zx = 3, not the bank's ellipsoid.
+# Numbers recomputed with sympy on 2026-12-09: ∇(xy)(12,5) = (5,12), ‖·‖ = 13 (17 = 5 + 12, 169 = 13²);
+# ∇(x² + 3y²)(3,1) = (6,6), level 12, tangent (1,−1); recover: ∂y = 4 from 4/5·3 + 3/5·∂y = 24/5, max 5;
+# plane of x² + y² at (1,2): z = 2x + 4y − 5; (x²y)∘(cos t, sin t) has derivative 1 at 0; ∇(x² + 2y² + 3z²)(1,1,1) =
+# (2,4,6), plane x + 2y + 3z = 6.
+chapter: 7
+questions:
+  - id: Q-7.9-rate
+    type: numeric
+    objectives: [OBJ-7.9-1]
+    level: basic
+    prompt: >-
+      תהי $f(x,y)=xy$. מהו הערך הגדול ביותר של $D_vf(12,5)$ על פני כל וקטורי היחידה $v$?
+    answer: 13
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\nabla f(12,5)=(y,x)\big|_{(12,5)}=(5,12)$, והנגזרת הכיוונית הגדולה ביותר היא
+      $\|\nabla f(12,5)\|=\sqrt{25+144}=13$, בכיוון $v=\left(\tfrac5{13},\tfrac{12}{13}\right)$.
+    wrongFeedback: >-
+      $f$ פולינום ולכן דיפרנציאבילית, ו-$D_vf(a)=\langle\nabla f(a),v\rangle\le\|\nabla f(a)\|$ לפי קושי-שוורץ, עם
+      שוויון בכיוון הגרדיאנט.
+    commonWrong:
+      - value: 17
+        feedback: >-
+          $17=5+12$ הוא סכום הנגזרות החלקיות, כלומר $\langle\nabla f,(1,1)\rangle$; אבל $(1,1)$ אינו וקטור יחידה, ווקטור
+          ארוך יותר נותן מספר גדול יותר. בכיוון $\frac1{\sqrt2}(1,1)$ הקצב $\frac{17}{\sqrt2}\approx12.02$, פחות מ-13.
+        misconception: MC-c7-steepest-rate
+      - value: 12
+        feedback: >-
+          12 היא הנגזרת החלקית הגדולה. כיוון אלכסוני, בכיוון הגרדיאנט, נותן יותר:
+          $\left\langle(5,12),\left(\tfrac5{13},\tfrac{12}{13}\right)\right\rangle=13$.
+        misconception: MC-c7-steepest-rate
+      - value: 169
+        feedback: '$169=\|\nabla f\|^2$. הקצב המרבי הוא הנורמה עצמה, $\sqrt{169}$.'
+        misconception: MC-c7-steepest-rate
+
+  - id: Q-7.9-descent
+    type: mc
+    objectives: [OBJ-7.9-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f$ דיפרנציאבילית ב-$a$ ו-$\nabla f(a)\ne0$. באיזה כיוון (וקטור יחידה) $f$ **יורדת** הכי מהר מ-$a$?
+    choices:
+      - text: '$-\frac{\nabla f(a)}{\|\nabla f(a)\|}$'
+        correct: true
+        feedback: >-
+          נכון. $D_vf(a)=\langle\nabla f(a),v\rangle\ge-\|\nabla f(a)\|$, עם שוויון בדיוק בכיוון הזה. זה הצעד של שיטת
+          "הירידה הכי תלולה".
+      - text: '$\frac{\nabla f(a)}{\|\nabla f(a)\|}$'
+        feedback: 'זה כיוון העלייה המהירה ביותר. הירידה המהירה ביותר בכיוון ההפוך.'
+        misconception: MC-c7-steepest-rate
+      - text: 'כיוון המשיק לקו הגובה דרך $a$'
+        feedback: >-
+          לאורך קו הגובה $f$ אינה משתנה (בסדר ראשון): $D_vf(a)=0$ בכיוון המשיק, כי המשיק ניצב לגרדיאנט.
+        misconception: MC-c7-gradient-tangent
+      - text: 'הכיוון $-e_i$ של הציר שבו $\left|\frac{\partial f}{\partial x_i}(a)\right|$ הכי גדול (עם הסימן המתאים)'
+        feedback: >-
+          ציר הוא רק כיוון אחד מתוך כולם. ל-$\nabla f(a)=(3,4)$ הציר הכי טוב נותן ירידה בקצב 4, וכיוון מינוס הגרדיאנט
+          בקצב 5.
+        misconception: MC-c7-steepest-rate
+
+  - id: Q-7.9-plane
+    type: numeric
+    objectives: [OBJ-7.9-2]
+    level: basic
+    prompt: >-
+      המישור המשיק לגרף של $f(x,y)=x^2+y^2$ בנקודה $(1,2,5)$ הוא $z=2x+4y+c$. מהו $c$?
+    answer: -5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $z=f(a)+\langle\nabla f(a),x-a\rangle=5+2(x-1)+4(y-2)=2x+4y-5$. בדיקה: ב-$(1,2)$ המישור נותן $2+8-5=5=f(1,2)$.
+    wrongFeedback: >-
+      הנוסחה היא $z=f(a)+\frac{\partial f}{\partial x}(a)(x-a_1)+\frac{\partial f}{\partial y}(a)(y-a_2)$. פתחו
+      סוגריים, ובדקו שהמישור עובר בנקודה $(1,2,5)$.
+    commonWrong:
+      - value: 5
+        feedback: >-
+          זה $z=f(a)+\langle\nabla f(a),x\rangle$, בלי להזיז ל-$a$. המישור הזה אינו עובר בנקודה: ב-$(1,2)$ הוא נותן 15.
+        misconception: MC-c7-tangent-plane-forget-point
+      - value: -10
+        feedback: >-
+          זה $z=\langle\nabla f(a),x-a\rangle$ בלי המחובר $f(a)=5$. ב-$(1,2)$ המישור הזה נותן 0 במקום 5.
+        misconception: MC-c7-tangent-plane-forget-point
+
+  - id: Q-7.9-path
+    type: numeric
+    objectives: [OBJ-7.9-1]
+    level: basic
+    prompt: >-
+      תהי $f(x,y)=x^2y$ ו-$\gamma(t)=(\cos t,\sin t)$. חשבו את $(f\circ\gamma)'(0)$ בעזרת הגרדיאנט.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f$ פולינום ולכן דיפרנציאבילית, ולפי הנוסחה לנגזרת לאורך מסילה
+      $(f\circ\gamma)'(0)=\langle\nabla f(\gamma(0)),\gamma'(0)\rangle$. כאן $\gamma(0)=(1,0)$, $\nabla f=(2xy,x^2)$ נותן
+      $\nabla f(1,0)=(0,1)$, ו-$\gamma'(0)=(0,1)$: המכפלה 1. בדיקה ישירה: $f(\gamma(t))=\cos^2t\sin t$, שהנגזרת שלה
+      $\cos^3t-2\cos t\sin^2t$, וב-0 היא $1$.
+    wrongFeedback: >-
+      הנוסחה היא $(f\circ\gamma)'(t_0)=\langle\nabla f(\gamma(t_0)),\gamma'(t_0)\rangle$: הגרדיאנט **בנקודה** $\gamma(0)$,
+      כפול **המהירות** $\gamma'(0)$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          זה $\langle\nabla f(1,0),\gamma(0)\rangle=\langle(0,1),(1,0)\rangle$: הצבתם את הנקודה במקום המהירות. המהירות של
+          המעגל ב-$t=0$ היא $\gamma'(0)=(-\sin0,\cos0)=(0,1)$.
+        misconception: MC-c7-curve-position
+
+  - id: Q-7.9-cs
+    type: twotier
+    objectives: [OBJ-7.9-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f$ דיפרנציאבילית ב-$a$ ו-$\nabla f(a)\ne0$. נכון או לא נכון: לכל וקטור יחידה $v$,
+      $|D_vf(a)|\le\|\nabla f(a)\|$, ושוויון מתקיים רק כש-$v=\pm\frac{\nabla f(a)}{\|\nabla f(a)\|}$.
+    choices:
+      - text: 'נכון'
+        correct: true
+        feedback: 'נכון. זה הלב של ההוכחה שהגרדיאנט הוא כיוון העלייה המהירה ביותר, והנורמה שלו היא קצב העלייה.'
+      - text: 'לא נכון'
+        feedback: >-
+          זה נכון: $D_vf(a)=\langle\nabla f(a),v\rangle$, ואי-שוויון קושי-שוורץ נותן את החסם ואת מקרה השוויון.
+        misconception: MC-c7-steepest-rate
+    reasons:
+      - text: '$D_vf(a)=\langle\nabla f(a),v\rangle$ (כי $f$ דיפרנציאבילית), וקושי-שוורץ: $|\langle\nabla f(a),v\rangle|\le\|\nabla f(a)\|\,\|v\|$, עם שוויון רק כשאחד הווקטורים כפולה של השני'
+        correct: true
+        feedback: >-
+          בדיוק. שני המרכיבים חיוניים: הדיפרנציאביליות הופכת את $D_vf$ למכפלה פנימית, וקושי-שוורץ מסיים.
+      - text: 'כי $|D_vf(a)|\le\max_i\left|\frac{\partial f}{\partial x_i}(a)\right|$'
+        feedback: >-
+          לא נכון: ל-$\nabla f(a)=(3,4)$ ו-$v=\left(\tfrac35,\tfrac45\right)$ מקבלים 5, יותר מ-4.
+        misconception: MC-c7-steepest-rate
+      - text: 'זה נכון לכל פונקציה שיש לה נגזרות חלקיות, עם $\nabla f$ וקטור הנגזרות החלקיות'
+        feedback: >-
+          בלי דיפרנציאביליות אין קשר כזה: ל-$\frac{x^3}{x^2+y^2}$ (ו-0 בראשית), $\nabla f(0)=(1,0)$ ו-$D_vf(0)=v_1^3$,
+          והנוסחה $D_vf=\langle\nabla f,v\rangle$ נכשלת; ול-$\frac{x^2y}{x^4+y^2}$ הגרדיאנט בראשית 0, ובכל זאת
+          $D_vf(0)=\frac{v_1^2}{v_2}$ כש-$v_2\ne0$.
+        misconception: MC-c7-directional-from-partials
+
+  - id: Q-7.9-orthogonal
+    type: twotier
+    objectives: [OBJ-7.9-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תהי $f(x,y)=x^2+3y^2$. הנקודה $(3,1)$ נמצאת על קו הגובה $f=12$, האליפסה $x^2+3y^2=12$. נכון או לא נכון: הווקטור
+      $\nabla f(3,1)$ משיק לאליפסה ב-$(3,1)$.
+    choices:
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון. $\nabla f(3,1)=(6,6)$ **ניצב** לאליפסה; המשיק בכיוון $(1,-1)$, ואכן $\langle(6,6),(1,-1)\rangle=0$.
+      - text: 'נכון'
+        feedback: >-
+          לאורך קו הגובה $f$ קבועה, ולכן הנגזרת שלה בכיוון המשיק היא 0, כלומר המשיק ניצב ל-$\nabla f$. הגרדיאנט מצביע
+          החוצה מהאליפסה, אל הערכים הגדולים.
+        misconception: MC-c7-gradient-tangent
+    reasons:
+      - text: 'למסילה $\gamma$ על קו הגובה עם $\gamma(0)=(3,1)$, שרכיביה גזירים: $f(\gamma(t))=12$ קבועה, ולכן הנגזרת שלה ב-0, $\langle\nabla f(3,1),\gamma''(0)\rangle$, היא 0'
+        correct: true
+        feedback: >-
+          בדיוק. השוויון $\frac{d}{dt}f(\gamma(t))\big|_{t=0}=\langle\nabla f(a),\gamma'(0)\rangle$ נובע מהגדרת
+          הדיפרנציאביליות: מציבים $\gamma(t)-a$ בקירוב הלינארי ומחלקים ב-$t$.
+      - text: 'הגרדיאנט תמיד משיק לקווי הגובה, כי הוא מצביע לאורך הפונקציה'
+        feedback: >-
+          לאורך קו הגובה הפונקציה **אינה משתנה**; הגרדיאנט מצביע לכיוון השינוי המהיר ביותר, כלומר בניצב לקו הגובה.
+        misconception: MC-c7-gradient-tangent
+      - text: 'הגרדיאנט תמיד מצביע לראשית'
+        feedback: >-
+          ל-$x^2+3y^2$ ב-$(3,1)$ הגרדיאנט $(6,6)$ אינו מקביל ל-$(3,1)$, ולכן אינו מצביע לראשית (וגם לא ממנה). רק
+          כשקווי הגובה מעגלים סביב הראשית, למשל ל-$x^2+y^2$, הוא רדיאלי.
+        misconception: MC-c7-gradient-tangent
+
+  - id: Q-7.9-level-plane
+    type: mc
+    objectives: [OBJ-7.9-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מהו המישור המשיק למשטח הגובה $x^2+2y^2+3z^2=6$ בנקודה $(1,1,1)$?
+    choices:
+      - text: '$x+2y+3z=6$'
+        correct: true
+        feedback: >-
+          נכון. $F=x^2+2y^2+3z^2$, $\nabla F(1,1,1)=(2,4,6)\ne0$, והמישור $\langle\nabla F(p),x-p\rangle=0$:
+          $2(x-1)+4(y-1)+6(z-1)=0$, כלומר $x+2y+3z=6$. הנקודה עצמה מקיימת אותו.
+      - text: '$2x+4y+6z=0$'
+        feedback: >-
+          זה מישור עם הנורמל הנכון, אבל דרך הראשית. המישור המשיק צריך לעבור בנקודה $(1,1,1)$: $2+4+6=12\ne0$.
+        misconception: MC-c7-tangent-plane-forget-point
+      - text: 'הישר $(1,1,1)+t(2,4,6)$'
+        feedback: >-
+          זה הישר **הניצב** למשטח, בכיוון הגרדיאנט. המישור המשיק מורכב מהכיוונים הניצבים לגרדיאנט.
+        misconception: MC-c7-gradient-tangent
+      - text: '$z=1+2(x-1)+4(y-1)$'
+        feedback: >-
+          זו נוסחת המישור המשיק לגרף של פונקציה $z=g(x,y)$ עם $\nabla g=(2,4)$, אבל המשטח אינו הגרף של $x^2+2y^2$. כדי
+          להשתמש בנוסחת הגרף צריך לבטא את $z$ כפונקציה של $x,y$; הדרך הישירה היא $\langle\nabla F(p),x-p\rangle=0$.
+        misconception: MC-c7-graph-vs-level
+
+  - id: Q-7.9-recover
+    type: numeric
+    objectives: [OBJ-7.9-1]
+    level: exam
+    prompt: >-
+      $f$ דיפרנציאבילית ב-$a$, $\frac{\partial f}{\partial x}(a)=3$, ובכיוון $v=\left(\tfrac45,\tfrac35\right)$
+      מתקיים $D_vf(a)=\tfrac{24}{5}$. מהו הקצב הגדול ביותר של עליית $f$ מ-$a$, כלומר המקסימום של $D_uf(a)$ על וקטורי
+      היחידה $u$?
+    answer: 5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $D_vf(a)=\tfrac45\cdot3+\tfrac35\cdot\frac{\partial f}{\partial y}(a)=\tfrac{24}{5}$ נותן
+      $\frac{\partial f}{\partial y}(a)=4$. לכן $\nabla f(a)=(3,4)$ והקצב המרבי $\|\nabla f(a)\|=5$.
+    wrongFeedback: >-
+      השתמשו ב-$D_vf(a)=\langle\nabla f(a),v\rangle$ כדי למצוא את הנגזרת החלקית החסרה, ואז בקצב המרבי $\|\nabla f(a)\|$.
+    commonWrong:
+      - value: 4.8
+        feedback: >-
+          $\tfrac{24}{5}$ הוא הקצב בכיוון אחד מסוים. הקצב המרבי מתקבל בכיוון הגרדיאנט, ובדרך כלל גדול יותר.
+        misconception: MC-c7-steepest-rate
+      - value: 7
+        feedback: >-
+          $3+4$ הוא סכום הנגזרות החלקיות, $\langle\nabla f(a),(1,1)\rangle$, ו-$(1,1)$ אינו וקטור יחידה. הקצב המרבי על
+          וקטורי יחידה הוא $\|\nabla f(a)\|=\sqrt{9+16}$.
+        misconception: MC-c7-steepest-rate
+
+  - id: Q-7.9-cone
+    type: twotier
+    objectives: [OBJ-7.9-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $F(x,y,z)=x^2+y^2-z^2$, ומשטח הגובה $F=0$ הוא חרוט. סטודנט כתב "המישור המשיק לחרוט בנקודה $(0,0,0)$ הוא
+      $\langle\nabla F(0),x-0\rangle=0$". האם יש לחרוט מישור משיק בקודקוד?
+    choices:
+      - text: 'לא'
+        correct: true
+        feedback: >-
+          נכון. $\nabla F(0,0,0)=(0,0,0)$, והמשוואה $\langle\nabla F(0),x\rangle=0$ היא $0=0$, כל המרחב. הנוסחה
+          $\langle\nabla F(p),x-p\rangle=0$ נותנת מישור רק כש-$\nabla F(p)\ne0$.
+      - text: 'כן, המישור $z=0$'
+        feedback: >-
+          המישור $z=0$ פוגש את החרוט רק בקודקוד, וכל ישר על החרוט דרך הקודקוד ($z=\pm\sqrt{x^2+y^2}$ בכיוון קבוע) יוצא
+          ממנו בזווית של 45 מעלות. אין מישור אחד שהחרוט "נצמד" אליו שם.
+        misconception: MC-c7-level-surface-always-plane
+    reasons:
+      - text: 'הגרדיאנט מתאפס בקודקוד, ולכן אין נורמל; והחרוט מכיל ישרים דרך הקודקוד בכיוונים שאינם במישור אחד'
+        correct: true
+        feedback: >-
+          בדיוק. הישרים $(t,0,t)$, $(0,t,t)$ ו-$(-t,0,t)$ כולם על החרוט, והכיוונים שלהם אינם במישור אחד. התנאי
+          $\nabla F(p)\ne0$ הוא חלק מההגדרה, לא קישוט.
+      - text: 'הנוסחה $\langle\nabla F(p),x-p\rangle=0$ נותנת מישור משיק בכל נקודה של משטח גובה'
+        feedback: >-
+          רק כש-$\nabla F(p)\ne0$. כש-$\nabla F(p)=0$ המשוואה היא $0=0$, ואינה מגדירה מישור.
+        misconception: MC-c7-level-surface-always-plane
+      - text: 'החרוט אינו משטח גובה של פונקציה דיפרנציאבילית'
+        feedback: >-
+          הוא כן: $F=x^2+y^2-z^2$ פולינום, ולכן גזירה ברציפות. הבעיה אינה ב-$F$ אלא בכך שהגרדיאנט שלה מתאפס בקודקוד.
+        misconception: MC-c7-level-surface-always-plane

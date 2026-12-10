@@ -1,33 +1,36 @@
-# Terms first defined in lesson 7.4.
-- id: euclidean-norm
-  term: נורמה אוקלידית
-  en: Euclidean norm
-  symbol: '\|x\|'
+# Terms first defined in lesson 7.4 (partial and directional derivatives). Ported from advinfilab glossary/5-2.yaml;
+# lesson 7.5 uses the same terms.
+- id: partial-derivative
+  term: נגזרת חלקית
+  en: partial derivative
+  symbol: '\frac{\partial f}{\partial x_i}(a)=\partial_i f(a)'
   definition: >-
-    ל-$x=(x_1,\dots,x_n)\in\mathbb{R}^n$: $\|x\|=\sqrt{x_1^2+\dots+x_n^2}$, האורך של $x$. המרחק האוקלידי בין $x$ ל-$y$
-    הוא $\|x-y\|$. הנורמה מקיימת $\|x\|\ge0$ עם שוויון רק ב-$0$, $\|tx\|=|t|\,\|x\|$, ואי-שוויון המשולש
-    $\|x+y\|\le\|x\|+\|y\|$.
+    $\frac{\partial f}{\partial x_i}(a)=\lim_{t\to0}\frac{f(a+te_i)-f(a)}{t}$, כש-$e_i$ וקטור היחידה ה-$i$ של הבסיס
+    הסטנדרטי: הנגזרת של $f$ לפי המשתנה $x_i$ כשכל שאר המשתנים קבועים.
+  reject: [נגזרת חילקית]
   lesson: '7.4'
-- id: cauchy-schwarz
-  term: אי-שוויון קושי-שוורץ
-  en: Cauchy–Schwarz inequality
-  symbol: '|\langle x,y\rangle|\le\|x\|\,\|y\|'
+- id: directional-derivative
+  term: נגזרת כיוונית
+  en: directional derivative
+  symbol: 'D_v f(a)'
   definition: >-
-    לכל $x,y\in\mathbb{R}^n$, עם המכפלה הפנימית $\langle x,y\rangle=\sum_{i=1}^{n}x_iy_i$:
-    $|\langle x,y\rangle|\le\|x\|\,\|y\|$, ושוויון מתקיים בדיוק כשאחד הווקטורים הוא כפולה של השני. ממנו נובע
-    אי-שוויון המשולש.
+    לווקטור יחידה $v$, כלומר $\|v\|=1$: $D_vf(a)=\lim_{t\to0}\frac{f(a+tv)-f(a)}{t}$, גבול דו-צדדי. זו הנגזרת של
+    הפונקציה של משתנה אחד $t\mapsto f(a+tv)$ ב-$t=0$, קצב השינוי של $f$ כשזזים מ-$a$ בכיוון $v$. הנגזרות החלקיות הן
+    המקרה $v=e_i$.
   lesson: '7.4'
-- id: open-set
-  term: קבוצה פתוחה
-  en: open set
+- id: slice-along-direction
+  term: פרוסה של פונקציה לאורך ישר
+  en: restriction of a function to a line (slice)
+  symbol: '\varphi(t)=f(a+tv)'
   definition: >-
-    $A\subseteq\mathbb{R}^n$ פתוחה אם לכל $a\in A$ יש $r>0$ כך שהכדור הפתוח $\{x:\|x-a\|<r\}$ מוכל ב-$A$. איחוד של
-    קבוצות פתוחות פתוח, וחיתוך של מספר סופי שלהן פתוח.
+    לנקודה $a$ ולכיוון $v$: הפונקציה של משתנה אחד $\varphi(t)=f(a+tv)$, הערכים של $f$ על הישר דרך $a$ בכיוון $v$.
+    הנגזרת הכיוונית $D_vf(a)$ היא $\varphi'(0)$, והנגזרת החלקית ה-$i$ היא המקרה $v=e_i$.
   lesson: '7.4'
-- id: closed-set
-  term: קבוצה סגורה
-  en: closed set
+- id: derivative-along-vector
+  term: נגזרת לאורך וקטור
+  en: derivative along a vector
+  symbol: '\lim_{t\to0}\frac{f(a+tw)-f(a)}{t}'
   definition: >-
-    $A\subseteq\mathbb{R}^n$ סגורה אם המשלים שלה פתוח; באופן שקול, אם הגבול של כל סדרה מתכנסת של נקודות של $A$ שייך
-    ל-$A$. קבוצה יכולה להיות גם פתוחה וגם סגורה ($\mathbb{R}^n$), או אף אחת מהן ($[0,1)$).
+    לווקטור $w\ne0$ שאינו בהכרח וקטור יחידה: הגבול הדו-צדדי $\lim_{t\to0}\frac{f(a+tw)-f(a)}{t}$. כש-$w=\lambda v$ עם $v$
+    וקטור יחידה ו-$\lambda>0$, הוא שווה $\lambda D_vf(a)$: הוא תלוי באורך של $w$ ולא רק בכיוון שלו.
   lesson: '7.4'

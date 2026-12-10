@@ -1,0 +1,338 @@
+# Lesson 7.11 — polar coordinates, differentiation rules and Euler's theorem (chapter 7, beyond the 80132 syllabus).
+# Objectives (src/course.ts):
+#   OBJ-7.11-1  compute derivatives of compositions, including the passage to polar coordinates
+#   OBJ-7.11-2  use the chain rule to prove differentiation rules and identities, such as Euler's theorem
+# Ported from advinfilab questions/ch5/5-5.yaml (slugs kept): polar-r, polar-theta (moved to the point (3, π/6): the
+# source's (2, π/4) is the lesson's own worked example and the figure's first task), polar-norm, euler-check,
+# euler-value, euler-proof, homogeneous (x·∇f written ⟨x,∇f(x)⟩). New: polar-grad (7.11.1(ב)), polar-rate (the
+# prediction's misconception, on 2xy), quotient and inverse (7.11.2, which had no question in the source).
+# polar-rate — 2xy on the unit circle: x∂_yf − y∂ₓf = 2x² − 2y² = 2cos 2θ, 0 at θ = π/4, ∇f(1/√2,1/√2) = (√2,√2).
+# Numbers recomputed with sympy on 2026-12-09: polar-theta — g = r²cos2θ, ∂θg(3, π/6) = −9√3 ≈ −15.5885; without the
+# factor r −3√3; with +r sin θ 0. polar-grad — f = (x+1)√(x²+y²), g = r²cos θ + r, at (2, π/2): ∂rg = 1, ∂θg = −4,
+# ‖∇f(0,2)‖² = 1 + 16/4 = 5 (directly ∇f(0,2) = (2,1)); without 1/r² 17, with 1/r 9. euler-value — f(2,4) = 8·5 = 40,
+# 3·40 = 120; wrong 15, 40, 30. quotient — (2·1 − 3·4)/4 = −5/2; reversed 5/2, ∂ₓf/∂ₓg = 1/4, no square −5.
+# homogeneous — ⟨x,∇f⟩ for x²−3xy, (x⁴+y⁴)/(x²+y²), x²+y, x²y: 2f, 2f, 2x²+y, 3f.
+chapter: 7
+questions:
+  - id: Q-7.11-polar-r
+    type: mc
+    objectives: [OBJ-7.11-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f:\mathbb{R}^2\to\mathbb{R}$ גזירה ברציפות ו-$g(r,\theta)=f(r\cos\theta,\ r\sin\theta)$. מהי
+      $\frac{\partial g}{\partial r}(r,\theta)$? (הנגזרות של $f$ מחושבות בנקודה $(r\cos\theta,r\sin\theta)$.)
+    choices:
+      - text: '$\cos\theta\,\frac{\partial f}{\partial x}+\sin\theta\,\frac{\partial f}{\partial y}$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{\partial}{\partial r}(r\cos\theta,r\sin\theta)=(\cos\theta,\sin\theta)$, וכלל השרשרת נותן
+          $\langle\nabla f,(\cos\theta,\sin\theta)\rangle$: הנגזרת הכיוונית בכיוון הרדיאלי.
+      - text: '$\frac{\partial f}{\partial x}+\frac{\partial f}{\partial y}$'
+        feedback: >-
+          זה מתעלם מכך שכל אחד מ-$x,y$ תלוי ב-$r$ במשקל אחר: $\frac{\partial x}{\partial r}=\cos\theta$,
+          $\frac{\partial y}{\partial r}=\sin\theta$.
+        misconception: MC-c7-polar-rule
+      - text: '$r\cos\theta\,\frac{\partial f}{\partial x}+r\sin\theta\,\frac{\partial f}{\partial y}$'
+        feedback: >-
+          המקדמים הם הנגזרות של $x=r\cos\theta$, $y=r\sin\theta$ לפי $r$, כלומר $\cos\theta$ ו-$\sin\theta$, בלי $r$.
+          הגורם $r$ מופיע בנגזרת לפי $\theta$.
+        misconception: MC-c7-polar-rule
+      - text: '$\frac{\partial f}{\partial x}\cos\theta-\frac{\partial f}{\partial y}\sin\theta$'
+        feedback: >-
+          הסימן: $\frac{\partial y}{\partial r}=\sin\theta$, לא $-\sin\theta$. הסימן מינוס מופיע בנגזרת של $x$ לפי
+          $\theta$.
+        misconception: MC-c7-chain-inner-derivative
+
+  - id: Q-7.11-polar-theta
+    type: numeric
+    objectives: [OBJ-7.11-1]
+    level: mid
+    prompt: >-
+      $f(x,y)=x^2-y^2$ ו-$g(r,\theta)=f(r\cos\theta,\ r\sin\theta)$. חשבו את $\frac{\partial g}{\partial\theta}$
+      בנקודה $(r,\theta)=\left(3,\frac\pi6\right)$ בעזרת כלל השרשרת. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3)
+      או e-1).
+    answer: -15.588457268119896
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון: $-9\sqrt3$. $\frac{\partial g}{\partial\theta}=-r\sin\theta\,\partial_xf+r\cos\theta\,\partial_yf$. ב-$(3,\frac\pi6)$
+      הנקודה היא $(x,y)=\big(\frac{3\sqrt3}2,\frac32\big)$, ושם $\partial_xf=2x=3\sqrt3$ ו-$\partial_yf=-2y=-3$. לכן
+      $-3\cdot\frac12\cdot3\sqrt3+3\cdot\frac{\sqrt3}2\cdot(-3)=-\frac{9\sqrt3}2-\frac{9\sqrt3}2=-9\sqrt3$. בדיקה:
+      $g=r^2\cos2\theta$, ו-$\frac{\partial g}{\partial\theta}=-2r^2\sin2\theta=-18\cdot\frac{\sqrt3}2$.
+    wrongFeedback: >-
+      $\frac{\partial}{\partial\theta}(r\cos\theta,r\sin\theta)=(-r\sin\theta,\ r\cos\theta)$. חשבו קודם את הנקודה
+      $(x,y)=(r\cos\theta,r\sin\theta)$ ואת הגרדיאנט של $f$ בה, וכפלו.
+    commonWrong:
+      - value: -5.196152422706632
+        feedback: >-
+          זה $-3\sqrt3$: חסר הגורם $r=3$. $\frac{\partial x}{\partial\theta}=-r\sin\theta$, לא $-\sin\theta$.
+        misconception: MC-c7-polar-rule
+      - value: 0
+        feedback: >-
+          0 מתקבל עם $+r\sin\theta$ במקום $-r\sin\theta$: אז שני המחוברים מתקזזים. גזרו את $r\cos\theta$ לפי
+          $\theta$ שוב: הנגזרת הפנימית היא חלק מכלל השרשרת, כולל הסימן שלה.
+        misconception: MC-c7-chain-inner-derivative
+
+  - id: Q-7.11-polar-norm
+    type: twotier
+    objectives: [OBJ-7.11-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f$ גזירה ברציפות ו-$g(r,\theta)=f(r\cos\theta,r\sin\theta)$. נכון או לא נכון: ל-$r>0$,
+      $$\left(\frac{\partial f}{\partial x}\right)^2+\left(\frac{\partial f}{\partial y}\right)^2=\left(\frac{\partial g}{\partial r}\right)^2+\frac{1}{r^2}\left(\frac{\partial g}{\partial\theta}\right)^2.$$
+    choices:
+      - text: 'נכון'
+        correct: true
+        feedback: 'נכון. זה $\|\nabla f\|^2$ בקואורדינטות קוטביות.'
+      - text: 'לא נכון'
+        feedback: >-
+          הזהות נכונה: $\left(\partial_rg,\frac{\partial_\theta g}{r}\right)$ מתקבל מ-$(\partial_xf,\partial_yf)$ בסיבוב, וסיבוב
+          שומר על הנורמה.
+        misconception: MC-c7-polar-rule
+    reasons:
+      - text: '$\partial_rg=\cos\theta\,\partial_xf+\sin\theta\,\partial_yf$ ו-$\frac{\partial_\theta g}{r}=-\sin\theta\,\partial_xf+\cos\theta\,\partial_yf$: מטריצת סיבוב כפול $\nabla f$'
+        correct: true
+        feedback: >-
+          בדיוק. מעלים בריבוע ומחברים: האיברים המעורבים מתקזזים ו-$\cos^2\theta+\sin^2\theta=1$.
+      - text: '$\partial_rg=\partial_xf$ ו-$\partial_\theta g=\partial_yf$, ולכן שני האגפים שווים'
+        feedback: >-
+          $r$ ו-$\theta$ אינם $x$ ו-$y$ בשמות אחרים: כל אחד מהם משנה את שני המשתנים $x,y$, ולכן כל נגזרת קוטבית היא
+          צירוף של $\partial_xf$ ו-$\partial_yf$.
+        misconception: MC-c7-polar-rule
+      - text: 'הזהות נכונה גם בלי הגורם $\frac{1}{r^2}$'
+        feedback: >-
+          לא: $\frac{\partial g}{\partial\theta}$ כוללת את הגורם $r$ (תזוזה בזווית $d\theta$ היא באורך $r\,d\theta$),
+          ובלי החלוקה ב-$r^2$ האגף הימני גדול מדי כש-$r>1$. למשל $f=y$: $\partial_\theta g=r\cos\theta$.
+        misconception: MC-c7-polar-rule
+
+  - id: Q-7.11-polar-grad
+    type: numeric
+    objectives: [OBJ-7.11-1]
+    level: mid
+    prompt: >-
+      על $\mathbb{R}^2\setminus\{(0,0)\}$, $f$ דיפרנציאבילית, ובקואורדינטות קוטביות
+      $g(r,\theta)=f(r\cos\theta,r\sin\theta)=r^2\cos\theta+r$. חשבו את $\|\nabla f(0,2)\|^2$ בלי למצוא נוסחה ל-$f$.
+    answer: 5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $(0,2)=P(2,\frac\pi2)$. $\partial_rg=2r\cos\theta+1=1$ ו-$\partial_\theta g=-r^2\sin\theta=-4$ שם, ולפי טענה
+      7.11.1(ב), $\|\nabla f\|^2=1^2+\frac14\cdot(-4)^2=5$. בדיקה: $f=(x+1)\sqrt{x^2+y^2}$, ו-$\nabla f(0,2)=(2,1)$.
+    wrongFeedback: >-
+      מצאו $(r,\theta)$ עם $(r\cos\theta,r\sin\theta)=(0,2)$, חשבו שם את $\partial_rg$ ואת $\partial_\theta g$, והשתמשו
+      בזהות של טענה 7.11.1(ב), עם הגורם $\frac1{r^2}$.
+    commonWrong:
+      - value: 17
+        feedback: >-
+          $17=1^2+(-4)^2$: חסר הגורם $\frac1{r^2}=\frac14$. $\partial_\theta g$ כוללת את הגורם $r$, ולכן מחלקים בו.
+        misconception: MC-c7-polar-rule
+      - value: 9
+        feedback: >-
+          $9=1+\frac{16}2$: חילקתם ב-$r$ במקום ב-$r^2$. בזהות מופיע $\frac1{r^2}(\partial_\theta g)^2$, כלומר
+          $\big(\frac{\partial_\theta g}{r}\big)^2$.
+        misconception: MC-c7-polar-rule
+
+  - id: Q-7.11-polar-rate
+    type: mc
+    objectives: [OBJ-7.11-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f(x,y)=2xy$, ו-$g(r,\theta)=f(r\cos\theta,r\sin\theta)$. על מעגל היחידה $\|\nabla f\|=\|(2y,2x)\|=2$ בכל נקודה. מה
+      נכון לגבי $\partial_\theta g(1,\theta)$, הקצב שבו $f$ משתנה לאורך מעגל היחידה?
+    choices:
+      - text: 'הוא $2\cos2\theta$: נע בין $-2$ ל-2, ומתאפס למשל ב-$\theta=\frac\pi4$, שם הגרדיאנט ניצב למעגל'
+        correct: true
+        feedback: >-
+          נכון. לפי טענה 7.11.1(ד), $\partial_\theta g=x\,\partial_yf-y\,\partial_xf=2x^2-2y^2=2\cos2\theta$ על מעגל היחידה.
+          זו המכפלה הפנימית $\langle\nabla f,\gamma'\rangle$ עם $\gamma'=(-y,x)$, והיא תלויה בזווית בין שני הווקטורים.
+          ב-$\big(\frac1{\sqrt2},\frac1{\sqrt2}\big)$ הגרדיאנט $(\sqrt2,\sqrt2)$ רדיאלי.
+      - text: 'הוא 2 בכל $\theta$: אורך הגרדיאנט 2 ואורך המהירות 1'
+        feedback: >-
+          $2=\|\nabla f\|\,\|\gamma'\|$ הוא רק חסם, לפי קושי-שוורץ. הקצב הוא המכפלה הפנימית, והוא שווה לחסם רק כשהגרדיאנט
+          והמהירות באותו כיוון. ב-$\theta=\frac\pi4$, למשל, הם ניצבים, והקצב 0.
+        misconception: MC-c7-polar-gradient-length
+      - text: 'הוא 0 בכל $\theta$: אורך הגרדיאנט קבוע על המעגל, ולכן $f$ אינה משתנה לאורכו'
+        feedback: >-
+          אורך קבוע של הגרדיאנט אינו אומר שהפונקציה קבועה: על המעגל $f=\sin2\theta$, שעולה ויורדת. הקצב תלוי בזווית בין
+          הגרדיאנט למהירות, לא רק באורכו.
+        misconception: MC-c7-polar-gradient-length
+      - text: 'הוא $\partial_yf=2x$, כי $\theta$ היא הקואורדינטה השנייה, כמו $y$'
+        feedback: >-
+          $\theta$ משנה את שני המשתנים $x$ ו-$y$: $\partial_\theta g=-r\sin\theta\,\partial_xf+r\cos\theta\,\partial_yf$. ב-$\theta=0$
+          שני המספרים שווים במקרה, 2; אבל ב-$\theta=\frac\pi4$, $2x=\sqrt2$ ואילו $\partial_\theta g=0$.
+        misconception: MC-c7-polar-rule
+
+  - id: Q-7.11-euler-check
+    type: twotier
+    objectives: [OBJ-7.11-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: $f(x,y)=\sqrt{x^2+y^2}$ מקיימת $x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}=f$
+      בכל נקודה $(x,y)\ne(0,0)$.
+    choices:
+      - text: 'נכון'
+        correct: true
+        feedback: >-
+          נכון. ישירות: $x\cdot\frac{x}{\rho}+y\cdot\frac{y}{\rho}=\frac{x^2+y^2}{\rho}=\rho$, עם $\rho=\sqrt{x^2+y^2}$.
+      - text: 'לא נכון'
+        feedback: >-
+          הזהות נכונה; חשבו: $\partial_xf=\frac x\rho$, $\partial_yf=\frac y\rho$, והסכום $\frac{x^2+y^2}{\rho}=\rho=f$.
+        misconception: MC-c7-euler-any-function
+    reasons:
+      - text: '$f$ הומוגנית מדרגה 1 ($f(tx,ty)=tf(x,y)$ ל-$t>0$) ודיפרנציאבילית מחוץ לראשית, ומשפט אוילר נותן $\langle (x,y),\nabla f\rangle=1\cdot f$'
+        correct: true
+        feedback: >-
+          בדיוק. הדרגה היא החזקה של $t$, וזה המקדם באגף ימין.
+      - text: 'כל פונקציה מקיימת $\langle (x,y),\nabla f\rangle=f$'
+        feedback: >-
+          לא: ל-$f=x+1$ מתקבל $x\ne x+1$, ול-$f=x^2$ מתקבל $2x^2=2f$. הזהות היא תכונה של פונקציות הומוגניות, עם
+          הדרגה כמקדם.
+        misconception: MC-c7-euler-any-function
+      - text: 'משפט אוילר תקף רק לפולינומים, ולכן צריך לבדוק ישירות'
+        feedback: >-
+          משפט אוילר תקף לכל פונקציה הומוגנית ודיפרנציאבילית, גם לא פולינומית, כמו $\sqrt{x^2+y^2}$ או
+          $\frac{x^3}{x^2+y^2}$. ההוכחה היא כלל השרשרת על $t\mapsto f(tx)$.
+        misconception: MC-c7-euler-any-function
+
+  - id: Q-7.11-euler-value
+    type: numeric
+    objectives: [OBJ-7.11-2]
+    level: mid
+    prompt: >-
+      $f$ דיפרנציאבילית על $\mathbb{R}^2\setminus\{0\}$, הומוגנית מדרגה 3 ($f(tx)=t^3f(x)$ לכל $t>0$), ו-$f(1,2)=5$.
+      חשבו את $2\frac{\partial f}{\partial x}(2,4)+4\frac{\partial f}{\partial y}(2,4)$.
+    answer: 120
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. משפט אוילר ב-$(2,4)$: $\langle(2,4),\nabla f(2,4)\rangle=3f(2,4)$, ו-$f(2,4)=2^3f(1,2)=40$. לכן $3\cdot40=120$.
+    wrongFeedback: >-
+      הביטוי הוא $\langle x,\nabla f(x)\rangle$ בנקודה $x=(2,4)$. משפט אוילר אומר שהוא $3f(2,4)$; את $f(2,4)$ מקבלים
+      מההומוגניות, כי $(2,4)=2\cdot(1,2)$.
+    commonWrong:
+      - value: 15
+        feedback: >-
+          $15=3f(1,2)$: השתמשתם בערך בנקודה הלא נכונה. צריך $f(2,4)=2^3\cdot5$.
+        misconception: MC-c7-euler-any-function
+      - value: 40
+        feedback: '$40=f(2,4)$. משפט אוילר מכפיל אותו בדרגה, 3.'
+        misconception: MC-c7-euler-any-function
+      - value: 30
+        feedback: >-
+          $30=3\cdot2\cdot5$: הכפלתם ב-$t=2$ במקום ב-$t^3=8$. הומוגניות מדרגה 3 פירושה $f(2x)=2^3f(x)$.
+        misconception: MC-c7-euler-any-function
+
+  - id: Q-7.11-quotient
+    type: numeric
+    objectives: [OBJ-7.11-2]
+    level: mid
+    prompt: >-
+      $f,g:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאביליות בנקודה $a=(1,2)$, עם $f(a)=3$, $\nabla f(a)=(1,-1)$, $g(a)=2$
+      ו-$\nabla g(a)=(4,0)$. חשבו את $\frac{\partial}{\partial x}\Big(\frac fg\Big)(a)$. תשובה מדויקת (שבר או מספר
+      עשרוני מדויק).
+    answer: -2.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי טענה 7.11.2(ג), $\nabla\frac fg(a)=\frac{g(a)\nabla f(a)-f(a)\nabla g(a)}{g(a)^2}$, והרכיב הראשון
+      $\frac{2\cdot1-3\cdot4}{4}=-\frac{10}4=-\frac52$.
+    wrongFeedback: >-
+      כלל המנה: $D\big(\frac fg\big)(a)=\frac{g(a)Df(a)-f(a)Dg(a)}{g(a)^2}$. הנגזרת החלקית לפי $x$ היא הרכיב הראשון של
+      הגרדיאנט.
+    commonWrong:
+      - value: 2.5
+        feedback: >-
+          הסימן הפוך: חישבתם $\frac{f\,\partial_xg-g\,\partial_xf}{g^2}$. במונה בא קודם $g$ כפול הנגזרת של $f$.
+        misconception: MC-c7-quotient-rule
+      - value: 0.25
+        feedback: >-
+          $\frac14=\frac{\partial_xf(a)}{\partial_xg(a)}$: הנגזרת של מנה אינה מנת הנגזרות.
+        misconception: MC-c7-quotient-rule
+      - value: -5
+        feedback: >-
+          המונה נכון, $2\cdot1-3\cdot4=-10$, אבל המכנה הוא $g(a)^2=4$, לא $g(a)=2$.
+        misconception: MC-c7-quotient-rule
+
+  - id: Q-7.11-inverse
+    type: twotier
+    objectives: [OBJ-7.11-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f:\mathbb{R}^2\to\mathbb{R}^2$ דיפרנציאבילית בכל נקודה, חד-חד-ערכית ועל, ו-$g$ ההופכית שלה. נכון או לא נכון:
+      $\det J_f(a)\ne0$ לכל $a\in\mathbb{R}^2$.
+    choices:
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון. $f(x,y)=(x^3,y)$ דיפרנציאבילית, חד-חד-ערכית ועל, ו-$J_f(0,0)=\begin{pmatrix}0&0\\0&1\end{pmatrix}$, שהדטרמיננטה
+          שלה 0.
+      - text: 'נכון'
+        feedback: >-
+          טענה 7.11.2(ד) נותנת $\det J_f(a)\ne0$ רק כשגם $g$ דיפרנציאבילית בנקודה $f(a)$. כאן זה לא מובטח:
+          ל-$f(x,y)=(x^3,y)$, $\det J_f(0,0)=0$.
+        misconception: MC-c7-inverse-assumed
+    reasons:
+      - text: 'טענה 7.11.2(ד) מניחה שגם $g$ דיפרנציאבילית ב-$f(a)$; ל-$(x^3,y)$ ההופכית $(\sqrt[3]u,v)$ אינה דיפרנציאבילית בראשית'
+        correct: true
+        feedback: >-
+          בדיוק. ל-$\sqrt[3]u$ אין נגזרת ב-0 (טענה 6.1.7(ג) באינפי 1), ולכן לרכיב הראשון של $g$ אין נגזרת חלקית
+          לפי $u$ בראשית, ו-$g$ אינה דיפרנציאבילית שם (משפט 7.7.1).
+      - text: 'גוזרים את $g(f(x))=x$ ומקבלים $J_g(f(a))J_f(a)=I$, ולכן $J_f(a)$ הפיכה'
+        feedback: >-
+          כדי לגזור את $g\circ f$ בכלל השרשרת צריך ש-$g$ תהיה דיפרנציאבילית ב-$f(a)$, וזו בדיוק ההנחה שחסרה.
+        misconception: MC-c7-inverse-assumed
+      - text: 'העתקה הפיכה היא כמו העתקה לינארית הפיכה, ולכן המטריצה שלה הפיכה'
+        feedback: >-
+          $f$ אינה לינארית, ו-$J_f(a)$ היא רק הקירוב הלינארי שלה ב-$a$. קירוב לינארי של פונקציה הפיכה יכול להיות לא
+          הפיך, כמו ב-$(x^3,y)$ בראשית.
+        misconception: MC-c7-inverse-assumed
+
+  - id: Q-7.11-euler-proof
+    type: rank
+    objectives: [OBJ-7.11-2]
+    level: exam
+    prompt: >-
+      סדרו את שלבי ההוכחה של משפט אוילר: אם $f$ דיפרנציאבילית על $\mathbb{R}^n\setminus\{0\}$ והומוגנית מדרגה $k$,
+      אז $\langle x,\nabla f(x)\rangle=kf(x)$.
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
+    items:
+      - id: a
+        label: 'מקבעים $x\ne0$ ומגדירים $\varphi(t)=f(tx)$ ל-$t>0$.'
+      - id: b
+        label: 'מההומוגניות: $\varphi(t)=t^kf(x)$, ולכן $\varphi''(t)=kt^{k-1}f(x)$.'
+      - id: c
+        label: 'מכלל השרשרת (ההרכבה של המסילה $t\mapsto tx$ עם $f$): $\varphi''(t)=\langle\nabla f(tx),x\rangle$.'
+      - id: d
+        label: 'משווים את שני הביטויים ל-$\varphi''(t)$ ומציבים $t=1$: $\langle\nabla f(x),x\rangle=kf(x)$.'
+    order: [a, [b, c], d]
+    correctFeedback: >-
+      נכון (את $\varphi'$ אפשר לחשב בשתי הדרכים בכל סדר). הרעיון: לגזור את אותה פונקציה של משתנה אחד פעמיים, פעם
+      דרך הנוסחה המפורשת ופעם דרך כלל השרשרת.
+    wrongFeedback: >-
+      מתחילים מפונקציה של משתנה אחד, $\varphi(t)=f(tx)$. מחשבים את $\varphi'$ בשתי דרכים, ורק בסוף מציבים $t=1$.
+
+  - id: Q-7.11-homogeneous
+    type: multi
+    objectives: [OBJ-7.11-2]
+    level: exam
+    prompt: >-
+      אילו מהפונקציות הבאות מקיימות $x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}=2f$ בכל נקודה של
+      $\mathbb{R}^2\setminus\{0\}$? סמנו את כולן.
+    choices:
+      - text: '$x^2-3xy$'
+        correct: true
+        feedback: 'נכון: הומוגנית מדרגה 2. ישירות: $x(2x-3y)+y(-3x)=2x^2-6xy=2f$.'
+      - text: '$\frac{x^4+y^4}{x^2+y^2}$'
+        correct: true
+        feedback: >-
+          נכון: $f(tx,ty)=\frac{t^4}{t^2}f(x,y)=t^2f(x,y)$, ו-$f$ גזירה ברציפות מחוץ לראשית, ולכן משפט אוילר חל עם
+          $k=2$.
+      - text: '$x^2+y$'
+        feedback: >-
+          לא הומוגנית: מחוברים מדרגות שונות. $x\cdot2x+y\cdot1=2x^2+y\ne2x^2+2y$ כש-$y\ne0$.
+        misconception: MC-c7-euler-any-function
+      - text: '$x^2y$'
+        feedback: >-
+          הומוגנית, אבל מדרגה 3: $x\cdot2xy+y\cdot x^2=3x^2y=3f$. המקדם במשפט אוילר הוא הדרגה.
+        misconception: MC-c7-euler-any-function

@@ -1,0 +1,13 @@
+# Terms first defined in lesson 7.7 (directional derivatives, the Jacobian matrix, and deciding differentiability).
+# Ported from advinfilab glossary/5-3.yaml. The other terms of 5-3.yaml (differentiable, differential, remainder,
+# little-o) belong to lesson 7.6, which defines them first.
+- id: jacobian-matrix
+  term: מטריצת יעקובי
+  en: Jacobian matrix
+  symbol: 'J_f(a)=\left(\frac{\partial f_i}{\partial x_j}(a)\right)'
+  definition: >-
+    לפונקציה $f=(f_1,\dots,f_m)$ מקבוצה פתוחה ב-$\mathbb{R}^n$ ל-$\mathbb{R}^m$ שכל הנגזרות החלקיות שלה קיימות ב-$a$:
+    המטריצה $m\times n$ שבשורה $i$ ובעמודה $j$ שלה הנגזרת החלקית $\frac{\partial f_i}{\partial x_j}(a)$. שורה לכל רכיב
+    $f_i$, עמודה לכל משתנה $x_j$. אם $f$ דיפרנציאבילית ב-$a$, זו המטריצה של הדיפרנציאל: $Df(a)h=J_f(a)h$ (משפט 7.7.1).
+  reject: [יעקוביאנית, מטריצת ג'קוביאן]
+  lesson: '7.7'

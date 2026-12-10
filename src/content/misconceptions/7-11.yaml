@@ -1,0 +1,63 @@
+# Misconceptions first detected in lesson 7.11 (polar coordinates, differentiation rules, Euler's theorem). Ported
+# from advinfilab misconceptions/5-5.yaml (MC-c5-* renamed MC-c7-*): polar-rule, euler-any-function,
+# chain-inner-derivative. New: polar-gradient-length (the rate along a circle is not set by the length of the
+# gradient: lesson 7.11's prediction), quotient-rule, inverse-assumed (a differentiable bijection need not have an
+# invertible Jacobian matrix).
+- id: MC-c7-polar-rule
+  title: טועים בנגזרות בקואורדינטות קוטביות
+  belief: >-
+    $\frac{\partial g}{\partial r}=\partial_xf$ ו-$\frac{\partial g}{\partial\theta}=\partial_yf$, או ששוכחים את הגורם $r$
+    ואת הסימנים.
+  truth: >-
+    מ-$x=r\cos\theta$, $y=r\sin\theta$ וכלל השרשרת: $\partial_rg=\cos\theta\,\partial_xf+\sin\theta\,\partial_yf$
+    ו-$\partial_\theta g=-r\sin\theta\,\partial_xf+r\cos\theta\,\partial_yf$ (טענה 7.11.1). לכן
+    $(\partial_xf)^2+(\partial_yf)^2=(\partial_rg)^2+\frac{1}{r^2}(\partial_\theta g)^2$ כש-$r>0$.
+  remedy: { lesson: '7.11', anchor: polar, label: 'נגזרות בקואורדינטות קוטביות' }
+
+- id: MC-c7-polar-gradient-length
+  title: חושבים שקצב השינוי לאורך מעגל נקבע מאורך הגרדיאנט בלבד
+  belief: >-
+    אם אורך הגרדיאנט קבוע על מעגל, הפונקציה משתנה לאורך המעגל באותו קצב בכל נקודה.
+  truth: >-
+    לאורך המעגל $\theta\mapsto(r\cos\theta,r\sin\theta)$ הקצב הוא $\partial_\theta g=\langle\nabla f,\gamma'\rangle$, ותלוי
+    בזווית בין הגרדיאנט למהירות. ל-$x^2-y^2$ על המעגל ברדיוס 2, $\|\nabla f\|=4$ בכל נקודה, ו-$\partial_\theta g=-8\sin2\theta$
+    נע בין $-8$ ל-8, ומתאפס כשהגרדיאנט ניצב למעגל.
+  remedy: { lesson: '7.11', anchor: polar-statement, label: 'קצב השינוי לאורך מעגל' }
+
+- id: MC-c7-chain-inner-derivative
+  title: שוכחים את הנגזרת הפנימית או את הסימן שלה
+  belief: >-
+    $\frac{\partial}{\partial y}\varphi(x-y)=\varphi'(x-y)$, או ש-$\frac{\partial}{\partial\theta}(r\cos\theta)=r\sin\theta$.
+  truth: >-
+    כלל השרשרת כופל תמיד בנגזרת של הפונקציה הפנימית:
+    $\frac{\partial}{\partial y}\varphi(x-y)=\varphi'(x-y)\cdot\frac{\partial(x-y)}{\partial y}$, כלומר $\varphi'(x-y)$
+    כפול $(-1)$; ו-$\frac{\partial}{\partial\theta}(r\cos\theta)=-r\sin\theta$. סימן שגוי בנגזרת הפנימית הופך תוצאות שלמות.
+  remedy: { lesson: '7.11', anchor: polar, label: 'כלל השרשרת: הנגזרת הפנימית' }
+
+- id: MC-c7-euler-any-function
+  title: מפעילים את משפט אוילר על כל פונקציה או עם הדרגה הלא נכונה
+  belief: >-
+    $\langle x,\nabla f(x)\rangle=f(x)$ (או $kf(x)$) לכל פונקציה, או ש-$f(tx)=tf(x)$ לכל פונקציה הומוגנית.
+  truth: >-
+    משפט אוילר הוא על פונקציה הומוגנית מדרגה $k$, $f(tx)=t^kf(x)$ לכל $t>0$, ואז $\langle x,\nabla f(x)\rangle=kf(x)$.
+    פונקציה עם מחוברים מדרגות שונות ($x^3+y$) אינה הומוגנית, והמקדם תמיד הדרגה עצמה. הנגזרות החלקיות של פונקציה
+    הומוגנית מדרגה $k$ הן מדרגה $k-1$.
+  remedy: { lesson: '7.11', anchor: euler, label: 'משפט אוילר לפונקציות הומוגניות' }
+
+- id: MC-c7-quotient-rule
+  title: טועים בסדר המונה או במכנה בכלל המנה
+  belief: >-
+    $D\big(\frac fg\big)(a)=\frac{f(a)Dg(a)-g(a)Df(a)}{g(a)^2}$, או $\frac{Df(a)}{Dg(a)}$, או בלי הריבוע במכנה.
+  truth: >-
+    $D\big(\frac fg\big)(a)=\frac{g(a)\,Df(a)-f(a)\,Dg(a)}{g(a)^2}$ (טענה 7.11.2(ג)): כלל השרשרת על $q(u,v)=\frac uv$,
+    שהנגזרות החלקיות שלה $\frac1v$ ו-$-\frac u{v^2}$. בגרדיאנטים: $\nabla\frac fg=\frac{g\nabla f-f\nabla g}{g^2}$.
+  remedy: { lesson: '7.11', anchor: rules, label: 'כללי המכפלה והמנה' }
+
+- id: MC-c7-inverse-assumed
+  title: חושבים שלפונקציה דיפרנציאבילית והפיכה יש תמיד מטריצת יעקובי הפיכה
+  belief: >-
+    אם $f$ דיפרנציאבילית והפיכה, אז $J_f(a)$ הפיכה בכל נקודה, ו-$\det J_{f^{-1}}=\frac1{\det J_f}$ תמיד.
+  truth: >-
+    טענה 7.11.2(ד) מניחה שגם ההופכית דיפרנציאבילית בנקודה $f(a)$. בלי זה המסקנה נכשלת:
+    $f(x,y)=(x^3,y)$ דיפרנציאבילית והפיכה, ו-$\det J_f(0,0)=0$; ההופכית $(\sqrt[3]u,v)$ אינה דיפרנציאבילית בראשית.
+  remedy: { lesson: '7.11', anchor: rules, label: 'גזירת זהות ההופכית' }

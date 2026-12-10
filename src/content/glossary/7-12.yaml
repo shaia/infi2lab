@@ -1,0 +1,33 @@
+# Terms first defined in lesson 7.12 (the mean value theorem in ℝⁿ). Ported from advinfilab glossary/5-6.yaml:
+# segment-in-space (its parenthetical on advinfilab lesson 1.4 dropped) and mean-value-inequality (restated without
+# the operator norm: the length of J_f(c)(b − a), then the Frobenius bound). New: convex-set ("קבוצה קמורה", kept apart
+# from infilab's "פונקציה קמורה"); advinfilab defines it in its glossary/1-2.yaml, which infi2lab does not have.
+# The Lipschitz condition is the course's existing term `lipschitz` (glossary/4-1.yaml).
+- id: segment-in-space
+  term: קטע במרחב
+  en: line segment
+  symbol: '[a,b]=\{a+t(b-a):\ 0\le t\le1\}'
+  definition: >-
+    הקטע מ-$a$ ל-$b$ ב-$\mathbb{R}^n$ הוא $[a,b]=\{a+t(b-a):\ 0\le t\le1\}$, והנקודות שבהן $0<t<1$ הן הנקודות
+    הפנימיות שלו, כלומר כל נקודותיו חוץ משני הקצוות (הגדרה 7.12.1). ב-$\mathbb{R}$, עם $a<b$, זה הקטע הסגור הרגיל.
+    משפט הערך הממוצע בכמה משתנים מדבר על קטע שמוכל בתחום.
+  lesson: '7.12'
+- id: convex-set
+  term: קבוצה קמורה
+  en: convex set
+  symbol: '[a,b]\subseteq C'
+  definition: >-
+    קבוצה $C\subseteq\mathbb{R}^n$ היא קמורה אם לכל $a,b\in C$ הקטע $[a,b]$ כולו ב-$C$, כלומר
+    $a+t(b-a)\in C$ לכל $0\le t\le1$ (הגדרה 7.12.1). למשל כדורים, חצאי מרחב ו-$\mathbb{R}^n$ עצמו; המישור בלי
+    הראשית אינו קבוצה קמורה. זה מושג על קבוצות, ואינו "פונקציה קמורה" של אינפי 1.
+  lesson: '7.12'
+- id: mean-value-inequality
+  term: אי-שוויון הערך הממוצע
+  en: mean value inequality
+  symbol: '\|f(b)-f(a)\|\le\sup_{c\in[a,b]}\|J_f(c)(b-a)\|'
+  definition: >-
+    אם $f:U\to\mathbb{R}^m$ דיפרנציאבילית והקטע $[a,b]$ מוכל ב-$U$, אז
+    $\|f(b)-f(a)\|\le\sup_{c\in[a,b]}\|J_f(c)(b-a)\|\le\sup_{c\in[a,b]}\|J_f(c)\|_F\,\|b-a\|$ (משפט 7.12.6). זה מה
+    שנשאר ממשפט הערך הממוצע לפונקציות וקטוריות, שלהן אין שוויון. על קבוצה קמורה הוא הופך חסם על מטריצת יעקובי
+    לתנאי ליפשיץ.
+  lesson: '7.12'

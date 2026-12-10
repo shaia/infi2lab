@@ -1,0 +1,24 @@
+# Terms first defined in lesson 8.2.
+- id: measure-zero
+  term: קבוצה ממידה אפס
+  en: set of measure zero
+  definition: >-
+    קבוצה $A\subseteq\mathbb{R}$ היא ממידה אפס אם לכל $\varepsilon>0$ יש סדרה של קטעים פתוחים $I_1,I_2,\dots$
+    שמכסה אותה, $A\subseteq\bigcup_k I_k$, וסכום אורכיהם $\sum_k|I_k|<\varepsilon$. כל קבוצה בת מנייה היא ממידה
+    אפס, וגם קבוצת קנטור; קטע $[a,b]$ עם $a<b$ אינו ממידה אפס.
+  lesson: '8.2'
+- id: cantor-set
+  term: קבוצת קנטור
+  en: Cantor set
+  symbol: 'C'
+  definition: >-
+    מתחילים מ-$C_0=[0,1]$ ומוציאים בכל שלב את השליש האמצעי הפתוח מכל קטע: $C_n$ הוא איחוד של $2^n$ קטעים
+    סגורים שאורך כל אחד $3^{-n}$, ו-$C=\bigcap_{n}C_n$. אלה המספרים ב-$[0,1]$ שיש להם פיתוח בבסיס 3 עם הספרות
+    $0$ ו-$2$ בלבד. $C$ ממידה אפס ואינה בת מנייה.
+  lesson: '8.2'
+- id: lebesgue-criterion
+  term: משפט לבג
+  en: Lebesgue's criterion for Riemann integrability
+  definition: >-
+    פונקציה חסומה $f:[a,b]\to\mathbb{R}$ אינטגרבילית רימן אם ורק אם קבוצת נקודות האי-רציפות שלה ממידה אפס.
+  lesson: '8.2'

@@ -1,0 +1,36 @@
+# Misconceptions first detected in lesson 7.14 (when the mixed partials differ, and what the symmetry gives).
+# The five entries of advinfilab misconceptions/5-7.yaml become MC-c7-* and are owned by lesson 7.13 (the first half
+# of the source pair): mixed-order-convention, ck-confusion, mixed-always-equal, c1-enough-schwarz, schwarz-unused.
+# Their remedies belong in this lesson: mixed-always-equal → #counterexample, c1-enough-schwarz → #which-fails,
+# schwarz-unused → #consequences. New here: symmetry-sufficient, chain-second-order, equal-means-continuous.
+- id: MC-c7-symmetry-sufficient
+  title: חושבים שהתנאי של הנגזרות המעורבות מבטיח שזוג פונקציות הוא גרדיאנט
+  belief: >-
+    אם $P,Q\in C^1(U)$ ו-$\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$ בכל $U$, אז יש $f$ עם $\nabla f=(P,Q)$
+    על $U$, לכל קבוצה פתוחה $U$.
+  truth: >-
+    התנאי **הכרחי** (טענה 7.14.3) ואינו מספיק. השדה $\left(\frac{-y}{x^2+y^2},\frac{x}{x^2+y^2}\right)$ מקיים אותו על
+    $\mathbb{R}^2\setminus\{0\}$, ואינו גרדיאנט שם: לאורך מעגל היחידה הנגזרת של $f(\cos t,\sin t)$ הייתה 1, ואחרי סיבוב
+    שלם $f$ הייתה חוזרת לערך שלה (טענה 7.14.3א). אם התנאי מספיק או לא, זה תלוי בצורה של $U$.
+  remedy: { lesson: '7.14', anchor: 'not-sufficient', label: 'התנאי הכרחי ואינו מספיק' }
+
+- id: MC-c7-chain-second-order
+  title: גוזרים פעמיים לאורך מסילה בלי האיבר המעורב, או בלי המקדם 2
+  belief: >-
+    אם $g(t)=f(t,t)$, אז $g''=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}$; או שהאיבר המעורב מופיע
+    פעם אחת בלבד.
+  truth: >-
+    גוזרים את $g'=\partial_xf+\partial_yf$ (לאורך המסילה) שוב, וכל אחד משני המחוברים תורם נגזרת מעורבת:
+    $g''=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y\,\partial x}+\frac{\partial^2f}{\partial x\,\partial y}+\frac{\partial^2f}{\partial y^2}$.
+    ל-$f\in C^2$ שתי המעורבות שוות (שוורץ), ולכן המקדם 2 (טענה 7.14.4).
+  remedy: { lesson: '7.14', anchor: 'chain-twice', label: 'כלל השרשרת פעמיים' }
+
+- id: MC-c7-equal-means-continuous
+  title: חושבים שאם הנגזרות המעורבות שוות בנקודה, ההנחות של משפט שוורץ מתקיימות בה
+  belief: >-
+    אם $\frac{\partial^2f}{\partial y\,\partial x}(a,b)=\frac{\partial^2f}{\partial x\,\partial y}(a,b)$, אז הנגזרות המעורבות רציפות
+    ב-$(a,b)$; כלומר רציפות היא תנאי הכרחי לשוויון.
+  truth: >-
+    משפט שוורץ אומר "רציפות גוררת שוויון", ולא להפך. ל-$\frac{x^2y^2}{x^2+y^2}$ (ו-0 בראשית) שתי הנגזרות המעורבות בראשית
+    הן 0, ושתיהן אינן רציפות שם. הרציפות היא תנאי מספיק.
+  remedy: { lesson: '7.14', anchor: 'which-fails', label: 'ההנחה של שוורץ: מספיקה ואינה הכרחית' }

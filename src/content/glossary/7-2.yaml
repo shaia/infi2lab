@@ -1,24 +1,70 @@
-# Terms first defined in lesson 7.2.
-- id: measure-zero
-  term: קבוצה ממידה אפס
-  en: set of measure zero
+# Terms first defined in lesson 7.2 (functions of several variables: limits and continuity). Ported from advinfilab
+# 5.1's glossary (function-of-several-variables, level-set, level-curve, graph-of-a-function, limit-of-a-function,
+# restated for R^n) and 1-4 (accumulation-point, isolated-point, restated for R^n); continuity-several-variables is new.
+# The terms of the second half of advinfilab 5.1 (paths, iterated limits, separate continuity, polar coordinates) are
+# in 7-3.yaml.
+- id: function-of-several-variables
+  term: פונקציה של כמה משתנים
+  en: function of several variables
+  symbol: 'f:A\to\mathbb{R}^m,\ A\subseteq\mathbb{R}^n'
   definition: >-
-    קבוצה $A\subseteq\mathbb{R}$ היא ממידה אפס אם לכל $\varepsilon>0$ יש סדרה של קטעים פתוחים $I_1,I_2,\dots$
-    שמכסה אותה, $A\subseteq\bigcup_k I_k$, וסכום אורכיהם $\sum_k|I_k|<\varepsilon$. כל קבוצה בת מנייה היא ממידה
-    אפס, וגם קבוצת קנטור; קטע $[a,b]$ עם $a<b$ אינו ממידה אפס.
+    פונקציה שהתחום שלה תת-קבוצה $A$ של $\mathbb{R}^n$ והערכים שלה ב-$\mathbb{R}^m$. כותבים אותה בעזרת
+    ה**רכיבים** שלה, $f=(f_1,\dots,f_m)$, וכל רכיב $f_i:A\to\mathbb{R}$ הוא פונקציה ממשית של $n$ משתנים. כש-$m=1$
+    היא נקראת פונקציה ממשית.
   lesson: '7.2'
-- id: cantor-set
-  term: קבוצת קנטור
-  en: Cantor set
-  symbol: 'C'
+- id: graph-of-a-function
+  term: גרף של פונקציה
+  en: graph of a function
+  symbol: '\Gamma_f=\{(x,f(x)):\ x\in A\}'
   definition: >-
-    מתחילים מ-$C_0=[0,1]$ ומוציאים בכל שלב את השליש האמצעי הפתוח מכל קטע: $C_n$ הוא איחוד של $2^n$ קטעים
-    סגורים שאורך כל אחד $3^{-n}$, ו-$C=\bigcap_{n}C_n$. אלה המספרים ב-$[0,1]$ שיש להם פיתוח בבסיס 3 עם הספרות
-    $0$ ו-$2$ בלבד. $C$ ממידה אפס ואינה בת מנייה.
+    לפונקציה ממשית $f:A\to\mathbb{R}$ עם $A\subseteq\mathbb{R}^n$: הקבוצה $\{(x,f(x)):\ x\in A\}$, תת-קבוצה של
+    $\mathbb{R}^{n+1}$. לעומתו, קבוצות הגובה של $f$ הן תת-קבוצות של התחום $A\subseteq\mathbb{R}^n$.
   lesson: '7.2'
-- id: lebesgue-criterion
-  term: משפט לבג
-  en: Lebesgue's criterion for Riemann integrability
+- id: level-set
+  term: קבוצת גובה
+  en: level set
+  symbol: 'L_c(f)=\{x\in A:\ f(x)=c\}'
   definition: >-
-    פונקציה חסומה $f:[a,b]\to\mathbb{R}$ אינטגרבילית רימן אם ורק אם קבוצת נקודות האי-רציפות שלה ממידה אפס.
+    קבוצת הנקודות בתחום שבהן $f$ מקבלת ערך נתון $c$. ב-$\mathbb{R}^2$ היא נקראת קו גובה, וב-$\mathbb{R}^3$ משטח
+    גובה. קבוצות גובה של ערכים שונים זרות זו לזו, והן יכולות להיות ריקות.
+  lesson: '7.2'
+- id: level-curve
+  term: קו גובה
+  en: level curve
+  definition: >-
+    קבוצת גובה של פונקציה ממשית של שני משתנים: $\{(x,y): f(x,y)=c\}$. אוסף קווי הגובה הוא "מפה טופוגרפית" של
+    הגרף.
+  lesson: '7.2'
+- id: accumulation-point
+  term: נקודת הצטברות
+  en: accumulation point (limit point)
+  symbol: "A'"
+  definition: >-
+    $a\in\mathbb{R}^n$ היא נקודת הצטברות של $A\subseteq\mathbb{R}^n$ אם כל כדור פתוח סביב $a$ מכיל נקודה של $A$ ששונה
+    מ-$a$; באופן שקול, אם יש סדרה של נקודות של $A$, כולן שונות מ-$a$, ששואפת ל-$a$. קבוצת נקודות ההצטברות מסומנת
+    $A'$, והן לא חייבות להיות ב-$A$: הראשית היא נקודת הצטברות של המישור בלי הראשית.
+  lesson: '7.2'
+- id: isolated-point
+  term: נקודה מבודדת
+  en: isolated point
+  definition: >-
+    $a\in A$ היא נקודה מבודדת של $A$ אם יש כדור $B(a,r)$ שהנקודה היחידה של $A$ בו היא $a$; כלומר נקודה של $A$ שאינה
+    נקודת הצטברות של $A$. כל נקודה של $\mathbb{Z}^2$ מבודדת ב-$\mathbb{Z}^2$.
+  lesson: '7.2'
+- id: limit-of-a-function
+  term: גבול של פונקציה בנקודה
+  en: limit of a function at a point
+  symbol: '\lim_{x\to a}f(x)=L'
+  definition: >-
+    תהי $f:A\to\mathbb{R}^m$ עם $A\subseteq\mathbb{R}^n$, ו-$a$ נקודת הצטברות של $A$. $L\in\mathbb{R}^m$ הוא הגבול
+    של $f$ ב-$a$ אם לכל $\varepsilon>0$ יש $\delta>0$ כך שלכל $x\in A$ עם $0<\|x-a\|<\delta$ מתקיים
+    $\|f(x)-L\|<\varepsilon$. הפונקציה לא חייבת להיות מוגדרת ב-$a$, והערך שלה שם (אם יש) אינו משחק תפקיד.
+  lesson: '7.2'
+- id: continuity-several-variables
+  term: רציפות של פונקציה של כמה משתנים
+  en: continuity of a function of several variables
+  definition: >-
+    $f:A\to\mathbb{R}^m$ רציפה בנקודה $a\in A$ אם לכל $\varepsilon>0$ יש $\delta>0$ כך שלכל $x\in A$ עם
+    $\|x-a\|<\delta$ מתקיים $\|f(x)-f(a)\|<\varepsilon$; באופן שקול, אם לכל סדרה $x_k\in A$ עם $x_k\to a$ מתקיים
+    $f(x_k)\to f(a)$. בנקודת הצטברות של התחום זה אומר שהגבול קיים ושווה לערך; בנקודה מבודדת כל פונקציה רציפה.
   lesson: '7.2'

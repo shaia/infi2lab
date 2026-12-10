@@ -614,11 +614,12 @@ for (const { file, data } of workbooks) {
     }
     if (item.source) {
       // two agents writing lessons in parallel once picked the same olympiad problem
+      // Spivak numbers problems by chapter ("Problem 1-26", "1-28"): keep the hyphenated part, or both read as "1"
       // In one paper, "Q27", "Question 27" and "Section 2, Q.9 and Q.10" are compared by their question numbers
-      const bare = /^\s*\d+[a-z]?\s*$/i.test(item.source.problem) ? [item.source.problem.trim().toLowerCase()] : [];
+      const bare = /^\s*\d+(?:-\d+)?[a-z]?\s*$/i.test(item.source.problem) ? [item.source.problem.trim().toLowerCase()] : [];
       const numbers = [
         ...bare,
-        ...[...item.source.problem.matchAll(/\b(?:question|problem|q)\.?\s*(\d+[a-z]?(?:\([a-z0-9]+\))*)/gi)].map((m) => m[1].toLowerCase()),
+        ...[...item.source.problem.matchAll(/\b(?:question|problem|q)\.?\s*(\d+(?:-\d+)?[a-z]?(?:\([a-z0-9]+\))*)/gi)].map((m) => m[1].toLowerCase()),
       ];
       const keys = (numbers.length ? numbers : [item.source.problem.toLowerCase().replace(/[^a-z0-9()]/g, '')]).map((n) => `${item.source!.url} ${n}`);
       // one exam is often hosted at several URLs (a sibling course once cited two PDFs of PhysicsBowl 2018 for Q37):

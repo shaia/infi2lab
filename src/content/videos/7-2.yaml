@@ -1,0 +1,30 @@
+# Videos of lesson 7.2 (functions of several variables: limits and continuity). Both verified by YouTube oEmbed on
+# 2026-12-09 (HTTP 200; title and channel as below). What `why` says comes from each video's YouTube description, read
+# in this session (the Frenkel description lists its topics; Khan Academy's gives one sentence); the videos themselves
+# were not watched. The Frenkel lecture is advinfilab's v-5-1-frenkel, re-verified here.
+- id: v-7-2-frenkel
+  youtubeId: EozXSDqBmMQ
+  title: חדוא 2 - שיעור 2 - חלק 1 - גבול של פונקציה של מספר משתנים
+  channel: Gady Frenkel
+  lang: he
+  captions: []
+  start: 0
+  minutes: 55
+  why: >-
+    לפי תיאור הסרטון: חזרה על גבול במשתנה אחד, הגדרת הגבול בשני משתנים (שמתרחבת לכל מספר של משתנים), דוגמה פורמלית
+    באפסילון ודלתא, כללי הגבולות (חיבור, חיסור, כפל, מנה והרכבה) ופונקציות אלמנטריות. זה המסלול של הגדרה 7.2.3 ושל
+    טענה 7.2.6. בהמשך ההרצאה יש הוכחת אי-קיום בהליכה על עקומים, כלל הסנדוויץ' וקואורדינטות קוטביות: אלה החומר של
+    שיעור 7.3.
+  verified: '2026-12-09'
+- id: v-7-2-khan-contour
+  youtubeId: WsZj5Rb6do8
+  title: Contour plots | Multivariable calculus | Khan Academy
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 6
+  why: >-
+    לפי תיאור הסרטון: מפות קווי גובה הן דרך שנייה לייצג פונקציה של שני משתנים עם ערך ממשי, ובניגוד לגרף מציירים אותן
+    כולן במישור של המשתנים. זה ההבדל שבין הגרף לקבוצות הגובה בהגדרה 7.2.1.
+  verified: '2026-12-09'

@@ -1,0 +1,32 @@
+# Videos of lesson 7.1 (a first step in R^n). Verified by YouTube oEmbed on 2026-12-09 (HTTP 200; title and channel as
+# below). Duration, chapters and description were read from the watch page in this session (lengthSeconds 1153 and 901;
+# the chapter lists quoted in `why`); the videos themselves were not watched. Captions: an English track is listed for
+# both. advinfilab used the same two videos for its lesson 1.5; both were re-verified here.
+- id: v-7-1-coordinates
+  youtubeId: GZDLjeieaJo
+  title: 'Sequences in a metric space, Real Analysis II'
+  channel: Dr. Bevin Maultsby
+  lang: en
+  captions: [en]
+  start: 868
+  end: 1153
+  minutes: 5
+  why: >-
+    לפי תיאור ההרצאה ופרקיה, הפרק "Sequences in RN" (מ-14:28) מוכיח שסדרה של וקטורים ב-$\mathbb{R}^n$ מתכנסת אם ורק
+    אם כל סדרת רכיבים מתכנסת, ודן בגבולות של סכום ושל כפל בסקלר: התוכן של משפט 7.1.6. עקבו אחרי שני הכיוונים,
+    והשוו לטענה 7.1.4. תחילת ההרצאה, התכנסות במרחב מטרי כללי, היא הנושא של אינפי מתקדם 1.
+  verified: 2026-12-09
+- id: v-7-1-closed-sequences
+  youtubeId: AWydRGdxtwQ
+  title: 'Sequences and closed sets, Real Analysis II'
+  channel: Dr. Bevin Maultsby
+  lang: en
+  captions: [en]
+  start: 0
+  end: 588
+  minutes: 10
+  why: >-
+    לפי תיאור ההרצאה ופרקיה, עד 9:48 היא מוכיחה שקבוצה סגורה אם ורק אם הגבול של כל סדרה מתכנסת בה שייך לה, בשני
+    הכיוונים (2:29 ו-7:16): זה משפט 7.1.10. ההוכחה שם עוברת דרך נקודת הצטברות, מושג שנגדיר בשיעור 7.2; השוו לשלבים 2–3
+    בהוכחה שלנו, שבונים את הסדרה מהכדורים $B\left(a,\frac1k\right)$. הקטע נעצר לפני הסגור של קבוצה.
+  verified: 2026-12-09

@@ -1,0 +1,338 @@
+# Lesson 7.12 — the mean value theorem in ℝⁿ. Ported from advinfilab questions/ch5/5-6.yaml.
+# Objectives (src/course.ts):
+#   OBJ-7.12-1  state and prove the mean value theorem for a real function on a segment in space
+#   OBJ-7.12-2  no mean value equality for vector functions; prove a mean value inequality
+#   OBJ-7.12-3  zero gradient on an open convex set ⇒ constant; a bound on the gradient on a convex set ⇒ Lipschitz
+# Kept: statement, circle, quadratic, proof-idea. Reworded without the operator norm: inequality, conclusions,
+# ineq-proof (Frobenius bound, 7.12.6). Re-keyed: lipschitz (now sup‖J_F‖_F = √13/6, the constant of 7.12.7(א)).
+# Changed: find (the Predict of the lesson is x³ − y² on [(0,0),(1,1)], so the question moves to b = (2,1), τ = 7/12);
+# constant (convex, not path-connected). New: domains (exam). Dropped: inf-norm (general), constant-proof, nonconvex,
+# partial-x (they need advinfilab 5.6.6–5.6.10, which stay there). Every number recomputed with sympy (2026-12-09).
+chapter: 7
+questions:
+  - id: Q-7.12-statement
+    type: mc
+    objectives: [OBJ-7.12-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f:U\to\mathbb{R}$ דיפרנציאבילית בקבוצה הפתוחה $U\subseteq\mathbb{R}^n$, והקטע $[a,b]=\{a+t(b-a):0\le t\le1\}$
+      מוכל ב-$U$. מה אומר משפט הערך הממוצע?
+    choices:
+      - text: 'יש נקודה $c=a+\tau(b-a)$ עם $0<\tau<1$ כך ש-$f(b)-f(a)=\langle\nabla f(c),b-a\rangle$'
+        correct: true
+        feedback: >-
+          נכון. הנקודה $c$ נמצאת **על הקטע** בין $a$ ל-$b$ ובפנים שלו, ובצד ימין הדיפרנציאל בנקודה $c$ פועל על הכיוון
+          $b-a$: $Df(c)(b-a)$.
+      - text: 'יש נקודה $c\in U$ כלשהי כך ש-$f(b)-f(a)=\langle\nabla f(c),b-a\rangle$'
+        feedback: >-
+          המשפט נותן יותר: $c$ על הקטע $[a,b]$ עצמו. זה חשוב, כי ההערכות משתמשות בחסם על $\nabla f$ **לאורך הקטע** בלבד.
+        misconception: MC-c7-mvt-segment-needed
+      - text: '$f(b)-f(a)=\langle\nabla f(c),b-a\rangle$ כש-$c$ אמצע הקטע'
+        feedback: >-
+          המשפט רק מבטיח שיש $c$ כזו, לא איפה. ל-$f=x^3-y^2$ על הקטע מ-$(0,0)$ ל-$(1,1)$ הנקודה היחידה היא
+          $\tau=\frac23$, לא $\frac12$.
+        misconception: MC-c7-mvt-midpoint
+      - text: 'אותו דבר, עם $J_f(c)(b-a)$ במקום $\langle\nabla f(c),b-a\rangle$, גם לפונקציות $f:U\to\mathbb{R}^m$'
+        feedback: >-
+          לפונקציות וקטוריות אין שוויון כזה: ל-$\gamma(t)=(\cos t,\sin t)$ על $[0,2\pi]$ ההפרש $\gamma(2\pi)-\gamma(0)=0$,
+          אבל $\gamma'(c)\ne0$ לכל $c$. יש רק אי-שוויון.
+        misconception: MC-c7-mvt-vector-equality
+
+  - id: Q-7.12-circle
+    type: twotier
+    objectives: [OBJ-7.12-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\gamma(t)=(\cos t,\sin t)$ על $[0,2\pi]$. האם יש $c\in(0,2\pi)$ כך ש-$\gamma(2\pi)-\gamma(0)=2\pi\,\gamma'(c)$?
+    choices:
+      - text: 'לא'
+        correct: true
+        feedback: >-
+          נכון. האגף השמאלי $(0,0)$, ו-$\|\gamma'(c)\|=\|(-\sin c,\cos c)\|=1$ לכל $c$.
+      - text: 'כן'
+        feedback: >-
+          לכל רכיב בנפרד יש נקודה מתאימה ($\sin c_1=0$ ו-$\cos c_2=0$), אבל אין נקודה **משותפת**: $\sin$ ו-$\cos$
+          אינם מתאפסים יחד.
+        misconception: MC-c7-mvt-vector-equality
+    reasons:
+      - text: 'צריך $\gamma''(c)=0$, אבל $\|\gamma''(c)\|=1$ לכל $c$'
+        correct: true
+        feedback: >-
+          בדיוק. זו הדוגמה הנגדית לשוויון ערך ממוצע בפונקציות וקטוריות; מה שנשאר נכון הוא אי-השוויון
+          $\|\gamma(2\pi)-\gamma(0)\|\le2\pi\sup\|\gamma'\|$.
+      - text: 'משפט הערך הממוצע חל על כל רכיב, ולכן קיימת נקודה משותפת'
+        feedback: >-
+          לכל רכיב יש נקודה משלו: $c_1=\pi$ לרכיב הראשון ו-$c_2\in\{\frac\pi2,\frac{3\pi}{2}\}$ לשני. הן שונות, ולכן
+          אין $c$ אחת לשני הרכיבים.
+        misconception: MC-c7-mvt-vector-equality
+      - text: 'לא, כי $\gamma$ אינה חד-חד-ערכית, ומשפט הערך הממוצע דורש חד-חד-ערכיות'
+        feedback: >-
+          משפט הערך הממוצע אינו דורש חד-חד-ערכיות (גם $\sin$ על $[0,2\pi]$ אינה כזו, והמשפט חל עליה). הסיבה היא שהשוויון
+          פשוט אינו נכון לפונקציות עם ערכים ב-$\mathbb{R}^2$.
+        misconception: MC-c7-mvt-vector-equality
+
+  - id: Q-7.12-constant
+    type: twotier
+    objectives: [OBJ-7.12-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: אם $U\subseteq\mathbb{R}^2$ פתוחה, $f:U\to\mathbb{R}$ דיפרנציאבילית ו-$\nabla f(x)=0$ לכל $x\in U$,
+      אז $f$ קבועה על $U$.
+    choices:
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון. על $U=\{(x,y):x\ne0\}$ הפונקציה $f=1$ כש-$x>0$ ו-$f=-1$ כש-$x<0$ מקיימת $\nabla f\equiv0$ ואינה קבועה.
+      - text: 'נכון'
+        feedback: >-
+          חסרה הנחה על $U$: על שני חצאי מישור זרים $f$ יכולה לקבל קבוע שונה בכל חצי. מסקנה 7.12.8 דורשת ש-$U$ תהיה
+          פתוחה **וקמורה**.
+        misconception: MC-c7-zero-derivative-nonconvex
+    reasons:
+      - text: '$U$ עשויה לא להיות קמורה, ואז $f$ יכולה להיות קבועה בכל "חתיכה" בנפרד, עם קבועים שונים'
+        correct: true
+        feedback: >-
+          בדיוק. משפט הערך הממוצע עובד רק לאורך קטעים בתוך $U$, ובין שני חצאי המישור אין קטע בתוך $U$.
+      - text: 'לפי משפט הערך הממוצע $f(b)-f(a)=\langle\nabla f(c),b-a\rangle=0$ לכל $a,b\in U$'
+        feedback: >-
+          המשפט דורש שהקטע $[a,b]$ יהיה ב-$U$. ל-$a=(-1,0)$ ו-$b=(1,0)$ הקטע עובר ב-$x=0$, מחוץ ל-$U$.
+        misconception: MC-c7-zero-derivative-nonconvex
+      - text: 'לא נכון, כי $f$ לא חייבת להיות רציפה'
+        feedback: >-
+          $f$ דיפרנציאבילית ולכן רציפה (משפט 7.6.6). הבעיה היא בצורה של $U$, לא ב-$f$.
+        misconception: MC-c7-zero-derivative-nonconvex
+
+  - id: Q-7.12-find
+    type: numeric
+    objectives: [OBJ-7.12-1]
+    level: mid
+    prompt: >-
+      $f(x,y)=x^3-y^2$, $a=(0,0)$, $b=(2,1)$. מצאו את $\tau\in(0,1)$ כך ש-$c=a+\tau(b-a)$ מקיים
+      $f(b)-f(a)=\langle\nabla f(c),b-a\rangle$. תשובה מדויקת (שבר, למשל בכתיב 3/8).
+    answer: 0.5833333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tau=\frac7{12}$. $\varphi(t)=f(2t,t)=8t^3-t^2$, ו-$\varphi(1)-\varphi(0)=7$. צריך
+      $\varphi'(\tau)=24\tau^2-2\tau=7$, כלומר $24\tau^2-2\tau-7=0$, עם השורשים $\tau=\frac7{12}$ ו-$\tau=-\frac12$; רק
+      הראשון ב-$(0,1)$. הנקודה $c=(\frac76,\frac7{12})$.
+    wrongFeedback: >-
+      צמצמו לקטע: $\varphi(t)=f(a+t(b-a))=f(2t,t)$ היא פונקציה של משתנה אחד, ו-$\varphi'(t)=\langle\nabla f(a+t(b-a)),b-a\rangle$.
+      פתרו $\varphi'(\tau)=\varphi(1)-\varphi(0)$ עם $0<\tau<1$.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          אמצע הקטע עובד לפונקציות ריבועיות בלבד. כאן $\varphi'(\frac12)=6-1=5$, ולא $7$.
+        misconception: MC-c7-mvt-midpoint
+      - value: 1.1666667
+        feedback: >-
+          $\frac76$ הוא הרכיב הראשון של הנקודה $c=(\frac76,\frac7{12})$, לא $\tau$. הנקודה היא $c=a+\tau(b-a)=(2\tau,\tau)$.
+        misconception: MC-c7-mvt-segment-needed
+
+  - id: Q-7.12-quadratic
+    type: twotier
+    objectives: [OBJ-7.12-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f(x)=x^{T}Ax+\langle\beta,x\rangle+c_0$ עם $A$ סימטרית $n\times n$, $\beta\in\mathbb{R}^n$ ו-$c_0\in\mathbb{R}$. נכון או
+      לא נכון: לכל $a\ne b$ ב-$\mathbb{R}^n$, אמצע הקטע $[a,b]$ הוא נקודה שמקיימת את משפט הערך הממוצע.
+    choices:
+      - text: 'נכון'
+        correct: true
+        feedback: 'נכון. זו תכונה מיוחדת של פונקציות ריבועיות; לפונקציה כללית הנקודה אינה האמצע.'
+      - text: 'לא נכון'
+        feedback: >-
+          זה נכון: לאורך הקטע $\varphi(t)=f(a+t(b-a))$ הוא פולינום ממעלה 2 לכל היותר, ולפולינום כזה
+          $p(1)-p(0)=p'(\frac12)$.
+        misconception: MC-c7-mvt-midpoint
+    reasons:
+      - text: '$\varphi(t)=f(a+t(b-a))=\alpha t^2+\kappa t+f(a)$, ו-$\varphi(1)-\varphi(0)=\alpha+\kappa=\varphi''(\tfrac12)$'
+        correct: true
+        feedback: >-
+          בדיוק. הצמצום לקטע הופך שאלה על $\mathbb{R}^n$ לשאלה על פולינום של משתנה אחד.
+      - text: 'לכל פונקציה דיפרנציאבילית, הנקודה במשפט הערך הממוצע היא אמצע הקטע'
+        feedback: >-
+          לא: ל-$x^3-y^2$ על הקטע מ-$(0,0)$ ל-$(1,1)$ הנקודה היא $\tau=\frac23$. האמצע עובד רק כש-$\varphi$ ריבועית.
+        misconception: MC-c7-mvt-midpoint
+      - text: 'כי $\nabla f$ קבוע לפונקציה ריבועית'
+        feedback: >-
+          $\nabla f(x)=2Ax+\beta$ אינו קבוע, הוא **אפיני**. מה שעובד הוא שהממוצע של פונקציה אפינית על קטע מתקבל באמצע.
+          (אם $\nabla f$ היה קבוע, כל נקודה הייתה עובדת.)
+        misconception: MC-c7-mvt-midpoint
+
+  - id: Q-7.12-proof-idea
+    type: mc
+    objectives: [OBJ-7.12-1]
+    level: mid
+    prompt: >-
+      בהוכחה של משפט הערך הממוצע לפונקציה ממשית $f$ על הקטע $[a,b]\subseteq U$, על איזו פונקציה של משתנה אחד
+      מפעילים את משפט לגרנז' מאינפי 1?
+    choices:
+      - text: '$\varphi(t)=f(a+t(b-a))$ על $[0,1]$, עם $\varphi''(t)=\langle\nabla f(a+t(b-a)),b-a\rangle$ לפי הנגזרת לאורך מסילה'
+        correct: true
+        feedback: >-
+          נכון. $\varphi(1)-\varphi(0)=f(b)-f(a)$, ולגרנז' נותן $\tau\in(0,1)$ עם $\varphi(1)-\varphi(0)=\varphi'(\tau)$.
+          למה 7.9.3 מתרגמת את $\varphi'(\tau)$ לגרדיאנט בנקודה $c=a+\tau(b-a)$.
+      - text: 'על כל משתנה בנפרד: $x_i\mapsto f(\dots,x_i,\dots)$, ומחברים'
+        feedback: >-
+          כך מקבלים נקודה **אחרת** לכל קואורדינטה (כמו בהוכחה של משפט 7.8.2), והנקודות אינן על הקטע $[a,b]$. המשפט
+          מבטיח נקודה אחת על הקטע.
+        misconception: MC-c7-mvt-coordinatewise
+      - text: 'על הצמצום של $f$ לכדור סביב $a$ שמכיל את $b$'
+        feedback: >-
+          משפט לגרנז' הוא על פונקציה של משתנה אחד בקטע בישר. כדי להגיע לשם צריך מסלול חד-ממדי מ-$a$ ל-$b$, והקטע
+          $[a,b]$ הוא הבחירה שנותנת את הנוסחה.
+        misconception: MC-c7-mvt-segment-needed
+      - text: 'על $t\mapsto\|\nabla f(a+t(b-a))\|$'
+        feedback: >-
+          זו אינה הפונקציה שההפרש $f(b)-f(a)$ מתאר. מתחילים מפונקציה ש-$\varphi(1)-\varphi(0)=f(b)-f(a)$, כלומר
+          $f$ עצמה לאורך הקטע.
+        misconception: MC-c7-mvt-coordinatewise
+
+  - id: Q-7.12-inequality
+    type: mc
+    objectives: [OBJ-7.12-2]
+    level: mid
+    prompt: >-
+      $f:U\to\mathbb{R}^m$ דיפרנציאבילית, $U\subseteq\mathbb{R}^n$ פתוחה, והקטע $[a,b]$ מוכל ב-$U$. איזה מהבאים נכון
+      תמיד?
+    choices:
+      - text: '$\|f(b)-f(a)\|\le\sup_{c\in[a,b]}\|J_f(c)\|_F\,\|b-a\|$'
+        correct: true
+        feedback: >-
+          נכון. החסם הוא הסופרמום של נורמת פרובניוס **לאורך הקטע** בלבד. כשאין שוויון לפונקציות וקטוריות, זה מה
+          שנשאר, וזה מספיק לכל ההערכות.
+      - text: '$\|f(b)-f(a)\|=\|J_f(c)(b-a)\|$ לנקודה $c$ כלשהי על הקטע'
+        feedback: >-
+          אין שוויון כזה: ל-$\gamma(t)=(\cos t,\sin t)$ על $[0,2\pi]$ האגף השמאלי 0, ו-$\|2\pi\gamma'(c)\|=2\pi$ לכל $c$.
+        misconception: MC-c7-mvt-vector-equality
+      - text: '$\|f(b)-f(a)\|\le\|J_f(a)\|_F\,\|b-a\|$'
+        feedback: >-
+          הנגזרת בנקודה אחת אינה שולטת בכל הקטע: ל-$f(x)=x^2$ ב-$\mathbb{R}$, $a=0$, $b=1$, האגף הימני 0 והשמאלי 1.
+        misconception: MC-c7-mvi-wrong-bound
+      - text: '$\|f(b)-f(a)\|\le\inf_{c\in[a,b]}\|J_f(c)\|_F\,\|b-a\|$'
+        feedback: >-
+          אינפימום קטן מדי: לאותה $f(x)=x^2$ על $[0,1]$, $\inf|f'|=0$, אבל $f(1)-f(0)=1$.
+        misconception: MC-c7-mvi-wrong-bound
+
+  - id: Q-7.12-lipschitz
+    type: numeric
+    objectives: [OBJ-7.12-3]
+    level: mid
+    prompt: >-
+      $F(x,y)=\left(\tfrac12\sin x,\ \tfrac13\cos y\right)$ על $\mathbb{R}^2$. מסקנה 7.12.7 (א) נותנת ל-$F$ תנאי ליפשיץ עם
+      הקבוע $M=\sup_{(x,y)}\|J_F(x,y)\|_F$. חשבו את $M$. תשובה מדויקת (למשל בכתיב 2sqrt(3) או 3/8).
+    answer: 0.6009252126
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $M=\frac{\sqrt{13}}6$. $J_F=\begin{pmatrix}\frac12\cos x&0\\0&-\frac13\sin y\end{pmatrix}$, ולכן
+      $\|J_F\|_F^2=\frac14\cos^2x+\frac19\sin^2y\le\frac14+\frac19=\frac{13}{36}$, עם שוויון ב-$(0,\frac\pi2)$. $\mathbb{R}^2$
+      קמורה, ולכן $\|F(p)-F(q)\|\le\frac{\sqrt{13}}6\|p-q\|$. הערה: מסקנה 7.12.7 (ב) נותנת כאן קבוע טוב יותר, כי
+      $\|J_F(c)h\|^2=\frac14\cos^2x\,h_1^2+\frac19\sin^2y\,h_2^2\le\frac14\|h\|^2$: הקבוע $\frac12$.
+    wrongFeedback: >-
+      נורמת פרובניוס היא שורש סכום הריבועים של **כל** איברי $J_F$. חשבו אותה בנקודה כללית, ומצאו את הסופרמום על כל
+      המישור.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $\frac12$ הוא האיבר הגדול ביותר בערכו המוחלט, לא נורמת פרובניוס. (הוא אכן קבוע ליפשיץ של $F$, לפי מסקנה 7.12.7
+          (ב), אבל לא זה מה שנשאל.) $\|J_F\|_F^2$ הוא סכום הריבועים של כל האיברים.
+        misconception: MC-c7-mvi-wrong-bound
+      - value: 0.3611111
+        feedback: >-
+          $\frac{13}{36}$ הוא $\sup\|J_F\|_F^2$: חסר השורש.
+        misconception: MC-c7-mvi-wrong-bound
+      - value: 0.8333333
+        feedback: >-
+          $\frac12+\frac13$ הוא סכום החסמים של שני הרכיבים. נורמת פרובניוס מחברת ריבועים ומוציאה שורש.
+        misconception: MC-c7-mvi-wrong-bound
+
+  - id: Q-7.12-conclusions
+    type: multi
+    objectives: [OBJ-7.12-2, OBJ-7.12-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $U\subseteq\mathbb{R}^2$ פתוחה וקמורה, $f:U\to\mathbb{R}^2$ דיפרנציאבילית, ו-$\|J_f(x)\|_F\le3$ לכל $x\in U$. מה
+      נובע בוודאות? סמנו את כל הנכונות.
+    choices:
+      - text: '$\|f(x)-f(y)\|\le3\|x-y\|$ לכל $x,y\in U$'
+        correct: true
+        feedback: 'נכון: הקטע $[x,y]$ ב-$U$ (קמירות), ואי-שוויון הערך הממוצע עם $M=3$ (מסקנה 7.12.7).'
+      - text: '$f$ רציפה במידה שווה על $U$'
+        correct: true
+        feedback: >-
+          נכון: פונקציה שמקיימת תנאי ליפשיץ רציפה במידה שווה, עם $\delta=\frac\varepsilon3$.
+      - text: 'לכל $x,y\in U$ יש $c$ על הקטע ביניהן עם $f(x)-f(y)=J_f(c)(x-y)$'
+        feedback: >-
+          לפונקציה עם ערכים ב-$\mathbb{R}^2$ אין שוויון כזה. למשל $f(s,t)=(\cos s,\sin s)$ על
+          $U=(-1,7)\times(-1,1)$, עם $\|J_f\|_F=1$: ל-$x=(0,0)$, $y=(2\pi,0)$ ההפרש 0, ו-$J_f(c)(x-y)=-2\pi(-\sin c_1,\cos c_1)\ne0$.
+        misconception: MC-c7-mvt-vector-equality
+      - text: 'אותו חסם $\|f(x)-f(y)\|\le3\|x-y\|$ נכון גם אם $U$ רק פתוחה'
+        feedback: >-
+          בלי קמירות זה נכשל: על $U=\{(x,y):x\ne0\}$, $f(x,y)=(1,0)$ כש-$x>0$ ו-$(-1,0)$ כש-$x<0$ מקיימת $J_f=0$, ובכל
+          זאת $\|f(\varepsilon,0)-f(-\varepsilon,0)\|=2$, יותר מ-$3\cdot2\varepsilon$ כש-$\varepsilon<\frac13$.
+        misconception: MC-c7-mvt-nonconvex
+
+  - id: Q-7.12-ineq-proof
+    type: rank
+    objectives: [OBJ-7.12-2]
+    level: exam
+    prompt: >-
+      סדרו את שלבי ההוכחה של אי-שוויון הערך הממוצע $\|f(b)-f(a)\|\le M\|b-a\|$, כש-$M=\sup_{c\in[a,b]}\|J_f(c)\|_F$.
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
+    items:
+      - id: a
+        label: 'מסמנים $u=f(b)-f(a)$; אם $u=0$ אין מה להוכיח.'
+      - id: b
+        label: 'מגדירים פונקציה ממשית $g(x)=\langle u,f(x)\rangle$ על $U$; היא דיפרנציאבילית, עם $Dg(x)h=\langle u,J_f(x)h\rangle$.'
+      - id: c
+        label: 'לפי משפט הערך הממוצע על $g$ יש $c$ על הקטע עם $g(b)-g(a)=Dg(c)(b-a)$, והאגף השמאלי הוא $\langle u,u\rangle=\|u\|^2$.'
+      - id: d
+        label: 'לפי קושי-שוורץ $\langle u,J_f(c)(b-a)\rangle\le\|u\|\,\|J_f(c)(b-a)\|$, ולפי חסם פרובניוס זה לכל היותר $\|u\|\,M\,\|b-a\|$.'
+      - id: e
+        label: 'מקבלים $\|u\|^2\le\|u\|M\|b-a\|$ ומחלקים ב-$\|u\|>0$.'
+    order: [a, b, c, d, e]
+    correctFeedback: >-
+      נכון. הרעיון: לפונקציה וקטורית אין ערך ממוצע, אבל ההטלה שלה על הכיוון $u$ היא פונקציה ממשית, ועליה משפט
+      הערך הממוצע חל. הכיוון $u$ נבחר כך שההטלה "רואה" את כל ההפרש.
+    wrongFeedback: >-
+      הצעד המרכזי הוא להפוך את הבעיה לממשית: מטילים על הכיוון $u=f(b)-f(a)$. רק אחרי שהפונקציה $g$ מוגדרת
+      אפשר להפעיל את משפט הערך הממוצע, ואחר כך לחסום את $Dg(c)(b-a)$.
+
+  - id: Q-7.12-domains
+    type: multi
+    objectives: [OBJ-7.12-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $U\subseteq\mathbb{R}^2$ פתוחה, $f:U\to\mathbb{R}$ דיפרנציאבילית, ו-$\nabla f(x)=0$ לכל $x\in U$. לאילו מהקבוצות
+      הבאות $f$ חייבת להיות קבועה על $U$? סמנו את כל הנכונות.
+    choices:
+      - text: '$U=\{(x,y):\ x^2+y^2<1\}$'
+        correct: true
+        feedback: 'נכון: כדור פתוח הוא קבוצה קמורה (טענה 7.12.2), ומסקנה 7.12.8 חלה.'
+      - text: '$U=\{(x,y):\ y>x^2\}$'
+        correct: true
+        feedback: >-
+          נכון: $U$ קמורה. אם $y_1>x_1^2$, $y_2>x_2^2$ ו-$0\le t\le1$, אז
+          $(1-t)y_1+ty_2>(1-t)x_1^2+tx_2^2\ge\big((1-t)x_1+tx_2\big)^2$, כי ההפרש בין שני האגפים האחרונים הוא
+          $t(1-t)(x_1-x_2)^2\ge0$. לכן מסקנה 7.12.8 חלה.
+      - text: '$U=\{(x,y):\ y<x^2\}$'
+        correct: true
+        feedback: >-
+          נכון, אף ש-$U$ אינה קמורה ($(\pm1,0)\in U$ והאמצע $(0,0)$ לא). חצי המישור $\{y<0\}$ מוכל ב-$U$ וקמור, ולכן
+          $f$ קבועה עליו, נניח $f=C$. ומכל נקודה $(x_0,y_0)\in U$ הקטע האנכי אל $(x_0,-1)$ כולו ב-$U$ (הנקודות שלו הן
+          $(x_0,s)$ עם $s$ בין $-1$ ל-$y_0$, ו-$s\le\max(y_0,-1)<x_0^2$); לפי משפט 7.12.3 על הקטע הזה $f(x_0,y_0)=f(x_0,-1)=C$. קמירות מספיקה, אבל אינה נחוצה.
+      - text: '$U=\{(x,y):\ x\ne0\}$'
+        feedback: >-
+          לא: $f=1$ כש-$x>0$ ו-$f=-1$ כש-$x<0$ מקיימת $\nabla f=0$ ואינה קבועה (טענה 7.12.9).
+        misconception: MC-c7-zero-derivative-nonconvex
+      - text: '$U=\{(x,y):\ xy>0\}$'
+        feedback: >-
+          לא: $U$ היא שני רביעים פתוחים זרים, וכל קטע מהרביע הראשון לשלישי יוצא מ-$U$. $f=1$ ברביע הראשון ו-$f=-1$
+          בשלישי מקיימת $\nabla f=0$ ואינה קבועה.
+        misconception: MC-c7-zero-derivative-nonconvex

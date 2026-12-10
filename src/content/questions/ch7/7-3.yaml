@@ -1,383 +1,366 @@
-# Lesson 7.3 — the Weierstrass approximation theorem (chapter 7, bridge to Advanced Infi 1, beyond the 80132 syllabus).
+# Lesson 7.3 — deciding limits: paths, bounds and polar coordinates (chapter 7, beyond the 80132 syllabus).
 # Objectives (src/course.ts):
-#   OBJ-7.3-1  state the Weierstrass approximation theorem and explain uniform approximation by polynomials
-#   OBJ-7.3-2  prove the theorem with Bernstein polynomials
-#   OBJ-7.3-3  draw consequences, e.g. a continuous function all of whose moments vanish is zero
-# Notation used in every prompt: B_n f(x) = sum_{k=0}^n f(k/n) C(n,k) x^k (1-x)^(n-k), p_{n,k}(x) = C(n,k) x^k (1-x)^(n-k).
-# Numbers recomputed in screens/tools/recompute-ch7.py.
+#   OBJ-7.3-1  prove that a limit does not exist with two paths; limits along every line are not enough
+#   OBJ-7.3-2  prove that a limit exists by a bound, including polar coordinates; recognise the polar trap
+#   OBJ-7.3-3  tell continuity from separate continuity and from continuity along every line; use iterated limits with care
+# Ported from advinfilab ch5/5-1.yaml (line-value, two-paths, iterated, parabola, x3-bound, polar-max, rank-bound,
+# polar-trap, alpha; fill-in went to 7.2; MC-c5-* became MC-c7-*, result numbers became 7.3.k). New here: separate, iterated-value,
+# inner-missing. Every number recomputed with sympy on 2026-12-09 (scratch script check73.py): f(x,2x) = 2/5;
+# max cos²θ sin²θ = 1/4; (2x² − y²)/(x² + 3y²): lim_y lim_x = −1/3, lim_x lim_y = 2, value 1/4 on y = x;
+# x²y²/(x⁴ + y⁴) = 1/2 on y = x and m²/(1 + m⁴) on y = mx.
 chapter: 7
 questions:
-  - id: Q-7.3-statement
-    type: mc
+  - id: Q-7.3-line-value
+    type: numeric
     objectives: [OBJ-7.3-1]
     level: basic
-    qualitative: true
-    prompt: 'איזה מהניסוחים הבאים הוא משפט הקירוב של ויירשטראס?'
-    choices:
-      - text: 'אם $f$ רציפה בקטע סגור וחסום $[a,b]$, אז לכל $\varepsilon>0$ יש פולינום $p$ עם $\sup_{x\in[a,b]}|f(x)-p(x)|<\varepsilon$'
-        correct: true
+    prompt: >-
+      תהי $f(x,y)=\frac{xy}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$. מהו הערך של $f$ בנקודות הישר $y=2x$ (פרט לראשית)? תשובה
+      מדויקת (שבר או מספר עשרוני מדויק).
+    answer: 0.4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f(x,2x)=\frac{2x^2}{x^2+4x^2}=\frac25$. לאורך הישר $y=mx$ הערך קבוע, $\frac{m}{1+m^2}$, ולכן הגבול
+      לאורך הישר הוא $\frac{m}{1+m^2}$, וישרים שונים נותנים גבולות שונים (טענה 7.3.2 (א)).
+    wrongFeedback: >-
+      הציבו $y=2x$ וצמצמו את $x^2$: המונה $2x^2$, המכנה $5x^2$.
+    commonWrong:
+      - value: 0
         feedback: >-
-          נכון. פולינום **אחד** שקרוב ל-$f$ בכל הקטע בבת אחת; בשפה של פרק 4: יש סדרת פולינומים שמתכנסת ל-$f$ במידה
-          שווה ב-$[a,b]$.
-      - text: 'אם $f$ רציפה על $\mathbb{R}$, אז לכל $\varepsilon>0$ יש פולינום $p$ עם $\sup_{x\in\mathbb{R}}|f(x)-p(x)|<\varepsilon$'
+          0 הוא הגבול לאורך הצירים ($f(x,0)=0$), לא לאורך $y=2x$. הציבו $y=2x$ ממש: $f(x,2x)=\frac{2x^2}{5x^2}$.
+        misconception: MC-c7-paths-prove-limit
+      - value: 0.5
         feedback: >-
-          על הישר זה נכשל. עבור $f=\sin$ ו-$\varepsilon=\frac12$: $p$ היה חסום על $\mathbb{R}$, ולכן קבוע $c$; אבל
-          קבוע אינו יכול להיות במרחק פחות מ-$\frac12$ גם מ-$1$ וגם מ-$-1$.
-        misconception: MC-c7-approx-on-R
-      - text: 'לכל $x\in[a,b]$ ולכל $\varepsilon>0$ יש פולינום $p$ עם $|f(x)-p(x)|<\varepsilon$'
-        feedback: >-
-          זה טריוויאלי: הפולינום הקבוע $p\equiv f(x)$. המשפט נותן פולינום אחד שמתאים לכל הנקודות יחד.
-        misconception: MC-c7-approx-pointwise
-      - text: 'אם $f$ גזירה אינסוף פעמים ב-$[a,b]$, פולינומי הטיילור שלה מתכנסים אליה במידה שווה'
-        feedback: >-
-          לא נכון: ל-$e^{-1/x^2}$ (עם $0$ באפס) כל פולינומי הטיילור באפס הם $0$ (שיעור 6.4). ומשפט הקירוב אינו דורש
-          גזירות בכלל.
-        misconception: MC-c7-approx-is-taylor
+          $\frac12$ הוא הערך על $y=x$. על $y=2x$ המכנה הוא $x^2+4x^2=5x^2$, לא $2x^2$.
 
-  - id: Q-7.3-pointwise
+  - id: Q-7.3-two-paths
     type: twotier
     objectives: [OBJ-7.3-1]
-    level: basic
     qualitative: true
+    level: mid
     prompt: >-
-      פולינומים $p_n$ מקיימים $p_n(x)\to f(x)$ לכל $x\in[0,1]$, ו-$f$ רציפה. האם בהכרח
-      $\sup_{x\in[0,1]}|p_n(x)-f(x)|\to0$?
+      האם $\lim_{(x,y)\to(0,0)}\frac{xy}{x^2+y^2}$ קיים?
     choices:
       - text: לא
         correct: true
-        feedback: 'נכון. התכנסות נקודתית אינה במידה שווה, גם לגבול רציף וגם כשהפונקציות פולינומים.'
-      - text: כן
+        feedback: 'נכון. גבול, אם קיים, חייב להיות שווה לגבול לאורך כל מסילה שמגיעה לראשית (מסקנה 7.3.1).'
+      - text: 'כן, והוא 0'
         feedback: >-
-          $p_n(x)=nx(1-x)^n$ שואפים ל-$0$ בכל נקודה, ובנקודה $\frac1{n+1}$ ערכם
-          $\left(\frac{n}{n+1}\right)^{n+1}\to\frac1e$.
-        misconception: MC-c7-approx-pointwise
+          לאורך הצירים הערך 0, אבל לאורך $y=x$ הערך $\frac12$ בכל נקודה. גבול אחד צריך להתאים לכל דרך ההגעה.
+        misconception: MC-c7-paths-prove-limit
     reasons:
-      - text: '$p_n(x)=nx(1-x)^n$ מתכנסים ל-$0$ בכל נקודה של $[0,1]$, ו-$\sup_{[0,1]}p_n=\left(\frac{n}{n+1}\right)^{n+1}\to\frac1e$'
+      - text: 'לאורך $y=0$ הערכים $0$, ולאורך $y=x$ הם $\frac12$: שני גבולות שונים לאורך שתי מסילות'
         correct: true
         feedback: >-
-          בדיוק. הנגזרת $n(1-x)^{n-1}(1-(n+1)x)$ מתאפסת ב-$\frac1{n+1}$, וזה המקסימום. משפט הקירוב מבטיח שיש
-          **סדרה אחרת** של פולינומים שמתכנסת במידה שווה ל-$0$ (כאן, טריוויאלית, $0$ עצמו).
-      - text: 'התכנסות נקודתית לפונקציה רציפה היא תמיד במידה שווה'
+          זו בדיוק ההוכחה: אם $L$ היה הגבול, אז $f(t,0)\to L$ וגם $f(t,t)\to L$, ולכן $L=0$ וגם $L=\frac12$.
+      - text: 'הגבולות הנשנים $\lim_{x\to0}\lim_{y\to0}f$ ו-$\lim_{y\to0}\lim_{x\to0}f$ שווים שניהם ל-0, ולכן הגבול 0'
         feedback: >-
-          זה נכון רק בתנאים נוספים, כמו המונוטוניות של משפט דיני (שיעור 4.4). כאן אין מונוטוניות ב-$n$.
-        misconception: MC-c7-approx-pointwise
-      - text: 'פולינומים רציפים, והגבול רציף, ולכן ההתכנסות במידה שווה בקטע סגור'
+          שני הגבולות הנשנים אכן 0, ובכל זאת הגבול אינו קיים. גבול נשנה הוא תהליך בשני שלבים: קודם $y\to0$ לכל $x$
+          קבוע, ורק אחר כך $x\to0$. הוא אינו בודק אף פעם נקודות כמו $(t,t)$ על האלכסון, ושם $f=\frac12$.
+        misconception: MC-c7-iterated-limit
+      - text: 'המכנה מתאפס בראשית'
         feedback: >-
-          הכיוון ההפוך הוא המשפט: גבול **במידה שווה** של רציפות הוא רציף (שיעור 4.3). גבול רציף אינו מבטיח
-          התכנסות במידה שווה.
-        misconception: MC-c7-approx-pointwise
+          גם ב-$\frac{x^2y^2}{x^2+y^2}$ המכנה מתאפס, והגבול שם קיים ושווה 0. מכנה שמתאפס הוא סיבה לבדוק, לא הוכחה.
+        misconception: MC-c7-zero-denominator
 
-  - id: Q-7.3-b2-square
-    type: expr
-    objectives: [OBJ-7.3-2]
-    level: basic
-    prompt: >-
-      פולינום ברנשטיין של $f$ הוא
-      $$B_nf(x)=\sum_{k=0}^{n}f\left(\tfrac kn\right)\binom nk x^k(1-x)^{n-k}.$$
-      חשבו את $B_2f$ עבור $f(x)=x^2$ (במשתנה x).
-    answer: 'x^2/2 + x/2'
-    answerTex: '$B_2f(x)=\frac{x^2+x}{2}=x^2+\frac{x(1-x)}{2}$'
-    variables: [x]
-    domain: [0, 1]
-    correctFeedback: >-
-      נכון. $f(0)=0$, $f\left(\frac12\right)=\frac14$, $f(1)=1$:
-      $B_2f(x)=\frac14\cdot2x(1-x)+x^2=\frac{x+x^2}{2}$. באופן כללי $B_n\left(x^2\right)=x^2+\frac{x(1-x)}{n}$.
-    wrongFeedback: >-
-      הציבו $k=0,1,2$: המחובר ה-$k$ הוא $f\left(\frac k2\right)\binom 2k x^k(1-x)^{2-k}$.
-    commonWrong:
-      - expr: 'x^2'
-        feedback: >-
-          $B_n$ אינו משחזר את $x^2$: הוא ממוצע משוקלל של הערכים $f\left(\frac kn\right)$, ומוסיף
-          $\frac{x(1-x)}{n}$.
-        misconception: MC-c7-bernstein-interpolates
-      - expr: 'x/4 + 3*x^2/4'
-        feedback: 'שכחתם את המקדם $\binom21=2$ במחובר האמצעי: $\frac14\cdot2x(1-x)$, לא $\frac14x(1-x)$.'
-    hints:
-      - '$\binom20=1$, $\binom21=2$, $\binom22=1$.'
-
-  - id: Q-7.3-sup-b2
-    type: numeric
-    objectives: [OBJ-7.3-1, OBJ-7.3-2]
-    level: basic
-    prompt: >-
-      עבור $f(x)=x^2$ ידוע ש-$B_2f(x)=x^2+\frac{x(1-x)}{2}$. חשבו את המרחק במידה שווה
-      $\sup_{x\in[0,1]}\left|B_2f(x)-f(x)\right|$. תשובה מדויקת.
-    answer: 0.125
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון: $\frac{x(1-x)}{2}$ מקבלת מקסימום ב-$x=\frac12$, שם ערכה $\frac18$. באופן כללי
-      $\sup\left|B_n\left(x^2\right)-x^2\right|=\frac1{4n}\to0$: התכנסות במידה שווה.
-    wrongFeedback: 'מצאו את המקסימום של $\frac{x(1-x)}{2}$ ב-$[0,1]$.'
-    commonWrong:
-      - value: 0.25
-        feedback: '$\frac14$ הוא המקסימום של $x(1-x)$; כאן מחלקים עוד ב-$n=2$.'
-      - value: 0
-        feedback: >-
-          $B_2f$ אינו שווה ל-$f$: ההפרש $\frac{x(1-x)}2$ מתאפס רק בקצוות.
-        misconception: MC-c7-bernstein-interpolates
-
-  - id: Q-7.3-b2-abs
-    type: expr
-    objectives: [OBJ-7.3-2]
-    level: mid
-    prompt: >-
-      חשבו את פולינום ברנשטיין
-      $B_2f(x)=\sum_{k=0}^{2}f\left(\tfrac k2\right)\binom 2k x^k(1-x)^{2-k}$ עבור $f(x)=\left|x-\frac12\right|$
-      (במשתנה x).
-    answer: 'x^2 - x + 1/2'
-    answerTex: '$B_2f(x)=\frac{(1-x)^2+x^2}{2}=x^2-x+\frac12$'
-    variables: [x]
-    domain: [0, 1]
-    correctFeedback: >-
-      נכון. $f(0)=f(1)=\frac12$ ו-$f\left(\frac12\right)=0$, ולכן המחובר האמצעי נעלם:
-      $B_2f(x)=\frac12(1-x)^2+\frac12x^2=x^2-x+\frac12$. בנקודה $\frac12$ ערכו $\frac14$, ו-$f\left(\frac12\right)=0$:
-      פולינום ברנשטיין אינו עובר דרך ערכי $f$.
-    wrongFeedback: 'חשבו את $f(0)$, $f\left(\frac12\right)$ ו-$f(1)$ והציבו בסכום.'
-    commonWrong:
-      - expr: 'abs(x-1/2)'
-        feedback: >-
-          $B_2f$ הוא פולינום (מדרגה $2$ לכל היותר); $\left|x-\frac12\right|$ אינו פולינום. הקירוב משתפר רק כש-$n$ גדל.
-        misconception: MC-c7-bernstein-interpolates
-      - expr: '(1-x)^2/2'
-        feedback: 'גם $k=2$ תורם: $f(1)x^2=\frac12x^2$.'
-    hints:
-      - 'המחובר עם $k=1$ מוכפל ב-$f\left(\frac12\right)=0$.'
-
-  - id: Q-7.3-b4-half
-    type: numeric
-    objectives: [OBJ-7.3-2]
-    level: mid
-    prompt: >-
-      עבור $f(x)=\left|x-\frac12\right|$ חשבו את $B_4f\left(\frac12\right)$, כלומר את המרחק בין פולינום ברנשטיין
-      הרביעי ל-$f$ בנקודה $\frac12$. תשובה מדויקת.
-    answer: 0.1875
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\frac3{16}$. ב-$x=\frac12$ כל המשקלים הם $\binom4k\frac1{16}$, והערכים
-      $f\left(\frac k4\right)=\frac12,\frac14,0,\frac14,\frac12$, ולכן
-      $B_4f\left(\frac12\right)=\frac{\frac12+4\cdot\frac14+0+4\cdot\frac14+\frac12}{16}=\frac{3}{16}$. ב-$n=2$ הערך
-      היה $\frac14$: השגיאה בנקודה הגרועה קטנה לאט, בערך כמו $\frac{1}{\sqrt n}$.
-    wrongFeedback: 'בנקודה $\frac12$: $\binom4k\left(\frac12\right)^k\left(\frac12\right)^{4-k}=\frac{\binom4k}{16}$.'
-    commonWrong:
-      - value: 0
-        feedback: >-
-          $f\left(\frac12\right)=0$, אבל $B_4f\left(\frac12\right)$ הוא ממוצע משוקלל של **כל** הערכים
-          $f\left(\frac k4\right)$, ורובם חיוביים.
-        misconception: MC-c7-bernstein-interpolates
-      - value: 3
-        feedback: 'שכחתם את הגורם $\left(\frac12\right)^4=\frac1{16}$ שבמשקלים.'
-      - value: 0.25
-        feedback: 'זה $B_2f\left(\frac12\right)$. כאן $n=4$.'
-
-  - id: Q-7.3-variance
-    type: numeric
-    objectives: [OBJ-7.3-2]
-    level: mid
-    prompt: >-
-      בהוכחה משתמשים בזהות $\sum_{k=0}^{n}\left(\frac kn-x\right)^2\binom nk x^k(1-x)^{n-k}=\frac{x(1-x)}{n}$.
-      חשבו את הסכום עבור $n=10$ ו-$x=0.3$. תשובה מדויקת.
-    answer: 0.021
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון: $\frac{0.3\cdot0.7}{10}=0.021$. המשקלים מרוכזים סביב $\frac kn\approx x$, והפיזור קטן כמו $\frac1n$:
-      זה מה שמשתיק את הסכום ה"רחוק" בהוכחה.
-    wrongFeedback: 'הציבו בזהות: $\frac{x(1-x)}{n}$.'
-    commonWrong:
-      - value: 0.21
-        feedback: 'שכחתם לחלק ב-$n=10$.'
-    hints:
-      - 'אין צורך לסכום אחד עשר מחוברים: הזהות נותנת את התשובה.'
-
-  - id: Q-7.3-n-needed
-    type: numeric
-    objectives: [OBJ-7.3-2]
-    level: mid
-    prompt: >-
-      נתון שלפונקציה $f$ שמקיימת $|f(s)-f(t)|\le|s-t|$ ב-$[0,1]$ מתקיים
-      $\sup_{x\in[0,1]}|B_nf(x)-f(x)|\le\frac{1}{2\sqrt n}$. מהו ה-$n$ הקטן ביותר שעבורו החסם הזה מבטיח
-      $\sup|B_nf-f|\le0.01$?
-    answer: 2500
-    tolerance: 0.0001
-    correctFeedback: >-
-      נכון: $\frac{1}{2\sqrt n}\le\frac1{100}$ פירושו $\sqrt n\ge50$, כלומר $n\ge2500$. קירוב בפולינומי ברנשטיין הוא
-      הוכחה, לא שיטה חישובית מהירה.
-    wrongFeedback: 'פתרו $\frac{1}{2\sqrt n}\le0.01$ עבור $n$.'
-    commonWrong:
-      - value: 50
-        feedback: 'זה $\sqrt n$. צריך $n=50^2$.'
-      - value: 10000
-        feedback: 'זה מתאים לחסם $\frac1{\sqrt n}$. החסם כאן $\frac1{2\sqrt n}$, ולכן $\sqrt n\ge50$.'
-
-  - id: Q-7.3-why-uc
-    type: twotier
-    objectives: [OBJ-7.3-2]
-    level: mid
-    qualitative: true
-    prompt: >-
-      נכון או לא נכון: בהוכחה ש-$B_nf\to f$ במידה שווה צריך $\delta>0$ **אחד** כך ש-$|f(s)-f(x)|<\frac\varepsilon2$
-      לכל $s,x\in[0,1]$ עם $|s-x|<\delta$.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: 'נכון. זו רציפות במידה שווה, ובקטע סגור היא נובעת ממשפט קנטור (מאינפי 1).'
-      - text: 'לא נכון: מספיק $\delta$ שתלוי בנקודה $x$'
-        feedback: >-
-          אז גם ה-$n$ שבוחרים בסוף היה תלוי ב-$x$ (הוא תלוי ב-$\delta$), והיינו מקבלים רק התכנסות נקודתית.
-        misconception: MC-c7-approx-pointwise
-    reasons:
-      - text: 'החסם על הסכום ה"רחוק", $\frac{M}{2n\delta^2}$, צריך להיות קטן לכל $x$ עם אותו $n$; לכן $\delta$ לא יכול להיות תלוי ב-$x$'
-        correct: true
-        feedback: >-
-          בדיוק. ה-$n$ נבחר לפי $\delta$ ו-$M$ בלבד, ולכן אותו $n$ עובד בכל הקטע: זו ההתכנסות במידה שווה.
-      - text: 'צריך את $\delta$ כדי לחסום את $|f|$ ב-$M$'
-        feedback: >-
-          החסם $M$ בא ממשפט ויירשטראס על פונקציה רציפה בקטע סגור (מאינפי 1), לא מ-$\delta$.
-      - text: 'הזהות $\sum\left(\frac kn-x\right)^2p_{n,k}(x)=\frac{x(1-x)}{n}$ נכונה רק כש-$|x|<\delta$'
-        feedback: 'הזהות היא חישוב אלגברי, נכון לכל $x$ ולכל $n$, ואין בה $\delta$.'
-
-  - id: Q-7.3-moments
-    type: twotier
-    objectives: [OBJ-7.3-3]
-    level: mid
-    qualitative: true
-    prompt: >-
-      $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^k\,dx=0$ לכל $k=0,1,2,\dots$. האם $f\equiv0$?
-    choices:
-      - text: כן
-        correct: true
-        feedback: 'נכון. זו המסקנה הקלאסית של משפט הקירוב.'
-      - text: לא בהכרח
-        feedback: >-
-          עם מספר סופי של מומנטים זה היה נכון, "לא בהכרח"; עם **כל** המומנטים, משפט הקירוב מכריח $f\equiv0$.
-        misconception: MC-c7-finite-moments
-    reasons:
-      - text: '$\int_0^1fp=0$ לכל פולינום $p$; לוקחים $p_n\to f$ במידה שווה, ואז $0=\int_0^1fp_n\to\int_0^1f^2$, ולכן $\int_0^1f^2=0$ ו-$f\equiv0$'
-        correct: true
-        feedback: >-
-          בדיוק. $fp_n\to f^2$ במידה שווה כי $|fp_n-f^2|\le\max|f|\cdot|p_n-f|$, ולכן מותר להחליף גבול ואינטגרל
-          (שיעור 4.5). פונקציה רציפה אי-שלילית עם אינטגרל $0$ היא אפס.
-      - text: 'כבר $k=0$ נותן $\int_0^1f=0$, ולכן $f\equiv0$'
-        feedback: >-
-          $f(x)=x-\frac12$ רציפה, $\int_0^1f=0$, ו-$f\not\equiv0$. אינטגרל אפס אינו פונקציה אפס.
-        misconception: MC-c7-finite-moments
-      - text: '$f$ היא סכום של טור חזקות, וכל המקדמים שלו מתאפסים'
-        feedback: >-
-          $f$ רציפה בלבד; היא לא חייבת להיות סכום של טור חזקות (למשל $\left|x-\frac12\right|$). משפט הקירוב עוקף את
-          זה: הוא דורש רק רציפות.
-        misconception: MC-c7-approx-is-taylor
-
-  - id: Q-7.3-consequences
-    type: multi
+  - id: Q-7.3-iterated
+    type: mc
     objectives: [OBJ-7.3-1, OBJ-7.3-3]
-    level: mid
     qualitative: true
-    prompt: 'אילו מהטענות הבאות נכונות? סמנו את כולן.'
+    level: mid
+    prompt: >-
+      סטודנט בדק את $g(x,y)$ ליד הראשית ומצא: הגבול לאורך כל ישר דרך הראשית הוא 3, ושני הגבולות הנשנים שווים ל-3.
+      מה אפשר להסיק בוודאות?
     choices:
-      - text: 'יש סדרת פולינומים שמתכנסת במידה שווה ל-$|x|$ בקטע $[-1,1]$'
+      - text: 'אם $\lim_{(x,y)\to(0,0)} g$ קיים, הוא 3; אבל ייתכן שאינו קיים'
         correct: true
         feedback: >-
-          נכון: $|x|$ רציפה בקטע סגור וחסום. (אפשר גם במפורש: $q(x)=B_n g\left(\frac{x+1}{2}\right)$ עם
-          $g(t)=|2t-1|$.)
-      - text: 'לכל $f$ רציפה ב-$[0,1]$ ולכל $\varepsilon>0$ יש פולינום עם מקדמים **רציונליים** במרחק פחות מ-$\varepsilon$ מ-$f$ במידה שווה'
-        correct: true
+          נכון. בדיקה של מסילות יכולה רק **לשלול** גבול, או למצוא את המועמד היחיד. כדי להוכיח קיום צריך חסם שתלוי
+          רק במרחק מהראשית ושואף ל-0 (טענה 7.3.4).
+      - text: 'הגבול קיים ושווה ל-3'
         feedback: >-
-          נכון. לוקחים $p(x)=\sum_{i=0}^{d}a_ix^i$ במרחק $\frac\varepsilon2$, ומחליפים כל $a_i$ ברציונלי $r_i$ עם
-          $|a_i-r_i|<\frac{\varepsilon}{2(d+1)}$; ב-$[0,1]$ מתקיים $|p-q|\le\sum|a_i-r_i|<\frac\varepsilon2$. קבוצת
-          הפולינומים האלה בת מנייה (שיעור 7.1): זה יהיה חשוב באינפי מתקדם 1.
-      - text: 'אם $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^k\,dx=0$ עבור $k=0$ ו-$k=1$ בלבד, אז $f\equiv0$'
+          ישרים הם רק חלק מהמסילות. ל-$\frac{x^2y}{x^4+y^2}$ (ועוד 3) הגבול לאורך כל ישר הוא 3, ושני הגבולות הנשנים 3,
+          ולאורך הפרבולה $y=x^2$ הגבול $3\tfrac12$.
+        misconception: MC-c7-paths-prove-limit
+      - text: 'הגבול אינו קיים, כי לא נבדקו כל המסילות'
         feedback: >-
-          $f(x)=6x^2-6x+1$ מקיימת $\int_0^1f=0$ ו-$\int_0^1xf=0$, ואינה אפס. צריך את כל המומנטים.
-        misconception: MC-c7-finite-moments
-      - text: 'גבול במידה שווה ב-$[0,1]$ של סדרת פולינומים הוא פולינום'
+          אי-אפשר להסיק גם את זה: אולי הוא קיים. "לא נבדק" אינו "אינו קיים"; כדי לשלול גבול צריך שתי מסילות עם
+          גבולות שונים, או מסילה בלי גבול.
+        misconception: MC-c7-paths-prove-limit
+      - text: '$g$ רציפה בראשית'
         feedback: >-
-          הסכומים החלקיים של $\sum\frac{x^k}{k!}$ מתכנסים במידה שווה ב-$[0,1]$ ל-$e^x$, שאינה פולינום. ולפי משפט
-          הקירוב, **כל** פונקציה רציפה היא גבול כזה.
-        misconception: MC-c7-polynomial-limit-is-polynomial
-      - text: 'לכל $f$ רציפה ב-$[0,1]$, פולינומי הטיילור שלה בנקודה $\frac12$ מתכנסים אליה במידה שווה'
-        feedback: >-
-          ל-$\left|x-\frac12\right|$ אין בכלל נגזרת ב-$\frac12$, ולכן אין לה פולינומי טיילור שם. הפולינומים של משפט
-          הקירוב אינם פולינומי טיילור.
-        misconception: MC-c7-approx-is-taylor
+          גם אם הגבול קיים, רציפות דורשת גם $g(0,0)=3$, ו-$g$ אולי אינה מוגדרת שם בכלל.
+        misconception: MC-c7-limit-vs-value
 
-  - id: Q-7.3-on-R
+  - id: Q-7.3-parabola
     type: twotier
     objectives: [OBJ-7.3-1]
-    level: exam
     qualitative: true
+    level: mid
     prompt: >-
-      נכון או לא נכון: יש סדרת פולינומים $p_n$ שמתכנסת ל-$e^x$ במידה שווה על כל הישר $\mathbb{R}$.
+      תהי $f(x,y)=\frac{x^2y}{x^4+y^2}$ ל-$(x,y)\ne(0,0)$. ידוע שהגבול של $f$ לאורך **כל** ישר דרך הראשית הוא 0.
+      האם $\lim_{(x,y)\to(0,0)}f(x,y)$ קיים?
     choices:
-      - text: לא נכון
+      - text: לא
         correct: true
+        feedback: 'נכון. צריך מסילה שאינה ישר, ומתאימה לחזקות במכנה.'
+      - text: 'כן, והוא 0'
         feedback: >-
-          נכון. הסכומים החלקיים של טור הטיילור מתכנסים במידה שווה בכל קטע חסום (שיעור 6.2), אבל לא על כל הישר, ואף
-          סדרת פולינומים אחרת לא תצליח.
-      - text: 'נכון: הסכומים החלקיים של $\sum\frac{x^k}{k!}$'
-        feedback: >-
-          הם מתכנסים ל-$e^x$ בכל נקודה ובמידה שווה בכל קטע חסום. על הישר, לכל $n$:
-          $e^x-\sum_{k\le n}\frac{x^k}{k!}\ge\frac{x^{n+1}}{(n+1)!}\to\infty$ כש-$x\to\infty$.
-        misconception: MC-c7-approx-on-R
+          כל הישרים נותנים 0, אבל לאורך הפרבולה $y=x^2$ הערך $\frac{x^4}{2x^4}=\frac12$ בכל נקודה.
+        misconception: MC-c7-paths-prove-limit
     reasons:
-      - text: 'אם $\sup_{\mathbb{R}}|p-e^x|<1$, אז $|p(x)|<2$ לכל $x\le0$; פולינום שחסום על קרן הוא קבוע $c$, ו-$|c-e^x|<1$ נכשל כש-$x\to\infty$'
+      - text: 'לאורך $y=x^2$ מתקבל $f(x,x^2)=\frac12$, שונה מ-0'
         correct: true
         feedback: >-
-          בדיוק. פולינום ממעלה $d\ge1$ שואף ל-$\pm\infty$ כש-$x\to-\infty$, ולכן אינו חסום על הקרן. הבעיה היא שהישר
-          אינו קטע סגור וחסום.
-      - text: 'משפט הקירוב חל על כל קטע, גם לא חסום'
-        feedback: 'המשפט הוא על קטע סגור **וחסום**; ההוכחה משתמשת בקנטור ובחסם $M$ של $|f|$, ושניהם נכשלים על הישר.'
-        misconception: MC-c7-approx-on-R
-      - text: '$e^x$ אינה חסומה, ולכן אי אפשר לקרב אותה במידה שווה בשום דבר'
+          בדיוק. במכנה $x^4$ ו-$y^2$ מאוזנים כש-$y\approx x^2$, ושם $f$ לא קטנה. כך מוצאים את המסילה: משווים את
+          סדרי הגודל של שני המחוברים במכנה.
+      - text: 'לאורך $y=mx$ מתקבל $f=\frac{mx}{x^2+m^2}$, שאינו מוגדר כש-$m=0$'
         feedback: >-
-          חוסר חסימות אינו הבעיה: $x^2$ אינה חסומה ומקורבת בעצמה. הבעיה היא ש-$e^x$ שואפת ל-$0$ ב-$-\infty$, ופולינום
-          שאינו קבוע לא.
+          כש-$m=0$ פשוט $f(x,0)=0$; החישוב לאורך ישרים תקין, ונותן 0 בכל ישר. הבעיה היא שישרים אינם כל המסילות.
+        misconception: MC-c7-paths-prove-limit
+      - text: 'כי $f$ אינה מוגדרת בראשית'
+        feedback: >-
+          גבול לא דורש ש-$f$ תהיה מוגדרת בנקודה עצמה: ל-$\frac{x^3}{x^2+y^2}$, שגם היא אינה מוגדרת בראשית, יש גבול
+          0.
+        misconception: MC-c7-zero-denominator
 
-  - id: Q-7.3-proof-rank
+  - id: Q-7.3-x3-bound
+    type: mc
+    objectives: [OBJ-7.3-2]
+    level: basic
+    prompt: >-
+      איזה חסם מוכיח ש-$\lim_{(x,y)\to(0,0)}\frac{x^3}{x^2+y^2}=0$?
+    choices:
+      - text: '$\left|\frac{x^3}{x^2+y^2}\right|\le|x|$, כי $x^2\le x^2+y^2$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{x^2}{x^2+y^2}\le1$, ולכן $|f|\le|x|\le\|(x,y)\|$: חסם שתלוי רק במרחק מהראשית ושואף ל-0 מוכיח את
+          הגבול (טענה 7.3.4 (א)); בהינתן $\varepsilon$ בוחרים $\delta=\varepsilon$.
+      - text: '$\left|\frac{x^3}{x^2+y^2}\right|\le\frac{|x|^3}{y^2}$'
+        feedback: >-
+          זה נכון כש-$y\ne0$, אבל החסם אינו קטן ליד הראשית: לאורך $y=x^2$ הוא $\frac{|x|^3}{x^4}\to\infty$. חסם
+          מועיל צריך לשאוף ל-0 בכל דרך ההגעה.
+        misconception: MC-c7-bound-not-vanishing
+      - text: 'לאורך $y=0$ ולאורך $x=0$ הגבול 0'
+        feedback: >-
+          שתי מסילות לא מוכיחות קיום, רק מצביעות על המועמד. ראו את $\frac{xy}{x^2+y^2}$, שהיא 0 על שני הצירים ואין לה
+          גבול.
+        misconception: MC-c7-paths-prove-limit
+      - text: '$\left|\frac{x^3}{x^2+y^2}\right|\le1$ בכדור $B(0,1)$, כלומר $f$ חסומה ליד הראשית'
+        feedback: >-
+          חסימות אינה שאיפה ל-0: $\frac{xy}{x^2+y^2}$ חסומה על ידי $\frac12$ ואין לה גבול בראשית. צריך חסם
+          שהוא עצמו שואף ל-0 כשהמרחק מהראשית שואף ל-0.
+        misconception: MC-c7-bound-not-vanishing
+
+  - id: Q-7.3-polar-max
+    type: numeric
+    objectives: [OBJ-7.3-2]
+    level: mid
+    prompt: >-
+      כדי להוכיח ש-$\frac{x^2y^2}{x^2+y^2}\to0$ עוברים לקואורדינטות קוטביות: $x=\rho\cos\theta$, $y=\rho\sin\theta$,
+      ואז $f=\rho^2\cos^2\theta\sin^2\theta$. מהו $\max_\theta\cos^2\theta\sin^2\theta$, כך ש-$|f|\le C\rho^2$ עם
+      הקבוע הטוב ביותר $C$? תשובה מדויקת (שבר או מספר עשרוני מדויק).
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\cos^2\theta\sin^2\theta=\frac14\sin^2 2\theta\le\frac14$, עם שוויון ב-$\theta=\frac\pi4$. לכן
+      $|f|\le\frac{\rho^2}{4}$ לכל $\theta$, ו-$S(\rho)=\frac{\rho^2}4\to0$: הגבול 0 (טענה 7.3.4 (ב)). החסם תלוי רק
+      ב-$\rho$: זה מה שהופך אותו להוכחה.
+    wrongFeedback: >-
+      כתבו $\cos\theta\sin\theta=\frac12\sin2\theta$ והעלו בריבוע. (החסם $C=1$ נכון ומספיק להוכחת הגבול, אבל
+      אינו הטוב ביותר: שני הגורמים אינם 1 באותה זווית.)
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $\cos^2\theta\le1$ ו-$\sin^2\theta\le1$, אבל לא באותה זווית: כש-$\cos^2\theta=1$, $\sin\theta=0$. החסם
+          $\rho^2$ נכון ומספיק להוכחת הגבול, אבל המקסימום של המכפלה הוא $\frac14\sin^22\theta$ במקסימום שלו.
+      - value: 0.5
+        feedback: >-
+          $\frac12$ הוא המקסימום של $|\cos\theta\sin\theta|=\frac12|\sin2\theta|$, לפני ההעלאה בריבוע. כאן שני
+          הגורמים בריבוע: $\frac14\sin^22\theta$.
+
+  - id: Q-7.3-rank-bound
     type: rank
     objectives: [OBJ-7.3-2]
-    level: exam
+    level: mid
     prompt: >-
-      הוכחה ש-$B_nf\to f$ במידה שווה ב-$[0,1]$ לכל $f$ רציפה ב-$[0,1]$. מסמנים
-      $p_{n,k}(x)=\binom nk x^k(1-x)^{n-k}$; ידוע ש-$\sum_k p_{n,k}(x)=1$ ו-$\sum_k\left(\frac kn-x\right)^2p_{n,k}(x)=\frac{x(1-x)}{n}$,
-      ולכן (סכום המשקלים $1$) לכל $x\in[0,1]$:
-      $$|B_nf(x)-f(x)|\le\sum_{k=0}^{n}\left|f\left(\tfrac kn\right)-f(x)\right|p_{n,k}(x).$$
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון (שני האומדנים האמצעיים יכולים לבוא בכל סדר).'
+      סדרו את שלבי ההוכחה ש-$\lim_{(x,y)\to(0,0)}\frac{x^3+y^3}{x^2+y^2}=0$. סמנו $\rho=\|(x,y)\|$.
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
     items:
-      - id: given
-        label: 'יהי $\varepsilon>0$. לפי משפט קנטור (מאינפי 1) יש $\delta>0$ כך ש-$|f(s)-f(x)|<\frac\varepsilon2$ כש-$|s-x|<\delta$; ולפי משפט ויירשטראס $|f|\le M$ ב-$[0,1]$.'
-      - id: near
-        label: 'הסכום על ה-$k$ עם $\left|\frac kn-x\right|<\delta$ הוא לכל היותר $\frac\varepsilon2\sum_kp_{n,k}(x)=\frac\varepsilon2$.'
-      - id: far
-        label: 'בסכום על ה-$k$ עם $\left|\frac kn-x\right|\ge\delta$ כל מחובר לכל היותר $2M\frac{(k/n-x)^2}{\delta^2}p_{n,k}(x)$, והסכום לכל היותר $\frac{2M}{\delta^2}\cdot\frac{x(1-x)}{n}\le\frac{M}{2n\delta^2}$.'
-      - id: choose
-        label: 'נבחר $N$ עם $\frac{M}{2N\delta^2}<\frac\varepsilon2$; לכל $n>N$ ולכל $x\in[0,1]$ מתקיים $|B_nf(x)-f(x)|<\varepsilon$.'
-    order: [given, [near, far], choose]
+      - id: a
+        label: '$|x^3+y^3|\le|x|\,x^2+|y|\,y^2$, לפי אי-שוויון המשולש.'
+      - id: b
+        label: 'כי $|x|\le\rho$ ו-$|y|\le\rho$ (טענה 7.1.4), מתקבל $|x^3+y^3|\le\rho\,(x^2+y^2)$.'
+      - id: c
+        label: 'מחלקים ב-$x^2+y^2=\rho^2>0$: $|f(x,y)|\le\rho$, חסם שתלוי רק במרחק.'
+      - id: d
+        label: 'יהי $\varepsilon>0$, ונבחר $\delta=\varepsilon$: אם $0<\rho<\delta$ אז $|f(x,y)|\le\rho<\varepsilon$.'
+    order: [a, b, c, d]
     correctFeedback: >-
-      נכון. ה-$N$ תלוי רק ב-$\varepsilon$, $\delta$ ו-$M$, ולא ב-$x$: זו בדיוק התכנסות במידה שווה. הזהות לפיזור
-      $\frac{x(1-x)}{n}$ היא מה שמשתיק את הסכום ה"רחוק".
+      נכון. כל שלב משתמש בתוצאה של קודמו: חוסמים את $|f-L|$ בפונקציה של המרחק בלבד, ואחר כך בוחרים $\delta$ לפי
+      החסם. זו ההוכחה של טענה 7.3.4 (א) עם $\varphi(\rho)=\rho$.
     wrongFeedback: >-
-      קודם מכינים את הכלים ($\delta$ ו-$M$), אחר כך מפצלים את הסכום המשוקלל שבנתון לקרוב ולרחוק, ורק בסוף בוחרים
-      $N$.
+      כל שלב משתמש בתוצאה של קודמו: קודם חסם על המונה, אחר כך $\rho$ במקום $|x|$ ו-$|y|$, רק אז חלוקה במכנה, ואת
+      $\delta$ בוחרים אחרון, כי הבחירה תלויה בחסם.
 
-  - id: Q-7.3-moments-rank
-    type: rank
-    objectives: [OBJ-7.3-3]
+  - id: Q-7.3-polar-trap
+    type: twotier
+    objectives: [OBJ-7.3-2]
+    qualitative: true
     level: exam
     prompt: >-
-      הוכחה: אם $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^k\,dx=0$ לכל $k\ge0$, אז $f\equiv0$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: approx
-        label: 'לפי משפט הקירוב יש פולינומים $p_n$ עם $\sup_{[0,1]}|p_n-f|\to0$.'
-      - id: unif
-        label: 'עם $M=\max_{[0,1]}|f|$: $|fp_n-f^2|\le M|p_n-f|$, ולכן $fp_n\to f^2$ במידה שווה ב-$[0,1]$.'
-      - id: swap
-        label: 'מלינאריות האינטגרל והנתון, $\int_0^1fp_n=0$ לכל $n$; ומותר להחליף גבול ואינטגרל (שיעור 4.5): $0=\int_0^1fp_n\to\int_0^1f^2$, ולכן $\int_0^1f^2=0$.'
-      - id: zero
-        label: '$f^2$ רציפה ואי-שלילית ואינטגרל שלה $0$, ולכן $f^2\equiv0$, כלומר $f\equiv0$.'
-    order: [approx, unif, swap, zero]
+      סטודנטית כתבה: "עבור $f=\frac{x^2y}{x^4+y^2}$ בקוטביות,
+      $$f=\frac{\rho\cos^2\theta\sin\theta}{\rho^2\cos^4\theta+\sin^2\theta},$$
+      ולכל $\theta$ קבוע הביטוי שואף ל-0 כש-$\rho\to0$. לכן הגבול בראשית 0." האם ההוכחה נכונה?
+    choices:
+      - text: לא
+        correct: true
+        feedback: 'נכון. וגם המסקנה שגויה: לאורך הפרבולה $y=x^2$ הערך של $f$ הוא $\frac12$ בכל נקודה.'
+      - text: כן
+        feedback: >-
+          "לכל $\theta$ קבוע" פירושו לאורך כל קרן מהראשית, כלומר לאורך ישרים בלבד. בפרבולה $y=x^2$ הזווית משתנה עם
+          $\rho$, ושם $f=\frac12$.
+        misconception: MC-c7-polar-fixed-theta
+    reasons:
+      - text: 'צריך חסם $|f|\le\varphi(\rho)$ עם $\varphi(\rho)\to0$ שאינו תלוי ב-$\theta$; כאן ליד $\sin\theta=0$ המכנה קטן כמו $\rho^2$, וכל חסם כזה נכשל'
+        correct: true
+        feedback: >-
+          בדיוק. ככל ש-$\rho$ קטן, הזווית שבה $f$ גדולה מתקרבת ל-0, כך שאין $\rho$ אחד שמתאים לכל הזוויות: $S(\rho)=\frac12$
+          לכל $\rho$ (טענה 7.3.5). אחידות ב-$\theta$ היא כל העניין בשיטה הקוטבית.
+      - text: 'ההוכחה נכונה: כל נקודה במישור נמצאת על קרן כלשהי מהראשית, ועל כל קרן הגבול 0'
+        feedback: >-
+          כל נקודה אכן על קרן, אבל סדרת נקודות שמתקרבת לראשית יכולה לעבור מקרן לקרן. על הפרבולה $y=x^2$ כל נקודה על
+          קרן אחרת, ושם $f=\frac12$. קוטביות הן שיטה מצוינת רק עם חסם אחיד:
+          $\frac{x^2y^2}{x^2+y^2}=\rho^2\cos^2\theta\sin^2\theta\le\frac{\rho^2}{4}$.
+        misconception: MC-c7-polar-fixed-theta
+      - text: 'המכנה מתאפס כש-$\theta=0$'
+        feedback: >-
+          כש-$\theta=0$ המכנה $\rho^2\ne0$. העניין אינו התאפסות בזווית אחת אלא שהחסם אינו אחיד: לכל $\rho$ יש זווית
+          קטנה שבה $f=\frac12$.
+        misconception: MC-c7-polar-fixed-theta
+
+  - id: Q-7.3-alpha
+    type: mc
+    objectives: [OBJ-7.3-1, OBJ-7.3-2]
+    level: exam
+    prompt: >-
+      עבור $\alpha>0$ תהי $f_\alpha(x,y)=\frac{|x|^\alpha\, y}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$. לאילו $\alpha$ קיים
+      $\lim_{(x,y)\to(0,0)}f_\alpha=0$?
+    choices:
+      - text: 'בדיוק ל-$\alpha>1$'
+        correct: true
+        feedback: >-
+          נכון. ל-$\alpha>1$: $|f_\alpha|\le\frac{\rho^\alpha\cdot\rho}{\rho^2}=\rho^{\alpha-1}\to0$, עם
+          $\rho=\|(x,y)\|$. ל-$\alpha\le1$, לאורך $y=x$ עם $x>0$: $f_\alpha=\frac{x^{\alpha+1}}{2x^2}=\frac{x^{\alpha-1}}{2}$,
+          שאינו שואף ל-0 (הוא $\frac12$ כש-$\alpha=1$, ושואף לאינסוף כש-$\alpha<1$).
+      - text: 'בדיוק ל-$\alpha\ge1$'
+        feedback: >-
+          ב-$\alpha=1$ לאורך $y=x$, $x>0$: $f_1=\frac{x^2}{2x^2}=\frac12$. החסם $\rho^{\alpha-1}$ שווה 1 שם, ואינו
+          שואף ל-0. בדקו את המקרה הגבולי בנפרד.
+        misconception: MC-c7-bound-not-vanishing
+      - text: 'לכל $\alpha>0$, כי לאורך הצירים $f_\alpha=0$'
+        feedback: >-
+          הצירים הם שתי מסילות בלבד. לאורך $y=x$ הערך $\frac{x^{\alpha-1}}{2}$, ולכן ל-$\alpha\le1$ אין גבול 0.
+        misconception: MC-c7-paths-prove-limit
+      - text: 'לאף $\alpha$, כי המכנה מתאפס בראשית'
+        feedback: >-
+          מכנה שמתאפס אינו סוף הסיפור: המונה $|x|^\alpha|y|$ הוא מסדר $\rho^{\alpha+1}$ והמכנה מסדר $\rho^2$, ולכן
+          כש-$\alpha+1>2$ המונה קטן מהר יותר והגבול 0.
+        misconception: MC-c7-zero-denominator
+    hints:
+      - 'חסמו את $|x|$ ואת $|y|$ על ידי $\rho$, ובדקו את הישר $y=x$ במקרה שהחסם אינו שואף ל-0.'
+
+  - id: Q-7.3-separate
+    type: multi
+    objectives: [OBJ-7.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נגדיר $h(x,y)=\frac{x^2y^2}{x^4+y^4}$ ל-$(x,y)\ne(0,0)$, ו-$h(0,0)=0$. אילו מהטענות נכונות? סמנו את כולן.
+    choices:
+      - text: 'הפונקציה $x\mapsto h(x,0)$ רציפה ב-$x=0$'
+        correct: true
+        feedback: 'נכון: $h(x,0)=0$ לכל $x$, גם ב-$x=0$. פונקציה קבועה רציפה.'
+      - text: '$h$ רציפה בכל משתנה בנפרד בראשית'
+        correct: true
+        feedback: >-
+          נכון: גם $h(0,y)=0$ לכל $y$. שתי הפונקציות של משתנה אחד, $x\mapsto h(x,0)$ ו-$y\mapsto h(0,y)$, קבועות
+          ולכן רציפות ב-$0$.
+      - text: '$h$ רציפה בראשית, כי היא רציפה בכל משתנה בנפרד שם'
+        feedback: >-
+          רציפות בכל משתנה בנפרד רואה רק את שני הצירים. על $y=x$, $h(x,x)=\frac{x^4}{2x^4}=\frac12$ לכל $x\ne0$, ולכן
+          אין ל-$h$ גבול $0=h(0,0)$, והיא אינה רציפה בראשית (טענה 7.3.7 (ב) מראה תופעה זהה).
+        misconception: MC-c7-separate-continuity
+      - text: 'הפונקציה $t\mapsto h(t,t)$ רציפה ב-$t=0$'
+        feedback: >-
+          $h(t,t)=\frac12$ לכל $t\ne0$ ו-$h(0,0)=0$: קפיצה ב-$0$. על האלכסון $h$ אינה רציפה, ולכן היא גם אינה רציפה
+          בראשית: אילו הייתה רציפה שם, לפי טענה 7.3.7 (א) עם $v=(1,1)$ גם $t\mapsto h(t,t)$ הייתה רציפה ב-$0$.
+        misconception: MC-c7-separate-continuity
+
+  - id: Q-7.3-iterated-value
+    type: numeric
+    objectives: [OBJ-7.3-3]
+    level: mid
+    prompt: >-
+      תהי $f(x,y)=\frac{2x^2-y^2}{x^2+3y^2}$ ל-$(x,y)\ne(0,0)$. חשבו את הגבול הנשנה
+      $\lim_{y\to0}\lim_{x\to0}f(x,y)$ (קודם $x\to0$ ב-$y\ne0$ קבוע, אחר כך $y\to0$). תשובה מדויקת (שבר; למשל בכתיב
+      7/5).
+    answer: -0.333333333333
+    tolerance: 0.001
     correctFeedback: >-
-      נכון. שימו לב לשלב האחרון: אילו $f^2(x_0)>0$, הרציפות הייתה נותנת קטע סביב $x_0$ שבו $f^2>\frac{f^2(x_0)}{2}$,
-      והאינטגרל היה חיובי.
+      נכון. לכל $y\ne0$, $x\mapsto f(x,y)$ רציפה ב-$0$ (מכנה $3y^2>0$), ולכן $\lim_{x\to0}f(x,y)=\frac{-y^2}{3y^2}$, כלומר
+      $\left(-\frac13\right)$, קבוע; והגבול כש-$y\to0$ הוא אותו קבוע. בסדר השני מקבלים $\lim_{x\to0}\frac{2x^2}{x^2}=2$.
+      שני גבולות נשנים שונים, ולפי טענה 7.3.2 (ד) ל-$f$ אין גבול בראשית.
     wrongFeedback: >-
-      התחילו מהקירוב, הוכיחו התכנסות במידה שווה של המכפלה, החליפו גבול ואינטגרל (בעזרת מה שהנתון נותן לכל
-      פולינום), ורק בסוף הסיקו ש-$f\equiv0$.
+      קבעו $y\ne0$ והציבו $x=0$: הפונקציה רציפה ב-$x=0$, כי המכנה שם $3y^2\ne0$. צמצמו את $y^2$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          2 הוא הגבול הנשנה בסדר ההפוך: קודם $y\to0$ (ב-$x$ קבוע), ואז $x\to0$. כאן הסדר הוא קודם $x\to0$. ושני הסדרים
+          נותנים תשובות שונות, וזו בדיוק הסיבה שאין גבול.
+        misconception: MC-c7-iterated-limit
+      - value: 0.25
+        feedback: >-
+          $\frac14$ הוא הערך על האלכסון $y=x$: $\frac{2x^2-x^2}{x^2+3x^2}$. הגבול הנשנה אינו גבול לאורך מסילה אחת; הוא
+          תהליך בשני שלבים, קודם על כל קו אופקי $y=$ קבוע.
+        misconception: MC-c7-iterated-limit
+      - value: 0
+        feedback: >-
+          המונה והמכנה מאותו סדר ($y^2$), ולכן היחס אינו שואף ל-0: הציבו $x=0$ ב-$y\ne0$ קבוע וצמצמו.
+        misconception: MC-c7-zero-denominator
+
+  - id: Q-7.3-inner-missing
+    type: twotier
+    objectives: [OBJ-7.3-3, OBJ-7.3-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נגדיר $f(x,y)=(x+y)\sin\frac1x\sin\frac1y$ כש-$xy\ne0$, ו-$f(x,y)=0$ כש-$xy=0$. לכל $y$ עם $\sin\frac1y\ne0$
+      הגבול הפנימי $\lim_{x\to0}f(x,y)$ אינו קיים. האם $\lim_{(x,y)\to(0,0)}f(x,y)=0$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: >-
+          נכון. הגבול קיים ושווה ל-0, אף שהגבולות הפנימיים אינם קיימים (בשביל רוב ה-$y$), ולכן גם הגבול הנשנה אינו
+          קיים.
+      - text: לא
+        feedback: >-
+          מה שחסר כאן הוא הגבולות הפנימיים, לא הגבול. $|f(x,y)|\le|x|+|y|$, ולכן $f$ קרובה ל-0 בכל נקודה קרובה
+          לראשית.
+        misconception: MC-c7-iterated-must-exist
+    reasons:
+      - text: '$|f(x,y)|\le|x|+|y|\le\sqrt2\,\|(x,y)\|$, חסם שתלוי רק במרחק ושואף ל-0'
+        correct: true
+        feedback: >-
+          בדיוק: $|\sin|\le1$, ולפי טענה 7.1.4, $|x|+|y|\le\sqrt2\,\|(x,y)\|$. לפי טענה 7.3.4 (א) הגבול 0. טענה 7.3.2 (ד)
+          **מניחה** שהגבולות הפנימיים קיימים, ואינה אומרת שהם חייבים להתקיים.
+      - text: 'אין גבול, כי לפי טענה 7.3.2 (ד) הגבול שווה לגבול הנשנה, והגבול הנשנה אינו קיים'
+        feedback: >-
+          טענה 7.3.2 (ד) חלה רק כשהגבולות הפנימיים קיימים, וכאן הם אינם קיימים. כמו $x\sin\frac1y$ בטענה 7.3.2 (ג): גבול
+          פנימי שאינו קיים אינו שולל גבול.
+        misconception: MC-c7-iterated-must-exist
+      - text: 'הגבול 0 כי על הצירים $f=0$'
+        feedback: >-
+          ההגדרה אכן נותנת 0 על הצירים, אבל שתי מסילות אינן מוכיחות גבול ($\frac{xy}{x^2+y^2}$ היא 0 על הצירים ואין לה
+          גבול). המסקנה נכונה, הנימוק לא: מה שמוכיח הוא החסם.
+        misconception: MC-c7-paths-prove-limit

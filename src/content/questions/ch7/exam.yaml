@@ -1,351 +1,574 @@
-# Chapter 7 (bridge to Advanced Infi 1, beyond the 80132 syllabus) — exam questions in the style of an 80132 final
-# (original questions, not from a real exam). Each is worth 25 points in lettered parts, with at least one open part
-# graded against a model solution. Numbers recomputed in screens/tools/recompute-ch7.py.
+# Chapter 7 exam questions in the style of an 80132 final (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution and a rubric.
+# Together: limits and continuity, differentiability, gradient and chain rule, mean value, Schwarz.
+# Numbers recomputed with sympy (.venv) on 2026-12-09.
 chapter: 7
 questions:
   - id: Q-7-exam-1
     type: exam
-    title: קפיצות של פונקציה מונוטונית
+    title: רציפה, גזירה בכל כיוון, ואינה דיפרנציאבילית
     prompt: >-
-      תהי $f:[0,1]\to\mathbb{R}$ פונקציה עולה (לא בהכרח ממש), ותהי $D$ קבוצת הנקודות ב-$(0,1)$ שבהן $f$ אינה רציפה.
-    parts:
-      - label: א
-        points: 11
-        type: open
-        objectives: [OBJ-7.1-3, OBJ-7.1-1]
-        prompt: 'הוכיחו ש-$D$ סופית או בת מנייה.'
-        solution:
-          - kind: given
-            text: '$f$ עולה ב-$[0,1]$, ו-$D\subseteq(0,1)$ קבוצת נקודות האי-רציפות שלה.'
-          - kind: goal
-            text: '$D$ סופית או בת מנייה.'
-          - kind: idea
-            text: >-
-              בכל נקודת אי-רציפות יש קפיצה: קטע פתוח לא ריק בין הגבול השמאלי לימני. הקטעים של נקודות שונות זרים, ולכן
-              בחירה של רציונלי בכל קטע היא פונקציה חד-חד-ערכית מ-$D$ לתוך $\mathbb{Q}$.
-          - kind: definition
-            text: 'לכל $c\in(0,1)$: $f(c^-)=\sup_{x<c}f(x)$ ו-$f(c^+)=\inf_{x>c}f(x)$.'
-          - kind: step
-            text: >-
-              הקבוצה $\{f(x):0\le x<c\}$ לא ריקה וחסומה מלעיל על ידי $f(c)$ (כי $f$ עולה), ולכן לפי אקסיומת השלמות
-              $f(c^-)$ קיים ו-$f(c^-)\le f(c)$; באותה דרך, עם אינפימום, $f(c)\le f(c^+)$.
-          - kind: step
-            text: >-
-              $f(c^-)$ הוא הגבול משמאל: יהי $\varepsilon>0$; לפי אפיון הסופרמום יש $x_0<c$ עם
-              $f(x_0)>f(c^-)-\varepsilon$, ולכל $x\in(x_0,c)$ מתקיים $f(c^-)-\varepsilon<f(x_0)\le f(x)\le f(c^-)$.
-              לגבול מימין הטיעון זהה, עם אינפימום.
-          - kind: step
-            text: >-
-              אם $f(c^-)=f(c^+)$ אז שניהם שווים ל-$f(c)$ (כי $f(c)$ ביניהם), כלומר שני הגבולות החד-צדדיים שווים ל-$f(c)$
-              ו-$f$ רציפה ב-$c$. לכן לכל $c\in D$: $f(c^-)<f(c^+)$.
-          - kind: step
-            text: 'לכל $c\in D$ נבחר רציונלי $q_c$ בקטע $\left(f(c^-),f(c^+)\right)$, לפי צפיפות הרציונליים.'
-          - kind: step
-            text: >-
-              יהיו $c<d$ ב-$D$, ויהי $x\in(c,d)$. מכיוון ש-$x>c$ ו-$x<d$: $f(c^+)\le f(x)\le f(d^-)$. לכן
-              $q_c<f(c^+)\le f(d^-)<q_d$. ההתאמה $c\mapsto q_c$ עולה ממש, ובפרט חד-חד-ערכית.
-          - kind: theorem
-            text: >-
-              $D$ מתאימה חד-חד-ערכית לתמונה $\{q_c:c\in D\}\subseteq\mathbb{Q}$, ותת-קבוצה של קבוצה בת מנייה סופית או
-              בת מנייה.
-          - kind: result
-            text: 'קבוצת נקודות האי-רציפות של פונקציה עולה ב-$(0,1)$ סופית או בת מנייה.'
-        rubric:
-          - text: מגדירים את הגבולות החד-צדדיים ומוכיחים שהם קיימים בעזרת סופרמום ואינפימום
-            weight: 2
-          - text: מראים שבנקודת אי-רציפות הגבול השמאלי קטן ממש מהימני
-            weight: 2
-          - text: בוחרים רציונלי בכל קפיצה ומוכיחים שהקטעים של נקודות שונות זרים
-            weight: 5
-          - text: מסיקים מהפונקציה החד-חד-ערכית לתוך הרציונליים שהקבוצה סופית או בת מנייה
-            weight: 2
-
-      - label: ב
-        points: 5
-        type: numeric
-        objectives: [OBJ-7.1-3]
-        prompt: >-
-          נניח $f(0)=0$ ו-$f(1)=2$. מהו המספר הגדול ביותר האפשרי של נקודות $c\in(0,1)$ עם
-          $f(c^+)-f(c^-)\ge\frac15$?
-        answer: 10
-        tolerance: 0.001
-        correctFeedback: >-
-          נכון. לפי סעיף א הקטעים $\left(f(c^-),f(c^+)\right)$ זרים ומוכלים ב-$[0,2]$, ולכן $m$ נקודות כאלה נותנות
-          $\frac m5\le2$, כלומר $m\le10$; ופונקציית מדרגות עם עשר קפיצות של $\frac15$ מקבלת את החסם.
-        wrongFeedback: 'סכום כל הקפיצות קטן או שווה ל-$f(1)-f(0)$.'
-        commonWrong:
-          - value: 5
-            feedback: 'זה המספר עבור עלייה כוללת $1$; כאן $f(1)-f(0)=2$.'
-          - value: 11
-            feedback: 'אחת-עשרה קפיצות של $\frac15$ לפחות מצטברות ל-$\frac{11}{5}>2$.'
-
-      - label: ג
-        points: 9
-        type: twotier
-        objectives: [OBJ-7.1-3, OBJ-7.1-1]
-        prompt: >-
-          האם יש פונקציה עולה $f:[0,1]\to\mathbb{R}$ שקבוצת נקודות האי-רציפות שלה ב-$(0,1)$ היא בדיוק
-          $\mathbb{Q}\cap(0,1)$?
-        choices:
-          - text: כן
-            correct: true
-            feedback: 'נכון. קבוצת נקודות האי-רציפות חייבת להיות סופית או בת מנייה, אבל יכולה להיות צפופה.'
-          - text: 'לא: קבוצה צפופה של אי-רציפויות סותרת את סעיף א'
-            feedback: >-
-              סעיף א אומר רק שהקבוצה סופית או בת מנייה, ו-$\mathbb{Q}\cap(0,1)$ בת מנייה. צפיפות אינה גודל.
-            misconception: MC-c7-dense-not-countable
-        reasons:
-          - text: 'מסדרים $\mathbb{Q}\cap(0,1)=\{q_1,q_2,\dots\}$ ומגדירים $f(x)=\sum_{n:\ q_n\le x}2^{-n}$: הפונקציה עולה, קופצת ב-$2^{-n}$ בכל $q_n$, ורציפה בכל אי-רציונלי'
-            correct: true
-            feedback: >-
-              בדיוק. ליד אי-רציונלי $x$: לכל $N$ יש $\delta$ שהקטע $(x-\delta,x+\delta)$ אינו מכיל אף אחד מ-$q_1,\dots,q_N$,
-              ואז $|f(y)-f(x)|\le\sum_{n>N}2^{-n}=2^{-N}$ שם. ב-$q_n$: $f(q_n)-f(q_n^-)\ge2^{-n}$.
-          - text: 'בין שתי נקודות אי-רציפות של פונקציה עולה יש תמיד קטע שבו היא רציפה'
-            feedback: 'בדוגמה של הנימוק הנכון, בכל קטע יש רציונליים, ולכן אין קטע של רציפות.'
-            misconception: MC-c7-monotone-jumps-uncountable
-          - text: 'קבוצת נקודות האי-רציפות של פונקציה עולה סופית'
-            feedback: 'לא: $\sum_{n:\,1/n\le x}2^{-n}$ קופצת בכל $\frac1n$, אינסוף נקודות.'
-
-  - id: Q-7-exam-2
-    type: exam
-    title: מידה אפס, קבוצת קנטור ומשפט לבג
-    prompt: >-
-      $C_0=[0,1]$, ו-$C_{n+1}$ מתקבלת מ-$C_n$ בהוצאת השליש האמצעי הפתוח מכל אחד מהקטעים שלה, כך ש-$C_n$ איחוד של
-      $2^n$ קטעים סגורים זרים שאורך כל אחד $3^{-n}$. קבוצת קנטור היא $C=\bigcap_{n=0}^{\infty}C_n$.
+      תהי $f:\mathbb{R}^2\to\mathbb{R}$ המוגדרת על ידי $f(x,y)=\frac{x^3-3xy^2}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$, ו-$f(0,0)=0$.
     parts:
       - label: א
         points: 4
         type: numeric
-        objectives: [OBJ-7.2-1]
-        prompt: 'מהו סכום האורכים של הקטעים של $C_4$? תשובה מדויקת (שבר).'
-        answer: 0.197530864198
+        objectives: [OBJ-7.4-1]
+        prompt: >-
+          חשבו מההגדרה את $\frac{\partial f}{\partial x}(0,0)$.
+        answer: 1
         tolerance: 0.001
-        correctFeedback: 'נכון: $2^4\cdot3^{-4}=\left(\frac23\right)^4=\frac{16}{81}$.'
-        wrongFeedback: '$2^n$ קטעים, כל אחד באורך $3^{-n}$.'
-        commonWrong:
-          - value: 0.802469135802
-            feedback: '$\frac{65}{81}$ הוא סכום האורכים שהוצאו עד השלב הרביעי, לא מה שנשאר.'
-          - value: 0.0123456790123
-            feedback: '$\frac1{81}$ הוא האורך של קטע אחד. יש $16$ כאלה.'
-
-      - label: ב
-        points: 11
-        type: open
-        objectives: [OBJ-7.2-1, OBJ-7.1-1]
-        prompt: >-
-          הוכיחו: אם $A_1,A_2,A_3,\dots\subseteq\mathbb{R}$ קבוצות ממידה אפס, אז $A=\bigcup_{k=1}^{\infty}A_k$ ממידה אפס.
-        solution:
-          - kind: given
-            text: 'לכל $k\in\mathbb{N}$ הקבוצה $A_k$ ממידה אפס, ו-$A=\bigcup_kA_k$.'
-          - kind: goal
-            text: 'לכל $\varepsilon>0$ יש סדרה של קטעים פתוחים שמכסה את $A$ וסכום אורכיהם קטן מ-$\varepsilon$.'
-          - kind: idea
-            text: >-
-              מקצים ל-$A_k$ "תקציב" $\frac{\varepsilon}{2^{k+1}}$, ומסדרים את כל הקטעים של כל הכיסויים בסדרה אחת
-              בעזרת ההתאמה בין $\mathbb{N}$ ל-$\mathbb{N}\times\mathbb{N}$.
-          - kind: step
-            text: >-
-              יהי $\varepsilon>0$. לכל $k$ יש, לפי ההגדרה עם $\frac{\varepsilon}{2^{k+1}}$, קטעים פתוחים
-              $I_{k,1},I_{k,2},\dots$ שמכסים את $A_k$ עם $\sum_{j=1}^{\infty}|I_{k,j}|<\frac{\varepsilon}{2^{k+1}}$.
-          - kind: theorem
-            text: >-
-              $\mathbb{N}\times\mathbb{N}$ בת מנייה (שיעור 7.1): יש $\varphi:\mathbb{N}\to\mathbb{N}\times\mathbb{N}$
-              חד-חד-ערכית ועל.
-          - kind: definition
-            text: 'נגדיר $J_m=I_{\varphi(m)}$ לכל $m\in\mathbb{N}$.'
-          - kind: step
-            text: >-
-              הסדרה $(J_m)$ מכסה את $A$: אם $x\in A$ אז $x\in A_k$ עבור $k$ כלשהו, ולכן $x\in I_{k,j}$ עבור $j$ כלשהו,
-              כלומר $x\in J_m$ עם $m=\varphi^{-1}(k,j)$.
-          - kind: computation
-            text: >-
-              יהי $M\in\mathbb{N}$, ויהי $K$ הגדול מבין כל הרכיבים של $\varphi(1),\dots,\varphi(M)$. כל הזוגות
-              $\varphi(1),\dots,\varphi(M)$ שונים ונמצאים ב-$\{1,\dots,K\}^2$, ולכן
-              $\sum_{m=1}^{M}|J_m|\le\sum_{k=1}^{K}\sum_{j=1}^{K}|I_{k,j}|\le\sum_{k=1}^{K}\frac{\varepsilon}{2^{k+1}}<\frac\varepsilon2$.
-          - kind: step
-            text: >-
-              הסכומים החלקיים של הטור החיובי $\sum_m|J_m|$ חסומים ב-$\frac\varepsilon2$, ולכן הוא מתכנס וסכומו לכל
-              היותר $\frac\varepsilon2<\varepsilon$.
-          - kind: result
-            text: '$A=\bigcup_kA_k$ ממידה אפס.'
-        rubric:
-          - text: מחלקים את אפסילון בין הקבוצות כך שסכום החלקים קטן מאפסילון (למשל אפסילון חלקי 2 בחזקת k ועוד 1)
-            weight: 3
-          - text: מסדרים את כל הקטעים בסדרה אחת בעזרת מנייה של זוגות של טבעיים
-            weight: 3
-          - text: מוכיחים שהסדרה מכסה את האיחוד
-            weight: 2
-          - text: חוסמים את סכום האורכים בעזרת הסכומים החלקיים של טור חיובי
-            weight: 3
-
-      - label: ג
-        points: 10
-        type: open
-        objectives: [OBJ-7.2-2, OBJ-7.2-1]
-        prompt: >-
-          תהי $g=\mathbf{1}_C$ ($g(x)=1$ ל-$x\in C$ ו-$g(x)=0$ ל-$x\in[0,1]\setminus C$). הוכיחו ש-$g$ אינטגרבילית
-          ב-$[0,1]$ ושהאינטגרל שלה $0$.
-        solution:
-          - kind: given
-            text: '$g=\mathbf{1}_C$ על $[0,1]$.'
-          - kind: goal
-            text: '$g$ אינטגרבילית רימן ו-$\int_0^1g=0$.'
-          - kind: idea
-            text: >-
-              לפי משפט לבג מספיק ש-$g$ חסומה ושנקודות האי-רציפות שלה בקבוצה ממידה אפס: הן כולן ב-$C$, ו-$C$ ממידה אפס.
-              את הערך נותנים הסכומים התחתונים, שכולם $0$ כי $C$ אינה מכילה קטע.
-          - kind: step
-            text: >-
-              $C$ ממידה אפס: יהי $\varepsilon>0$ ונבחר $n$ עם $2\left(\frac23\right)^n<\varepsilon$. כל אחד מ-$2^n$
-              הקטעים $[a,a+3^{-n}]$ של $C_n$ מוכל בקטע הפתוח $\left(a-\frac{3^{-n}}{2},a+\frac{3^{-n}\cdot3}{2}\right)$
-              שאורכו $2\cdot3^{-n}$. אלה $2^n$ קטעים פתוחים (משלימים לסדרה בקטעים ריקים) שמכסים את $C_n\supseteq C$
-              וסכום אורכיהם $2\left(\frac23\right)^n<\varepsilon$.
-          - kind: step
-            text: >-
-              $g$ רציפה בכל $x\in[0,1]\setminus C$: יש $n$ עם $x\notin C_n$. $C_n$ איחוד סופי של קטעים סגורים שאינם
-              מכילים את $x$, ולכן המרחק $\delta$ מ-$x$ לכל אחד מהם חיובי, וגם המינימום על מספר סופי. לכל $y\in[0,1]$
-              עם $|y-x|<\delta$: $y\notin C_n$, לכן $y\notin C$ ו-$g(y)=0=g(x)$.
-          - kind: step
-            text: >-
-              לכן קבוצת נקודות האי-רציפות של $g$ מוכלת ב-$C$, ותת-קבוצה של קבוצה ממידה אפס ממידה אפס (אותו כיסוי).
-              בנוסף $0\le g\le1$, כלומר $g$ חסומה.
-          - kind: theorem
-            text: 'לפי משפט לבג $g$ אינטגרבילית רימן ב-$[0,1]$.'
-          - kind: step
-            text: >-
-              $C$ אינה מכילה קטע באורך חיובי $\ell$: נבחר $n$ עם $3^{-n}<\ell$. קטע שמוכל ב-$C_n$ אינו פוגש שני קטעים
-              שונים של $C_n$ (אחרת הוא מכיל את הפער הפתוח ביניהם, שאינו ב-$C_n$), ולכן מוכל בקטע אחד, שאורכו
-              $3^{-n}<\ell$.
-          - kind: computation
-            text: >-
-              לכל חלוקה $P=\{x_0<\dots<x_m\}$ של $[0,1]$, בכל קטע $[x_{i-1},x_i]$ יש נקודה שאינה ב-$C$, ולכן
-              $\inf_{[x_{i-1},x_i]}g=0$ ו-$L(g,P)=0$. מכיוון ש-$g$ אינטגרבילית,
-              $\int_0^1g=\sup_PL(g,P)=0$.
-          - kind: result
-            text: '$\mathbf{1}_C$ אינטגרבילית ב-$[0,1]$ ו-$\int_0^1\mathbf{1}_C=0$, אף ש-$C$ אינה בת מנייה.'
-        rubric:
-          - text: מוכיחים שקבוצת קנטור ממידה אפס בכיסוי מפורש בקטעים פתוחים
-            weight: 3
-          - text: מוכיחים שהפונקציה רציפה בכל נקודה מחוץ לקבוצת קנטור
-            weight: 3
-          - text: מצטטים את משפט לבג עם ההנחה שהפונקציה חסומה
-            weight: 2
-          - text: מחשבים את האינטגרל בעזרת סכומי דרבו תחתונים שכולם אפס
-            weight: 2
-
-  - id: Q-7-exam-3
-    type: exam
-    title: פולינומי ברנשטיין ומומנטים
-    prompt: >-
-      לפונקציה $f$ על $[0,1]$ פולינום ברנשטיין ה-$n$ הוא
-      $$B_nf(x)=\sum_{k=0}^{n}f\left(\tfrac kn\right)\binom nk x^k(1-x)^{n-k}.$$
-    parts:
-      - label: א
-        points: 5
-        type: expr
-        objectives: [OBJ-7.3-2]
-        prompt: 'חשבו את $B_3f$ עבור $f(x)=x^2$ (במשתנה x).'
-        answer: '2*x^2/3 + x/3'
-        answerTex: '$B_3f(x)=\frac{2x^2+x}{3}=x^2+\frac{x(1-x)}{3}$'
-        variables: [x]
-        domain: [0, 1]
         correctFeedback: >-
-          נכון. $f\left(\frac k3\right)=0,\frac19,\frac49,1$ והמשקלים $(1-x)^3,\ 3x(1-x)^2,\ 3x^2(1-x),\ x^3$:
-          $\frac{x(1-x)^2}{3}+\frac{4x^2(1-x)}{3}+x^3=\frac{x+2x^2}{3}$.
-        wrongFeedback: 'הציבו $k=0,1,2,3$ ופשטו, או השתמשו בזהות $B_n\left(x^2\right)=x^2+\frac{x(1-x)}{n}$.'
+          נכון. $f(t,0)=\frac{t^3}{t^2}=t$, ולכן המנה $\frac{f(t,0)-f(0,0)}t$ שווה 1 לכל $t\ne0$. באותו חישוב $f(0,t)=0$,
+          ו-$\frac{\partial f}{\partial y}(0,0)=0$.
+        wrongFeedback: >-
+          הציבו $y=0$: מהי $f(t,0)$, ומהי המנה $\frac{f(t,0)-f(0,0)}{t}$?
         commonWrong:
-          - expr: 'x^2'
-            feedback: '$B_n$ אינו משחזר את $x^2$; הוא מוסיף $\frac{x(1-x)}{n}$.'
-            misconception: MC-c7-bernstein-interpolates
-          - expr: 'x^2 + x*(1-x)/2'
-            feedback: 'זה $B_2f$. כאן $n=3$: $x^2+\frac{x(1-x)}{3}$.'
-
-      - label: ב
-        points: 4
-        type: numeric
-        standalone: false
-        objectives: [OBJ-7.3-1, OBJ-7.4-3]
-        prompt: 'חשבו את המרחק במידה שווה $\sup_{x\in[0,1]}|B_3f(x)-f(x)|$ עבור $f(x)=x^2$. תשובה מדויקת.'
-        answer: 0.0833333333333
-        tolerance: 0.001
-        correctFeedback: 'נכון: $\frac{x(1-x)}{3}$ מקבלת מקסימום ב-$\frac12$, שם ערכה $\frac{1}{12}$. באופן כללי $\frac1{4n}\to0$.'
-        wrongFeedback: 'מצאו את המקסימום של $\frac{x(1-x)}{3}$ ב-$[0,1]$.'
-        commonWrong:
-          - value: 0.25
-            feedback: '$\frac14$ הוא המקסימום של $x(1-x)$; יש לחלק עוד ב-$3$.'
           - value: 0
-            feedback: '$B_3f\ne f$: ההפרש מתאפס רק בקצוות.'
-            misconception: MC-c7-bernstein-interpolates
+            feedback: >-
+              0 הוא $f(0,0)$, וגם הגבול של $f(t,0)$ כש-$t\to0$. הנגזרת היא הגבול של **המנה**, וכאן $f(t,0)=t$.
+            misconception: MC-c7-value-vs-derivative
+
+      - label: ב
+        points: 5
+        type: numeric
+        objectives: [OBJ-7.4-1, OBJ-7.5-2]
+        prompt: >-
+          חשבו מההגדרה את $D_vf(0,0)$ עבור $v=\left(\tfrac35,\tfrac45\right)$. תשובה מדויקת (שבר; למשל בכתיב 7/20).
+        answer: -0.936
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון: $D_vf(0,0)=-\frac{117}{125}$. לווקטור יחידה $v$ ול-$t\ne0$:
+          $$\frac{f(tv)}t=\frac{t^3(v_1^3-3v_1v_2^2)}{t\cdot t^2(v_1^2+v_2^2)}=v_1^3-3v_1v_2^2,$$
+          וכאן $\frac{27}{125}-\frac{144}{125}$.
+        wrongFeedback: >-
+          כתבו את $f(tv)$, השתמשו ב-$v_1^2+v_2^2=1$ במכנה, וחלקו ב-$t$.
+        commonWrong:
+          - value: 0.6
+            feedback: >-
+              $\frac35=\langle\nabla f(0,0),v\rangle$ עם $\nabla f(0,0)=(1,0)$. הנוסחה הזו נכונה רק לפונקציה דיפרנציאבילית
+              (משפט 7.7.1), וזה בדיוק מה שסעיף ג בודק. חשבו מההגדרה.
+            misconception: MC-c7-partials-imply-differentiable
+          - value: 0.936
+            feedback: >-
+              בדקו את הסימן: $3v_1v_2^2=\frac{144}{125}$ גדול מ-$v_1^3=\frac{27}{125}$.
 
       - label: ג
         points: 11
         type: open
-        objectives: [OBJ-7.3-3, OBJ-7.3-1]
+        objectives: [OBJ-7.3-2, OBJ-7.7-2]
         prompt: >-
-          תהי $f$ רציפה ב-$[0,1]$ עם $\int_0^1f(x)x^k\,dx=0$ לכל $k=0,1,2,\dots$. הוכיחו ש-$f\equiv0$. מותר להשתמש
-          במשפט הקירוב של ויירשטראס.
+          הוכיחו ש-$f$ רציפה ב-$(0,0)$, ושהיא **אינה** דיפרנציאבילית שם.
         solution:
           - kind: given
-            text: '$f$ רציפה ב-$[0,1]$, ו-$\int_0^1f(x)x^k\,dx=0$ לכל $k\ge0$.'
+            text: >-
+              $f(x,y)=\frac{x^3-3xy^2}{x^2+y^2}$ מחוץ לראשית, $f(0,0)=0$. נסמן $\rho=\|(x,y)\|$.
           - kind: goal
-            text: '$f(x)=0$ לכל $x\in[0,1]$.'
+            text: >-
+              (1) $\lim_{(x,y)\to(0,0)}f(x,y)=0$. (2) אין העתקה לינארית $T$ עם
+              $\frac{|f(h)-f(0)-Th|}{\|h\|}\to0$ כש-$h\to0$.
           - kind: idea
             text: >-
-              $f$ "ניצבת" לכל הפולינומים. נקרב את $f$ בפולינום, ונקבל שהיא ניצבת לעצמה: $\int_0^1f^2=0$.
+              לרציפות: חסם שתלוי רק ב-$\rho$ ושואף ל-0. לאי-הדיפרנציאביליות: אילו $f$ הייתה דיפרנציאבילית, הנגזרות
+              הכיווניות שלה בראשית היו תלויות לינארית בכיוון (משפט 7.7.1). מחשבים אותן ומראים שאינן כאלה.
           - kind: step
-            text: 'מלינאריות האינטגרל: $\int_0^1f(x)p(x)\,dx=0$ לכל פולינום $p(x)=\sum_ka_kx^k$.'
-          - kind: theorem
             text: >-
-              לפי משפט הקירוב יש פולינומים $p_n$ עם $\varepsilon_n=\sup_{[0,1]}|f-p_n|\to0$. לפי משפט ויירשטראס (מאינפי 1)
-              $M=\max_{[0,1]}|f|$ קיים.
+              לפי טענה 7.1.4, $|x|,|y|\le\rho$, ולכן $|x^3-3xy^2|=|x|\,|x^2-3y^2|\le\rho\cdot3\rho^2$. מחוץ לראשית
+              $|f(x,y)-0|\le\frac{3\rho^3}{\rho^2}=3\rho$, ו-$3\rho\to0$. לפי טענה 7.3.4(א) $\lim_{(x,y)\to(0,0)}f(x,y)=0$,
+              וזה $f(0,0)$, ולכן לפי טענה 7.2.5(ג) $f$ רציפה בראשית.
           - kind: computation
             text: >-
-              לפי המונוטוניות של האינטגרל (שיעור 1.4):
-              $\int_0^1f^2=\left|\int_0^1f^2-\int_0^1fp_n\right|=\left|\int_0^1f(f-p_n)\right|\le\int_0^1|f|\,|f-p_n|\le M\varepsilon_n$.
-          - kind: step
-            text: '$\int_0^1f^2$ אינו תלוי ב-$n$, אי-שלילי, וקטן או שווה ל-$M\varepsilon_n\to0$; לכן $\int_0^1f^2=0$.'
-          - kind: step
+              לווקטור יחידה $v$ ול-$t\ne0$: $\frac{f(tv)-f(0)}t=v_1^3-3v_1v_2^2$ (החישוב של סעיף ב). לכן $D_vf(0,0)$ קיימת
+              לכל $v$ ושווה $v_1^3-3v_1v_2^2$; בפרט $\nabla f(0,0)=(1,0)$.
+          - kind: theorem
             text: >-
-              נניח בשלילה ש-$f(x_0)\ne0$, ונסמן $c=f(x_0)^2>0$. $f^2$ רציפה, ולכן יש $\delta\in\left(0,\frac12\right]$
-              עם $f^2>\frac c2$ בקטע $I=[x_0-\delta,x_0+\delta]\cap[0,1]$, שאורכו לפחות $\delta$. מכיוון ש-$f^2\ge0$,
-              לפי אדיטיביות ומונוטוניות $\int_0^1f^2\ge\int_If^2\ge\frac c2\delta>0$, סתירה.
+              אילו $f$ הייתה דיפרנציאבילית בראשית, לפי משפט 7.7.1 היה מתקיים לכל וקטור יחידה $v$:
+              $D_vf(0,0)=J_f(0,0)v=v_1$.
+          - kind: check
+            text: >-
+              בכיוון $v=\left(\tfrac35,\tfrac45\right)$: $D_vf(0,0)=-\frac{117}{125}$, ואילו $v_1=\frac35$. סתירה.
           - kind: result
-            text: '$f\equiv0$ ב-$[0,1]$.'
+            text: >-
+              $f$ רציפה בראשית ויש לה שם נגזרת כיוונית בכל כיוון, אבל $v\mapsto D_vf(0,0)$ אינה לינארית, ולכן $f$ אינה
+              דיפרנציאבילית ב-$(0,0)$ (מסקנה 7.7.2 (1)).
         rubric:
-          - text: מסיקים מלינאריות שהאינטגרל של f כפול כל פולינום מתאפס
-            weight: 2
-          - text: מקרבים את f בפולינומים במידה שווה וחוסמים את ההפרש באינטגרל בעזרת הסופרמום
-            weight: 4
-          - text: מסיקים שהאינטגרל של f בריבוע הוא אפס
-            weight: 2
-          - text: מוכיחים מרציפות שפונקציה רציפה אי-שלילית עם אינטגרל אפס מתאפסת
+          - text: חסם על הערך המוחלט של f שתלוי רק במרחק מהראשית ושואף ל-0, ומסקנת הרציפות
             weight: 3
+          - text: >-
+              חישוב נכון מההגדרה של $D_vf(0,0)=v_1^3-3v_1v_2^2$, או של המנה לאורך כיוון מסוים
+            weight: 3
+          - text: >-
+              שימוש נכון במשפט 7.7.1: דיפרנציאבילית גוררת $D_vf(0,0)=J_f(0,0)v$, והמועמד היחיד בנוי מהנגזרות החלקיות
+            weight: 3
+          - text: כיוון מפורש שבו מתקבלת סתירה, או מסילה שעליה מנת השארית אינה שואפת ל-0
+            weight: 2
 
       - label: ד
         points: 5
         type: twotier
-        objectives: [OBJ-7.3-3]
+        objectives: [OBJ-7.10-2]
+        qualitative: true
         prompt: >-
-          נכון או לא נכון: אם $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^k\,dx=0$ לכל $k=0,1,\dots,100$, אז $f\equiv0$.
+          תהי $\gamma(t)=(t,t)$. נכון או לא נכון: $(f\circ\gamma)'(0)=\big\langle\nabla f(0,0),\gamma'(0)\big\rangle$.
         choices:
-          - text: לא נכון
+          - text: 'לא נכון'
             correct: true
-            feedback: 'נכון. מספר סופי של מומנטים אינו מספיק.'
-          - text: נכון
             feedback: >-
-              ההוכחה בסעיף ג צריכה פולינומים מכל מעלה. עם מעלה חסומה יש פולינום שאינו אפס שמקיים את כל התנאים.
-            misconception: MC-c7-finite-moments
+              נכון. $f(t,t)=\frac{t^3-3t^3}{2t^2}$, כלומר $f(\gamma(t))=-t$ לכל $t$, והנגזרת ב-0 היא המספר $(-1)$. ואילו
+              $\langle\nabla f(0,0),\gamma'(0)\rangle=\langle(1,0),(1,1)\rangle=1$.
+          - text: 'נכון'
+            feedback: >-
+              חשבו ישירות: $f(\gamma(t))=-t$, והנגזרת ב-0 היא $(-1)$, לא 1. כלל השרשרת אינו חל כאן.
+            misconception: MC-c7-chain-partials-enough
         reasons:
-          - text: 'ההעתקה $p\mapsto\left(\int_0^1p(x)x^k\,dx\right)_{k=0}^{100}$ מהפולינומים ממעלה $101$ לכל היותר (מרחב ממימד $102$) ל-$\mathbb{R}^{101}$ לינארית, ולכן יש לה גרעין לא טריוויאלי'
+          - text: '$f$ אינה דיפרנציאבילית בראשית (סעיף ג), ולכן למה 7.9.3 אינה חלה, והחישוב הישיר נותן ערך אחר'
             correct: true
             feedback: >-
-              בדיוק: פולינום $p\ne0$ בגרעין הוא דוגמה נגדית רציפה. במקרה הקטן, $6x^2-6x+1$ מקיים את התנאים עבור
-              $k=0,1$.
-          - text: 'לפי משפט הקירוב, $f$ מקורבת בפולינומים ממעלה $100$ לכל היותר'
+              בדיוק. זה המצב של טענה 7.10.4(א): הנגזרות החלקיות בראשית רואות רק את הצירים, והמסילה מגיעה לאורך האלכסון.
+          - text: 'הנגזרות החלקיות של $f$ בראשית קיימות, וזה מה שכלל השרשרת צריך'
             feedback: >-
-              משפט הקירוב אינו חוסם את המעלה: כדי לקרב טוב יותר צריך בדרך כלל מעלה גבוהה יותר. פולינומים ממעלה $100$
-              לכל היותר אינם מקרבים במידה שווה את $x^{101}$ כרצוננו.
-            misconception: MC-c7-finite-moments
-          - text: 'כבר $k=0$ נותן $\int_0^1f=0$, ולכן $f\equiv0$'
-            feedback: '$x-\frac12$ רציפה עם אינטגרל $0$ ואינה אפס.'
-            misconception: MC-c7-finite-moments
+              כלל השרשרת צריך שהפונקציה החיצונית תהיה דיפרנציאבילית בנקודה, לא רק שיהיו לה נגזרות חלקיות.
+            misconception: MC-c7-chain-partials-enough
+          - text: 'לאורך כל ישר דרך הראשית $f$ גזירה, ולכן הנוסחה נכונה לאורך ישרים'
+            feedback: >-
+              לאורך הישר $f\circ\gamma$ אכן גזירה, אבל הנגזרת שלה היא הנגזרת לאורך הווקטור $(1,1)$, שמחשבים מההגדרה,
+              ולא $\partial_xf+\partial_yf$: הנגזרות הכיווניות של $f$ בראשית אינן נקבעות מהנגזרות החלקיות.
+            misconception: MC-c7-directional-from-partials
+
+  - id: Q-7-exam-2
+    type: exam
+    title: כלל השרשרת, משפט אוילר ומישור משיק
+    prompt: >-
+      $F:\mathbb{R}^2\to\mathbb{R}^2$, $F(x,y)=(x^2-y^2,\ 2xy)$, ו-$g(u,v)=uv$. נסמן $h=g\circ F$.
+    parts:
+      - label: א
+        points: 11
+        type: open
+        objectives: [OBJ-7.10-1]
+        prompt: >-
+          נסחו והוכיחו את כלל השרשרת: אם $f:\mathbb{R}^n\to\mathbb{R}^m$ דיפרנציאבילית ב-$a$ ו-$G:\mathbb{R}^m\to\mathbb{R}^k$
+          דיפרנציאבילית ב-$f(a)$, אז $G\circ f$ דיפרנציאבילית ב-$a$, ו-$D(G\circ f)(a)=DG(f(a))\circ Df(a)$.
+        solution:
+          - kind: given
+            text: >-
+              $b=f(a)$, $A=Df(a)$, $B=DG(b)$. לפי הגדרה 7.6.1, $f(a+h)=b+Ah+r(h)$ עם $\frac{\|r(h)\|}{\|h\|}\to0$,
+              ו-$G(b+k)=G(b)+Bk+s(k)$ עם $\frac{\|s(k)\|}{\|k\|}\to0$.
+          - kind: goal
+            text: >-
+              $G(f(a+h))-G(b)-BAh=R(h)$ עם $\frac{\|R(h)\|}{\|h\|}\to0$.
+          - kind: idea
+            text: >-
+              מציבים בקירוב של $G$ את התזוזה $k=f(a+h)-b$ ש-$f$ יוצרת. נשארות שתי שאריות: את הראשונה חוסמים בחסם
+              פרובניוס, ואת השנייה מעבירים מ"קטנה ביחס ל-$\|k\|$" ל"קטנה ביחס ל-$\|h\|$" בעזרת חסם $\|k\|\le C\|h\|$. כדי
+              לא לחלק ב-$\|k\|$ כש-$k=0$, משתמשים בפונקציה $\sigma$ שרציפה ב-0.
+          - kind: definition
+            text: >-
+              נגדיר $\sigma(k)=\frac{\|s(k)\|}{\|k\|}$ ל-$k\ne0$ ו-$\sigma(0)=0$. אז $\lim_{k\to0}\sigma(k)=0=\sigma(0)$, כלומר
+              $\sigma$ רציפה ב-0, ו-$\|s(k)\|=\sigma(k)\|k\|$ לכל $k$, כולל $k=0$, כי $s(0)=0$.
+          - kind: step
+            text: >-
+              נסמן $k(h)=f(a+h)-b=Ah+r(h)$. אז $G(f(a+h))=G(b)+Bk(h)+s(k(h))=G(b)+BAh+R(h)$, עם
+              $R(h)=Br(h)+s(k(h))$, כי $B$ לינארית.
+          - kind: step
+            text: >-
+              לפי משפט 7.7.1 ולמה 7.6.5(א), $\|Bx\|\le C_B\|x\|$ לכל $x$, עם $C_B=\|J_G(b)\|_F$. לכן
+              $\frac{\|Br(h)\|}{\|h\|}\le C_B\frac{\|r(h)\|}{\|h\|}\to0$.
+          - kind: step
+            text: >-
+              באותה דרך $\|Ax\|\le C_A\|x\|$ עם $C_A=\|J_f(a)\|_F$. מהגבול של $\frac{\|r(h)\|}{\|h\|}$ עם $\varepsilon=1$ יש
+              $\delta>0$ כך ש-$\|r(h)\|\le\|h\|$ כש-$0<\|h\|<\delta$, ושם, לפי אי-שוויון המשולש,
+              $\|k(h)\|\le(C_A+1)\|h\|$. בפרט $k(h)\to0$.
+          - kind: step
+            text: >-
+              לכן $\frac{\|s(k(h))\|}{\|h\|}=\sigma(k(h))\frac{\|k(h)\|}{\|h\|}\le(C_A+1)\,\sigma(k(h))$, והאגף הימני שואף
+              ל-0, כי $\sigma$ רציפה ב-0 ו-$k(h)\to0$ (טענה 7.2.6(ג)). זה נכון גם כש-$k(h)=0$ עבור $h\ne0$.
+          - kind: result
+            text: >-
+              לפי אי-שוויון המשולש $\frac{\|R(h)\|}{\|h\|}\to0$, ו-$BA$ לינארית. לכן $G\circ f$ דיפרנציאבילית ב-$a$, ולפי
+              משפט 7.6.2 $D(G\circ f)(a)=DG(f(a))\circ Df(a)$; במטריצות $J_{G\circ f}(a)=J_G(f(a))\,J_f(a)$.
+        rubric:
+          - text: ניסוח מלא של ההנחות (דיפרנציאביליות של f ב-a ושל G ב-f(a)) ושל המסקנה
+            weight: 2
+          - text: >-
+              כתיבת שתי ההגדרות עם השאריות, והצבת $k=f(a+h)-f(a)$
+            weight: 2
+          - text: >-
+              חסימת $Br(h)$ בחסם פרובניוס (למה 7.6.5), או בכל קבוע $C$ עם $\|Bx\|\le C\|x\|$
+            weight: 2
+          - text: >-
+              החסם $\|k\|\le C\|h\|$ והטיפול במקרה $k=0$ (הפונקציה $\sigma$ או טיעון שקול)
+            weight: 3
+          - text: >-
+              מסקנה מסודרת: מנת השארית שואפת ל-0, והדיפרנציאל הוא $BA$
+            weight: 2
+
+      - label: ב
+        points: 5
+        type: numeric
+        objectives: [OBJ-7.10-1]
+        prompt: >-
+          חשבו בעזרת כלל השרשרת את $\frac{\partial h}{\partial x}(2,1)$.
+        answer: 22
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. $F(2,1)=(3,4)$, $\nabla g(u,v)=(v,u)$ ולכן $\nabla g(3,4)=(4,3)$,
+          ו-$J_F(2,1)=\begin{pmatrix}4&-2\\2&4\end{pmatrix}$. לפי מסקנה 7.10.2,
+          $\nabla h(2,1)=\begin{pmatrix}4&3\end{pmatrix}J_F(2,1)=\begin{pmatrix}22&4\end{pmatrix}$. בדיקה: $h=2x^3y-2xy^3$,
+          ו-$\partial_xh=6x^2y-2y^3=24-2=22$.
+        wrongFeedback: >-
+          קודם $F(2,1)$, אחר כך $\nabla g$ **בנקודה הזו**, ואז מכפלה: השורה $\nabla g(F(a))$ כפול $J_F(a)$.
+        commonWrong:
+          - value: 8
+            feedback: >-
+              זה מתקבל עם $\nabla g(2,1)=(1,2)$: הגרדיאנט של $g$ חושב ב-$a$ במקום ב-$F(a)=(3,4)$.
+            misconception: MC-c7-chain-wrong-point
+          - value: 10
+            feedback: >-
+              זה הרכיב הראשון של $J_F(a)\,\nabla g(F(a))^{T}$, המכפלה בסדר ההפוך. המטריצה של הפונקציה הפנימית עומדת
+              מימין.
+            misconception: MC-c7-chain-order
+
+      - label: ג
+        points: 5
+        type: numeric
+        objectives: [OBJ-7.11-2]
+        prompt: >-
+          חשבו את $2\frac{\partial h}{\partial x}(2,1)+\frac{\partial h}{\partial y}(2,1)$ בעזרת משפט אוילר. (רמז: $h$
+          הומוגנית.)
+        answer: 48
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. $F(tx,ty)=t^2F(x,y)$ ו-$g(t^2u,t^2v)=t^4g(u,v)$, ולכן $h(tx,ty)=t^4h(x,y)$: $h$ הומוגנית מדרגה 4 (הגדרה
+          7.11.3), והיא פולינום, ולכן דיפרנציאבילית. לפי משפט 7.11.4(א)
+          $\langle(2,1),\nabla h(2,1)\rangle=4h(2,1)=4\cdot3\cdot4=48$. בדיקה: $2\cdot22+4=48$.
+        wrongFeedback: >-
+          מצאו את הדרגה של $h$: איזו חזקה של $t$ יוצאת מ-$h(tx,ty)$? אחר כך משפט אוילר.
+        commonWrong:
+          - value: 24
+            feedback: >-
+              זה $2h(2,1)$: לקחתם את הדרגה של $g$ או של $F$ בלבד. בהרכבה הדרגות נכפלות: $g(t^2F)=t^4g(F)$.
+            misconception: MC-c7-euler-any-function
+          - value: 12
+            feedback: >-
+              זה $h(2,1)$. משפט אוילר מכפיל אותו בדרגה, 4.
+            misconception: MC-c7-euler-any-function
+
+      - label: ד
+        points: 4
+        type: numeric
+        standalone: false
+        objectives: [OBJ-7.9-2]
+        prompt: >-
+          המישור המשיק לגרף של $h$ בנקודה $(2,1,h(2,1))$ חותך את ציר $z$ בנקודה $(0,0,c)$. מהו $c$?
+        answer: -36
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. $h(2,1)=3\cdot4=12$ ו-$\nabla h(2,1)=(22,4)$, ולפי הגדרה 7.9.5 המישור הוא $z=12+22(x-2)+4(y-1)$. בנקודה
+          $x=y=0$ מתקבל $z=12-44-4=-36$.
+        wrongFeedback: >-
+          כתבו $z=h(a)+\langle\nabla h(a),(x,y)-a\rangle$ עם $a=(2,1)$, והציבו $x=y=0$.
+        commonWrong:
+          - value: 12
+            feedback: >-
+              זה $h(2,1)$: כתבתם $z=h(a)+\langle\nabla h(a),(x,y)\rangle$, מישור שאינו עובר בנקודת ההשקה. צריך $(x,y)-a$.
+            misconception: MC-c7-tangent-plane-forget-point
+          - value: 60
+            feedback: >-
+              זה $12+44+4$: סימן הפוך. בהצבה $(x,y)=(0,0)$ מתקבל $(x,y)-a=(-2,-1)$.
+            misconception: MC-c7-tangent-plane-forget-point
+
+  - id: Q-7-exam-3
+    type: exam
+    title: משפט הערך הממוצע וחסמים
+    prompt: >-
+      בשאלה זו $U\subseteq\mathbb{R}^n$ קבוצה פתוחה, והנורמות אוקלידיות.
+    parts:
+      - label: א
+        points: 11
+        type: open
+        objectives: [OBJ-7.12-1, OBJ-7.12-3]
+        prompt: >-
+          (1) נסחו והוכיחו את משפט הערך הממוצע: אם $f:U\to\mathbb{R}$ דיפרנציאבילית בכל נקודה של $U$, ו-$a,b\in U$ עם
+          $[a,b]\subseteq U$, אז יש נקודה $c=a+\tau(b-a)$ עם $\tau\in(0,1)$ כך ש-$f(b)-f(a)=\langle\nabla f(c),b-a\rangle$.
+          (2) הסיקו: אם בנוסף $U$ קמורה ו-$\|\nabla f(x)\|\le M$ לכל $x\in U$, אז $|f(x)-f(y)|\le M\|x-y\|$ לכל $x,y\in U$.
+        solution:
+          - kind: given
+            text: >-
+              $f:U\to\mathbb{R}$ דיפרנציאבילית בכל נקודה של $U$, ו-$[a,b]\subseteq U$. אם $a=b$, כל $\tau$ מתאים, כי שני
+              האגפים 0; נניח $a\ne b$.
+          - kind: goal
+            text: >-
+              (1) $\tau\in(0,1)$ עם $f(b)-f(a)=\langle\nabla f(a+\tau(b-a)),b-a\rangle$. (2) תנאי ליפשיץ עם הקבוע $M$.
+          - kind: idea
+            text: >-
+              מצמצמים את $f$ לקטע: $\varphi(t)=f(a+t(b-a))$ היא פונקציה של משתנה אחד, ועליה חל משפט לגרנז'. הנגזרת שלה
+              היא מכפלה פנימית של הגרדיאנט עם הכיוון $b-a$.
+          - kind: step
+            text: >-
+              נגדיר $\gamma(t)=a+t(b-a)$. כל רכיב שלה גזיר בכל $t$, ו-$\gamma'(t)=b-a$. הקטע מוכל ב-$U$, ולכן
+              $\varphi=f\circ\gamma$ מוגדרת על $[0,1]$, עם $\varphi(0)=f(a)$ ו-$\varphi(1)=f(b)$.
+          - kind: step
+            text: >-
+              יהי $t_0\in[0,1]$. $U$ פתוחה, ולכן יש $r>0$ עם $B(\gamma(t_0),r)\subseteq U$. כש-$|t-t_0|<\frac r{\|b-a\|}$:
+              $\|\gamma(t)-\gamma(t_0)\|=|t-t_0|\,\|b-a\|<r$. לכן $\gamma$ מעבירה קטע פתוח סביב $t_0$ לתוך $U$.
+          - kind: theorem
+            text: >-
+              לפי למה 7.9.3 (נגזרת לאורך מסילה), $\varphi$ גזירה ב-$t_0$ ו-$\varphi'(t_0)=\langle\nabla f(\gamma(t_0)),b-a\rangle$.
+              זה נכון לכל $t_0\in[0,1]$, ולכן $\varphi$ גזירה ב-$(0,1)$ ורציפה ב-$[0,1]$.
+          - kind: theorem
+            text: >-
+              לפי משפט לגרנז' (משפט 6.6.1 באינפי 1) יש $\tau\in(0,1)$ עם $\varphi(1)-\varphi(0)=\varphi'(\tau)$. עם
+              $c=\gamma(\tau)$ זה $f(b)-f(a)=\langle\nabla f(c),b-a\rangle$, וזה (1).
+          - kind: step
+            text: >-
+              (2) יהיו $x,y\in U$. $U$ קמורה, ולכן $[x,y]\subseteq U$, ולפי (1) יש $c$ על הקטע עם
+              $f(y)-f(x)=\langle\nabla f(c),y-x\rangle$. לפי קושי-שוורץ (משפט 7.1.2)
+              $|f(y)-f(x)|\le\|\nabla f(c)\|\,\|y-x\|\le M\|y-x\|$.
+          - kind: result
+            text: >-
+              יש נקודה פנימית $c$ של $[a,b]$ עם $f(b)-f(a)=\langle\nabla f(c),b-a\rangle$; ועל $U$ קמורה עם
+              $\|\nabla f\|\le M$ מתקיים $|f(x)-f(y)|\le M\|x-y\|$ לכל $x,y\in U$.
+        rubric:
+          - text: >-
+              הצמצום לקטע, $\varphi(t)=f(a+t(b-a))$, והסבר למה היא מוגדרת: הקטע ב-$U$, והפתיחות של $U$ נותנת קטע פתוח סביב
+              כל $t_0$
+            weight: 3
+          - text: >-
+              חישוב $\varphi'$ בעזרת למה 7.9.3 (או כלל השרשרת), עם השימוש בדיפרנציאביליות של $f$
+            weight: 3
+          - text: >-
+              הפעלת משפט לגרנז' וזיהוי $c=a+\tau(b-a)$ כנקודה פנימית של הקטע
+            weight: 2
+          - text: >-
+              בחלק (2): הקמירות נותנת $[x,y]\subseteq U$, וקושי-שוורץ נותן את החסם
+            weight: 3
+
+      - label: ב
+        points: 6
+        type: numeric
+        objectives: [OBJ-7.12-1]
+        prompt: >-
+          $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית בכל נקודה, $f(0,0)=0$, ו-$\left|\frac{\partial f}{\partial x}\right|\le1$,
+          $\left|\frac{\partial f}{\partial y}\right|\le3$ בכל המישור. מהו הערך הגדול ביותר האפשרי של $f(2,1)$?
+        answer: 5
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. לפי משפט הערך הממוצע על הקטע מ-$(0,0)$ ל-$(2,1)$ יש $c$ עם
+          $f(2,1)=\langle\nabla f(c),(2,1)\rangle=2\partial_xf(c)+\partial_yf(c)\le2\cdot1+3=5$. הערך מתקבל: $f(x,y)=x+3y$
+          מקיימת את כל ההנחות, ו-$f(2,1)=5$.
+        wrongFeedback: >-
+          כתבו את משפט הערך הממוצע על הקטע מהראשית ל-$(2,1)$, חסמו כל מחובר בנפרד, וחפשו פונקציה שבה החסם מתקבל.
+        commonWrong:
+          - value: 7.0710678118654755
+            feedback: >-
+              זה $5\sqrt2=\sqrt{10}\cdot\sqrt5$: חסמתם $\|\nabla f\|\le\sqrt{1+9}$ והפעלתם את קושי-שוורץ. החסם נכון אבל אינו
+              מתקבל: הגרדיאנט הקיצוני $(1,3)$ אינו מקביל ל-$(2,1)$. חסימה של כל מחובר בנפרד נותנת 5, ו-5 מתקבל.
+            misconception: MC-c7-mvi-wrong-bound
+          - value: 4
+            feedback: >-
+              זה $1+3$: שכחתם לכפול בהעתק, $f(2,1)-f(0,0)=2\,\partial_xf(c)+1\cdot\partial_yf(c)$.
+            misconception: MC-c7-mvi-wrong-bound
+
+      - label: ג
+        points: 4
+        type: twotier
+        objectives: [OBJ-7.12-2]
+        qualitative: true
+        prompt: >-
+          תהי $\Phi(t)=(t^2,\ t^3)$, מ-$\mathbb{R}$ ל-$\mathbb{R}^2$. האם יש $c\in(0,1)$ עם $\Phi(1)-\Phi(0)=\Phi'(c)$?
+        choices:
+          - text: 'לא'
+            correct: true
+            feedback: >-
+              נכון. צריך $(1,1)=(2c,\ 3c^2)$, כלומר $c=\frac12$ וגם $c^2=\frac13$, ואין $c$ כזה.
+          - text: 'כן'
+            feedback: >-
+              לכל רכיב לחוד יש נקודה, $c_1=\frac12$ ו-$c_2=\frac1{\sqrt3}$, אבל אלה נקודות שונות. לפונקציה וקטורית אין
+              שוויון ערך ממוצע (טענה 7.12.5).
+            misconception: MC-c7-mvt-vector-equality
+        reasons:
+          - text: 'הרכיב הראשון מחייב $c=\frac12$, ובנקודה הזו $3c^2=\frac34\ne1$'
+            correct: true
+            feedback: >-
+              בדיוק. מה שנשאר נכון לפונקציה וקטורית הוא **אי-שוויון** (משפט 7.12.6): $\|\Phi(1)-\Phi(0)\|=\sqrt2$, וזה לכל
+              היותר $\sup_{c\in[0,1]}\|\Phi'(c)\|=\sqrt{13}$.
+          - text: >-
+              לפי משפט לגרנז' על כל רכיב יש $c_1$ ו-$c_2$, ולכן יש גם נקודה משותפת
+            feedback: >-
+              משפט לגרנז' נותן לכל רכיב נקודה משלו, ואין סיבה שהן יתלכדו: כאן $\frac12$ ו-$\frac1{\sqrt3}$.
+            misconception: MC-c7-mvt-coordinatewise
+          - text: 'משפט הערך הממוצע חל על כל פונקציה דיפרנציאבילית על קטע'
+            feedback: >-
+              משפט 7.12.3 הוא על פונקציות **ממשיות**. לפונקציה וקטורית, אפילו ל-$(\cos t,\sin t)$ על $[0,2\pi]$, אין נקודה
+              כזו.
+            misconception: MC-c7-mvt-vector-equality
+
+      - label: ד
+        points: 4
+        type: twotier
+        objectives: [OBJ-7.12-3]
+        qualitative: true
+        prompt: >-
+          תהי $U=\{(x,y)\in\mathbb{R}^2:\ y\ne x^2\}$, ו-$f:U\to\mathbb{R}$ דיפרנציאבילית עם $\nabla f=0$ בכל נקודה של $U$.
+          האם $f$ בהכרח קבועה על $U$?
+        choices:
+          - text: 'לא'
+            correct: true
+            feedback: >-
+              נכון. נגדיר $f=1$ כש-$y>x^2$ ו-$f=0$ כש-$y<x^2$. סביב כל נקודה של $U$ יש כדור שכולו באותו צד של הפרבולה,
+              $f$ קבועה בו, ולכן דיפרנציאבילית שם עם $\nabla f=0$. ו-$f$ אינה קבועה על $U$.
+          - text: 'כן'
+            feedback: >-
+              מסקנה 7.12.8 דורשת $U$ קמורה, ו-$U$ אינה קמורה: הקטע מ-$(0,1)$ ל-$(0,-1)$ עובר בראשית, שנמצאת על הפרבולה.
+            misconception: MC-c7-zero-derivative-nonconvex
+        reasons:
+          - text: >-
+              הקבוצות $\{y>x^2\}$ ו-$\{y<x^2\}$ פתוחות (טענה 7.2.7(ב)), ופונקציה ששווה 1 על אחת ו-0 על השנייה היא דוגמה
+              נגדית; $U$ אינה קמורה, ולכן מסקנה 7.12.8 אינה חלה
+            correct: true
+            feedback: >-
+              בדיוק, כמו בטענה 7.12.9: הקמירות נחוצה.
+          - text: >-
+              $\nabla f=0$ גורר ש-$f$ קבועה לאורך כל קטע, ולכן על כל $U$
+            feedback: >-
+              הנימוק עובד רק לאורך קטעים שמוכלים ב-$U$, ושתי נקודות משני צדי הפרבולה אינן מחוברות בקטע כזה.
+            misconception: MC-c7-mvt-segment-needed
+          - text: 'בקבוצה פתוחה דיפרנציאל אפס גורר קביעות'
+            feedback: >-
+              פתיחות אינה מספיקה: הפונקציה ששווה 1 מעל הפרבולה ו-0 מתחתיה היא דוגמה נגדית.
+            misconception: MC-c7-zero-derivative-nonconvex
+
+  - id: Q-7-exam-4
+    type: exam
+    title: משפט שוורץ ונגזרות מסדר שני
+    prompt: >-
+      בשאלה זו $\frac{\partial^2f}{\partial y\,\partial x}=\frac{\partial}{\partial y}\Big(\frac{\partial f}{\partial x}\Big)$:
+      קודם גוזרים לפי $x$, אחר כך לפי $y$.
+    parts:
+      - label: א
+        points: 12
+        type: open
+        objectives: [OBJ-7.13-2]
+        prompt: >-
+          נסחו והוכיחו את משפט שוורץ: תהי $U\subseteq\mathbb{R}^2$ פתוחה, $f:U\to\mathbb{R}$ ו-$(a,b)\in U$. אם $\partial_xf$,
+          $\partial_yf$ ושתי הנגזרות המעורבות קיימות בכל נקודה של כדור $B((a,b),\rho)\subseteq U$, והנגזרות המעורבות
+          רציפות ב-$(a,b)$, אז $\frac{\partial^2f}{\partial y\,\partial x}(a,b)=\frac{\partial^2f}{\partial x\,\partial y}(a,b)$.
+        solution:
+          - kind: given
+            text: >-
+              ההנחות של המשפט. ל-$h,k$ עם $0<|h|,|k|<\frac\rho2$ נגדיר
+              $\Delta(h,k)=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b)$. המלבן $R$ שקודקודיו $(a,b)$ ו-$(a+h,b+k)$ מוכל בכדור, וכל
+              נקודה שלו במרחק לכל היותר $\sqrt{h^2+k^2}$ מ-$(a,b)$.
+          - kind: goal
+            text: >-
+              $\frac{\partial^2f}{\partial y\,\partial x}(a,b)=\frac{\partial^2f}{\partial x\,\partial y}(a,b)$.
+          - kind: idea
+            text: >-
+              את ההפרש השני כותבים בשתי דרכים, לפי הסדר שבו מפעילים את משפט לגרנז' פעמיים. כל דרך נותנת $hk$ כפול נגזרת
+              מעורבת אחרת בנקודה של $R$. כשהמלבן מתכווץ, הרציפות ב-$(a,b)$ מעבירה את שני הערכים אל הערכים ב-$(a,b)$.
+          - kind: step
+            text: >-
+              נגדיר $g(x)=f(x,b+k)-f(x,b)$ על הקטע שבין $a$ ל-$a+h$. אז $\Delta(h,k)=g(a+h)-g(a)$, ו-$g$ גזירה שם עם
+              $g'(x)=\partial_xf(x,b+k)-\partial_xf(x,b)$. לפי משפט לגרנז' (משפט 6.6.1 באינפי 1) יש $\xi_1$ בין $a$ ל-$a+h$
+              עם $\Delta(h,k)=h\big[\partial_xf(\xi_1,b+k)-\partial_xf(\xi_1,b)\big]$.
+          - kind: step
+            text: >-
+              לפונקציה $\partial_xf$ יש נגזרת חלקית לפי $y$ בכל נקודה של הקטע האנכי מ-$(\xi_1,b)$ ל-$(\xi_1,b+k)$, ולכן לפי
+              למה 7.4.5(ב) יש $\eta_1$ בין $b$ ל-$b+k$ עם
+              $\Delta(h,k)=hk\,\frac{\partial^2f}{\partial y\,\partial x}(\xi_1,\eta_1)$.
+          - kind: step
+            text: >-
+              בסדר ההפוך, עם $G(y)=f(a+h,y)-f(a,y)$ ו-$\Delta(h,k)=G(b+k)-G(b)$: משפט לגרנז' ב-$y$, ואחריו למה 7.4.5(ב)
+              ב-$x$ על $\partial_yf$, נותנים נקודה $(\xi_2,\eta_2)\in R$ עם
+              $\Delta(h,k)=hk\,\frac{\partial^2f}{\partial x\,\partial y}(\xi_2,\eta_2)$.
+          - kind: step
+            text: >-
+              $hk\ne0$, ולכן $\frac{\partial^2f}{\partial y\,\partial x}(\xi_1,\eta_1)=\frac{\partial^2f}{\partial x\,\partial y}(\xi_2,\eta_2)$.
+              ניקח $h=k=\frac1j$ ל-$j$ גדול מספיק: שתי הנקודות ב-$R$, ולכן במרחק לכל היותר $\frac{\sqrt2}j$ מ-$(a,b)$, והן
+              שואפות ל-$(a,b)$ כש-$j\to\infty$.
+          - kind: theorem
+            text: >-
+              לפי הרציפות של שתי הנגזרות המעורבות ב-$(a,b)$ בצורת הסדרות (טענה 7.2.5(ג)), האגף השמאלי שואף
+              ל-$\frac{\partial^2f}{\partial y\,\partial x}(a,b)$ והימני ל-$\frac{\partial^2f}{\partial x\,\partial y}(a,b)$,
+              והם שווים לכל $j$.
+          - kind: result
+            text: >-
+              לכן $\frac{\partial^2f}{\partial y\,\partial x}(a,b)=\frac{\partial^2f}{\partial x\,\partial y}(a,b)$.
+        rubric:
+          - text: ניסוח מלא עם ההנחות, קיום בכדור ורציפות של המעורבות בנקודה
+            weight: 2
+          - text: כתיבת ההפרש השני ופתיחתו בעזרת משפט לגרנז' פעמיים, בסדר אחד
+            weight: 4
+          - text: אותו דבר בסדר השני
+            weight: 3
+          - text: מעבר לגבול, הנקודות במלבן שואפות לנקודה, והרציפות בנקודה מסיימת
+            weight: 3
+
+      - label: ב
+        points: 7
+        type: numeric
+        objectives: [OBJ-7.14-2, OBJ-7.13-2]
+        prompt: >-
+          תהי $\varphi\in C^2(\mathbb{R}^2)$ במשתנים $(s,t)$, ו-$u(x,y)=\varphi(xy,\ x+y)$. בנקודה $(s,t)=(2,3)$ ידוע:
+          $\frac{\partial\varphi}{\partial s}=3$, $\frac{\partial^2\varphi}{\partial s^2}=2$,
+          $\frac{\partial^2\varphi}{\partial t\,\partial s}=-1$, $\frac{\partial^2\varphi}{\partial t^2}=4$. חשבו את
+          $\frac{\partial^2u}{\partial y\,\partial x}(2,1)$.
+        answer: 8
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. לפי כלל השרשרת $\frac{\partial u}{\partial x}=y\,\partial_s\varphi+\partial_t\varphi$, כשהנגזרות של $\varphi$
+          בנקודה $(xy,x+y)$. גוזרים לפי $y$ בכלל המכפלה ובכלל השרשרת, עם הנגזרות הפנימיות $\frac{\partial(xy)}{\partial y}=x$
+          ו-$\frac{\partial(x+y)}{\partial y}=1$:
+          $$\frac{\partial^2u}{\partial y\,\partial x}=\partial_s\varphi+xy\,\frac{\partial^2\varphi}{\partial s^2}+(x+y)\,\frac{\partial^2\varphi}{\partial t\,\partial s}+\frac{\partial^2\varphi}{\partial t^2},$$
+          כי לפי משפט שוורץ $\frac{\partial^2\varphi}{\partial s\,\partial t}=\frac{\partial^2\varphi}{\partial t\,\partial s}$.
+          בנקודה $(2,1)$, שבה $(xy,x+y)=(2,3)$: $3+2\cdot2+3\cdot(-1)+4=8$.
+        wrongFeedback: >-
+          גזרו את $y\,\partial_s\varphi(xy,x+y)+\partial_t\varphi(xy,x+y)$ לפי $y$: כלל המכפלה במחובר הראשון, וכלל
+          השרשרת בכל נגזרת של $\varphi$.
+        commonWrong:
+          - value: 5
+            feedback: >-
+              חסר האיבר $\partial_s\varphi=3$ שבא מכלל המכפלה: גם הגורם $y$ ב-$y\,\partial_s\varphi$ תלוי ב-$y$.
+          - value: 7
+            feedback: >-
+              שכחתם את הנגזרת הפנימית $\frac{\partial(xy)}{\partial y}=x=2$ בשני האיברים שבהם גוזרים את $\varphi$ לפי
+              המשתנה הראשון.
+            misconception: MC-c7-chain-inner-derivative
+
+      - label: ג
+        points: 6
+        type: twotier
+        objectives: [OBJ-7.14-1]
+        qualitative: true
+        prompt: >-
+          ל-$f:\mathbb{R}^2\to\mathbb{R}$ הנגזרות $\partial_xf$, $\partial_yf$ ושתי הנגזרות המעורבות קיימות בכל נקודה של
+          כדור סביב $(0,0)$, ו-$\frac{\partial^2f}{\partial y\,\partial x}(0,0)=1$,
+          $\frac{\partial^2f}{\partial x\,\partial y}(0,0)=0$. נכון או לא נכון: ייתכן ש-$\frac{\partial^2f}{\partial y\,\partial x}$
+          רציפה ב-$(0,0)$.
+        choices:
+          - text: 'לא נכון'
+            correct: true
+            feedback: >-
+              נכון. לפי משפט 7.14.1, רציפות של $\frac{\partial^2f}{\partial y\,\partial x}$ לבדה ב-$(0,0)$ מחייבת שוויון של
+              שתי המעורבות שם, כלומר $0=1$. והנתונים אפשריים: ל-$\frac{xy^3}{x^2+y^2}$ (ו-0 בראשית) $\partial_xf(0,y)=y$
+              ו-$\partial_yf(x,0)=0$, ולכן המעורבות בראשית הן 1 ו-0.
+          - text: 'נכון'
+            feedback: >-
+              משפט שוורץ מניח רציפות של שתי המעורבות, אבל משפט 7.14.1 מסתפק ברציפות של אחת מהן. אילו
+              $\frac{\partial^2f}{\partial y\,\partial x}$ הייתה רציפה ב-$(0,0)$, המעורבות היו שוות שם.
+            misconception: MC-c7-schwarz-unused
+        reasons:
+          - text: >-
+              לפי משפט 7.14.1, אם $\frac{\partial^2f}{\partial y\,\partial x}$ קיימת בכדור ורציפה בנקודה, אז
+              $\frac{\partial^2f}{\partial x\,\partial y}$ קיימת בנקודה ושווה לה
+            correct: true
+            feedback: >-
+              בדיוק. לכן כשהמעורבות שונות בנקודה, **אף אחת** מהן אינה רציפה בה.
+          - text: 'משפט שוורץ דורש ששתי המעורבות יהיו רציפות; כשהן שונות, מספיק שאחת מהן אינה רציפה'
+            feedback: >-
+              זה נכון על משפט שוורץ, אבל משפט 7.14.1 חזק ממנו: רציפות של אחת מהן כבר נותנת שוויון. לכן שתיהן אינן רציפות.
+            misconception: MC-c7-schwarz-unused
+          - text: 'הנגזרות המעורבות תמיד שוות, ולכן הנתונים בלתי אפשריים'
+            feedback: >-
+              הנתונים אפשריים: $\frac{xy^3}{x^2+y^2}$ (ו-0 בראשית) מקיימת אותם. שוויון המעורבות הוא משפט עם הנחות.
+            misconception: MC-c7-mixed-always-equal

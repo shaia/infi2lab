@@ -1,430 +1,353 @@
-# Lesson 7.2 — sets of measure zero and Lebesgue's criterion (chapter 7, beyond the 80132 syllabus).
+# Lesson 7.2 — functions of several variables: limits and continuity.
 # Objectives (src/course.ts):
-#   OBJ-7.2-1  define a set of measure zero; prove that every countable set has measure zero
-#   OBJ-7.2-2  state Lebesgue: a bounded f on [a,b] is integrable iff its discontinuity set has measure zero
-#   OBJ-7.2-3  apply Lebesgue to compositions, products and the Riemann function
-# Numbers recomputed in screens/tools/recompute-ch7.py.
+#   OBJ-7.2-1  describe a function of several variables by components, graph and level sets
+#   OBJ-7.2-2  define limit and continuity by epsilon-delta and by sequences, and prove the definitions equivalent
+#   OBJ-7.2-3  use components, operations and composition to prove continuity
+# Ported from advinfilab ch5/5-1.yaml: level, xy-levels, components (its norm-equivalence reason replaced), fill-in
+# (its path distractor dropped). New: level-max, accumulation, excluded-point, rank-sequences, dirichlet-line,
+# continuous-everywhere, composition, sinc. Every number recomputed with sympy on 2026-12-09: the max of
+# (x+y)/(1+x²+y²) is √2/2 at (1/√2, 1/√2), its value at (½,½) and (1,1) is 2/3; lim_{x→0} sin(xy)/x = y.
+# The path, bound, polar and separate-continuity questions of 5-1.yaml are lesson 7.3's.
 chapter: 7
 questions:
-  - id: Q-7.2-def
+  - id: Q-7.2-level
     type: mc
     objectives: [OBJ-7.2-1]
-    level: basic
     qualitative: true
-    prompt: 'מתי קבוצה $A\subseteq\mathbb{R}$ היא ממידה אפס?'
-    choices:
-      - text: 'לכל $\varepsilon>0$ יש סדרה של קטעים פתוחים $I_1,I_2,\dots$ עם $A\subseteq\bigcup_k I_k$ ו-$\sum_k|I_k|<\varepsilon$'
-        correct: true
-        feedback: >-
-          נכון. הכמת הוא "לכל $\varepsilon$", והכיסוי מותר להיות בסדרה אינסופית של קטעים. ($|I|$ הוא אורך הקטע.)
-      - text: 'לכל $\varepsilon>0$ יש מספר סופי של קטעים פתוחים שמכסים את $A$ וסכום אורכיהם קטן מ-$\varepsilon$'
-        feedback: >-
-          זה תנאי חזק יותר. $\mathbb{Q}\cap[0,1]$ אינה מקיימת אותו: איחוד סופי של קטעים שמכסה אותה מכסה גם כל
-          נקודה של $[0,1]$ פרט אולי למספר סופי של נקודות קצה, ולכן סכום האורכים לפחות $1$. ובכל זאת היא ממידה אפס.
-        misconception: MC-c7-measure-zero-finite-cover
-      - text: 'יש $\varepsilon>0$ וסדרה של קטעים פתוחים שמכסים את $A$ וסכום אורכיהם קטן מ-$\varepsilon$'
-        feedback: >-
-          "יש $\varepsilon$" לא אומר כלום: $[0,1]$ מכוסה בקטע $(-1,2)$ שאורכו $3<4$. ההגדרה דורשת כיסוי לכל
-          $\varepsilon$, קטן כרצוננו.
-      - text: '$A$ אינה מכילה אף קטע'
-        feedback: >-
-          האי-רציונליים ב-$[0,1]$ אינם מכילים אף קטע ואינם ממידה אפס: אחרת $[0,1]$ הייתה איחוד של שתי קבוצות
-          ממידה אפס.
-        misconception: MC-c7-no-interval-measure-zero
-
-  - id: Q-7.2-cover-lengths
-    type: numeric
-    objectives: [OBJ-7.2-1]
     level: basic
     prompt: >-
-      $A=\{a_1,a_2,a_3,\dots\}$ קבוצה בת מנייה. לכל $n$ מכסים את $a_n$ בקטע פתוח שמרכזו $a_n$ ואורכו
-      $\frac{\varepsilon}{2^{n+1}}$. מהו סכום אורכי כל הקטעים כאשר $\varepsilon=1$? תשובה מדויקת.
-    answer: 0.5
+      תהי $f(x,y)=x^2+y^2$. מהי קבוצת הגובה $\{(x,y)\in\mathbb{R}^2:\ f(x,y)=c\}$ עבור $c>0$, ומה קורה כש-$c<0$?
+    choices:
+      - text: 'מעגל ברדיוס $\sqrt c$ סביב הראשית; כש-$c<0$ הקבוצה ריקה'
+        correct: true
+        feedback: >-
+          נכון. $x^2+y^2=c$ הוא מעגל ברדיוס $\sqrt c$. הפונקציה אינה שלילית, ולכן אין נקודה שבה היא מקבלת ערך שלילי.
+          כש-$c=0$ קבוצת הגובה היא נקודה אחת, הראשית.
+      - text: 'מעגל ברדיוס $c$ סביב הראשית; כש-$c<0$ מעגל ברדיוס $|c|$'
+        feedback: >-
+          הרדיוס הוא $\sqrt c$, לא $c$: הנקודה $(\sqrt c,0)$ נותנת $f=c$. וכש-$c<0$ אין אף נקודה, כי $x^2+y^2\ge0$
+          תמיד: קבוצת גובה יכולה להיות ריקה.
+        misconception: MC-c7-level-set-shape
+      - text: 'פרבולואיד במרחב התלת-ממדי'
+        feedback: >-
+          הפרבולואיד $z=x^2+y^2$ הוא **הגרף** של $f$, תת-קבוצה של $\mathbb{R}^3$. קבוצת גובה היא תת-קבוצה של התחום
+          $\mathbb{R}^2$: החיתוך של הגרף עם המישור $z=c$, מוטל למטה למישור.
+        misconception: MC-c7-graph-vs-level
+      - text: 'המישור $z=c$'
+        feedback: >-
+          המישור $z=c$ הוא מה שחותכים בו את הגרף. קבוצת הגובה היא קבוצת הנקודות $(x,y)$ שבהן $f=c$, והיא יושבת
+          במישור $\mathbb{R}^2$ של התחום.
+        misconception: MC-c7-graph-vs-level
+
+  - id: Q-7.2-xy-levels
+    type: multi
+    objectives: [OBJ-7.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      תהי $f(x,y)=xy$. אילו מהטענות נכונות? סמנו את כולן.
+    choices:
+      - text: 'קבוצת הגובה $f=0$ היא איחוד שני הצירים'
+        correct: true
+        feedback: 'נכון: $xy=0$ בדיוק כש-$x=0$ או $y=0$. קבוצת גובה לא חייבת להיות "קו" אחד חלק.'
+      - text: 'קבוצת הגובה $f=1$ היא היפרבולה בעלת שני ענפים, ברביע הראשון ובשלישי'
+        correct: true
+        feedback: 'נכון: $y=\frac1x$, ו-$xy=1>0$ פירושו ש-$x$ ו-$y$ באותו סימן.'
+      - text: 'שתי קבוצות גובה שונות יכולות להיחתך'
+        feedback: >-
+          לא ייתכן: בנקודת חיתוך $f$ הייתה מקבלת שני ערכים שונים. קבוצות הגובה של כל פונקציה זרות זו לזו, והאיחוד
+          שלהן הוא כל התחום.
+        misconception: MC-c7-level-set-shape
+      - text: 'הגרף של $f$ הוא תת-קבוצה של $\mathbb{R}^2$'
+        feedback: >-
+          הגרף הוא $\{(x,y,xy)\}\subset\mathbb{R}^3$. ב-$\mathbb{R}^2$ יושבות קבוצות הגובה, והן "המפה הטופוגרפית" של
+          הגרף.
+        misconception: MC-c7-graph-vs-level
+
+  - id: Q-7.2-level-max
+    type: numeric
+    objectives: [OBJ-7.2-1]
+    level: mid
+    prompt: >-
+      תהי $f(x,y)=\frac{x+y}{1+x^2+y^2}$ על $\mathbb{R}^2$. מהו הערך הגדול ביותר של $c$ שעבורו קבוצת הגובה $L_c(f)$
+      אינה ריקה? תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
+    answer: 0.7071067811865476
     tolerance: 0.001
     correctFeedback: >-
-      נכון: $\sum_{n=1}^{\infty}\frac{\varepsilon}{2^{n+1}}=\frac{\varepsilon}{2}$, ובפרט $\frac12$ עבור $\varepsilon=1$.
-      הסכום קטן מ-$\varepsilon$ לכל $\varepsilon>0$, ולכן $A$ ממידה אפס.
+      נכון: $\frac{\sqrt2}2$. לפי קושי-שוורץ (משפט 7.1.2), $x+y=\langle(1,1),(x,y)\rangle\le\sqrt2\,\rho$ עם
+      $\rho=\|(x,y)\|$, ולפי $(\rho-1)^2\ge0$, $1+\rho^2\ge2\rho$. לכן $f\le\frac{\sqrt2\,\rho}{2\rho}=\frac{\sqrt2}2$
+      (ו-$f\le0$ כש-$\rho=0$). שוויון ב-$(\frac1{\sqrt2},\frac1{\sqrt2})$. כלומר $L_c(f)$ ריקה לכל $c>\frac{\sqrt2}2$.
     wrongFeedback: >-
-      זה טור הנדסי: $\frac{\varepsilon}{4}+\frac{\varepsilon}{8}+\frac{\varepsilon}{16}+\dots$.
+      קבוצת הגובה $L_c$ אינה ריקה בדיוק כש-$c$ הוא ערך של $f$. חפשו את הערך הגדול ביותר: חסמו את המונה בעזרת
+      $\rho=\|(x,y)\|$, ואחר כך מצאו את המקסימום של פונקציה של $\rho$ בלבד.
     commonWrong:
+      - value: 0.6666666666666666
+        feedback: >-
+          $\frac23$ הוא הערך ב-$(\frac12,\frac12)$ וגם ב-$(1,1)$, אבל לא הגדול ביותר: ב-$(\frac1{\sqrt2},\frac1{\sqrt2})$
+          הערך $\frac{\sqrt2}2\approx0.707$. בדיקה של כמה נקודות אינה מוצאת מקסימום; צריך חסם שמתקבל.
       - value: 1
         feedback: >-
-          $\sum_{n=1}^{\infty}2^{-n}=1$, אבל כאן האורך הוא $\frac{\varepsilon}{2^{n+1}}$, חצי מזה: הסכום
-          $\frac{\varepsilon}2$. (עם אורכים $\frac{\varepsilon}{2^n}$ הסכום היה שווה ל-$\varepsilon$, ולא קטן ממנו.)
-    hints:
-      - 'סכום של טור הנדסי עם איבר ראשון $\frac14$ ומנה $\frac12$.'
+          נכון ש-$x+y\le1+x^2+y^2$, ולכן $f\le1$; אבל החסם הזה אינו מתקבל באף נקודה, ולכן $L_1(f)$ ריקה. צריך חסם
+          ש**מתקבל**.
+        misconception: MC-c7-level-set-shape
+      - value: 1.4142135623730951
+        feedback: >-
+          $\sqrt2$ הוא הערך של המונה $x+y$ בנקודה $(\frac1{\sqrt2},\frac1{\sqrt2})$; שם המכנה $1+x^2+y^2=2$.
 
-  - id: Q-7.2-countable
+  - id: Q-7.2-components
     type: twotier
-    objectives: [OBJ-7.2-1]
-    level: basic
+    objectives: [OBJ-7.2-1, OBJ-7.2-3]
     qualitative: true
-    prompt: 'נכון או לא נכון: הקבוצה $\mathbb{Q}\cap[0,1]$ ממידה אפס.'
+    level: mid
+    prompt: >-
+      תהי $F:\mathbb{R}^2\to\mathbb{R}^3$, $F(x,y)=(F_1,F_2,F_3)$. נכון או לא נכון: $F$ רציפה בנקודה $a$ אם ורק
+      אם כל אחד מהרכיבים $F_1,F_2,F_3$ רציף ב-$a$?
     choices:
       - text: נכון
         correct: true
-        feedback: 'נכון: היא בת מנייה, וכל קבוצה בת מנייה היא ממידה אפס.'
-      - text: לא נכון, כי היא צפופה ב-$[0,1]$
+        feedback: 'נכון. לכן מספיק ללמוד גבולות ורציפות של פונקציות ממשיות, ולהפעיל אותם על כל רכיב בנפרד.'
+      - text: לא נכון
         feedback: >-
-          צפיפות אינה גודל. כיסוי של $q_n$ בקטע באורך $\frac{\varepsilon}{2^{n+1}}$ מכסה את כל הרציונליים בסכום
-          אורכים $\frac{\varepsilon}{2}$, אף שהם צפופים.
-        misconception: MC-c7-dense-not-countable
+          הטענה נכונה: המרחק בטווח שולט בכל רכיב ונשלט על ידי סכומם. הטעות הנפוצה היא בכיוון אחר: לקבע את $y$ ולהזיז
+          את $x$, ולהפך (רציפות בכל **משתנה** בנפרד), אינו מספיק לרציפות; רציפות של כל **רכיב** כן.
+        misconception: MC-c7-separate-continuity
     reasons:
-      - text: 'מסדרים אותה בסדרה $q_1,q_2,\dots$ ומכסים את $q_n$ בקטע פתוח באורך $\frac{\varepsilon}{2^{n+1}}$; סכום האורכים $\frac{\varepsilon}{2}<\varepsilon$'
+      - text: 'לכל $i$: $|F_i(x)-F_i(a)|\le\|F(x)-F(a)\|\le\sum_{j}|F_j(x)-F_j(a)|$'
         correct: true
-        feedback: 'בדיוק: זו ההוכחה שכל קבוצה בת מנייה היא ממידה אפס.'
-      - text: 'היא אינה מכילה אף קטע'
         feedback: >-
-          זה לא מספיק: גם האי-רציונליים ב-$[0,1]$ אינם מכילים קטע, והם אינם ממידה אפס.
-        misconception: MC-c7-no-interval-measure-zero
-      - text: 'מכסים את $q_n$ בקטע באורך $\frac{\varepsilon}{n}$'
+          בדיוק (טענה 7.1.4). אי-השוויון השמאלי נותן "רציפה ⇐ כל רכיב רציף", והימני את הכיוון ההפוך. בשפת הסדרות זה
+          משפט 7.1.6: התכנסות ב-$\mathbb{R}^3$ שקולה להתכנסות בכל קואורדינטה (טענה 7.2.6 (א)).
+      - text: 'כי $F$ רציפה בכל משתנה בנפרד'
         feedback: >-
-          $\sum\frac{\varepsilon}{n}$ הוא כפולה של הטור ההרמוני, שמתבדר. צריך אורכים שסכומם קטן מ-$\varepsilon$,
-          למשל $\frac{\varepsilon}{2^{n+1}}$.
+          "רציפה בכל משתנה בנפרד" (מקבעים את $y$ ומזיזים את $x$, ולהפך) היא תכונה של המשתנים, לא של הרכיבים, והיא
+          חלשה מרציפות: את זה נראה בשיעור 7.3. ההנחה כאן היא על הרכיבים.
+        misconception: MC-c7-separate-continuity
+      - text: 'כי $\|F(x)-F(a)\|=\sum_{j}|F_j(x)-F_j(a)|$'
+        feedback: >-
+          זו אינה הנורמה האוקלידית: $\|v\|=\sqrt{v_1^2+v_2^2+v_3^2}$, ובדרך כלל היא קטנה מ-$\sum|v_j|$ (ל-$(1,1,1)$:
+          $\sqrt3<3$). הטיעון עובד עם **אי-שוויון**, $\|v\|\le\sum|v_j|$, ועם החסם $|v_i|\le\|v\|$ בכיוון השני.
+        misconception: MC-c7-norm-sum
 
-  - id: Q-7.2-statement
+  - id: Q-7.2-accumulation
+    type: mc
+    objectives: [OBJ-7.2-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      תהי $A=\{(\frac1k,0):\ k\in\mathbb{N}\}\subseteq\mathbb{R}^2$, ותהי $f:A\to\mathbb{R}$ פונקציה כלשהי. באילו
+      נקודות $a$ מוגדר $\lim_{x\to a}f(x)$ לפי הגדרה 7.2.3?
+    choices:
+      - text: 'רק בראשית'
+        correct: true
+        feedback: >-
+          נכון. הגבול מוגדר בנקודות ההצטברות של $A$. הנקודות $(\frac1k,0)$ שייכות ל-$A$, שונות מהראשית ושואפות
+          אליה, ולכן הראשית ב-$A'$. כל נקודה אחרת אינה נקודת הצטברות: סביב $(\frac1k,0)$ יש כדור שאין בו נקודה אחרת
+          של $A$, וסביב נקודה מחוץ ל-$A\cup\{(0,0)\}$ יש כדור שאין בו נקודה של $A$ בכלל.
+      - text: 'בכל נקודה של $A$, למשל $(1,0)$'
+        feedback: >-
+          $(1,0)$ היא נקודה מבודדת של $A$: בכדור $B\big((1,0),\frac12\big)$ הנקודה היחידה של $A$ היא $(1,0)$ עצמה.
+          בנקודה כזו אין נקודות של התחום שאפשר להתקרב דרכן, וכל $L$ היה מקיים את ההגדרה. (רציפה בה, לעומת זאת, כל
+          $f$.)
+        misconception: MC-c7-accumulation-point
+      - text: 'באף נקודה: הראשית אינה שייכת ל-$A$, ובשאר הנקודות אין סביבה מנוקבת בתחום'
+        feedback: >-
+          נקודת הצטברות לא חייבת להיות ב-$A$, וההגדרה אינה דורשת סביבה מנוקבת שלמה בתחום: רק שבכל כדור סביב $a$ תהיה
+          נקודה של $A$ ששונה מ-$a$. הראשית מקיימת את זה.
+        misconception: MC-c7-accumulation-point
+      - text: 'בראשית ובכל נקודה של $A$'
+        feedback: >-
+          הראשית כן, אבל נקודות $A$ מבודדות: סביב $(\frac1k,0)$ יש כדור, למשל ברדיוס
+          $\frac1k-\frac1{k+1}$, שאין בו נקודה אחרת של $A$.
+        misconception: MC-c7-accumulation-point
+
+  - id: Q-7.2-fill-in
     type: mc
     objectives: [OBJ-7.2-2]
     level: basic
-    qualitative: true
-    prompt: 'איזה מהניסוחים הבאים הוא משפט לבג?'
-    choices:
-      - text: 'פונקציה **חסומה** $f:[a,b]\to\mathbb{R}$ אינטגרבילית רימן אם ורק אם קבוצת נקודות האי-רציפות שלה ממידה אפס'
-        correct: true
-        feedback: >-
-          נכון. שני הכיוונים, ושתי ההנחות: קטע סגור וחסום ופונקציה חסומה. המשפטים משיעור 1.3 (מונוטונית, רציפה,
-          מספר סופי של נקודות אי-רציפות) הם מקרים פרטיים שלו.
-      - text: 'פונקציה חסומה $f:[a,b]\to\mathbb{R}$ אינטגרבילית אם ורק אם קבוצת נקודות האי-רציפות שלה סופית או בת מנייה'
-        feedback: >-
-          הכיוון "בת מנייה גורר אינטגרבילית" נכון, אבל ההפך לא: $\mathbf{1}_C$, הפונקציה המציינת של קבוצת קנטור,
-          אינטגרבילית ואינה רציפה בכל נקודה של $C$, שאינה בת מנייה.
-        misconception: MC-c7-lebesgue-countable
-      - text: 'פונקציה $f:[a,b]\to\mathbb{R}$ אינטגרבילית אם ורק אם קבוצת נקודות האי-רציפות שלה ממידה אפס'
-        feedback: >-
-          חסרה ההנחה שהפונקציה חסומה. הפונקציה $\frac1x$ ב-$(0,1]$ עם הערך $0$ באפס אינה רציפה רק ב-$0$, ואינה
-          אינטגרבילית רימן כי אינה חסומה.
-        misconception: MC-c7-lebesgue-unbounded
-      - text: 'פונקציה חסומה $f:[a,b]\to\mathbb{R}$ אינטגרבילית אם ורק אם היא רציפה בכל נקודה פרט למספר סופי של נקודות'
-        feedback: >-
-          פונקציית רימן אינטגרבילית (שיעור 1.3) ואינה רציפה בכל רציונלי, אינסוף נקודות. מספר סופי של נקודות
-          אי-רציפות הוא תנאי מספיק בלבד.
-        misconception: MC-c7-lebesgue-countable
-
-  - id: Q-7.2-riemann
-    type: mc
-    objectives: [OBJ-7.2-3]
-    level: basic
-    qualitative: true
     prompt: >-
-      פונקציית רימן ב-$[0,1]$: $R\left(\frac pq\right)=\frac1q$ לשבר מצומצם עם $q\in\mathbb{N}$ (ובפרט $R(0)=R(1)=1$),
-      ו-$R(x)=0$ לכל $x$ אי-רציונלי. מה נותן משפט לבג?
+      נגדיר $h(x,y)=\frac{x^2y}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$, ו-$h(0,0)=c$. לאיזה ערך של $c$ הפונקציה $h$ רציפה
+      בראשית?
     choices:
-      - text: '$R$ חסומה, קבוצת נקודות האי-רציפות שלה היא $\mathbb{Q}\cap[0,1]$, שהיא בת מנייה ולכן ממידה אפס; לכן $R$ אינטגרבילית'
+      - text: 'רק $c=0$'
         correct: true
         feedback: >-
-          נכון. $R$ רציפה בכל אי-רציונלי (ליד אי-רציונלי יש רק מספר סופי של שברים עם מכנה קטן מ-$q$) ואינה רציפה
-          בכל רציונלי (באי-רציונליים הקרובים הערך $0$). בשיעור 1.3 הוכחנו את זה ישירות בסכומי דרבו; לבג נותן את זה
-          בשורה אחת. האינטגרל $0$, כי כל סכום דרבו תחתון שלה הוא $0$.
-      - text: '$R$ אינה אינטגרבילית, כי נקודות האי-רציפות שלה צפופות ב-$[0,1]$'
+          נכון. $\frac{x^2}{x^2+y^2}\le1$, ולכן $|h(x,y)|\le|y|\le\|(x,y)\|$: עם $\delta=\varepsilon$, הגבול בראשית
+          הוא 0. לפי טענה 7.2.5 (ג), רציפות פירושה שהגבול שווה לערך, ולכן $c=0$, ורק הוא.
+      - text: 'אין ערך כזה, כי המכנה מתאפס בראשית'
         feedback: >-
-          משפט לבג מודד את קבוצת נקודות האי-רציפות במידה, לא בצפיפות. $\mathbb{Q}\cap[0,1]$ צפופה וממידה אפס.
-        misconception: MC-c7-dense-discontinuities
-      - text: 'קבוצת נקודות האי-רציפות היא כל $[0,1]$, ולכן $R$ אינה אינטגרבילית'
+          המכנה מתאפס, אבל הגבול אינו מסתכל על הנקודה עצמה: $|h|\le\|(x,y)\|$, והגבול קיים ושווה 0. ואת הערך
+          בראשית אנחנו בוחרים.
+        misconception: MC-c7-zero-denominator
+      - text: 'כל ערך של $c$: הגבול בראשית קיים, ולכן $h$ רציפה שם'
         feedback: >-
-          זה נכון לפונקציית דיריכלה, לא ל-$R$. ליד אי-רציונלי $x_0$ הערכים של $R$ קטנים כרצוננו, ולכן
-          $R(x)\to0=R(x_0)$.
-        misconception: MC-c7-discontinuity-set-wrong
-      - text: 'משפט לבג אינו חל, כי $R$ אינה רציפה באינסוף נקודות'
-        feedback: >-
-          משפט לבג חל על כל פונקציה חסומה בקטע סגור, וזה בדיוק המקרה שבו הוא מועיל: אינסוף נקודות אי-רציפות
-          שיוצרות קבוצה ממידה אפס.
-        misconception: MC-c7-lebesgue-countable
+          קיום הגבול אינו מספיק: רציפות דורשת שהגבול יהיה **שווה** לערך בנקודה. עם $c=1$, למשל, הגבול 0 ו-$h(0,0)=1$:
+          $h$ אינה רציפה.
+        misconception: MC-c7-limit-vs-value
 
-  - id: Q-7.2-cantor-length
-    type: numeric
-    objectives: [OBJ-7.2-1]
-    level: mid
-    prompt: >-
-      בבניית קבוצת קנטור $C_0=[0,1]$, ו-$C_{n+1}$ מתקבלת מ-$C_n$ בהוצאת השליש האמצעי הפתוח מכל אחד מהקטעים שלה.
-      מהו סכום האורכים של הקטעים שמרכיבים את $C_5$? תשובה מדויקת (שבר).
-    answer: 0.131687242798
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון: $C_5$ היא איחוד של $2^5=32$ קטעים זרים שאורך כל אחד $3^{-5}=\frac1{243}$, ולכן סכום האורכים
-      $\left(\frac23\right)^5=\frac{32}{243}$. מכיוון ש-$C\subseteq C_n$ ו-$\left(\frac23\right)^n\to0$, קבוצת
-      קנטור ממידה אפס (כל קטע סגור מוכל בקטע פתוח מעט ארוך יותר).
-    wrongFeedback: >-
-      בכל שלב מספר הקטעים מוכפל ואורך כל קטע מחולק ב-$3$, כלומר סכום האורכים מוכפל ב-$\frac23$.
-    commonWrong:
-      - value: 0.868312757202
-        feedback: >-
-          $\frac{211}{243}=1-\left(\frac23\right)^5$ הוא סכום האורכים שהוצאו, לא מה שנשאר.
-      - value: 0.00411522633745
-        feedback: >-
-          $\frac{1}{243}$ הוא האורך של קטע **אחד** ב-$C_5$. יש $2^5=32$ קטעים כאלה.
-    hints:
-      - 'כמה קטעים יש ב-$C_n$, ומה אורך כל אחד?'
-
-  - id: Q-7.2-converse
-    type: twotier
-    objectives: [OBJ-7.2-1]
-    level: mid
-    qualitative: true
-    prompt: 'נכון או לא נכון: כל קבוצה ממידה אפס היא סופית או בת מנייה.'
-    choices:
-      - text: לא נכון
-        correct: true
-        feedback: >-
-          נכון. קבוצת קנטור היא הדוגמה הנגדית: ממידה אפס ולא בת מנייה.
-      - text: נכון
-        feedback: >-
-          הכיוון ההפוך נכון (בת מנייה גורר מידה אפס), אבל לא זה. קבוצת קנטור מוכלת ב-$C_n$, שסכום אורכי הקטעים שלה
-          $\left(\frac23\right)^n\to0$, ואינה בת מנייה.
-        misconception: MC-c7-measure-zero-countable
-    reasons:
-      - text: 'קבוצת קנטור מוכלת בכל $C_n$, ולכן ממידה אפס; ואיבריה הם המספרים עם פיתוח בבסיס 3 בספרות $0$ ו-$2$ בלבד, שמתאימים חד-חד-ערכית ועל לסדרות של $0$ ו-$1$, ולכן אינה בת מנייה'
-        correct: true
-        feedback: >-
-          בדיוק. מחליפים כל $2$ ב-$1$ ומקבלים סדרה של $0$ ו-$1$; ולפי האלכסון של קנטור (שיעור 7.1) קבוצת הסדרות
-          האלה אינה בת מנייה.
-      - text: 'קבוצה ממידה אפס אינה מכילה קטע, ולכן אפשר לסדר אותה בסדרה'
-        feedback: >-
-          קבוצת קנטור אינה מכילה קטע ואי אפשר לסדר אותה בסדרה. "בלי קטעים" אינו "בת מנייה".
-        misconception: MC-c7-measure-zero-countable
-      - text: 'קבוצת קנטור ריקה, כי בסוף מוציאים הכול'
-        feedback: >-
-          לא מוציאים הכול: $0$, $1$, $\frac13$, $\frac23$ ו-$\frac14=0.0202\ldots_3$ נשארים בכל $C_n$. סכום
-          האורכים שואף לאפס, אבל הקבוצה עצמה אינה ריקה, ואף אינה בת מנייה.
-
-  - id: Q-7.2-irrationals
-    type: twotier
-    objectives: [OBJ-7.2-1]
-    level: mid
-    qualitative: true
-    prompt: >-
-      נכון או לא נכון: קבוצת האי-רציונליים ב-$[0,1]$ ממידה אפס, כי היא אינה מכילה אף קטע. (השתמשו בכך שהקטע
-      $[0,1]$ אינו ממידה אפס.)
-    choices:
-      - text: לא נכון
-        correct: true
-        feedback: 'נכון. קבוצה יכולה להיות "דלילה" במובן של קטעים ו"גדולה" במובן של מידה.'
-      - text: נכון
-        feedback: >-
-          אם האי-רציונליים ב-$[0,1]$ היו ממידה אפס, $[0,1]$ הייתה איחוד שלהם עם $\mathbb{Q}\cap[0,1]$, שתי קבוצות
-          ממידה אפס, ולכן ממידה אפס בעצמה.
-        misconception: MC-c7-no-interval-measure-zero
-    reasons:
-      - text: 'איחוד של שתי קבוצות ממידה אפס הוא ממידה אפס (מכסים כל אחת בסכום אורכים $\frac{\varepsilon}2$); אילו האי-רציונליים היו ממידה אפס, גם $[0,1]$ הייתה'
-        correct: true
-        feedback: 'בדיוק: הוכחה בשלילה, עם העובדה ש-$\mathbb{Q}\cap[0,1]$ ממידה אפס.'
-      - text: 'קבוצה שאינה מכילה קטע היא ממידה אפס'
-        feedback: 'זו בדיוק הטענה שנכשלת כאן; האי-רציונליים הם הדוגמה הנגדית.'
-        misconception: MC-c7-no-interval-measure-zero
-      - text: 'קבוצת האי-רציונליים אינה בת מנייה, וכל קבוצה שאינה בת מנייה אינה ממידה אפס'
-        feedback: >-
-          המסקנה נכונה, הנימוק לא: קבוצת קנטור אינה בת מנייה והיא ממידה אפס.
-        misconception: MC-c7-measure-zero-countable
-
-  - id: Q-7.2-cantor-indicator
+  - id: Q-7.2-excluded-point
     type: twotier
     objectives: [OBJ-7.2-2]
-    level: mid
     qualitative: true
-    prompt: >-
-      תהי $C$ קבוצת קנטור ו-$\mathbf{1}_C(x)=1$ ל-$x\in C$, $\mathbf{1}_C(x)=0$ אחרת. האם $\mathbf{1}_C$ אינטגרבילית
-      ב-$[0,1]$?
-    choices:
-      - text: כן
-        correct: true
-        feedback: >-
-          נכון, והאינטגרל $0$: $C$ אינה מכילה קטע, ולכן בכל קטע של כל חלוקה יש נקודה שבה $\mathbf{1}_C=0$, וכל סכום
-          דרבו תחתון הוא $0$. מכיוון שהפונקציה אינטגרבילית, האינטגרל שווה לאינטגרל התחתון, $0$.
-      - text: 'לא, כי קבוצת נקודות האי-רציפות שלה אינה בת מנייה'
-        feedback: >-
-          לבג דורש מידה אפס, לא קבוצה בת מנייה. $C$ אינה בת מנייה וממידה אפס.
-        misconception: MC-c7-lebesgue-countable
-    reasons:
-      - text: 'היא רציפה מחוץ ל-$C$ (המשלים של $C$ איחוד של קטעים פתוחים, שבהם היא $0$) ואינה רציפה בנקודות $C$; לכן קבוצת נקודות האי-רציפות היא $C$, ממידה אפס'
-        correct: true
-        feedback: >-
-          בדיוק. בכל נקודה של $C$ יש ליד נקודות מחוץ ל-$C$ (כי $C$ אינה מכילה קטע), שבהן הערך $0$, ולכן
-          $\mathbf{1}_C$ אינה רציפה שם.
-      - text: 'קבוצת נקודות האי-רציפות היא $C$, שאינה בת מנייה, ולכן משפט לבג אוסר אינטגרביליות'
-        feedback: 'מידה אפס היא התנאי, ו-$C$ מקיימת אותו.'
-        misconception: MC-c7-lebesgue-countable
-      - text: '$\mathbf{1}_C$ רציפה בכל נקודה'
-        feedback: >-
-          $\mathbf{1}_C(0)=1$, אבל הנקודות $\frac{1}{2\cdot 3^{n}}$ (האמצע של הקטע $\left[0,3^{-n}\right]$) נמצאות
-          בשליש אמצעי שהוצא, ערכן $0$, והן שואפות ל-$0$. לכן $\mathbf{1}_C$ אינה רציפה ב-$0$, וכך בכל נקודה של $C$.
-
-  - id: Q-7.2-unbounded
-    type: twotier
-    objectives: [OBJ-7.2-2]
     level: mid
-    qualitative: true
     prompt: >-
-      $f(x)=\frac1x$ ל-$x\in(0,1]$ ו-$f(0)=0$. קבוצת נקודות האי-רציפות של $f$ היא $\{0\}$, ממידה אפס. האם $f$
-      אינטגרבילית רימן ב-$[0,1]$?
+      תהי $h(x,y)=x-2y$ ל-$(x,y)\ne(0,0)$, ו-$h(0,0)=5$. סטודנט כתב: "הסדרה הקבועה $x_k=(0,0)$ שואפת לראשית,
+      ו-$h(x_k)=5$; הסדרה $(\frac1k,0)$ נותנת ערכים ששואפים ל-0. שתי סדרות עם גבולות שונים, ולכן ל-$h$ אין גבול
+      בראשית." האם הוא צודק?
     choices:
       - text: לא
         correct: true
-        feedback: 'נכון. משפט לבג לא חל, כי $f$ אינה חסומה.'
-      - text: כן, לפי משפט לבג
+        feedback: 'נכון. לגבול יש סדרות מותרות ויש סדרות שאינן מותרות, ו-$x_k=(0,0)$ אינה מותרת.'
+      - text: כן
         feedback: >-
-          משפט לבג עוסק בפונקציות חסומות. כאן $f$ אינה חסומה ליד $0$, ולכן אינה אינטגרבילית רימן.
-        misconception: MC-c7-lebesgue-unbounded
+          בצורת הסדרות של **הגבול** (טענה 7.2.5 (ב)) מותרות רק סדרות של נקודות ששונות מהנקודה, כמו בהגדרה, שבה
+          $0<\|x-a\|$. הסדרה הקבועה בודקת את הערך $h(0,0)$, שאינו קשור לגבול.
+        misconception: MC-c7-limit-vs-value
     reasons:
-      - text: 'פונקציה אינטגרבילית רימן היא חסומה (אחרת סכומי דרבו העליונים אינם סופיים), ו-$f$ אינה חסומה'
+      - text: 'בגבול מותרות רק סדרות ב-$A\setminus\{a\}$; לאורך כל סדרה כזו $h(x_k)\to0$, והגבול קיים ושווה 0'
         correct: true
         feedback: >-
-          בדיוק. האינטגרל $\int_0^1\frac{dx}{x}$ אפילו לא מתכנס כאינטגרל מוכלל (שיעור 3.1).
-      - text: 'יש לה רק נקודת אי-רציפות אחת'
-        feedback: 'נקודת אי-רציפות אחת מספיקה רק לפונקציה חסומה (שיעור 1.3).'
-        misconception: MC-c7-lebesgue-unbounded
-      - text: '$\{0\}$ אינה ממידה אפס'
-        feedback: 'כל נקודה בודדת ממידה אפס: הקטע $\left(-\frac\varepsilon3,\frac\varepsilon3\right)$ מכסה אותה.'
+          בדיוק. $|x-2y|\le3\|(x,y)\|$ (טענה 7.1.4), ולכן הגבול 0. מה שהסטודנט הוכיח, בעזרת הסדרה הקבועה, הוא ש-$h$
+          אינה **רציפה** בראשית: בצורת היינה (טענה 7.2.5 (ג)) הסדרה הקבועה מותרת.
+      - text: 'הגבול הוא 5, כי $h(0,0)=5$'
+        feedback: >-
+          הערך בנקודה אינו משתתף בגבול. ליד הראשית, בנקודות ששונות ממנה, $h=x-2y$ קטנה, והגבול 0.
+        misconception: MC-c7-limit-vs-value
+      - text: 'כל סדרה ששואפת לנקודה מותרת, אבל שתי סדרות אינן מספיקות כדי לשלול גבול'
+        feedback: >-
+          שתי סדרות **מותרות** עם גבולות שונים של הערכים כן מספיקות כדי לשלול גבול (טענה 7.2.5 (ב), עם יחידות הגבול
+          של סדרה). הבעיה היא שהסדרה הקבועה אינה מותרת.
+        misconception: MC-c7-limit-vs-value
+
+  - id: Q-7.2-rank-sequences
+    type: rank
+    objectives: [OBJ-7.2-2]
+    level: mid
+    prompt: >-
+      סדרו את שלבי ההוכחה של הכיוון הזה בטענה 7.2.5 (ב): אם לכל סדרה $x_k\in A\setminus\{a\}$ עם $x_k\to a$
+      מתקיים $f(x_k)\to L$, אז $\lim_{x\to a}f(x)=L$.
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
+    items:
+      - id: a
+        label: 'נניח בשלילה ש-$L$ אינו הגבול של $f$ ב-$a$.'
+      - id: b
+        label: 'אז יש $\varepsilon>0$ כך שלכל $\delta>0$ יש $x\in A$ עם $0<\|x-a\|<\delta$ ו-$\|f(x)-L\|\ge\varepsilon$.'
+      - id: c
+        label: 'לכל $k$ נבחר $\delta=\frac1k$, ונקבל $x_k\in A\setminus\{a\}$ עם $\|x_k-a\|<\frac1k$ ו-$\|f(x_k)-L\|\ge\varepsilon$.'
+      - id: d
+        label: 'מכאן $x_k\to a$, כי $\|x_k-a\|<\frac1k\to0$.'
+      - id: e
+        label: 'אבל $\|f(x_k)-L\|\ge\varepsilon$ לכל $k$, ולכן $f(x_k)\not\to L$: סתירה להנחה.'
+    order: [a, b, c, d, e]
+    correctFeedback: >-
+      נכון. השלילה של ההגדרה (שלב ב) נותנת לכל $\delta$ נקודה "רעה"; עם $\delta=\frac1k$ הנקודות הרעות הן סדרה
+      ששואפת ל-$a$, ולאורכה הערכים אינם מתקרבים ל-$L$.
+    wrongFeedback: >-
+      התחילו מההנחה בשלילה ומהשלילה של הגדרה 7.2.3 (קודם $\exists\varepsilon$, אחר כך לכל $\delta$). רק אחרי
+      שבונים את הסדרה אפשר לטעון שהיא שואפת ל-$a$, ורק אז מגיעים לסתירה.
+
+  - id: Q-7.2-dirichlet-line
+    type: mc
+    objectives: [OBJ-7.2-2]
+    level: exam
+    prompt: >-
+      נגדיר $g:\mathbb{R}^2\to\mathbb{R}$ כך: $g(x,y)=x$ אם $y$ רציונלי, ו-$g(x,y)=0$ אם $y$ אינו רציונלי. באילו
+      נקודות $g$ רציפה?
+    choices:
+      - text: 'בדיוק בנקודות של ציר $y$, כלומר הנקודות $(0,b)$'
+        correct: true
+        feedback: >-
+          נכון. ב-$(0,b)$: $g(0,b)=0$ ו-$|g(x,y)|\le|x|\le\|(x,y)-(0,b)\|$, ולכן $\delta=\varepsilon$ מתאים. ב-$(a,b)$
+          עם $a\ne0$: לפי צפיפות הרציונליים והאי-רציונליים (משפטים 1.6.7 ו-1.6.9 באינפי 1) יש $q_k\to b$ רציונליים
+          ו-$s_k\to b$ אי-רציונליים; $g(a,q_k)=a$ ו-$g(a,s_k)=0$, ושתי הסדרות $(a,q_k)$ ו-$(a,s_k)$ שואפות ל-$(a,b)$.
+          לפי צורת היינה (טענה 7.2.5 (ג)) $g$ אינה רציפה שם.
+      - text: 'בנקודות שבהן $y$ רציונלי'
+        feedback: >-
+          כש-$b$ רציונלי, הפונקציה $x\mapsto g(x,b)=x$ אכן רציפה; אבל זו תזוזה אופקית בלבד. ב-$(a,b)$ עם $a\ne0$, תזוזה
+          אנכית בנקודות $(a,s_k)$ עם $s_k$ אי-רציונלי נותנת $0\ne a$. רציפות דורשת את כל הסדרות.
+        misconception: MC-c7-separate-continuity
+      - text: 'באף נקודה: $g$ קופצת בין שתי נוסחאות בכל עיגול'
+        feedback: >-
+          ב-$(0,b)$ שתי הנוסחאות, $x$ ו-$0$, קרובות ל-$0=g(0,b)$, ולכן הקפיצות קטנות: $|g(x,y)|\le|x|$. פונקציה
+          שמוגדרת בשני מקרים על קבוצות צפופות רציפה בדיוק איפה ששני המקרים נפגשים.
+        misconception: MC-c7-dense-jumps
+      - text: 'רק בראשית'
+        feedback: >-
+          החסם $|g(x,y)-g(0,b)|=|g(x,y)|\le|x|$ נכון ליד **כל** נקודה $(0,b)$, לא רק ליד הראשית: שתי הנוסחאות נפגשות
+          לאורך כל ציר $y$.
+        misconception: MC-c7-dense-jumps
+
+  - id: Q-7.2-continuous-everywhere
+    type: multi
+    objectives: [OBJ-7.2-3]
+    level: basic
+    prompt: >-
+      אילו מהפונקציות רציפות בכל $\mathbb{R}^2$? סמנו את כולן.
+    choices:
+      - text: '$e^{x^2y}\cos(x-y)$'
+        correct: true
+        feedback: 'נכון: הרכבות של פולינומים עם $e^t$ ועם $\cos$, ומכפלה שלהן (טענה 7.2.6 (ב)–(ד)).'
+      - text: '$\sqrt{x^2+y^2}$'
+        correct: true
+        feedback: >-
+          נכון: $x^2+y^2$ פולינום עם ערכים ב-$[0,\infty)$, ו-$\sqrt t$ רציפה שם (משפט 5.1.10 באינפי 1). לפי טענה 7.2.6
+          (ג) ההרכבה רציפה; זו גם $\|(x,y)\|$.
+      - text: '$\frac{x+y}{1+x^2y^2}$'
+        correct: true
+        feedback: 'נכון: מנה של פולינומים, והמכנה לפחות 1, כלומר אינו מתאפס באף נקודה (טענה 7.2.6 (ד)).'
+      - text: '$\frac{x^2-y^2}{x^2+y^2}$ מחוץ לראשית, ו-$0$ בראשית'
+        feedback: >-
+          מחוץ לראשית היא רציונלית ורציפה, אבל בראשית אין לה גבול: $(\frac1k,0)$ נותנת $1$ ו-$(0,\frac1k)$ נותנת $-1$
+          (טענה 7.2.5 (ב)). ערך שבוחרים בנקודה אינו יוצר גבול שאינו קיים.
+        misconception: MC-c7-limit-vs-value
 
   - id: Q-7.2-composition
-    type: twotier
+    type: mc
     objectives: [OBJ-7.2-3]
-    level: mid
     qualitative: true
-    prompt: >-
-      $f:[a,b]\to\mathbb{R}$ אינטגרבילית ו-$g:\mathbb{R}\to\mathbb{R}$ רציפה. האם $g\circ f$ אינטגרבילית ב-$[a,b]$?
-    choices:
-      - text: כן, תמיד
-        correct: true
-        feedback: 'נכון. זה משפט משיעור 1.4, ועם לבג ההוכחה קצרה.'
-      - text: לא בהכרח
-        feedback: >-
-          כשהפונקציה החיצונית רציפה זה תמיד נכון. הדוגמה הנגדית להרכבה היא עם פונקציה **חיצונית** לא רציפה.
-        misconception: MC-c7-composition-integrable
-    reasons:
-      - text: 'בכל נקודה שבה $f$ רציפה גם $g\circ f$ רציפה, ולכן נקודות האי-רציפות של $g\circ f$ מוכלות באלה של $f$; ו-$g\circ f$ חסומה כי $g$ חסומה בקטע הסגור $[\inf f,\sup f]$'
-        correct: true
-        feedback: >-
-          בדיוק. תת-קבוצה של קבוצה ממידה אפס היא ממידה אפס (אותו כיסוי), והחסימות באה ממשפט ויירשטראס (מאינפי 1).
-      - text: 'הרכבה של שתי פונקציות אינטגרביליות היא תמיד אינטגרבילית'
-        feedback: >-
-          לא: עם $R$ פונקציית רימן ו-$h(y)=1$ ל-$y\ne0$, $h(0)=0$, ההרכבה $h\circ R$ היא פונקציית דיריכלה.
-        misconception: MC-c7-composition-integrable
-      - text: 'בכל נקודה שבה $g\circ f$ רציפה גם $f$ רציפה'
-        feedback: >-
-          הכיוון הפוך: $g\circ f$ יכולה להיות רציפה גם כש-$f$ לא, למשל $g=0$. מה שצריך הוא הכלה של קבוצת נקודות
-          האי-רציפות של $g\circ f$ באלה של $f$.
-
-  - id: Q-7.2-product
-    type: multi
-    objectives: [OBJ-7.2-3]
     level: mid
     prompt: >-
-      $f,g:[a,b]\to\mathbb{R}$ אינטגרביליות. אילו מהפונקציות הבאות בטוח אינטגרביליות ב-$[a,b]$? סמנו את כולן.
+      תהי $h:\mathbb{R}\to\mathbb{R}$, $h(t)=0$ ל-$t\ne0$ ו-$h(0)=1$. מהו $\lim_{(x,y)\to(0,0)}h(xy)$?
     choices:
-      - text: '$f\cdot g$'
+      - text: 'הגבול אינו קיים'
         correct: true
         feedback: >-
-          נכון. מכפלה רציפה בכל נקודה שבה שתיהן רציפות, ולכן נקודות האי-רציפות שלה מוכלות באיחוד של שתי קבוצות
-          ממידה אפס, שהוא ממידה אפס; והיא חסומה.
-      - text: '$\max(f,g)$'
-        correct: true
+          נכון. על הצירים $xy=0$ ו-$h(xy)=1$; על האלכסון בלי הראשית $xy\ne0$ ו-$h(xy)=0$. הסדרות $(\frac1k,0)$
+          ו-$(\frac1k,\frac1k)$ נותנות $1$ ו-$0$, ולפי טענה 7.2.5 (ב) אין גבול. טענה 7.2.6 (ג) אינה חלה: $h$ אינה
+          רציפה ב-$0$.
+      - text: '$0$: $xy\to0$, ו-$h(t)\to0$ כש-$t\to0$'
         feedback: >-
-          נכון: $\max(f,g)=\frac{f+g+|f-g|}{2}$, רציפה בכל נקודה שבה שתיהן רציפות, וחסומה.
-      - text: '$\frac1f$, כאשר $f(x)\ge1$ לכל $x$'
-        correct: true
+          כך מחשבים רק כשהפונקציה החיצונית **רציפה** בגבול (טענה 7.2.6 (ג)). כאן $xy$ מקבלת את הערך $0$ עצמו, על
+          הצירים, קרוב לראשית כרצוננו, ושם $h=1$.
+        misconception: MC-c7-composition-limit
+      - text: '$1$: $xy\to0$, ו-$h(0)=1$'
         feedback: >-
-          נכון: $\frac1f$ חסומה (בין $0$ ל-$1$), ונקודות האי-רציפות שלה מוכלות באלה של $f$.
-      - text: '$\frac1f$, כאשר $f(x)>0$ לכל $x$'
-        feedback: >-
-          $\frac1f$ יכולה להיות לא חסומה: $f(x)=x$ ב-$(0,1]$ ו-$f(0)=1$ חיובית ואינטגרבילית, ו-$\frac1f$ אינה חסומה
-          ליד $0$, ולכן אינה אינטגרבילית רימן.
-        misconception: MC-c7-lebesgue-unbounded
-      - text: '$f\circ g$ (כאשר התמונה של $g$ מוכלת ב-$[a,b]$)'
-        feedback: >-
-          הרכבה של אינטגרביליות יכולה להיכשל: ב-$[0,1]$, עם $g=R$ פונקציית רימן ו-$f(y)=1$ ל-$y\ne0$, $f(0)=0$,
-          ההרכבה $f\circ R$ היא $1$ ברציונליים ו-$0$ באי-רציונליים.
-        misconception: MC-c7-composition-integrable
+          $h$ אינה רציפה ב-$0$, ולכן אין להציב. ועל האלכסון בלי הראשית $h(xy)=0$, קרוב לראשית כרצוננו.
+        misconception: MC-c7-composition-limit
 
-  - id: Q-7.2-union-rank
-    type: rank
-    objectives: [OBJ-7.2-1]
-    level: exam
-    prompt: >-
-      הוכחה שאיחוד בן מנייה של קבוצות ממידה אפס, $A=\bigcup_{k=1}^{\infty}A_k$, הוא ממידה אפס.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: eps
-        label: 'יהי $\varepsilon>0$.'
-      - id: each
-        label: 'לכל $k$, מכיוון ש-$A_k$ ממידה אפס, יש סדרה של קטעים פתוחים $I_{k,1},I_{k,2},\dots$ שמכסה את $A_k$ עם $\sum_j|I_{k,j}|<\frac{\varepsilon}{2^{k}}$.'
-      - id: list
-        label: 'המשפחה $\{I_{k,j}\}_{k,j\in\mathbb{N}}$ מאונדקסת ב-$\mathbb{N}\times\mathbb{N}$, ולכן אפשר לסדר אותה בסדרה אחת (שיעור 7.1).'
-      - id: cover
-        label: 'הסדרה הזו מכסה את $A$, כי כל נקודה של $A$ שייכת לאחת הקבוצות $A_k$.'
-      - id: sum
-        label: 'סכום האורכים, בכל סדר (טור חיובי), הוא $\sum_k\sum_j|I_{k,j}|<\sum_k\frac{\varepsilon}{2^k}=\varepsilon$; לכן $A$ ממידה אפס.'
-    order: [eps, each, list, cover, sum]
-    correctFeedback: >-
-      נכון. שני כלים מוכרים: איחוד בן מנייה של קבוצות בנות מנייה הוא בן מנייה (שיעור 7.1), וסכום של טור חיובי לא
-      תלוי בסדר הסכימה (מאינפי 1). הבחירה $\frac{\varepsilon}{2^k}$ היא אותו תכסיס כמו בכיסוי של קבוצה בת מנייה.
-    wrongFeedback: >-
-      מתחילים מ-$\varepsilon$, מקצים לכל $A_k$ חלק $\frac{\varepsilon}{2^k}$ ממנו, מסדרים את כל הקטעים בסדרה אחת,
-      ורק אז בודקים כיסוי וסכום.
-
-  - id: Q-7.2-which-integrable
-    type: multi
-    objectives: [OBJ-7.2-2, OBJ-7.2-3]
-    level: exam
-    prompt: 'אילו מהפונקציות הבאות אינטגרביליות רימן ב-$[0,1]$? סמנו את כולן.'
-    choices:
-      - text: '$f(x)=\sin\frac1x$ ל-$x>0$, $f(0)=0$'
-        correct: true
-        feedback: 'נכון: חסומה, ואינה רציפה רק ב-$0$.'
-      - text: '$f(x)=\operatorname{sgn}\left(\sin\frac{\pi}{x}\right)$ ל-$x>0$, $f(0)=0$'
-        correct: true
-        feedback: >-
-          נכון: חסומה בין $-1$ ל-$1$, ואינה רציפה רק בנקודות $\frac1k$ (שם הסינוס מחליף סימן) וב-$0$. זו קבוצה בת
-          מנייה, ולכן ממידה אפס.
-      - text: '$\mathbf{1}_C$, הפונקציה המציינת של קבוצת קנטור'
-        correct: true
-        feedback: >-
-          נכון: קבוצת נקודות האי-רציפות היא $C$, ממידה אפס, אף שאינה בת מנייה.
-      - text: '$\mathbf{1}_{\mathbb{Q}}$, ששווה $1$ ברציונליים ו-$0$ באי-רציונליים'
-        feedback: >-
-          פונקציית דיריכלה אינה רציפה באף נקודה, כי ליד כל נקודה יש ערכים $0$ ו-$1$. $[0,1]$ אינו ממידה אפס.
-        misconception: MC-c7-discontinuity-set-wrong
-      - text: '$f(x)=\frac1{\sqrt x}$ ל-$x>0$, $f(0)=0$'
-        feedback: >-
-          לא חסומה, ולכן אינה אינטגרבילית רימן, אף שהיא רציפה בכל נקודה פרט ל-$0$. (כאינטגרל מוכלל
-          $\int_0^1\frac{dx}{\sqrt x}=2$ מתכנס; זה מושג אחר, שיעור 3.1.)
-        misconception: MC-c7-lebesgue-unbounded
-
-  - id: Q-7.2-comp-reverse
-    type: twotier
+  - id: Q-7.2-sinc
+    type: mc
     objectives: [OBJ-7.2-3]
     level: exam
-    qualitative: true
     prompt: >-
-      נכון או לא נכון: אם $g:[0,1]\to[0,1]$ ו-$h:[0,1]\to\mathbb{R}$ אינטגרביליות, אז $h\circ g$ אינטגרבילית ב-$[0,1]$.
+      נגדיר $F(x,y)=\frac{\sin(xy)}{x}$ ל-$x\ne0$, ו-$F(0,y)=y$. באילו נקודות $F$ רציפה?
     choices:
-      - text: לא נכון
+      - text: 'בכל המישור'
         correct: true
         feedback: >-
-          נכון. הפונקציה החיצונית צריכה להיות רציפה; אינטגרבילית לא מספיקה.
-      - text: נכון
+          נכון. נגדיר $S(u)=\frac{\sin u}u$ ל-$u\ne0$ ו-$S(0)=1$, רציפה ב-$\mathbb{R}$ (משפט 4.5.9 באינפי 1). לכל
+          $(x,y)$: $F(x,y)=y\,S(xy)$; כש-$x\ne0$ ו-$y\ne0$ זה $y\cdot\frac{\sin(xy)}{xy}$, כש-$y=0$ שני הצדדים $0$, וכש-$x=0$
+          זה $y\cdot S(0)=y$. לפי טענה 7.2.6 (ב),(ג), מכפלה של $y$ בהרכבה של $S$ עם פולינום רציפה בכל נקודה.
+      - text: 'בכל המישור חוץ מציר $y$, כי שם מחלקים ב-0'
         feedback: >-
-          נקודות האי-רציפות של $h$ יכולות "לתפוס" קבוצה גדולה דרך $g$. ראו את הנימוק הנכון לדוגמה נגדית.
-        misconception: MC-c7-composition-integrable
-    reasons:
-      - text: '$g=R$ פונקציית רימן ו-$h(y)=1$ ל-$y\ne0$, $h(0)=0$: שתיהן אינטגרביליות, ו-$h\circ R$ שווה $1$ ברציונליים ו-$0$ באי-רציונליים'
-        correct: true
+          על ציר $y$ הנוסחה $\frac{\sin(xy)}x$ אינה בשימוש: שם $F(0,y)=y$, וזה בדיוק הגבול של הנוסחה. מכנה שמתאפס הוא
+          סיבה לבדוק, לא הוכחה: כתבו $F=y\,S(xy)$.
+        misconception: MC-c7-zero-denominator
+      - text: 'מחוץ לציר $y$, ובראשית'
         feedback: >-
-          בדיוק. $R(x)\ne0$ בדיוק כש-$x$ רציונלי, ולכן $h\circ R$ היא פונקציית דיריכלה, שאינה רציפה באף נקודה ואינה
-          אינטגרבילית. $h$ אינה רציפה רק ב-$0$, ו-$R$ שולחת את כל האי-רציונליים ל-$0$.
-      - text: 'נקודות האי-רציפות של $h\circ g$ מוכלות באיחוד נקודות האי-רציפות של $h$ ושל $g$'
+          ב-$(0,b)$ עם $b\ne0$ גם כן: $F=y\,S(xy)\to b\,S(0)=b=F(0,b)$. החסם שפועל בראשית אינו הכלי היחיד; ההצגה
+          $F=y\,S(xy)$ מטפלת בכל ציר $y$ בבת אחת.
+        misconception: MC-c7-zero-denominator
+      - text: 'בכל המישור, אבל רק אם מגדירים $F(0,y)=0$'
         feedback: >-
-          זה לא נכון. ב-$h\circ R$ כל אי-רציונלי הוא נקודת אי-רציפות, אף ש-$R$ רציפה בו ו-$h$ רציפה בכל $y\ne0$:
-          הבעיה היא ש-$R(x)=0$, הנקודה שבה $h$ אינה רציפה.
-        misconception: MC-c7-composition-integrable
-      - text: 'כל הרכבה של פונקציה אינטגרבילית עם פונקציה רציפה אינטגרבילית'
-        feedback: >-
-          זה נכון כשהרציפה בחוץ, $g\circ f$ עם $g$ רציפה. כאן אף אחת מהפונקציות אינה רציפה, ולכן המשפט לא חל.
+          עם $F(0,y)=0$ הפונקציה אינה רציפה ב-$(0,b)$ כש-$b\ne0$: הגבול שם הוא $b$, והערך חייב להיות שווה לגבול.
+        misconception: MC-c7-limit-vs-value

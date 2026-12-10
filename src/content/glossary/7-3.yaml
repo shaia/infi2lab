@@ -1,17 +1,39 @@
-# Terms first defined in lesson 7.3.
-- id: weierstrass-approximation
-  term: משפט הקירוב של ויירשטראס
-  en: Weierstrass approximation theorem
+# Terms first defined in lesson 7.3 (deciding limits: paths, bounds and polar coordinates). Ported from advinfilab
+# 5.1's glossary (limit-along-a-path, iterated-limit, separately-continuous); polar-coordinates is new. The terms of the
+# first half of advinfilab 5.1 (function of several variables, level set, limit, accumulation point…) belong to 7.2.
+- id: limit-along-a-path
+  term: גבול לאורך מסילה
+  en: limit along a path
+  symbol: '\lim_{t\to0^+}f(\gamma(t))'
   definition: >-
-    אם $f$ רציפה בקטע סגור וחסום $[a,b]$, אז לכל $\varepsilon>0$ יש פולינום $p$ עם
-    $\sup_{x\in[a,b]}|f(x)-p(x)|<\varepsilon$. שקול לזה: יש סדרת פולינומים שמתכנסת ל-$f$ במידה שווה ב-$[a,b]$.
+    מסילה אל $a$ בתחום $A$ היא פונקציה $\gamma:(0,t_0)\to A\setminus\{a\}$ (עם $t_0>0$) שמקיימת $\gamma(t)\to a$
+    כש-$t\to0^+$. הגבול לאורך המסילה הוא $\lim_{t\to0^+}f(\gamma(t))$. אם ל-$f$ יש גבול $L$ ב-$a$, הגבול לאורך כל מסילה
+    כזו הוא $L$ (מסקנה 7.3.1); לכן שתי מסילות עם גבולות שונים מוכיחות שאין גבול. ההפך אינו נכון: גבול לאורך כל ישר
+    אינו מספיק.
   lesson: '7.3'
-- id: bernstein-polynomial
-  term: פולינום ברנשטיין
-  en: Bernstein polynomial
-  symbol: 'B_nf'
+- id: iterated-limit
+  term: גבול נשנה
+  en: iterated limit
+  symbol: '\lim_{x\to a}\lim_{y\to b}f(x,y)'
   definition: >-
-    לפונקציה $f$ על $[0,1]$: $B_nf(x)=\sum_{k=0}^{n}f\left(\frac kn\right)\binom nk x^k(1-x)^{n-k}$, ממוצע משוקלל של
-    הערכים $f\left(\frac kn\right)$ במשקלים $\binom nk x^k(1-x)^{n-k}$ שסכומם $1$. אם $f$ רציפה, $B_nf\to f$ במידה
-    שווה ב-$[0,1]$.
+    גבול של גבול: קודם, לכל $x$ קבוע, הגבול $\varphi(x)=\lim_{y\to b}f(x,y)$ במשתנה אחד, ואחר כך
+    $\lim_{x\to a}\varphi(x)$. שני הגבולות הנשנים יכולים להיות שווים בלי שיהיה גבול בשני משתנים
+    ($\frac{xy}{x^2+y^2}$ בראשית); אם הגבול בשני משתנים קיים והגבולות הפנימיים קיימים, הגבול הנשנה שווה לו.
+  lesson: '7.3'
+- id: separately-continuous
+  term: רציפה בכל משתנה בנפרד
+  en: separately continuous
+  definition: >-
+    $f$ רציפה בכל משתנה בנפרד בנקודה $a\in\mathbb{R}^n$ אם כל אחת מהפונקציות $t\mapsto f(a+te_i)$, $i=1,\dots,n$, רציפה
+    ב-$t=0$; בשני משתנים: $x\mapsto f(x,b)$ רציפה ב-$a$ ו-$y\mapsto f(a,y)$ רציפה ב-$b$. זה נובע מרציפות, ואינו גורר
+    אותה: $\frac{xy}{x^2+y^2}$ (עם 0 בראשית) רציפה בכל משתנה בנפרד ואינה רציפה בראשית.
+  lesson: '7.3'
+- id: polar-coordinates
+  term: קואורדינטות קוטביות
+  en: polar coordinates
+  symbol: '(x,y)=(\rho\cos\theta,\ \rho\sin\theta)'
+  definition: >-
+    כל נקודה $(x,y)\ne(0,0)$ של המישור נכתבת כ-$(\rho\cos\theta,\ \rho\sin\theta)$, עם $\rho=\|(x,y)\|>0$, המרחק
+    מהראשית, וזווית $\theta\in[0,2\pi)$ (למה 7.3.3). בגבולות בראשית: חסם על $|f-L|$ שתלוי רק ב-$\rho$ ושואף ל-0 מוכיח
+    גבול; "לכל $\theta$ קבוע, $\rho\to0$" בודק רק קרניים, ואינו מוכיח דבר.
   lesson: '7.3'

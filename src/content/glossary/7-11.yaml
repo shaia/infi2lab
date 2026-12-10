@@ -1,0 +1,21 @@
+# Terms first defined in lesson 7.11 (polar coordinates, differentiation rules, Euler's theorem). Ported from
+# advinfilab glossary/5-5.yaml: homogeneous-function, euler-homogeneous-theorem (x·∇f written ⟨x,∇f(x)⟩, as in 7.1).
+# polar-coordinates is lesson 7.3's, chain-rule lesson 7.10's.
+- id: homogeneous-function
+  term: פונקציה הומוגנית
+  en: homogeneous function
+  symbol: 'f(tx)=t^kf(x)'
+  definition: >-
+    $f:\mathbb{R}^n\setminus\{0\}\to\mathbb{R}$ הומוגנית מדרגה $k$ ($k\in\mathbb{R}$) אם $f(tx)=t^kf(x)$ לכל $x\ne0$
+    ולכל $t>0$ (הגדרה 7.11.3). למשל $\|x\|$ מדרגה 1, ו-$\frac{xy}{x^2+y^2}$ מדרגה 0. אם היא גם דיפרנציאבילית, היא
+    מקיימת את משפט אוילר: $\langle x,\nabla f(x)\rangle=kf(x)$.
+  lesson: '7.11'
+- id: euler-homogeneous-theorem
+  term: משפט אוילר לפונקציות הומוגניות
+  en: Euler's homogeneous function theorem
+  symbol: '\langle x,\nabla f(x)\rangle=kf(x)'
+  definition: >-
+    פונקציה דיפרנציאבילית על $\mathbb{R}^n\setminus\{0\}$ הומוגנית מדרגה $k$ אם ורק אם
+    $\langle x,\nabla f(x)\rangle=kf(x)$ בכל נקודה $x\ne0$ (משפט 7.11.4). ההוכחה: גוזרים את $t\mapsto f(tx)$ פעמיים,
+    פעם לפי ההומוגניות ופעם לפי כלל השרשרת.
+  lesson: '7.11'

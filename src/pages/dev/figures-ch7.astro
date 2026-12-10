@@ -1,0 +1,114 @@
+---
+/**
+ * Test-only page: mounts every figure of chapter 7 and every preset (PathLimit, DirectionalSlice, TangentPlane,
+ * GradientField, CurveOnLevels, SecondDifference, SegmentMeanValue, PlaneSequence) outside any lesson, so the e2e specs
+ * and the visual check can drive them before the lessons exist. It is linked from nowhere. The text steps are wired only
+ * with ?steps in the URL. Figure ids: fig-dev-c7-<key>, keys listed in `figs` below (prefix pl, ds, tp, gf, cl, sd, sm, ps).
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import PathLimit from '~/sims/PathLimit.astro';
+import DirectionalSlice from '~/sims/DirectionalSlice.astro';
+import TangentPlane from '~/sims/TangentPlane.astro';
+import GradientField from '~/sims/GradientField.astro';
+import CurveOnLevels from '~/sims/CurveOnLevels.astro';
+import SecondDifference from '~/sims/SecondDifference.astro';
+import SegmentMeanValue from '~/sims/SegmentMeanValue.astro';
+import PlaneSequence from '~/sims/PlaneSequence.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  comp: any;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  // PathLimit (7.2, 7.3)
+  { key: 'pl-xy', title: 'PathLimit: xy/(x² + y²), מסילות', comp: PathLimit, props: { preset: 'xy', presets: ['xy', 'parab', 'x3', 'x2y2', 'alpha'], tasks: ['line-04'] }, step: { preset: 'parab', path: 'parabola', k: 1 } },
+  { key: 'pl-parab', title: 'PathLimit: x²y/(x⁴ + y²), פרבולות', comp: PathLimit, props: { preset: 'parab', path: 'parabola', k: 1, tasks: ['parabola-half'] }, step: { path: 'line', m: 2 } },
+  { key: 'pl-x3', title: 'PathLimit: x³/(x² + y²), מעגל', comp: PathLimit, props: { preset: 'x3', mode: 'circle', rho: 0.5, tasks: ['circle-small'] }, step: { rho: 0.1 } },
+  { key: 'pl-x2y2', title: 'PathLimit: x²y²/(x² + y²), מעגל', comp: PathLimit, props: { preset: 'x2y2', mode: 'circle', rho: 0.5 }, step: { rho: 0.2 } },
+  { key: 'pl-alpha', title: 'PathLimit: |x|^α y/(x² + y²)', comp: PathLimit, props: { preset: 'alpha', alpha: 1, m: 1, tasks: ['alpha-one', 'alpha-bound'] }, step: { alpha: 2, mode: 'circle' } },
+  // DirectionalSlice (7.4, 7.5)
+  { key: 'ds-poly', title: 'DirectionalSlice: x² + 3xy', comp: DirectionalSlice, props: { preset: 'poly', presets: ['poly', 'norm'], tasks: ['poly-secant', 'norm-sides'] }, step: { deg: 0, t: 0.1 } },
+  { key: 'ds-xy', title: 'DirectionalSlice: xy/(x² + y²)', comp: DirectionalSlice, props: { preset: 'xy', deg: 45, tasks: ['xy-jump'] }, step: { deg: 0 } },
+  { key: 'ds-g', title: 'DirectionalSlice: x²y/(x⁴ + y²)', comp: DirectionalSlice, props: { preset: 'g', deg: 30, tasks: ['g-value'] }, step: { deg: 60 } },
+  { key: 'ds-norm', title: 'DirectionalSlice: ‖x‖', comp: DirectionalSlice, props: { preset: 'norm', tasks: ['norm-sides'] }, step: { t: 0.01 } },
+  { key: 'ds-sqrtxy', title: 'DirectionalSlice: √|xy|', comp: DirectionalSlice, props: { preset: 'sqrtxy', deg: 45 }, step: { deg: 0 } },
+  { key: 'ds-h', title: 'DirectionalSlice: h (קוץ)', comp: DirectionalSlice, props: { preset: 'h', deg: 60, tasks: ['h-near'] }, step: { deg: 80 } },
+  // TangentPlane (7.6, 7.7, 7.8)
+  { key: 'tp-paraboloid', title: 'TangentPlane: x² + y²', comp: TangentPlane, props: { preset: 'paraboloid', presets: ['paraboloid', 'square', 'sqrt', 'cubic', 'parabola', 'rho2sin'], tasks: ['paraboloid-delta'] }, step: { rho: 0.1, eps: 0.05 } },
+  { key: 'tp-sqrt', title: 'TangentPlane: √|xy|', comp: TangentPlane, props: { preset: 'sqrt', rho: 0.01, tasks: ['sqrt-worst'] }, step: { theta: 45 } },
+  { key: 'tp-cubic', title: 'TangentPlane: x³/(x² + y²)', comp: TangentPlane, props: { preset: 'cubic', tasks: ['cubic-worst'] }, step: { theta: 55 } },
+  { key: 'tp-square', title: 'TangentPlane: x²y²/(x² + y²)', comp: TangentPlane, props: { preset: 'square', eps: 0.01, tasks: ['square-delta'] }, step: { rho: 0.02 } },
+  { key: 'tp-parabola', title: 'TangentPlane: x²y/(x⁴ + y²)', comp: TangentPlane, props: { preset: 'parabola', rho: 0.05, tasks: ['parabola-blowup'] }, step: { theta: 80 } },
+  { key: 'tp-rho2sin', title: 'TangentPlane: ρ²·sin(1/ρ)', comp: TangentPlane, props: { preset: 'rho2sin', presets: ['rho2sin', 'paraboloid'], eps: 0.05, tasks: ['rho2sin-delta', 'dx-oscillates'] }, step: { rho: 0.02, dx: true } },
+  { key: 'tp-rho2sin-dx', title: 'TangentPlane: ρ²·sin(1/ρ), נגזרת חלקית', comp: TangentPlane, props: { preset: 'rho2sin', dx: true, rho: 0.05, eps: 0.1 }, step: { dx: false } },
+  // GradientField (7.9)
+  { key: 'gf-ellipse', title: 'GradientField: x² + 4y²', comp: GradientField, props: { preset: 'ellipse', presets: ['ellipse', 'xy', 'saddle', 'wave'], tasks: ['steepest', 'level', 'descent', 'zero-grad'] }, step: { ax: 1, ay: 1, deg: 40 } },
+  { key: 'gf-xy', title: 'GradientField: xy', comp: GradientField, props: { preset: 'xy', a: [4, 3], tasks: ['rate-5'] }, step: { deg: 37 } },
+  { key: 'gf-saddle', title: 'GradientField: x² − y²', comp: GradientField, props: { preset: 'saddle', a: [1, 1] }, step: { ax: 0, ay: 0 } },
+  { key: 'gf-wave', title: 'GradientField: y − sin x', comp: GradientField, props: { preset: 'wave', a: [1, 1], tasks: ['wave-level'] }, step: { deg: 90 } },
+  // CurveOnLevels (7.10, 7.11)
+  { key: 'cl-T', title: 'CurveOnLevels: x² − xy + y על (t², t³)', comp: CurveOnLevels, props: { func: 'T', funcs: ['T', 'saddle', 'xy2', 'x3', 'x2y'], curve: 'cubic', curves: ['line', 'circle', 'cubic', 'exp'], t: 0.5, tasks: ['rate-two', 'tangent'] }, step: { t: 1 } },
+  { key: 'cl-x3', title: 'CurveOnLevels: x³/(x² + y²) על ישר', comp: CurveOnLevels, props: { func: 'x3', curve: 'line', m: 1, t: 0.5, tasks: ['formula-fails'] }, step: { t: 0 } },
+  { key: 'cl-x2y', title: 'CurveOnLevels: x²y/(x² + y²) על ישר', comp: CurveOnLevels, props: { func: 'x2y', curve: 'line', m: 1, t: 0.5 }, step: { m: 2 } },
+  { key: 'cl-saddle', title: 'CurveOnLevels: x² − y² על מעגל', comp: CurveOnLevels, props: { func: 'saddle', curve: 'circle', r: 2, t: 1, tasks: ['polar-min'] }, step: { t: 2 } },
+  { key: 'cl-xy2', title: 'CurveOnLevels: xy² על מעגל היחידה', comp: CurveOnLevels, props: { func: 'xy2', curve: 'circle', r: 1, t: 1, tasks: ['polar-zero'] }, step: { t: 0.5 } },
+  { key: 'cl-exp', title: 'CurveOnLevels: x² − xy + y על (eᵗ, 1 + 2t)', comp: CurveOnLevels, props: { func: 'T', curve: 'exp', t: 0 }, step: { t: 0.5 } },
+  // SecondDifference (7.13, 7.14)
+  { key: 'sd-x3y2', title: 'SecondDifference: x³y²', comp: SecondDifference, props: { preset: 'x3y2', presets: ['x3y2', 'sinxy', 'expcos', 'schwarz'], r: 1, tasks: ['settle'] }, step: { r: 0.01 } },
+  { key: 'sd-sinxy', title: 'SecondDifference: sin(xy)', comp: SecondDifference, props: { preset: 'sinxy', r: 0.5 }, step: { r: 0.05 } },
+  { key: 'sd-expcos', title: 'SecondDifference: eˣ cos y', comp: SecondDifference, props: { preset: 'expcos', r: 0.5 }, step: { r: 0.05 } },
+  { key: 'sd-schwarz', title: 'SecondDifference: הדוגמה הנגדית', comp: SecondDifference, props: { preset: 'schwarz', r: 0.01, u: 0.1, v: 0.9, tasks: ['minus-one', 'plus-one', 'half'] }, step: { u: 0.9, v: 0.1 } },
+  // SegmentMeanValue (7.12)
+  { key: 'sm-cubic', title: 'SegmentMeanValue: x³ − y²', comp: SegmentMeanValue, props: { mode: 'real', fn: 'cubic', fns: ['cubic', 'quad', 'wave'], a: [0, 0], b: [1, 1], tasks: ['cubic-23'] }, step: { ax: 0, ay: 0, bx: 2, by: 1 } },
+  { key: 'sm-quad', title: 'SegmentMeanValue: x² − xy + 2y²', comp: SegmentMeanValue, props: { mode: 'real', fn: 'quad', a: [-1, -1], b: [1.5, 1], tasks: ['quad-long'] }, step: { bx: 0.5, by: 0.5 } },
+  { key: 'sm-wave', title: 'SegmentMeanValue: sin(2x)·cos(y)', comp: SegmentMeanValue, props: { mode: 'real', fn: 'wave', a: [-2, 0], b: [2, 0], tasks: ['wave-three'] }, step: { bx: 1 } },
+  { key: 'sm-circle', title: 'SegmentMeanValue: מעגל', comp: SegmentMeanValue, props: { mode: 'vector', curve: 'circle', curves: ['circle', 'parabola', 'cusp'], tasks: ['circle-zero', 'circle-sharp'] }, step: { t0: 0, t1: 3.14159 } },
+  { key: 'sm-parabola', title: 'SegmentMeanValue: פרבולה', comp: SegmentMeanValue, props: { mode: 'vector', curve: 'parabola' }, step: { t0: -1, t1: 1 } },
+  { key: 'sm-cusp', title: 'SegmentMeanValue: חוד', comp: SegmentMeanValue, props: { mode: 'vector', curve: 'cusp', tasks: ['cusp-apart'] }, step: { t0: -1, t1: 1 } },
+  // PlaneSequence (7.1)
+  { key: 'ps-spiral', title: 'PlaneSequence: ספירלה', comp: PlaneSequence, props: { preset: 'spiral', presets: ['spiral', 'zigzag', 'bounded', 'sup-uniform', 'sup-moving'], tasks: ['inside-ball'] }, step: { eps: 0.1, N: 14 } },
+  { key: 'ps-zigzag', title: 'PlaneSequence: zigzag', comp: PlaneSequence, props: { preset: 'zigzag', eps: 0.05, tasks: ['coordinates'] }, step: { N: 8 } },
+  { key: 'ps-bounded', title: 'PlaneSequence: סדרה חסומה', comp: PlaneSequence, props: { preset: 'bounded', eps: 0.1, tasks: ['subsequence'] }, step: { showSub: true } },
+  { key: 'ps-sup-uniform', title: 'PlaneSequence: מרחק סופרמום, מתכנס', comp: PlaneSequence, props: { preset: 'sup-uniform', eps: 0.05, N: 5, tasks: ['sup-distance'] }, step: { N: 20 } },
+  { key: 'ps-sup-moving', title: 'PlaneSequence: מרחק סופרמום, קבוע', comp: PlaneSequence, props: { preset: 'sup-moving', eps: 0.3, N: 5, tasks: ['sup-no-N'] }, step: { N: 40 } },
+];
+---
+
+<BaseLayout title="איורי פרק 7 (בדיקה)" description="דף בדיקה של איורי פרק 7: כמה משתנים">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 7: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איורי פרק 7 וכל ההגדרות שלהם לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-c7-${f.key}`}
+          n={`מ-${f.key}`}
+          caption="איור חי של פרק 7. הערכים המודפסים הם נוסחאות סגורות; מה שנדגם על רשת או לאורך מסילות סופיות הוא בדיקה מספרית ואינו הוכחה."
+          figure={f.comp}
+          figureProps={f.props}
+        >
+          <h2>{f.title}</h2>
+          <Step fig={`fig-dev-c7-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

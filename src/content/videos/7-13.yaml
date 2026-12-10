@@ -1,0 +1,18 @@
+# Videos of lesson 7.13 (higher-order derivatives and Schwarz's theorem). Verified by YouTube oEmbed on 2026-12-09
+# (HTTP 200; title and channel exactly as below). Duration (422 s) and English caption tracks read from the watch
+# page in this session; `why` rests on the title and the description ("There are many ways to take a second partial
+# derivative, but some of them secretly turn out to be the same thing"); the video itself was not watched.
+# advinfilab's other 5.7 video (bprp, z2PqZzyKZzY, also 200 today) is about the counterexample of lesson 7.14 and is
+# left to that lesson. The search found no Hebrew lecture on this theorem with a usable description.
+- id: v-7-13-khan
+  youtubeId: J08-L2buigM
+  title: Symmetry of second partial derivatives
+  channel: Khan Academy
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 7
+  why: >-
+    לפי שם הסרטון והתיאור שלו: יש הרבה דרכים לגזור פעמיים, וחלק מהן מתבררות כאותו דבר. זו האינטואיציה, על דוגמאות,
+    שלפני משפט 7.13.6; ההוכחה, וההנחה שבלעדיה הסימטריה עלולה להיכשל, הן בשיעור.
+  verified: '2026-12-09'

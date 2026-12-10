@@ -1,0 +1,590 @@
+# Workbook of lesson 7.10 — the chain rule.
+# Objectives (src/course.ts):
+#   OBJ-7.10-1  state and prove the chain rule for differentials; write it as a product of Jacobian matrices
+#   OBJ-7.10-2  compute the derivative along a path; identify what goes wrong when the hypotheses fail
+# Ported from advinfilab workbook/ch5/5-5.yaml: W-5.5-01 → 01, 02 → 02, 04 → 04, 07 → 07, 08 → 08, c2 → c2 (source
+# re-opened). New: 03, 05, 06, 09, 10, c1. The polar and Euler problems of 5-5.yaml (03, 05, 06, 09, 10, c1) belong
+# to 7.11. Numbers recomputed with sympy on 2026-12-09: W-01 rows (6,12,6), (4,5,1), (1,1,0), wrong point (2,4,2);
+# W-02 3e, and e^{(sin 2t)/2} cos 2t; W-03 (3x+4y)∘γ₁ has derivative 5, max of 4cos t − 3sin t is 5; W-04 quotients −0.00506353 (h = 10⁻²)
+# and −3.05614·10⁻⁵ (h = 10⁻⁴); W-05 det J = 4(x²+y²)e^{2(x²−y²)}, 8 at (1,1), wrong point 4(x²+y²)e^{2x};
+# W-06 √|xy| at (t³,t) = t², at (t,t) = |t|; W-08 f = xy + (y−x²)(x−1)/2: f(x,x²) = x³, ∂ₓf(x,x²) = x,
+# ∂_yf = (3x−1)/2; W-09 γ = (e^{2t},0): γ' = ∇f(γ), f(γ) = e^{4t}; W-10 ∇F(1,1) = (a+ab, b²), G'(1) = a+ab+b², (0,1)
+# and 1 at (a,b) = (2,−1), checked on a concrete f; c1 ∂ₓf ≤ 9/8, |∂_yf| ≤ 3√3/8, x∂ₓf + y∂_yf = f, f(sv) = s f(v),
+# ∇f(sv) = ∇f(v), and for γ = (t, 2t+t²) g'(0) = f(1,2) = 1/5 = lim g'(t).
+# Challenge sources opened on 2026-12-09: c1 — W. Wu's solution sheet (its text read; the statement of Rudin ch. 9,
+# Exercise 14, pp. 139–141 of the sheet); c2 — the MA-570 (K. Kubota, 1999) page "Exercises: Chapter 2, Section 2",
+# exercise 15 (Spivak 2-15).
+lesson: '7.10'
+practice:
+  - id: W-7.10-01
+    level: basic
+    objectives: [OBJ-7.10-1]
+    prompt: >-
+      $f:\mathbb{R}^3\to\mathbb{R}^2$, $f(x,y,z)=(x+yz,\ xy)$, ו-$g:\mathbb{R}^2\to\mathbb{R}^3$, $g(u,v)=(u^2,\ uv,\ v)$.
+
+      (א) מה הגודל של $J_{g\circ f}(a)$, ומה הגודל של $J_{f\circ g}(b)$?
+
+      (ב) חשבו את $J_{g\circ f}(1,1,2)$ בעזרת כלל השרשרת.
+    answer: >-
+      (א) $3\times3$ ו-$2\times2$. (ב) השורות $(6,12,6)$, $(4,5,1)$, $(1,1,0)$.
+    solution:
+      - kind: theorem
+        text: >-
+          לפי מסקנה 7.10.2, $J_{g\circ f}(a)=J_g(f(a))\,J_f(a)$. $f$ ו-$g$ פולינומים, ולכן גזירות ברציפות ודיפרנציאביליות
+          (מסקנה 7.8.3).
+      - kind: step
+        text: >-
+          (א) $g\circ f:\mathbb{R}^3\to\mathbb{R}^3$, ולכן $3\times3$: מכפלה $(3\times2)(2\times3)$. ו-$f\circ g:\mathbb{R}^2\to\mathbb{R}^2$,
+          ולכן $2\times2$: מכפלה $(2\times3)(3\times2)$. אותן שתי פונקציות, שתי הרכבות שונות לגמרי.
+      - kind: computation
+        text: >-
+          (ב) **הנקודה קודם:** $f(1,1,2)=(1+2,\ 1)=(3,1)$. **$J_g$ שם:** $J_g(u,v)$ היא
+          $\begin{pmatrix}2u&0\\v&u\\0&1\end{pmatrix}$, ולכן $J_g(3,1)=\begin{pmatrix}6&0\\1&3\\0&1\end{pmatrix}$.
+      - kind: computation
+        text: >-
+          **$J_f$:** $J_f(x,y,z)=\begin{pmatrix}1&z&y\\y&x&0\end{pmatrix}$, ולכן $J_f(1,1,2)=\begin{pmatrix}1&2&1\\1&1&0\end{pmatrix}$.
+      - kind: computation
+        text: >-
+          **המכפלה:** השורה הראשונה $6\cdot(1,2,1)=(6,12,6)$; השנייה $1\cdot(1,2,1)+3\cdot(1,1,0)=(4,5,1)$; השלישית
+          $(1,1,0)$.
+      - kind: check
+        text: >-
+          בהצבה, $(g\circ f)_3=xy$, עם נגזרות $(y,x,0)=(1,1,0)$ ב-$(1,1,2)$; ו-$(g\circ f)_1=(x+yz)^2$, עם
+          $2(x+yz)\cdot(1,z,y)=6\cdot(1,2,1)$. מי שמחשב את $J_g$ ב-$(1,1)$ (שתי הקואורדינטות הראשונות של $a$) במקום
+          ב-$f(a)=(3,1)$ מקבל שורה ראשונה $(2,4,2)$: שגויה.
+      - kind: result
+        text: >-
+          $J_{g\circ f}(1,1,2)=\begin{pmatrix}6&12&6\\4&5&1\\1&1&0\end{pmatrix}$.
+
+  - id: W-7.10-02
+    level: basic
+    objectives: [OBJ-7.10-2]
+    prompt: >-
+      $f(x,y)=e^{xy}$.
+
+      (א) חשבו את $\frac{d}{dt}f(\gamma(t))$ ב-$t=1$, עבור $\gamma(t)=(t,t^2)$.
+
+      (ב) עבור $\gamma(t)=(\cos t,\sin t)$, מצאו את כל ה-$t\in[0,2\pi)$ שבהם $\frac{d}{dt}f(\gamma(t))=0$.
+    answer: >-
+      (א) $3e$. (ב) $t=\frac\pi4,\frac{3\pi}4,\frac{5\pi}4,\frac{7\pi}4$.
+    solution:
+      - kind: theorem
+        text: >-
+          מסקנה 7.10.3: $\frac{d}{dt}f(\gamma(t))=\langle\nabla f(\gamma(t)),\gamma'(t)\rangle$. $f$ גזירה ברציפות ולכן
+          דיפרנציאבילית (מסקנה 7.8.3), ו-$\nabla f=e^{xy}(y,x)$.
+      - kind: computation
+        text: >-
+          (א) $\gamma(1)=(1,1)$, ושם $\nabla f=(e,e)$; $\gamma'(t)=(1,2t)$, ו-$\gamma'(1)=(1,2)$. המכפלה הפנימית: $e+2e=3e$.
+      - kind: computation
+        text: >-
+          (ב) $\nabla f(\gamma(t))=e^{\cos t\sin t}(\sin t,\cos t)$ ו-$\gamma'(t)=(-\sin t,\cos t)$. המכפלה הפנימית היא
+          $e^{\cos t\sin t}(\cos^2t-\sin^2t)=e^{\cos t\sin t}\cos2t$.
+      - kind: step
+        text: >-
+          $e^{\cos t\sin t}>0$, ולכן הנגזרת מתאפסת בדיוק כש-$\cos2t=0$, כלומר $2t=\frac\pi2+k\pi$ עם $k$ שלם, ו-$t=\frac\pi4+\frac{k\pi}2$.
+          ב-$[0,2\pi)$ אלה ארבעה ערכים, $k=0,1,2,3$.
+      - kind: check
+        text: >-
+          בהצבה: ב-(א) $f(\gamma(t))=e^{t^3}$, ו-$(e^{t^3})'=3t^2e^{t^3}$, שב-1 שווה $3e$. מי שכופל במיקום $\gamma(1)=(1,1)$
+          במקום במהירות מקבל $2e$. ב-(ב) $f(\gamma(t))=e^{\frac12\sin2t}$, שהנגזרת שלה $\cos2t\,e^{\frac12\sin2t}$: אותו דבר.
+      - kind: result
+        text: >-
+          (א) $3e$; (ב) $\frac\pi4$, $\frac{3\pi}4$, $\frac{5\pi}4$, $\frac{7\pi}4$.
+
+  - id: W-7.10-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.10-2]
+    prompt: >-
+      תהי $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית, עם $\|\nabla f(x)\|\le M$ לכל $x$, ותהי $\gamma:\mathbb{R}\to\mathbb{R}^2$ מסילה
+      שכל רכיב שלה גזיר בכל נקודה.
+
+      (א) הוכיחו: $\big|(f\circ\gamma)'(t)\big|\le M\,\|\gamma'(t)\|$ לכל $t$. מה המשמעות במילים?
+
+      (ב) הוכיחו שיש שוויון ב-$t$ אם ורק אם $\gamma'(t)$ ו-$\nabla f(\gamma(t))$ תלויים לינארית (אחד מהם כפולה של השני) ו-$\|\nabla f(\gamma(t))\|=M$, או
+      $\gamma'(t)=0$.
+
+      (ג) בדקו עבור $f(x,y)=3x+4y$ (עם $M=5$), $\gamma_1(t)=\big(\frac{3t}5,\frac{4t}5\big)$ ו-$\gamma_2(t)=(\cos t,\sin t)$.
+    answer: >-
+      (א) $|(f\circ\gamma)'(t)|=|\langle\nabla f(\gamma(t)),\gamma'(t)\rangle|\le\|\nabla f(\gamma(t))\|\,\|\gamma'(t)\|$: הקצב שמרגישים לאורך המסילה
+      לכל היותר $M$ כפול המהירות. (ג) $(f\circ\gamma_1)'=5$, שוויון; $(f\circ\gamma_2)'=4\cos t-3\sin t$, עם $|\cdot|\le5$ ושוויון
+      כש-$(\cos t,\sin t)=\pm\big(\frac45,-\frac35\big)$.
+    solution:
+      - kind: idea
+        text: >-
+          כלל השרשרת הופך את הנגזרת לאורך המסילה למכפלה פנימית, ואי-שוויון קושי-שוורץ חוסם מכפלה פנימית במכפלת האורכים.
+      - kind: theorem
+        text: >-
+          (א) לפי מסקנה 7.10.3, $(f\circ\gamma)'(t)=\langle\nabla f(\gamma(t)),\gamma'(t)\rangle$. לפי אי-שוויון קושי-שוורץ (משפט 7.1.2),
+          $|(f\circ\gamma)'(t)|\le\|\nabla f(\gamma(t))\|\,\|\gamma'(t)\|\le M\|\gamma'(t)\|$. במילים: מי שנע לאורך המסילה מרגיש שינוי
+          בקצב של לכל היותר $M$ כפול המהירות שלו, בכל כיוון שבו הוא נע.
+      - kind: step
+        text: >-
+          (ב) אם $\gamma'(t)=0$, שני האגפים 0. אחרת, השוויון $|\langle\nabla f,\gamma'\rangle|=M\|\gamma'\|$ דורש שוויון בשני האי-שוויונים
+          של (א): בקושי-שוורץ, שמתקיים בדיוק כשאחד הווקטורים כפולה של השני (משפט 7.1.2), ובחסם $\|\nabla f(\gamma(t))\|\le M$. ולהפך,
+          אם שני התנאים מתקיימים, שני האי-שוויונים הם שוויונים.
+      - kind: computation
+        text: >-
+          (ג) $\nabla f=(3,4)$ בכל נקודה, $\|\nabla f\|=5=M$. $\gamma_1'(t)=\big(\frac35,\frac45\big)$, באורך 1, כפולה של $(3,4)$:
+          $(f\circ\gamma_1)'(t)=\frac95+\frac{16}5=5=M\cdot1$, שוויון. $\gamma_2'(t)=(-\sin t,\cos t)$, באורך 1:
+          $(f\circ\gamma_2)'(t)=-3\sin t+4\cos t$, ולפי (א) הערך המוחלט שלו לכל היותר 5.
+      - kind: check
+        text: >-
+          שוויון עבור $\gamma_2$ כש-$(-\sin t,\cos t)=\pm\frac15(3,4)$, כלומר $(\cos t,\sin t)=\pm\big(\frac45,-\frac35\big)$: אז
+          $-3\cdot\big(-\frac35\big)+4\cdot\frac45=\frac95+\frac{16}5=5$ (בסימן העליון). המקסימום של $4\cos t-3\sin t$ הוא באמת 5
+          (sympy). על המעגל, אלה שתי הנקודות שבהן המעגל ניצב לקווי הגובה $3x+4y=c$.
+      - kind: result
+        text: >-
+          (א) $|(f\circ\gamma)'|\le M\|\gamma'\|$; (ב) שוויון כשהמהירות מקבילה לגרדיאנט שאורכו $M$ (או $\gamma'=0$); (ג) ל-$\gamma_1$ שוויון,
+          $5$; ל-$\gamma_2$ הקצב $4\cos t-3\sin t$, לכל היותר 5 בערך מוחלט.
+
+  - id: W-7.10-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.10-1]
+    prompt: >-
+      $f(x)=x^2\sin\frac1x$ ל-$x\ne0$, $f(0)=0$. לפי משפט 6.4.4(א) באינפי 1, $f$ גזירה ב-0 ו-$f'(0)=0$.
+
+      (א) בהוכחה של משפט 7.10.1 עם $n=m=1$ ו-$a=0$, הוכיחו שהתזוזה $k(h)=f(h)-f(0)$ מתאפסת עבור אינסוף ערכים $h\ne0$
+      שמתקרבים ל-0. למה זה מונע לכתוב $\frac{\|s(k)\|}{\|h\|}=\frac{\|s(k)\|}{\|k\|}\cdot\frac{\|k\|}{\|h\|}$, ואיך ההוכחה
+      עוקפת את זה?
+
+      (ב) תהי $g:\mathbb{R}\to\mathbb{R}$ גזירה ב-0. מהי $(g\circ f)'(0)$? בדקו ישירות עבור $g(u)=e^u$.
+    answer: >-
+      (א) $k(\frac1{n\pi})=0$; ההוכחה כותבת $\|s(k)\|=\sigma(k)\|k\|$ עם $\sigma(0)=0$. (ב) $0$.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $k(h)=f(h)$, ו-$f(\frac1{n\pi})=\frac1{n^2\pi^2}\sin(n\pi)=0$ לכל $n\in\mathbb{N}$, עם $\frac1{n\pi}\to0$.
+      - kind: step
+        text: >-
+          בנקודות האלה $\|k\|=0$, והשבר $\frac{\|s(k)\|}{\|k\|}$ אינו מוגדר. לכן אי אפשר לחסום את $\frac{\|s(k(h))\|}{\|h\|}$
+          דרך השבר הזה בכל $h$ קטן. וגם אי אפשר "לדלג" על הנקודות: הן מצטברות ב-0, וגבול צריך את כל ה-$h$ הקטנים.
+      - kind: step
+        text: >-
+          שלב 2 של ההוכחה מגדיר $\sigma(k)=\frac{\|s(k)\|}{\|k\|}$ ל-$k\ne0$ ו-$\sigma(0)=0$. אז $\|s(k)\|=\sigma(k)\|k\|$
+          **לכל** $k$, כולל $k=0$ (כי $s(0)=0$), ו-$\sigma$ רציפה ב-0. החסם $\frac{\|s(k(h))\|}{\|h\|}\le C\sigma(k(h))$ נכון לכל
+          $h$ קטן, ובנקודות $h=\frac1{n\pi}$ הוא פשוט $0\le0$.
+      - kind: theorem
+        text: >-
+          (ב) לפי משפט 7.10.1 במשתנה אחד (עם דוגמה 7.6.3(ה); זה גם משפט 6.3.1 באינפי 1): $(g\circ f)'(0)=g'(f(0))f'(0)=g'(0)\cdot0=0$.
+      - kind: check
+        text: >-
+          ישירות עבור $g(u)=e^u$: לפי משפט לגרנז' (משפט 6.6.1 באינפי 1), $|e^u-1|\le e^{|u|}|u|$, ו-$|f(h)|\le h^2\le1$ ל-$|h|\le1$.
+          לכן $|e^{f(h)}-1|\le e\,h^2$, ו-$\frac{|e^{f(h)}-1|}{|h|}\le e|h|\to0$. מספרית, המנה $-0.00506$ ב-$h=10^{-2}$ ו-$-0.0000306$
+          ב-$h=10^{-4}$.
+      - kind: result
+        text: >-
+          (א) $k(\frac1{n\pi})=0$, ולכן ההוכחה משתמשת ב-$\sigma$; (ב) $(g\circ f)'(0)=0$ לכל $g$ גזירה ב-0.
+
+  - id: W-7.10-05
+    level: mid
+    objectives: [OBJ-7.10-1]
+    prompt: >-
+      (א) יהיו $U,V\subseteq\mathbb{R}^n$ פתוחות, $f:U\to\mathbb{R}^n$ עם $f(U)\subseteq V$ דיפרנציאבילית ב-$a$, ו-$g:V\to\mathbb{R}^n$
+      דיפרנציאבילית ב-$f(a)$. הוכיחו ש-$\det J_{g\circ f}(a)=\det J_g(f(a))\cdot\det J_f(a)$.
+
+      (ב) עבור $f(x,y)=(x^2-y^2,\ 2xy)$ ו-$g(u,v)=(e^u\cos v,\ e^u\sin v)$, חשבו את $\det J_{g\circ f}(x,y)$ בכל נקודה, בלי לחשב
+      את $g\circ f$.
+
+      (ג) באילו נקודות $\det J_{g\circ f}=0$?
+    answer: >-
+      (ב) $4(x^2+y^2)e^{2(x^2-y^2)}$. (ג) רק בראשית.
+    solution:
+      - kind: theorem
+        text: >-
+          (א) לפי מסקנה 7.10.2, $J_{g\circ f}(a)=J_g(f(a))\,J_f(a)$, מכפלה של שתי מטריצות $n\times n$. הדטרמיננטה כפלית
+          (אלגברה לינארית 1), ולכן $\det J_{g\circ f}(a)=\det J_g(f(a))\det J_f(a)$.
+      - kind: computation
+        text: >-
+          (ב) $f$ ו-$g$ גזירות ברציפות, ולכן דיפרנציאביליות (מסקנה 7.8.3). $J_f(x,y)=\begin{pmatrix}2x&-2y\\2y&2x\end{pmatrix}$, ולכן
+          $\det J_f(x,y)=4x^2+4y^2$. $J_g(u,v)=\begin{pmatrix}e^u\cos v&-e^u\sin v\\e^u\sin v&e^u\cos v\end{pmatrix}$, ולכן
+          $\det J_g(u,v)=e^{2u}(\cos^2v+\sin^2v)=e^{2u}$.
+      - kind: step
+        text: >-
+          **הנקודה:** את $\det J_g$ מחשבים ב-$f(x,y)$, כלומר ב-$u=x^2-y^2$: $\det J_g(f(x,y))=e^{2(x^2-y^2)}$. לפי (א):
+          $\det J_{g\circ f}(x,y)=4(x^2+y^2)\,e^{2(x^2-y^2)}$.
+      - kind: step
+        text: >-
+          (ג) $e^{2(x^2-y^2)}>0$, ולכן הדטרמיננטה מתאפסת בדיוק כש-$x^2+y^2=0$, כלומר רק ב-$(0,0)$.
+      - kind: check
+        text: >-
+          בהצבה (sympy): $g\circ f=\big(e^{x^2-y^2}\cos2xy,\ e^{x^2-y^2}\sin2xy\big)$, והדטרמיננטה של מטריצת יעקובי שלה היא
+          $4(x^2+y^2)e^{2(x^2-y^2)}$, ובפרט 8 ב-$(1,1)$. מי שמחשב את $\det J_g$ ב-$(x,y)$ במקום ב-$f(x,y)$ מקבל
+          $4(x^2+y^2)e^{2x}$: שגוי.
+      - kind: result
+        text: >-
+          (ב) $\det J_{g\circ f}(x,y)=4(x^2+y^2)e^{2(x^2-y^2)}$; (ג) רק בראשית.
+
+  - id: W-7.10-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.10-2]
+    prompt: >-
+      $g(x,y)=\sqrt{|xy|}$. ידוע (טענה 7.5.4(ב)) ש-$g$ רציפה בראשית ושתי הנגזרות החלקיות שלה שם 0.
+
+      (א) הוכיחו ש-$g\circ\gamma_1$ אינה גזירה ב-0, עבור $\gamma_1(t)=(t,t)$. איזו הנחה של מסקנה 7.10.3 נכשלת? מה נובע מזה
+      על $g$?
+
+      (ב) עבור $\gamma_2(t)=(t^3,t)$, הוכיחו ש-$g\circ\gamma_2$ גזירה ב-0 ו-$(g\circ\gamma_2)'(0)=\langle\nabla g(0,0),\gamma_2'(0)\rangle$.
+
+      (ג) האם (ב) מוכיח ש-$g$ דיפרנציאבילית בראשית?
+    answer: >-
+      (א) $g(t,t)=|t|$; נכשלת הדיפרנציאביליות של $g$ בראשית, ולכן $g$ אינה דיפרנציאבילית שם. (ב) $g(t^3,t)=t^2$, ושני
+      האגפים 0. (ג) לא.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $g(\gamma_1(t))=\sqrt{t^2}=|t|$, שאינה גזירה ב-0 (טענה 6.1.7(א) באינפי 1).
+      - kind: step
+        text: >-
+          $\gamma_1$ גזירה, ולכן ההנחה שנכשלת היא הדיפרנציאביליות של $g$ ב-$\gamma_1(0)=(0,0)$: אילו $g$ הייתה דיפרנציאבילית
+          שם, לפי מסקנה 7.10.3 $g\circ\gamma_1$ הייתה גזירה ב-0. לכן $g$ **אינה** דיפרנציאבילית בראשית, אף שהיא רציפה ויש לה
+          נגזרות חלקיות שם (זו גם טענה 7.7.3(א)).
+      - kind: computation
+        text: >-
+          (ב) $g(\gamma_2(t))=\sqrt{|t^4|}=t^2$, גזירה ב-0 עם נגזרת 0. מצד שני $\nabla g(0,0)=(0,0)$, ולכן
+          $\langle\nabla g(0,0),\gamma_2'(0)\rangle=0$. שני האגפים שווים.
+      - kind: step
+        text: >-
+          (ג) **לא.** (א) הוכיח ש-$g$ אינה דיפרנציאבילית בראשית. כלל השרשרת הוא גרירה בכיוון אחד: דיפרנציאביליות גוררת
+          את הנוסחה לאורך כל מסילה גזירה. הנוסחה לאורך מסילה אחת, כמו $\gamma_2$, אינה מוכיחה דבר; רק כישלון שלה מכריע.
+      - kind: check
+        text: >-
+          למה $\gamma_2$ "הצליחה": היא משיקה לציר $y$ ($\gamma_2'(0)=(0,1)$), ובקרבת הראשית היא קרובה לציר מאוד ($x=t^3$),
+          במקום שבו $g$ קטנה. $\gamma_1$ חוצה את הראשית באלכסון, בכיוון שבו גם הנגזרת הכיוונית אינה קיימת.
+      - kind: result
+        text: >-
+          (א) $|t|$, לא גזירה; $g$ אינה דיפרנציאבילית בראשית. (ב) $t^2$, ושני האגפים 0. (ג) לא.
+
+  - id: W-7.10-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.10-1, OBJ-7.10-2]
+    prompt: >-
+      נכון או לא נכון? הוכיחו או הפריכו בדוגמה נגדית.
+
+      (א) אם $f$ דיפרנציאבילית ב-$a$ ו-$g\circ f$ דיפרנציאבילית ב-$a$, אז $g$ דיפרנציאבילית ב-$f(a)$.
+
+      (ב) אם $\gamma:\mathbb{R}\to\mathbb{R}^2$ גזירה ב-0 עם $\gamma'(0)=0$, ו-$g:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית
+      ב-$\gamma(0)$, אז $(g\circ\gamma)'(0)=0$.
+
+      (ג) אם $g:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית ב-$(1,2)$ ו-$\nabla g(1,2)=(3,-1)$, אז $t\mapsto g(t,2t)$ גזירה ב-1
+      עם נגזרת 1.
+    answer: >-
+      (א) לא: $f(x)=x^3$, $g(u)=\sqrt[3]u$. (ב) נכון. (ג) נכון: $\langle(3,-1),(1,2)\rangle=1$.
+    solution:
+      - kind: step
+        text: >-
+          (א) **לא נכון.** $f(x)=x^3$ גזירה ב-0, $g(u)=\sqrt[3]u$, ו-$g(f(x))=x$ גזירה ב-0. אבל $g$ אינה גזירה ב-$f(0)=0$
+          (טענה 6.1.7(ג) באינפי 1): $\frac{g(u)-g(0)}u=u^{-2/3}\to\infty$. כלל השרשרת נותן תנאי מספיק, לא הכרחי.
+      - kind: step
+        text: >-
+          (ב) **נכון.** לפי מסקנה 7.10.3, $(g\circ\gamma)'(0)=\langle\nabla g(\gamma(0)),\gamma'(0)\rangle=\langle\nabla g(\gamma(0)),0\rangle=0$.
+      - kind: step
+        text: >-
+          (ג) **נכון.** $\gamma(t)=(t,2t)$ גזירה, $\gamma(1)=(1,2)$ ו-$\gamma'(1)=(1,2)$. לפי מסקנה 7.10.3 הנגזרת היא
+          $\langle(3,-1),(1,2)\rangle=3-2=1$.
+      - kind: check
+        text: >-
+          ב-(ב) ההנחה על $g$ נחוצה: עם $\gamma(t)=(t^3,t^6)$ ($\gamma'(0)=0$) ו-$h$ של טענה 7.5.3, ששווה 1 על הפרבולה $y=x^2$
+          ($x\ne0$) ו-0 במקום אחר, $h(\gamma(t))=1$ ל-$t\ne0$ ו-$0$ ב-0: לא רציפה ב-0. ב-(ג) בלי דיפרנציאביליות הייתה רק
+          התשובה "לא ידוע" (טענה 7.10.4).
+      - kind: result
+        text: >-
+          (א) לא נכון; (ב) נכון; (ג) נכון, הנגזרת 1.
+
+  - id: W-7.10-08
+    level: exam
+    objectives: [OBJ-7.10-1, OBJ-7.10-2]
+    prompt: >-
+      $f\in C^1(\mathbb{R}^2)$ (הגדרה 7.8.1) מקיימת $f(x,x^2)=x^3$ ו-$\partial_xf(x,x^2)=x$ לכל $x\in\mathbb{R}$.
+
+      (א) מצאו את $\partial_yf(x,x^2)$ לכל $x\ne0$.
+
+      (ב) הוכיחו ש-$\partial_yf(0,0)=-\frac12$.
+
+      (ג) תנו דוגמה לפונקציה כזו.
+    answer: >-
+      (א) $\frac{3x-1}2$. (ב) מהרציפות של $\partial_yf$. (ג) $f(x,y)=xy+\frac12(y-x^2)(x-1)$.
+    solution:
+      - kind: idea
+        text: >-
+          לגזור את הזהות $f(\gamma(x))=x^3$, עם $\gamma(x)=(x,x^2)$, בשני הצדדים: משמאל בכלל השרשרת, מימין ישירות. מקבלים
+          משוואה אחת על שתי הנגזרות החלקיות; אחת נתונה.
+      - kind: theorem
+        text: >-
+          $f\in C^1$ ולכן דיפרנציאבילית בכל נקודה (מסקנה 7.8.3), ו-$\gamma$ גזירה עם $\gamma'(x)=(1,2x)$. לפי מסקנה 7.10.3:
+          $$\frac{d}{dx}f(x,x^2)=\partial_xf(x,x^2)+2x\,\partial_yf(x,x^2) .$$
+      - kind: computation
+        text: >-
+          (א) הצד הימני של הזהות גזור ל-$3x^2$, ולכן $x+2x\,\partial_yf(x,x^2)=3x^2$. ל-$x\ne0$ מחלקים ב-$2x$:
+          $\partial_yf(x,x^2)=\frac{3x^2-x}{2x}=\frac{3x-1}2$.
+      - kind: step
+        text: >-
+          (ב) ב-$x=0$ המשוואה נותנת $0+0=0$: אין בה מידע על $\partial_yf(0,0)$. כאן נכנסת ההנחה $C^1$: $\partial_yf$ רציפה
+          ב-$(0,0)$, והמסילה $x\mapsto(x,x^2)$ רציפה, ולכן ההרכבה $x\mapsto\partial_yf(x,x^2)$ רציפה ב-0 (טענה 7.2.6(ג)). לפי
+          טענה 7.2.5(ג), $\partial_yf(0,0)=\lim_{x\to0}\partial_yf(x,x^2)=\lim_{x\to0}\frac{3x-1}2=-\frac12$.
+      - kind: computation
+        text: >-
+          (ג) מחפשים $f=xy+(y-x^2)q(x,y)$: אז $f(x,x^2)=x^3$ מיד. $\partial_xf=y-2xq+(y-x^2)\partial_xq$, ועל הפרבולה
+          $x^2-2xq(x,x^2)=x$, כלומר $q(x,x^2)=\frac{x-1}2$. הבחירה $q=\frac{x-1}2$ נותנת פולינום, ולכן $C^1$.
+      - kind: check
+        text: >-
+          לדוגמה של (ג): $\partial_yf=x+\frac{x-1}2=\frac{3x-1}2$ בכל מקום, ובפרט $\partial_yf(0,0)=-\frac12$; ו-$f(x,x^2)=x^3$,
+          $\partial_xf(x,x^2)=x$ (sympy).
+      - kind: result
+        text: >-
+          (א) $\frac{3x-1}2$; (ב) $-\frac12$; (ג) $xy+\frac12(y-x^2)(x-1)$.
+
+  - id: W-7.10-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.10-2]
+    prompt: >-
+      תהי $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית בכל נקודה, ותהי $\gamma:\mathbb{R}\to\mathbb{R}^2$ מסילה גזירה שמקיימת
+      $\gamma'(t)=\nabla f(\gamma(t))$ לכל $t$ (מסילת גרדיאנט).
+
+      (א) הוכיחו ש-$t\mapsto f(\gamma(t))$ עולה (במובן החלש).
+
+      (ב) הוכיחו: אם $\gamma(t_1)=\gamma(t_0)$ עבור $t_0<t_1$, אז $\gamma$ קבועה על $[t_0,t_1]$.
+
+      (ג) בדקו את (א) עבור $f=x^2+y^2$ ו-$\gamma(t)=(e^{2t},0)$.
+    answer: >-
+      (א) $(f\circ\gamma)'=\|\nabla f(\gamma)\|^2\ge0$. (ב) $f\circ\gamma$ קבועה על $[t_0,t_1]$, ולכן $\gamma'=0$ שם. (ג)
+      $f(\gamma(t))=e^{4t}$, עולה.
+    solution:
+      - kind: idea
+        text: >-
+          לאורך מסילת גרדיאנט, כלל השרשרת נותן $(f\circ\gamma)'=\langle\nabla f,\nabla f\rangle\ge0$: הפונקציה רק עולה. מסילה
+          שחוזרת לנקודה שבה התחילה הייתה מחזירה את $f$ לאותו ערך, ולכן לא יכלה לעלות בכלל.
+      - kind: theorem
+        text: >-
+          (א) לפי מסקנה 7.10.3, $\varphi=f\circ\gamma$ גזירה, ו-$\varphi'(t)=\langle\nabla f(\gamma(t)),\gamma'(t)\rangle=\|\nabla f(\gamma(t))\|^2\ge0$.
+          לפי משפט 6.7.1(א) באינפי 1, $\varphi$ עולה ב-$\mathbb{R}$.
+      - kind: step
+        text: >-
+          (ב) **1.** $\varphi(t_1)=f(\gamma(t_1))=f(\gamma(t_0))=\varphi(t_0)$. $\varphi$ עולה, ולכן לכל $t\in[t_0,t_1]$:
+          $\varphi(t_0)\le\varphi(t)\le\varphi(t_1)=\varphi(t_0)$, כלומר $\varphi$ קבועה על $[t_0,t_1]$.
+      - kind: step
+        text: >-
+          **2.** הנגזרת של פונקציה קבועה על קטע פתוח היא 0 (טענה 6.1.3(א) באינפי 1), ולכן לכל $t\in(t_0,t_1)$:
+          $\|\gamma'(t)\|^2=\|\nabla f(\gamma(t))\|^2=\varphi'(t)=0$, כלומר $\gamma'(t)=0$.
+      - kind: step
+        text: >-
+          **3.** כל רכיב $\gamma_i$ רציף על $[t_0,t_1]$ (משפט 6.1.6(א) באינפי 1) ונגזרתו 0 ב-$(t_0,t_1)$, ולפי מסקנה 6.6.3(א)
+          באינפי 1 הוא קבוע על $[t_0,t_1]$. לכן $\gamma$ קבועה שם.
+      - kind: computation
+        text: >-
+          (ג) $\nabla f=(2x,2y)$, ו-$\nabla f(\gamma(t))=(2e^{2t},0)=\gamma'(t)$: זו מסילת גרדיאנט. $f(\gamma(t))=e^{4t}$, עולה,
+          ו-$\varphi'(t)=4e^{4t}=\|(2e^{2t},0)\|^2$.
+      - kind: check
+        text: >-
+          (ב) אומר שמסילת גרדיאנט אינה סוגרת לולאה, אלא אם היא עומדת במקום. דוגמה למסילה עומדת: $\gamma\equiv(0,0)$ עבור
+          $f=x^2+y^2$, כי $\nabla f(0,0)=(0,0)$. ההנחה ש-$f$ דיפרנציאבילית נכנסה במקום אחד: מסקנה 7.10.3 בשלב (א).
+      - kind: result
+        text: >-
+          (א) $f\circ\gamma$ עולה; (ב) $\gamma$ קבועה על $[t_0,t_1]$; (ג) $f(\gamma(t))=e^{4t}$.
+
+  - id: W-7.10-10
+    level: exam
+    objectives: [OBJ-7.10-1]
+    prompt: >-
+      תהי $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית ב-$(1,1)$, עם $f(1,1)=1$ ו-$\nabla f(1,1)=(a,b)$. נגדיר
+      $F(x,y)=f\big(x,f(x,y)\big)$ ו-$G(t)=F(t,t)$.
+
+      (א) הוכיחו ש-$F$ דיפרנציאבילית ב-$(1,1)$, וחשבו את $\nabla F(1,1)$ בעזרת $a,b$.
+
+      (ב) הוכיחו ש-$G$ גזירה ב-1, וחשבו את $G'(1)$.
+
+      (ג) הוכיחו: אם $b=-1$, אז $G'(1)=1$ לכל $a$. חשבו את $\nabla F(1,1)$ ואת $G'(1)$ כש-$(a,b)=(2,-1)$.
+    answer: >-
+      (א) $\nabla F(1,1)=(a+ab,\ b^2)$. (ב) $G'(1)=a+ab+b^2$. (ג) $(0,1)$ ו-$1$.
+    solution:
+      - kind: idea
+        text: >-
+          $F=f\circ H$ עם $H(x,y)=(x,f(x,y))$. כל מה שצריך הוא נקודה אחת: $H(1,1)=(1,f(1,1))=(1,1)$, ושם $f$ דיפרנציאבילית.
+          לכן כלל השרשרת חל ב-$(1,1)$, גם בלי לדעת דבר על $f$ בנקודות אחרות.
+      - kind: theorem
+        text: >-
+          (א) **1.** הרכיבים של $H$ הם $x$ (לינארית, דוגמה 7.6.3(ב)) ו-$f$, שניהם דיפרנציאביליים ב-$(1,1)$, ולכן $H$ דיפרנציאבילית שם
+          (טענה 7.6.4(א)), עם $J_H(1,1)=\begin{pmatrix}1&0\\a&b\end{pmatrix}$ (משפט 7.7.1). $f$ דיפרנציאבילית ב-$H(1,1)=(1,1)$, ולפי
+          משפט 7.10.1 $F$ דיפרנציאבילית ב-$(1,1)$.
+      - kind: computation
+        text: >-
+          **2.** לפי מסקנה 7.10.2: $\nabla F(1,1)=(a\ \ b)\begin{pmatrix}1&0\\a&b\end{pmatrix}=(a+ab,\ b^2)$.
+      - kind: computation
+        text: >-
+          (ב) **3.** $G=F\circ\delta$ עם $\delta(t)=(t,t)$, $\delta(1)=(1,1)$ ו-$\delta'=(1,1)$. $F$ דיפרנציאבילית ב-$(1,1)$, ולפי מסקנה 7.10.3
+          $G'(1)=\langle(a+ab,\ b^2),(1,1)\rangle=a+ab+b^2$.
+      - kind: computation
+        text: >-
+          (ג) **4.** עם $b=-1$: $G'(1)=a-a+1=1$, לכל $a$. עם $(a,b)=(2,-1)$: $\nabla F(1,1)=(2-2,\ 1)=(0,1)$ ו-$G'(1)=0+1=1$.
+      - kind: check
+        text: >-
+          בדיקה בפונקציה מפורשת: $f(x,y)=1+a(x-1)+b(y-1)+(x-1)^2+3(x-1)(y-1)$ מקיימת $f(1,1)=1$ ו-$\nabla f(1,1)=(a,b)$; עם
+          $(a,b)=(2,-1)$, גזירה ישירה של $F$ ושל $G$ נותנת $\nabla F(1,1)=(0,1)$ ו-$G'(1)=1$ (sympy). טעות נפוצה: לכתוב
+          $\nabla F(1,1)=(a,b)$, כאילו $F=f$, ולשכוח שהמשתנה $y$ נכנס ל-$f$ דרך $f(x,y)$: זו הנגזרת הפנימית.
+      - kind: result
+        text: >-
+          (א) $(a+ab,\ b^2)$; (ב) $a+ab+b^2$; (ג) $1$ לכל $a$ כש-$b=-1$; ב-$(2,-1)$: $\nabla F(1,1)=(0,1)$, $G'(1)=1$.
+
+challenge:
+  - id: W-7.10-c1
+    stars: 1
+    objectives: [OBJ-7.10-2]
+    prompt: >-
+      תהי $f(x,y)=\frac{x^3}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$, $f(0,0)=0$.
+
+      (א) הוכיחו ש-$\partial_xf$ ו-$\partial_yf$ קיימות בכל נקודה וחסומות ב-$\mathbb{R}^2$, ושהפונקציה $f$ רציפה.
+
+      (ב) הוכיחו שלכל וקטור יחידה $u$ הנגזרת הכיוונית $D_uf(0,0)$ קיימת, ושהערך המוחלט שלה לכל היותר 1.
+
+      (ג) תהי $\gamma:\mathbb{R}\to\mathbb{R}^2$ מסילה גזירה עם $\gamma(0)=(0,0)$ ו-$\gamma'(0)\ne0$, ונגדיר $g(t)=f(\gamma(t))$.
+      הוכיחו ש-$g$ גזירה ב-0, עם $g'(0)=f(\gamma'(0))$, ובכל $t$ שבו $\gamma(t)\ne(0,0)$.
+
+      (ד) נניח בנוסף שהרכיבים של $\gamma$ גזירים ברציפות. הוכיחו ש-$g'$ רציפה ב-0.
+
+      (ה) ולמרות כל זה, הוכיחו ש-$f$ אינה דיפרנציאבילית ב-$(0,0)$.
+    answer: >-
+      (א) $|\partial_xf|\le3$, $|\partial_yf|\le1$, ו-$|f(x,y)|\le\|(x,y)\|$. (ב) $D_uf(0,0)=u_1^3$. (ג) $\frac{g(t)}t=f\big(\frac{\gamma(t)}t\big)\to f(\gamma'(0))$.
+      (ד) $\nabla f(\gamma(t))=\nabla f\big(\frac{\gamma(t)}t\big)$ ו-$\langle\nabla f(v),v\rangle=f(v)$. (ה) $D_uf(0,0)=u_1^3$ אינה
+      לינארית ב-$u$.
+    solution:
+      - kind: idea
+        text: >-
+          $f(sv)=s\,f(v)$ לכל $s\in\mathbb{R}$, ו-$\nabla f(sv)=\nabla f(v)$ לכל $s\ne0$: לאורך כל ישר דרך הראשית $f$ לינארית,
+          והגרדיאנט קבוע. לכן על כל מסילה גזירה דרך הראשית, $\frac{g(t)}t$ הוא ערך של $f$ בנקודה ששואפת ל-$\gamma'(0)$. אבל
+          הערכים $f(v)$ אינם לינאריים ב-$v$, ולכן $f$ אינה דיפרנציאבילית: הנגזרת לאורך כל מסילה קיימת, ואין קירוב לינארי אחד.
+      - kind: computation
+        text: >-
+          (א) **1.** מחוץ לראשית, $f$ מנה של פולינומים עם מכנה שאינו מתאפס, ו-$\partial_xf=\frac{x^2(x^2+3y^2)}{(x^2+y^2)^2}$,
+          $\partial_yf=\frac{-2x^3y}{(x^2+y^2)^2}$. בראשית: $f(t,0)=t$ ו-$f(0,t)=0$, ולכן $\partial_xf(0,0)=1$ ו-$\partial_yf(0,0)=0$.
+      - kind: step
+        text: >-
+          **2.** $x^2(x^2+3y^2)\le3(x^2+y^2)^2$, ולכן $|\partial_xf|\le3$. ומ-$2|x||y|\le x^2+y^2$:
+          $2|x|^3|y|\le x^2(x^2+y^2)\le(x^2+y^2)^2$, ולכן $|\partial_yf|\le1$. רציפות: מחוץ לראשית לפי טענה 7.2.6(ד); בראשית,
+          לפי טענה 7.1.4 $|x|\le\rho=\|(x,y)\|$, ולכן $|f(x,y)|\le\frac{\rho^3}{\rho^2}=\rho$, ולפי טענה 7.3.4 הגבול 0, כמו $f(0,0)$.
+      - kind: step
+        text: >-
+          (ב) **3.** לכל $s\ne0$ ו-$v\ne0$: $f(sv)=\frac{s^3v_1^3}{s^2(v_1^2+v_2^2)}=s\,f(v)$, וגם $f(0)=0$. לכן ל-$u$ וקטור יחידה ול-$t\ne0$,
+          $\frac{f(tu)-f(0,0)}t=f(u)=\frac{u_1^3}{u_1^2+u_2^2}=u_1^3$: $D_uf(0,0)=u_1^3$, ו-$|u_1^3|\le|u_1|^3\le1$.
+      - kind: step
+        text: >-
+          (ג) **4.** ב-$t$ עם $\gamma(t)\ne(0,0)$: לפי (א) הנגזרות החלקיות של $f$ קיימות ורציפות בסביבה של $\gamma(t)$, ולפי משפט
+          7.8.2 $f$ דיפרנציאבילית שם; לפי מסקנה 7.10.3 $g$ גזירה ב-$t$, עם $g'(t)=\langle\nabla f(\gamma(t)),\gamma'(t)\rangle$.
+      - kind: step
+        text: >-
+          **5.** ב-0: ל-$t\ne0$, לפי שלב 3 עם $s=t$, $\frac{g(t)-g(0)}t=\frac{f(\gamma(t))}t=f\Big(\frac{\gamma(t)}t\Big)$. $\gamma(0)=0$, ולכן
+          $\frac{\gamma(t)}t\to\gamma'(0)$ (בכל רכיב), ו-$f$ רציפה ב-$\gamma'(0)$ (שלב 2). לפי טענה 7.2.6(ג), $\frac{g(t)-g(0)}t\to f(\gamma'(0))$:
+          $g'(0)=f(\gamma'(0))$.
+      - kind: step
+        text: >-
+          (ד) **6.** $\frac{\gamma(t)}t\to\gamma'(0)\ne0$, ולכן יש $\delta>0$ כך ש-$\gamma(t)\ne0$ לכל $0<|t|<\delta$, ושם שלב 4 חל. מהנוסחאות
+          של שלב 1, $\nabla f(sv)=\nabla f(v)$ לכל $s\ne0$ ו-$v\ne0$, ולכן $g'(t)=\Big\langle\nabla f\Big(\frac{\gamma(t)}t\Big),\gamma'(t)\Big\rangle$.
+      - kind: step
+        text: >-
+          **7.** $\nabla f$ רציפה ב-$\gamma'(0)\ne0$ (מנות של פולינומים), $\frac{\gamma(t)}t\to\gamma'(0)$, ו-$\gamma'(t)\to\gamma'(0)$ כי הרכיבים
+          של $\gamma$ גזירים ברציפות. לכן $g'(t)\to\langle\nabla f(\gamma'(0)),\gamma'(0)\rangle$. ולכל $v\ne0$, בחישוב ישיר,
+          $v_1\partial_xf(v)+v_2\partial_yf(v)=\frac{v_1^3(v_1^2+3v_2^2)-2v_1^3v_2^2}{(v_1^2+v_2^2)^2}=\frac{v_1^3}{v_1^2+v_2^2}=f(v)$. לכן
+          $g'(t)\to f(\gamma'(0))=g'(0)$: $g'$ רציפה ב-0.
+      - kind: step
+        text: >-
+          (ה) **8.** אילו $f$ הייתה דיפרנציאבילית ב-$(0,0)$, לפי משפט 7.7.1(ג) הנגזרות הכיווניות היו לינאריות בכיוון:
+          $D_uf(0,0)=\langle\nabla f(0,0),u\rangle=u_1$. אבל לפי (ב) $D_uf(0,0)=u_1^3$, ועם $u=\frac1{\sqrt2}(1,1)$: $u_1^3=\frac1{2\sqrt2}\ne\frac1{\sqrt2}=u_1$.
+          לכן $f$ אינה דיפרנציאבילית בראשית.
+      - kind: check
+        text: >-
+          דוגמה ל-(ג)–(ד): $\gamma(t)=(t,\ 2t+t^2)$, $\gamma'(0)=(1,2)$; sympy נותן $\lim_{t\to0}\frac{g(t)}t=\frac15=f(1,2)$, וגם
+          $\lim_{t\to0}g'(t)=\frac15$. ולא $\langle\nabla f(0,0),(1,2)\rangle=1$: הנוסחה של כלל השרשרת נכשלת בראשית, אף ש-$g$ גזירה,
+          וזו עוד הוכחה ל-(ה) (מסקנה 7.10.3). החסמים של (א) אינם הדוקים: הערכים המקסימליים הם $\frac98$ ו-$\frac{3\sqrt3}8$. במקור,
+          (ג) נטען לכל $t$; כאן הצטמצמנו לנקודה 0 ולנקודות שבהן $\gamma(t)\ne0$.
+      - kind: result
+        text: >-
+          (א) $|\partial_xf|\le3$, $|\partial_yf|\le1$, $f$ רציפה; (ב) $D_uf(0,0)=u_1^3$; (ג) $g'(0)=f(\gamma'(0))$; (ד) $g'$ רציפה ב-0; (ה)
+          $f$ אינה דיפרנציאבילית בראשית.
+    source:
+      name: 'W. Rudin, Principles of Mathematical Analysis, 3rd ed. (McGraw-Hill, 1976), as stated in Wentao Wu, Selected Solutions to Rudin''s Principles of Mathematical Analysis'
+      year: 1976
+      problem: 'Chapter 9, Exercise 14 (a)-(d)'
+      url: 'https://pages.cs.wisc.edu/~wentaowu/other-docs/POMA_Solution_Sheet.pdf'
+      verified: '2026-12-09'
+      adapted: true
+
+  - id: W-7.10-c2
+    stars: 1
+    objectives: [OBJ-7.10-1, OBJ-7.10-2]
+    prompt: >-
+      נזהה מטריצה $n\times n$ עם נקודה של $\mathbb{R}^{n^2}$, ונכתוב אותה בעזרת השורות שלה: $(a_1,\dots,a_n)$, עם
+      $a_i\in\mathbb{R}^n$.
+
+      (א) הוכיחו ש-$\det:\mathbb{R}^{n^2}\to\mathbb{R}$ דיפרנציאבילית בכל נקודה, ו-
+      $$D(\det)(a_1,\dots,a_n)(x_1,\dots,x_n)=\sum_{i=1}^n\det(a_1,\dots,x_i,\dots,a_n),$$
+      כלומר במחובר ה-$i$ השורה ה-$i$ מוחלפת ב-$x_i$.
+
+      (ב) יהיו $a_{ij}:\mathbb{R}\to\mathbb{R}$ גזירות ($1\le i,j\le n$), ו-$f(t)=\det\big(a_{ij}(t)\big)$. הוכיחו ש-$f'(t)$
+      הוא סכום של $n$ דטרמיננטות: במחובר ה-$i$ השורה ה-$i$ של המטריצה מוחלפת בנגזרות שלה,
+      $(a_{i1}'(t),\dots,a_{in}'(t))$.
+
+      (ג) נניח בנוסף ש-$\det\big(a_{ij}(t)\big)\ne0$ לכל $t$, ויהיו $b_1,\dots,b_n:\mathbb{R}\to\mathbb{R}$ גזירות. לכל $t$
+      יהיו $s_1(t),\dots,s_n(t)$ הפתרון של המערכת $\sum_{j=1}^na_{ji}(t)s_j(t)=b_i(t)$, $i=1,\dots,n$. הוכיחו שכל
+      $s_j$ גזירה, ומצאו נוסחה ל-$s_j'$.
+    answer: >-
+      (א) $\det$ פולינום בכניסות, והנגזרת לאורך $X$ היא המקדם של $t$ ב-$\det(A+tX)$. (ב) כלל השרשרת לאורך המסילה
+      $t\mapsto(a_{ij}(t))$. (ג) לפי כלל קרמר $s_j=\frac{\Delta_j}{\Delta}$, עם $\Delta=\det(a_{ij})$ ו-$\Delta_j$ הדטרמיננטה
+      שבה השורה ה-$j$ מוחלפת ב-$(b_1,\dots,b_n)$; לכן $s_j'=\frac{\Delta_j'\Delta-\Delta_j\Delta'}{\Delta^2}$, עם $\Delta'$
+      ו-$\Delta_j'$ לפי (ב).
+    solution:
+      - kind: idea
+        text: >-
+          הדטרמיננטה לינארית בכל שורה בנפרד. לכן כשמזיזים את כל השורות יחד, $\det(a_1+tx_1,\dots,a_n+tx_n)$ הוא
+          פולינום ב-$t$, והחלק הלינארי שלו בא מהמחוברים שבהם זזה בדיוק שורה אחת. (ב) הוא כלל השרשרת על (א), ו-(ג) הוא
+          כלל קרמר וכלל המנה.
+      - kind: theorem
+        text: >-
+          (א) **1.** לפי נוסחת לייבניץ לדטרמיננטה (אלגברה לינארית 1), $\det$ הוא פולינום ב-$n^2$ הכניסות. הנגזרות
+          החלקיות שלו פולינומים, ולכן רציפות (טענה 7.2.6(ד)): $\det\in C^1(\mathbb{R}^{n^2})$, ולפי מסקנה 7.8.3 הוא
+          דיפרנציאבילי בכל נקודה.
+      - kind: step
+        text: >-
+          **2.** נקבע $A=(a_1,\dots,a_n)$ ו-$X=(x_1,\dots,x_n)$. המסילה $c(t)=A+tX$ גזירה עם $c'(0)=X$, ולפי מסקנה 7.10.3
+          $D(\det)(A)X=\frac{d}{dt}\det(A+tX)\big|_{t=0}$.
+      - kind: computation
+        text: >-
+          **3.** נפתח את $\det(a_1+tx_1,\dots,a_n+tx_n)$ בעזרת הלינאריות בשורה הראשונה, אחר כך בשנייה, וכן הלאה. מתקבל
+          סכום של $2^n$ מחוברים, אחד לכל קבוצה $S\subseteq\{1,\dots,n\}$ של השורות שבהן בחרנו את $tx_i$: המחובר הוא
+          $t^{|S|}$ כפול הדטרמיננטה שבה השורות שב-$S$ הן ה-$x_i$ והשאר ה-$a_i$. זה פולינום ב-$t$, והנגזרת שלו ב-0 היא
+          המקדם של $t$, כלומר סכום המחוברים עם $|S|=1$: זו הנוסחה של (א).
+      - kind: step
+        text: >-
+          (ב) **4.** $A(t)=\big(a_{ij}(t)\big)$ היא מסילה ב-$\mathbb{R}^{n^2}$ שכל רכיב שלה גזיר, עם
+          $A'(t)=\big(a_{ij}'(t)\big)$. $f=\det\circ A$, ולפי מסקנה 7.10.3 ו-(א), $f'(t)=D(\det)(A(t))\,A'(t)$: סכום
+          הדטרמיננטות שבהן השורה ה-$i$ של $A(t)$ מוחלפת בשורה ה-$i$ של $A'(t)$.
+      - kind: step
+        text: >-
+          (ג) **5.** המטריצה של המערכת היא $A(t)^T$: במשוואה ה-$i$ המקדם של $s_j$ הוא $a_{ji}(t)$. $\det A(t)^T=\det A(t)\ne0$,
+          ולכן יש פתרון יחיד, ולפי כלל קרמר (אלגברה לינארית 1) $s_j(t)$ הוא המנה של הדטרמיננטה של $A(t)^T$ שבה העמודה
+          ה-$j$ מוחלפת ב-$b(t)$, ב-$\det A(t)^T$. העמודה ה-$j$ של $A^T$ היא השורה ה-$j$ של $A$, ושחלוף אינו משנה
+          דטרמיננטה. לכן $s_j=\frac{\Delta_j}{\Delta}$, עם $\Delta(t)=\det A(t)$ ו-$\Delta_j(t)$ הדטרמיננטה של $A(t)$ שבה
+          השורה ה-$j$ מוחלפת ב-$(b_1(t),\dots,b_n(t))$.
+      - kind: step
+        text: >-
+          **6.** $\Delta_j$ היא דטרמיננטה של מטריצה שכל כניסותיה גזירות, ולכן לפי (ב) גם $\Delta$ וגם $\Delta_j$ גזירות,
+          ו-$\Delta\ne0$. לפי כלל המנה (משפט 6.2.3 באינפי 1), $s_j$ גזירה, ו-$s_j'=\frac{\Delta_j'\Delta-\Delta_j\Delta'}{\Delta^2}$, כאשר
+          את $\Delta'$ ואת $\Delta_j'$ נותן (ב).
+      - kind: check
+        text: >-
+          ב-$n=2$: $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$, והנגזרת שלו לאורך $\begin{pmatrix}x&y\\z&w\end{pmatrix}$ היא
+          $aw+dx-bz-cy$, בדיוק $\det\begin{pmatrix}x&y\\c&d\end{pmatrix}+\det\begin{pmatrix}a&b\\z&w\end{pmatrix}$. ב-$A=I$ הנוסחה
+          של (א) נותנת $D(\det)(I)X=\sum_ix_{ii}$, העקבה של $X$.
+      - kind: result
+        text: >-
+          (א) הנגזרת של $\det$ לאורך $X$ היא סכום $n$ הדטרמיננטות שבהן שורה אחת של $A$ מוחלפת בשורה המתאימה של $X$; (ב)
+          $f'(t)$ הוא סכום $n$ הדטרמיננטות שבהן שורה אחת גזורה; (ג) $s_j=\frac{\Delta_j}{\Delta}$ גזירה, ו-$s_j'=\frac{\Delta_j'\Delta-\Delta_j\Delta'}{\Delta^2}$.
+    source:
+      name: 'M. Spivak, Calculus on Manifolds (W. A. Benjamin, 1965), as posted on the exercise pages of MA 570 (K. Kubota, Summer 1999)'
+      year: 1965
+      problem: 'Problem 2-15 (a)-(c) (the page "Exercises: Chapter 2, Section 2", exercise 15)'
+      url: 'https://www.jmeiners.com/calculus-on-manifolds-site/homework/hw5/html/ch2b.htm'
+      verified: '2026-12-09'
+      adapted: true

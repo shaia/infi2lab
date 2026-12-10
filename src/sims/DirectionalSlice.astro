@@ -1,0 +1,7 @@
+---
+/** Lessons 7.4-7.5 figure: <Spread figure={DirectionalSlice} figureProps={{ preset, presets, deg, t, tasks }}>. */
+import DirectionalSlice, { type DirectionalSliceProps } from './DirectionalSlice';
+type Props = DirectionalSliceProps;
+---
+
+<DirectionalSlice client:visible {...Astro.props} />

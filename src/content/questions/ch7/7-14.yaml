@@ -1,0 +1,366 @@
+# Lesson 7.14 — when the mixed partials differ, and what the symmetry gives (chapter 7, beyond the 80132 syllabus).
+# Objectives (src/course.ts):
+#   OBJ-7.14-1  an example where the mixed partials differ, and the hypothesis that fails
+#   OBJ-7.14-2  use the symmetry of the mixed partials: a necessary condition for a gradient field, the chain rule twice
+# Order convention, stated in every question that needs it: ∂²f/∂y∂x = ∂/∂y (∂f/∂x), first x, then y.
+# Ported from advinfilab questions/ch5/5-7.yaml (slugs kept): fx-axis, mixed-value, c1-enough, which-fails, iterated,
+# one-continuous (→ OBJ-7.14-1; its result is now משפט 7.14.1), no-potential (→ OBJ-7.14-2; טענה 7.14.3). MC-c5-* tags
+# become MC-c7-*. New: combine, equal-continuous (OBJ-1); chain-diagonal, alpha, sufficient (OBJ-2).
+# Numbers recomputed with sympy on 2026-12-09: fx-axis — (f(t,2) − 0)/t = 2(t² − 4)/(t² + 4) → −2; ∂_y f(2,0) = 2.
+# mixed-value — −1 (and 1 in the other order). iterated — Q = (h² − k²)/(h² + k²), 0 on k = h. combine — 3 + 2·(−1) = 1;
+# with the other order 3 + 2 = 5. chain-diagonal — 2 + 2·3 − 1 = 7; without the 2: 4; without the mixed term: 1. alpha —
+# ∂_y(axy² + 1) = 2axy, ∂_x(4x²y) = 8xy, a = 4, potential 2x²y² + x; a = 8 drops the 2 of y², a = 2 differentiates x² as x.
+# sufficient — the angle field: ∂_yP − ∂_xQ = 0 on ℝ²∖{0}, derivative 1 along the unit circle.
+chapter: 7
+questions:
+  - id: Q-7.14-combine
+    type: numeric
+    objectives: [OBJ-7.14-1]
+    level: basic
+    prompt: >-
+      תהי $f(x,y)=xy\,\frac{x^2-y^2}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$ ו-$f(0,0)=0$, הפונקציה של טענה 7.14.2, ותהי
+      $F(x,y)=3xy+2f(x,y)$. חשבו את $\frac{\partial^2F}{\partial y\,\partial x}(0,0)$, כלומר
+      $\frac{\partial}{\partial y}\left(\frac{\partial F}{\partial x}\right)(0,0)$.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. גזירה חלקית היא לינארית: $\partial_xF=3y+2\,\partial_xf$, ועל הציר $x=0$ זה $3y+2(-y)=y$. הנגזרת לפי $y$
+      ב-0 היא $1$. בסדר ההפוך: $\partial_yF(x,0)=3x+2x=5x$, ולכן $\frac{\partial^2F}{\partial x\,\partial y}(0,0)=5$. גם $F$
+      היא $C^1$ עם נגזרות מעורבות שונות בראשית.
+    wrongFeedback: >-
+      $\frac{\partial^2(3xy)}{\partial y\,\partial x}=3$, ולפי טענה 7.14.2 (ג) $\frac{\partial^2f}{\partial y\,\partial x}(0,0)=-1$.
+      חברו, עם המקדם 2.
+    commonWrong:
+      - value: 5
+        feedback: >-
+          5 היא הנגזרת המעורבת בסדר ההפוך, $\frac{\partial}{\partial x}\left(\frac{\partial F}{\partial y}\right)(0,0)=3+2\cdot1$.
+          כאן גוזרים קודם לפי $x$: $\frac{\partial^2f}{\partial y\,\partial x}(0,0)=-1$.
+        misconception: MC-c7-mixed-order-convention
+      - value: 3
+        feedback: >-
+          3 מתקבל אם מניחים שלתרומה של $f$ אין נגזרת מעורבת (או שהשתיים "מתקזזות"). הנגזרות המעורבות של $f$ בראשית הן
+          $-1$ ו-$1$, לא 0.
+        misconception: MC-c7-mixed-always-equal
+
+  - id: Q-7.14-fx-axis
+    type: numeric
+    objectives: [OBJ-7.14-1]
+    level: mid
+    prompt: >-
+      $f(x,y)=xy\,\frac{x^2-y^2}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$ ו-$f(0,0)=0$. חשבו מההגדרה את $\frac{\partial f}{\partial x}(0,2)$.
+    answer: -2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{f(t,2)-f(0,2)}{t}=\frac{2(t^2-4)}{t^2+4}\to\frac{2\cdot(-4)}{4}=-2$. באופן כללי
+      $\frac{\partial f}{\partial x}(0,y)=\lim_{t\to0}\frac{y(t^2-y^2)}{t^2+y^2}$, כלומר $-y$, לכל $y$ (גם $y=0$).
+    wrongFeedback: >-
+      כתבו את המנה $\frac{f(t,2)-f(0,2)}{t}$: ה-$t$ במונה של $f$ מצטמצם, ונשאר ביטוי שאפשר להציב בו $t=0$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2=\frac{\partial f}{\partial y}(2,0)$: לאורך הציר השני הסימן מתהפך, כי
+          $\frac{f(2,t)}{t}=\frac{2(4-t^2)}{4+t^2}\to2$. השאלה על הנגזרת לפי $x$ בנקודה $(0,2)$.
+        misconception: MC-c7-mixed-order-convention
+      - value: 0
+        feedback: >-
+          $f(0,y)=0$ לכל $y$, אבל זה **ערך**, לא נגזרת לפי $x$. הנגזרת לפי $x$ מסתכלת על $f(t,2)$ ליד $t=0$, ושם $f$ קרובה
+          ל-$-2t$.
+        misconception: MC-c7-value-vs-derivative
+
+  - id: Q-7.14-mixed-value
+    type: numeric
+    objectives: [OBJ-7.14-1]
+    level: mid
+    prompt: >-
+      לאותה $f(x,y)=xy\,\frac{x^2-y^2}{x^2+y^2}$ (ו-0 בראשית), ידוע ש-$\frac{\partial f}{\partial x}(0,y)=-y$ לכל $y$.
+      חשבו את $\frac{\partial^2f}{\partial y\,\partial x}(0,0)=\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right)(0,0)$.
+    answer: -1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{\partial f}{\partial x}(0,k)-\frac{\partial f}{\partial x}(0,0)=-k$, והמנה $\frac{-k}{k}=-1$. בסדר
+      ההפוך: $\frac{\partial f}{\partial y}(x,0)=x$, ולכן $\frac{\partial^2f}{\partial x\,\partial y}(0,0)=1$. שתי
+      הנגזרות המעורבות קיימות ושונות.
+    wrongFeedback: >-
+      צריך לגזור את הפונקציה $y\mapsto\frac{\partial f}{\partial x}(0,y)=-y$ ב-$y=0$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          1 היא הנגזרת המעורבת בסדר ההפוך, $\frac{\partial}{\partial x}\left(\frac{\partial f}{\partial y}\right)(0,0)$. כאן
+          גוזרים קודם לפי $x$ (מקבלים $-y$) ואחר כך לפי $y$.
+        misconception: MC-c7-mixed-order-convention
+      - value: 0
+        feedback: >-
+          0 מתקבל אם מניחים ששתי הנגזרות המעורבות שוות ולכן "מתקזזות" מסימטריה. כאן אין לכך הצדקה: הן $-1$ ו-$1$.
+        misconception: MC-c7-mixed-always-equal
+
+  - id: Q-7.14-c1-enough
+    type: twotier
+    objectives: [OBJ-7.14-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $f\in C^1(\mathbb{R}^2)$ ושתי הנגזרות המעורבות קיימות בכל נקודה, אז הן שוות בכל נקודה.
+    choices:
+      - text: 'לא נכון'
+        correct: true
+        feedback: 'נכון. $xy\frac{x^2-y^2}{x^2+y^2}$ (ו-0 בראשית) היא דוגמה נגדית.'
+      - text: 'נכון'
+        feedback: >-
+          $f=xy\frac{x^2-y^2}{x^2+y^2}$ (ו-0 בראשית) היא $C^1$, שתי הנגזרות המעורבות קיימות בכל מקום, ובראשית הן $-1$
+          ו-$1$.
+        misconception: MC-c7-c1-enough-schwarz
+    reasons:
+      - text: 'שוורץ דורש רציפות של הנגזרות המעורבות עצמן; בדוגמה הנגדית $f$ היא $C^1$ אבל הנגזרות המעורבות אינן רציפות בראשית'
+        correct: true
+        feedback: >-
+          בדיוק. קיום של נגזרות מסדר שני, ואפילו רציפות של הראשונות, אינם מחליפים את רציפות המעורבות.
+      - text: 'כי $C^1$ גורר דיפרנציאביליות, ודיפרנציאביליות גוררת שוויון של הנגזרות המעורבות'
+        feedback: >-
+          דיפרנציאביליות היא תכונה של הנגזרות הראשונות. הדוגמה הנגדית דיפרנציאבילית בכל מקום.
+        misconception: MC-c7-c1-enough-schwarz
+      - text: 'הנגזרות המעורבות תמיד שוות כשהן קיימות'
+        feedback: >-
+          לא: בדוגמה הנגדית שתיהן קיימות בראשית ושונות.
+        misconception: MC-c7-mixed-always-equal
+
+  - id: Q-7.14-which-fails
+    type: mc
+    objectives: [OBJ-7.14-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      ל-$f(x,y)=xy\,\frac{x^2-y^2}{x^2+y^2}$ (ו-0 בראשית) הנגזרות המעורבות בראשית הן $-1$ ו-$1$. איזו הנחה של משפט שוורץ
+      נכשלת?
+    choices:
+      - text: 'הנגזרות המעורבות אינן רציפות ב-$(0,0)$'
+        correct: true
+        feedback: >-
+          נכון. אילו היו רציפות שם, שוורץ היה נותן שוויון; ולפי משפט 7.14.1 אפילו אחת מהן אינה יכולה להיות רציפה שם. מחוץ
+          לראשית הן שוות, וערכן $m(x,y)$ קבוע לאורך כל קרן מהראשית: $1$ על הציר $y=0$ ו-$-1$ על הציר $x=0$.
+      - text: '$f$ אינה רציפה בראשית'
+        feedback: >-
+          $f$ רציפה: $|f|\le|xy|\le\frac{x^2+y^2}{2}\to0$. הבעיה אינה ב-$f$ אלא בנגזרות השניות.
+        misconception: MC-c7-zero-denominator
+      - text: 'הנגזרות החלקיות הראשונות אינן קיימות בראשית'
+        feedback: >-
+          הן קיימות ושוות 0: $f(t,0)=f(0,t)=0$. את הנגזרת בנקודה המיוחדת מחשבים מההגדרה, לא מהנוסחה.
+        misconception: MC-c7-formula-at-point
+      - text: '$f$ אינה גזירה ברציפות ($C^1$) בראשית'
+        feedback: >-
+          היא $C^1$: הנגזרות החלקיות הראשונות קיימות בכל מקום ומקיימות $|\partial_xf|\le2|y|$, $|\partial_yf|\le2|x|$, ולכן
+          רציפות גם בראשית. $C^1$ פשוט אינו מספיק לשוורץ.
+        misconception: MC-c7-c1-enough-schwarz
+
+  - id: Q-7.14-iterated
+    type: mc
+    objectives: [OBJ-7.14-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ל-$f(x,y)=xy\,\frac{x^2-y^2}{x^2+y^2}$ (ו-0 בראשית) מנת ההפרש השני בראשית היא
+      $Q(h,k)=\frac{\Delta(h,k)}{hk}=\frac{h^2-k^2}{h^2+k^2}$. מה נכון?
+    choices:
+      - text: '$\lim_{k\to0}\lim_{h\to0}Q(h,k)=-1$, וזו $\frac{\partial^2f}{\partial y\,\partial x}(0,0)$; הגבול של $Q$ בשני המשתנים אינו קיים'
+        correct: true
+        feedback: >-
+          נכון. ל-$k\ne0$ קבוע, $Q(h,k)\to\frac{-k^2}{k^2}=-1$ כש-$h\to0$. לפי למה 7.13.5, שליחת $h$ ל-0 קודם נותנת את הנגזרת
+          שגוזרת קודם לפי $x$. בסדר ההפוך יוצא $1$, ועל הישר $h=k$ המנה $0$: אין גבול בשני המשתנים.
+      - text: '$\lim_{k\to0}\lim_{h\to0}Q(h,k)=1$, וזו $\frac{\partial^2f}{\partial y\,\partial x}(0,0)$'
+        feedback: >-
+          $1$ הוא הגבול הנשנה בסדר ההפוך ($k\to0$ קודם), והוא $\frac{\partial^2f}{\partial x\,\partial y}(0,0)$. כש-$h\to0$
+          ו-$k\ne0$ קבוע, נשאר $\frac{-k^2}{k^2}=-1$.
+        misconception: MC-c7-mixed-order-convention
+      - text: 'הגבול של $Q$ בשני המשתנים הוא $0$, כי על הישר $h=k$ המנה $0$; לכן שתי הנגזרות המעורבות $0$'
+        feedback: >-
+          ישר אחד אינו מוכיח גבול: ליד הצירים המנה קרובה ל-$-1$ ול-$1$. ושתי הנגזרות המעורבות הן הגבולות הנשנים, $-1$
+          ו-$1$, לא הערך על האלכסון.
+        misconception: MC-c7-iterated-limit
+      - text: 'שני הגבולות הנשנים שווים, כי $Q$ סימטרית: $\Delta(h,k)$ אינו משתנה כשמחליפים את סדר הגזירה'
+        feedback: >-
+          $\Delta(h,k)$ אכן אפשר לקבץ בשתי הדרכים (למה 7.13.5), אבל כאן $Q(k,h)=-Q(h,k)$, ושני הגבולות הנשנים הם $-1$ ו-$1$.
+          ההפרש השני אינו "יודע" את סדר הגזירה; הגבולות הנשנים כן.
+        misconception: MC-c7-mixed-always-equal
+
+  - id: Q-7.14-one-continuous
+    type: twotier
+    objectives: [OBJ-7.14-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $\partial_xf$ ו-$\partial_yf$ קיימות בכדור סביב $(a,b)$, ו-$\frac{\partial^2f}{\partial y\,\partial x}$
+      קיימת בכדור ורציפה ב-$(a,b)$, אז $\frac{\partial^2f}{\partial x\,\partial y}(a,b)$ קיימת ושווה ל-$\frac{\partial^2f}{\partial y\,\partial x}(a,b)$.
+    choices:
+      - text: 'נכון'
+        correct: true
+        feedback: 'נכון: זה משפט 7.14.1. מספיקה רציפות של נגזרת מעורבת אחת, והקיום של השנייה הוא מסקנה.'
+      - text: 'לא נכון'
+        feedback: >-
+          זה נכון (משפט 7.14.1). בדוגמה $xy\frac{x^2-y^2}{x^2+y^2}$ הנגזרות המעורבות שונות כי **אף אחת** מהן אינה רציפה
+          בראשית; כאן אחת רציפה, וזה מספיק.
+        misconception: MC-c7-c1-enough-schwarz
+    reasons:
+      - text: 'לפי לגרנז'' פעמיים, $Q(h,k)=\frac{\partial^2f}{\partial y\,\partial x}(\xi,\eta)$, ולכן $Q$ קרובה ל-$L$ בבת אחת לכל $h,k$ קטנים מספיק; כש-$k\to0$ עם $h$ קבוע, אי-השוויון עובר למנת ההפרשים של $\partial_yf$'
+        correct: true
+        feedback: >-
+          בדיוק. הרציפות של הנגזרת האחת נותנת הערכה $|Q(h,k)-L|<\varepsilon$ לכל $h,k$ קטנים, והגבול הפנימי לפי $k$ הוא
+          $\frac{\partial_yf(a+h,b)-\partial_yf(a,b)}{h}$.
+      - text: 'כי הנגזרות המעורבות שוות בכל נקודה שבה שתיהן קיימות'
+        feedback: >-
+          לא: בדוגמה $xy\frac{x^2-y^2}{x^2+y^2}$ שתיהן קיימות בראשית ושונות. מה שעובד כאן הוא הרציפות של אחת מהן.
+        misconception: MC-c7-mixed-always-equal
+      - text: 'כי $f$ היא בהכרח $C^2$ בכדור'
+        feedback: >-
+          לא נתון שהנגזרות השניות רציפות בכדור, ואפילו לא ש-$\frac{\partial^2f}{\partial x\,\partial y}$ קיימת מחוץ לנקודה.
+          ההוכחה משתמשת רק ברציפות של נגזרת אחת בנקודה אחת.
+        misconception: MC-c7-ck-confusion
+
+  - id: Q-7.14-equal-continuous
+    type: twotier
+    objectives: [OBJ-7.14-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם שתי הנגזרות המעורבות של $f$ קיימות בכדור סביב $(a,b)$ ו-
+      $\frac{\partial^2f}{\partial y\,\partial x}(a,b)=\frac{\partial^2f}{\partial x\,\partial y}(a,b)$, אז שתיהן רציפות ב-$(a,b)$.
+    choices:
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון. משפט שוורץ אומר "רציפות גוררת שוויון", ולא להפך. למשל ל-$\frac{x^2y^2}{x^2+y^2}$ (ו-0 בראשית) שתי הנגזרות
+          המעורבות בראשית הן 0, ועל הישר $y=x$ (מחוץ לראשית) שתיהן שוות ל-1.
+      - text: 'נכון'
+        feedback: >-
+          זה היה הכיוון ההפוך של משפט שוורץ, והוא אינו נכון: יש פונקציות שהנגזרות המעורבות שלהן בראשית שוות, ואף אחת מהן
+          אינה רציפה שם (למשל $\frac{x^2y^2}{x^2+y^2}$, ו-0 בראשית).
+        misconception: MC-c7-equal-means-continuous
+    reasons:
+      - text: 'רציפות הנגזרות המעורבות היא תנאי מספיק לשוויון, לא תנאי הכרחי'
+        correct: true
+        feedback: >-
+          בדיוק. מהשוויון אי אפשר להסיק דבר על הרציפות; ומהאי-שוויון אפשר (משפט 7.14.1: אז אף אחת אינה רציפה).
+      - text: 'לפי משפט 7.14.1, אם הן שוות אז אחת מהן רציפה, ולכן שתיהן'
+        feedback: >-
+          משפט 7.14.1 הולך בכיוון השני: רציפות של אחת גוררת שוויון. שוויון אינו גורר רציפות.
+        misconception: MC-c7-equal-means-continuous
+      - text: 'נגזרות מעורבות שקיימות בכדור הן תמיד רציפות'
+        feedback: >-
+          לא: בפונקציה של טענה 7.14.2 הנגזרות המעורבות קיימות בכל המישור ואינן רציפות בראשית. קיום אינו רציפות.
+        misconception: MC-c7-ck-confusion
+
+  - id: Q-7.14-chain-diagonal
+    type: numeric
+    objectives: [OBJ-7.14-2]
+    level: basic
+    prompt: >-
+      $f\in C^2(\mathbb{R}^2)$, ובנקודה $(1,1)$: $\frac{\partial^2f}{\partial x^2}=2$, $\frac{\partial^2f}{\partial y\,\partial x}=3$,
+      $\frac{\partial^2f}{\partial y^2}=-1$. תהי $g(t)=f(t,t)$. חשבו את $g''(1)$.
+    answer: 7
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי טענה 7.14.4 (א), $g''(1)=2+2\cdot3+(-1)=7$. המקדם 2: כל אחד משני המחוברים של
+      $g'=\partial_xf+\partial_yf$ תורם נגזרת מעורבת, ולפי שוורץ השתיים שוות.
+    wrongFeedback: >-
+      גזרו את $g'(t)=\partial_xf(t,t)+\partial_yf(t,t)$ שוב לאורך המסילה $(t,t)$, וספרו כמה נגזרות מעורבות נוצרות.
+    commonWrong:
+      - value: 4
+        feedback: >-
+          $4=2+3-1$: שכחתם שהנגזרת המעורבת מופיעה פעמיים, פעם מ-$\partial_xf$ ופעם מ-$\partial_yf$.
+        misconception: MC-c7-chain-second-order
+      - value: 1
+        feedback: >-
+          $1=2-1$: אלה רק הנגזרות הטהורות. גזירה לאורך האלכסון מזיזה את שני המשתנים יחד, ולכן נוצרים גם איברים מעורבים.
+        misconception: MC-c7-chain-second-order
+
+  - id: Q-7.14-alpha
+    type: numeric
+    objectives: [OBJ-7.14-2]
+    level: mid
+    prompt: >-
+      לאיזה ערך של $a\in\mathbb{R}$ יש $f:\mathbb{R}^2\to\mathbb{R}$ עם $\nabla f=\big(axy^2+1,\ 4x^2y\big)$ בכל המישור? (יש
+      ערך אחד כזה.)
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי טענה 7.14.3, $\frac{\partial}{\partial y}(axy^2+1)=2axy$ חייב להיות שווה ל-$\frac{\partial}{\partial x}(4x^2y)=8xy$
+      בכל נקודה, ולכן $a=4$. ול-$a=4$ באמת יש: $f=2x^2y^2+x$.
+    wrongFeedback: >-
+      השוו את הנגזרת של הרכיב הראשון לפי $y$ לנגזרת של הרכיב השני לפי $x$.
+    commonWrong:
+      - value: 8
+        feedback: >-
+          $\frac{\partial}{\partial y}(axy^2)=2axy$, לא $axy$: שכחתם את המקדם 2 של $y^2$.
+        misconception: MC-c7-schwarz-unused
+      - value: 2
+        feedback: >-
+          $\frac{\partial}{\partial x}(4x^2y)=8xy$, לא $4xy$. בדקו: עם $a=2$ אין $f$, כי $4xy\ne8xy$.
+        misconception: MC-c7-schwarz-unused
+
+  - id: Q-7.14-no-potential
+    type: twotier
+    objectives: [OBJ-7.14-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      האם קיימת $f:\mathbb{R}^2\to\mathbb{R}$ עם $\frac{\partial f}{\partial x}=y^2+x$ ו-$\frac{\partial f}{\partial y}=xy$
+      בכל המישור?
+    choices:
+      - text: 'לא'
+        correct: true
+        feedback: >-
+          נכון. $\frac{\partial}{\partial y}(y^2+x)=2y$ ואילו $\frac{\partial}{\partial x}(xy)=y$: שונים לכל $y\ne0$.
+      - text: 'כן'
+        feedback: >-
+          ניסיון לבנות: מ-$\frac{\partial f}{\partial x}=y^2+x$ מקבלים $f=xy^2+\frac{x^2}{2}+c(y)$, ואז
+          $\frac{\partial f}{\partial y}=2xy+c'(y)$, שאינו יכול להיות $xy$ לכל $x$.
+        misconception: MC-c7-schwarz-unused
+    reasons:
+      - text: 'אם $f$ כזו הייתה קיימת, נגזרותיה הראשונות פולינומים ולכן $f\in C^2$; לפי שוורץ $\frac{\partial}{\partial y}(y^2+x)=\frac{\partial}{\partial x}(xy)$, כלומר $2y=y$, סתירה'
+        correct: true
+        feedback: >-
+          בדיוק. שוורץ נותן תנאי הכרחי לכך ששדה $(P,Q)$ הוא גרדיאנט: $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$
+          (טענה 7.14.3).
+      - text: 'כן, כי כל זוג פונקציות רציפות הוא הנגזרות החלקיות של פונקציה כלשהי'
+        feedback: >-
+          לא: לגרדיאנט עם רכיבים ב-$C^1$ יש תנאי סימטריה, $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$, וזוג
+          כללי אינו מקיים אותו.
+        misconception: MC-c7-schwarz-unused
+      - text: 'לא, כי הנגזרות המעורבות של כל פונקציה חייבות להיות שוות'
+        feedback: >-
+          המסקנה נכונה, אבל לא "של כל פונקציה": בלי רציפות של הנגזרות המעורבות הן יכולות להיות שונות (טענה 7.14.2). כאן
+          הרציפות מובטחת, כי הנגזרות הראשונות פולינומים.
+        misconception: MC-c7-mixed-always-equal
+
+  - id: Q-7.14-sufficient
+    type: twotier
+    objectives: [OBJ-7.14-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $U\subseteq\mathbb{R}^2$ פתוחה, $P,Q\in C^1(U)$ ו-$\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$
+      בכל נקודה של $U$, אז יש $f:U\to\mathbb{R}$ עם $\nabla f=(P,Q)$ על $U$.
+    choices:
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון. השדה $\left(\frac{-y}{x^2+y^2},\frac{x}{x^2+y^2}\right)$ על $\mathbb{R}^2\setminus\{0\}$ מקיים את התנאי, ואינו
+          גרדיאנט שם (טענה 7.14.3א).
+      - text: 'נכון'
+        feedback: >-
+          טענה 7.14.3 נותנת רק את הכיוון ההפוך: גרדיאנט עם רכיבים ב-$C^1$ מקיים את התנאי. השדה
+          $\left(\frac{-y}{x^2+y^2},\frac{x}{x^2+y^2}\right)$ מקיים את התנאי על $\mathbb{R}^2\setminus\{0\}$, ואינו גרדיאנט שם.
+        misconception: MC-c7-symmetry-sufficient
+    reasons:
+      - text: 'אילו היה גרדיאנט של $f$, הנגזרת של $f(\cos t,\sin t)$ הייתה 1 בכל רגע, ואחרי סיבוב שלם $f$ הייתה צריכה לגדול ב-$2\pi$ ולחזור לאותו ערך'
+        correct: true
+        feedback: >-
+          בדיוק. כלל השרשרת לאורך המסילה (מסקנה 7.10.3) ונגזרת 1 נותנים $f(\gamma(2\pi))-f(\gamma(0))=2\pi$, אבל
+          $\gamma(2\pi)=\gamma(0)$. האם התנאי מספיק תלוי בצורה של $U$.
+      - text: 'התנאי הוא בדיוק השוויון של הנגזרות המעורבות, ולפי שוורץ הוא מבטיח ש-$f$ קיימת'
+        feedback: >-
+          שוורץ מדבר על פונקציה $f$ שכבר קיימת: הוא אומר שהנגזרות המעורבות **שלה** שוות. הוא אינו בונה $f$.
+        misconception: MC-c7-symmetry-sufficient
+      - text: 'בשדה הנגדי הנגזרות אינן רציפות על $U$, ולכן טענה 7.14.3 אינה חלה'
+        feedback: >-
+          $P$ ו-$Q$ רציונליות עם מכנה שאינו מתאפס על $\mathbb{R}^2\setminus\{0\}$, ולכן ב-$C^1$ שם. ההנחות מתקיימות; מה
+          שחסר הוא הכיוון ההפוך.
+        misconception: MC-c7-ck-confusion

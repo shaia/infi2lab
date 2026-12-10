@@ -1,0 +1,52 @@
+# Terms first defined in lesson 7.6 (differentiability). Ported from advinfilab glossary/5-3.yaml (differentiable,
+# differential, remainder, little-o), restated for R^n with the Euclidean norm; affine-map and frobenius-norm are new.
+# jacobian-matrix belongs to lesson 7.7.
+- id: differentiable
+  term: דיפרנציאבילית
+  en: differentiable
+  definition: >-
+    $f:U\to\mathbb{R}^m$, עם $U\subseteq\mathbb{R}^n$ פתוחה, דיפרנציאבילית ב-$a\in U$ אם קיימת העתקה לינארית
+    $T:\mathbb{R}^n\to\mathbb{R}^m$ כך ש-$f(a+h)=f(a)+Th+r(h)$ עם $\frac{\|r(h)\|}{\|h\|}\to0$ כש-$h\to0$: קירוב לינארי
+    שהשגיאה שלו קטנה ביחס לגודל הצעד. כש-$n=m=1$ זו בדיוק גזירות של אינפי 1.
+  reject: [דיפרנציאבלית, דיפרנציאבלי]
+  lesson: '7.6'
+- id: differential
+  term: דיפרנציאל
+  en: differential (total derivative)
+  symbol: 'Df(a)'
+  definition: >-
+    ההעתקה הלינארית $T$ היחידה שמקיימת את הגדרת הדיפרנציאביליות ב-$a$ (משפט 7.6.2). היא פועלת על צעדים
+    $h\in\mathbb{R}^n$, ו-$Df(a)h$ הוא השינוי המשוער ב-$f$ כשזזים מ-$a$ ב-$h$.
+  lesson: '7.6'
+- id: remainder
+  term: שארית (של קירוב לינארי)
+  en: remainder (of a linear approximation)
+  symbol: 'r(h)=f(a+h)-f(a)-Th'
+  definition: >-
+    ההפרש בין הערך $f(a+h)$ לבין הקירוב $f(a)+Th$ שנותנת העתקה לינארית $T$. בהגדרת הדיפרנציאביליות דורשים שהשארית
+    תהיה קטנה ביחס לגודל הצעד: $\frac{\|r(h)\|}{\|h\|}\to0$ כש-$h\to0$.
+  lesson: '7.6'
+- id: little-o
+  term: o קטן
+  en: little-o
+  symbol: 'r(h)=o(\|h\|)'
+  definition: >-
+    הכתיב $r(h)=o(\|h\|)$ פירושו $\frac{\|r(h)\|}{\|h\|}\to0$ כש-$h\to0$: השארית שואפת ל-0 מהר יותר מגודל הצעד. זו
+    טענה על ההתנהגות של $r$ ליד 0, לא מספר ולא פונקציה מסוימת.
+  lesson: '7.6'
+- id: affine-map
+  term: העתקה אפינית
+  en: affine map
+  symbol: 'x\mapsto Ax+b'
+  definition: >-
+    העתקה מ-$\mathbb{R}^n$ ל-$\mathbb{R}^m$ מהצורה $x\mapsto Ax+b$, עם $A$ מטריצה $m\times n$ ו-$b\in\mathbb{R}^m$:
+    העתקה לינארית ועוד הזזה קבועה. היא לינארית בדיוק כש-$b=0$. כש-$n=2$ ו-$m=1$ הגרף שלה הוא מישור.
+  lesson: '7.6'
+- id: frobenius-norm
+  term: נורמת פרובניוס
+  en: Frobenius norm
+  symbol: '\|A\|_F'
+  definition: >-
+    למטריצה $A=(a_{ij})$ מסדר $m\times n$: $\|A\|_F=\sqrt{\sum_{i=1}^m\sum_{j=1}^n a_{ij}^2}$, הנורמה האוקלידית של
+    $mn$ האיברים של $A$. היא חוסמת את פעולת $A$: $\|Ah\|\le\|A\|_F\|h\|$ לכל $h\in\mathbb{R}^n$ (למה 7.6.5).
+  lesson: '7.6'

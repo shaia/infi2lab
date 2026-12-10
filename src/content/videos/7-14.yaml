@@ -1,0 +1,31 @@
+# Videos of lesson 7.14 (when the mixed partials differ, and what the symmetry gives). v-7-14-bprp is advinfilab's
+# v-5-7-bprp; v-7-14-khan is new. Both verified by YouTube oEmbed on 2026-12-09 (HTTP 200; title and channel exactly as
+# below). What `why` says of v-7-14-khan comes from its description and chapter list as read in this session (a
+# mirror page of the Khan Academy upload, chapters to 07:45); of v-7-14-bprp, from its title and advinfilab's record of
+# its description. The videos themselves were not watched.
+- id: v-7-14-bprp
+  youtubeId: z2PqZzyKZzY
+  title: Can mixed partial derivatives be different? Yes, & here's a classic example!
+  channel: bprp calculus basics
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 12
+  why: >-
+    לפי הכותרת והתיאור: הדוגמה הקלאסית שבה הנגזרות המעורבות אינן שוות בנקודה, ולמה אין בה סתירה למשפט. זו טענה
+    7.14.2 והדיון "איזו הנחה נכשלת". בסרטון הנגזרות כתובות בסימון של אותיות למטה, שהסדר בו אינו אחיד בין ספרים:
+    תרגמו לסימון של הקורס ובדקו לבד איזו מהן היא $-1$.
+  verified: '2026-12-09'
+- id: v-7-14-khan
+  youtubeId: a7wYAtMjORQ
+  title: Exact equations intuition 2 (proofy) | First order differential equations | Khan Academy
+  channel: Khan Academy
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 8
+  why: >-
+    לפי התיאור: אם יש פונקציה שהנגזרות החלקיות שלה הן $M$ ו-$N$, אז, כשהנגזרות המעורבות רציפות ולכן שוות, בהכרח
+    $\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$. זו טענה 7.14.3, בהקשר של משוואות דיפרנציאליות "מדויקות".
+    בסרטון התנאי מוצג גם כמבחן מספיק; בשיעור ראיתם שבלי הנחה על צורת התחום הוא אינו מספיק (טענה 7.14.3א).
+  verified: '2026-12-09'

@@ -1,428 +1,369 @@
-# Lesson 7.1 — countable sets (chapter 7, bridge to Advanced Infi 1, beyond the 80132 syllabus).
+# Lesson 7.1 — a first step in R^n: distance, convergence, open sets (chapter 7, calculus in several variables, beyond the 80132 syllabus).
 # Objectives (src/course.ts):
-#   OBJ-7.1-1  define a countable set; prove that Q and a countable union of countable sets are countable
-#   OBJ-7.1-2  prove by Cantor's diagonal argument that R is not countable
-#   OBJ-7.1-3  deduce that irrationals exist, and that the discontinuities of a monotone function form a finite or countable set
-# Numbers recomputed in screens/tools/recompute-ch7.py.
+#   OBJ-7.1-1  define the Euclidean norm and distance in R^n; prove the triangle inequality with Cauchy–Schwarz
+#   OBJ-7.1-2  a sequence in R^n converges iff every coordinate does; Bolzano–Weierstrass in R^n
+#   OBJ-7.1-3  define open and closed sets; see uniform convergence as convergence in the sup-distance
+# The questions lead into Advanced Infi 1 (norms, open and closed sets, the sup metric).
+# 2026-12-09 (lesson written): notation aligned with the lesson and the spine (x^(k), x_i^(k), a_i; d(f,g); the max of the
+# |x_i| is M(x), since chapter 7 has no other norms); feedback cites the lesson's numbers. Numbers recomputed in
+# screens/tools/recompute-7-1.py.
 chapter: 7
 questions:
-  - id: Q-7.1-def
-    type: mc
-    objectives: [OBJ-7.1-1]
-    level: basic
-    qualitative: true
-    prompt: 'מה פירוש הטענה "הקבוצה $A$ בת מנייה"?'
-    choices:
-      - text: 'יש פונקציה חד-חד-ערכית ועל $f:\mathbb{N}\to A$, כלומר אפשר לסדר את כל איברי $A$ בסדרה $a_1,a_2,a_3,\dots$ שבה כל איבר מופיע פעם אחת'
-        correct: true
-        feedback: >-
-          נכון. "על" מבטיח שאף איבר של $A$ לא חסר ברשימה, ו"חד-חד-ערכית" שאף איבר לא חוזר. קבוצה סופית או בת
-          מנייה נקראת "לכל היותר בת מנייה".
-      - text: '$A$ קבוצה אינסופית'
-        feedback: >-
-          $\mathbb{R}$ אינסופית ואינה בת מנייה: האלכסון של קנטור מראה שכל רשימה של מספרים ממשיים מחמיצה מספר.
-          יש אינסופים "גדולים" יותר מ-$\mathbb{N}$.
-        misconception: MC-c7-infinite-is-countable
-      - text: 'יש פונקציה חד-חד-ערכית $f:\mathbb{N}\to A$'
-        feedback: >-
-          זה אומר רק של-$A$ יש תת-קבוצה בת מנייה, כלומר ש-$A$ אינסופית. גם ל-$\mathbb{R}$ יש פונקציה כזו,
-          $f(n)=n$, ו-$\mathbb{R}$ אינה בת מנייה. חסרה הדרישה שהפונקציה תהיה **על**.
-        misconception: MC-c7-infinite-is-countable
-      - text: 'אפשר לסדר את איברי $A$ בסדרה עולה $a_1<a_2<a_3<\dots$'
-        feedback: >-
-          הסדרה אינה צריכה להיות עולה. $\mathbb{Z}$ בת מנייה ($0,1,-1,2,-2,\dots$) ואין לה סידור עולה שמתחיל
-          באיבר ראשון, וכך גם $\mathbb{Q}$, שבה אין "רציונלי הבא".
-        misconception: MC-c7-dense-not-countable
-
-  - id: Q-7.1-which
-    type: multi
-    objectives: [OBJ-7.1-1]
-    level: basic
-    qualitative: true
-    prompt: 'אילו מהקבוצות הבאות בנות מנייה? סמנו את כולן.'
-    choices:
-      - text: '$\mathbb{Z}$'
-        correct: true
-        feedback: 'נכון: $0,1,-1,2,-2,3,-3,\dots$ היא רשימה שבה כל שלם מופיע פעם אחת.'
-      - text: '$\mathbb{N}\times\mathbb{N}$'
-        correct: true
-        feedback: >-
-          נכון: עוברים על הזוגות לפי האלכסונים $m+n=2,3,4,\dots$. על כל אלכסון יש מספר סופי של זוגות, ולכן כל זוג
-          מגיע אחרי מספר סופי של צעדים.
-      - text: '$\mathbb{Q}$'
-        correct: true
-        feedback: >-
-          נכון, אף שהיא צפופה: השבר המצומצם $\frac pq$ עובר לזוג $(p,q)\in\mathbb{Z}\times\mathbb{N}$, וזו פונקציה
-          חד-חד-ערכית לתוך קבוצה בת מנייה.
-      - text: 'הקטע $[0,1]$'
-        feedback: >-
-          לפי האלכסון של קנטור כל רשימה של מספרים ב-$(0,1)$ מחמיצה מספר, ולכן $(0,1)$ אינה בת מנייה, וגם
-          $[0,1]$ שמכילה אותה אינה בת מנייה.
-        misconception: MC-c7-infinite-is-countable
-      - text: 'קבוצת האי-רציונליים $\mathbb{R}\setminus\mathbb{Q}$'
-        feedback: >-
-          אילו הייתה בת מנייה, $\mathbb{R}=\mathbb{Q}\cup(\mathbb{R}\setminus\mathbb{Q})$ הייתה איחוד של שתי קבוצות
-          בנות מנייה, ולכן בת מנייה, וזה סותר את האלכסון של קנטור.
-        misconception: MC-c7-infinite-is-countable
-      - text: 'קבוצת כל הסדרות $(s_1,s_2,s_3,\dots)$ שכל איבר בהן $0$ או $1$'
-        feedback: >-
-          אלכסון: בהינתן רשימה של סדרות כאלה, הסדרה $t_n=1-s^{(n)}_n$ שונה מהסדרה ה-$n$ במקום ה-$n$, ולכן אינה
-          ברשימה.
-        misconception: MC-c7-infinite-is-countable
-
-  - id: Q-7.1-pairing
+  - id: Q-7.1-norm
     type: numeric
     objectives: [OBJ-7.1-1]
     level: basic
-    prompt: >-
-      מסדרים את $\mathbb{N}\times\mathbb{N}$ בסדרה לפי אלכסונים: קודם הזוג עם $m+n=2$, אחריו הזוגות עם
-      $m+n=3$, וכן הלאה, ובתוך כל אלכסון לפי $m$ עולה:
-      $$(1,1),\ (1,2),\ (2,1),\ (1,3),\ (2,2),\ (3,1),\ (1,4),\ \dots$$
-      באיזה מקום בסדרה נמצא הזוג $(3,4)$?
-    answer: 18
+    prompt: 'חשבו את הנורמה האוקלידית $\|x\|$ של $x=(1,-2,2)\in\mathbb{R}^3$.'
+    answer: 3
     tolerance: 0.001
-    correctFeedback: >-
-      נכון. הזוגות עם $m+n\le6$ הם $1+2+3+4+5=15$, והאלכסון $m+n=7$ מתחיל במקום $16$:
-      $(1,6),(2,5),(3,4)$, כלומר $(3,4)$ במקום $18$. באופן כללי $(m,n)$ נמצא במקום
-      $\frac{(m+n-1)(m+n-2)}{2}+m$.
-    wrongFeedback: >-
-      ספרו כמה זוגות יש על האלכסונים $m+n=2,\dots,6$, ואז כמה צעדים צריך על האלכסון $m+n=7$ עד $(3,4)$.
+    correctFeedback: 'נכון: $\|x\|=\sqrt{1^2+(-2)^2+2^2}=\sqrt9=3$.'
+    wrongFeedback: 'הנורמה האוקלידית היא שורש סכום הריבועים של הרכיבים.'
     commonWrong:
-      - value: 19
+      - value: 1
+        feedback: 'זה סכום הרכיבים $1-2+2$. אורך אינו יכול לבטל רכיבים זה את זה: מעלים בריבוע.'
+        misconception: MC-c7-norm-sum
+      - value: 5
         feedback: >-
-          זה המקום של $(4,3)$. בתוך האלכסון הסדר הוא לפי $m$ עולה: $(1,6),(2,5),(3,4),(4,3),\dots$.
-      - value: 21
-        feedback: >-
-          $21$ הוא סוף האלכסון $m+n=7$, הזוג $(6,1)$. הזוג $(3,4)$ הוא השלישי באלכסון, לא האחרון.
-      - value: 15
-        feedback: >-
-          $15$ הוא מספר הזוגות **לפני** האלכסון $m+n=7$. צריך להוסיף את המקום של $(3,4)$ בתוך האלכסון, $3$.
-    hints:
-      - 'על האלכסון $m+n=s$ יש $s-1$ זוגות.'
-
-  - id: Q-7.1-irrational
-    type: twotier
-    objectives: [OBJ-7.1-3]
-    level: basic
-    qualitative: true
-    prompt: >-
-      נכון או לא נכון: מכך ש-$\mathbb{R}$ אינה בת מנייה נובע שקבוצת האי-רציונליים $\mathbb{R}\setminus\mathbb{Q}$
-      אינה בת מנייה, ובפרט שיש מספרים אי-רציונליים.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: >-
-          נכון. זו הוכחה לקיום אי-רציונליים בלי לבדוק אף מספר מסוים: יש "הרבה יותר" אי-רציונליים מרציונליים.
-      - text: 'לא נכון: נובע רק שיש אי-רציונלי אחד לפחות'
-        feedback: >-
-          נובע יותר: אילו האי-רציונליים היו בני מנייה, $\mathbb{R}$ הייתה איחוד של שתי קבוצות בנות מנייה, ולכן בת
-          מנייה.
-    reasons:
-      - text: 'אילו $\mathbb{R}\setminus\mathbb{Q}$ הייתה בת מנייה, $\mathbb{R}=\mathbb{Q}\cup(\mathbb{R}\setminus\mathbb{Q})$ הייתה איחוד של שתי קבוצות בנות מנייה, ולכן בת מנייה'
-        correct: true
-        feedback: >-
-          בדיוק. איחוד של שתי קבוצות בנות מנייה $a_1,a_2,\dots$ ו-$b_1,b_2,\dots$ נמנה לסירוגין
-          $a_1,b_1,a_2,b_2,\dots$.
-      - text: 'האי-רציונליים צפופים בממשיים'
-        feedback: >-
-          צפיפות אינה אומרת דבר על גודל: $\mathbb{Q}$ צפופה ובת מנייה.
-        misconception: MC-c7-dense-not-countable
-      - text: '$q\sqrt2$ אי-רציונלי לכל רציונלי $q\ne0$'
-        feedback: >-
-          זה נכון, אבל נותן רק קבוצה בת מנייה של אי-רציונליים, $\{q\sqrt2\}$. מזה לא נובע שהאי-רציונליים אינם בני
-          מנייה.
-
-  - id: Q-7.1-q-proof
-    type: rank
-    objectives: [OBJ-7.1-1]
-    level: mid
-    prompt: 'הוכחה ש-$\mathbb{Q}$ בת מנייה.'
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: rep
-        label: 'כל רציונלי נכתב באופן יחיד כשבר מצומצם $\frac pq$ עם $p\in\mathbb{Z}$ ו-$q\in\mathbb{N}$.'
-      - id: inj
-        label: 'ההתאמה $\frac pq\mapsto(p,q)$ (לפי השבר המצומצם) היא פונקציה חד-חד-ערכית מ-$\mathbb{Q}$ לתוך $\mathbb{Z}\times\mathbb{N}$.'
-      - id: zn
-        label: 'הטווח $\mathbb{Z}\times\mathbb{N}$ בת מנייה: $\mathbb{Z}$ בת מנייה ($0,1,-1,2,-2,\dots$), ועל $\mathbb{Z}\times\mathbb{N}$ עוברים לפי אלכסונים, כמו על $\mathbb{N}\times\mathbb{N}$.'
-      - id: sub
-        label: 'לכן התמונה של ההתאמה, תת-קבוצה של $\mathbb{Z}\times\mathbb{N}$, סופית או בת מנייה: עוברים על הרשימה של $\mathbb{Z}\times\mathbb{N}$ ומשאירים רק את איברי התמונה.'
-      - id: end
-        label: '$\mathbb{Q}$ מתאימה חד-חד-ערכית ועל לתמונה, והתמונה אינסופית (כי $\mathbb{N}\subseteq\mathbb{Q}$); לכן $\mathbb{Q}$ בת מנייה.'
-    order: [rep, inj, zn, sub, end]
-    correctFeedback: >-
-      נכון. שימו לב שהצפיפות של $\mathbb{Q}$ לא הפריעה: הרשימה אינה צריכה להיות עולה. השבר **המצומצם** נבחר כדי
-      שלכל רציונלי יתאים זוג אחד בדיוק.
-    wrongFeedback: >-
-      קודם הייצוג של רציונלי כזוג, ממנו הפונקציה החד-חד-ערכית לתוך $\mathbb{Z}\times\mathbb{N}$; אחר כך מראים
-      שהקבוצה הזו בת מנייה, ורק בסוף משתמשים בכך שתת-קבוצה של קבוצה בת מנייה סופית או בת מנייה.
-
-  - id: Q-7.1-union
-    type: twotier
-    objectives: [OBJ-7.1-1]
-    level: mid
-    qualitative: true
-    prompt: >-
-      נכון או לא נכון: אם $A_1,A_2,A_3,\dots$ קבוצות בנות מנייה, אז גם $\bigcup_{k=1}^{\infty}A_k$ בת מנייה.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: >-
-          נכון. למשל $\mathbb{Q}=\bigcup_{q=1}^{\infty}\left\{\frac pq: p\in\mathbb{Z}\right\}$ היא איחוד בן מנייה של
-          קבוצות בנות מנייה.
-      - text: לא נכון, כי המנייה של $A_1$ לא נגמרת ולעולם לא מגיעים ל-$A_2$
-        feedback: >-
-          זה נכון רק אם מונים שורה אחרי שורה. מונים אחרת: לפי אלכסונים בטבלה שהשורה ה-$k$ שלה היא $A_k$, וכך כל
-          איבר מגיע אחרי מספר סופי של צעדים.
-        misconception: MC-c7-union-row-by-row
-    reasons:
-      - text: 'כותבים $A_k=\{a_{k1},a_{k2},\dots\}$; ההתאמה $(k,j)\mapsto a_{kj}$ היא פונקציה על מ-$\mathbb{N}\times\mathbb{N}$ לאיחוד, ועוברים על הטבלה לפי אלכסונים ומדלגים על איברים שכבר הופיעו'
-        correct: true
-        feedback: >-
-          בדיוק. האיחוד אינסופי (הוא מכיל את $A_1$), וכל איבר שלו מופיע בטבלה, ולכן הרשימה שמתקבלת אחרי הדילוגים
-          היא סדרה שבה כל איבר של האיחוד מופיע פעם אחת.
-      - text: 'מונים את כל איברי $A_1$, אחר כך את כל איברי $A_2$, וכן הלאה'
-        feedback: >-
-          ל-$A_1$ אין סוף, ולכן איבר של $A_2$ לא יקבל אף פעם מקום סופי ברשימה. זו בדיוק הסיבה לעבור לפי אלכסונים.
-        misconception: MC-c7-union-row-by-row
-      - text: 'כל $A_k$ מוכלת ב-$\mathbb{Q}$, והאיחוד הוא תת-קבוצה של $\mathbb{Q}$'
-        feedback: >-
-          שום דבר לא אומר ש-$A_k\subseteq\mathbb{Q}$: למשל $A_k=\{k+\sqrt2\,q : q\in\mathbb{Q}\}$ בת מנייה
-          ואינה מוכלת ב-$\mathbb{Q}$. הטיעון צריך לעבוד לכל קבוצות בנות מנייה.
-
-  - id: Q-7.1-diag-digits
-    type: numeric
-    objectives: [OBJ-7.1-2]
-    level: mid
-    prompt: >-
-      רשימה של מספרים ב-$(0,1)$ מתחילה כך (בפיתוח עשרוני):
-      $$x_1=0.1234\ldots,\quad x_2=0.5555\ldots,\quad x_3=0.7071\ldots,\quad x_4=0.3333\ldots$$
-      בבנייה של קנטור הספרה ה-$n$ של המספר החדש $y$ היא $5$ אם הספרה ה-$n$ של $x_n$ שונה מ-$5$, ו-$4$ אם היא
-      $5$. כתבו את ארבע הספרות הראשונות של $y$ אחרי הנקודה כמספר שלם בן ארבע ספרות (למשל $1234$).
-    answer: 5455
-    tolerance: 0.00001
-    correctFeedback: >-
-      נכון, $y=0.5455\ldots$. ספרות האלכסון הן $1,5,7,3$: רק השנייה היא $5$, ולכן רק במקום השני כותבים $4$. כך
-      $y$ שונה מ-$x_n$ בספרה ה-$n$, לכל $n$.
-    wrongFeedback: >-
-      קראו את האלכסון: הספרה הראשונה של $x_1$, השנייה של $x_2$, השלישית של $x_3$ והרביעית של $x_4$. אחר כך החליפו
-      כל ספרה לפי הכלל.
-    commonWrong:
-      - value: 1573
-        feedback: >-
-          אלה ספרות האלכסון עצמן. $y$ נבנה כך שיהיה **שונה** מהאלכסון בכל מקום; מספר שמעתיק את האלכסון יכול להיות
-          ברשימה.
-      - value: 5555
-        feedback: >-
-          במקום השני ספרת האלכסון היא $5$ (של $x_2=0.5555\ldots$), ולכן לפי הכלל כותבים $4$. עם $5$ במקום השני
-          $y$ לא היה שונה מ-$x_2$ בספרה השנייה.
-    hints:
-      - 'ספרות האלכסון: הספרה ה-$n$ של $x_n$.'
-
-  - id: Q-7.1-diag-rank
-    type: rank
-    objectives: [OBJ-7.1-2]
-    level: mid
-    prompt: 'הוכחה שהקטע $(0,1)$, ולכן גם $\mathbb{R}$, אינו בן מנייה.'
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: assume
-        label: 'נניח בשלילה ש-$(0,1)$ בת מנייה, ונסדר את איבריה בסדרה $x_1,x_2,x_3,\dots$.'
-      - id: expand
-        label: 'נכתוב כל $x_n$ בפיתוח עשרוני $x_n=0.d_{n1}d_{n2}d_{n3}\ldots$, ונבחר את הפיתוח שאינו נגמר באינסוף תשיעיות.'
-      - id: build
-        label: 'נגדיר $y=0.e_1e_2e_3\ldots$, כאשר $e_n=5$ אם $d_{nn}\ne5$ ו-$e_n=4$ אם $d_{nn}=5$.'
-      - id: inside
-        label: '$y\in(0,1)$, ובפיתוח שלו אין $0$ ואין $9$, ולכן זה הפיתוח היחיד שלו.'
-      - id: differ
-        label: 'לכל $n$ מתקיים $e_n\ne d_{nn}$. הפיתוח של $x_n$ אינו נגמר בתשיעיות, וגם של $y$ (השלב הקודם); שני פיתוחים כאלה שנבדלים בספרה ה-$n$ מייצגים מספרים שונים, ולכן $y\ne x_n$.'
-      - id: contra
-        label: 'מצאנו איבר של $(0,1)$ שאינו ברשימה, בסתירה להנחה. אילו $\mathbb{R}$ הייתה בת מנייה, גם תת-הקבוצה האינסופית $(0,1)$ הייתה בת מנייה; לכן גם $\mathbb{R}$ אינה בת מנייה.'
-    order: [assume, expand, build, inside, differ, contra]
-    correctFeedback: >-
-      נכון. שני פרטים עושים את ההוכחה לשלמה: הבחירה בפיתוח ללא תשיעיות מסוף לכל $x_n$, והבחירה בספרות $4$ ו-$5$
-      ב-$y$, כדי שהשוויון $0.2000\ldots=0.1999\ldots$ לא יפיל את המסקנה $y\ne x_n$.
-    wrongFeedback: >-
-      הוכחה בשלילה: מתחילים מהרשימה שהונחה, כותבים פיתוחים, בונים את $y$ מהאלכסון, בודקים שהוא ב-$(0,1)$ ושונה
-      מכל $x_n$, ורק אז מגיעים לסתירה.
-
-  - id: Q-7.1-any-digit
-    type: twotier
-    objectives: [OBJ-7.1-2]
-    level: mid
-    qualitative: true
-    prompt: >-
-      בבנייה של קנטור (כל $x_n$ כתוב בפיתוח שאינו נגמר בתשיעיות) מישהו מציע כלל אחר לספרה ה-$n$ של $y$:
-      $e_n=9-d_{nn}$ (הספרה הזו תמיד שונה מ-$d_{nn}$). האם עדיין מובטח ש-$y\ne x_n$ לכל $n$?
-    choices:
-      - text: לא מובטח
-        correct: true
-        feedback: >-
-          נכון. הכלל הזה יכול לייצר $y$ שנגמר בתשיעיות, ואז $y$ יכול להיות שווה למספר ברשימה שכתוב בפיתוח האחר
-          שלו, זה שאינו נגמר בתשיעיות.
-      - text: כן, כי כל ספרה של $y$ שונה מספרת האלכסון המתאימה
-        feedback: >-
-          ספרות שונות אינן מבטיחות מספרים שונים: $0.0999\ldots=0.1000\ldots$. אם $x_1=0.9\ldots$,
-          $x_2=0.1000\ldots$, ולכל $n\ge3$ הספרה ה-$n$ של $x_n$ היא $0$, הכלל נותן $e_1=0$ ו-$e_n=9$ לכל $n\ge2$,
-          כלומר $y=0.0999\ldots=0.1=x_2$.
-        misconception: MC-c7-diagonal-any-digit
-    reasons:
-      - text: 'אם $d_{nn}=0$ מנקודה מסוימת והלאה, כל הספרות של $y$ משם הן $9$, ו-$y$ יכול להיות שווה למספר ברשימה שנכתב בפיתוח האחר שלו'
-        correct: true
-        feedback: >-
-          בדיוק. דוגמה: $x_1=0.9\ldots$, $x_2=0.1000\ldots$, ושאר ה-$x_n$ עם $d_{nn}=0$. אז $e_1=0$ ו-$e_n=9$ לכל
-          $n\ge2$, כלומר $y=0.0999\ldots=0.1=x_2$, אף ש-$e_2=9\ne0=d_{22}$. לכן בוחרים ספרות בלי $0$ ובלי $9$.
-      - text: 'כל ספרה של $y$ שונה מספרת האלכסון המתאימה, וזה כל מה שהבנייה צריכה'
-        feedback: >-
-          זה מספיק רק כשלכל מספר יש פיתוח אחד. ל-$0.1$ יש שניים, $0.1000\ldots$ ו-$0.0999\ldots$, ושם ההבדל בספרה לא
-          מוכיח שהמספרים שונים.
-        misconception: MC-c7-diagonal-any-digit
-      - text: 'הספרה $0$ אסורה בפיתוח עשרוני של מספר ב-$(0,1)$'
-        feedback: >-
-          אין איסור כזה: $0.05$ הוא מספר כשר ב-$(0,1)$. הבעיה אינה ספרה בודדת אלא זנב של תשיעיות.
-
-  - id: Q-7.1-new-list
-    type: twotier
-    objectives: [OBJ-7.1-2]
-    level: mid
-    qualitative: true
-    prompt: >-
-      סטודנט טוען: "המספר $y$ שהאלכסון בנה לא היה ברשימה. נוסיף אותו בתחילת הרשימה, ונקבל רשימה של כל המספרים
-      ב-$(0,1)$." האם הטענה מפריכה את ההוכחה של קנטור?
-    choices:
-      - text: לא
-        correct: true
-        feedback: >-
-          נכון. הרשימה החדשה היא שוב רשימה, וההוכחה חלה גם עליה.
-      - text: כן, כי הוספה של איבר אחד מתקנת את הרשימה
-        feedback: >-
-          היא מתקנת את החסר הזה, אבל בנייה של אלכסון על הרשימה החדשה נותנת מספר חדש שחסר בה, וכן הלאה בלי סוף.
-        misconception: MC-c7-diagonal-new-list
-    reasons:
-      - text: 'ההוכחה מראה שלכל רשימה, יהיה מה שיהיה, יש מספר ב-$(0,1)$ שאינו בה; לכן אין רשימה של כל $(0,1)$'
-        correct: true
-        feedback: >-
-          בדיוק. זו הוכחה בשלילה: הנחנו שרשימה מסוימת מכילה הכול, והגענו לסתירה. הכמת הוא "לכל רשימה".
-      - text: 'הוספה של איבר לקבוצה בת מנייה משאירה אותה בת מנייה, ולכן הרשימה החדשה מכסה את כל הקטע'
-        feedback: >-
-          החלק הראשון נכון, והמסקנה לא נובעת ממנו: הרשימה החדשה בת מנייה, ולכן אינה כל $(0,1)$. האלכסון שלה מחמיץ
-          מספר אחר.
-        misconception: MC-c7-diagonal-new-list
-
-  - id: Q-7.1-jumps-count
-    type: numeric
-    objectives: [OBJ-7.1-3]
-    level: mid
-    prompt: >-
-      $f$ עולה (לא בהכרח ממש) בקטע $[0,1]$, עם $f(0)=0$ ו-$f(1)=1$. בנקודה $c\in(0,1)$ הקפיצה של $f$ היא
-      $f(c^+)-f(c^-)$ (הגבולות החד-צדדיים קיימים כי $f$ מונוטונית). מהו המספר הגדול ביותר האפשרי של נקודות
-      ב-$(0,1)$ שבהן הקפיצה גדולה מ-$\frac1{10}$ או שווה לו?
-    answer: 10
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. אם $c_1<\dots<c_m$ נקודות כאלה, הקטעים $\left(f(c_i^-),f(c_i^+)\right)$ זרים ומוכלים ב-$[0,1]$, ולכן
-      $\frac{m}{10}\le f(1)-f(0)=1$, כלומר $m\le10$; ו-$m=10$ מתקבל בפונקציה שקופצת ב-$\frac1{10}$ בעשר נקודות
-      ושווה $\frac{1}{10}$ כפול מספר הנקודות $c_i\le x$. מכאן הוכחה שנייה: לכל $k$ יש מספר סופי של קפיצות
-      $\ge\frac1k$, וקבוצת כל נקודות האי-רציפות היא איחוד בן מנייה של קבוצות סופיות.
-    wrongFeedback: >-
-      הקפיצות לא חופפות: סכום כל הקפיצות קטן או שווה לעלייה הכוללת $f(1)-f(0)$.
-    commonWrong:
+          $|1|+|-2|+|2|=5$ הוא סכום הערכים המוחלטים: נורמה אחרת (באינפי מתקדם 1, "נורמה 1"), לא האוקלידית.
+        misconception: MC-c7-norm-sum
       - value: 9
+        feedback: 'זה $\|x\|^2$. שכחתם להוציא שורש.'
+
+  - id: Q-7.1-componentwise
+    type: twotier
+    objectives: [OBJ-7.1-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $x^{(k)}=\left(x_1^{(k)},\dots,x_n^{(k)}\right)$ סדרה ב-$\mathbb{R}^n$ ו-$a=(a_1,\dots,a_n)\in\mathbb{R}^n$. נכון או
+      לא נכון: $\left\|x^{(k)}-a\right\|\to0$ אם ורק אם $x_i^{(k)}\to a_i$ לכל $i=1,\dots,n$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. כך מעבירים כל שאלת התכנסות ב-$\mathbb{R}^n$ ל-$n$ שאלות על סדרות של מספרים.'
+      - text: 'לא נכון: צריך גם שהנורמות $\left\|x^{(k)}\right\|$ יתכנסו'
         feedback: >-
-          גם עשר קפיצות של $\frac1{10}$ בדיוק אפשריות: סכומן $1$, בדיוק העלייה הכוללת. הנקודות $c_i$ נמצאות בפנים
-          הקטע, והקצוות לא תופסים חלק מהעלייה.
+          התכנסות של הנורמות נובעת מהתכנסות הסדרה
+          ($\Big|\left\|x^{(k)}\right\|-\|a\|\Big|\le\left\|x^{(k)}-a\right\|$), ואינה תנאי נוסף.
+    reasons:
+      - text: 'לכל $i$: $\left|x_i^{(k)}-a_i\right|\le\left\|x^{(k)}-a\right\|\le\sum_{j=1}^{n}\left|x_j^{(k)}-a_j\right|$'
+        correct: true
+        feedback: >-
+          בדיוק. האי-שוויון השמאלי נותן את הכיוון "$\Rightarrow$", והימני, עם סכום של $n$ סדרות ששואפות ל-$0$, את
+          "$\Leftarrow$"; שניהם מטענה 7.1.4, על הווקטור $x^{(k)}-a$.
+      - text: '$\left\|x^{(k)}-a\right\|=\sum_{i=1}^{n}\left|x_i^{(k)}-a_i\right|$'
+        feedback: >-
+          זה לא השוויון הנכון: הנורמה האוקלידית היא שורש סכום הריבועים. אבל הסכום הוא חסם עליון, וזה מה שצריך.
+        misconception: MC-c7-norm-sum
+      - text: 'אם הנורמות $\left\|x^{(k)}\right\|$ מתכנסות ל-$\|a\|$, גם כל רכיב מתכנס'
+        feedback: >-
+          לא: $x^{(k)}=\left((-1)^k,0\right)$ מקיימת $\left\|x^{(k)}\right\|=1$ לכל $k$, והרכיב הראשון אינו מתכנס.
+        misconception: MC-c7-norms-converge
+
+  - id: Q-7.1-limit-norm
+    type: numeric
+    objectives: [OBJ-7.1-2]
+    level: basic
+    prompt: >-
+      $x^{(k)}=\left(\frac{3k}{k+1},\ 4+\frac{(-1)^k}{k}\right)\in\mathbb{R}^2$. חשבו את
+      $\lim_{k\to\infty}\left\|x^{(k)}\right\|$.
+    answer: 5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. הרכיבים מתכנסים ל-$3$ ול-$4$, ולכן $x^{(k)}\to(3,4)$ (משפט 7.1.6 (א)), ולפי משפט 7.1.6 (ג)
+      $\left\|x^{(k)}\right\|\to\sqrt{9+16}=5$.
+    wrongFeedback: 'מצאו את הגבול של כל רכיב, ואז את הנורמה של וקטור הגבול.'
+    commonWrong:
+      - value: 7
+        feedback: '$3+4$ הוא סכום הרכיבים; הנורמה האוקלידית היא $\sqrt{3^2+4^2}$.'
+        misconception: MC-c7-norm-sum
+      - value: 25
+        feedback: 'זה $\|(3,4)\|^2$. שכחתם להוציא שורש.'
+
+  - id: Q-7.1-open-multi
+    type: multi
+    objectives: [OBJ-7.1-3]
+    level: basic
+    qualitative: true
+    prompt: 'אילו מהקבוצות הבאות ב-$\mathbb{R}^2$ פתוחות? סמנו את כולן.'
+    choices:
+      - text: 'העיגול הפתוח $\{(x,y):x^2+y^2<1\}$'
+        correct: true
+        feedback: >-
+          נכון. אם $\|a\|<1$, הכדור ברדיוס $r=1-\|a\|$ סביב $a$ מוכל בעיגול: לפי אי-שוויון המשולש
+          $\|x\|\le\|x-a\|+\|a\|<1$.
+      - text: 'חצי המישור $\{(x,y):x>0\}$'
+        correct: true
+        feedback: 'נכון. סביב $(a,b)$ עם $a>0$ הכדור ברדיוס $a$ מוכל בחצי המישור, כי $|x-a|\le\|(x,y)-(a,b)\|<a$.'
+      - text: '$\mathbb{R}^2$ כולו'
+        correct: true
+        feedback: 'נכון: כל כדור מוכל ב-$\mathbb{R}^2$.'
+      - text: 'העיגול הסגור $\{(x,y):x^2+y^2\le1\}$'
+        feedback: >-
+          הנקודה $(1,0)$ שייכת לו, וכל כדור סביבה מכיל את $\left(1+\frac r2,0\right)$, שאינה בעיגול.
+        misconception: MC-c7-open-ball-everywhere
+      - text: 'ציר ה-$x$, $\{(x,0):x\in\mathbb{R}\}$'
+        feedback: >-
+          כל כדור סביב $(a,0)$ מכיל את $\left(a,\frac r2\right)$, שאינה על הציר. ב-$\mathbb{R}$ הישר פתוח, אבל כאן
+          הוא תת-קבוצה של המישור.
+        misconception: MC-c7-open-ball-everywhere
+
+  - id: Q-7.1-sup-dist
+    type: numeric
+    objectives: [OBJ-7.1-3]
+    level: basic
+    prompt: >-
+      מרחק הסופרמום בין שתי פונקציות רציפות ב-$[0,1]$ הוא $d(f,g)=\sup_{x\in[0,1]}|f(x)-g(x)|$. חשבו את
+      $d(f,g)$ עבור $f(x)=x$ ו-$g(x)=x^2$. תשובה מדויקת (שבר או מספר עשרוני).
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון: $x-x^2\ge0$ בקטע, והנגזרת $1-2x$ מתאפסת ב-$x=\frac12$, שם המקסימום $\frac14$. לפי טענה 7.1.11 (ג),
+      $d(f_n,f)\to0$ פירושו בדיוק התכנסות במידה שווה.
+    wrongFeedback: 'מצאו את המקסימום של $|x-x^2|$ בקטע.'
+    commonWrong:
+      - value: 0.166666666667
+        feedback: >-
+          $\int_0^1(x-x^2)\,dx=\frac16$ הוא מרחק אחר, "מרחק האינטגרל". כאן לוקחים את ההפרש הגדול ביותר.
+      - value: 0
+        feedback: 'בקצוות ההפרש $0$, אבל הסופרמום נלקח על כל הקטע.'
+
+  - id: Q-7.1-cs-max
+    type: numeric
+    objectives: [OBJ-7.1-1]
+    level: mid
+    prompt: >-
+      מהו הערך הגדול ביותר של $2a+3b+6c$ כאשר $a^2+b^2+c^2=1$?
+    answer: 7
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי קושי-שוורץ $2a+3b+6c=\langle(2,3,6),(a,b,c)\rangle\le\|(2,3,6)\|\cdot1=\sqrt{49}=7$, ויש שוויון
+      ב-$(a,b,c)=\frac17(2,3,6)$, כפולה של $(2,3,6)$.
+    wrongFeedback: 'כתבו את הביטוי כמכפלה פנימית של $(2,3,6)$ ו-$(a,b,c)$ והפעילו את קושי-שוורץ.'
+    commonWrong:
       - value: 11
         feedback: >-
-          אחת-עשרה קפיצות של $\frac1{10}$ לפחות מצטברות ל-$\frac{11}{10}>1=f(1)-f(0)$, ופונקציה עולה אינה יכולה
-          לעלות יותר מהעלייה הכוללת.
-    hints:
-      - 'סכום הקפיצות קטן או שווה ל-$f(1)-f(0)$.'
+          $2+3+6$ מתקבל ב-$a=b=c=1$, אבל אז $a^2+b^2+c^2=3\ne1$.
+        misconception: MC-c7-norm-sum
+      - value: 49
+        feedback: 'זה $\|(2,3,6)\|^2$; החסם הוא $\|(2,3,6)\|=7$.'
 
-  - id: Q-7.1-monotone-sets
-    type: multi
-    objectives: [OBJ-7.1-3]
+  - id: Q-7.1-cs-equality
+    type: mc
+    objectives: [OBJ-7.1-1]
     level: mid
     qualitative: true
     prompt: >-
-      אילו מהקבוצות הבאות יכולות להיות קבוצת נקודות האי-רציפות של פונקציה עולה $f:[0,1]\to\mathbb{R}$? סמנו את
-      כולן.
+      עם $\langle x,y\rangle=\sum_i x_iy_i$: מתי מתקיים שוויון $|\langle x,y\rangle|=\|x\|\,\|y\|$ עבור $x,y\in\mathbb{R}^n$?
     choices:
-      - text: '$\left\{\frac1n : n\in\mathbb{N}\right\}$'
+      - text: 'בדיוק כשאחד הווקטורים הוא כפולה של השני'
         correct: true
         feedback: >-
-          נכון: $f(x)=\sum_{n:\ 1/n\le x}2^{-n}$ עולה, קופצת ב-$2^{-n}$ בנקודה $\frac1n$, ורציפה בכל נקודה אחרת
-          (ובפרט ב-$0$, כי $0\le f(x)\le\sum_{n\ge 1/x}2^{-n}\to0$).
-      - text: '$\mathbb{Q}\cap(0,1)$'
-        correct: true
+          נכון. אם $y\ne0$, הפונקציה $\varphi(t)=\|x-ty\|^2$ מקבלת את הערך $0$ בדיוק כש-$x=ty$, וזה המקרה שבו
+          הדיסקרימיננטה מתאפסת.
+      - text: 'רק כש-$x=y$'
         feedback: >-
-          נכון: מסדרים את הרציונליים של $(0,1)$ בסדרה $q_1,q_2,\dots$ ומגדירים $f(x)=\sum_{n:\ q_n\le x}2^{-n}$.
-          הפונקציה עולה, קופצת ב-$2^{-n}$ בכל $q_n$ ורציפה בכל אי-רציונלי. קבוצה צפופה של קפיצות אפשרית, כי היא
-          בת מנייה.
-      - text: 'הקבוצה הריקה'
-        correct: true
-        feedback: 'נכון: $f(x)=x$ עולה ורציפה בכל הקטע.'
-      - text: '$[0,1]$'
+          $x=(1,2)$ ו-$y=(-2,-4)$: $|\langle x,y\rangle|=10=\sqrt5\cdot\sqrt{20}$. כל כפולה, גם שלילית, נותנת שוויון.
+        misconception: MC-c7-cs-equality-equal
+      - text: 'כש-$x$ ו-$y$ מאונכים, $\langle x,y\rangle=0$'
         feedback: >-
-          קבוצת נקודות האי-רציפות של פונקציה מונוטונית סופית או בת מנייה: בכל קפיצה בוחרים רציונלי בקטע
-          $\left(f(c^-),f(c^+)\right)$, והקטעים זרים. $[0,1]$ אינה בת מנייה.
-        misconception: MC-c7-monotone-jumps-uncountable
-      - text: '$[0,1]\setminus\mathbb{Q}$'
-        feedback: >-
-          האי-רציונליים של $[0,1]$ אינם בני מנייה, וקבוצת הקפיצות של פונקציה מונוטונית היא לכל היותר בת מנייה.
-        misconception: MC-c7-monotone-jumps-uncountable
+          אז אגף שמאל $0$, ואגף ימין $0$ רק אם אחד מהם $0$. ל-$(1,0)$ ו-$(0,1)$: $0<1$. ניצבות היא המקרה הרחוק ביותר
+          משוויון.
+      - text: 'אף פעם, האי-שוויון תמיד חזק'
+        feedback: 'ל-$y=x\ne0$: $\langle x,x\rangle=\|x\|^2$, שוויון.'
+        misconception: MC-c7-cs-equality-equal
 
-  - id: Q-7.1-binary
-    type: twotier
-    objectives: [OBJ-7.1-2]
-    level: exam
+  - id: Q-7.1-triangle-rank
+    type: rank
+    objectives: [OBJ-7.1-1]
+    level: mid
+    prompt: 'הוכחה של אי-שוויון המשולש $\|x+y\|\le\|x\|+\|y\|$ ב-$\mathbb{R}^n$ בעזרת קושי-שוורץ.'
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: expand
+        label: '$\|x+y\|^2=\sum_i(x_i+y_i)^2=\|x\|^2+2\langle x,y\rangle+\|y\|^2$.'
+      - id: cs
+        label: 'את המחובר האמצעי חוסמים בקושי-שוורץ: $2\langle x,y\rangle\le2|\langle x,y\rangle|\le2\|x\|\,\|y\|$.'
+      - id: square
+        label: 'לכן $\|x+y\|^2\le\|x\|^2+2\|x\|\,\|y\|+\|y\|^2=\left(\|x\|+\|y\|\right)^2$.'
+      - id: root
+        label: 'שני האגפים אי-שליליים, והשורש עולה, ולכן $\|x+y\|\le\|x\|+\|y\|$.'
+    order: [expand, cs, square, root]
+    correctFeedback: >-
+      נכון. ממנו נובע אי-שוויון המשולש למרחק: $\|x-z\|\le\|x-y\|+\|y-z\|$ (מציבים $x-y$ ו-$y-z$). זו אחת משלוש
+      האקסיומות של מטריקה שבהן פותח אינפי מתקדם 1.
+    wrongFeedback: 'פתחו את הריבוע, חסמו את המחובר האמצעי בקושי-שוורץ, זהו ריבוע של סכום, ורק בסוף הוציאו שורש.'
+
+  - id: Q-7.1-norms-compare
+    type: mc
+    objectives: [OBJ-7.1-1]
+    level: mid
     qualitative: true
     prompt: >-
-      נכון או לא נכון: קבוצת כל הסדרות $(s_1,s_2,s_3,\dots)$ שכל איבר בהן $0$ או $1$ היא בת מנייה.
+      עבור $x\in\mathbb{R}^n$ נסמן $M(x)=\max_i|x_i|$, הרכיב הגדול ביותר בערכו המוחלט. איזה מהבאים נכון לכל
+      $x\in\mathbb{R}^n$?
+    choices:
+      - text: '$M(x)\le\|x\|\le\sqrt n\,M(x)$'
+        correct: true
+        feedback: >-
+          נכון. $\max_i x_i^2\le\sum_i x_i^2\le n\max_i x_i^2$, ומוציאים שורש. לכן $\left\|x^{(k)}-a\right\|\to0$ אם ורק
+          אם $M\left(x^{(k)}-a\right)\to0$: שני המרחקים נותנים אותן סדרות מתכנסות. באינפי מתקדם 1 $M$ היא "נורמת
+          המקסימום", והקשר הזה נקרא "שקילות ליפשיץ".
+      - text: '$\|x\|\le M(x)$'
+        feedback: 'ל-$x=(1,1)$: $\|x\|=\sqrt2>1=M(x)$.'
+      - text: '$\|x\|=|x_1|+\dots+|x_n|$, ולכן $\|x\|\le n\,M(x)$ ואין חסם טוב יותר'
+        feedback: >-
+          $\|x\|$ אינו סכום הערכים המוחלטים; הוא שורש סכום הריבועים, והחסם הוא $\sqrt n\,M(x)$, הדוק
+          ב-$x=(1,\dots,1)$.
+        misconception: MC-c7-norm-sum
+      - text: '$\|x\|=M(x)$ ב-$\mathbb{R}^2$'
+        feedback: 'ל-$(3,-4)$: $\|x\|=5$ ו-$M(x)=4$.'
+
+  - id: Q-7.1-bw
+    type: twotier
+    objectives: [OBJ-7.1-2]
+    level: mid
+    qualitative: true
+    prompt: 'נכון או לא נכון: לכל סדרה חסומה ב-$\mathbb{R}^2$ יש תת-סדרה מתכנסת.'
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון: בולצאנו-ויירשטראס ב-$\mathbb{R}^n$ (משפט 7.1.7). "חסומה" פירושו $\left\|x^{(k)}\right\|\le M$ לכל $k$.'
+      - text: 'לא נכון: זה נכון רק ב-$\mathbb{R}$'
+        feedback: 'כל רכיב של סדרה חסומה הוא סדרה חסומה של מספרים, ושני שימושים במשפט מ-$\mathbb{R}$ מספיקים.'
+    reasons:
+      - text: 'בוחרים תת-סדרה $x^{(k_j)}$ שבה הרכיב הראשון מתכנס, ו**מתוכה** תת-סדרה שבה גם הרכיב השני מתכנס; לפי ההתכנסות לפי רכיבים, התת-סדרה האחרונה מתכנסת'
+        correct: true
+        feedback: >-
+          בדיוק. תת-סדרה של סדרה מתכנסת מתכנסת לאותו גבול, ולכן ברכיב הראשון ההתכנסות נשמרת. ב-$\mathbb{R}^n$ חוזרים
+          על הצעד $n$ פעמים.
+      - text: 'בוחרים תת-סדרה שבה הרכיב הראשון מתכנס ותת-סדרה (אחרת) שבה הרכיב השני מתכנס'
+        feedback: >-
+          התת-סדרות יכולות להשתמש באינדקסים זרים: אם לרכיב הראשון נבחרו האינדקסים הזוגיים ולשני האי-זוגיים, הזוגות
+          $\left(x_1^{(2j)},x_2^{(2j+1)}\right)$ אינם איברים של הסדרה. צריך תת-סדרה **אחת** של הווקטורים.
+        misconception: MC-c7-bw-separate-subsequences
+      - text: 'סדרה חסומה ב-$\mathbb{R}^2$ מתכנסת'
+        feedback: '$x^{(k)}=\left((-1)^k,0\right)$ חסומה ואינה מתכנסת. המשפט מבטיח רק תת-סדרה.'
+
+  - id: Q-7.1-subseq-multi
+    type: multi
+    objectives: [OBJ-7.1-2]
+    level: mid
+    prompt: 'לאילו מהסדרות הבאות ב-$\mathbb{R}^2$ יש תת-סדרה מתכנסת? סמנו את כולן.'
+    choices:
+      - text: '$x^{(k)}=\left((-1)^k,\ \sin k\right)$'
+        correct: true
+        feedback: 'נכון: $\left\|x^{(k)}\right\|\le\sqrt2$, ולפי בולצאנו-ויירשטראס ב-$\mathbb{R}^2$ יש תת-סדרה מתכנסת.'
+      - text: '$x^{(k)}=\left(\cos k,\ k^{(-1)^k}\right)$'
+        correct: true
+        feedback: >-
+          נכון, אף שהסדרה אינה חסומה (ל-$k$ זוגי הרכיב השני $k$). התת-סדרה של האי-זוגיים,
+          $\left(\cos k,\frac1k\right)$, חסומה, ולה יש תת-סדרה מתכנסת. חסימות היא תנאי מספיק, לא הכרחי.
+      - text: '$x^{(k)}=\left(k,\ \frac1k\right)$'
+        feedback: >-
+          בכל תת-סדרה הרכיב הראשון שואף לאינסוף, ולכן אף תת-סדרה אינה מתכנסת.
+      - text: '$x^{(k)}=\left((-1)^kk,\ 0\right)$'
+        feedback: '$\left\|x^{(k)}\right\|=k\to\infty$ לאורך כל תת-סדרה, ולכן אין תת-סדרה מתכנסת.'
+
+  - id: Q-7.1-not-open-closed
+    type: twotier
+    objectives: [OBJ-7.1-3]
+    level: mid
+    qualitative: true
+    prompt: 'נכון או לא נכון: קבוצה ב-$\mathbb{R}$ שאינה פתוחה היא סגורה.'
     choices:
       - text: לא נכון
         correct: true
-        feedback: >-
-          נכון. זו הגרסה הנקייה של האלכסון, בלי בעיית הפיתוח הכפול. בשיעור 7.2 היא תראה שקבוצת קנטור אינה בת מנייה.
+        feedback: 'נכון. "פתוחה" ו"סגורה" אינן הפכים.'
       - text: נכון
-        feedback: >-
-          כל רשימה של סדרות כאלה מחמיצה סדרה: זו שהופכת את האלכסון. הקבוצה אינסופית ואינה בת מנייה.
-        misconception: MC-c7-infinite-is-countable
+        feedback: '$[0,1)$ אינה פתוחה ואינה סגורה.'
+        misconception: MC-c7-not-open-is-closed
     reasons:
-      - text: 'בהינתן רשימה $s^{(1)},s^{(2)},\dots$, הסדרה $t_n=1-s^{(n)}_n$ שונה מ-$s^{(n)}$ במקום ה-$n$, ולכן אינה ברשימה'
+      - text: '$[0,1)$ אינה פתוחה (אין קטע סביב $0$ בתוכה) ואינה סגורה (הסדרה $1-\frac1n$ בתוכה מתכנסת ל-$1$, שאינו בה)'
         correct: true
         feedback: >-
-          בדיוק. כאן אין פיתוח כפול: שתי סדרות שנבדלות במקום אחד שונות, ולכן אין צורך בזהירות של $4$ ו-$5$.
-      - text: 'הסדרות הסופיות של אפסים ואחדות בנות מנייה (איחוד בן מנייה של קבוצות סופיות), וכל סדרה אינסופית נקבעת מההתחלות הסופיות שלה'
-        feedback: >-
-          החלק הראשון נכון, אבל סדרה אינסופית נקבעת מ**אינסוף** התחלות, לא מאחת. ההתחלות הסופיות בנות מנייה, והסדרות
-          האינסופיות אינן.
-        misconception: MC-c7-infinite-is-countable
-      - text: 'הפונקציה $(s_n)\mapsto\sum_{n=1}^{\infty}s_n2^{n}$ היא התאמה חד-חד-ערכית לתוך $\mathbb{N}$'
-        feedback: >-
-          הטור מתבדר לכל סדרה עם אינסוף אחדות, למשל $s_n=1$ לכל $n$. הפונקציה מוגדרת רק על הסדרות שנגמרות באפסים.
+          בדיוק. ובכיוון השני, $\mathbb{R}$ והקבוצה הריקה גם פתוחות וגם סגורות. באינפי מתקדם 1 תכריעו את ארבע
+          האפשרויות במרחבים כלליים.
+      - text: 'סגורה מוגדרת כ"לא פתוחה"'
+        feedback: 'סגורה מוגדרת כקבוצה שהמשלים שלה פתוח; באופן שקול, כזו שמכילה את גבולות הסדרות המתכנסות שלה.'
+        misconception: MC-c7-not-open-is-closed
+      - text: 'כל קבוצה ב-$\mathbb{R}$ היא איחוד של קטעים, ולכן פתוחה או סגורה'
+        feedback: '$\mathbb{Q}$ אינה פתוחה ואינה סגורה, ו-$[0,1)$ היא קטע אחד שאינו פתוח ואינו סגור.'
+        misconception: MC-c7-not-open-is-closed
 
-  - id: Q-7.1-monotone-rank
-    type: rank
+  - id: Q-7.1-sup-uniform
+    type: twotier
+    objectives: [OBJ-7.1-3]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: עבור $f_n(x)=x^n$ ב-$[0,1)$ מתקיים $\sup_{x\in[0,1)}|f_n(x)-0|\to0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. ההתכנסות ל-$0$ היא נקודתית ולא במידה שווה ב-$[0,1)$.'
+      - text: נכון
+        feedback: '$x^n\to0$ לכל $x\in[0,1)$, אבל לכל $n$ יש $x$ קרוב ל-$1$ עם $x^n>\frac12$.'
+        misconception: MC-c7-pointwise-is-sup-close
+    reasons:
+      - text: 'לכל $n$: $\sup_{[0,1)}x^n=1$, כי $x^n\to1$ כש-$x\to1^-$'
+        correct: true
+        feedback: >-
+          בדיוק. המרחק $d(f_n,0)=1$ לכל $n$, ולכן $f_n$ אינה מתכנסת ל-$0$ במרחק הסופרמום, כלומר לא במידה שווה
+          (טענה 7.1.11 (ג)). לעומת זאת ב-$\left[0,\frac12\right]$ המרחק $2^{-n}\to0$.
+      - text: 'לכל $x$ קבוע $x^n\to0$, ולכן גם הסופרמום שואף ל-$0$'
+        feedback: 'זו התכנסות נקודתית; את הסופרמום לוקחים לפני הגבול, וה-$x$ הגרוע זז עם $n$.'
+        misconception: MC-c7-pointwise-is-sup-close
+      - text: 'הסופרמום הוא $0$ כי $1\notin[0,1)$'
+        feedback: 'סופרמום אינו מקסימום: $1$ אינו מתקבל, אבל $x^n$ מתקרבת אליו כרצוננו.'
+
+  - id: Q-7.1-cs-proof
+    type: twotier
+    objectives: [OBJ-7.1-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      $x,y\in\mathbb{R}^n$, $y\ne0$, ו-$\varphi(t)=\|x-ty\|^2=\|y\|^2t^2-2\langle x,y\rangle t+\|x\|^2$. נכון או לא
+      נכון: מכך ש-$\varphi(t)\ge0$ לכל $t\in\mathbb{R}$ נובע $\langle x,y\rangle^2\le\|x\|^2\|y\|^2$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון: זו ההוכחה של אי-שוויון קושי-שוורץ.'
+      - text: 'לא נכון: צריך גם ש-$\langle x,y\rangle\ge0$'
+        feedback: 'הסימן של $\langle x,y\rangle$ לא משנה: הוא מופיע בריבוע בדיסקרימיננטה.'
+    reasons:
+      - text: 'לפולינום ריבועי עם מקדם מוביל חיובי שאינו שלילי בשום מקום יש לכל היותר שורש ממשי אחד, ולכן הדיסקרימיננטה $4\langle x,y\rangle^2-4\|x\|^2\|y\|^2\le0$'
+        correct: true
+        feedback: >-
+          בדיוק. דרך שנייה: מציבים את נקודת המינימום $t_0=\frac{\langle x,y\rangle}{\|y\|^2}$ ומקבלים
+          $0\le\varphi(t_0)=\|x\|^2-\frac{\langle x,y\rangle^2}{\|y\|^2}$.
+      - text: 'כל המקדמים של $\varphi$ אי-שליליים'
+        feedback: 'המקדם $-2\langle x,y\rangle$ שלילי כש-$\langle x,y\rangle>0$. אי-שליליות של $\varphi$ אינה עוברת למקדמים.'
+      - text: '$\varphi(0)=\|x\|^2\ge0$'
+        feedback: 'ערך אחד לא אומר דבר על $\langle x,y\rangle$. צריך ש-$\varphi\ge0$ **לכל** $t$.'
+
+  - id: Q-7.1-intersection
+    type: twotier
     objectives: [OBJ-7.1-3]
     level: exam
+    qualitative: true
     prompt: >-
-      הוכחה שקבוצת נקודות האי-רציפות של פונקציה עולה $f:[a,b]\to\mathbb{R}$ סופית או בת מנייה.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: limits
-        label: 'לכל $c\in(a,b)$ הגבולות החד-צדדיים $f(c^-)=\sup_{x<c}f(x)$ ו-$f(c^+)=\inf_{x>c}f(x)$ קיימים, ו-$f(c^-)\le f(c)\le f(c^+)$.'
-      - id: jump
-        label: '$f$ אינה רציפה ב-$c$ אם ורק אם $f(c^-)<f(c^+)$; לכל נקודה כזו בוחרים רציונלי $q_c$ בקטע $\left(f(c^-),f(c^+)\right)$, לפי צפיפות הרציונליים.'
-      - id: disjoint
-        label: 'אם $c<d$ שתי נקודות אי-רציפות, נבחר $x\in(c,d)$: $f(c^+)\le f(x)\le f(d^-)$, ולכן הקטעים של $c$ ושל $d$ זרים ו-$q_c\ne q_d$.'
-      - id: inj
-        label: 'ההתאמה $c\mapsto q_c$ היא פונקציה חד-חד-ערכית מקבוצת נקודות האי-רציפות ב-$(a,b)$ לתוך $\mathbb{Q}$.'
-      - id: end
-        label: 'תת-קבוצה של $\mathbb{Q}$ סופית או בת מנייה, ולכן גם קבוצת נקודות האי-רציפות, בתוספת לכל היותר שתי נקודות הקצה.'
-    order: [limits, jump, disjoint, inj, end]
-    correctFeedback: >-
-      נכון. הלב של ההוכחה הוא הזרות של הקטעים: היא שהופכת את הבחירה של $q_c$ לחד-חד-ערכית. כך גם רואים שאין
-      פונקציה עולה שאינה רציפה בכל האי-רציונליים.
-    wrongFeedback: >-
-      קודם צריך גבולות חד-צדדיים כדי לדבר על קפיצה, אחר כך בוחרים רציונלי בכל קפיצה, מוכיחים שהבחירה חד-חד-ערכית,
-      ורק בסוף משתמשים בכך ש-$\mathbb{Q}$ בת מנייה.
+      נכון או לא נכון: אם $U_1,U_2,U_3,\dots$ קבוצות פתוחות ב-$\mathbb{R}$, אז $\bigcap_{k=1}^{\infty}U_k$ פתוחה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. רק חיתוך של מספר **סופי** של קבוצות פתוחות פתוח בהכרח.'
+      - text: נכון
+        feedback: '$\bigcap_{k}\left(-\frac1k,\frac1k\right)=\{0\}$, ונקודה אינה קבוצה פתוחה ב-$\mathbb{R}$.'
+        misconception: MC-c7-intersection-open
+    reasons:
+      - text: '$\bigcap_{k=1}^{\infty}\left(-\frac1k,\frac1k\right)=\{0\}$: הרדיוס שעובד עבור $0$ בכל $U_k$ הוא $\frac1k$, והמינימום על אינסוף $k$-ים אינו חיובי'
+        correct: true
+        feedback: >-
+          בדיוק. בחיתוך סופי לוקחים $r=\min(r_1,\dots,r_m)>0$; באינסוף קבוצות האינפימום של הרדיוסים יכול להיות $0$.
+          (בכיוון השני, איחוד של כל משפחה של קבוצות פתוחות פתוח.)
+      - text: 'בכל $U_k$ יש כדור סביב כל נקודה של החיתוך, ולכן יש כדור בחיתוך'
+        feedback: 'הכדורים שונים בכל $U_k$; צריך כדור **אחד** שמוכל בכולן, והרדיוסים יכולים לשאוף ל-$0$.'
+        misconception: MC-c7-intersection-open
+      - text: 'החיתוך של קבוצות פתוחות הוא תמיד ריק'
+        feedback: '$(0,2)\cap(1,3)=(1,2)$ פתוח ולא ריק, ובדוגמה הנכונה החיתוך $\{0\}$.'

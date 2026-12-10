@@ -1,17 +1,67 @@
-# Terms first defined in lesson 7.1.
-- id: countable-set
-  term: קבוצה בת מנייה
-  en: countable set
+# Terms first defined in lesson 7.1 (a first step in R^n: distance, convergence, open sets).
+- id: inner-product
+  term: מכפלה פנימית
+  en: inner product (dot product)
+  symbol: '\langle x,y\rangle'
   definition: >-
-    קבוצה $A$ היא בת מנייה אם יש פונקציה חד-חד-ערכית ועל $f:\mathbb{N}\to A$, כלומר אפשר לסדר את איבריה בסדרה
-    $a_1,a_2,a_3,\dots$ שבה כל איבר מופיע פעם אחת בדיוק. קבוצה סופית או בת מנייה נקראת "לכל היותר בת מנייה".
-    $\mathbb{Z}$, $\mathbb{Q}$ ו-$\mathbb{N}\times\mathbb{N}$ בנות מנייה; $\mathbb{R}$ אינה בת מנייה.
-  reject: ['בת מניה']
+    ל-$x,y\in\mathbb{R}^n$: $\langle x,y\rangle=\sum_{i=1}^{n}x_iy_i=x_1y_1+\dots+x_ny_n$, מספר ממשי. היא סימטרית,
+    ליניארית בכל אחד משני המקומות, ו-$\langle x,x\rangle=\|x\|^2\ge0$. כש-$\langle x,y\rangle=0$ אומרים ש-$x$ ו-$y$
+    ניצבים.
   lesson: '7.1'
-- id: cantor-diagonal
-  term: האלכסון של קנטור
-  en: Cantor's diagonal argument
+- id: euclidean-norm
+  term: נורמה אוקלידית
+  en: Euclidean norm
+  symbol: '\|x\|'
   definition: >-
-    הוכחה שקבוצה אינה בת מנייה: בהינתן רשימה $x_1,x_2,\dots$ בונים איבר שהמקום ה-$n$ שלו שונה מהמקום ה-$n$ של
-    $x_n$, ולכן הוא שונה מכל איבר ברשימה. כך מוכיחים ש-$(0,1)$, ולכן $\mathbb{R}$, אינה בת מנייה.
+    ל-$x=(x_1,\dots,x_n)\in\mathbb{R}^n$: $\|x\|=\sqrt{\langle x,x\rangle}=\sqrt{x_1^2+\dots+x_n^2}$, האורך של $x$.
+    המרחק האוקלידי בין $x$ ל-$y$ הוא $\|x-y\|$. הנורמה מקיימת $\|x\|\ge0$ עם שוויון רק ב-$0$, $\|tx\|=|t|\,\|x\|$,
+    ואי-שוויון המשולש $\|x+y\|\le\|x\|+\|y\|$. ב-$\mathbb{R}$ היא הערך המוחלט.
+  lesson: '7.1'
+- id: cauchy-schwarz
+  term: אי-שוויון קושי-שוורץ
+  en: Cauchy–Schwarz inequality
+  symbol: '|\langle x,y\rangle|\le\|x\|\,\|y\|'
+  definition: >-
+    לכל $x,y\in\mathbb{R}^n$, עם המכפלה הפנימית $\langle x,y\rangle=\sum_{i=1}^{n}x_iy_i$:
+    $|\langle x,y\rangle|\le\|x\|\,\|y\|$, ושוויון מתקיים בדיוק כשאחד הווקטורים הוא כפולה של השני. ממנו נובע
+    אי-שוויון המשולש.
+  lesson: '7.1'
+- id: rn-convergence
+  term: התכנסות ב-ℝⁿ
+  en: convergence in R^n
+  symbol: 'x^{(k)}\to a'
+  definition: >-
+    סדרה $\left(x^{(k)}\right)$ של נקודות ב-$\mathbb{R}^n$ מתכנסת ל-$a\in\mathbb{R}^n$ אם $\left\|x^{(k)}-a\right\|\to0$:
+    לכל $\varepsilon>0$ יש $K$ כך ש-$\left\|x^{(k)}-a\right\|<\varepsilon$ לכל $k>K$. זה קורה אם ורק אם כל רכיב
+    מתכנס: $x_i^{(k)}\to a_i$ לכל $i=1,\dots,n$.
+  lesson: '7.1'
+- id: bounded-rn
+  term: קבוצה חסומה ב-ℝⁿ
+  en: bounded set in R^n
+  definition: >-
+    $A\subseteq\mathbb{R}^n$ חסומה אם יש $M$ כך ש-$\|x\|\le M$ לכל $x\in A$, כלומר $A$ מוכלת בכדור סגור סביב
+    הראשית. סדרה ב-$\mathbb{R}^n$ חסומה אם קבוצת האיברים שלה חסומה. שקול לכך שכל רכיב חסום.
+  lesson: '7.1'
+- id: open-ball
+  term: כדור פתוח
+  en: open ball
+  symbol: 'B(a,r)'
+  definition: >-
+    ל-$a\in\mathbb{R}^n$ ו-$r>0$: $B(a,r)=\{x\in\mathbb{R}^n:\ \|x-a\|<r\}$, הנקודות שמרחקן מ-$a$ קטן מ-$r$. הכדור
+    הסגור הוא $B[a,r]=\{x:\ \|x-a\|\le r\}$. ב-$\mathbb{R}$ הכדור הפתוח הוא הקטע $(a-r,a+r)$, ובמישור עיגול בלי
+    המעגל שסביבו.
+  lesson: '7.1'
+- id: open-set
+  term: קבוצה פתוחה
+  en: open set
+  definition: >-
+    $A\subseteq\mathbb{R}^n$ פתוחה אם לכל $a\in A$ יש $r>0$ כך שהכדור הפתוח $B(a,r)=\{x:\|x-a\|<r\}$ מוכל ב-$A$.
+    איחוד של קבוצות פתוחות פתוח, וחיתוך של מספר סופי שלהן פתוח.
+  lesson: '7.1'
+- id: closed-set
+  term: קבוצה סגורה
+  en: closed set
+  definition: >-
+    $A\subseteq\mathbb{R}^n$ סגורה אם המשלים שלה פתוח; באופן שקול, אם הגבול של כל סדרה מתכנסת של נקודות של $A$ שייך
+    ל-$A$. קבוצה יכולה להיות גם פתוחה וגם סגורה ($\mathbb{R}^n$), או אף אחת מהן ($[0,1)$).
   lesson: '7.1'

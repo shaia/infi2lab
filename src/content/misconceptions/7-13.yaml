@@ -1,0 +1,56 @@
+# Misconceptions first detected in lesson 7.13 (higher-order derivatives and Schwarz's theorem). Ported from
+# advinfilab misconceptions/5-7.yaml, all five entries (MC-c5-* renamed MC-c7-*): lesson 7.13 is the first half of
+# the pair 7.13-7.14 and its bank (Q-7.13-schwarz) already detects mixed-always-equal and c1-enough-schwarz. Their
+# truth cites the counterexample of lesson 7.14 (טענה 7.14.2), and their remedies point there (anchors counterexample and
+# which-fails); the other remedies point to paragraphs of this lesson.
+- id: MC-c7-schwarz-unused
+  title: לא משתמשים בסימטריה שמשפט שוורץ נותן
+  belief: >-
+    גם לפונקציה מחלקה $C^2$ צריך לחשב ולספור בנפרד את $\frac{\partial^2f}{\partial x\,\partial y}$ ואת
+    $\frac{\partial^2f}{\partial y\,\partial x}$, ולפונקציה מחלקה $C^k$ כל סדר גזירה נותן נגזרת אחרת.
+  truth: >-
+    לפונקציה מחלקה $C^2$ על קבוצה פתוחה הנגזרות המעורבות שוות בכל נקודה (משפט 7.13.6 ומסקנה 7.13.7), ולכן ב-$\mathbb{R}^n$
+    יש לה לכל היותר $\frac{n(n+1)}{2}$ נגזרות שונות מסדר שני. לפונקציה מחלקה $C^k$ נגזרת מסדר $m\le k$ תלויה רק במספר
+    הפעמים שגוזרים לפי כל משתנה.
+  remedy: { lesson: '7.13', anchor: 'several-variables', label: 'מסקנה 7.13.7: הסדר אינו משנה, והספירה' }
+
+- id: MC-c7-mixed-order-convention
+  title: מתבלבלים בסדר הגזירה או בנגזרת המבוקשת
+  belief: >-
+    $\frac{\partial^2f}{\partial y\,\partial x}$ ו-$\frac{\partial^2f}{\partial x^2}$ הן אותו דבר, או שהסדר בסימון
+    אינו חשוב גם כשלא ידוע שהנגזרות המעורבות שוות.
+  truth: >-
+    בקורס הזה $\frac{\partial^2f}{\partial y\,\partial x}=\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right)$:
+    קודם לפי $x$, אחר כך לפי $y$ (המשתנה הקרוב ל-$f$ ראשון). הנגזרת המעורבת גוזרת פעם לפי כל משתנה. השוויון בין שני
+    הסדרים הוא משפט עם הנחות (משפט 7.13.6), ובלעדיהן הסדר יכול לשנות את התוצאה.
+  remedy: { lesson: '7.13', anchor: 'notation', label: 'נגזרות חלקיות מסדר גבוה: סימון וסדר' }
+
+- id: MC-c7-ck-confusion
+  title: מבלבלים בין המחלקות C1 ו-C2 לבין קיום של נגזרות
+  belief: >-
+    פונקציה שיש לה בכל נקודה כל הנגזרות החלקיות מסדר שני היא $C^2$; או ש-$C^2$ פירושו נגזרות ראשונות רציפות; או
+    שהנגזרות המעורבות אינן נחשבות נגזרות מסדר שני.
+  truth: >-
+    $f\in C^k(U)$ אם **כל** הנגזרות החלקיות מסדר עד $k$, כולל המעורבות, קיימות ו**רציפות** על $U$, ו-$C^{k+1}\subseteq C^k$.
+    $x|x|$ היא $C^1$ ולא $C^2$, ו-$x^4\sin\frac1x$ (ו-0 ב-0) גזירה פעמיים בכל הישר ואינה $C^2$.
+  remedy: { lesson: '7.13', anchor: 'classes', label: 'המחלקות C^k' }
+
+- id: MC-c7-mixed-always-equal
+  title: חושבים שהנגזרות המעורבות תמיד שוות
+  belief: >-
+    $\frac{\partial^2f}{\partial y\,\partial x}=\frac{\partial^2f}{\partial x\,\partial y}$ בכל נקודה שבה שתיהן קיימות.
+  truth: >-
+    השוויון הוא משפט, עם הנחת רציפות של הנגזרות המעורבות בנקודה (משפט 7.13.6). בלעדיה הוא יכול להיכשל: ל-$f=xy\frac{x^2-y^2}{x^2+y^2}$
+    (ו-0 בראשית) $\frac{\partial f}{\partial x}(0,y)=-y$ ו-$\frac{\partial f}{\partial y}(x,0)=x$, ולכן בראשית הנגזרות
+    המעורבות $-1$ ו-$1$ (טענה 7.14.2).
+  remedy: { lesson: '7.14', anchor: 'counterexample', label: 'דוגמה שבה הנגזרות המעורבות שונות' }
+
+- id: MC-c7-c1-enough-schwarz
+  title: חושבים שגזירות ברציפות או דיפרנציאביליות מספיקות למשפט שוורץ
+  belief: >-
+    אם $f$ גזירה ברציפות ($C^1$), או דיפרנציאבילית, הנגזרות המעורבות שוות בכל מקום שבו הן קיימות.
+  truth: >-
+    $C^1$ היא הנחה על הנגזרות **הראשונות**. משפט שוורץ דורש רציפות של הנגזרות **המעורבות** בנקודה, למשל $f\in C^2$.
+    $f=xy\frac{x^2-y^2}{x^2+y^2}$ (ו-0 בראשית) היא $C^1(\mathbb{R}^2)$, ובכל זאת הנגזרות המעורבות שלה בראשית $-1$ ו-$1$
+    (טענה 7.14.2).
+  remedy: { lesson: '7.14', anchor: 'which-fails', label: 'משפט שוורץ: ההנחה שנכשלת בדוגמה הנגדית' }

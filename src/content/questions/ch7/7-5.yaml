@@ -1,0 +1,338 @@
+# Lesson 7.5 — what partial and directional derivatives do not give (chapter 7, beyond the 80132 syllabus).
+# Objectives (src/course.ts):
+#   OBJ-7.5-1  all partial derivatives existing at a point does not imply continuity there
+#   OBJ-7.5-2  all directional derivatives existing does not imply continuity, and they need not depend linearly on v
+#   OBJ-7.5-3  a function continuous at a point with no directional derivatives there
+# Ported from advinfilab questions/ch5/5-2.yaml (the counterexample questions; slugs kept), with Q-7.5-axes and
+# Q-7.5-dir-value moved off the lesson's own functions and directions, plus four new questions (continuity-gives,
+# sqrtxy-side, which-directions, chart). Convention: D_v f(a) = lim_{t→0} (f(a+tv) − f(a))/t, two-sided, ‖v‖ = 1.
+# Numbers recomputed with sympy on 2026-12-09: ∂_y(x + 2y on the axes)(0,0) = 2; D_v g(0,0) = v1²/v2 = 16/15 at
+# v = (4/5, 3/5) (v1/v2 = 4/3, swapped coordinates 9/20); √|v1v2| = 2√3/5 ≈ 0.692820 at v = (3/5, −4/5) (12/25 = 0.48
+# without the root); |x − 2y| along tv is |t|·|v1 − 2v2|, zero exactly at v = ±(2, 1)/√5.
+chapter: 7
+questions:
+  - id: Q-7.5-axes
+    type: numeric
+    objectives: [OBJ-7.5-1]
+    level: basic
+    prompt: >-
+      תהי $f(x,y)=x+2y$ כש-$xy=0$ (על הצירים), ו-$f(x,y)=1$ בכל נקודה אחרת. חשבו את
+      $\frac{\partial f}{\partial y}(0,0)$.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. על הציר האנכי $f(0,t)=2t$, ולכן $\frac{f(0,t)-f(0,0)}{t}=2$ לכל $t\ne0$. הנגזרת החלקית רואה רק את הציר הזה.
+      ובכל זאת $f$ אינה רציפה בראשית: $f(\frac1k,\frac1k)=1\not\to0=f(0,0)$.
+    wrongFeedback: >-
+      הנגזרת לפי $y$ בראשית מסתכלת רק על הנקודות $(0,t)$. מה ערכי $f$ שם?
+    commonWrong:
+      - value: 0
+        feedback: >-
+          0 הוא הנגזרת של הערך הקבוע 1 שמחוץ לצירים. אבל הנגזרת החלקית לפי $y$ בראשית רואה רק את הציר $x=0$, ושם
+          $f(0,t)=2t$.
+        misconception: MC-c7-partial-others-move
+      - value: 1
+        feedback: >-
+          1 הוא $\frac{\partial f}{\partial x}(0,0)$: על הציר האופקי $f(t,0)=t$. השאלה היא על הנגזרת לפי $y$.
+        misconception: MC-c7-partial-others-move
+
+  - id: Q-7.5-partials-cont
+    type: twotier
+    objectives: [OBJ-7.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תהי $f(x,y)=\frac{xy}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$ ו-$f(0,0)=0$. ידוע ששתי הנגזרות החלקיות שלה ב-$(0,0)$
+      קיימות. האם $f$ רציפה ב-$(0,0)$?
+    choices:
+      - text: לא
+        correct: true
+        feedback: 'נכון. $f(t,t)=\frac12$ לכל $t\ne0$, ואילו $f(0,0)=0$.'
+      - text: כן
+        feedback: >-
+          במשתנה אחד נגזרת גוררת רציפות. בכמה משתנים הנגזרות החלקיות בודקות רק שני ישרים, ו-$f$ יכולה לקפוץ בכל שאר
+          הכיוונים: $f(t,t)=\frac12$.
+        misconception: MC-c7-partials-imply-continuity
+    reasons:
+      - text: 'הנגזרות החלקיות תלויות רק בערכי $f$ על הצירים, ושם $f\equiv0$; לאורך $y=x$ הערך $\frac12$'
+        correct: true
+        feedback: >-
+          בדיוק. $\frac{\partial f}{\partial x}(0,0)=\frac{\partial f}{\partial y}(0,0)=0$ כי $f(t,0)=f(0,t)=0$, והן
+          עיוורות לאלכסון.
+      - text: 'כי קיום הנגזרות החלקיות גורר רציפות לאורך כל ישר דרך הנקודה'
+        feedback: >-
+          הנגזרות החלקיות נותנות רציפות רק לאורך שני הצירים. לאורך $y=x$ הפונקציה הקבועה $\frac12$ אינה מתחברת לערך
+          $f(0,0)=0$.
+        misconception: MC-c7-partials-imply-continuity
+      - text: 'כי הנגזרות החלקיות שוות 0, ולכן $f$ קבועה ליד הראשית'
+        feedback: >-
+          נגזרות חלקיות שמתאפסות **בנקודה אחת** אינן אומרות דבר על ערכי $f$ סביבה, ו-$f$ כאן מקבלת את כל הערכים בין
+          $-\frac12$ ל-$\frac12$ בכל סביבה של הראשית.
+        misconception: MC-c7-partials-imply-continuity
+
+  - id: Q-7.5-partials-imply
+    type: multi
+    objectives: [OBJ-7.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ל-$f:\mathbb{R}^2\to\mathbb{R}$ קיימות שתי הנגזרות החלקיות בנקודה $a$. מה נובע מזה בוודאות? סמנו את כל
+      הנכונות.
+    choices:
+      - text: 'הפונקציה $t\mapsto f(a+te_1)$ רציפה ב-$t=0$'
+        correct: true
+        feedback: >-
+          נכון: זו פונקציה של משתנה אחד הגזירה ב-0, ולכן רציפה שם (משפט 6.1.6 באינפי 1). כלומר $f$ רציפה לאורך הציר
+          דרך $a$.
+      - text: '$f$ רציפה ב-$a$'
+        feedback: >-
+          לא נובע. $\frac{xy}{x^2+y^2}$ (ו-0 בראשית) היא דוגמה נגדית: נגזרות חלקיות 0, וערך $\frac12$ לאורך $y=x$.
+        misconception: MC-c7-partials-imply-continuity
+      - text: 'כל הנגזרות הכיווניות $D_vf(a)$ קיימות'
+        feedback: >-
+          לא נובע. לפונקציה שהיא 0 על הצירים ו-1 מחוצה להם, בכיוון $v=\frac{1}{\sqrt2}(1,1)$ המנה $\frac{1}{t}$ אינה
+          חסומה.
+        misconception: MC-c7-directional-from-partials
+      - text: '$D_vf(a)=v_1\frac{\partial f}{\partial x}(a)+v_2\frac{\partial f}{\partial y}(a)$ לכל וקטור יחידה $v$'
+        feedback: >-
+          לא נובע, גם כשכל הנגזרות הכיווניות קיימות: ל-$\frac{x^2y}{x^4+y^2}$ הנגזרות החלקיות בראשית 0, אבל
+          $D_vf(0,0)=\frac{v_1^2}{v_2}$ כש-$v_2\ne0$. הנוסחה הזו היא משפט על פונקציות **דיפרנציאביליות** (שיעור 7.7).
+        misconception: MC-c7-directional-from-partials
+
+  - id: Q-7.5-dir-value
+    type: numeric
+    objectives: [OBJ-7.5-2]
+    level: mid
+    prompt: >-
+      תהי $g(x,y)=\frac{x^2y}{x^4+y^2}$ ל-$(x,y)\ne(0,0)$ ו-$g(0,0)=0$. חשבו את $D_vg(0,0)$ עבור
+      $v=\left(\tfrac45,\tfrac35\right)$. תשובה מדויקת: שבר, כמו 7/3.
+    answer: 1.0666666666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{g(tv)}{t}=\frac{t^3v_1^2v_2}{t\,(t^4v_1^4+t^2v_2^2)}=\frac{v_1^2v_2}{t^2v_1^4+v_2^2}\to\frac{v_1^2}{v_2}$,
+      ו-$\frac{16/25}{3/5}=\frac{16}{15}$.
+    wrongFeedback: >-
+      כתבו את המנה $\frac{g(tv)-g(0,0)}{t}$, צמצמו חזקות של $t$, ורק אז שלחו את $t$ ל-0.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          0 הוא הגבול של $g$ עצמה לאורך הישר, $g(tv)\to0$. הנגזרת הכיוונית היא הגבול של המנה $\frac{g(tv)}{t}$, וכאן
+          $g(tv)$ קטן בדיוק כמו $t$.
+        misconception: MC-c7-value-vs-derivative
+      - value: 1.3333333333333333
+        feedback: >-
+          $\frac43=\frac{v_1}{v_2}$ במקום $\frac{v_1^2}{v_2}$: הריבוע של $v_1$ אבד בדרך, כנראה מניחוש של הצורה. צמצמו
+          את $t$ במנה במפורש, ושימו לב שהתוצאה אינה צירוף של הנגזרות החלקיות (שתיהן 0 כאן).
+        misconception: MC-c7-directional-from-partials
+      - value: 0.45
+        feedback: >-
+          $\frac9{20}=\frac{(3/5)^2}{4/5}$: הרכיבים הוחלפו. כאן $v_1=\frac45$ (הרכיב של $x$) ו-$v_2=\frac35$.
+
+  - id: Q-7.5-dir-discont
+    type: twotier
+    objectives: [OBJ-7.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לפונקציה $g(x,y)=\frac{x^2y}{x^4+y^2}$, $g(0,0)=0$, הנגזרת הכיוונית $D_vg(0,0)$ קיימת לכל וקטור יחידה $v$.
+      האם $g$ רציפה ב-$(0,0)$?
+    choices:
+      - text: לא
+        correct: true
+        feedback: 'נכון. $g(x,x^2)=\frac12$ לכל $x\ne0$.'
+      - text: כן
+        feedback: >-
+          כל הנגזרות הכיווניות קיימות, ובכל זאת לאורך הפרבולה $y=x^2$ הערך קבוע, $\frac12\ne g(0,0)$.
+        misconception: MC-c7-directional-imply-continuity
+    reasons:
+      - text: 'נגזרות כיווניות בודקות רק ישרים דרך הנקודה, ולאורך $y=x^2$ הערך $\frac12$'
+        correct: true
+        feedback: >-
+          בדיוק. אותה תופעה כמו בשיעור 7.3: מידע על כל הישרים אינו מידע על כל המסילות. רציפות היא תכונה של כל הסביבה.
+      - text: 'כי קיום כל הנגזרות הכיווניות גורר רציפות לאורך כל מסילה'
+        feedback: >-
+          הוא גורר רציפות רק לאורך ישרים (כל פונקציה של $t$ הגזירה ב-0 רציפה שם). הפרבולה אינה ישר.
+        misconception: MC-c7-directional-imply-continuity
+      - text: 'כי הנוסחה של $g$ אינה מוגדרת בראשית, וההגדרה $g(0,0)=0$ שרירותית'
+        feedback: >-
+          הגדרה בנקודה אחת יכולה בהחלט לתת פונקציה רציפה: $\frac{x^2y^2}{x^2+y^2}$ עם 0 בראשית רציפה. מה שמכריע הוא
+          אם ערכי $g$ ליד הראשית שואפים ל-$g(0,0)$, ולאורך $y=x^2$ הם לא.
+        misconception: MC-c7-zero-denominator
+
+  - id: Q-7.5-nonlinear
+    type: twotier
+    objectives: [OBJ-7.5-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      עבור אותה $g$, נכון או לא נכון: הנגזרות הכיווניות של $g$ בראשית תלויות לינארית בכיוון, כלומר יש
+      $c\in\mathbb{R}^2$ כך ש-$D_vg(0,0)=\langle c,v\rangle$ לכל וקטור יחידה $v$?
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. נגזרות כיווניות אינן חייבות להתלכד לביטוי לינארי אחד בכיוון.'
+      - text: נכון
+        feedback: >-
+          אם $D_vg(0,0)=\langle c,v\rangle$, אז $c=(D_{e_1}g,D_{e_2}g)=(0,0)$, וכל הנגזרות הכיווניות היו 0. אבל בכיוון
+          $\frac1{\sqrt2}(1,1)$ מתקבל $\frac{v_1^2}{v_2}=\frac{1}{\sqrt2}\ne0$.
+        misconception: MC-c7-directional-from-partials
+    reasons:
+      - text: 'הווקטור $c$ חייב להיות $(D_{e_1}g,D_{e_2}g)=(0,0)$, אבל $D_vg(0,0)=\frac{1}{\sqrt2}$ ל-$v=\frac1{\sqrt2}(1,1)$'
+        correct: true
+        feedback: >-
+          בדיוק: הצבת $v=e_1,e_2$ קובעת את $c$, וכיוון שלישי סותר. בשיעור 7.7 תראו שלפונקציה דיפרנציאבילית התלות
+          בכיוון **כן** לינארית, ולכן $g$ אינה דיפרנציאבילית בראשית.
+      - text: 'כי $D_{-v}g(0,0)\ne-D_vg(0,0)$'
+        feedback: >-
+          דווקא $D_{-v}g=\frac{v_1^2}{-v_2}=-D_vg$: התכונה הזו מתקיימת לכל נגזרת כיוונית דו-צדדית (טענה 7.4.3(א)). מה
+          שנשבר הוא החיבוריות, לא ההתנהגות תחת $v\mapsto-v$.
+        misconception: MC-c7-one-sided-derivative
+      - text: 'כי $g$ אינה רציפה, ולכן אין לה נגזרות כיווניות'
+        feedback: >-
+          ל-$g$ יש נגזרת כיוונית בכל כיוון, אף שאינה רציפה: זו בדיוק הנקודה של השיעור.
+        misconception: MC-c7-directional-imply-continuity
+
+  - id: Q-7.5-construct
+    type: mc
+    objectives: [OBJ-7.5-2]
+    level: mid
+    prompt: >-
+      לאיזו מהפונקציות הבאות (כולן מוגדרות 0 בראשית) **כל** הנגזרות הכיווניות ב-$(0,0)$ קיימות ושוות ל-0, ובכל זאת
+      היא אינה רציפה שם?
+    choices:
+      - text: '$h(x,y)=1$ על הפרבולה $y=x^2$ ($x\ne0$), ו-$h=0$ בכל מקום אחר'
+        correct: true
+        feedback: >-
+          נכון. ישר דרך הראשית פוגש את הפרבולה לכל היותר בנקודה אחת שאינה הראשית (הישר $y=mx$ פוגש אותה ב-$x=m$),
+          ולכן ליד $t=0$ מתקיים $h(tv)=0$, וכל המנות 0. אבל $h(x,x^2)=1$.
+      - text: '$\frac{xy}{x^2+y^2}$'
+        feedback: >-
+          כאן רק הנגזרות החלקיות קיימות. בכיוון $\frac{1}{\sqrt2}(1,1)$ המנה היא $\frac{1/2}{t}$, שאינה חסומה.
+        misconception: MC-c7-directional-from-partials
+      - text: '$\frac{x^2y}{x^4+y^2}$'
+        feedback: >-
+          כל הנגזרות הכיווניות שלה קיימות והיא אינה רציפה, אבל הן אינן כולן 0: $D_vg(0,0)=\frac{v_1^2}{v_2}$
+          כש-$v_2\ne0$.
+        misconception: MC-c7-directional-from-partials
+      - text: '$\sqrt{|xy|}$'
+        feedback: >-
+          הנגזרות החלקיות שלה 0, אבל היא רציפה; ובכיוון עם $v_1v_2\ne0$ המנה $\frac{|t|\sqrt{|v_1v_2|}}{t}$ אינה
+          מתכנסת: הנגזרת הכיוונית אינה קיימת.
+        misconception: MC-c7-directional-from-partials
+
+  - id: Q-7.5-continuity-gives
+    type: twotier
+    objectives: [OBJ-7.5-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f:\mathbb{R}^2\to\mathbb{R}$ רציפה בראשית. נכון או לא נכון: יש לפחות כיוון אחד $v$ שבו $D_vf(0,0)$ קיימת?
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. פונקציה רציפה יכולה להיות חסרת נגזרת בכל הכיוונים.'
+      - text: נכון
+        feedback: >-
+          במשתנה אחד כבר $|x|$ רציפה ב-0 בלי נגזרת. כאן $f(x,y)=\|(x,y)\|$ רציפה, ובכל כיוון הפרוסה היא $|t|$.
+        misconception: MC-c7-continuity-gives-derivative
+    reasons:
+      - text: 'ל-$\|(x,y)\|$ המנה בכל כיוון היא $\frac{|t|}{t}$, עם גבולות חד-צדדיים $1$ ו-$-1$'
+        correct: true
+        feedback: >-
+          בדיוק. ו-$\|(x,y)\|$ רציפה לפי אי-שוויון המשולש ההפוך: $\big|\|x\|-\|y\|\big|\le\|x-y\|$.
+      - text: 'כי פונקציה רציפה גזירה לפחות בכיווני הצירים'
+        feedback: >-
+          לא: ל-$\|(x,y)\|$ גם בכיווני הצירים הפרוסה היא $|t|$. ול-$\sqrt{|xy|}$ דווקא יש נגזרות בכיווני הצירים, אבל זו
+          תכונה של הפונקציה הזו ולא של רציפות.
+        misconception: MC-c7-continuity-gives-derivative
+      - text: 'כי הגבול החד-צדדי $\lim_{t\to0^+}\frac{f(tv)-f(0,0)}{t}$ קיים לכל פונקציה רציפה'
+        feedback: >-
+          גם זה לא, וגם אילו היה, נגזרת כיוונית היא גבול **דו-צדדי**. ל-$\|(x,y)\|$ הגבול מימין 1 ומשמאל $-1$.
+        misconception: MC-c7-one-sided-derivative
+
+  - id: Q-7.5-sqrtxy-side
+    type: numeric
+    objectives: [OBJ-7.5-3]
+    level: mid
+    prompt: >-
+      תהי $q(x,y)=\sqrt{|xy|}$ ו-$v=\left(\tfrac35,-\tfrac45\right)$. חשבו את הגבול החד-צדדי
+      $\lim_{t\to0^+}\frac{q(tv)-q(0,0)}{t}$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
+    answer: 0.6928203230275509
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $q(tv)=|t|\sqrt{|v_1v_2|}=|t|\sqrt{\tfrac{12}{25}}$, ולכן ל-$t>0$ המנה היא $\frac{2\sqrt3}{5}\approx0.693$.
+      משמאל היא $-\frac{2\sqrt3}{5}$, ולכן $D_vq(0,0)$ אינה קיימת, אף ש-$q$ רציפה בראשית.
+    wrongFeedback: >-
+      הציבו $(x,y)=tv$: $|xy|=t^2|v_1v_2|$, והשורש של $t^2$ הוא $|t|$.
+    commonWrong:
+      - value: 0.48
+        feedback: '$\frac{12}{25}=|v_1v_2|$: שכחתם את השורש. $q(tv)=\sqrt{t^2\cdot\frac{12}{25}}$.'
+      - value: -0.6928203230275509
+        feedback: >-
+          זה הגבול **משמאל**: ל-$t<0$, $\frac{|t|}{t}=-1$. הסימן של $v_2$ אינו משנה כלום, כי יש ערך מוחלט.
+        misconception: MC-c7-one-sided-derivative
+      - value: 0
+        feedback: >-
+          0 הוא $q(tv)$ בגבול, או הנגזרת בכיווני הצירים. בכיוון הזה $v_1v_2\ne0$, והמנה אינה שואפת ל-0.
+        misconception: MC-c7-value-vs-derivative
+
+  - id: Q-7.5-which-directions
+    type: multi
+    objectives: [OBJ-7.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תהי $r(x,y)=|x-2y|$, פונקציה רציפה על $\mathbb{R}^2$. באילו מהכיוונים הבאים קיימת $D_vr(0,0)$? סמנו את כל
+      הנכונות.
+    choices:
+      - text: '$v=\frac1{\sqrt5}(2,1)$'
+        correct: true
+        feedback: >-
+          נכון. $r(tv)=\frac{|t|}{\sqrt5}\,|2-2|=0$ לכל $t$: הישר הזה הוא קבוצת האפסים של $r$, והנגזרת 0.
+      - text: '$v=-\frac1{\sqrt5}(2,1)$'
+        correct: true
+        feedback: 'נכון: אותו ישר, בכיוון ההפוך, ו-$D_vr(0,0)=0=-0$, כמו שטענה 7.4.3(א) דורשת.'
+      - text: '$v=e_1$'
+        feedback: >-
+          $r(t,0)=|t|$, והמנה $\frac{|t|}{t}$ היא $\pm1$: אין גבול דו-צדדי. רציפות אינה מספיקה.
+        misconception: MC-c7-continuity-gives-derivative
+      - text: '$v=e_2$'
+        feedback: >-
+          $r(0,t)=2|t|$, והמנה $\frac{2|t|}{t}$ היא $2$ מימין ו-$-2$ משמאל. הגבול מימין לבדו אינו נגזרת.
+        misconception: MC-c7-one-sided-derivative
+
+  - id: Q-7.5-chart
+    type: multi
+    objectives: [OBJ-7.5-1, OBJ-7.5-2, OBJ-7.5-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      תהי $f:\mathbb{R}^2\to\mathbb{R}$ ו-$a\in\mathbb{R}^2$. אילו מהגרירות הבאות נכונות **לכל** $f$ כזו? סמנו את כל
+      הנכונות.
+    choices:
+      - text: 'אם $D_vf(a)$ קיימת, אז $f(a+tv)\to f(a)$ כש-$t\to0$'
+        correct: true
+        feedback: >-
+          נכון: $f(a+tv)-f(a)=t\cdot\frac{f(a+tv)-f(a)}{t}\to0\cdot D_vf(a)=0$ (טענה 7.4.3(ג)). זו רציפות לאורך הישר בלבד.
+      - text: 'אם שתי הנגזרות החלקיות קיימות ב-$a$, $f$ רציפה ב-$a$'
+        feedback: >-
+          לא: ל-$\frac{xy}{x^2+y^2}$ (ו-0 בראשית) שתי הנגזרות החלקיות בראשית 0, והיא אינה רציפה שם (טענה 7.5.1).
+        misconception: MC-c7-partials-imply-continuity
+      - text: 'אם כל הנגזרות הכיווניות ב-$a$ קיימות, אז $f(\gamma(t))\to f(a)$ לאורך כל מסילה $\gamma$ אל $a$'
+        feedback: >-
+          לא: ל-$\frac{x^2y}{x^4+y^2}$ כל הנגזרות הכיווניות בראשית קיימות, ולאורך המסילה $\gamma(t)=(t,t^2)$ הערך
+          $\frac12$ (טענה 7.5.2).
+        misconception: MC-c7-directional-imply-continuity
+      - text: 'אם כל הנגזרות הכיווניות ב-$a$ קיימות ותלויות לינארית בכיוון, $f$ רציפה ב-$a$'
+        feedback: >-
+          לא: ל-$h$, שהיא 1 על הפרבולה $y=x^2$ מחוץ לראשית ו-0 בכל מקום אחר, כל הנגזרות הכיווניות בראשית 0, והיא אינה
+          רציפה שם (טענה 7.5.3).
+        misconception: MC-c7-linear-directional-continuity
+      - text: 'אם $f$ רציפה ב-$a$ ושתי הנגזרות החלקיות קיימות שם, כל הנגזרות הכיווניות ב-$a$ קיימות'
+        feedback: >-
+          לא: $\sqrt{|xy|}$ רציפה בראשית, שתי הנגזרות החלקיות שם 0, ובאלכסון המנה $\frac{|t|}{\sqrt2\,t}$ אינה מתכנסת
+          (טענה 7.5.4(ב)).
+        misconception: MC-c7-directional-from-partials
+      - text: 'אם $f$ רציפה ב-$a$, יש לה ב-$a$ נגזרת כיוונית לפחות בכיוון אחד'
+        feedback: '$\|x\|$ רציפה, ובראשית אין לה נגזרת כיוונית באף כיוון (טענה 7.5.4(א)).'
+        misconception: MC-c7-continuity-gives-derivative

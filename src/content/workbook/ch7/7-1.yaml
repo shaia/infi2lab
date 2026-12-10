@@ -1,0 +1,518 @@
+# Workbook of lesson 7.1 — a first step in R^n: distance, convergence, open sets.
+# Objectives (src/course.ts):
+#   OBJ-7.1-1  define the Euclidean norm and distance; prove the triangle inequality with Cauchy–Schwarz
+#   OBJ-7.1-2  convergence in R^n is convergence of every coordinate; Bolzano–Weierstrass in R^n
+#   OBJ-7.1-3  open and closed sets; uniform convergence as convergence in the sup-distance
+# Written 2026-12-09. Every number recomputed with sympy in screens/tools/recompute-7-1.py on 2026-12-09:
+# ||(3,-4,0,-12)|| = 13; 2t^2 + 1 = 9 at t = ±2; (k^2+1)/(2k^2-k) -> 1/2; cos(kπ/2) = 0, -1, 0, 1, …;
+# (1+2+4)(1+1/2+1/4) = 49/4 ≥ 9; ||x-y||^2 = 4 - 3 = 1; 1 + k^2/(k+1)^2 -> 2; d(f_n, 0) for n x (1-x)^n is
+# (n/(n+1))^(n+1) at x = 1/(n+1) (1/4, 8/27, 15625/46656 at n = 1, 2, 5) -> 1/e; Σ_{j=11}^{20} 1/j^2 ≈ 0.0464 < 1/20;
+# c1: |x-a|^2 - 4|x-b|^2 + 3(|x-c|^2 - r^2) ≡ 0 with c = (4b-a)/3, r^2 = (4/9)|b-a|^2; a = 0, b = (3,0): c = (4,0), r = 2.
+# Challenge source: Rudin, Principles of Mathematical Analysis (3rd ed., 1976), Ch. 1 Ex. 19 and Ch. 2 Ex. 8, statements
+# read on 2026-12-09 in W. Wu's "Selected Solutions to Rudin's Principles of Mathematical Analysis" (PDF opened and read
+# in this session; the statements are quoted there before each solution). G. Bergman's Berkeley supplement to Rudin's
+# exercises (opened the same day) lists 1:R19 as "Solutions to |x - a| = 2|x - b|" and notes that Rudin gives the answer.
+lesson: '7.1'
+practice:
+  - id: W-7.1-01
+    level: basic
+    objectives: [OBJ-7.1-1]
+    prompt: >-
+      (א) חשבו את המרחק בין $x=(2,-1,3,0)$ ל-$y=(-1,3,3,12)$ ב-$\mathbb{R}^4$.
+
+      (ב) מצאו את כל ה-$t\in\mathbb{R}$ שעבורם $\|(t,t,1)\|=3$ ב-$\mathbb{R}^3$.
+    answer: '(א) $\|x-y\|=13$; (ב) $t=2$ או $t=-2$.'
+    solution:
+      - kind: idea
+        text: >-
+          המרחק הוא הנורמה של ההפרש: מחסרים רכיב אחרי רכיב, מעלים בריבוע, מחברים ומוציאים שורש. ב-(ב) משווים את
+          הריבועים, כי שני הצדדים אי-שליליים.
+      - kind: computation
+        text: >-
+          (א) $x-y=(3,-4,0,-12)$, ולכן $\|x-y\|=\sqrt{9+16+0+144}=\sqrt{169}=13$.
+      - kind: step
+        text: >-
+          (ב) $\|(t,t,1)\|\ge0$ ו-$3>0$, ולכן לפי למה 0.9.3 באינפי 1 השוויון $\|(t,t,1)\|=3$ שקול לשוויון בין הריבועים:
+          $t^2+t^2+1=9$, כלומר $t^2=4$.
+      - kind: check
+        text: >-
+          $\|(2,2,1)\|=\sqrt{4+4+1}=3$ ו-$\|(-2,-2,1)\|=3$. ב-(א), סכום הערכים המוחלטים של ההפרש הוא $19$, ולא $13$:
+          הנורמה אינה הסכום.
+      - kind: result
+        text: '(א) $13$; (ב) $t=\pm2$.'
+
+  - id: W-7.1-02
+    level: basic
+    objectives: [OBJ-7.1-2]
+    prompt: >-
+      (א) הוכיחו ש-$x^{(k)}=\left(\frac{k^2+1}{2k^2-k},\ \frac{(-1)^k}{k}\right)$ מתכנסת ב-$\mathbb{R}^2$, ומצאו את הגבול.
+
+      (ב) הוכיחו ש-$y^{(k)}=\left(\cos\frac{k\pi}2,\ \frac1k\right)$ אינה מתכנסת.
+    answer: '(א) $x^{(k)}\to\left(\frac12,0\right)$; (ב) הרכיב הראשון מתבדר.'
+    solution:
+      - kind: idea
+        text: >-
+          לפי משפט 7.1.6 (א), התכנסות ב-$\mathbb{R}^2$ היא התכנסות של כל רכיב. ב-(ב) רכיב אחד שאינו מתכנס מספיק כדי
+          שהסדרה לא תתכנס.
+      - kind: step
+        text: >-
+          (א) $\frac{k^2+1}{2k^2-k}=\frac{1+\frac1{k^2}}{2-\frac1k}\to\frac12$ (משפטים 2.4.1 ו-2.4.4 באינפי 1, או מסקנה 2.4.7
+          שם, מנה של פולינומים מאותה מעלה). ו-$\left|\frac{(-1)^k}{k}\right|=\frac1k\to0$, ולפי טענה 2.2.10 באינפי 1 הרכיב
+          השני שואף ל-$0$.
+      - kind: theorem
+        text: '(א) לפי משפט 7.1.6 (א), $x^{(k)}\to\left(\frac12,0\right)$.'
+      - kind: step
+        text: >-
+          (ב) הרכיב הראשון הוא $0,-1,0,1,0,-1,0,1,\dots$: על האינדקסים $k=4j$ הוא $\cos(2j\pi)=1$, ועל $k=4j+2$ הוא
+          $\cos(2j\pi+\pi)=-1$. שתי תת-סדרות עם גבולות שונים, ולפי מסקנה 2.9.3א באינפי 1 הוא מתבדר.
+      - kind: theorem
+        text: >-
+          (ב) אילו $y^{(k)}\to b$, לפי משפט 7.1.6 (א) הרכיב הראשון היה מתכנס ל-$b_1$. סתירה.
+      - kind: result
+        text: '(א) $\left(\frac12,0\right)$; (ב) אינה מתכנסת.'
+
+  - id: W-7.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-3]
+    prompt: >-
+      לכל אחת מהקבוצות במישור, קבעו אם היא פתוחה ואם היא סגורה, והוכיחו.
+
+      (א) הריבוע $S=\{(x,y):\ |x|<1,\ |y|<1\}$.
+
+      (ב) חצי המישור הסגור $H=\{(x,y):\ x\ge0\}$.
+
+      (ג) המישור בלי הראשית, $\mathbb{R}^2\setminus\{(0,0)\}$.
+
+      (ד) $T=\left\{\left(\frac1k,0\right):\ k\in\mathbb{N}\right\}$.
+    answer: '(א) פתוחה, לא סגורה; (ב) סגורה, לא פתוחה; (ג) פתוחה, לא סגורה; (ד) לא פתוחה ולא סגורה.'
+    solution:
+      - kind: idea
+        text: >-
+          "פתוחה": מוצאים רדיוס מפורש סביב כל נקודה, ובודקים בטענה 7.1.4 (כל רכיב זז פחות מהרדיוס). "לא פתוחה":
+          נקודה אחת שבכל כדור סביבה יש נקודה מבחוץ. "סגורה" ו"לא סגורה": משפט 7.1.10, עם סדרה שהגבול שלה בורח.
+      - kind: step
+        text: >-
+          (א) פתוחה: תהי $(a,b)\in S$ ו-$r=\min(1-|a|,1-|b|)>0$. אם $\|(x,y)-(a,b)\|<r$, אז לפי טענה 7.1.4 $|x-a|<r$,
+          ולכן $|x|\le|a|+|x-a|<|a|+r\le1$; וכך גם $|y|<1$. לא סגורה: $\left(1-\frac1k,0\right)\in S$ שואפת ל-$(1,0)\notin S$.
+      - kind: step
+        text: >-
+          (ב) סגורה: אם $(x_k,y_k)\in H$ ו-$(x_k,y_k)\to(p,q)$, אז $x_k\to p$ (משפט 7.1.6 (א)) ו-$x_k\ge0$, ולפי מסקנה 2.5.2
+          באינפי 1 $p\ge0$; לפי משפט 7.1.10 $H$ סגורה. לא פתוחה: $(0,0)\in H$, ולכל $r>0$ הנקודה $\left(-\frac r2,0\right)$
+          נמצאת ב-$B\big((0,0),r\big)$ ומחוץ ל-$H$.
+      - kind: step
+        text: >-
+          (ג) פתוחה: ל-$a\ne(0,0)$ ניקח $r=\|a\|>0$. הראשית אינה ב-$B(a,r)$, כי מרחקה מ-$a$ הוא $\|a\|$, שאינו קטן
+          מ-$r$; לכן $B(a,r)\subseteq\mathbb{R}^2\setminus\{(0,0)\}$. לא סגורה: $\left(\frac1k,0\right)$ שואפת לראשית,
+          שאינה בקבוצה.
+      - kind: step
+        text: >-
+          (ד) לא סגורה: $\left(\frac1k,0\right)\in T$ שואפת ל-$(0,0)\notin T$. לא פתוחה: $(1,0)\in T$, ולכל $r>0$ הנקודה
+          $\left(1,\frac r2\right)$ נמצאת ב-$B\big((1,0),r\big)$, ורכיבה השני אינו $0$, ולכן אינה ב-$T$.
+      - kind: check
+        text: >-
+          ב-(ג) הקבוצה היא המשלים של $\{(0,0)\}$; לכן לפי ההגדרה הנקודה $\{(0,0)\}$ סגורה. ו-(ב) ו-(ד) מראות ש"לא פתוחה"
+          אינו "סגורה": $H$ סגורה, ו-$T$ אינה.
+      - kind: result
+        text: '(א) פתוחה ולא סגורה; (ב) סגורה ולא פתוחה; (ג) פתוחה ולא סגורה; (ד) אף אחת מהשתיים.'
+
+  - id: W-7.1-04
+    level: mid
+    objectives: [OBJ-7.1-1]
+    prompt: >-
+      (א) יהיו $a_1,\dots,a_n>0$. הוכיחו בעזרת קושי-שוורץ:
+
+      $$\left(a_1+\dots+a_n\right)\left(\frac1{a_1}+\dots+\frac1{a_n}\right)\ge n^2 ,$$
+
+      ושוויון מתקיים אם ורק אם $a_1=\dots=a_n$.
+
+      (ב) הסיקו: אם $a,b,c>0$ ו-$a+b+c=1$, אז $\frac1a+\frac1b+\frac1c\ge9$. מתי יש שוויון?
+    answer: '(א) קושי-שוורץ עם $u_i=\sqrt{a_i}$ ו-$v_i=\frac1{\sqrt{a_i}}$; (ב) שוויון רק ב-$a=b=c=\frac13$.'
+    solution:
+      - kind: idea
+        text: >-
+          מחפשים שני וקטורים שהמכפלה הפנימית שלהם פשוטה והנורמות שלהם הן שני הסוגריים. עם
+          $u=\left(\sqrt{a_1},\dots,\sqrt{a_n}\right)$ ו-$v=\left(\frac1{\sqrt{a_1}},\dots,\frac1{\sqrt{a_n}}\right)$, כל
+          מחובר ב-$\langle u,v\rangle$ הוא $1$.
+      - kind: computation
+        text: >-
+          $\langle u,v\rangle=\sum_i\sqrt{a_i}\cdot\frac1{\sqrt{a_i}}=n$, $\|u\|^2=\sum_ia_i$ ו-$\|v\|^2=\sum_i\frac1{a_i}$.
+      - kind: theorem
+        text: >-
+          לפי משפט 7.1.2: $n=|\langle u,v\rangle|\le\|u\|\,\|v\|$. שני הצדדים אי-שליליים, ובריבוע:
+          $n^2\le\|u\|^2\|v\|^2=\left(\sum_ia_i\right)\left(\sum_i\frac1{a_i}\right)$.
+      - kind: step
+        text: >-
+          שוויון: לפי משפט 7.1.2 הוא קורה אם ורק אם $u=0$ (לא ייתכן, $a_i>0$) או $v=tu$, כלומר $\frac1{\sqrt{a_i}}=t\sqrt{a_i}$
+          לכל $i$, כלומר $a_i=\frac1t$ לכל $i$: כל ה-$a_i$ שווים. ולהפך, אם כולם שווים ל-$a$, האגף השמאלי
+          $na\cdot\frac na=n^2$.
+      - kind: step
+        text: >-
+          (ב) עם $n=3$ ו-$a+b+c=1$: $1\cdot\left(\frac1a+\frac1b+\frac1c\right)\ge9$, ושוויון רק כש-$a=b=c$, כלומר
+          $a=b=c=\frac13$.
+      - kind: check
+        text: >-
+          $a=(1,2,4)$: $(1+2+4)\left(1+\frac12+\frac14\right)=7\cdot\frac74=\frac{49}4=12.25\ge9$. וב-$a=b=c=\frac13$:
+          $3+3+3=9$, שוויון.
+      - kind: result
+        text: '(א) הוכח; (ב) $\frac1a+\frac1b+\frac1c\ge9$, עם שוויון רק ב-$a=b=c=\frac13$.'
+
+  - id: W-7.1-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-1]
+    prompt: >-
+      יהיו $x,y\in\mathbb{R}^n$.
+
+      (א) הוכיחו את חוק המקבילית: $\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2$.
+
+      (ב) הוכיחו או הפריכו: $\|x+y\|^2\le\|x\|^2+\|y\|^2$ לכל $x,y$. מה כן נכון לכל $x,y$?
+
+      (ג) נניח $\|x\|=\|y\|=1$ ו-$\|x+y\|=\sqrt3$. חשבו את $\|x-y\|$ ואת $\langle x,y\rangle$.
+    answer: '(א) הוכח; (ב) לא נכון ($x=y=e_1$); נכון: $\|x+y\|^2\le2\|x\|^2+2\|y\|^2$; (ג) $\|x-y\|=1$, $\langle x,y\rangle=\frac12$.'
+    solution:
+      - kind: idea
+        text: >-
+          הזהות $\|x+y\|^2=\|x\|^2+2\langle x,y\rangle+\|y\|^2$, ואחותה עם $-y$, שבה המחובר המעורב מחליף סימן. בסכום
+          המחוברים המעורבים מתבטלים.
+      - kind: computation
+        text: >-
+          (א) לפי הזהות שאחרי הגדרה 7.1.1, עם $y$ ועם $-y$ (ו-$\langle x,-y\rangle=-\langle x,y\rangle$,
+          $\|-y\|=\|y\|$): $\|x+y\|^2=\|x\|^2+2\langle x,y\rangle+\|y\|^2$ ו-$\|x-y\|^2=\|x\|^2-2\langle x,y\rangle+\|y\|^2$.
+          מחברים ומקבלים את החוק.
+      - kind: step
+        text: >-
+          (ב) לא נכון: עם $x=y=e_1$, $\|x+y\|^2=\|2e_1\|^2=4$, ו-$\|x\|^2+\|y\|^2=2$. אי-השוויון נכון בדיוק כש-$\langle x,y\rangle\le0$.
+          מה שנכון תמיד: לפי (א), $\|x+y\|^2=2\|x\|^2+2\|y\|^2-\|x-y\|^2\le2\|x\|^2+2\|y\|^2$.
+      - kind: computation
+        text: >-
+          (ג) לפי (א): $3+\|x-y\|^2=2+2=4$, ולכן $\|x-y\|^2=1$ ו-$\|x-y\|=1$. ולפי הזהות:
+          $3=1+2\langle x,y\rangle+1$, כלומר $\langle x,y\rangle=\frac12$.
+      - kind: check
+        text: >-
+          דוגמה ל-(ג) במישור: $x=(1,0)$ ו-$y=\left(\frac12,\frac{\sqrt3}2\right)$. אז $x+y=\left(\frac32,\frac{\sqrt3}2\right)$,
+          באורך $\sqrt{\frac94+\frac34}=\sqrt3$, ו-$x-y=\left(\frac12,-\frac{\sqrt3}2\right)$, באורך $1$. גאומטרית: משולש
+          שווה צלעות. ב-(ב), החסם $2\|x\|^2+2\|y\|^2$ הדוק ב-$x=y$.
+      - kind: result
+        text: '(א) הוכח; (ב) לא נכון בלי $\langle x,y\rangle\le0$, ותמיד $\le2\|x\|^2+2\|y\|^2$; (ג) $\|x-y\|=1$, $\langle x,y\rangle=\frac12$.'
+
+  - id: W-7.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-2]
+    prompt: >-
+      תהי $x^{(k)}=\left(\cos k,\ \sin k,\ \frac{(-1)^kk}{k+1}\right)\in\mathbb{R}^3$.
+
+      (א) הוכיחו שיש לה תת-סדרה מתכנסת.
+
+      (ב) הוכיחו שכל גבול $a$ של תת-סדרה מתכנסת שלה מקיים $\|a\|=\sqrt2$ ו-$a_3\in\{1,-1\}$.
+
+      (ג) הוכיחו שהסדרה עצמה אינה מתכנסת.
+    answer: '(א) בולצאנו-ויירשטראס, $\left\|x^{(k)}\right\|\le\sqrt2$; (ב) $\left\|x^{(k)}\right\|^2\to2$ ו-$\left|x_3^{(k)}\right|\to1$; (ג) הרכיב השלישי מתבדר.'
+    solution:
+      - kind: idea
+        text: >-
+          את קיום התת-סדרה נותן משפט 7.1.7 בלי לדעת מהי. את התכונות של הגבול מקבלים מהעברה לגבול של מה שכן ידוע על
+          כל האיברים: האורך והערך המוחלט של הרכיב השלישי.
+      - kind: step
+        text: >-
+          (א) $\left\|x^{(k)}\right\|^2=\cos^2k+\sin^2k+\frac{k^2}{(k+1)^2}=1+\frac{k^2}{(k+1)^2}\le2$. הסדרה חסומה, ולפי
+          משפט 7.1.7 יש לה תת-סדרה מתכנסת.
+      - kind: step
+        text: >-
+          (ב) תהי $x^{(k_j)}\to a$. לפי משפט 7.1.6 (ג), $\left\|x^{(k_j)}\right\|\to\|a\|$. מצד שני
+          $\left\|x^{(k)}\right\|^2=1+\left(\frac k{k+1}\right)^2\to2$, ולכן גם על התת-סדרה (משפט 2.9.3 באינפי 1), ולפי
+          טענה 2.4.6 באינפי 1 $\left\|x^{(k_j)}\right\|\to\sqrt2$. לפי יחידות הגבול, $\|a\|=\sqrt2$.
+      - kind: step
+        text: >-
+          (ב) הרכיב השלישי: $x_3^{(k_j)}\to a_3$ (משפט 7.1.6 (א)), ולכן $\left|x_3^{(k_j)}\right|\to|a_3|$ (טענה 2.3.6
+          באינפי 1). אבל $\left|x_3^{(k)}\right|=\frac k{k+1}\to1$, ולכן $|a_3|=1$.
+      - kind: step
+        text: >-
+          (ג) הרכיב השלישי שואף ל-$1$ על האינדקסים הזוגיים ול-$-1$ על האי-זוגיים, ולכן מתבדר (מסקנה 2.9.3א באינפי 1).
+          לפי משפט 7.1.6 (א), $x^{(k)}$ אינה מתכנסת.
+      - kind: check
+        text: >-
+          (ב) אינו אומר מה $a_1$ ו-$a_2$; הוא אומר רק ש-$a_1^2+a_2^2=\|a\|^2-a_3^2=1$: הגבול על המעגל שבגובה $\pm1$. כך
+          נראה ידע על גבול של תת-סדרה שאיננו יודעים לחשב.
+      - kind: result
+        text: '(א) יש תת-סדרה מתכנסת; (ב) $\|a\|=\sqrt2$ ו-$a_3=\pm1$; (ג) הסדרה אינה מתכנסת.'
+
+  - id: W-7.1-07
+    level: mid
+    objectives: [OBJ-7.1-3]
+    prompt: >-
+      לכל $n\in\mathbb{N}$ תהי $f_n(x)=nx(1-x)^n$ בקטע $[0,1]$.
+
+      (א) הוכיחו ש-$f_n(x)\to0$ לכל $x\in[0,1]$.
+
+      (ב) חשבו את מרחק הסופרמום $d(f_n,0)$.
+
+      (ג) הוכיחו שההתכנסות ל-$0$ אינה במידה שווה ב-$[0,1]$.
+    answer: '(ב) $d(f_n,0)=\left(\frac n{n+1}\right)^{n+1}$, בנקודה $x=\frac1{n+1}$; (ג) $d(f_n,0)\to\frac1e\ne0$.'
+    solution:
+      - kind: idea
+        text: >-
+          בכל נקודה קבועה $x\in(0,1)$, $(1-x)^n$ דועכת הנדסית ו-$n$ גדל רק ליניארית. אבל נקודת המקסימום $\frac1{n+1}$ זזה
+          לאפס, ושם הערך אינו קטן. לפי טענה 7.1.11 (ג), מספיק לחשב את $d(f_n,0)$.
+      - kind: step
+        text: >-
+          (א) $f_n(0)=f_n(1)=0$. ל-$0<x<1$, $q=1-x\in(0,1)$, ו-$f_n(x)=x\cdot nq^n\to0$, כי $nq^n\to0$ (מסקנה 2.8.5 באינפי 1).
+      - kind: computation
+        text: >-
+          (ב) $f_n'(x)=n(1-x)^{n-1}\big((1-x)-nx\big)=n(1-x)^{n-1}\big(1-(n+1)x\big)$. ב-$\left[0,\frac1{n+1}\right)$ הנגזרת חיובית,
+          וב-$\left(\frac1{n+1},1\right)$ שלילית. לפי משפט 6.7.1 באינפי 1 ($f_n$ עולה ואחר כך יורדת), המקסימום ב-$\frac1{n+1}$,
+          ו-$f_n\ge0$, ולכן
+          $d(f_n,0)=f_n\!\left(\frac1{n+1}\right)=\frac n{n+1}\left(\frac n{n+1}\right)^n=\left(\frac n{n+1}\right)^{n+1}$.
+      - kind: step
+        text: >-
+          (ג) $\left(\frac n{n+1}\right)^{n+1}=\left(1-\frac1{n+1}\right)^{n+1}\to\frac1e$, לפי מסקנה 2.7.7 באינפי 1
+          ($\left(1-\frac1m\right)^m\to\frac1e$) על התת-סדרה $m=n+1$. הגבול $\frac1e\ne0$, ולפי טענה 7.1.11 (ג) ההתכנסות אינה
+          במידה שווה.
+      - kind: check
+        text: >-
+          $d(f_1,0)=\frac14$ (ב-$x=\frac12$: $\frac12\cdot\frac12$), $d(f_2,0)=\frac8{27}$, $d(f_5,0)=\left(\frac56\right)^6\approx0.335$,
+          וכולם מתחת ל-$\frac1e\approx0.368$ ועולים אליו. נקודת המקסימום $\frac1{n+1}$ זזה עם $n$, כמו בטענה 4.2.3.
+      - kind: result
+        text: '$d(f_n,0)=\left(\frac n{n+1}\right)^{n+1}\to\frac1e$: התכנסות נקודתית, לא במידה שווה.'
+
+  - id: W-7.1-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.1-3, OBJ-7.1-2]
+    prompt: >-
+      (א) הוכיחו: איחוד של מספר סופי של קבוצות סגורות ב-$\mathbb{R}^n$ סגור, וחיתוך של משפחה כלשהי של קבוצות סגורות
+      סגור.
+
+      (ב) הוכיחו ש-$\bigcup_{k=2}^{\infty}B\left[0,1-\frac1k\right]=B(0,1)$, והסיקו שאיחוד של אינסוף קבוצות סגורות אינו
+      סגור בהכרח.
+    answer: '(א) לפי משפט 7.1.10: בסדרה באיחוד סופי, אינסוף איברים באחת הקבוצות; (ב) $B(0,1)$ אינה סגורה.'
+    solution:
+      - kind: idea
+        text: >-
+          משפט 7.1.10 הופך "סגורה" לשאלה על גבולות של סדרות. בחיתוך, כל האיברים בכל קבוצה. באיחוד סופי, לפחות אחת
+          הקבוצות מכילה אינסוף איברים, ומשם יוצאת תת-סדרה; באיחוד אינסופי ייתכן שכל קבוצה מכילה רק מעט איברים.
+      - kind: step
+        text: >-
+          (א) איחוד: יהיו $F_1,\dots,F_m$ סגורות, $x^{(k)}\in F_1\cup\dots\cup F_m$ ו-$x^{(k)}\to a$. אילו כל $F_j$ הכילה
+          איברים רק במספר סופי של מקומות $k$, היו רק מספר סופי של מקומות בסך הכול. לכן יש $j$ וקבוצה אינסופית
+          $S\subseteq\mathbb{N}$ עם $x^{(k)}\in F_j$ לכל $k\in S$.
+      - kind: theorem
+        text: >-
+          לפי למה 2.9.2 באינפי 1 יש תת-סדרה $x^{(k_l)}$ שכל מקומותיה ב-$S$; לפי משפט 7.1.6 (ב) היא שואפת ל-$a$, וכל
+          איבריה ב-$F_j$. לפי משפט 7.1.10, $a\in F_j$, ולכן $a$ באיחוד, והאיחוד סגור.
+      - kind: step
+        text: >-
+          (א) חיתוך: תהי $\{F_\alpha\}$ משפחה של סגורות, $x^{(k)}$ בחיתוך ו-$x^{(k)}\to a$. לכל $\alpha$ כל האיברים
+          ב-$F_\alpha$, ולפי משפט 7.1.10 $a\in F_\alpha$. לכן $a$ בחיתוך, והחיתוך סגור.
+      - kind: step
+        text: >-
+          (ב) אם $\|x\|\le1-\frac1k$ אז $\|x\|<1$: האיחוד מוכל ב-$B(0,1)$. ולהפך, אם $\|x\|<1$, לפי תכונת ארכימדס
+          (מסקנה 1.6.2 באינפי 1) יש $k\ge2$ עם $\frac1k\le1-\|x\|$, ואז $x\in B\left[0,1-\frac1k\right]$.
+      - kind: step
+        text: >-
+          (ב) כל $B\left[0,1-\frac1k\right]$ סגור (הדוגמה שאחרי משפט 7.1.10). אבל $B(0,1)$ אינה סגורה:
+          $\left(1-\frac1k\right)e_1\in B(0,1)$ שואפת ל-$e_1$, שאורכה $1$.
+      - kind: check
+        text: >-
+          איפה הנימוק של האיחוד הסופי נכשל ב-(ב): הנקודות $\left(1-\frac1k\right)e_1$ נמצאות ב-$B\left[0,1-\frac1m\right]$
+          רק כש-$m\ge k$; אף כדור לא מכיל אינסוף מהן. זה התמונה ההפוכה של טענה 7.1.9 (ג)-(ד): המשלים של איחוד הוא
+          חיתוך המשלימים.
+      - kind: result
+        text: '(א) איחוד סופי וחיתוך כלשהו של סגורות סגורים; (ב) איחוד אינסופי של כדורים סגורים יכול להיות הכדור הפתוח.'
+
+  - id: W-7.1-09
+    level: exam
+    objectives: [OBJ-7.1-2]
+    prompt: >-
+      סדרה $\left(x^{(k)}\right)$ ב-$\mathbb{R}^n$ נקראת **סדרת קושי** אם לכל $\varepsilon>0$ יש $K$ כך ש-$\left\|x^{(k)}-x^{(m)}\right\|<\varepsilon$
+      לכל $k,m>K$.
+
+      (א) הוכיחו: סדרה ב-$\mathbb{R}^n$ מתכנסת אם ורק אם היא סדרת קושי.
+
+      (ב) הוכיחו שהסדרה $x^{(k)}=\sum_{j=1}^{k}\frac1{j^2}\left(\cos j,\ \sin j\right)$ במישור מתכנסת, אף שאיננו יודעים
+      לחשב את הגבול שלה.
+    answer: '(א) רכיב אחרי רכיב, עם טענה 7.1.4 ומשפט 2.10.5 באינפי 1; (ב) $\left\|x^{(m)}-x^{(k)}\right\|<\frac1k$ ל-$m>k$.'
+    solution:
+      - kind: idea
+        text: >-
+          כמו בהתכנסות: טענה 7.1.4 מעבירה את תנאי קושי בין הסדרה לרכיבים שלה, ובכל רכיב קריטריון קושי של אינפי 1
+          נותן גבול. ב-(ב) חוסמים את ההפרש באי-שוויון המשולש, וכל איבר באורך $\frac1{j^2}$.
+      - kind: step
+        text: >-
+          (א) "$\Rightarrow$" (מתכנסת, ולכן קושי): אם $x^{(k)}\to a$, יהי $\varepsilon>0$ ו-$K$ עם $\left\|x^{(k)}-a\right\|<\frac\varepsilon2$
+          לכל $k>K$. לכל $k,m>K$, לפי משפט 7.1.3 (ה): $\left\|x^{(k)}-x^{(m)}\right\|\le\left\|x^{(k)}-a\right\|+\left\|a-x^{(m)}\right\|<\varepsilon$.
+      - kind: step
+        text: >-
+          (א) "$\Leftarrow$" (קושי, ולכן מתכנסת): לפי טענה 7.1.4, לכל $i$:
+          $\left|x_i^{(k)}-x_i^{(m)}\right|\le\left\|x^{(k)}-x^{(m)}\right\|$. לכן עם אותו $K$, כל סדרת רכיבים היא סדרת קושי
+          של מספרים (הגדרה 2.10.1 באינפי 1).
+      - kind: theorem
+        text: >-
+          לפי משפט 2.10.5 באינפי 1 (קריטריון קושי) כל רכיב מתכנס, $x_i^{(k)}\to a_i$, ולפי משפט 7.1.6 (א)
+          $x^{(k)}\to(a_1,\dots,a_n)$.
+      - kind: step
+        text: >-
+          (ב) יהיו $m>k\ge1$. $x^{(m)}-x^{(k)}=\sum_{j=k+1}^{m}\frac1{j^2}(\cos j,\sin j)$, ו-$\|(\cos j,\sin j)\|=1$. לפי
+          אי-שוויון המשולש (משפט 7.1.3 (ג), מופעל $m-k-1$ פעמים) ו-(ב) שם:
+          $\left\|x^{(m)}-x^{(k)}\right\|\le\sum_{j=k+1}^{m}\frac1{j^2}<\sum_{j=k+1}^{m}\left(\frac1{j-1}-\frac1j\right)=\frac1k-\frac1m<\frac1k$.
+      - kind: step
+        text: >-
+          (ב) יהי $\varepsilon>0$ ו-$K\ge\frac1\varepsilon$ טבעי. לכל $m,k>K$ שונים, עם הקטן מביניהם במקום $k$, ההפרש קטן
+          מ-$\frac1{\min(k,m)}<\frac1K\le\varepsilon$; וכש-$m=k$ הוא $0$. זו סדרת קושי, ולפי (א) היא מתכנסת.
+      - kind: check
+        text: >-
+          בדיקה מספרית של החסם: $\sum_{j=11}^{20}\frac1{j^2}\approx0.0464$, קטן מ-$\frac1{10}-\frac1{20}=0.05$. וב-(א)
+          השתמשנו בשלמות של $\mathbb{R}$ (משפט 2.10.5) פעם אחת לכל רכיב: $n$ פעמים, מספר סופי.
+      - kind: result
+        text: '(א) מתכנסת אם ורק אם קושי; (ב) הסדרה היא סדרת קושי, ולכן מתכנסת.'
+
+  - id: W-7.1-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.1-3]
+    prompt: >-
+      ניקח בטענה 7.1.11 את $I=\mathbb{N}$ (פונקציה על $\mathbb{N}$ היא סדרה של מספרים). לכל $k\in\mathbb{N}$ נגדיר
+      $f_k:\mathbb{N}\to\mathbb{R}$ על ידי $f_k(m)=1$ כש-$m=k$ ו-$f_k(m)=0$ כש-$m\ne k$; ו-$g_k(m)=\frac1k$ כש-$m\le k$
+      ו-$g_k(m)=0$ כש-$m>k$.
+
+      (א) הוכיחו ש-$f_k(m)\to0$ לכל $m\in\mathbb{N}$ כש-$k\to\infty$, אבל $d(f_k,0)=1$ לכל $k$.
+
+      (ב) הוכיחו ש-$g_k\rightrightarrows0$ ב-$\mathbb{N}$.
+
+      (ג) הוכיחו: אם $I=\{1,\dots,n\}$ סופית, אז כל סדרה של פונקציות שמתכנסת נקודתית ב-$I$ מתכנסת בה במידה שווה.
+      הסבירו בעזרת (א) למה ההוכחה נכשלת כש-$I$ אינסופית.
+    answer: '(א) $f_k(m)=0$ לכל $k>m$, ו-$f_k(k)=1$; (ב) $d(g_k,0)=\frac1k$; (ג) $N=\max(N_1,\dots,N_n)$, ובאינסוף נקודות אין מקסימום.'
+    solution:
+      - kind: idea
+        text: >-
+          פונקציה על $I$ היא "נקודה" עם רכיב לכל איבר של $I$. כש-$I$ סופית, יש מספר סופי של רכיבים, ו-$N$ אחד לכולם
+          הוא המקסימום של מספר סופי של $N$-ים, כמו בהוכחה של משפט 7.1.6. ב-$f_k$ הרכיב היחיד שאינו $0$ "בורח" עם $k$.
+      - kind: step
+        text: >-
+          (א) יהי $m$. לכל $k>m$, $f_k(m)=0$, ולכן הסדרה $\big(f_k(m)\big)_k$ קבועה $0$ מ-$m$ והלאה ושואפת ל-$0$ (טענה 2.2.2
+          ומסקנה 2.2.12 באינפי 1). מצד שני, $|f_k(m)-0|\le1$ לכל $m$, ובנקודה $m=k$ יש שוויון; לכן $d(f_k,0)=1$.
+      - kind: step
+        text: >-
+          (ב) $|g_k(m)|\le\frac1k$ לכל $m$, עם שוויון ב-$m=1$; לכן $d(g_k,0)=\frac1k\to0$, ולפי טענה 7.1.11 (ג)
+          $g_k\rightrightarrows0$ ב-$\mathbb{N}$.
+      - kind: step
+        text: >-
+          (ג) נניח $h_k(m)\to h(m)$ לכל $m\in\{1,\dots,n\}$, ויהי $\varepsilon>0$. לכל $m$ יש $N_m$ עם
+          $|h_k(m)-h(m)|<\varepsilon$ לכל $k>N_m$. נסמן $N=\max(N_1,\dots,N_n)$, מקסימום של קבוצה סופית (טענה 1.4.3 באינפי 1).
+          לכל $k>N$ ולכל $m\in I$: $k>N_m$, ולכן $|h_k(m)-h(m)|<\varepsilon$. זו הגדרה 4.2.1.
+      - kind: step
+        text: >-
+          (ג) למה זה נכשל ב-(א): עם $\varepsilon=\frac12$, ה-$N_m$ הקטן ביותר בנקודה $m$ הוא $m$ ($f_m(m)=1$ ו-$f_k(m)=0$
+          לכל $k>m$). ה-$N_m$-ים אינם חסומים, ולאוסף אינסופי לא חסום של מספרים אין מקסימום.
+      - kind: check
+        text: >-
+          (ג) הוא משפט 7.1.6 בשפת הפונקציות: ב-$\mathbb{R}^n$, "כל רכיב מתכנס" גורר "המרחק שואף לאפס", כי יש $n$
+          רכיבים. $d$ על $\{1,\dots,n\}$ הוא $\max_m|h(m)-g(m)|$, הפער ברכיב הגרוע ביותר.
+      - kind: result
+        text: '(א) נקודתית בלי במידה שווה; (ב) במידה שווה; (ג) בתחום סופי נקודתית גורר במידה שווה, ובאינסופי לא.'
+
+challenge:
+
+  - id: W-7.1-c1
+    stars: 1
+    objectives: [OBJ-7.1-1]
+    prompt: >-
+      יהיו $a,b\in\mathbb{R}^n$ עם $a\ne b$. מצאו $c\in\mathbb{R}^n$ ו-$r>0$ כך שלכל $x\in\mathbb{R}^n$:
+
+      $$\|x-a\|=2\|x-b\|\quad\Longleftrightarrow\quad\|x-c\|=r .$$
+
+      כלומר: קבוצת הנקודות שמרחקן מ-$a$ כפול ממרחקן מ-$b$ היא ספֵרה. מה קורה כש-$a=b$?
+    answer: '$c=\frac{4b-a}3$, $r=\frac23\|b-a\|$; כש-$a=b$ הקבוצה היא $\{a\}$ בלבד.'
+    solution:
+      - kind: idea
+        text: >-
+          מעבירים לריבועים (שני הצדדים אי-שליליים), פותחים בעזרת המכפלה הפנימית, ומשלימים לריבוע, בדיוק כמו בהשלמה
+          לריבוע של פולינום ממעלה 2 במשתנה אחד. המכפלה הפנימית מחליפה את המכפלה הרגילה.
+      - kind: step
+        text: >-
+          לפי למה 0.9.3 באינפי 1, $\|x-a\|=2\|x-b\|$ שקול ל-$\|x-a\|^2=4\|x-b\|^2$. לפי הזהות $\|u-v\|^2=\|u\|^2-2\langle u,v\rangle+\|v\|^2$:
+          $\|x\|^2-2\langle x,a\rangle+\|a\|^2=4\|x\|^2-8\langle x,b\rangle+4\|b\|^2$.
+      - kind: computation
+        text: >-
+          מעבירים אגף ומחלקים ב-$3$: $\|x\|^2-2\left\langle x,\frac{4b-a}3\right\rangle+\frac{4\|b\|^2-\|a\|^2}3=0$. עם
+          $c=\frac{4b-a}3$: $\|x-c\|^2=\|x\|^2-2\langle x,c\rangle+\|c\|^2$, ולכן המשוואה היא
+          $\|x-c\|^2=\|c\|^2-\frac{4\|b\|^2-\|a\|^2}3$.
+      - kind: computation
+        text: >-
+          $\|c\|^2=\frac{16\|b\|^2-8\langle a,b\rangle+\|a\|^2}9$, ולכן האגף הימני
+          $\frac{16\|b\|^2-8\langle a,b\rangle+\|a\|^2-12\|b\|^2+3\|a\|^2}9=\frac{4\left(\|b\|^2-2\langle a,b\rangle+\|a\|^2\right)}9=\frac49\|b-a\|^2$.
+      - kind: step
+        text: >-
+          לכן $\|x-a\|=2\|x-b\|$ אם ורק אם $\|x-c\|^2=\left(\frac23\|b-a\|\right)^2$, ושוב לפי למה 0.9.3, אם ורק אם
+          $\|x-c\|=r$ עם $r=\frac23\|b-a\|$. כש-$a\ne b$, $r>0$ (משפט 7.1.3 (א)).
+      - kind: step
+        text: >-
+          כש-$a=b$: $\|x-a\|=2\|x-a\|$ אם ורק אם $\|x-a\|=0$, כלומר $x=a$. הקבוצה היא נקודה אחת, וזה ה"מקרה" $r=0$ של
+          הנוסחה; אין $r>0$ מתאים.
+      - kind: check
+        text: >-
+          $n=2$, $a=(0,0)$, $b=(3,0)$: $c=(4,0)$ ו-$r=2$. הנקודות $(2,0)$ ו-$(6,0)$ על המעגל: $\|(2,0)-a\|=2=2\cdot1$ ו-$\|(6,0)-a\|=6=2\cdot3$.
+          בדיקה סימבולית (sympy, במישור): $\|x-a\|^2-4\|x-b\|^2+3\left(\|x-c\|^2-r^2\right)\equiv0$.
+      - kind: result
+        text: '$c=\frac{4b-a}3$ ו-$r=\frac23\|b-a\|$.'
+    source:
+      name: "W. Rudin, Principles of Mathematical Analysis, 3rd ed. (statement as quoted in W. Wu, Selected Solutions to Rudin's Principles of Mathematical Analysis)"
+      year: 1976
+      problem: 'Chapter 1, Exercise 19'
+      url: 'https://pages.cs.wisc.edu/~wentaowu/other-docs/POMA_Solution_Sheet.pdf'
+      verified: 2026-12-09
+      adapted: true
+
+  - id: W-7.1-c2
+    stars: 1
+    objectives: [OBJ-7.1-3, OBJ-7.1-2]
+    prompt: >-
+      (א) תהי $E\subseteq\mathbb{R}^2$ פתוחה ויהי $p\in E$. הוכיחו שיש סדרה של נקודות של $E$, כולן שונות מ-$p$, שמתכנסת
+      ל-$p$.
+
+      (ב) האם אותו דבר נכון לכל קבוצה סגורה? הוכיחו שהקבוצה $F=\left\{\left(\frac1k,0\right):\ k\in\mathbb{N}\right\}\cup\{(0,0)\}$
+      סגורה, ושאין סדרה של נקודות של $F$, שונות מ-$(1,0)$, שמתכנסת ל-$(1,0)$.
+    answer: '(א) $p+\frac rk e_1$ מ-$k=2$; (ב) לא: $F$ סגורה, ו-$B\left((1,0),\frac12\right)\cap F=\{(1,0)\}$.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) בקבוצה פתוחה יש כדור סביב $p$, ובכדור יש מקום לזוז לכל כיוון: נקודות על קטע שמתקרבות ל-$p$. (ב) בקבוצה
+          סגורה יכולות להיות נקודות "מבודדות", שסביבן כדור שאין בו אף נקודה אחרת של הקבוצה. כדי להוכיח ש-$F$ סגורה
+          מראים, עם משפט 7.1.10, שסדרה ב-$F$ אינה יכולה להתכנס לנקודה מחוץ ל-$F$.
+      - kind: step
+        text: >-
+          (א) יש $r>0$ עם $B(p,r)\subseteq E$. לכל $k\ge2$ נגדיר $x^{(k)}=p+\frac rk e_1$. אז $\left\|x^{(k)}-p\right\|=\frac rk<r$,
+          ולכן $x^{(k)}\in E$, ו-$x^{(k)}\ne p$. ו-$\frac rk\to0$, ולכן $x^{(k)}\to p$.
+      - kind: step
+        text: >-
+          (ב) $F$ סגורה: תהי $\left(u_j,v_j\right)\in F$ סדרה שמתכנסת ל-$(s,t)$. לפי משפט 7.1.6 (א) $v_j\to t$, וכל
+          $v_j=0$, ולכן $t=0$. נניח בשלילה ש-$(s,0)\notin F$; אז $s\ne0$ ו-$s\ne\frac1k$ לכל $k$. נמצא $\delta>0$ כך שאף
+          איבר של $D=\{0\}\cup\left\{\frac1k\right\}$ אינו בקטע $(s-\delta,s+\delta)$.
+      - kind: step
+        text: >-
+          (ב) אם $s<0$, ניקח $\delta=|s|$: כל איברי $D$ אי-שליליים. אם $s>0$: האיברים $\frac1k$ עם $k>\frac2s$ קטנים
+          מ-$\frac s2$, ונשארו רק מספר סופי של איברים, $0$ ו-$\frac1k$ עם $k\le\frac2s$, כולם שונים מ-$s$. ניקח $\delta$ המינימום
+          של $\frac s2$ ושל המרחקים מ-$s$ לאיברים האלה, מינימום של קבוצה סופית של מספרים חיוביים (טענה 1.4.3 באינפי 1).
+      - kind: step
+        text: >-
+          (ב) כל $u_j\in D$, ולכן $|u_j-s|\ge\delta$ לכל $j$, ובסתירה ל-$u_j\to s$ (משפט 7.1.6 (א)). לכן $(s,0)\in F$, ולפי
+          משפט 7.1.10 $F$ סגורה.
+      - kind: step
+        text: >-
+          (ב) הנקודה $(1,0)$: כל נקודה אחרת של $F$ היא $(0,0)$ או $\left(\frac1k,0\right)$ עם $k\ge2$, ומרחקה מ-$(1,0)$
+          לפחות $1-\frac12=\frac12$. אילו $x^{(j)}\in F\setminus\{(1,0)\}$ ו-$x^{(j)}\to(1,0)$, היה $j$ עם
+          $\left\|x^{(j)}-(1,0)\right\|<\frac12$. סתירה.
+      - kind: check
+        text: >-
+          ב-(א) הפתיחות נכנסת בבחירת $r$; ב-(ב) הנקודה $(0,0)$ דווקא כן גבול של נקודות אחרות של $F$, ובלעדיה $F$ לא הייתה
+          סגורה. ב-$\mathbb{R}$, הקבוצה הפתוחה $(0,1)$ והנקודה $\frac12$ מקיימות את (א) עם $\frac12+\frac1{4k}$.
+      - kind: result
+        text: '(א) נכון לכל קבוצה פתוחה; (ב) לא לכל קבוצה סגורה: ב-$F$ הנקודה $(1,0)$ מבודדת.'
+    source:
+      name: "W. Rudin, Principles of Mathematical Analysis, 3rd ed. (statement as quoted in W. Wu, Selected Solutions to Rudin's Principles of Mathematical Analysis)"
+      year: 1976
+      problem: 'Chapter 2, Exercise 8'
+      url: 'https://pages.cs.wisc.edu/~wentaowu/other-docs/POMA_Solution_Sheet.pdf'
+      verified: 2026-12-09
+      adapted: true

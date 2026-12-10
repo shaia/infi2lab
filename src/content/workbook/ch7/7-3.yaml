@@ -1,0 +1,547 @@
+# Workbook of lesson 7.3 — deciding limits: paths, bounds and polar coordinates.
+# Objectives (src/course.ts):
+#   OBJ-7.3-1  prove that a limit does not exist with two paths; limits along every line are not enough
+#   OBJ-7.3-2  prove that a limit exists by a bound, including polar coordinates; recognise the polar trap
+#   OBJ-7.3-3  tell continuity from separate continuity and from continuity along every line; use iterated limits with care
+# Written 2026-12-09. Ported from advinfilab ch5/5-1.yaml (its 03, 04, 05, 07, 08, 09, 10 and both challenges, with
+# results renumbered to 7.2.k / 7.3.k and advinfilab ch. 0–4 citations replaced by 7.1 and Infi 1); 02, 03 and 07 are new.
+# Every number recomputed with sympy on 2026-12-09 (scratch script check73.py): the 3D line values 1, 0, −1/2, −1/3;
+# √0.02 ≈ 0.141421; xy/√(x²+y²) = 0.0707107 = ρ/2 at (0.1, 0.1); 0.02·ln 0.02 ≈ −0.0782405; x³y/(x⁶+y²) on y = mx, kx², kx³;
+# iterated limits ±1 of (x−y)/(x+y); max (1−s²)s on [0, 1] = 2/(3√3) ≈ 0.3849; (1 − cos(xy))/(x²+y²) = 0.0312093 at
+# ρ = 0.5 on y = x, between ρ²/8 − ρ⁶/384 = 0.0312093 and ρ²/8 = 0.03125; x²y²/(x³+y³) on y = −x + x²:
+# (x−1)²/(x²−3x+3) → 1/3 (0.329989 at x = 0.01, 0.333300 at x = 10⁻⁴), on y = −x + x³ → ∞.
+# Challenge sources opened in this session (2026-12-09): the UBC Math 226 December 2001 exam PDF (read in full) and
+# M. Chien's "Spivak Solutions" PDF (Exercise 1-26 read in its text).
+lesson: '7.3'
+practice:
+  - id: W-7.3-01
+    level: basic
+    objectives: [OBJ-7.3-1]
+    prompt: >-
+      תהי $f(x,y,z)=\frac{xy+yz+zx}{x^2+y^2+z^2}$ על $\mathbb{R}^3\setminus\{0\}$. חשבו את הגבול של $f$ לאורך הישרים
+      $(t,t,t)$, $(t,0,0)$ ו-$(t,-t,0)$ כש-$t\to0^+$, והוכיחו של-$f$ אין גבול בראשית.
+    answer: >-
+      $1$, $0$ ו-$\left(-\frac12\right)$. אין גבול.
+    solution:
+      - kind: idea
+        text: >-
+          המונה והמכנה מאותו סדר, $\rho^2$, ולכן על כל ישר דרך הראשית $f$ קבועה, אבל הקבוע תלוי בישר. שני ישרים עם
+          קבועים שונים מספיקים (מסקנה 7.3.1, שחלה בכל $\mathbb{R}^n$).
+      - kind: step
+        text: >-
+          שלוש המסילות שונות מהראשית לכל $t>0$, ושואפות אליה: $\|(t,t,t)\|=\sqrt3\,t$, $\|(t,0,0)\|=t$ ו-$\|(t,-t,0)\|=\sqrt2\,t$.
+      - kind: computation
+        text: >-
+          לכל $t\ne0$: $f(t,t,t)=\frac{3t^2}{3t^2}=1$; $f(t,0,0)=\frac0{t^2}=0$; $f(t,-t,0)=\frac{-t^2}{2t^2}$, כלומר
+          $\left(-\frac12\right)$. הפונקציות של $t$ קבועות, והגבולות הם הקבועים.
+      - kind: theorem
+        text: >-
+          לפי מסקנה 7.3.1, אילו היה ל-$f$ גבול $L$ בראשית, הוא היה הגבול לאורך כל אחת משלוש המסילות, כלומר $1=L=0$.
+          סתירה.
+      - kind: check
+        text: >-
+          בבדיקה מספרית ב-$t=0.1$ מתקבלים בדיוק $1$, $0$ ו-$(-0.5)$. ומאיפה הישר $(t,-t,0)$: מחפשים כיוון שבו המונה
+          שלילי; ($(t,t,-t)$ נותן $\left(-\frac13\right)$.)
+      - kind: result
+        text: >-
+          הגבולות לאורך הישרים $1$, $0$, $\left(-\frac12\right)$; ל-$f$ אין גבול בראשית.
+
+  - id: W-7.3-02
+    level: basic
+    objectives: [OBJ-7.3-2]
+    prompt: >-
+      תהי $f(x,y)=\frac{x^3y}{x^2+y^2}$ על $\mathbb{R}^2\setminus\{(0,0)\}$, ונסמן $\rho=\|(x,y)\|$.
+
+      (א) הוכיחו ש-$|f(x,y)|\le\frac{\rho^2}2$, והסיקו ש-$\lim_{(x,y)\to(0,0)}f=0$.
+
+      (ב) מצאו $\delta>0$ מפורש כך ש-$0<\rho<\delta$ גורר $|f(x,y)|<0.01$.
+    answer: >-
+      (א) $|x^3y|=x^2\,|xy|\le\rho^2\cdot\frac{\rho^2}2$. (ב) כל $\delta\le\sqrt{0.02}\approx0.1414$, למשל $\delta=0.1$.
+    solution:
+      - kind: idea
+        text: >-
+          מפרקים את המונה לגורמים שכל אחד מהם נחסם על ידי חזקה של $\rho$: $x^2\le\rho^2$, ו-$|xy|\le\frac12(x^2+y^2)$.
+          המונה מסדר $\rho^4$, המכנה $\rho^2$, והחסם תלוי רק ב-$\rho$ (טענה 7.3.4 (א)).
+      - kind: step
+        text: >-
+          (א) לפי $(|x|-|y|)^2\ge0$, $|xy|\le\frac12(x^2+y^2)=\frac{\rho^2}2$. ולפי טענה 7.1.4, $x^2\le\rho^2$. לכן
+          $|x^3y|=x^2|xy|\le\frac{\rho^4}2$, ו-$|f(x,y)|\le\frac{\rho^4/2}{\rho^2}=\frac{\rho^2}2$.
+      - kind: theorem
+        text: >-
+          $\varphi(\rho)=\frac{\rho^2}2\to0$ כש-$\rho\to0^+$, ולפי טענה 7.3.4 (א) הגבול $0$.
+      - kind: computation
+        text: >-
+          (ב) $\frac{\rho^2}2<0.01$ אם ורק אם $\rho^2<0.02$, כלומר $\rho<\sqrt{0.02}\approx0.1414$. לכן כל
+          $\delta\le\sqrt{0.02}$ מתאים; למשל $\delta=0.1$: אם $0<\rho<0.1$, אז $|f|\le\frac{\rho^2}2<0.005<0.01$.
+      - kind: check
+        text: >-
+          על $y=x$: $f(x,x)=\frac{x^4}{2x^2}=\frac{x^2}2=\frac{\rho^2}4$, קטן מהחסם $\frac{\rho^2}2$, כנדרש. החסם אינו
+          הדוק, וזה בסדר: ה-$\delta$ שמתקבל ממנו מתאים, גם אם $\delta$ גדול יותר היה מתאים גם הוא.
+      - kind: result
+        text: >-
+          $|f|\le\frac{\rho^2}2$, הגבול $0$, ו-$\delta=0.1$ מתאים ל-$\varepsilon=0.01$.
+
+  - id: W-7.3-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.3-3]
+    prompt: >-
+      נגדיר $f(x,y)=1$ אם $xy\ne0$, ו-$f(x,y)=0$ אם $xy=0$ (כלומר על הצירים).
+
+      (א) הוכיחו ש-$f$ רציפה בכל משתנה בנפרד בראשית.
+
+      (ב) הוכיחו ש-$f$ אינה רציפה בראשית.
+
+      (ג) האם $f$ רציפה בכל משתנה בנפרד בנקודה $(1,0)$?
+    answer: >-
+      (א) $f(x,0)=0$ ו-$f(0,y)=0$, קבועות. (ב) על $y=x$, $f=1$ ליד הראשית ו-$f(0,0)=0$. (ג) לא: $y\mapsto f(1,y)$ קופצת
+      ב-$0$.
+    solution:
+      - kind: definition
+        text: >-
+          $f$ רציפה בכל משתנה בנפרד ב-$(a,b)$ אם $x\mapsto f(x,b)$ רציפה ב-$a$ ו-$y\mapsto f(a,y)$ רציפה ב-$b$ (טענה
+          7.3.7 (א)).
+      - kind: step
+        text: >-
+          (א) על ציר $x$, $xy=0$, ולכן $f(x,0)=0$ לכל $x$; ועל ציר $y$, $f(0,y)=0$ לכל $y$. שתי הפונקציות של משתנה אחד
+          קבועות, ולכן רציפות בכל נקודה, ובפרט ב-$0$.
+      - kind: step
+        text: >-
+          (ב) לכל $t\ne0$, $t\cdot t\ne0$, ולכן $f(t,t)=1$. המסילה $(t,t)$, $t\in(0,1)$, שונה מהראשית ושואפת אליה, והגבול
+          לאורכה $1$; לאורך $(t,0)$ הגבול $0$. לפי מסקנה 7.3.1 אין ל-$f$ גבול בראשית, ולפי טענה 7.2.5 (ג) היא אינה
+          רציפה שם. (או ישירות לפי טענה 7.3.7 (א): $t\mapsto f(t,t)$ קופצת מ-$1$ ל-$0$ ב-$t=0$, ולכן $f$ אינה רציפה
+          לאורך הישר $y=x$.)
+      - kind: step
+        text: >-
+          (ג) $x\mapsto f(x,0)=0$ קבועה, רציפה. אבל $y\mapsto f(1,y)$ שווה ל-$1$ לכל $y\ne0$ ול-$0$ ב-$y=0$: הגבול שלה
+          ב-$0$ הוא $1\ne0=f(1,0)$, ולכן היא אינה רציפה ב-$0$ (טענה 5.1.3 באינפי 1). $f$ אינה רציפה בכל משתנה בנפרד
+          ב-$(1,0)$.
+      - kind: check
+        text: >-
+          אותה פונקציה, שתי נקודות: בראשית שני הצירים "מגינים" על $f$ בשני המשתנים, וב-$(1,0)$ רק ציר אחד. רציפות בכל
+          משתנה בנפרד היא תכונה של שני ישרים בלבד דרך הנקודה, ולכן היא אומרת מעט מאוד על הסביבה.
+      - kind: result
+        text: >-
+          (א) כן; (ב) $f$ אינה רציפה בראשית; (ג) לא.
+
+  - id: W-7.3-04
+    level: mid
+    objectives: [OBJ-7.3-2]
+    prompt: >-
+      הוכיחו:
+
+      (א) $\lim_{(x,y)\to(0,0)}\frac{xy}{\sqrt{x^2+y^2}}=0$.
+
+      (ב) $\lim_{(x,y)\to(0,0)}(x^2+y^2)\ln(x^2+y^2)=0$.
+    answer: >-
+      (א) $\big|\frac{xy}{\sqrt{x^2+y^2}}\big|\le\frac\rho2$. (ב) הרכבה של $u=x^2+y^2\to0$ עם $k(u)=u\ln u$, $k(0)=0$,
+      שרציפה ב-0 על $[0,\infty)$.
+    solution:
+      - kind: idea
+        text: >-
+          (א) חסם שתלוי רק ב-$\rho=\|(x,y)\|$ (טענה 7.3.4 (א)). (ב) הביטוי הוא פונקציה של משתנה אחד, $u=x^2+y^2$:
+          מעבירים את השאלה לאינפי 1 בעזרת הרכבה (טענה 7.2.6 (ג)).
+      - kind: step
+        text: >-
+          (א) לפי $(|x|-|y|)^2\ge0$, $|xy|\le\frac12(x^2+y^2)=\frac{\rho^2}2$. לכן לכל $(x,y)\ne(0,0)$:
+          $\Big|\frac{xy}{\sqrt{x^2+y^2}}\Big|\le\frac{\rho^2/2}{\rho}=\frac\rho2$.
+      - kind: theorem
+        text: >-
+          $\varphi(\rho)=\frac\rho2\to0$, ולפי טענה 7.3.4 (א) הגבול $0$.
+      - kind: step
+        text: >-
+          (ב) נגדיר $k(u)=u\ln u$ ל-$u>0$ ו-$k(0)=0$. באינפי 1 (הדוגמה שאחרי טענה 6.11.4, לופיטל) $\lim_{u\to0^+}u\ln u=0$,
+          ולכן $k$ רציפה ב-$0$ כפונקציה על $[0,\infty)$: בקצה של התחום רציפות היא רציפות חד-צדדית (טענה 5.1.5 באינפי 1).
+      - kind: step
+        text: >-
+          $p(x,y)=x^2+y^2$ פולינום עם $\lim_{(x,y)\to0}p=p(0,0)=0$ (טענה 7.2.6 (ד) וטענה 7.2.5 (ג)), וערכיו ב-$[0,\infty)$,
+          התחום של $k$. מחוץ לראשית הפונקציה שלנו היא $k(p(x,y))$, ו-$k$ רציפה ב-$0$; לפי טענה 7.2.6 (ג) הגבול הוא
+          $k(0)=0$.
+      - kind: check
+        text: >-
+          ב-(א) החסם הדוק: על $y=x$ מתקבל בדיוק $\frac\rho2$ (ב-$(0.1,0.1)$ שניהם $0.070711$). ב-(ב), ב-$(0.1,0.1)$
+          $u=0.02$ והערך $0.02\ln0.02\approx-0.0782$, קטן בערך מוחלט, כצפוי. שימו לב: ב-(ב) צריך את $k$ **רציפה** ב-$0$,
+          ולכן הגדרנו $k(0)=0$.
+      - kind: result
+        text: >-
+          שני הגבולות $0$.
+
+  - id: W-7.3-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.3-1]
+    prompt: >-
+      סטודנט בדק את $f(x,y)=\frac{x^3y}{x^6+y^2}$ ליד הראשית. הוא הראה שהגבול לאורך כל ישר $y=mx$, לאורך הציר $x=0$
+      ולאורך כל פרבולה $y=kx^2$ הוא $0$, והסיק ש-$\lim_{(x,y)\to(0,0)}f=0$. בדקו את החישובים שלו, מצאו את הטעות
+      במסקנה, והוכיחו שהגבול אינו קיים.
+    answer: >-
+      החישובים נכונים והמסקנה שגויה: על $y=x^3$, $f=\frac12$. אין גבול.
+    solution:
+      - kind: idea
+        text: >-
+          במכנה, $x^6$ ו-$y^2$ מאוזנים כש-$y\approx x^3$. על העקומים $y=kx^3$ הפונקציה קבועה.
+      - kind: computation
+        text: >-
+          ישרים: ל-$m\ne0$ ו-$x\ne0$, $f(x,mx)=\frac{mx^4}{x^6+m^2x^2}=\frac{mx^2}{x^4+m^2}\to0$; על $y=0$ ועל $x=0$,
+          $f=0$.
+      - kind: computation
+        text: >-
+          פרבולות: ל-$k\ne0$, $f(x,kx^2)=\frac{kx^5}{x^6+k^2x^4}=\frac{kx}{x^2+k^2}\to0$.
+      - kind: computation
+        text: >-
+          על $y=kx^3$: $f(x,kx^3)=\frac{kx^6}{x^6+k^2x^6}=\frac k{1+k^2}$, קבוע. ל-$k=1$, $f=\frac12$.
+      - kind: theorem
+        text: >-
+          המסילות $(t,0)$ ו-$(t,t^3)$ נותנות $0$ ו-$\frac12$, ולפי מסקנה 7.3.1 אין גבול. הטעות: מסילות יכולות רק לשלול
+          גבול; אף אוסף של מסילות, גם "כל הישרים וכל הפרבולות", אינו מוכיח קיום.
+      - kind: check
+        text: >-
+          ב-$(0.01,\ 10^{-6})$, על $y=x^3$, הערך $0.5$ בדיוק; ועל $y=x$ ב-$x=0.001$ הערך כ-$10^{-6}$. קווי הגובה של $f$ הם
+          העקומים $y=kx^3$.
+      - kind: result
+        text: >-
+          הגבול אינו קיים; המסילה $y=x^3$ נותנת $\frac12$.
+
+  - id: W-7.3-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.3-1, OBJ-7.3-3]
+    prompt: >-
+      תהי $f(x,y)=\frac{x-y}{x+y}$ על הקבוצה $A=\{(x,y):\ x+y\ne0\}$.
+
+      (א) סטודנטית טוענת שהשאלה "האם ל-$f$ יש גבול בראשית" חסרת משמעות, כי $f$ אינה מוגדרת על כל הישר $x+y=0$. האם
+      היא צודקת?
+
+      (ב) חשבו את שני הגבולות הנשנים בראשית, והוכיחו בעזרת טענה 7.3.2 (ד) שאין ל-$f$ גבול שם.
+    answer: >-
+      (א) לא: $(0,0)\in A'$. (ב) $\lim_{x\to0}\lim_{y\to0}f=1$ ו-$\lim_{y\to0}\lim_{x\to0}f$ הוא $(-1)$; שונים, ולכן אין
+      גבול.
+    solution:
+      - kind: definition
+        text: >-
+          הגבול מוגדר ב-$a\in A'$ (הגדרות 7.2.2 ו-7.2.3): כל כדור סביב $a$ צריך לפגוש את $A$ בנקודה ששונה מ-$a$. התחום
+          לא חייב להכיל סביבה מנוקבת.
+      - kind: step
+        text: >-
+          (א) הנקודות $(\frac1k,0)$ שייכות ל-$A$, שונות מ-$(0,0)$ ושואפות אליה. לכן $(0,0)\in A'$, והשאלה מוגדרת היטב.
+          היא לא צודקת.
+      - kind: computation
+        text: >-
+          (ב) נקבע $x\ne0$. התחום של $y\mapsto f(x,y)$ הוא $\{y\ne-x\}$, והוא מכיל את הקטע $(-|x|,|x|)$; שם
+          $y\mapsto f(x,y)$ רציונלית עם מכנה $x+y\ne0$, ולכן רציפה ב-$0$ (משפט 5.1.10 באינפי 1): $\lim_{y\to0}f(x,y)=\frac xx=1$,
+          ו-$\lim_{x\to0}1=1$.
+      - kind: computation
+        text: >-
+          באותו אופן, לכל $y\ne0$: $\lim_{x\to0}f(x,y)=\frac{-y}y$, כלומר $(-1)$, ולכן $\lim_{y\to0}\lim_{x\to0}f$ הוא
+          $(-1)$.
+      - kind: theorem
+        text: >-
+          אילו היה ל-$f$ גבול $L$ בראשית, לפי טענה 7.3.2 (ד) (עם $r=1$, למשל: הגבולות הפנימיים קיימים לכל $0<|x|<1$) הגבול
+          הנשנה הראשון היה $L$, ולפי אותה טענה עם תפקידי $x$ ו-$y$ מוחלפים גם השני. כלומר $1=L=-1$. סתירה.
+      - kind: check
+        text: >-
+          הוכחה ישירה, למי שמעדיף מסילות: על $(t,0)$ הערך $1$, ועל $(0,t)$ הערך $(-1)$. ובבדיקה מספרית,
+          $f(0.1,10^{-9})\approx1$ ו-$f(10^{-9},0.1)\approx-1$.
+      - kind: result
+        text: >-
+          (א) לא, $(0,0)\in A'$; (ב) הגבולות הנשנים $1$ ו-$(-1)$, ולכן אין גבול.
+
+  - id: W-7.3-07
+    level: mid
+    objectives: [OBJ-7.3-2]
+    prompt: >-
+      תהי $f(x,y)=\frac{(x-1)^2(y-2)}{(x-1)^2+(y-2)^2}$ ל-$(x,y)\ne(1,2)$, ונסמן $\rho=\|(x,y)-(1,2)\|$.
+
+      (א) הוכיחו ש-$\lim_{(x,y)\to(1,2)}f(x,y)=0$.
+
+      (ב) חשבו בדיוק את $S(\rho)=\sup_{\theta}\big|f\big((1,2)+(\rho\cos\theta,\rho\sin\theta)\big)\big|$, ובדקו שהוא שואף
+      ל-$0$.
+    answer: >-
+      (א) $|f|\le|y-2|\le\rho$. (ב) $S(\rho)=\frac{2}{3\sqrt3}\rho\approx0.385\rho$.
+    solution:
+      - kind: idea
+        text: >-
+          הנקודה אינה הראשית, אבל כל מה שחשוב הוא ההפרש $(u,v)=(x-1,y-2)$, ו-$\|(u,v)\|=\rho$. אחרי ההזזה זה
+          $\frac{u^2v}{u^2+v^2}$, ו-$\frac{u^2}{u^2+v^2}\le1$. בקוטביות סביב $(1,2)$ מקבלים פונקציה של $\theta$ כפול $\rho$,
+          והמקסימום שלה הוא בעיה של משתנה אחד.
+      - kind: step
+        text: >-
+          (א) נסמן $u=x-1$, $v=y-2$. לכל $(x,y)\ne(1,2)$: $u^2\le u^2+v^2$, ולכן $|f(x,y)|=|v|\cdot\frac{u^2}{u^2+v^2}\le|v|\le\rho$
+          (טענה 7.1.4).
+      - kind: theorem
+        text: >-
+          החסם $\varphi(\rho)=\rho$ תלוי רק במרחק מ-$(1,2)$ ושואף ל-$0$; לפי טענה 7.3.4 (א) עם $a=(1,2)$, הגבול $0$.
+      - kind: computation
+        text: >-
+          (ב) על המעגל, $u=\rho\cos\theta$ ו-$v=\rho\sin\theta$, ולכן
+          $f=\frac{\rho^3\cos^2\theta\sin\theta}{\rho^2}=\rho\cos^2\theta\sin\theta$. עם $s=|\sin\theta|\in[0,1]$ ו-$\cos^2\theta=1-s^2$:
+          $|f|=\rho\,(1-s^2)s$.
+      - kind: computation
+        text: >-
+          $q(s)=s-s^3$ על $[0,1]$: $q'(s)=1-3s^2$ מתאפסת ב-$s=\frac1{\sqrt3}$, $q(0)=q(1)=0$, ו-$q\big(\frac1{\sqrt3}\big)=\frac1{\sqrt3}\cdot\frac23=\frac2{3\sqrt3}$.
+          לפי משפט 6.8.4 באינפי 1 (מקסימום של פונקציה רציפה בקטע סגור מתקבל בקצה או בנקודה שבה הנגזרת מתאפסת), זה
+          המקסימום. כל $s\in[0,1]$ מתקבל מזווית כלשהי ($\theta=\arcsin s$), ולכן $S(\rho)=\frac{2}{3\sqrt3}\rho$.
+      - kind: check
+        text: >-
+          $\frac2{3\sqrt3}\approx0.385<1$: החסם של (א), $\rho$, גדול מ-$S(\rho)$, כמו שצריך. ו-$S(\rho)\to0$, ולכן גם
+          טענה 7.3.4 (ב) נותנת את הגבול. זה אותו קבוע $M(2)$ שבסוף טענה 7.3.6: $|\cos\theta|^2|\sin\theta|$.
+      - kind: result
+        text: >-
+          (א) הגבול $0$; (ב) $S(\rho)=\frac{2}{3\sqrt3}\rho\to0$.
+
+  - id: W-7.3-08
+    level: exam
+    objectives: [OBJ-7.3-2]
+    prompt: >-
+      נגדיר $F(x,y)=\frac{1-\cos(xy)}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$ ו-$F(0,0)=0$. נסמן $\rho=\|(x,y)\|$.
+
+      (א) הוכיחו ש-$0\le F(x,y)\le\frac{\rho^2}8$, והסיקו ש-$F$ רציפה על כל $\mathbb{R}^2$.
+
+      (ב) הוכיחו שהקבוע $\frac18$ אינו ניתן לשיפור: לכל $C<\frac18$ יש נקודות קרובות לראשית כרצוננו שבהן
+      $F(x,y)>C\rho^2$.
+    answer: >-
+      (א) $0\le1-\cos u\le\frac{u^2}2$ ו-$x^2y^2\le\frac{\rho^4}4$. (ב) על $y=x$: $F\ge\frac{\rho^2}8-\frac{\rho^6}{384}$.
+    solution:
+      - kind: idea
+        text: >-
+          מחליפים את $1-\cos u$ בחסמים של משתנה אחד מאינפי 1, $\frac{u^2}2-\frac{u^4}{24}\le1-\cos u\le\frac{u^2}2$,
+          ומקבלים חסם שתלוי רק ב-$\rho$. בכיוון $\theta=\frac\pi4$ המכפלה $xy$ הגדולה ביותר, ושם החסם כמעט הדוק.
+      - kind: step
+        text: >-
+          (א) **1.** לפי מסקנה 4.2.8 (ג) באינפי 1, $0\le1-\cos u\le\frac{u^2}2$ לכל $u\in\mathbb{R}$.
+      - kind: step
+        text: >-
+          **2.** $|xy|\le\frac{\rho^2}2$ (מ-$(|x|-|y|)^2\ge0$), ולכן $(xy)^2\le\frac{\rho^4}4$ ו-
+          $0\le F(x,y)\le\frac{(xy)^2/2}{\rho^2}\le\frac{\rho^4/8}{\rho^2}=\frac{\rho^2}8$.
+      - kind: step
+        text: >-
+          **3.** לפי טענה 7.3.4 (א), $\lim_{(x,y)\to0}F=0=F(0,0)$, ולפי טענה 7.2.5 (ג) $F$ רציפה בראשית. מחוץ לראשית היא
+          מנה של פונקציות רציפות ($\cos$ של פולינום, ופולינום) עם מכנה חיובי, ולכן רציפה לפי טענה 7.2.6.
+      - kind: step
+        text: >-
+          (ב) **4.** לפי טענה 7.2.4 (ב) באינפי 1, $\cos u\le1-\frac{u^2}2+\frac{u^4}{24}$ לכל $u$, ולכן
+          $1-\cos u\ge\frac{u^2}2-\frac{u^4}{24}$.
+      - kind: computation
+        text: >-
+          **5.** על $y=x$ עם $x\ne0$: $\rho^2=2x^2$ ו-$xy=x^2=\frac{\rho^2}2$, ולכן
+          $F\ge\frac{1}{\rho^2}\Big(\frac{\rho^4}8-\frac{\rho^8}{384}\Big)=\frac{\rho^2}8-\frac{\rho^6}{384}$.
+      - kind: step
+        text: >-
+          **6.** יהי $C<\frac18$. $\frac{\rho^2}8-\frac{\rho^6}{384}>C\rho^2$ אם ורק אם $\rho^4<384\big(\frac18-C\big)$,
+          וזה מתקיים לכל $\rho>0$ קטן מספיק. לכן הנקודות $(x,x)$ עם $x\ne0$ קטן מספיק מקיימות $F>C\rho^2$.
+      - kind: check
+        text: >-
+          מספרית, ב-$\rho=0.5$ על $y=x$: $F\approx0.0312093$, בין החסמים $\frac{\rho^2}8-\frac{\rho^6}{384}\approx0.0312093$
+          ו-$\frac{\rho^2}8=0.03125$. בבחינה, (א) לבדו מספיק להוכחת הרציפות: לא צריך את החסם הטוב ביותר.
+      - kind: result
+        text: >-
+          (א) $0\le F\le\frac{\rho^2}8$, ו-$F$ רציפה על $\mathbb{R}^2$; (ב) על $y=x$, $F\ge\frac{\rho^2}8-\frac{\rho^6}{384}$, ולכן
+          אין חסם $C\rho^2$ עם $C<\frac18$.
+
+  - id: W-7.3-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.3-1]
+    prompt: >-
+      תהי $f:\mathbb{R}^2\setminus\{0\}\to\mathbb{R}$.
+
+      (א) נניח ש-$f(tx,ty)=f(x,y)$ לכל $t>0$ ולכל $(x,y)\ne(0,0)$ ($f$ קבועה על כל קרן מהראשית). הוכיחו: ל-$f$ יש
+      גבול בראשית אם ורק אם $f$ קבועה.
+
+      (ב) הסיקו שלפונקציות $\frac{xy}{x^2+y^2}$ ו-$\frac{x^2-y^2}{x^2+y^2}$ אין גבול בראשית.
+
+      (ג) נניח במקום זאת ש-$f(tx,t^2y)=f(x,y)$ לכל $t>0$. הוכיחו את אותה מסקנה, והסיקו שלפונקציה
+      $\frac{x^2y}{x^4+y^2}$ אין גבול בראשית.
+    answer: >-
+      (א) המסילה $t\mapsto(tx,ty)$ נותנת $f(x,y)=L$ לכל נקודה. (ב) הפונקציות אינן קבועות. (ג) אותה הוכחה עם
+      $t\mapsto(tx,t^2y)$; $\frac{x^2y}{x^4+y^2}$ היא $\frac12$ ב-$(1,1)$ ו-$0$ ב-$(1,0)$.
+    solution:
+      - kind: idea
+        text: >-
+          על כל מסילה $t\mapsto(tx,ty)$ הפונקציה קבועה, שווה ל-$f(x,y)$. אם יש גבול $L$, הגבול לאורך המסילה הזו, כלומר
+          $f(x,y)$, חייב להיות $L$ (מסקנה 7.3.1).
+      - kind: step
+        text: >-
+          (א) אם $f\equiv c$, הגבול $c$ (כל $\delta$ מתאים). להפך, נניח $\lim_{(x,y)\to0}f=L$, ותהי $(x,y)\ne(0,0)$.
+          $\gamma(t)=(tx,ty)$ ל-$t\in(0,1)$ היא מסילה אל הראשית: $\gamma(t)\ne0$ ו-$\|\gamma(t)\|=t\|(x,y)\|\to0$.
+      - kind: step
+        text: >-
+          לפי מסקנה 7.3.1, $f(\gamma(t))\to L$. אבל $f(\gamma(t))=f(x,y)$ לכל $t$, פונקציה קבועה של $t$, ולכן $f(x,y)=L$
+          (יחידות הגבול לאורך מסילה, שלב 4 בהוכחת מסקנה 7.3.1). זה לכל $(x,y)\ne(0,0)$: $f\equiv L$.
+      - kind: step
+        text: >-
+          (ב) שתי הפונקציות מקיימות את ההנחה: מונה ומכנה הומוגניים מאותה מעלה, ו-$t^2$ מצטמצם. $\frac{xy}{x^2+y^2}$ היא
+          $0$ ב-$(1,0)$ ו-$\frac12$ ב-$(1,1)$, ו-$\frac{x^2-y^2}{x^2+y^2}$ היא $1$ ב-$(1,0)$ ו-$(-1)$ ב-$(0,1)$: לא קבועות.
+          לפי (א) אין להן גבול.
+      - kind: step
+        text: >-
+          (ג) אותה הוכחה עם $\gamma(t)=(tx,t^2y)$ ל-$t\in(0,1)$: $\gamma(t)\ne0$ (כי $(x,y)\ne0$), ו-
+          $\|\gamma(t)\|^2=t^2x^2+t^4y^2\le t^2\|(x,y)\|^2$ (כי $t^4\le t^2$), כלומר $\|\gamma(t)\|\le t\,\|(x,y)\|\to0$.
+          $g(x,y)=\frac{x^2y}{x^4+y^2}$ מקיימת $g(tx,t^2y)=\frac{t^4x^2y}{t^4(x^4+y^2)}=g(x,y)$, ו-$g(1,1)=\frac12\ne0=g(1,0)$.
+      - kind: check
+        text: >-
+          (ג) מסביר את טענה 7.3.2 (ב): קווי הגובה של $g$ הם הפרבולות $y=kx^2$, והמסילות $(tx,t^2y)$ הן בדיוק הפרבולות
+          האלה. אילו בדקנו רק ישרים, לא היינו רואים את ההבדל: על ישר $g$ אינה קבועה.
+      - kind: result
+        text: >-
+          (א) יש גבול אם ורק אם $f$ קבועה; (ב)–(ג) לשלוש הפונקציות אין גבול בראשית.
+
+  - id: W-7.3-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.3-1]
+    prompt: >-
+      תהי $f(x,y)=\frac{x^2y^2}{x^3+y^3}$ על $A=\{(x,y):\ x^3+y^3\ne0\}$.
+
+      (א) הוכיחו ש-$A=\{(x,y):\ y\ne-x\}$ ושהראשית נקודת הצטברות של $A$.
+
+      (ב) הראו שהגבול של $f$ לאורך כל ישר דרך הראשית שמוכל (בלי הראשית) ב-$A$ הוא $0$.
+
+      (ג) חשבו את הגבול של $f$ לאורך המסילה $y=-x+x^2$, $x\to0^+$, והכריעו אם ל-$f$ יש גבול בראשית.
+    answer: >-
+      (ב) על $y=mx$: $\frac{m^2x}{1+m^3}\to0$. (ג) $f=\frac{(x-1)^2}{x^2-3x+3}\to\frac13$; אין גבול. (ועל $y=-x+x^3$
+      אפילו $f\to\infty$.)
+    solution:
+      - kind: idea
+        text: >-
+          המכנה מתאפס על כל הישר $y=-x$, וליד הישר הזה הוא קטן מאוד. מסילה שמתקרבת לראשית **צמוד** לישר הזה מגדילה את
+          $f$.
+      - kind: step
+        text: >-
+          (א) $x^3+y^3=(x+y)(x^2-xy+y^2)$, והגורם השני הוא
+          $\big(x-\frac y2\big)^2+\frac34y^2$, שמתאפס רק בראשית. לכן $x^3+y^3=0$ אם ורק אם $y=-x$. הנקודות $(\frac1k,0)$
+          ב-$A$, שונות מהראשית ושואפות אליה: $(0,0)\in A'$ (הגדרה 7.2.2).
+      - kind: computation
+        text: >-
+          (ב) הישרים שמוכלים ב-$A$ (בלי הראשית) הם $y=mx$ עם $m\ne-1$, והציר $x=0$. על $y=mx$ עם $x\ne0$:
+          $f=\frac{m^2x^4}{x^3(1+m^3)}=\frac{m^2x}{1+m^3}\to0$. על $x=0$, $f=0$.
+      - kind: computation
+        text: >-
+          (ג) עם $y=x(x-1)$: $x+y=x^2$, $x^2-xy+y^2=x^2\big(x^2-3x+3\big)$ ו-$x^2y^2=x^4(x-1)^2$. לכן, ל-$0<x<1$,
+          $f=\frac{x^4(x-1)^2}{x^2\cdot x^2(x^2-3x+3)}=\frac{(x-1)^2}{x^2-3x+3}\to\frac13$.
+      - kind: theorem
+        text: >-
+          המסילה $(t,\ -t+t^2)$ שייכת ל-$A$ (כי $x+y=t^2\ne0$), שואפת לראשית ונותנת $\frac13$, והמסילה $(t,0)$ נותנת $0$.
+          לפי מסקנה 7.3.1 אין גבול.
+      - kind: check
+        text: >-
+          מספרית: ב-$x=0.01$ הערך $0.329989$, וב-$x=10^{-4}$ הערך $0.333300$. ועל $y=-x+x^3$ אותו חישוב נותן
+          $f=\frac{(x^2-1)^2}{x(x^4-3x^2+3)}\to\infty$: $f$ אפילו אינה חסומה ליד הראשית.
+      - kind: result
+        text: >-
+          הגבול לאורך כל ישר $0$, ולאורך $y=-x+x^2$ הוא $\frac13$: אין גבול בראשית.
+
+challenge:
+  - id: W-7.3-c1
+    stars: 1
+    objectives: [OBJ-7.3-3]
+    prompt: >-
+      תהי $A=\{(x,y)\in\mathbb{R}^2:\ x>0,\ 0<y<x^2\}$.
+
+      (א) הוכיחו שכל ישר דרך הראשית מכיל קטע סביב הראשית שכולו מחוץ ל-$A$.
+
+      (ב) נגדיר $f=1$ על $A$ ו-$f=0$ מחוץ ל-$A$. לכל $h\in\mathbb{R}^2$ נגדיר $g_h(t)=f(th)$. הוכיחו שכל $g_h$ רציפה
+      ב-$0$, ושבכל זאת $f$ אינה רציפה בראשית.
+    answer: >-
+      (א) ישר עם שיפוע $m>0$ מחוץ ל-$A$ כש-$|x|<m$; שאר הישרים מחוץ ל-$A$ כולם. (ב) $g_h=0$ ליד $0$; הנקודות
+      $(t,\frac{t^2}2)\in A$ שואפות לראשית.
+    solution:
+      - kind: idea
+        text: >-
+          $A$ הוא "קרן" דקה בין ציר $x$ לפרבולה $y=x^2$, שמשיקה לציר בראשית. ישר עם שיפוע חיובי $m$ נמצא ליד הראשית
+          **מעל** הפרבולה, כי $mx>x^2$ ל-$0<x<m$; ישר אחר בכלל לא נכנס לרביע שבו $A$.
+      - kind: step
+        text: >-
+          (א) **1.** הציר $x=0$ מחוץ ל-$A$ (שם לא $x>0$). ישר $y=mx$ עם $m\le0$: לנקודות עם $x>0$, $y=mx\le0$, ולכן לא
+          $y>0$; ולנקודות עם $x\le0$ לא $x>0$. כל הישר מחוץ ל-$A$.
+      - kind: step
+        text: >-
+          **2.** ישר $y=mx$ עם $m>0$: לנקודות עם $0<x<m$, $x^2<mx=y$, ולכן לא $y<x^2$; ולנקודות עם $x\le0$ לא $x>0$.
+          לכן החלק של הישר עם $|x|<m$, קטע סביב הראשית, מחוץ ל-$A$.
+      - kind: step
+        text: >-
+          (ב) **3.** אם $h=0$, $g_h\equiv f(0,0)=0$. אחרת $t\mapsto th$ עובר על הישר דרך הראשית בכיוון $h=(h_1,h_2)$. אם
+          $h_1=0$ או $\frac{h_2}{h_1}\le0$, לפי שלב 1 $th\notin A$ לכל $t$. אחרת הישר הוא $y=mx$ עם $m=\frac{h_2}{h_1}>0$,
+          ולפי שלב 2 $th\notin A$ לכל $|t|<\tau=\frac m{|h_1|}$. בכל המקרים $g_h(t)=0=g_h(0)$ בסביבה של $0$, ולכן $g_h$
+          רציפה ב-$0$.
+      - kind: step
+        text: >-
+          **4.** לכל $t>0$, $0<\frac{t^2}2<t^2$, ולכן $(t,\frac{t^2}2)\in A$ ו-$f(t,\frac{t^2}2)=1$. המסילה הזו שונה מהראשית
+          ושואפת אליה. אילו $f$ הייתה רציפה בראשית, לפי טענה 7.2.5 (ג) היה $\lim f=f(0,0)=0$, ולפי מסקנה 7.3.1 הגבול לאורך
+          המסילה היה $0$; אבל הוא $1$. לכן $f$ אינה רציפה בראשית.
+      - kind: check
+        text: >-
+          זו טענה 7.3.7 (ג) בגרסה "קיצונית": רציפות לאורך כל ישר (אפילו קבועה ליד $0$ על כל ישר) אינה רציפות. השוו
+          ל-$\frac{x^2y}{x^4+y^2}$: שם $f$ רק שואפת ל-$0$ על כל ישר, כאן היא $0$ ממש.
+      - kind: result
+        text: >-
+          (א) הוכח; (ב) כל $g_h$ רציפה ב-$0$, ו-$f$ אינה רציפה בראשית.
+    source:
+      name: 'M. Spivak, Calculus on Manifolds (statement as reproduced in M. Chien, "Spivak Solutions", 2024)'
+      year: 1965
+      problem: 'Problem 1-26'
+      url: 'https://maxlchien.github.io/downloads/Spivak%20Solutions%20Only.pdf'
+      verified: '2026-12-09'
+      adapted: true
+    # Statement checked in the PDF's text on 2026-12-09: "Let A = {(x,y) ∈ R²: x > 0 and 0 < y < x²}. (a) Show that every
+    # straight line through (0,0) contains an interval around (0,0) which is in R² − A. (b) Define f … g_h(t) = f(th).
+    # Show that each g_h is continuous at 0, but f is not continuous at (0,0)." The solution here is this workbook's.
+
+  - id: W-7.3-c2
+    stars: 1
+    objectives: [OBJ-7.3-3]
+    prompt: >-
+      תהי $f:[0,1]^2\to\mathbb{R}$. נאמר ש-$f$ רציפה ב-$x$ **במידה שווה ב-$y$** אם לכל $x_0\in[0,1]$ ולכל
+      $\varepsilon>0$ יש $\delta>0$ כך שלכל $x\in[0,1]$ עם $|x-x_0|<\delta$ ולכל $y\in[0,1]$:
+      $|f(x,y)-f(x_0,y)|<\varepsilon$.
+
+      (א) נניח ש-$f$ רציפה ב-$x$ במידה שווה ב-$y$, ושלכל $x_0\in[0,1]$ הפונקציה $y\mapsto f(x_0,y)$ רציפה על
+      $[0,1]$. הוכיחו ש-$f$ רציפה על $[0,1]^2$.
+
+      (ב) הראו שהמילים "במידה שווה ב-$y$" נחוצות: עבור $f=\frac{xy}{x^2+y^2}$ על $[0,1]^2$ (ו-$f(0,0)=0$), רציפה בכל
+      משתנה בנפרד, התנאי נכשל ב-$x_0=0$.
+    answer: >-
+      (א) אי-שוויון המשולש דרך הנקודה $(x_0,y)$. (ב) $|f(x,x)-f(0,x)|=\frac12$ לכל $x>0$.
+    solution:
+      - kind: idea
+        text: >-
+          כדי לעבור מ-$(x_0,y_0)$ ל-$(x,y)$ עוברים דרך $(x_0,y)$: קודם במאונך (רציפות ב-$y$ על הקו $x=x_0$), ואחר כך
+          באופקי. הצעד האופקי נעשה בגובה $y$ **משתנה**, ולכן צריך $\delta$ אחד לכל $y$: זו האחידות.
+      - kind: step
+        text: >-
+          (א) **1.** תהי $(x_0,y_0)\in[0,1]^2$ ו-$\varepsilon>0$. לפי האחידות יש $\delta_1>0$ כך ש-$|x-x_0|<\delta_1$
+          גורר $|f(x,y)-f(x_0,y)|<\frac\varepsilon2$ לכל $y\in[0,1]$.
+      - kind: step
+        text: >-
+          **2.** $y\mapsto f(x_0,y)$ רציפה ב-$y_0$: יש $\delta_2>0$ כך ש-$|y-y_0|<\delta_2$ גורר
+          $|f(x_0,y)-f(x_0,y_0)|<\frac\varepsilon2$.
+      - kind: step
+        text: >-
+          **3.** עם $\delta=\min(\delta_1,\delta_2)$: אם $\|(x,y)-(x_0,y_0)\|<\delta$, אז לפי טענה 7.1.4 $|x-x_0|<\delta_1$
+          ו-$|y-y_0|<\delta_2$, ולפי אי-שוויון המשולש
+          $|f(x,y)-f(x_0,y_0)|\le|f(x,y)-f(x_0,y)|+|f(x_0,y)-f(x_0,y_0)|<\varepsilon$. לכן $f$ רציפה ב-$(x_0,y_0)$ (הגדרה
+          7.2.4).
+      - kind: step
+        text: >-
+          (ב) **4.** $f$ רציפה בכל משתנה בנפרד (טענה 7.3.7 (ב), מצומצמת ל-$[0,1]^2$). ב-$x_0=0$: $f(0,y)=0$ לכל $y$, ולכל
+          $x\in(0,1]$, עם $y=x$, $|f(x,x)-f(0,x)|=\frac12$. לכן עבור $\varepsilon=\frac12$ אין $\delta$ שמתאים לכל $y$:
+          התנאי נכשל, וכמו שצריך, $f$ אינה רציפה בראשית.
+      - kind: check
+        text: >-
+          איפה השתמשנו בכל הנחה: האחידות בשלב 1 (ה-$y$ של שלב 3 אינו ידוע מראש), והרציפות ב-$y$ בשלב 2, רק על הקו
+          $x=x_0$. ההוכחה עובדת על כל מלבן $I\times J$ של קטעים, לא רק $[0,1]^2$: מה שצריך הוא שהנקודה $(x_0,y)$
+          תהיה בתחום.
+      - kind: result
+        text: >-
+          (א) $f$ רציפה על $[0,1]^2$; (ב) בלי האחידות זה נכשל, עם $\frac{xy}{x^2+y^2}$.
+    source:
+      name: 'University of British Columbia, Mathematics 226 (Advanced Calculus I), Sessional Examination'
+      year: 2001
+      problem: 'Problem 9'
+      url: 'https://oldwww.math.ubc.ca/Ugrad/pastExams/Files/226_2001WT1.pdf'
+      verified: '2026-12-09'
+      adapted: true
+    # Read in full on 2026-12-09 ("Sessional Examinations - December 2001, Mathematics 226, Advanced Calculus I",
+    # Problem 9, [12] marks). The source's (a) is our (ב) and its (b) is our (א). Its (b) literally assumes "for each
+    # y0 ∈ [0,1] is x ↦ f(x,y) continuous", which the uniformity already gives; the hypothesis the proof needs, and the
+    # one used here, is continuity of y ↦ f(x0, y) for each x0.

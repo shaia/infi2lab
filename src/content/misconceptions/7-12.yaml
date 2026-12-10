@@ -1,0 +1,75 @@
+# Misconceptions first detected in lesson 7.12 (the mean value theorem in ℝⁿ). Ported from advinfilab
+# misconceptions/5-6.yaml (MC-c5-* renamed MC-c7-*): mvt-segment-needed, mvt-midpoint, mvt-vector-equality,
+# mvt-coordinatewise. Rewritten: mvi-wrong-bound (no operator norm: "a supremum along the segment of the right
+# quantity"), zero-derivative-nonconvex (was zero-derivative-disconnected: this course proves the result on convex
+# sets) and mvt-nonconvex (its example is the function ±1 on {x ≠ 0}, since the polar angle of advinfilab 5.6.6 stays
+# there).
+- id: MC-c7-mvt-segment-needed
+  title: שוכחים שמשפט הערך הממוצע מדבר על נקודה פנימית של קטע שמוכל בתחום
+  belief: >-
+    הנקודה $c$ במשפט הערך הממוצע יכולה להיות בכל מקום בתחום, או בקצה הקטע; ואין צורך שהקטע $[a,b]$ יהיה בתחום.
+  truth: >-
+    המשפט: אם $[a,b]\subseteq U$, יש $c=a+\tau(b-a)$ עם $0<\tau<1$ כך ש-$f(b)-f(a)=\langle\nabla f(c),b-a\rangle$. הנקודה
+    על הקטע ובפנים שלו, וההוכחה עוברת דרך $\varphi(t)=f(a+t(b-a))$, שמוגדרת על כל $[0,1]$ רק כשהקטע כולו בתחום.
+  remedy: { lesson: '7.12', anchor: mvt, label: 'משפט הערך הממוצע על קטע' }
+
+- id: MC-c7-mvt-midpoint
+  title: חושבים שהנקודה במשפט הערך הממוצע היא אמצע הקטע
+  belief: >-
+    במשפט הערך הממוצע אפשר תמיד לקחת את אמצע הקטע.
+  truth: >-
+    המשפט מבטיח קיום בלבד. האמצע עובד כש-$\varphi(t)=f(a+t(b-a))$ ריבועית (למשל $f$ פולינום ממעלה 2, טענה 7.12.4),
+    כי אז $\varphi(1)-\varphi(0)=\varphi'(\frac12)$; ל-$x^3-y^2$ על הקטע מ-$(0,0)$ ל-$(1,1)$ הנקודה היחידה היא
+    $\tau=\frac23$.
+  remedy: { lesson: '7.12', anchor: quadratic, label: 'משפט הערך הממוצע: קיום, לא מיקום' }
+
+- id: MC-c7-mvt-vector-equality
+  title: מפעילים שוויון ערך ממוצע על פונקציה וקטורית
+  belief: >-
+    לכל $f:U\to\mathbb{R}^m$ יש $c$ על הקטע עם $f(b)-f(a)=J_f(c)(b-a)$, כי זה נכון לכל רכיב.
+  truth: >-
+    לכל רכיב יש נקודה משלו, ובדרך כלל אין נקודה משותפת. $\gamma(t)=(\cos t,\sin t)$ על $[0,2\pi]$: ההפרש $0$
+    ו-$\|\gamma'\|\equiv1$ (טענה 7.12.5). מה שנכון לפונקציות וקטוריות הוא אי-השוויון
+    $\|f(b)-f(a)\|\le\sup_{c\in[a,b]}\|J_f(c)(b-a)\|$ (משפט 7.12.6).
+  remedy: { lesson: '7.12', anchor: vector, label: 'אין שוויון ערך ממוצע לפונקציות וקטוריות' }
+
+- id: MC-c7-mvt-coordinatewise
+  title: מוכיחים את משפט הערך הממוצע קואורדינטה אחר קואורדינטה
+  belief: >-
+    מפעילים את משפט לגרנז' על כל משתנה בנפרד ומקבלים נקודה אחת $c$ על הקטע.
+  truth: >-
+    צעדים מקבילים לצירים נותנים נקודה אחרת לכל קואורדינטה, ובדרך כלל לא על הקטע $[a,b]$. ההוכחה הנכונה מפעילה את
+    לגרנז' פעם אחת, על $\varphi(t)=f(a+t(b-a))$, ואת למה 7.9.3 על $\varphi'$.
+  remedy: { lesson: '7.12', anchor: mvt-proof, label: 'הוכחת משפט הערך הממוצע: הצמצום לקטע' }
+
+- id: MC-c7-mvi-wrong-bound
+  title: לוקחים קבוע לא נכון באי-שוויון הערך הממוצע
+  belief: >-
+    באי-שוויון הערך הממוצע אפשר לחסום בנגזרת בנקודה אחת או באינפימום שלה לאורך הקטע; או שנורמת פרובניוס של
+    מטריצה היא האיבר הגדול שלה בערך מוחלט, או סכום החסמים של הרכיבים.
+  truth: >-
+    החסם הוא סופרמום **לאורך כל הקטע**: $\sup_{c\in[a,b]}\|J_f(c)(b-a)\|$, או החסם הגס יותר
+    $\sup_{c\in[a,b]}\|J_f(c)\|_F\,\|b-a\|$. ל-$f(x)=x^2$ על $[0,1]$, $f'(0)=0$ ו-$\inf|f'|=0$, ובכל זאת $f(1)-f(0)=1$. ונורמת
+    פרובניוס היא שורש סכום הריבועים של **כל** האיברים (למה 7.6.5).
+  remedy: { lesson: '7.12', anchor: inequality, label: 'אי-שוויון הערך הממוצע' }
+
+- id: MC-c7-zero-derivative-nonconvex
+  title: חושבים שדיפרנציאל אפס גורר קביעות על כל קבוצה פתוחה
+  belief: >-
+    אם $Df\equiv0$ על קבוצה פתוחה $U$, $f$ קבועה על $U$.
+  truth: >-
+    מסקנה 7.12.8 דורשת ש-$U$ תהיה גם קמורה: היא משווה ערכים לאורך קטעים בתוך $U$. על $\{x\ne0\}$ הפונקציה ששווה 1
+    ב-$x>0$ ו-$-1$ ב-$x<0$ מקיימת $Df\equiv0$ ואינה קבועה (טענה 7.12.9). על קבוצה פתוחה כללית $f$ קבועה על כל תת-קבוצה
+    קמורה שלה, למשל על כל כדור בתוכה.
+  remedy: { lesson: '7.12', anchor: zero-derivative, label: 'דיפרנציאל אפס על קבוצה פתוחה וקמורה' }
+
+- id: MC-c7-mvt-nonconvex
+  title: הופכים חסם על הגרדיאנט לתנאי ליפשיץ בקבוצה לא קמורה
+  belief: >-
+    אם $\|\nabla f\|\le M$ (או $\|J_f\|_F\le M$) בכל נקודה של קבוצה פתוחה $U$, אז $f$ מקיימת ב-$U$ תנאי ליפשיץ עם
+    הקבוע $M$.
+  truth: >-
+    אי-שוויון הערך הממוצע חל על קטעים בתוך $U$, ולכן החסם עובר לתנאי ליפשיץ על קבוצה **קמורה** (מסקנה 7.12.7). על
+    $\{x\ne0\}$ הפונקציה ששווה 1 ב-$x>0$ ו-$-1$ ב-$x<0$ מקיימת $\nabla f=0$, ובכל זאת
+    $|f(\varepsilon,0)-f(-\varepsilon,0)|=2$ בין נקודות במרחק $2\varepsilon$: אין לה תנאי ליפשיץ עם אף קבוע.
+  remedy: { lesson: '7.12', anchor: nonconvex, label: 'בלי קמירות החסם אינו עובר' }

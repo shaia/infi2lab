@@ -1,0 +1,275 @@
+# Lesson 7.7 — directional derivatives, the Jacobian matrix, and deciding differentiability.
+# Objectives (src/course.ts):
+#   OBJ-7.7-1  a differentiable function has every directional derivative, and Df(a) is given by the Jacobian matrix
+#   OBJ-7.7-2  decide from the definition whether a function is differentiable at a point, incl. partials without it
+# Ported from advinfilab questions/ch5/5-3.yaml: Q-5.3-jacobian, dir, candidate, gateaux (its function replaced by the
+# region 0 < y < x², so that it does not repeat 7.7.3(ד)), cubic (its function replaced by xy²/(x² + y²), so that the
+# key is not the 27/125 of 7.7.3(ב)) and decide (its five functions replaced, so that none is a result of 7.7.3).
+# Q-5.3-sqrt is not ported: it is pred-7-7 and 7.7.3(א) word for word; Q-7.7-cuberoot takes its place. New: shape,
+# cuberoot, wrong-candidate. The questions on the definition, uniqueness and continuity are lesson 7.6's.
+# Numbers recomputed with sympy on 2026-12-09: J of (x²y, x + y³) at (2, 1) = [[4, 4], [1, 3]], J·(1, −1) = (0, −2),
+# Jᵀ·(1, −1) = (3, 1); 2·3/5 − 4/5 = 2/5; for xy²/(x² + y²): D_v at (3/5, 4/5) = 48/125, along (3, 4) 48/25;
+# (x²y)^{1/3} on the diagonal: ratio 1/√2; ∛(x³ + y³): D_v at (1, 1)/√2 = 2^{−1/6} ≈ 0.891 against J·v = √2;
+# x²y/(x² + y²): D_v at (3/5, 4/5) = 36/125.
+chapter: 7
+questions:
+  - id: Q-7.7-shape
+    type: mc
+    objectives: [OBJ-7.7-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f:\mathbb{R}^3\to\mathbb{R}^2$, $f=(f_1,f_2)$, דיפרנציאבילית בנקודה $a$. מה נכון לגבי מטריצת יעקובי $J_f(a)$?
+    choices:
+      - text: 'היא מטריצה $2\times3$: שורה לכל אחד משני הרכיבים, עמודה לכל אחד משלושת המשתנים, ו-$Df(a)h=J_f(a)h$ לכל $h\in\mathbb{R}^3$'
+        correct: true
+        feedback: >-
+          נכון. בשורה $i$ ובעמודה $j$ עומדת $\frac{\partial f_i}{\partial x_j}(a)$. הכפל של מטריצה $2\times3$ בווקטור
+          באורך 3 נותן וקטור ב-$\mathbb{R}^2$, בדיוק כמו $Df(a)h$ (משפט 7.7.1(ב)).
+      - text: 'היא מטריצה $3\times2$: שורה לכל משתנה, ובה הנגזרות של שני הרכיבים לפי המשתנה הזה'
+        feedback: >-
+          זו המטריצה המשוחלפת. מטריצה $3\times2$ פועלת על וקטורים באורך 2, אבל הצעד $h$ הוא ב-$\mathbb{R}^3$. שורה לכל
+          **רכיב**, עמודה לכל **משתנה**.
+        misconception: MC-c7-jacobian-transpose
+      - text: 'היא מטריצה ריבועית $3\times3$, כי הדיפרנציאל פועל על וקטורים ב-$\mathbb{R}^3$'
+        feedback: >-
+          מספר העמודות הוא אכן 3, מספר המשתנים. אבל מספר השורות הוא מספר הרכיבים של $f$, כלומר 2: התוצאה $Df(a)h$
+          היא וקטור ב-$\mathbb{R}^2$.
+        misconception: MC-c7-jacobian-transpose
+
+  - id: Q-7.7-jacobian
+    type: numeric
+    objectives: [OBJ-7.7-1]
+    level: basic
+    prompt: >-
+      תהי $f(x,y)=(x^2y,\ x+y^3)$, דיפרנציאבילית בכל נקודה (נתון). חשבו את הרכיב **השני** של $Df(2,1)h$ עבור
+      $h=(1,-1)$.
+    answer: -2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $J_f=\begin{pmatrix}2xy & x^2\\ 1 & 3y^2\end{pmatrix}$, וב-$(2,1)$:
+      $J_f(2,1)=\begin{pmatrix}4&4\\1&3\end{pmatrix}$. לפי משפט 7.7.1(ב), $Df(2,1)h=J_f(2,1)h$, והשורה השנייה כפול
+      $h$ היא $1\cdot1+3\cdot(-1)=-2$.
+    wrongFeedback: >-
+      שורה $i$ של מטריצת יעקובי היא הנגזרות החלקיות של הרכיב $f_i$:
+      $\left(\frac{\partial f_i}{\partial x},\frac{\partial f_i}{\partial y}\right)$. בנו את המטריצה, הציבו $(2,1)$
+      וכפלו ב-$h$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          זה מתקבל מהמטריצה המשוחלפת: בשחלוף השורה השנייה היא $(4,3)$, ו-$4-3=1$. שורה $i$ שייכת לרכיב $f_i$,
+          ועמודה $j$ למשתנה $x_j$.
+        misconception: MC-c7-jacobian-transpose
+      - value: 0
+        feedback: >-
+          0 הוא הרכיב **הראשון**, $4\cdot1+4\cdot(-1)$. הרכיב השני בא מהשורה השנייה, של $f_2=x+y^3$.
+        misconception: MC-c7-jacobian-transpose
+
+  - id: Q-7.7-dir
+    type: numeric
+    objectives: [OBJ-7.7-1]
+    level: mid
+    prompt: >-
+      $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית בנקודה $a$, עם $\frac{\partial f}{\partial x}(a)=2$ ו-$\frac{\partial f}{\partial y}(a)=-1$.
+      חשבו את $D_vf(a)$ עבור $v=\left(\tfrac35,\tfrac45\right)$. תשובה מדויקת (שבר או מספר עשרוני מדויק).
+    answer: 0.4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי משפט 7.7.1(ג), $D_vf(a)=v_1\frac{\partial f}{\partial x}(a)+v_2\frac{\partial f}{\partial y}(a)=2\cdot\tfrac35+(-1)\cdot\tfrac45=\tfrac25$.
+      ההוכחה: מציבים $h=tv$ בהגדרה, $\frac{f(a+tv)-f(a)}{t}=Df(a)v+\frac{r(tv)}{t}\to Df(a)v$.
+    wrongFeedback: >-
+      הנגזרת הכיוונית של פונקציה דיפרנציאבילית היא $Df(a)v=J_f(a)v$: צירוף של הנגזרות החלקיות עם המקדמים $v_1,v_2$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          זה $2\cdot3+(-1)\cdot4$, עם $(3,4)$ במקום וקטור היחידה $\left(\tfrac35,\tfrac45\right)$: גדול פי 5.
+        misconception: MC-c7-nonunit-direction
+      - value: 1
+        feedback: >-
+          זה $2+(-1)$, כלומר הכיוון $(1,1)$, בלי נרמול ובלי קשר לכיוון הנתון.
+        misconception: MC-c7-nonunit-direction
+
+  - id: Q-7.7-candidate
+    type: mc
+    objectives: [OBJ-7.7-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לפונקציה $f:\mathbb{R}^2\to\mathbb{R}$ שתי הנגזרות החלקיות קיימות ב-$a$. איזו טענה נכונה?
+    choices:
+      - text: 'אם $f$ דיפרנציאבילית ב-$a$, אז בהכרח $Df(a)h=\frac{\partial f}{\partial x}(a)h_1+\frac{\partial f}{\partial y}(a)h_2$; לכן יש מועמד יחיד, ובודקים רק אותו'
+        correct: true
+        feedback: >-
+          נכון. $Df(a)e_i=D_{e_i}f(a)=\frac{\partial f}{\partial x_i}(a)$ (משפט 7.7.1). זה המתכון: בונים את המועמד
+          מהנגזרות החלקיות, ובודקים אם $\frac{|f(a+h)-f(a)-J_f(a)h|}{\|h\|}\to0$.
+      - text: '$f$ דיפרנציאבילית ב-$a$, ו-$Df(a)$ נתון על ידי הנגזרות החלקיות'
+        feedback: >-
+          קיום נגזרות חלקיות אינו גורר דיפרנציאביליות: ל-$\frac{x^3}{x^2+y^2}$ (ו-0 בראשית) הנגזרות החלקיות בראשית
+          $1$ ו-$0$, אבל $D_vf(0)=v_1^3\ne v_1$ לרוב הכיוונים.
+        misconception: MC-c7-partials-imply-differentiable
+      - text: 'ייתכנו כמה העתקות לינאריות שמקיימות את ההגדרה, וצריך לבדוק את כולן'
+        feedback: >-
+          הדיפרנציאל יחיד (משפט 7.6.2): ההפרש של שני מועמדים הוא העתקה לינארית שקטנה ביחס ל-$\|h\|$, ולכן אפס.
+        misconception: MC-c7-differential-not-unique
+      - text: '$Df(a)$ הוא המספר $\frac{\partial f}{\partial x}(a)a_1+\frac{\partial f}{\partial y}(a)a_2$'
+        feedback: >-
+          הדיפרנציאל אינו מספר, וגם אינו מופעל על הנקודה $a$: הוא העתקה לינארית שפועלת על **צעדים** $h$.
+        misconception: MC-c7-differential-is-value
+
+  - id: Q-7.7-cuberoot
+    type: twotier
+    objectives: [OBJ-7.7-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תהי $f(x,y)=\sqrt[3]{x^2y}$ (שורש שלישי ממשי, מוגדר גם למספרים שליליים). האם $f$ דיפרנציאבילית ב-$(0,0)$?
+    choices:
+      - text: לא
+        correct: true
+        feedback: 'נכון. הנגזרות החלקיות קיימות, אבל למועמד היחיד אין שארית קטנה ביחס ל-$\|h\|$.'
+      - text: כן
+        feedback: >-
+          המועמד היחיד הוא $T=0$, ועל האלכסון $f(t,t)=\sqrt[3]{t^3}=t$, כך שהשגיאה $|t|$ אינה קטנה ביחס
+          ל-$\|(t,t)\|=\sqrt2\,|t|$.
+        misconception: MC-c7-partials-imply-differentiable
+    reasons:
+      - text: 'הנגזרות החלקיות בראשית 0, ולכן המועמד היחיד הוא $T=0$; אבל $\frac{|f(t,t)-0|}{\|(t,t)\|}=\frac{1}{\sqrt2}$ לכל $t\ne0$, שאינו שואף ל-0'
+        correct: true
+        feedback: >-
+          בדיוק: זה המתכון (מסקנה 7.7.2). $f(t,0)=f(0,t)=0$ נותן נגזרות חלקיות 0, והיחס בין השגיאה ל-$\|h\|$ קבוע על
+          האלכסון, ולפי מסקנה 7.3.1 אינו שואף ל-0.
+      - text: 'הנגזרות החלקיות קיימות ושוות 0, ולכן $Df(0)=0$'
+        feedback: >-
+          זה מוכיח רק מה המועמד. אחר כך חייבים לבדוק את השארית, וכאן היא $|t|$ על האלכסון, $\frac1{\sqrt2}$ כפול
+          $\|(t,t)\|$.
+        misconception: MC-c7-partials-imply-differentiable
+      - text: 'לפי כללי הגזירה $\frac{\partial f}{\partial x}=\frac{2y}{3\sqrt[3]{x\,y^2}}$, שאינה מוגדרת ב-$(0,0)$, ולכן הנגזרת החלקית בראשית אינה קיימת'
+        feedback: >-
+          הנוסחה תקפה רק היכן שכללי הגזירה הופעלו, מחוץ לצירים. בראשית מחשבים מההגדרה: $\frac{f(t,0)-f(0,0)}{t}=0$,
+          ולכן $\frac{\partial f}{\partial x}(0,0)=0$ קיימת. המסקנה "לא" נכונה, אבל מסיבה אחרת.
+        misconception: MC-c7-formula-at-point
+
+  - id: Q-7.7-wrong-candidate
+    type: mc
+    objectives: [OBJ-7.7-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      ל-$f:\mathbb{R}^2\to\mathbb{R}$ ידוע ש-$\frac{\partial f}{\partial x}(0,0)=2$ ו-$\frac{\partial f}{\partial y}(0,0)=0$.
+      סטודנטית בדקה את ההעתקה $T(h_1,h_2)=h_1+h_2$ ומצאה שהמנה $\frac{|f(h)-f(0)-Th|}{\|h\|}$ אינה שואפת ל-0. מה נובע
+      מזה?
+    choices:
+      - text: 'שום דבר על הדיפרנציאביליות של $f$: אם $f$ דיפרנציאבילית, הדיפרנציאל חייב להיות $h\mapsto2h_1$, ואת המועמד הזה עוד לא בדקו'
+        correct: true
+        feedback: >-
+          נכון. לפי מסקנה 7.7.2, המועמד היחיד הוא $J_f(0)h=2h_1$. $T$ אינה המועמד הזה, ולכן הכישלון שלה צפוי מראש
+          ואינו מלמד דבר. צריך לבדוק את $h\mapsto2h_1$.
+      - text: '$f$ אינה דיפרנציאבילית בראשית: מצאנו העתקה לינארית שאינה מקיימת את ההגדרה'
+        feedback: >-
+          ההגדרה דורשת שתהיה **העתקה אחת** שעובדת. כישלון של העתקה אחרת אינו שולל את קיומה. רק הכישלון של המועמד
+          היחיד, $J_f(0)$, מוכיח אי-דיפרנציאביליות.
+        misconception: MC-c7-any-candidate
+      - text: '$f$ דיפרנציאבילית בראשית עם $Df(0)h=2h_1$, כי שתי הנגזרות החלקיות קיימות'
+        feedback: >-
+          קיום הנגזרות החלקיות נותן רק את המועמד. ל-$\sqrt{|xy|}$ שתיהן קיימות, והיא אינה דיפרנציאבילית בראשית
+          (טענה 7.7.3(א)). צריך לבדוק את השארית של $h\mapsto2h_1$.
+        misconception: MC-c7-partials-imply-differentiable
+
+  - id: Q-7.7-cubic
+    type: numeric
+    objectives: [OBJ-7.7-2]
+    level: exam
+    prompt: >-
+      תהי $f(x,y)=\frac{xy^2}{x^2+y^2}$ כש-$(x,y)\ne(0,0)$, ו-$f(0,0)=0$. חשבו מההגדרה את $D_vf(0,0)$ עבור
+      $v=\left(\tfrac35,\tfrac45\right)$. תשובה מדויקת (שבר, למשל בכתיב 7/20).
+    answer: 0.384
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לכל $t\ne0$, $\frac{f(tv)}{t}=\frac{t^3v_1v_2^2}{t\cdot t^2(v_1^2+v_2^2)}=v_1v_2^2=\frac35\cdot\frac{16}{25}=\frac{48}{125}$.
+      אילו $f$ הייתה דיפרנציאבילית, לפי משפט 7.7.1(ג) הנגזרת הייתה $J_f(0)v=0\cdot v_1+0\cdot v_2=0$ (כי $f=0$ על
+      שני הצירים). כיוון ש-$\frac{48}{125}\ne0$, $f$ **אינה** דיפרנציאבילית בראשית, אף שהיא רציפה
+      ($|f|\le|x|$) ויש לה נגזרת בכל כיוון.
+    wrongFeedback: >-
+      כתבו את המנה $\frac{f(tv)-f(0)}{t}$, צמצמו את החזקות של $t$, והשתמשו ב-$v_1^2+v_2^2=1$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          0 הוא $J_f(0)v$, מהנגזרות החלקיות. הנוסחה $D_vf(a)=J_f(a)v$ תקפה רק לפונקציה דיפרנציאבילית, וזה בדיוק מה
+          שלא ידוע. חשבו מההגדרה.
+        misconception: MC-c7-partials-imply-differentiable
+      - value: 1.92
+        feedback: >-
+          זה $\frac{48}{25}$, הנגזרת לאורך הווקטור $(3,4)$, שאינו וקטור יחידה: גדולה פי 5 (טענה 7.4.3(ב)).
+        misconception: MC-c7-nonunit-direction
+    explanation: >-
+      זו הדרך הקצרה להוכיח אי-דיפרנציאביליות, שלב (1) של המתכון: אם $D_vf(a)\ne J_f(a)v$ בכיוון אחד, $f$ אינה
+      דיפרנציאבילית ב-$a$.
+
+  - id: Q-7.7-decide
+    type: multi
+    objectives: [OBJ-7.7-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      אילו מהפונקציות הבאות (כולן מוגדרות 0 בראשית) דיפרנציאביליות ב-$(0,0)$? סמנו את כולן.
+    choices:
+      - text: '$\frac{x^4}{x^2+y^2}$'
+        correct: true
+        feedback: >-
+          נכון. $f(t,0)=t^2$ ו-$f(0,t)=0$, ולכן הנגזרות החלקיות 0 והמועמד $T=0$. ו-$\frac{x^4}{x^2+y^2}\le x^2\le\|h\|^2$,
+          ולכן $\frac{|f(h)|}{\|h\|}\le\|h\|\to0$ (טענה 7.3.4).
+      - text: '$|x|\,y$'
+        correct: true
+        feedback: >-
+          נכון, למרות הערך המוחלט. $f=0$ על הצירים, ולכן המועמד $T=0$, ו-$|f(h)|=|h_1h_2|\le\frac12\|h\|^2$, כך
+          ש-$\frac{|f(h)|}{\|h\|}\le\frac12\|h\|\to0$.
+      - text: '$\sqrt[3]{x^3+y^3}$'
+        feedback: >-
+          לא. $f(t,0)=f(0,t)=t$, ולכן $J_f(0)=(1\ \ 1)$. אבל $f(tv)=t\sqrt[3]{v_1^3+v_2^3}$, ובכיוון $\frac1{\sqrt2}(1,1)$
+          $D_vf(0)=2^{-1/6}\approx0.891$, ואילו $J_f(0)v=\sqrt2$. שלב (1) של המתכון נכשל.
+        misconception: MC-c7-partials-imply-differentiable
+      - text: '$\frac{x^2y}{x^2+y^2}$'
+        feedback: >-
+          לא. היא רציפה ($|f|\le|y|$), הנגזרות החלקיות 0, אבל $D_vf(0)=v_1^2v_2$, שאינו 0 מחוץ לצירים (למשל
+          $\frac{36}{125}$ בכיוון $(\frac35,\frac45)$). הנגזרות הכיווניות אינן תלויות לינארית בכיוון.
+        misconception: MC-c7-partials-imply-differentiable
+      - text: '$\sqrt{|x|}$'
+        feedback: >-
+          לא. היא רציפה, אבל $\frac{f(t,0)-f(0,0)}{t}=\frac{\sqrt{|t|}}{t}$ אינה חסומה ליד 0, ולכן $\frac{\partial f}{\partial x}(0,0)$
+          אינה קיימת, ולפי משפט 7.7.1(ב) $f$ אינה דיפרנציאבילית.
+        misconception: MC-c7-continuity-gives-derivative
+
+  - id: Q-7.7-gateaux
+    type: twotier
+    objectives: [OBJ-7.7-1, OBJ-7.7-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      תהי $k(x,y)=1$ כש-$0<y<x^2$ (התחום שבין ציר ה-$x$ לפרבולה) ו-$k(x,y)=0$ בכל נקודה אחרת. ידוע ש-$D_vk(0,0)=0$
+      לכל וקטור יחידה $v$, כלומר $D_vk(0,0)=Tv$ עם ההעתקה הלינארית $T=0$. האם $k$ דיפרנציאבילית ב-$(0,0)$?
+    choices:
+      - text: לא
+        correct: true
+        feedback: 'נכון. נגזרות כיווניות שתלויות לינארית בכיוון עדיין אינן דיפרנציאביליות.'
+      - text: כן
+        feedback: >-
+          אילו $k$ הייתה דיפרנציאבילית היא הייתה רציפה בראשית (משפט 7.6.6), אבל $k(t,\frac{t^2}2)=1$ לכל $t\ne0$
+          ו-$k(0,0)=0$.
+        misconception: MC-c7-gateaux-enough
+    reasons:
+      - text: 'דיפרנציאבילית גוררת רציפה, ו-$k$ אינה רציפה ב-$(0,0)$: $(t,\frac{t^2}2)\to(0,0)$ ו-$k(t,\frac{t^2}2)=1$'
+        correct: true
+        feedback: >-
+          בדיוק. הנקודות $(t,\frac{t^2}2)$ נמצאות בין ציר ה-$x$ לפרבולה ושואפות לראשית. ההגדרה דורשת
+          $\frac{|k(h)-0-Th|}{\|h\|}\to0$ כש-$h\to0$ **מכל הכיוונים יחד**; כאן, על העקום הזה, היחס $\frac{1}{\|h\|}$ אינו
+          חסום.
+      - text: 'כן: $D_vk(0)=Tv$ עם $T$ לינארית, וזו ההגדרה של דיפרנציאביליות'
+        feedback: >-
+          ההגדרה מבקשת שהשגיאה תהיה קטנה ביחס ל-$\|h\|$ כש-$h\to0$ בכל דרך, לא רק לאורך כל ישר בנפרד. נגזרות כיווניות
+          בודקות ישרים בלבד, וכל ישר דרך הראשית נמצא, קרוב לראשית, מחוץ לתחום שבו $k=1$.
+        misconception: MC-c7-gateaux-enough
+      - text: 'לא, כי $k$ אינה רציפה, ולכן אין לה נגזרות כיווניות'
+        feedback: >-
+          יש לה, וכולן 0: ישר $tv$ עם $v_2\ne0$ נכנס לתחום רק כש-$|t|>\frac{|v_2|}{v_1^2}$ (וכש-$v_1=0$ לעולם לא), וישר עם $v_2=0$
+          הוא ציר ה-$x$, שעליו $k=0$. אי-רציפות אינה מונעת נגזרות כיווניות.
+        misconception: MC-c7-directional-imply-continuity

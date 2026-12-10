@@ -1,0 +1,31 @@
+# Videos of lesson 7.8 (continuous differentiability, a sufficient condition for differentiability). Both verified by
+# YouTube oEmbed on 2026-12-09 (HTTP 200; title and channel exactly as below). Durations (2165 s and 1280 s) and what
+# `why` says come from each watch page's description, read in this session; the videos themselves were not watched.
+# The search found no Hebrew lecture on this theorem with a usable description.
+- id: v-7-8-maultsby-c1
+  youtubeId: kWDxQ1VS-XQ
+  title: 'Continuous partials imply differentiability proof, Real Analysis II'
+  channel: Dr. Bevin Maultsby
+  lang: en
+  captions: []
+  start: 0
+  minutes: 36
+  why: >-
+    לפי תיאור הסרטון (הרצאה 38 בקורס MA 426): אם הנגזרות החלקיות של $f$ קיימות ורציפות בסביבה של נקודה, אז $f$
+    דיפרנציאבילית בה, וזה אינו "אם ורק אם". ההוכחה עוברת לרכיבים, מתקדמת קואורדינטה אחרי קואורדינטה ומשתמשת במשפט
+    הערך הממוצע: זה משפט 7.8.2 והמדרגות שלו. לפי התיאור, בערך בדקה 16:48 חסר גורם בתרגיל החימום, וההוכחה עצמה
+    נכונה.
+  verified: '2026-12-09'
+- id: v-7-8-maultsby-not-c1
+  youtubeId: WdjgqTOhYvs
+  title: 'Is (x^2+y^2)sin(1/(x^2+y^2)) differentiable? Real Analysis II'
+  channel: Dr. Bevin Maultsby
+  lang: en
+  captions: []
+  start: 0
+  minutes: 21
+  why: >-
+    לפי תיאור הסרטון (הרצאה 39 באותו קורס): רציפות בראשית, נגזרות חלקיות בראשית מההגדרה, הנוסחאות שלהן מחוץ לראשית,
+    השאלה אם המשפט של ההרצאה הקודמת חל, והכרעה מההגדרה: הפונקציה דיפרנציאבילית אף שהנגזרות החלקיות שלה אינן רציפות.
+    זו הפונקציה של דוגמה 5 בשיעור עם $\alpha=1$, וזו התופעה של טענה 7.8.4.
+  verified: '2026-12-09'

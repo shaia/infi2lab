@@ -46,8 +46,9 @@ export function initStepObserver() {
   const steps = Array.from(document.querySelectorAll<HTMLElement>('[data-step]'));
   if (steps.length === 0) return;
   let current: HTMLElement | null = null;
-  const activate = (el: HTMLElement) => {
-    if (el === current) return;
+  const activate = (el: HTMLElement, force = false) => {
+    // scrolling re-enters the same step: ignore; a click on the active step restores its state after the learner moved the figure
+    if (el === current && !force) return;
     current?.classList.remove('is-active');
     el.classList.add('is-active');
     current = el;
@@ -65,6 +66,6 @@ export function initStepObserver() {
   );
   steps.forEach((s) => {
     io.observe(s);
-    s.addEventListener('click', () => activate(s));
+    s.addEventListener('click', () => activate(s, true));
   });
 }

@@ -1,0 +1,12 @@
+# Terms first defined in lesson 7.10 (the chain rule). Ported from advinfilab glossary/5-5.yaml: chain-rule.
+# The other terms of 5-5.yaml (homogeneous-function, euler-homogeneous-theorem) belong to lesson 7.11, and
+# polar-coordinates is already lesson 7.3's.
+- id: chain-rule
+  term: כלל השרשרת
+  en: chain rule
+  symbol: 'D(g\circ f)(a)=Dg(f(a))\circ Df(a)'
+  definition: >-
+    אם $f$ דיפרנציאבילית ב-$a$ ו-$g$ דיפרנציאבילית ב-$f(a)$, אז $g\circ f$ דיפרנציאבילית ב-$a$,
+    ו-$D(g\circ f)(a)=Dg(f(a))\circ Df(a)$; במטריצות $J_{g\circ f}(a)=J_g(f(a))\,J_f(a)$. מקרה פרטי: לאורך מסילה,
+    $\frac{d}{dt}f(\gamma(t))=\langle\nabla f(\gamma(t)),\gamma'(t)\rangle$. במשתנה אחד זה משפט 6.3.1 באינפי 1.
+  lesson: '7.10'

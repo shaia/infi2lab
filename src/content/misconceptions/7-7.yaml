@@ -1,0 +1,53 @@
+# Misconceptions first detected in lesson 7.7 (directional derivatives, the Jacobian matrix, and deciding
+# differentiability). Ported from advinfilab misconceptions/5-3.yaml (MC-c5-* renamed MC-c7-*):
+# partials-imply-differentiable, gateaux-enough, jacobian-transpose, formula-at-point. The other entries of 5-3.yaml
+# (remainder-not-divided, differential-is-value, differential-not-unique) are lesson 7.6's.
+- id: MC-c7-partials-imply-differentiable
+  title: חושבים שקיום הנגזרות החלקיות גורר דיפרנציאביליות
+  belief: >-
+    אם כל הנגזרות החלקיות קיימות ב-$a$, אז $f$ דיפרנציאבילית ב-$a$, והדיפרנציאל הוא מטריצת הנגזרות החלקיות.
+  truth: >-
+    הנגזרות החלקיות נותנות רק את המועמד היחיד, $J_f(a)$ (מסקנה 7.7.2). אחר כך צריך לבדוק שהשארית שלו קטנה ביחס
+    ל-$\|h\|$. ל-$\sqrt{|xy|}$ ול-$\frac{x^3}{x^2+y^2}$ (ו-0 בראשית) יש נגזרות חלקיות בראשית, והן אינן דיפרנציאביליות
+    שם (טענה 7.7.3).
+  remedy: { lesson: '7.7', anchor: decisions, label: 'נגזרות חלקיות בלי דיפרנציאביליות' }
+
+- id: MC-c7-gateaux-enough
+  title: חושבים שנגזרות כיווניות שתלויות לינארית בכיוון הן דיפרנציאביליות
+  belief: >-
+    אם $D_vf(a)$ קיימת לכל וקטור יחידה $v$, ויש $c$ עם $D_vf(a)=\langle c,v\rangle$ לכל $v$, אז $f$ דיפרנציאבילית ב-$a$.
+  truth: >-
+    נגזרות כיווניות בודקות כל ישר דרך $a$ לחוד; דיפרנציאביליות דורשת שהשגיאה תהיה קטנה ביחס ל-$\|h\|$ בכל הסביבה
+    יחד. הפונקציה ששווה 1 על הפרבולה $y=x^2$ (מחוץ לראשית) ו-0 בכל מקום אחר: כל הנגזרות הכיווניות בראשית 0, והיא
+    אפילו אינה רציפה שם (טענה 7.7.3(ד)).
+  remedy: { lesson: '7.7', anchor: gateaux, label: 'נגזרות כיווניות לינאריות, ועדיין לא דיפרנציאבילית' }
+
+- id: MC-c7-jacobian-transpose
+  title: מחליפים שורות ועמודות במטריצת יעקובי
+  belief: >-
+    השורה ה-$i$ של $J_f(a)$ היא הנגזרות של כל הרכיבים לפי המשתנה $x_i$.
+  truth: >-
+    $J_f(a)$ היא מטריצה $m\times n$ עם $\frac{\partial f_i}{\partial x_j}(a)$ בשורה $i$ ובעמודה $j$: שורה לכל רכיב
+    $f_i$, עמודה לכל משתנה $x_j$. רק בסידור הזה הכפל $J_f(a)h$, עם $h\in\mathbb{R}^n$, מוגדר ונותן את $Df(a)h$.
+  remedy: { lesson: '7.7', anchor: jacobian, label: 'מטריצת יעקובי: שורה לכל רכיב' }
+
+- id: MC-c7-formula-at-point
+  title: מחשבים נגזרת חלקית בנקודה מיוחדת מנוסחה שתקפה רק מחוץ לה
+  belief: >-
+    אם הנוסחה של $\frac{\partial f}{\partial x}$, שהתקבלה מכללי הגזירה, אינה מוגדרת בנקודה, אז הנגזרת החלקית שם אינה
+    קיימת.
+  truth: >-
+    כללי הגזירה תקפים רק היכן שהופעלו, על קטע שלם שבו הפונקציה נתונה בנוסחה אחת. בנקודה המיוחדת מחשבים מההגדרה:
+    ל-$\sqrt{|xy|}$, $\frac{f(t,0)-f(0,0)}{t}=0$, ולכן $\frac{\partial f}{\partial x}(0,0)=0$ קיימת, אף שהנוסחה
+    $\frac{\sqrt{|y|}}{2\sqrt{|x|}}\operatorname{sgn}x$ אינה מוגדרת שם.
+  remedy: { lesson: '7.7', anchor: special-point, label: 'נגזרת חלקית בנקודה מיוחדת: מההגדרה' }
+
+- id: MC-c7-any-candidate
+  title: חושבים שמועמד אחד שנכשל מוכיח שהפונקציה אינה דיפרנציאבילית
+  belief: >-
+    אם בדקנו העתקה לינארית $T$ כלשהי ומצאנו שהשארית שלה אינה קטנה ביחס ל-$\|h\|$, אז $f$ אינה דיפרנציאבילית.
+  truth: >-
+    ההגדרה דורשת שתהיה העתקה **אחת** שעובדת, ולכן כישלון של העתקה אחרת אינו אומר דבר. אם $f$ דיפרנציאבילית, הדיפרנציאל
+    הוא בהכרח $h\mapsto J_f(a)h$ (משפט 7.7.1), ולכן רק הכישלון של המועמד היחיד הזה מוכיח אי-דיפרנציאביליות
+    (מסקנה 7.7.2).
+  remedy: { lesson: '7.7', anchor: recipe, label: 'המתכון: המועמד היחיד' }

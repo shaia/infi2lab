@@ -1,0 +1,405 @@
+# Lesson 7.6 — differentiability (chapter 7, beyond the 80132 syllabus).
+# Objectives (src/course.ts):
+#   OBJ-7.6-1  define differentiability as a linear approximation with error small relative to the step; uniqueness
+#   OBJ-7.6-2  decide differentiability of linear maps, sums, and a vector function by its components
+#   OBJ-7.6-3  prove that a differentiable function is continuous, with a bound on the norm of a matrix times a vector
+# Ported from advinfilab questions/ch5/5-3.yaml: def, affine, uniq (slugs kept; feedback restated without the lesson-7.7
+# functions), continuous (reworded with the Frobenius bound of 7.6.5). Q-5.3-norm and Q-5.3-function-space are
+# general and dropped; jacobian, dir, candidate, sqrt, cubic, decide, gateaux are lesson 7.7's. New: frobenius,
+# frobenius-max, components, sum, differential-value, linear-part, local-bound, quad-bound, quadrant.
+# After a student read (2026-12-09): uniq restructured so each step uses the one before (one valid order); quad-bound
+# (worked example 5(א) with 3/2) lowered to mid, linear-part to basic; quadrant (uniqueness on a closed quadrant) is the
+# new exam question for OBJ-7.6-1.
+# Numbers recomputed with sympy on 2026-12-09: ‖A‖_F = 4 for A = [[2,−1],[1,3],[0,1]] (sum of entries 6, of |entries|
+# 8, square 16); max_{‖h‖=1} ‖diag(3,4)h‖ = 4 against ‖A‖_F = 5; ‖x‖² on R³ at a = (1,−2,2), h = (1,1,1): Df(a)h =
+# 2⟨a,h⟩ = 2, f(a) = 9, f(a) + Df(a)h = 11, 2⟨a,a⟩ = 18, f(a+h) − f(a) = 5; x²y + 3x − 2y at (1,1): f(1+h,1+k) =
+# 2 + 5h − k + 2hk + h² + h²k, partials 5 and −1; 3h₁ + 4h₂ + ‖h‖² on h = t(3,4)/5 equals 5t + t².
+chapter: 7
+questions:
+  - id: Q-7.6-def
+    type: mc
+    objectives: [OBJ-7.6-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      תהי $f:U\to\mathbb{R}^m$, עם $U\subseteq\mathbb{R}^n$ פתוחה, ו-$a\in U$. מתי $f$ **דיפרנציאבילית** ב-$a$?
+    choices:
+      - text: 'כשקיימת העתקה לינארית $T:\mathbb{R}^n\to\mathbb{R}^m$ כך ש-$\lim_{h\to0}\frac{\|f(a+h)-f(a)-Th\|}{\|h\|}=0$'
+        correct: true
+        feedback: >-
+          נכון. $f(a+h)=f(a)+Th+r(h)$, והשארית $r(h)$ קטנה **ביחס ל-$\|h\|$**: $r(h)=o(\|h\|)$. ההעתקה $T$ יחידה, והיא
+          הדיפרנציאל $Df(a)$.
+      - text: 'כשקיימת העתקה לינארית $T$ כך ש-$\lim_{h\to0}\big(f(a+h)-f(a)-Th\big)=0$'
+        feedback: >-
+          בלי החלוקה ב-$\|h\|$ זו רק רציפות: לכל $f$ רציפה ב-$a$ **כל** העתקה לינארית $T$ מקיימת את זה, כי $Th\to0$.
+          למשל $|x|$ על $\mathbb{R}$ ב-0, שאינה גזירה שם, מקיימת את זה עם $T=0$.
+        misconception: MC-c7-remainder-not-divided
+      - text: 'כשכל הנגזרות החלקיות של כל הרכיבים קיימות ב-$a$'
+        feedback: >-
+          זה חלש מדי: ל-$\frac{xy}{x^2+y^2}$ (ו-0 בראשית) שתי הנגזרות החלקיות בראשית קיימות, והיא אפילו אינה רציפה שם
+          (שיעור 7.5); ולפי משפט 7.6.6 פונקציה דיפרנציאבילית רציפה.
+        misconception: MC-c7-partials-imply-differentiable
+      - text: 'כשקיימת העתקה לינארית $T$ כך ש-$D_vf(a)=Tv$ לכל וקטור יחידה $v$'
+        feedback: >-
+          זה חלש מדי: הפונקציה ששווה 1 על הפרבולה $y=x^2$ (מחוץ לראשית) ו-0 בכל מקום אחר מקיימת את זה עם $T=0$ בראשית
+          (טענה 7.5.3), ואינה אפילו רציפה שם. נגזרות כיווניות בודקות כל ישר לחוד; ההגדרה דורשת שהשגיאה תהיה קטנה
+          ביחס ל-$\|h\|$ לכל הצעדים יחד.
+        misconception: MC-c7-gateaux-enough
+
+  - id: Q-7.6-affine
+    type: mc
+    objectives: [OBJ-7.6-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      תהי $A$ מטריצה $m\times n$, $b\in\mathbb{R}^m$ ו-$f(x)=Ax+b$ על $\mathbb{R}^n$. מהו $Df(a)$?
+    choices:
+      - text: 'ההעתקה $h\mapsto Ah$, אותה העתקה בכל נקודה $a$'
+        correct: true
+        feedback: >-
+          נכון. $f(a+h)-f(a)=Ah$ בדיוק, כך שהשארית אפס. הדיפרנציאל של העתקה אפינית הוא החלק הלינארי שלה, בלי $b$.
+      - text: 'ההעתקה $h\mapsto Ah+b$'
+        feedback: >-
+          זו אינה העתקה לינארית כש-$b\ne0$ (היא אינה שולחת 0 ל-0). הדיפרנציאל מקרב את **ההפרש** $f(a+h)-f(a)$, ובו
+          $b$ מצטמצם.
+        misconception: MC-c7-differential-is-value
+      - text: 'הווקטור $Aa+b$'
+        feedback: >-
+          זה הערך $f(a)$. הדיפרנציאל אינו ערך של הפונקציה אלא העתקה לינארית שפועלת על צעד $h$.
+        misconception: MC-c7-differential-is-value
+      - text: 'ההעתקה $h\mapsto Ah$, אבל רק ב-$a=0$; בנקודות אחרות $Df(a)$ תלוי ב-$a$'
+        feedback: >-
+          ההפרש $f(a+h)-f(a)=Ah$ אינו תלוי ב-$a$ כלל, ולכן גם הדיפרנציאל לא. רק ערך הפונקציה, $f(a)$, משתנה עם $a$.
+        misconception: MC-c7-differential-is-value
+
+  - id: Q-7.6-uniq
+    type: rank
+    objectives: [OBJ-7.6-1]
+    level: mid
+    prompt: >-
+      סדרו את שלבי ההוכחה שהדיפרנציאל יחיד: אם $T$ ו-$S$ לינאריות ושתיהן מקיימות את הגדרת הדיפרנציאביליות של $f$
+      ב-$a$, אז $T=S$.
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
+    items:
+      - id: a
+        label: 'מחסרים את שני הקירובים ומקבלים, לכל צעד $h\ne0$, את השוויון $(T-S)h=r_S(h)-r_T(h)$, כאשר $r_S,r_T$ השאריות של $S$ ושל $T$.'
+      - id: b
+        label: 'מהשוויון $(T-S)h=r_S(h)-r_T(h)$ ולפי אי-שוויון המשולש, $\frac{\|(T-S)h\|}{\|h\|}\le\frac{\|r_S(h)\|}{\|h\|}+\frac{\|r_T(h)\|}{\|h\|}$, ולכן $\frac{\|(T-S)h\|}{\|h\|}\to0$ כש-$h\to0$.'
+      - id: c
+        label: 'מקבעים וקטור יחידה $v$ ו-$t_k=\frac{\rho}{k+1}$, עם $B(a,\rho)\subseteq U$. הצעדים $t_kv$ שואפים ל-0, ולכן לפי הגבול $\frac{\|(T-S)h\|}{\|h\|}\to0$ והצורה הסדרתית שלו, $\frac{\|(T-S)(t_kv)\|}{\|t_kv\|}\to0$.'
+      - id: d
+        label: 'לפי הלינאריות, כל איבר של הסדרה $\frac{\|(T-S)(t_kv)\|}{\|t_kv\|}$, ששואפת ל-0, שווה ל-$\|(T-S)v\|$. סדרה קבועה ששואפת ל-0 היא סדרת אפסים, ולכן $(T-S)v=0$.'
+      - id: e
+        label: 'מהשוויון $(T-S)v=0$ לכל וקטור יחידה $v$: כל $w\ne0$ הוא $\|w\|\frac{w}{\|w\|}$, ולכן $(T-S)w=0$; כלומר $T=S$.'
+    order: [a, b, c, d, e]
+    correctFeedback: >-
+      נכון. כל שלב משתמש בתוצאה של קודמו: השוויון בין $(T-S)h$ להפרש השאריות נותן את הגבול, הגבול נותן סדרה ששואפת
+      ל-0 על ישר אחד, הלינאריות הופכת אותה לסדרה קבועה, ולבסוף עוברים מווקטורי יחידה לכל הווקטורים. הרעיון: ההפרש $T-S$ לינארי ו"קטן ביחס
+      ל-$\|h\|$", ולינאריות הופכת "קטן ליד 0" ל"אפס", כי לאורך הישר של $v$ היחס אינו משתנה. זה הסדר של הוכחת משפט 7.6.2.
+    wrongFeedback: >-
+      חפשו בכל שלב את התוצאה שהוא משתמש בה, ושימו אותו מיד אחרי השלב שמוכיח אותה: החסם באי-שוויון המשולש משתמש
+      בשוויון $(T-S)h=r_S(h)-r_T(h)$; הסדרה $t_kv$ משתמשת בגבול $\frac{\|(T-S)h\|}{\|h\|}\to0$; הלינאריות מופעלת על
+      הסדרה ששואפת ל-0; והמעבר לכל $w$ משתמש ב-$(T-S)v=0$. השלב שאינו משתמש באף תוצאה קודמת הוא הראשון.
+
+  - id: Q-7.6-continuous
+    type: twotier
+    objectives: [OBJ-7.6-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $f:\mathbb{R}^n\to\mathbb{R}^m$ דיפרנציאבילית ב-$a$, אז $f$ רציפה ב-$a$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. זה ההבדל המהותי בין דיפרנציאביליות לבין קיום נגזרות חלקיות או כיווניות.'
+      - text: לא נכון
+        feedback: >-
+          הדוגמאות הנגדיות של שיעור 7.5 היו פונקציות עם נגזרות חלקיות או כיווניות, לא דיפרנציאביליות. דיפרנציאביליות
+          חזקה מספיק כדי לגרור רציפות (משפט 7.6.6).
+        misconception: MC-c7-partials-imply-differentiable
+    reasons:
+      - text: 'אם $A$ המטריצה של $Df(a)$, אז $\|f(a+h)-f(a)\|\le\|A\|_F\|h\|+\|r(h)\|$, ושני המחוברים שואפים ל-0'
+        correct: true
+        feedback: >-
+          בדיוק. $\|Df(a)h\|=\|Ah\|\le\|A\|_F\|h\|$ לפי למה 7.6.5 (קושי-שוורץ שורה אחרי שורה), ו-$\|r(h)\|=\frac{\|r(h)\|}{\|h\|}\|h\|$
+          שואף ל-0 כמכפלה של שני גורמים ששואפים ל-0.
+      - text: 'כי כל הנגזרות החלקיות קיימות ב-$a$'
+        feedback: >-
+          הנימוק הזה שגוי: ל-$\frac{xy}{x^2+y^2}$ (ו-0 בראשית) יש נגזרות חלקיות, והיא אינה רציפה.
+        misconception: MC-c7-partials-imply-continuity
+      - text: 'כי כל הנגזרות הכיווניות קיימות ב-$a$'
+        feedback: >-
+          גם זה אינו מספיק: ל-$\frac{x^2y}{x^4+y^2}$ (ו-0 בראשית) יש נגזרת בכל כיוון, והיא אינה רציפה (טענה 7.5.2).
+          בדיפרנציאביליות השארית קטנה ביחס ל-$\|h\|$ לכל הצעדים יחד, לא רק לאורך כל ישר לחוד.
+        misconception: MC-c7-directional-imply-continuity
+
+  - id: Q-7.6-frobenius
+    type: numeric
+    objectives: [OBJ-7.6-3]
+    level: basic
+    prompt: >-
+      חשבו את נורמת פרובניוס $\|A\|_F$ של המטריצה $A=\begin{pmatrix}2&-1\\1&3\\0&1\end{pmatrix}$. (תשובה מדויקת.)
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\|A\|_F^2=4+1+1+9+0+1=16$, ולכן $\|A\|_F=4$. לפי למה 7.6.5, $\|Ah\|\le4\|h\|$ לכל $h\in\mathbb{R}^2$.
+    wrongFeedback: >-
+      $\|A\|_F$ היא הנורמה האוקלידית של כל האיברים יחד: מעלים כל איבר בריבוע, מחברים את כולם, ומוציאים שורש.
+    commonWrong:
+      - value: 16
+        feedback: 'זה $\|A\|_F^2$, סכום הריבועים. נשאר להוציא שורש.'
+      - value: 6
+        feedback: >-
+          זה סכום האיברים, $2-1+1+3+0+1$. נורמה אוקלידית אינה סכום: מעלים בריבוע, מחברים ומוציאים שורש.
+        misconception: MC-c7-norm-sum
+      - value: 8
+        feedback: >-
+          זה סכום הערכים המוחלטים. הוא אמנם חוסם את $\|A\|_F$ מלמעלה (טענה 7.1.4), אבל אינו שווה לו.
+        misconception: MC-c7-norm-sum
+
+  - id: Q-7.6-frobenius-max
+    type: numeric
+    objectives: [OBJ-7.6-3]
+    level: mid
+    prompt: >-
+      תהי $A=\begin{pmatrix}3&0\\0&4\end{pmatrix}$. מהו הערך הגדול ביותר של $\|Ah\|$ על פני כל הווקטורים $h\in\mathbb{R}^2$
+      עם $\|h\|=1$? (תשובה מדויקת.)
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\|Ah\|^2=9h_1^2+16h_2^2\le16(h_1^2+h_2^2)=16$ כש-$\|h\|=1$, עם שוויון ב-$h=e_2$. שימו לב ש-$\|A\|_F=5$:
+      חסם פרובניוס $\|Ah\|\le5$ נכון, אבל אינו מתקבל.
+    wrongFeedback: >-
+      כתבו $\|Ah\|^2=9h_1^2+16h_2^2$ וחסמו אותו בעזרת $h_1^2+h_2^2=1$. מתי יש שוויון?
+    commonWrong:
+      - value: 5
+        feedback: >-
+          5 הוא $\|A\|_F=\sqrt{9+16}$, החסם של למה 7.6.5. הוא חסם, לא ערך שמתקבל: כדי לקבל 5 היה צריך ש-$9h_1^2+16h_2^2=25$
+          עם $h_1^2+h_2^2=1$, וזה בלתי אפשרי.
+        misconception: MC-c7-frobenius-sharp
+      - value: 7
+        feedback: >-
+          זה $3+4$, למשל $\|A(1,1)\|$ אילו הנורמה הייתה סכום. גם $(1,1)$ אינו וקטור יחידה: $\|(1,1)\|=\sqrt2$.
+        misconception: MC-c7-norm-sum
+      - value: 16
+        feedback: 'זה הערך הגדול ביותר של $\|Ah\|^2$. נשאר להוציא שורש.'
+
+  - id: Q-7.6-components
+    type: twotier
+    objectives: [OBJ-7.6-2]
+    level: mid
+    prompt: >-
+      תהי $f=(f_1,f_2):\mathbb{R}^2\to\mathbb{R}^2$ עם $f_1(x,y)=x^2+y^2$, ו-$f_2(x,y)=\frac{xy}{x^2+y^2}$ מחוץ לראשית,
+      $f_2(0,0)=0$. האם $f$ דיפרנציאבילית בראשית?
+    choices:
+      - text: לא
+        correct: true
+        feedback: 'נכון. פונקציה וקטורית דיפרנציאבילית בדיוק כשכל הרכיבים שלה דיפרנציאביליים.'
+      - text: כן
+        feedback: >-
+          $f_2$ אינה רציפה בראשית: על האלכסון היא $\frac12$, ובראשית 0. לכן $f_2$, ובעקבותיה $f$, אינן דיפרנציאביליות שם.
+        misconception: MC-c7-one-component-enough
+    reasons:
+      - text: 'לפי טענה 7.6.4(א) צריך שגם $f_2$ תהיה דיפרנציאבילית, ו-$f_2$ אינה רציפה בראשית (משפט 7.6.6)'
+        correct: true
+        feedback: >-
+          בדיוק. $f_1$ דיפרנציאבילית (דוגמה 7.6.3(ג)), אבל זה אינו מספיק: השארית של $f$ קטנה ביחס ל-$\|h\|$ רק אם השארית
+          של **כל** רכיב קטנה.
+      - text: '$f_1$ דיפרנציאבילית בראשית, ורכיב דיפרנציאבילי אחד מספיק'
+        feedback: >-
+          לפי טענה 7.1.4, $\|r(h)\|\ge|r_2(h)|$: אם השארית של הרכיב השני אינה קטנה ביחס ל-$\|h\|$, גם השארית של $f$
+          אינה קטנה. צריך את כל הרכיבים.
+        misconception: MC-c7-one-component-enough
+      - text: 'לשני הרכיבים יש נגזרות חלקיות בראשית, ולכן $f$ דיפרנציאבילית שם'
+        feedback: >-
+          קיום נגזרות חלקיות אינו דיפרנציאביליות: ל-$f_2$ יש שתיהן (טענה 7.5.1(א)), והיא אינה אפילו רציפה בראשית.
+        misconception: MC-c7-partials-imply-differentiable
+
+  - id: Q-7.6-sum
+    type: twotier
+    objectives: [OBJ-7.6-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $f,g:U\to\mathbb{R}$ ו-$f+g$ דיפרנציאבילית ב-$a$, אז $f$ ו-$g$ דיפרנציאביליות ב-$a$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. כלל הסכום הולך רק בכיוון אחד.'
+      - text: נכון
+        feedback: >-
+          טענה 7.6.4(ב) אומרת שסכום של שתי פונקציות דיפרנציאביליות דיפרנציאבילי; היא אינה אומרת דבר על המחוברים כשרק
+          הסכום ידוע.
+        misconception: MC-c7-sum-converse
+    reasons:
+      - text: 'על $\mathbb{R}$, $f(x)=|x|$ ו-$g(x)=-|x|$ אינן דיפרנציאביליות ב-0, ו-$f+g\equiv0$ דיפרנציאבילית'
+        correct: true
+        feedback: >-
+          בדיוק. $|x|$ אינה גזירה ב-0 (טענה 6.1.7(א) באינפי 1), ולפי דוגמה 7.6.3(ה) אינה דיפרנציאבילית שם; וכך גם $g=-|x|$.
+          הסכום קבוע, ולפי דוגמה 7.6.3(א) דיפרנציאבילי. (אם **אחת** מהן דיפרנציאבילית, אז גם השנייה: $g=(f+g)-f$.)
+      - text: 'לפי טענה 7.6.4(ב), כי הדיפרנציאל של הסכום הוא סכום הדיפרנציאלים'
+        feedback: >-
+          זו הטענה בכיוון ההפוך: היא מניחה ש-$f$ ו-$g$ דיפרנציאביליות. כשהן אינן, אין "דיפרנציאלים" לחבר.
+        misconception: MC-c7-sum-converse
+      - text: 'כי אם $f+g$ דיפרנציאבילית היא רציפה, ולכן $f$ ו-$g$ רציפות ודיפרנציאביליות'
+        feedback: >-
+          שתי טעויות: סכום רציף אינו מחייב מחוברים רציפים, ורציפות אינה גוררת דיפרנציאביליות ($|x|$ ב-0).
+        misconception: MC-c7-remainder-not-divided
+
+  - id: Q-7.6-differential-value
+    type: numeric
+    objectives: [OBJ-7.6-2]
+    level: basic
+    prompt: >-
+      תהי $f(x)=\|x\|^2$ על $\mathbb{R}^3$, $a=(1,-2,2)$ ו-$h=(1,1,1)$. חשבו את $Df(a)h$. (תשובה מדויקת.)
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי דוגמה 7.6.3(ג), $Df(a)h=2\langle a,h\rangle=2(1-2+2)=2$.
+    wrongFeedback: >-
+      $Df(a)$ היא ההעתקה הלינארית $h\mapsto2\langle a,h\rangle$. הציבו את הצעד $h$, לא את הנקודה $a$.
+    commonWrong:
+      - value: 11
+        feedback: >-
+          זה $f(a)+Df(a)h=9+2$, הקירוב האפיני של $f(a+h)$. הדיפרנציאל מקרב את **ההפרש** $f(a+h)-f(a)$, בלי $f(a)$.
+        misconception: MC-c7-differential-is-value
+      - value: 18
+        feedback: >-
+          זה $2\langle a,a\rangle$: הצבתם את הנקודה במקום הצעד. $Df(a)$ פועלת על הצעד $h$.
+        misconception: MC-c7-differential-is-value
+      - value: 5
+        feedback: >-
+          זה ההפרש המדויק $f(a+h)-f(a)=14-9$. הוא שווה ל-$Df(a)h$ ועוד השארית $\|h\|^2=3$; הדיפרנציאל הוא רק החלק
+          הלינארי.
+        misconception: MC-c7-differential-is-value
+      - value: 1
+        feedback: 'זה $\langle a,h\rangle$: חסר הגורם 2. פתחו את $\langle a+h,a+h\rangle$ ואספו את האיברים הלינאריים ב-$h$.'
+
+  - id: Q-7.6-linear-part
+    type: expr
+    objectives: [OBJ-7.6-1, OBJ-7.6-2]
+    level: basic
+    prompt: >-
+      הפונקציה $f(x,y)=x^2y+3x-2y$ דיפרנציאבילית בנקודה $a=(1,1)$ (נתון). כתבו את $Df(a)(h,k)$ כביטוי במשתנים h ו-k.
+    answer: '5*h - k'
+    answerTex: '$Df(1,1)(h,k)=5h-k$'
+    variables: [h, k]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. $f(1+h,1+k)=2+5h-k+(2hk+h^2+h^2k)$. החלק הלינארי הוא $5h-k$, ומה שנשאר הוא $o(\|(h,k)\|)$: כל איבר בו מסדר שני
+      לפחות. לפי משפט 7.6.2 זה הדיפרנציאל.
+    wrongFeedback: >-
+      פתחו את $f(1+h,1+k)$, הפרידו את הקבוע $f(a)$, את האיברים הלינאריים ב-$h,k$ ואת השאר.
+    commonWrong:
+      - expr: '5*h - k + 2'
+        feedback: >-
+          הוספתם את $f(a)=2$. $Df(a)$ היא העתקה לינארית של הצעד, והיא שולחת $(0,0)$ ל-0.
+        misconception: MC-c7-differential-is-value
+      - expr: '5*h - k + 2*h*k + h^2 + h^2*k'
+        feedback: >-
+          זה כל ההפרש $f(a+h)-f(a)$. האיברים $2hk+h^2+h^2k$ הם השארית: הם אינם לינאריים, וקטנים ביחס ל-$\|(h,k)\|$.
+        misconception: MC-c7-differential-is-value
+      - expr: '5*h + k'
+        feedback: 'בדקו את המקדם של $k$: מהמחובר $x^2y$ מגיע $1\cdot k$, ומהמחובר $(-2y)$ מגיע $(-2)\cdot k$.'
+
+  - id: Q-7.6-local-bound
+    type: multi
+    objectives: [OBJ-7.6-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית בראשית, $f(0)=0$ ו-$Df(0)h=3h_1+4h_2$. אילו מהטענות נכונות **בהכרח**? סמנו
+      את כולן.
+    choices:
+      - text: '$f$ רציפה בראשית'
+        correct: true
+        feedback: 'נכון: משפט 7.6.6.'
+      - text: 'יש $\delta>0$ כך ש-$|f(h)|\le6\|h\|$ לכל $\|h\|<\delta$'
+        correct: true
+        feedback: >-
+          נכון. המטריצה של $Df(0)$ היא $(3\ \ 4)$, עם $\|A\|_F=5$, ו-$|f(h)|\le5\|h\|+|r(h)|$ (משפט 7.6.6). ליד 0,
+          $|r(h)|<\|h\|$, ולכן $|f(h)|<6\|h\|$.
+      - text: 'יש $\delta>0$ כך ש-$|f(h)|\le5\|h\|$ לכל $\|h\|<\delta$'
+        feedback: >-
+          לא בהכרח: $f(h)=3h_1+4h_2+\|h\|^2$ מקיימת את ההנחות, ועל $h=t\cdot\frac{(3,4)}5$ עם $t>0$ היא $5t+t^2>5\|h\|$. השארית
+          מוסיפה מעל החלק הלינארי, ולכן מובטח רק $C>5$.
+        misconception: MC-c7-frobenius-sharp
+      - text: '$f$ רציפה בכדור כלשהו סביב הראשית'
+        feedback: >-
+          לא בהכרח: $f(x)=3x_1+4x_2+g(x)$, עם $g(x)=\|x\|^2$ כששתי הקואורדינטות רציונליות ו-$g=0$ אחרת, דיפרנציאבילית בראשית
+          עם הדיפרנציאל הנתון, ואינה רציפה באף נקודה אחרת. דיפרנציאביליות היא תכונה של נקודה אחת.
+        misconception: MC-c7-local-spreads
+      - text: 'הגבול של $\frac{|f(h)|}{\|h\|}$ כש-$h\to0$ קיים'
+        feedback: >-
+          לא בהכרח, ולמעשה אף פעם לא כאן: לאורך $h=tv$ עם $t>0$ המנה שואפת ל-$|3v_1+4v_2|$, שהוא 5 בכיוון $\frac{(3,4)}5$
+          ו-0 בכיוון $\frac{(4,-3)}5$. הדיפרנציאל אינו מספר אחד; הוא העתקה שתלויה בכיוון.
+        misconception: MC-c7-differential-is-value
+
+  - id: Q-7.6-quad-bound
+    type: twotier
+    objectives: [OBJ-7.6-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תהי $f:\mathbb{R}^2\to\mathbb{R}$ עם $|f(x)|\le\|x\|^{3/2}$ לכל $x$. האם $f$ בהכרח דיפרנציאבילית בראשית?
+    choices:
+      - text: כן
+        correct: true
+        feedback: 'נכון, ועם $Df(0)=0$.'
+      - text: לא
+        feedback: >-
+          ייתכן ש-$f$ אינה רציפה באף נקודה אחרת, אבל דיפרנציאביליות בראשית תלויה רק בהשוואה של $f(h)$ ל-$f(0)$, והחסם
+          נותן בדיוק את זה.
+        misconception: MC-c7-local-spreads
+    reasons:
+      - text: '$f(0)=0$, ועם $T=0$: $\frac{|f(h)|}{\|h\|}\le\|h\|^{1/2}\to0$'
+        correct: true
+        feedback: >-
+          בדיוק. החזקה $\frac32$ גדולה מ-1, ולכן החסם קטן ביחס ל-$\|h\|$. עם חזקה 1 זה כבר לא היה מספיק: $\|x\|$ עצמה מקיימת
+          $|f(x)|\le\|x\|$, ואינה דיפרנציאבילית בראשית.
+      - text: 'החסם נותן $f(h)\to0=f(0)$, כלומר $f$ רציפה בראשית, וזה מה שצריך'
+        feedback: >-
+          רציפות אינה מספיקה: צריך שהשגיאה תהיה קטנה **ביחס** ל-$\|h\|$. $\|x\|$ רציפה בראשית ואינה דיפרנציאבילית שם.
+        misconception: MC-c7-remainder-not-divided
+      - text: 'החסם נותן ששתי הנגזרות החלקיות בראשית הן 0, ולכן $f$ דיפרנציאבילית עם $Df(0)=0$'
+        feedback: >-
+          הנגזרות החלקיות אכן 0, אבל קיומן אינו מוכיח דיפרנציאביליות ($\frac{xy}{x^2+y^2}$). צריך לבדוק את השארית בכל
+          הכיוונים יחד, וזה מה שהחסם נותן.
+        misconception: MC-c7-partials-imply-differentiable
+
+  - id: Q-7.6-quadrant
+    type: twotier
+    objectives: [OBJ-7.6-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      בשיעור ראינו שעל ציר ה-$x$, שאינו קבוצה פתוחה, היחידות של הדיפרנציאל נשברת. עכשיו נכתוב את הגדרה 7.6.1 לפונקציה
+      $f:Q\to\mathbb{R}$ על הרביע הסגור $Q=\{(x,y):\ x\ge0,\ y\ge0\}$, שגם הוא אינו קבוצה פתוחה, בנקודה $a=(0,0)$:
+      הגבול נלקח על הצעדים $h\ne0$ עם $a+h\in Q$. אם שתי העתקות לינאריות $T,S:\mathbb{R}^2\to\mathbb{R}$ מקיימות את
+      ההגדרה, האם בהכרח $T=S$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: 'נכון. הפתיחות של $U$ מספיקה ליחידות, אבל אינה הכרחית: מספיק שאפשר להתקרב לנקודה בכיוונים שפורשים את המרחב.'
+      - text: לא
+        feedback: >-
+          על ציר ה-$x$ הצעדים המותרים הם רק כפולות של $e_1$, ואיש אינו בודק את הכיוון $e_2$. ברביע מותרים הצעדים $te_1$
+          וגם $te_2$ עם $t>0$, והם קובעים העתקה לינארית לגמרי.
+        misconception: MC-c7-differential-not-unique
+    reasons:
+      - text: >-
+          שלבים 1–4 של הוכחת משפט 7.6.2 צריכים רק צעדים $t_kv$ עם $t_k>0$, וברביע אלה מותרים ל-$v=e_1$ ול-$v=e_2$; לכן
+          $(T-S)e_1=(T-S)e_2=0$, והעתקה לינארית נקבעת לפי ערכיה על $e_1$ ועל $e_2$
+        correct: true
+        feedback: >-
+          בדיוק. 0 היא נקודת הצטברות של הצעדים המותרים, ההפרש $\frac{\|(T-S)h\|}{\|h\|}$ שואף ל-0 עליהם, ולאורך
+          $t_ke_1$ ו-$t_ke_2$ הוא קבוע. לכן $(T-S)(h_1,h_2)=h_1(T-S)e_1+h_2(T-S)e_2=0$ לכל $h$.
+      - text: '$Q$ אינה פתוחה, ולפי הדוגמה של ציר ה-$x$ בשיעור, בלי פתיחות היחידות נשברת'
+        feedback: >-
+          הדוגמה של ציר ה-$x$ מראה שאי אפשר לוותר על הפתיחות בלי לשים משהו במקומה, לא שכל קבוצה שאינה פתוחה שוברת את
+          היחידות. מה שחסר על הציר הוא כיוון שני; ברביע יש שניים בלתי תלויים.
+        misconception: MC-c7-differential-not-unique
+      - text: 'הצעדים המותרים נמצאים רק ברביע, ולכן ערכי $T$ בכיוונים $-e_1$ ו-$-e_2$ חופשיים, ושם $T$ ו-$S$ יכולות להיבדל'
+        feedback: >-
+          העתקה לינארית אינה חופשית בכיוון $-e_1$: $T(-e_1)=-Te_1$. ברגע ש-$Te_1=Se_1$ ו-$Te_2=Se_2$, הן שוות בכל כיוון.
+        misconception: MC-c7-differential-not-unique

@@ -1,0 +1,11 @@
+---
+/**
+ * Lesson 7.12 figure: <Spread figure={SegmentMeanValue} figureProps={{ mode: 'real', fn, fns, a, b, tasks }}> or
+ * {{ mode: 'vector', curve, curves, t0, t1, tasks }}. Text steps set { fn, ax, ay, bx, by } or { curve, t0, t1 }
+ * (times snap to the curve's slider grid: multiples of π/24 on the circle, of 1/32 on the others).
+ */
+import SegmentMeanValue, { type SegmentMeanValueProps } from './SegmentMeanValue';
+type Props = SegmentMeanValueProps;
+---
+
+<SegmentMeanValue client:visible {...Astro.props} />

@@ -1,0 +1,526 @@
+# Workbook of lesson 7.9 — the gradient and tangent planes.
+# Objectives (src/course.ts):
+#   OBJ-7.9-1  define the gradient; prove it is the direction of steepest ascent and orthogonal to the level curves
+#   OBJ-7.9-2  the tangent plane to a graph and to a level surface
+# Ported from advinfilab workbook/ch5/5-4.yaml: W-5.4-02 (now 01), 03 (02), 06 (04), 07 (05), 09 (09), 10 (10) and
+# the challenge c2 (Putnam 1940 B4). W-5.4-01, 04, 05, 08 and c1 (Spivak 2-33) test lesson 7.8's objectives.
+# New: 03, 06, 07, 08 and c1.
+# Numbers recomputed with sympy (screens/tools/cas.py and a script over the same .venv) on 2026-12-09:
+# ∇ln(x²+y²)(3,4) = (6/25, 8/25), norm 2/5; x²y − y³ at (1,2): f = −6, ∇ = (4,−11), plane z = 4x − 11y + 12, and at
+# (1.01, 2.01) the function −6.0702 against the plane −6.07; (x² + yz)∘(t,t²,t³) has derivative 7 at 1, and
+# (x² + y²)∘(cos t, sin t, t) has derivative 0; x² − xy + y² = 7 at (3,1): ∇ = (5,−1), horizontal tangents at
+# ±(√21/3, 2√21/3) = ±(√(7/3), 2√(7/3)); ∇√(14 − x² − y²)(1,2) = (−1/3, −2/3); √2(cos φ + sin φ) = 1 at φ = 105°
+# and −15°; the plane of √x + √y + √z = 5 at (1,4,4) has intercepts 5, 10, 10 (sum 25); xyz = 1 at (2,1/2,1): the
+# plane x/2 + 2y + z = 3, intercepts 6, 3/2, 3, volume 9/2. c2 checked on a rotated orthonormal frame with
+# a, b, c = 1, 2, 3: ‖P‖² = 1.833333 = 1 + 1/2 + 1/3, each plane tangent to S at the point of step 2.
+# Challenge sources opened on 2026-12-09: c1, Rudin, Principles (3rd ed.), Chapter 9, Exercise 13, quoted with its
+# number and statement in W. Wu's "Selected Solutions to Rudin's Principles of Mathematical Analysis" (the PDF read
+# in this session, under the heading "9 Functions of several variables": "13. Suppose f is a differentiable mapping
+# of R1 into R3 such that |f(t)| = 1 for every t. Prove that f'(t)·f(t) = 0. Interpret this result geometrically.");
+# c2, the 3rd Putnam (1940), Problem B4, on John Scholes's Kalva archive (statement and solution read).
+lesson: '7.9'
+practice:
+  - id: W-7.9-01
+    level: basic
+    objectives: [OBJ-7.9-1]
+    prompt: >-
+      תהי $f(x,y)=\ln(x^2+y^2)$ על $\mathbb{R}^2\setminus\{0\}$, ו-$a=(3,4)$.
+
+      (א) חשבו את $\nabla f(a)$, את הקצב הגדול ביותר של עליית $f$ מ-$a$ ואת הכיוון שבו הוא מתקבל.
+
+      (ב) חשבו את $D_vf(a)$ בכיוון $v=(1,0)$, ומצאו את וקטורי היחידה שבהם $D_vf(a)=0$. מה הקשר שלהם לקו הגובה של
+      $f$ דרך $a$?
+    answer: >-
+      (א) $\nabla f(a)=\left(\frac6{25},\frac8{25}\right)$; הקצב המרבי $\frac25$, בכיוון $\frac15(3,4)$. (ב) $\frac6{25}$;
+      $v=\pm\frac15(4,-3)$, המשיקים למעגל $x^2+y^2=25$, שהוא קו הגובה $f=\ln25$.
+    solution:
+      - kind: theorem
+        text: >-
+          $\mathbb{R}^2\setminus\{0\}=\{x:\ \|x\|>0\}$ פתוחה (טענה 7.2.7 (ב)), ו-$x^2+y^2>0$ עליה. לפי כללי הגזירה של אינפי 1,
+          $\partial_xf=\frac{2x}{x^2+y^2}$ ו-$\partial_yf=\frac{2y}{x^2+y^2}$, רציפות שם (טענה 7.2.6 (ד)). לכן $f$
+          דיפרנציאבילית (מסקנה 7.8.3), ומשפט 7.9.2 חל.
+      - kind: computation
+        text: >-
+          (א) ב-$(3,4)$: $x^2+y^2=25$, ולכן $\nabla f(a)=\left(\frac6{25},\frac8{25}\right)$. הקצב המרבי
+          $\|\nabla f(a)\|=\frac{\sqrt{36+64}}{25}=\frac{10}{25}=\frac25$, בכיוון
+          $\frac{\nabla f(a)}{\|\nabla f(a)\|}=\frac1{10}(6,8)=\frac15(3,4)$: הכיוון הרדיאלי, החוצה מהראשית.
+      - kind: computation
+        text: >-
+          (ב) $D_{(1,0)}f(a)=\partial_xf(a)=\frac6{25}$. $D_vf(a)=\frac{6v_1+8v_2}{25}=0$ אם ורק אם $3v_1+4v_2=0$; עם
+          $v_1^2+v_2^2=1$: $v_1=-\frac43v_2$, $\frac{25}9v_2^2=1$, ולכן $v=\pm\frac15(4,-3)$.
+      - kind: step
+        text: >-
+          קו הגובה דרך $a$ הוא $\ln(x^2+y^2)=\ln25$, כלומר המעגל $x^2+y^2=25$. המסילה $\gamma(t)=(5\cos t,5\sin t)$ עליו
+          עוברת ב-$a$ כש-$\cos t_0=\frac35$, $\sin t_0=\frac45$, עם המהירות $(-5\sin t_0,5\cos t_0)=(-4,3)=-5\cdot\frac15(4,-3)$:
+          מקבילה לווקטורים שמצאנו, כפי שמשפט 7.9.4 מבטיח (אחרי הזזה של הפרמטר ל-$t_0$).
+      - kind: check
+        text: >-
+          כאן קווי הגובה הם מעגלים סביב הראשית, ולכן הגרדיאנט רדיאלי: זה המקרה המיוחד שבו "הרחק מהמרכז" כן נכון.
+          ו-$\frac6{25}\le\frac25$, כמו שקושי-שוורץ דורש.
+      - kind: result
+        text: >-
+          (א) $\nabla f(3,4)=\left(\frac6{25},\frac8{25}\right)$, קצב מרבי $\frac25$ בכיוון $\frac15(3,4)$. (ב)
+          $D_{(1,0)}f=\frac6{25}$; $D_vf=0$ ב-$v=\pm\frac15(4,-3)$, המשיקים למעגל $x^2+y^2=25$.
+
+  - id: W-7.9-02
+    level: basic
+    objectives: [OBJ-7.9-2]
+    prompt: >-
+      כתבו את משוואת המישור המשיק לגרף של $f(x,y)=x^2y-y^3$ בנקודה שמעל $(1,2)$, ומצאו וקטור ניצב למישור.
+    answer: >-
+      $z=4x-11y+12$; וקטור ניצב $(4,-11,-1)$.
+    solution:
+      - kind: computation
+        text: >-
+          $f(1,2)=2-8=-6$. $f$ פולינום, ונגזרותיו החלקיות $\partial_xf=2xy$ ו-$\partial_yf=x^2-3y^2$ פולינומים רציפים, ולכן
+          $f$ דיפרנציאבילית (מסקנה 7.8.3). $\nabla f(1,2)=(4,\ 1-12)=(4,-11)$.
+      - kind: definition
+        text: >-
+          לפי הגדרה 7.9.5 המישור הוא $z=f(a)+\langle\nabla f(a),x-a\rangle$, כלומר $z=-6+4(x-1)-11(y-2)$.
+      - kind: computation
+        text: >-
+          פתיחת סוגריים: $z=-6+4x-4-11y+22=4x-11y+12$. לפי טענה 7.9.5א (ג), $(\nabla f(a),-1)=(4,-11,-1)$ ניצב למישור.
+      - kind: check
+        text: >-
+          המישור עובר בנקודה: $4-22+12=-6$. ב-$(1.01,\ 2.01)$ המישור נותן $-6.07$ והפונקציה $-6.0702$: הפרש מסדר שני.
+      - kind: result
+        text: >-
+          $z=4x-11y+12$, עם וקטור ניצב $(4,-11,-1)$.
+
+  - id: W-7.9-03
+    level: basic
+    objectives: [OBJ-7.9-1]
+    prompt: >-
+      (א) תהי $f(x,y,z)=x^2+yz$ ו-$\gamma(t)=(t,t^2,t^3)$. חשבו את $(f\circ\gamma)'(1)$ בעזרת למה 7.9.3, ובדקו בחישוב ישיר.
+
+      (ב) תהי $h(x,y,z)=x^2+y^2$ והספירלה $\sigma(t)=(\cos t,\sin t,t)$. הוכיחו ש-$\langle\nabla h(\sigma(t)),\sigma'(t)\rangle=0$
+      לכל $t$, והסבירו את זה בעזרת קבוצות הגובה של $h$.
+    answer: >-
+      (א) $7$. (ב) $\nabla h(\sigma(t))=(2\cos t,2\sin t,0)$ ו-$\sigma'(t)=(-\sin t,\cos t,1)$, והמכפלה 0; הספירלה כולה על
+      הגליל $x^2+y^2=1$, קבוצת הגובה $h=1$.
+    solution:
+      - kind: theorem
+        text: >-
+          $f$ ו-$h$ פולינומים, ונגזרותיהם החלקיות פולינומים רציפים, ולכן הן דיפרנציאביליות בכל נקודה (מסקנה 7.8.3). רכיבי
+          המסילות גזירים בכל $t$. לכן למה 7.9.3 חלה: $(f\circ\gamma)'(t_0)=\langle\nabla f(\gamma(t_0)),\gamma'(t_0)\rangle$.
+      - kind: computation
+        text: >-
+          (א) $\nabla f=(2x,\ z,\ y)$, $\gamma(1)=(1,1,1)$, ולכן $\nabla f(\gamma(1))=(2,1,1)$. $\gamma'(t)=(1,2t,3t^2)$, ו-$\gamma'(1)=(1,2,3)$.
+          המכפלה: $2+2+3=7$.
+      - kind: check
+        text: >-
+          ישירות: $f(\gamma(t))=t^2+t^2\cdot t^3=t^2+t^5$, שהנגזרת שלה $2t+5t^4$, וב-$t=1$ היא $7$.
+      - kind: computation
+        text: >-
+          (ב) $\nabla h=(2x,2y,0)$, ולכן $\nabla h(\sigma(t))=(2\cos t,2\sin t,0)$, ו-$\sigma'(t)=(-\sin t,\cos t,1)$. המכפלה
+          הפנימית: $-2\cos t\sin t+2\sin t\cos t+0=0$ לכל $t$.
+      - kind: step
+        text: >-
+          ההסבר: $h(\sigma(t))=\cos^2t+\sin^2t=1$ לכל $t$, כלומר הספירלה כולה בקבוצת הגובה $L_1(h)$, הגליל $x^2+y^2=1$.
+          לפי משפט 7.9.4 (בכל $t_0$, אחרי הזזה של הפרמטר), הגרדיאנט ניצב למהירות של כל מסילה בקבוצת גובה. ובאותו
+          אופן, לפי למה 7.9.3, $(h\circ\sigma)'(t)=0$, כמו שצריך לפונקציה קבועה.
+      - kind: result
+        text: >-
+          (א) $(f\circ\gamma)'(1)=7$. (ב) המכפלה הפנימית מתאפסת לכל $t$, כי הספירלה נמצאת בקבוצת הגובה $h=1$.
+
+  - id: W-7.9-04
+    level: mid
+    objectives: [OBJ-7.9-1]
+    prompt: >-
+      הנקודה $(3,1)$ נמצאת על העקומה $C:\ x^2-xy+y^2=7$.
+
+      (א) מצאו וקטור ניצב ל-$C$ בנקודה $(3,1)$, וכתבו את משוואת הקו המשיק שם.
+
+      (ב) מצאו את כל הנקודות של $C$ שבהן הקו המשיק אופקי.
+    answer: >-
+      (א) $(5,-1)$; הקו $y=5x-14$. (ב) $\pm\left(\sqrt{\tfrac73},\ 2\sqrt{\tfrac73}\right)$.
+    solution:
+      - kind: idea
+        text: >-
+          $C$ היא קו הגובה $F=7$ של $F=x^2-xy+y^2$, ולפי משפט 7.9.4 הגרדיאנט ניצב למהירות של כל מסילה בקו הגובה. לכן
+          הקו המשיק הוא הישר דרך הנקודה שניצב לגרדיאנט.
+      - kind: computation
+        text: >-
+          (א) $F(3,1)=9-3+1=7$. $F$ פולינום, ולכן דיפרנציאבילית; $\nabla F=(2x-y,\ 2y-x)$, ו-$\nabla F(3,1)=(5,-1)\ne0$.
+          הקו המשיק: $5(x-3)-(y-1)=0$, כלומר $y=5x-14$, בכיוון $(1,5)$.
+      - kind: step
+        text: >-
+          (ב) הקו המשיק אופקי כשהווקטור הניצב $\nabla F$ אנכי ואינו אפס, כלומר $\partial_xF=2x-y=0$ ו-$\partial_yF\ne0$. הצבת
+          $y=2x$ ב-$C$: $x^2-2x^2+4x^2=3x^2=7$, ולכן $x=\pm\sqrt{\frac73}$ ו-$y=2x$.
+      - kind: check
+        text: >-
+          ב-$\left(\sqrt{7/3},2\sqrt{7/3}\right)$, $\partial_yF=4x-x=3x\ne0$, כך שהגרדיאנט באמת אנכי ולא אפס. מספרית
+          $(1.52753,\ 3.05505)$, ו-$F$ שם 7. ב-(א), $\langle(5,-1),(1,5)\rangle=0$.
+      - kind: result
+        text: >-
+          (א) ניצב $(5,-1)$, קו משיק $y=5x-14$. (ב) $\left(\sqrt{\tfrac73},2\sqrt{\tfrac73}\right)$ ו-$\left(-\sqrt{\tfrac73},-2\sqrt{\tfrac73}\right)$.
+
+  - id: W-7.9-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.9-1]
+    prompt: >-
+      הוכיחו או הפריכו כל סעיף. כאן $U\subseteq\mathbb{R}^2$ פתוחה, $f:U\to\mathbb{R}$ ו-$a\in U$.
+
+      (א) אם $f$ דיפרנציאבילית ב-$a$ ו-$\nabla f(a)=0$, אז $D_vf(a)=0$ לכל וקטור יחידה $v$.
+
+      (ב) אם לכל וקטור יחידה $v$ הנגזרת $D_vf(a)$ קיימת, ו-$\partial_xf(a)=\partial_yf(a)=0$, אז $D_vf(a)=0$ לכל $v$.
+
+      (ג) אם $f$ דיפרנציאבילית ב-$a$ ו-$|D_vf(a)|\le1$ לכל וקטור יחידה $v$, אז $\|\nabla f(a)\|\le1$.
+    answer: >-
+      (א) נכון. (ב) לא נכון: $\frac{x^2y}{x^4+y^2}$ בראשית. (ג) נכון: בוחרים $v$ בכיוון הגרדיאנט.
+    solution:
+      - kind: step
+        text: >-
+          (א) **נכון.** לפי משפט 7.9.2, $D_vf(a)=\langle\nabla f(a),v\rangle=\langle0,v\rangle=0$.
+      - kind: step
+        text: >-
+          (ב) **לא נכון.** ל-$g=\frac{x^2y}{x^4+y^2}$ (עם $g(0,0)=0$), לפי טענה 7.5.2 כל הנגזרות הכיווניות בראשית קיימות,
+          $D_{e_1}g(0,0)=D_{e_2}g(0,0)=0$, ו-$D_vg(0,0)=\frac{v_1^2}{v_2}$ כש-$v_2\ne0$; ב-$v=(\frac35,\frac45)$ זה
+          $\frac{9/25}{4/5}=\frac9{20}\ne0$. הנוסחה $D_vg=\langle\nabla g,v\rangle$ דורשת דיפרנציאביליות, ו-$g$ אינה רציפה
+          בראשית (טענה 7.5.2), ולכן גם אינה דיפרנציאבילית שם (משפט 7.6.6).
+      - kind: step
+        text: >-
+          (ג) **נכון.** אם $\nabla f(a)=0$ אין מה להוכיח. אחרת, עם $v=\frac{\nabla f(a)}{\|\nabla f(a)\|}$, משפט 7.9.2 (א) נותן
+          $D_vf(a)=\|\nabla f(a)\|$, ולפי ההנחה זה לכל היותר 1.
+      - kind: check
+        text: >-
+          (א) ו-(ג) נשענים על הדיפרנציאביליות; (ב) מראה מה קורה בלעדיה. גם ההיפוך של (ג) נכון, לפי קושי-שוורץ:
+          $\|\nabla f(a)\|\le1$ גורר $|D_vf(a)|\le1$ לכל $v$.
+      - kind: result
+        text: >-
+          (א) נכון; (ב) לא נכון ($\frac{x^2y}{x^4+y^2}$ בראשית); (ג) נכון.
+
+  - id: W-7.9-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.9-2]
+    prompt: >-
+      (א) כתבו את המישור המשיק לספרה $x^2+y^2+z^2=14$ בנקודה $(1,2,3)$.
+
+      (ב) יהי $R>0$ ו-$p$ נקודה על הספרה $\|x\|=R$ ב-$\mathbb{R}^3$. הוכיחו שהמישור המשיק לספרה ב-$p$ הוא
+      $\langle p,x\rangle=R^2$, שהוא ניצב לרדיוס $p$, ושהנקודה היחידה של הספרה שנמצאת עליו היא $p$.
+
+      (ג) ליד $(1,2,3)$ הספרה היא הגרף של $g(x,y)=\sqrt{14-x^2-y^2}$. חשבו את המישור המשיק לגרף לפי הגדרה 7.9.5, והשוו ל-(א).
+    answer: >-
+      (א) $x+2y+3z=14$. (ב) $\nabla F(p)=2p$; אם $\|x\|=R$ ו-$\langle p,x\rangle=R^2$, יש שוויון בקושי-שוורץ ולכן $x=p$.
+      (ג) $\nabla g(1,2)=\left(-\frac13,-\frac23\right)$, ואותו מישור.
+    solution:
+      - kind: idea
+        text: >-
+          הספרה היא קבוצת הגובה $F=R^2$ של $F(x)=\|x\|^2=x_1^2+x_2^2+x_3^2$, ו-$\nabla F(p)=2p$: הנורמל הוא הרדיוס. כדי
+          להראות שהמישור נוגע בספרה רק ב-$p$ משתמשים במקרה השוויון של קושי-שוורץ.
+      - kind: computation
+        text: >-
+          (א) $F$ פולינום, ולכן גזירה ברציפות, $\nabla F=(2x,2y,2z)$, ו-$\nabla F(1,2,3)=(2,4,6)\ne0$. לפי הגדרה 7.9.6:
+          $2(x-1)+4(y-2)+6(z-3)=0$, כלומר $x+2y+3z=14$.
+      - kind: step
+        text: >-
+          (ב) **1.** $\nabla F(p)=2p\ne0$, כי $\|p\|=R>0$. המישור $\langle2p,x-p\rangle=0$ הוא $\langle p,x\rangle=\langle p,p\rangle=R^2$, והנורמל
+          שלו $2p$ מקביל לרדיוס $p$.
+      - kind: step
+        text: >-
+          **2.** תהי $x$ נקודה של הספרה ושל המישור. אז $R^2=\langle p,x\rangle\le\|p\|\,\|x\|=R\cdot R$: יש שוויון בקושי-שוורץ,
+          ולפי משפט 7.1.2 $x=\lambda p$ ($p\ne0$). מ-$\langle p,\lambda p\rangle=\lambda R^2=R^2$ נקבל $\lambda=1$, כלומר $x=p$.
+      - kind: computation
+        text: >-
+          (ג) על העיגול הפתוח $x^2+y^2<14$, לפי כללי הגזירה של אינפי 1,
+          $\nabla g=\left(\frac{-x}{\sqrt{14-x^2-y^2}},\ \frac{-y}{\sqrt{14-x^2-y^2}}\right)$, רציף, ולכן $g$ דיפרנציאבילית שם
+          (מסקנה 7.8.3). ב-$(1,2)$ השורש הוא 3,
+          ולכן $g(1,2)=3$ ו-$\nabla g(1,2)=\left(-\frac13,-\frac23\right)$. המישור: $z=3-\frac13(x-1)-\frac23(y-2)$, ובכפל
+          ב-3: $3z=9-x+1-2y+4$, כלומר $x+2y+3z=14$.
+      - kind: check
+        text: >-
+          $1+4+9=14$, כך שהנקודה על הספרה ועל המישור. ב-(ב) עם $p=(1,2,3)$ ו-$R^2=14$ מקבלים בדיוק את (א). ושתי ההגדרות
+          מסכימות, כמו בדוגמה (ב) שאחרי הגדרה 7.9.6.
+      - kind: result
+        text: >-
+          (א) $x+2y+3z=14$. (ב) $\langle p,x\rangle=R^2$, ניצב לרדיוס, ונוגע בספרה רק ב-$p$. (ג) אותו מישור.
+
+  - id: W-7.9-07
+    level: mid
+    objectives: [OBJ-7.9-1]
+    prompt: >-
+      $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית ב-$a$. ידוע ש-$D_uf(a)=2$ עבור $u=\frac1{\sqrt2}(1,1)$, ו-$D_wf(a)=0$ עבור
+      $w=\frac1{\sqrt2}(1,-1)$.
+
+      (א) מצאו את $\nabla f(a)$ ואת הקצב הגדול ביותר של עליית $f$ מ-$a$.
+
+      (ב) הוכיחו שיש בדיוק שני וקטורי יחידה $v$ עם $D_vf(a)=1$, ומצאו אותם.
+    answer: >-
+      (א) $\nabla f(a)=(\sqrt2,\sqrt2)$, הקצב המרבי $2$. (ב) $v=(\cos\varphi,\sin\varphi)$ עם $\varphi=-15^\circ$ או
+      $\varphi=105^\circ$, כלומר $\frac14\big(\sqrt6+\sqrt2,\ \sqrt2-\sqrt6\big)$ ו-$\frac14\big(\sqrt2-\sqrt6,\ \sqrt6+\sqrt2\big)$.
+    solution:
+      - kind: idea
+        text: >-
+          $u$ ו-$w$ וקטורי יחידה ניצבים זה לזה, ולכן כל וקטור הוא $\langle\cdot,u\rangle u+\langle\cdot,w\rangle w$. לפי משפט 7.9.2,
+          $D_uf(a)$ ו-$D_wf(a)$ הם בדיוק המקדמים של $\nabla f(a)$ בבסיס הזה.
+      - kind: computation
+        text: >-
+          (א) **1.** נכתוב $\nabla f(a)=\alpha u+\beta w$ ($u,w$ בסיס של $\mathbb{R}^2$). כי $\langle u,u\rangle=\langle w,w\rangle=1$ ו-$\langle u,w\rangle=0$:
+          $\alpha=\langle\nabla f(a),u\rangle=D_uf(a)=2$ ו-$\beta=\langle\nabla f(a),w\rangle=D_wf(a)=0$ (משפט 7.9.2).
+          לכן $\nabla f(a)=2u=(\sqrt2,\sqrt2)$, והקצב המרבי $\|\nabla f(a)\|=2$.
+      - kind: step
+        text: >-
+          (ב) **2.** כל וקטור יחידה הוא $v=(\cos\varphi,\sin\varphi)$ עם $\varphi\in[0,2\pi)$ כלשהו (למה 7.3.3 (א), עם
+          $a=0$ ורדיוס 1). אז
+          $$D_vf(a)=\sqrt2(\cos\varphi+\sin\varphi)=2\sin\Big(\varphi+\frac\pi4\Big),$$
+          לפי נוסחת הסינוס של סכום.
+      - kind: step
+        text: >-
+          **3.** $D_vf(a)=1$ אם ורק אם $\sin(\varphi+\frac\pi4)=\frac12$. כש-$\varphi\in[0,2\pi)$, הזווית $\varphi+\frac\pi4$
+          רצה על קטע באורך $2\pi$, ובו לסינוס יש בדיוק שני פתרונות לערך $\frac12$: $\varphi+\frac\pi4\equiv\frac\pi6$ או
+          $\frac{5\pi}6$ (מודולו $2\pi$). לכן $\varphi=-\frac\pi{12}+2\pi$ או $\varphi=\frac{7\pi}{12}$: כל וקטור יחידה עם
+          $D_vf(a)=1$ הוא אחד משני הכיוונים $-15^\circ$ ו-$105^\circ$, ושני אלה שונים זה מזה (לרכיב הראשון שלהם סימנים
+          שונים, שלב 4). לכן יש בדיוק שניים.
+      - kind: computation
+        text: >-
+          **4.** $\cos15^\circ=\frac{\sqrt6+\sqrt2}4$ ו-$\sin15^\circ=\frac{\sqrt6-\sqrt2}4$. לכן הכיוונים הם
+          $\frac14\big(\sqrt6+\sqrt2,\ \sqrt2-\sqrt6\big)$ ו-$(\cos105^\circ,\sin105^\circ)=\frac14\big(\sqrt2-\sqrt6,\ \sqrt6+\sqrt2\big)$.
+      - kind: check
+        text: >-
+          שני הכיוונים במרחק זווית $60^\circ$ משני צדי כיוון הגרדיאנט ($45^\circ$), כי $D_vf(a)=\|\nabla f(a)\|\cos\theta=2\cos\theta=1$
+          כש-$\theta=60^\circ$. מספרית: $\sqrt2(\cos(-15^\circ)+\sin(-15^\circ))=\sqrt2(0.96593-0.25882)=1.00000$.
+      - kind: result
+        text: >-
+          (א) $\nabla f(a)=(\sqrt2,\sqrt2)$, קצב מרבי 2. (ב) שני כיוונים: $(\cos(-15^\circ),\sin(-15^\circ))$ ו-$(\cos105^\circ,\sin105^\circ)$.
+
+  - id: W-7.9-08
+    level: exam
+    objectives: [OBJ-7.9-2]
+    prompt: >-
+      יהי $c>0$, ויהי $S$ המשטח $\sqrt x+\sqrt y+\sqrt z=\sqrt c$ בתוך האוקטנט הפתוח $U=\{(x,y,z):\ x,y,z>0\}$.
+
+      (א) הוכיחו שבכל נקודה $p=(p_1,p_2,p_3)$ של $S$ יש מישור משיק, וכתבו אותו.
+
+      (ב) הוכיחו שהמישור המשיק בכל נקודה של $S$ חותך את שלושת הצירים, ושסכום שלוש נקודות החיתוך (השיעורים שלהן על
+      הצירים) הוא $c$, בלי תלות בנקודה.
+    answer: >-
+      (א) $\frac x{\sqrt{p_1}}+\frac y{\sqrt{p_2}}+\frac z{\sqrt{p_3}}=\sqrt c$. (ב) החיתוכים $\sqrt{cp_1}$, $\sqrt{cp_2}$, $\sqrt{cp_3}$,
+      וסכומם $\sqrt c\,(\sqrt{p_1}+\sqrt{p_2}+\sqrt{p_3})=c$.
+    solution:
+      - kind: idea
+        text: >-
+          $S$ היא קבוצת הגובה $F=\sqrt c$ של $F=\sqrt x+\sqrt y+\sqrt z$. הגרדיאנט נותן את המישור, והמשוואה של $S$ עצמה
+          מפשטת את האגף הימני של משוואת המישור.
+      - kind: theorem
+        text: >-
+          (א) **1.** $U$ פתוחה: כל אחת מהקבוצות $\{x_i>0\}$ פתוחה לפי טענה 7.2.7 (ב) (הקואורדינטה רציפה), ו-$U$ חיתוך של שלוש
+          מהן (טענה 7.1.9 (ג)). על $U$, $\partial_xF=\frac1{2\sqrt x}$, $\partial_yF=\frac1{2\sqrt y}$, $\partial_zF=\frac1{2\sqrt z}$, רציפות
+          (טענה 7.2.6 (ד)), ולכן $F$ גזירה ברציפות על $U$. $\nabla F(p)$ אינו אפס, כי כל רכיביו חיוביים.
+      - kind: computation
+        text: >-
+          **2.** לפי הגדרה 7.9.6 המישור ב-$p$ הוא $\sum_i\frac{x_i-p_i}{2\sqrt{p_i}}=0$. כי $\frac{p_i}{\sqrt{p_i}}=\sqrt{p_i}$ ו-$p\in S$:
+          $$\frac x{\sqrt{p_1}}+\frac y{\sqrt{p_2}}+\frac z{\sqrt{p_3}}=\sqrt{p_1}+\sqrt{p_2}+\sqrt{p_3}=\sqrt c .$$
+      - kind: computation
+        text: >-
+          (ב) **3.** החיתוך עם ציר ה-$x$ ($y=z=0$): $x=\sqrt c\,\sqrt{p_1}$, ובאותו אופן $\sqrt c\,\sqrt{p_2}$ ו-$\sqrt c\,\sqrt{p_3}$ על
+          שני הצירים האחרים; שלושתם חיוביים.
+      - kind: step
+        text: >-
+          **4.** הסכום: $\sqrt c\,\big(\sqrt{p_1}+\sqrt{p_2}+\sqrt{p_3}\big)=\sqrt c\cdot\sqrt c=c$, שוב לפי $p\in S$.
+      - kind: check
+        text: >-
+          עם $c=25$ והנקודה $(1,4,4)$ ($1+2+2=5$): המישור $x+\frac y2+\frac z2=5$, החיתוכים $5$, $10$, $10$, והסכום 25.
+      - kind: result
+        text: >-
+          (א) $\frac x{\sqrt{p_1}}+\frac y{\sqrt{p_2}}+\frac z{\sqrt{p_3}}=\sqrt c$. (ב) סכום החיתוכים תמיד $c$.
+
+  - id: W-7.9-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.9-1]
+    prompt: >-
+      תהי $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית בכל נקודה.
+
+      (א) נניח שבכל נקודה $x\ne0$ הגרדיאנט מקביל ל-$x$, כלומר $\langle\nabla f(x),(-x_2,x_1)\rangle=0$. הוכיחו ש-$f$ קבועה על
+      כל מעגל שמרכזו בראשית.
+
+      (ב) להפך, נניח ש-$f$ קבועה על כל מעגל שמרכזו בראשית. הוכיחו ש-$\nabla f(x)$ מקביל ל-$x$ לכל $x\ne0$.
+
+      (ג) הוכיחו או הפריכו: בתנאי (ב), $\nabla f(0)=0$.
+    answer: >-
+      (א) $\varphi(t)=f(r\cos t,r\sin t)$ מקיימת $\varphi'=0$. (ב) משפט 7.9.4 על המעגל. (ג) נכון: $f(te_1)=f(-te_1)$ נותן
+      $\partial_xf(0)=-\partial_xf(0)$, וכך גם ל-$y$.
+    solution:
+      - kind: idea
+        text: >-
+          לגזור את $f$ לאורך המעגל בעזרת למה 7.9.3: המהירות של המעגל ב-$x$ היא $(-x_2,x_1)$, כך שהתנאי "הגרדיאנט ניצב
+          למהירות" הוא בדיוק "הנגזרת לאורך המעגל אפס".
+      - kind: step
+        text: >-
+          (א) **1.** יהי $r>0$ ו-$\gamma(t)=(r\cos t,r\sin t)$. אז $\gamma'(t)=(-r\sin t,r\cos t)=(-\gamma_2(t),\gamma_1(t))$.
+          לפי למה 7.9.3, $\varphi=f\circ\gamma$ גזירה ו-$\varphi'(t)=\langle\nabla f(\gamma(t)),(-\gamma_2(t),\gamma_1(t))\rangle=0$.
+      - kind: step
+        text: >-
+          **2.** לפי מסקנה 6.6.3 (א) באינפי 1 (נגזרת אפס בקטע), $\varphi$ קבועה על $\mathbb{R}$: $f$ קבועה על המעגל ברדיוס
+          $r$. (ב-$r=0$ המעגל הוא נקודה.)
+      - kind: step
+        text: >-
+          (ב) **3.** יהי $x\ne0$, $r=\|x\|$, ו-$t_0$ עם $\gamma(t_0)=x$. $f\circ\gamma$ קבועה, ולפי משפט 7.9.4, עם המסילה
+          $s\mapsto\gamma(t_0+s)$, $\langle\nabla f(x),\gamma'(t_0)\rangle=0$, כלומר $\nabla f(x)$ ניצב ל-$(-x_2,x_1)$. ב-$\mathbb{R}^2$
+          הווקטורים הניצבים ל-$(-x_2,x_1)\ne0$ הם הכפולות של $x$.
+      - kind: step
+        text: >-
+          (ג) **4. נכון.** $te_1$ ו-$-te_1$ על אותו מעגל, ולכן $f(te_1)=f(-te_1)$. לכן
+          $\partial_xf(0)=\lim_{t\to0}\frac{f(te_1)-f(0)}t=\lim_{t\to0}\frac{f(-te_1)-f(0)}t$, ובהצבת $s=-t$ הגבול שבאגף ימין הוא
+          $-\partial_xf(0)$ (טענה 7.4.3 (א)). לכן $\partial_xf(0)=0$, ובאותו אופן $\partial_yf(0)=0$.
+      - kind: check
+        text: >-
+          דוגמה: $f=x^2+y^2$, $\nabla f=2x$, מקביל ל-$x$, ו-$\nabla f(0)=0$. ב-(ג) השתמשנו רק בקיום הנגזרות החלקיות ב-0, לא
+          בדיפרנציאביליות; ו-$\|x\|$, שקבועה על מעגלים ואין לה נגזרות חלקיות ב-0 (טענה 7.4.4 (ב)), מראה שההנחה שהן קיימות
+          נחוצה.
+      - kind: result
+        text: >-
+          (א) ו-(ב): $f$ קבועה על מעגלים סביב הראשית אם ורק אם $\nabla f(x)$ מקביל ל-$x$ לכל $x\ne0$. (ג) נכון: $\nabla f(0)=0$.
+
+  - id: W-7.9-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.9-2]
+    prompt: >-
+      (א) כתבו את משוואת המישור המשיק למשטח $xyz=1$ בנקודה $(a,b,c)$ שלו עם $a,b,c>0$.
+
+      (ב) הוכיחו שהמישור הזה חותך מהאוקטנט הראשון ($x,y,z\ge0$) ארבעון שנפחו $\frac92$, לכל נקודה כזו.
+
+      (ג) הוכיחו שלקבוצה $xyz=0$ אין מישור משיק בראשית: אין מישור דרך 0 שמכיל את המהירויות ב-0 של כל המסילות בקבוצה
+      שעוברות ב-0.
+    answer: >-
+      (א) $bcx+acy+abz=3$. (ב) החיתוכים עם הצירים $3a$, $3b$, $3c$, והנפח $\frac{27abc}6=\frac92$. (ג) $\nabla F(0)=0$,
+      והקבוצה מכילה את שלושת הצירים.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $F=xyz$ פולינום, ולכן גזירה ברציפות ב-$\mathbb{R}^3$; $\nabla F=(yz,xz,xy)$, ו-$\nabla F(a,b,c)=(bc,ac,ab)\ne0$.
+          לפי הגדרה 7.9.6: $bc(x-a)+ac(y-b)+ab(z-c)=0$, כלומר $bcx+acy+abz=3abc=3$.
+      - kind: computation
+        text: >-
+          (ב) עם $abc=1$: החיתוך עם ציר $x$ ($y=z=0$) הוא $x=\frac3{bc}=3a$, ובאותו אופן $3b$ ו-$3c$, כולם חיוביים. הארבעון
+          עם קודקודים בראשית ובשלוש נקודות החיתוך הוא בעל נפח $\frac16\cdot3a\cdot3b\cdot3c=\frac{27abc}6=\frac92$.
+      - kind: step
+        text: >-
+          (ג) **1.** $\nabla F(0)=0$, והמשוואה של הגדרה 7.9.6 היא $0=0$. **2.** הקבוצה $xyz=0$ מכילה את המסילות $te_1$,
+          $te_2$, $te_3$ דרך 0, עם המהירויות $e_1,e_2,e_3$, שהן בלתי תלויות. מישור דרך 0 הוא תת-מרחב ממימד 2 ואינו מכיל
+          שלושה וקטורים בלתי תלויים, בדיוק כמו בטענה 7.9.7.
+      - kind: check
+        text: >-
+          ב-$(2,\frac12,1)$: המישור $\frac12x+2y+z=3$, החיתוכים $6$, $\frac32$ ו-$3$, והנפח $\frac{6\cdot1.5\cdot3}6=4.5$.
+          הנפח אינו תלוי בנקודה, וזו העובדה המפתיעה.
+      - kind: result
+        text: >-
+          (א) $bcx+acy+abz=3$; (ב) נפח $\frac92$ תמיד; (ג) אין מישור משיק: הגרדיאנט מתאפס והקבוצה היא איחוד שלושה מישורים.
+
+challenge:
+  - id: W-7.9-c1
+    stars: 1
+    objectives: [OBJ-7.9-1, OBJ-7.9-2]
+    prompt: >-
+      תהי $\gamma=(\gamma_1,\gamma_2,\gamma_3):(\alpha,\beta)\to\mathbb{R}^3$ מסילה שכל רכיביה גזירים בכל נקודה.
+
+      (א) הוכיחו: אם $\|\gamma(t)\|=1$ לכל $t$, אז $\langle\gamma(t),\gamma'(t)\rangle=0$ לכל $t$.
+
+      (ב) הוכיחו את ההפך במובן הבא: אם $\langle\gamma(t),\gamma'(t)\rangle=0$ לכל $t$, אז $\|\gamma(t)\|$ קבועה.
+
+      (ג) פרשו את (א) גאומטרית בעזרת המישור המשיק לספרת היחידה בנקודה $\gamma(t)$.
+    answer: >-
+      (א) $\gamma$ בקבוצת הגובה $F=1$ של $F(x)=\|x\|^2$, ו-$\nabla F(x)=2x$; לפי משפט 7.9.4, $\langle2\gamma(t),\gamma'(t)\rangle=0$.
+      (ב) $(F\circ\gamma)'=2\langle\gamma,\gamma'\rangle=0$, ולכן $\|\gamma\|^2$ קבועה. (ג) המהירות, כשמציירים אותה מ-$\gamma(t)$,
+      שוכבת במישור המשיק לספרה שם, שניצב לרדיוס $\gamma(t)$.
+    solution:
+      - kind: idea
+        text: >-
+          "$\|\gamma(t)\|=1$" אומר שהמסילה נמצאת בקבוצת הגובה $L_1(F)$ של $F(x)=\|x\|^2=x_1^2+x_2^2+x_3^2$, ו-$\nabla F(x)=2x$.
+          לכן (א) הוא משפט 7.9.4, ו-(ב) הוא למה 7.9.3 יחד עם "נגזרת אפס גוררת קבועה" של אינפי 1.
+      - kind: theorem
+        text: >-
+          **1.** $F$ פולינום, ונגזרותיו החלקיות $2x_i$ רציפות, ולכן $F$ גזירה ברציפות ודיפרנציאבילית בכל נקודה (מסקנה 7.8.3),
+          עם $\nabla F(x)=2x$. לפי למה 7.9.3, לכל $t_0\in(\alpha,\beta)$:
+          $$(F\circ\gamma)'(t_0)=\langle2\gamma(t_0),\gamma'(t_0)\rangle=2\langle\gamma(t_0),\gamma'(t_0)\rangle .$$
+      - kind: step
+        text: >-
+          (א) **2.** אם $\|\gamma(t)\|=1$ לכל $t$, אז $F\circ\gamma$ היא הפונקציה הקבועה 1, והנגזרת שלה 0 (טענה 6.1.3 (א) באינפי 1).
+          לפי שלב 1, $2\langle\gamma(t_0),\gamma'(t_0)\rangle=0$ לכל $t_0$. (זה משפט 7.9.4, אחרי הזזה של הפרמטר ל-$t_0$.)
+      - kind: step
+        text: >-
+          (ב) **3.** אם $\langle\gamma(t),\gamma'(t)\rangle=0$ לכל $t$, אז לפי שלב 1 הפונקציה $F\circ\gamma=\|\gamma\|^2$ גזירה
+          בקטע הפתוח $(\alpha,\beta)$ ונגזרתה 0. לפי מסקנה 6.6.3 (א) באינפי 1 היא קבועה, וכך גם $\|\gamma\|=\sqrt{F\circ\gamma}$.
+      - kind: step
+        text: >-
+          (ג) **4.** יהי $p=\gamma(t_0)$, נקודה על הספרה $L_1(F)$. $\nabla F(p)=2p\ne0$, ולפי הגדרה 7.9.6 המישור המשיק ב-$p$ הוא
+          $\langle2p,x-p\rangle=0$, המישור דרך $p$ שניצב לרדיוס $p$. לפי (א), $\langle2p,\gamma'(t_0)\rangle=0$, ולכן הנקודה
+          $p+\gamma'(t_0)$ במישור הזה: מסילה על ספרה נעה תמיד בניצב לרדיוס, כלומר במישור המשיק.
+      - kind: check
+        text: >-
+          המעגל $\gamma(t)=(\cos t,\sin t,0)$: $\langle\gamma,\gamma'\rangle=-\cos t\sin t+\sin t\cos t=0$. ובלי ההנחה $\|\gamma\|=1$
+          (א) נכשל: ל-$\gamma(t)=(t,0,0)$, $\langle\gamma(t),\gamma'(t)\rangle=t$. ב-(ב) הקבוע אינו חייב להיות 1: $\gamma(t)=(2\cos t,2\sin t,0)$.
+      - kind: result
+        text: >-
+          (א) $\langle\gamma(t),\gamma'(t)\rangle=0$; (ב) $\|\gamma\|$ קבועה; (ג) המהירות של מסילה על הספרה שוכבת במישור
+          המשיק לספרה, הניצב לרדיוס.
+    source:
+      name: "W. Rudin, Principles of Mathematical Analysis, 3rd ed. (the exercise quoted with its number in W. Wu, Selected Solutions to Rudin's Principles of Mathematical Analysis)"
+      year: 1976
+      problem: 'Chapter 9, Exercise 13'
+      url: 'https://pages.cs.wisc.edu/~wentaowu/other-docs/POMA_Solution_Sheet.pdf'
+      verified: '2026-12-09'
+      adapted: true
+
+  - id: W-7.9-c2
+    stars: 2
+    objectives: [OBJ-7.9-2, OBJ-7.9-1]
+    prompt: >-
+      יהיו $a,b,c>0$, $S$ האליפסואיד $ax^2+by^2+cz^2=1$, ו-$K$ הספרה $x^2+y^2+z^2=\frac1a+\frac1b+\frac1c$. הוכיחו: אם נקודה
+      $P$ נמצאת על שלושה מישורים, שכל אחד מהם משיק ל-$S$ (הוא המישור המשיק ל-$S$ באחת הנקודות שלו) והנורמלים שלהם ניצבים
+      זה לזה בזוגות, אז $P\in K$.
+    answer: >-
+      אם מישור $\langle n,x\rangle=\lambda$ ($n$ וקטור יחידה) משיק ל-$S$, אז $\lambda^2=\frac{n_1^2}a+\frac{n_2^2}b+\frac{n_3^2}c$. שלושת
+      הנורמלים הם השורות של מטריצה $Q$ עם $QQ^T=I$, ולכן $\|P\|^2=\sum_i\lambda_i^2$, וסכום תנאי ההשקה נותן $\frac1a+\frac1b+\frac1c$.
+    solution:
+      - kind: idea
+        text: >-
+          שני מרכיבים. (1) לפי הגדרה 7.9.6 המישור המשיק ל-$S$ בנקודה $q$ ניצב ל-$\nabla F(q)$; מזה יוצא תנאי פשוט על מישור
+          $\langle n,x\rangle=\lambda$ כדי שיהיה משיק. (2) שלושה נורמלים ניצבים זה לזה הם שורות של מטריצה $Q$ עם $QQ^T=I$, ולכן
+          גם $Q^TQ=I$: גם העמודות שלה אורתונורמליות. זה מה שמסכם את שלושת התנאים לנוסחה שאינה תלויה במישורים.
+      - kind: step
+        text: >-
+          **1.** $F=ax^2+by^2+cz^2$ פולינום, ולכן גזירה ברציפות; $\nabla F(q)=2(aq_1,bq_2,cq_3)$, שאינו אפס על $S$ (כי $0\notin S$).
+          המישור המשיק ב-$q\in S$ הוא $\langle\nabla F(q),x-q\rangle=0$, כלומר $aq_1x+bq_2y+cq_3z=aq_1^2+bq_2^2+cq_3^2=1$.
+      - kind: step
+        text: >-
+          **2.** נכתוב אותו כ-$\langle n,x\rangle=\lambda$ עם $n$ וקטור יחידה: $n=\frac{(aq_1,bq_2,cq_3)}N$ ו-$\lambda=\frac1N$, כאשר
+          $N=\|(aq_1,bq_2,cq_3)\|$. אז $q_1=\frac{n_1}{a\lambda}$, $q_2=\frac{n_2}{b\lambda}$, $q_3=\frac{n_3}{c\lambda}$, והצבה
+          ב-$F(q)=1$ נותנת
+          $$\frac{n_1^2}a+\frac{n_2^2}b+\frac{n_3^2}c=\lambda^2 .$$
+          התנאי אינו משתנה כשמחליפים $(n,\lambda)$ ב-$(-n,-\lambda)$, ולכן הוא נכון לכל כתיבה של מישור משיק בצורה
+          $\langle n,x\rangle=\lambda$ עם $\|n\|=1$.
+      - kind: step
+        text: >-
+          **3.** יהיו שלושת המישורים $\langle n^{(i)},x\rangle=\lambda_i$, $i=1,2,3$, עם $n^{(i)}$ וקטורי יחידה ניצבים בזוגות, ו-$P$
+          על שלושתם: $\lambda_i=\langle n^{(i)},P\rangle$.
+      - kind: step
+        text: >-
+          **4.** תהי $Q$ המטריצה ששורותיה $n^{(1)},n^{(2)},n^{(3)}$. האורתונורמליות של השורות היא $QQ^T=I$. לכן $Q$ הפיכה
+          ו-$Q^{-1}=Q^T$, ולכן גם $Q^TQ=I$ (אלגברה לינארית 1: הפכי חד-צדדי של מטריצה ריבועית הוא דו-צדדי). מכאן:
+          $\|P\|^2=P^TP=P^TQ^TQP=\|QP\|^2=\sum_i\langle n^{(i)},P\rangle^2=\sum_i\lambda_i^2$, ו-$Q^TQ=I$ אומר גם שהעמודות
+          אורתונורמליות: $\sum_i(n^{(i)}_1)^2=\sum_i(n^{(i)}_2)^2=\sum_i(n^{(i)}_3)^2=1$.
+      - kind: step
+        text: >-
+          **5.** סכום של תנאי שלב 2 על שלושת המישורים, וסידור לפי הקואורדינטות:
+          $$\sum_i\lambda_i^2=\frac{\sum_i(n^{(i)}_1)^2}a+\frac{\sum_i(n^{(i)}_2)^2}b+\frac{\sum_i(n^{(i)}_3)^2}c=\frac1a+\frac1b+\frac1c .$$
+          לפי שלב 4 זה $\|P\|^2$, כלומר $P\in K$.
+      - kind: check
+        text: >-
+          מקרה פרטי: הכדור $a=b=c=1$, והמישורים $x=1$, $y=1$, $z=1$ משיקים לו ונפגשים ב-$(1,1,1)$, עם
+          $\|P\|^2=3=\frac11+\frac11+\frac11$. ובדיקה מספרית עם $a,b,c=1,2,3$ ומערכת אורתונורמלית מסובבת: $\|P\|^2=1.83333$,
+          ו-$1+\frac12+\frac13=1.83333$; כל אחד משלושת המישורים משיק ל-$S$ בנקודה של שלב 2.
+      - kind: result
+        text: >-
+          $\|P\|^2=\frac1a+\frac1b+\frac1c$: כל נקודה ששלושה מישורים משיקים, עם נורמלים ניצבים בזוגות, עוברים בה נמצאת על
+          הספרה $K$.
+    source:
+      name: '3rd Putnam 1940 (solutions page, Kalva archive)'
+      year: 1940
+      problem: 'B4'
+      url: 'https://prase.cz/kalva/putnam/psoln/psol4012.html'
+      verified: '2026-12-09'
+      adapted: true

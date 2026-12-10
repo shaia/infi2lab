@@ -1,0 +1,11 @@
+# Terms first defined in lesson 7.8 (continuous differentiability). Ported from advinfilab glossary/5-4.yaml
+# (continuously-differentiable); the other terms of 5-4.yaml (gradient, tangent-plane) belong to lesson 7.9.
+- id: continuously-differentiable
+  term: גזירה ברציפות
+  en: continuously differentiable
+  symbol: 'C^1(U)'
+  definition: >-
+    $f:U\to\mathbb{R}^m$ ($U\subseteq\mathbb{R}^n$ פתוחה) גזירה ברציפות, או מחלקה $C^1$, אם כל הנגזרות החלקיות של
+    כל הרכיבים קיימות בכל נקודה של $U$ ורציפות על $U$. במשתנה אחד, על קטע פתוח, זו גזירות עם נגזרת רציפה. פונקציה
+    גזירה ברציפות דיפרנציאבילית בכל נקודה של $U$, והדיפרנציאל שלה הוא מטריצת יעקובי; ההפך אינו נכון.
+  lesson: '7.8'

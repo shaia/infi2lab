@@ -1,0 +1,257 @@
+# Lesson 7.8 — continuous differentiability, a sufficient condition for differentiability (chapter 7, beyond the
+# 80132 syllabus).
+# Objectives (src/course.ts):
+#   OBJ-7.8-1  partial derivatives that exist and are continuous in a neighbourhood give differentiability
+#   OBJ-7.8-2  a differentiable function that is not C¹, and the ladder of implications
+# Ported from advinfilab questions/ch5/5-4.yaml (the C¹ questions; slugs kept): c1, converse, oscillate (moved from
+# ∂ₓf(1/(2π), 0), which the lesson now states, to ∂_y f(0, 1/π)), rank-c1. New: ball, linear-approx, ladder,
+# threshold. Numbers recomputed with sympy on 2026-12-09: for sin(x + 2y) + x³y, J(0,0) = (1, 2) and
+# Df(0,0)(3, −1) = 1 (2 without the chain factor, 5 with the step reversed); for (x² + y²)·sin(1/√(x² + y²)),
+# ∂_y f(0, 1/π) = 1; for ρ^β·sin(1/ρ), ∂ₓ at (1/(2πk), 0) is −(2πk)^{2−β}: −1 at β = 2, unbounded at β = 3/2,
+# → 0 at β = 5/2, so C¹ exactly when β > 2 (differentiable at 0 exactly when β > 1).
+chapter: 7
+questions:
+  - id: Q-7.8-c1
+    type: twotier
+    objectives: [OBJ-7.8-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      ל-$f:U\to\mathbb{R}$ ($U\subseteq\mathbb{R}^2$ פתוחה) שתי הנגזרות החלקיות קיימות בכל נקודה של כדור סביב $a$,
+      והן רציפות ב-$a$. האם $f$ דיפרנציאבילית ב-$a$?
+    choices:
+      - text: 'כן'
+        correct: true
+        feedback: >-
+          נכון. זה התנאי המספיק של השיעור, ובפרט כל פונקציה גזירה ברציפות דיפרנציאבילית. כך מוכיחים בשורה אחת
+          שפולינומים, $e^{xy}$ ו-$\sin(x+y^2)$ דיפרנציאביליות בכל המישור.
+      - text: 'לא בהכרח'
+        feedback: >-
+          בדוגמאות הנגדיות של שיעורים 7.5 ו-7.7 ההנחה הזו נכשלת: ל-$\sqrt{|xy|}$ הנגזרות החלקיות אינן קיימות בנקודות
+          $(x,0)$ ו-$(0,y)$ שליד הראשית, ול-$\frac{x^3}{x^2+y^2}$ הן קיימות אבל **אינן רציפות** בראשית. כשהנגזרות
+          החלקיות קיימות בכדור סביב $a$ ורציפות ב-$a$, הפונקציה דיפרנציאבילית.
+        misconception: MC-c7-c1-not-sufficient
+    reasons:
+      - text: 'משפט הערך הממוצע לאורך כל ציר בנפרד מבטא את ההפרש בעזרת נגזרות חלקיות בנקודות קרובות ל-$a$, והרציפות שלהן ב-$a$ הופכת את השארית לקטנה ביחס ל-$\|h\|$'
+        correct: true
+        feedback: >-
+          בדיוק. זה רעיון ההוכחה: הולכים מ-$a$ ל-$a+h$ בשני צעדים מקבילים לצירים, ובכל צעד משתמשים במשפט הערך הממוצע
+          של משתנה אחד.
+      - text: 'כי קיום הנגזרות החלקיות לבדו מספיק לדיפרנציאביליות'
+        feedback: >-
+          לא מספיק: ל-$\sqrt{|xy|}$ יש נגזרות חלקיות בראשית, והיא אינה דיפרנציאבילית שם. ההנחה החשובה היא הרציפות שלהן.
+        misconception: MC-c7-partials-imply-differentiable
+      - text: 'כי נגזרות חלקיות רציפות גוררות ש-$f$ רציפה, ורציפות גוררת דיפרנציאביליות'
+        feedback: >-
+          רציפות אינה גוררת דיפרנציאביליות: $\|x\|$ רציפה, ואין לה אפילו נגזרות חלקיות בראשית.
+        misconception: MC-c7-continuity-gives-derivative
+
+  - id: Q-7.8-linear-approx
+    type: numeric
+    objectives: [OBJ-7.8-1]
+    level: basic
+    prompt: >-
+      תהי $f(x,y)=\sin(x+2y)+x^3y$. לפי מסקנה 7.8.3 היא דיפרנציאבילית בכל נקודה. חשבו את $Df(0,0)(3,-1)$, כלומר את
+      הדיפרנציאל בראשית מופעל על הווקטור $(3,-1)$.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\partial_xf=\cos(x+2y)+3x^2y$ ו-$\partial_yf=2\cos(x+2y)+x^3$, רציפות בכל המישור, ולכן $f\in C^1(\mathbb{R}^2)$.
+      בראשית $J_f(0,0)=(1,\ 2)$, ו-$Df(0,0)(3,-1)=1\cdot3+2\cdot(-1)=1$.
+    wrongFeedback: >-
+      הדיפרנציאל הוא ההעתקה שהמטריצה שלה $J_f(0,0)$: $Df(0,0)(h,k)=\partial_xf(0,0)\,h+\partial_yf(0,0)\,k$. חשבו את שתי
+      הנגזרות החלקיות בכללי הגזירה, והציבו את הראשית.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          זה $1\cdot3+1\cdot(-1)$: בנגזרת לפי $y$ של $\sin(x+2y)$ חסר הגורם 2 מכלל השרשרת, $\partial_y\sin(x+2y)=2\cos(x+2y)$.
+      - value: 5
+        feedback: >-
+          זה $1\cdot(-1)+2\cdot3$: הכפלתם את הנגזרת לפי $x$ ברכיב השני של הצעד. $\partial_xf$ מוכפלת ב-$h=3$, ו-$\partial_yf$
+          ב-$k=-1$.
+
+  - id: Q-7.8-ball
+    type: mc
+    objectives: [OBJ-7.8-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      במשפט 7.8.2 מניחים שהנגזרות החלקיות קיימות **בכל נקודה של כדור** $B(a,r)$, ולא רק ב-$a$. איפה ההוכחה משתמשת
+      בזה?
+    choices:
+      - text: 'בהפעלת הלמה של ערך ממוצע (למה 7.4.5) על כל קטע של המדרגות: היא צריכה נגזרת חלקית בכל נקודות הקטע, כי את נקודת הביניים $\xi_k$ איננו בוחרים'
+        correct: true
+        feedback: >-
+          נכון. נקודות הביניים יכולות להיות בכל מקום על הקטעים, והקטעים נמצאים בכדור. לכן צריך את הנגזרות בכל הכדור,
+          ולא רק ב-$a$. הרציפות **ב-$a$** נכנסת אחר כך, כדי ש-$\partial_kf(\xi_k)\to\partial_kf(a)$.
+      - text: 'בהגדרת המועמד $Th=\sum_kh_k\,\partial_kf(a)$'
+        feedback: >-
+          המועמד משתמש רק בנגזרות **ב-$a$**. אילו זה היה הכול, ההנחה בנקודה הייתה מספיקה; אבל $\sqrt{|xy|}$, שיש לה נגזרות
+          חלקיות בראשית אבל לא בכל כדור סביבה, אינה דיפרנציאבילית שם.
+        misconception: MC-c7-sufficient-at-point
+      - text: 'כדי לדעת שהמדרגות $p_0,\dots,p_n$ נמצאות בתוך $U$'
+        feedback: >-
+          לזה משמש הכדור $B(a,r)\subseteq U$ עצמו, עם החישוב $\|p_{k-1}+se_k-a\|\le\|h\|<r$; קיום הנגזרות אינו נוגע לשאלה
+          איפה הנקודות נמצאות.
+        misconception: MC-c7-sufficient-at-point
+      - text: 'כדי להוכיח ש-$f$ רציפה ב-$a$, שבלעדיה אין דיפרנציאביליות'
+        feedback: >-
+          ההוכחה אינה עוברת דרך הרציפות של $f$, וגם רציפות אינה מספיקה: $\frac{x^3}{x^2+y^2}$ רציפה, עם נגזרות חלקיות
+          בכל המישור, ואינה דיפרנציאבילית בראשית. הרציפות של $f$ היא **מסקנה** (משפט 7.6.6).
+        misconception: MC-c7-sufficient-at-point
+
+  - id: Q-7.8-rank-c1
+    type: rank
+    objectives: [OBJ-7.8-1]
+    level: exam
+    prompt: >-
+      סדרו את שלבי ההוכחה: אם $\partial_1f,\partial_2f$ קיימות בכדור סביב $a=(a_1,a_2)$ ורציפות ב-$a$, אז $f$
+      דיפרנציאבילית ב-$a$. (כאן $h=(h_1,h_2)$ קטן מספיק.)
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
+    items:
+      - id: a
+        label: 'מפרקים לשני צעדים מקבילים לצירים, דרך הנקודה $p=(a_1,a_2+h_2)$: $f(a+h)-f(a)=\left[f(a+h)-f(p)\right]+\left[f(p)-f(a)\right]$.'
+      - id: b
+        label: 'משפט הערך הממוצע במשתנה אחד בכל סוגריים: ההפרש שווה $\partial_1f(\xi)h_1+\partial_2f(\eta)h_2$, עם $\xi=(a_1+\theta_1h_1,a_2+h_2)$ ו-$\eta=(a_1,a_2+\theta_2h_2)$.'
+      - id: c
+        label: 'מחסרים את המועמד $\partial_1f(a)h_1+\partial_2f(a)h_2$: השארית היא $R(h)=\left[\partial_1f(\xi)-\partial_1f(a)\right]h_1+\left[\partial_2f(\eta)-\partial_2f(a)\right]h_2$.'
+      - id: d
+        label: 'כי $|h_i|\le\|h\|$: $\frac{|R(h)|}{\|h\|}\le|\partial_1f(\xi)-\partial_1f(a)|+|\partial_2f(\eta)-\partial_2f(a)|$.'
+      - id: e
+        label: 'כש-$h\to0$ גם $\xi,\eta\to a$, ומרציפות הנגזרות החלקיות ב-$a$ החסם שואף ל-0: $f$ דיפרנציאבילית ב-$a$.'
+    order: [a, b, c, d, e]
+    correctFeedback: >-
+      נכון. שימו לב איפה כל הנחה נכנסת: קיום הנגזרות החלקיות **בכדור** נדרש כדי להפעיל משפט ערך ממוצע על הקטעים,
+      והרציפות **ב-$a$** נדרשת רק בצעד האחרון. כאן הצעד הראשון מקביל לציר השני, ובשיעור לציר הראשון: הסדר אינו חשוב.
+    wrongFeedback: >-
+      קודם מפרקים את ההפרש לצעדים שבהם משתנה רק קואורדינטה אחת; רק אז אפשר להפעיל משפט של משתנה אחד. הרציפות נכנסת
+      בסוף, כשמראים שהחסם שואף ל-0.
+
+  - id: Q-7.8-converse
+    type: twotier
+    objectives: [OBJ-7.8-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תהי $f(x,y)=(x^2+y^2)\sin\frac{1}{\sqrt{x^2+y^2}}$ ל-$(x,y)\ne(0,0)$ ו-$f(0,0)=0$. נכון או לא נכון: $f$
+      דיפרנציאבילית ב-$(0,0)$, ולכן הנגזרות החלקיות שלה רציפות שם.
+    choices:
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון. החלק הראשון נכון ($Df(0,0)=0$), אבל הנגזרות החלקיות אינן רציפות בראשית: התנאי המספיק אינו הכרחי.
+      - text: 'נכון'
+        feedback: >-
+          דיפרנציאביליות אינה גוררת רציפות של הנגזרות החלקיות. כאן
+          $\frac{\partial f}{\partial x}(x,0)=2x\sin\frac1x-\cos\frac1x$ ל-$x>0$, ומקבלת את הערכים 1 ו-$-1$ קרוב ככל
+          שנרצה לראשית.
+        misconception: MC-c7-differentiable-implies-c1
+    reasons:
+      - text: '$|f(h)|\le\|h\|^2$ נותן $Df(0,0)=0$; אבל ל-$x>0$, $\frac{\partial f}{\partial x}(x,0)=2x\sin\frac1x-\cos\frac1x$, שאין לה גבול כש-$x\to0^+$'
+        correct: true
+        feedback: >-
+          בדיוק. השארית מקיימת $\frac{|f(h)|}{\|h\|}\le\|h\|\to0$, ובו בזמן $\cos\frac1x$ מתנודד בין $-1$ ל-1. זו
+          הגרסה הדו-ממדית של $x^2\sin\frac1x$ מאינפי 1.
+      - text: 'הנגזרות החלקיות אינן קיימות בראשית, כי הנוסחה שלהן אינה מוגדרת שם'
+        feedback: >-
+          בראשית מחשבים מההגדרה: $\frac{f(t,0)}{t}=t\sin\frac{1}{|t|}\to0$. הנגזרות החלקיות קיימות ושוות 0; רק
+          הנוסחה מחוץ לראשית אינה מתכנסת.
+        misconception: MC-c7-formula-at-point
+      - text: 'כל פונקציה דיפרנציאבילית היא גזירה ברציפות'
+        feedback: >-
+          זה ההפך של המשפט, והוא שגוי כבר במשתנה אחד: $x^2\sin\frac1x$ גזירה בכל הישר, והנגזרת שלה אינה רציפה ב-0.
+        misconception: MC-c7-differentiable-implies-c1
+
+  - id: Q-7.8-oscillate
+    type: numeric
+    objectives: [OBJ-7.8-2]
+    level: mid
+    prompt: >-
+      עבור אותה $f(x,y)=(x^2+y^2)\sin\frac{1}{\sqrt{x^2+y^2}}$ (ו-0 בראשית), חשבו את
+      $\frac{\partial f}{\partial y}\left(0,\frac1\pi\right)$.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. על ציר ה-$y$, ליד $y=\frac1\pi>0$, $f(0,y)=y^2\sin\frac1y$, ולכן
+      $\frac{\partial f}{\partial y}(0,y)=2y\sin\frac1y-\cos\frac1y$. ב-$y=\frac1\pi$: $\frac2\pi\sin\pi-\cos\pi=1$. באותה
+      דרך הערך 1 בכל $\frac1{(2k+1)\pi}$, ו-$-1$ בכל $\frac1{2\pi k}$: שתי סדרות שמתכנסות לראשית עם ערכים שונים, ולכן
+      $\partial_yf$ אינה רציפה ב-$(0,0)$, שם היא 0.
+    wrongFeedback: >-
+      ליד הנקודה, על הציר האנכי, $\sqrt{x^2+y^2}=y$ כש-$x=0$ ו-$y>0$, ולכן $f(0,y)=y^2\sin\frac1y$. גזרו פונקציה של
+      משתנה אחד, ושימו לב לסימן: הנגזרת של $\sin\frac1y$ היא $-\frac{1}{y^2}\cos\frac1y$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          0 הוא $\frac{\partial f}{\partial y}(0,0)$. מניחים כאן שהנגזרת החלקית רציפה ולכן קרובה ל-0 ליד הראשית, וזה
+          בדיוק מה שנכשל.
+        misconception: MC-c7-differentiable-implies-c1
+      - value: -1
+        feedback: >-
+          שגיאת סימן: גזרתם את $\sin\frac1y$ ל-$+\frac1{y^2}\cos\frac1y$ וקיבלתם $2y\sin\frac1y+\cos\frac1y$, שב-$\frac1\pi$
+          הוא $\cos\pi=-1$. הנגזרת של $\frac1y$ היא $-\frac1{y^2}$, ולכן האיבר השני הוא $-\cos\frac1y$, ו-$-\cos\pi=1$.
+
+  - id: Q-7.8-ladder
+    type: multi
+    objectives: [OBJ-7.8-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תהי $f:\mathbb{R}^2\to\mathbb{R}$ ו-$a\in\mathbb{R}^2$. אילו מהגרירות הבאות נכונות לכל $f$ כזו? סמנו את כולן.
+    choices:
+      - text: 'אם יש $r>0$ עם $f\in C^1(B(a,r))$, אז $f$ דיפרנציאבילית ב-$a$.'
+        correct: true
+        feedback: >-
+          נכון: הנגזרות החלקיות קיימות בכדור ורציפות ב-$a$, ומשפט 7.8.2 חל.
+      - text: 'אם $f$ דיפרנציאבילית ב-$a$, אז $f$ רציפה ב-$a$, וכל הנגזרות הכיווניות שלה ב-$a$ קיימות.'
+        correct: true
+        feedback: >-
+          נכון: משפט 7.6.6 לרציפות, ומשפט 7.7.1 לנגזרות הכיווניות, $D_vf(a)=J_f(a)v$.
+      - text: 'אם $f$ דיפרנציאבילית ב-$a$, אז הנגזרות החלקיות שלה רציפות ב-$a$.'
+        feedback: >-
+          לא: $(x^2+y^2)\sin\frac1{\sqrt{x^2+y^2}}$ דיפרנציאבילית בראשית, ו-$\partial_xf$ אינה רציפה שם (טענה 7.8.4).
+        misconception: MC-c7-differentiable-implies-c1
+      - text: 'אם $f$ דיפרנציאבילית ב-$a$, אז הנגזרות החלקיות שלה קיימות בכל נקודה של כדור כלשהו סביב $a$.'
+        feedback: >-
+          לא: $x|y|$ דיפרנציאבילית בראשית, ובכל כדור סביבה יש נקודות $(x_0,0)$ עם $x_0\ne0$, שבהן $\partial_yf$ אינה קיימת.
+        misconception: MC-c7-differentiable-implies-c1
+      - text: 'אם $f$ רציפה ב-$a$ ושתי הנגזרות החלקיות שלה ב-$a$ קיימות, אז $f$ דיפרנציאבילית ב-$a$.'
+        feedback: >-
+          לא: $\sqrt{|xy|}$ רציפה, שתי הנגזרות החלקיות שלה בראשית 0, והיא אינה דיפרנציאבילית שם (טענה 7.7.3).
+        misconception: MC-c7-partials-imply-differentiable
+      - text: 'אם שתי הנגזרות החלקיות של $f$ קיימות בכל נקודה של המישור, אז $f$ רציפה ב-$a$.'
+        feedback: >-
+          לא: ל-$\frac{xy}{x^2+y^2}$ (ו-0 בראשית) שתי נגזרות חלקיות בכל נקודה, והיא אינה רציפה בראשית (טענה 7.5.1).
+        misconception: MC-c7-partials-imply-continuity
+
+  - id: Q-7.8-threshold
+    type: numeric
+    objectives: [OBJ-7.8-2]
+    level: exam
+    prompt: >-
+      לכל $\beta>0$ תהי $g_\beta(x,y)=\rho^\beta\sin\frac1\rho$ מחוץ לראשית, עם $\rho=\sqrt{x^2+y^2}$, ו-$g_\beta(0,0)=0$.
+      יש מספר $\beta_0$ כך ש-$g_\beta\in C^1(\mathbb{R}^2)$ אם ורק אם $\beta>\beta_0$. מהו $\beta_0$?
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. מחוץ לראשית $\partial_xg_\beta=\beta x\rho^{\beta-2}\sin\frac1\rho-x\rho^{\beta-3}\cos\frac1\rho$. אם $\beta>2$:
+      $|\partial_xg_\beta|\le\beta\rho^{\beta-1}+\rho^{\beta-2}\to0=\partial_xg_\beta(0,0)$, וכך גם לפי $y$. אם
+      $1<\beta\le2$: $g_\beta$ דיפרנציאבילית בראשית, אבל ב-$x_k=\frac1{2\pi k}$ על הציר $\partial_xg_\beta(x_k,0)=-x_k^{\beta-2}$,
+      שאינו שואף ל-0. ואם $\beta\le1$, אין אפילו נגזרת חלקית בראשית.
+    wrongFeedback: >-
+      חשבו את $\partial_xg_\beta$ מחוץ לראשית, חסמו אותה בעזרת $|x|\le\rho$, ובדקו מתי החסם שואף ל-0. לכיוון השני,
+      הציבו את הנקודות $\left(\frac1{2\pi k},0\right)$, שבהן הסינוס 0 והקוסינוס 1.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          1 הוא הסף לדיפרנציאביליות בראשית: $\frac{|g_\beta(h)|}{\|h\|}\le\|h\|^{\beta-1}$. אבל ל-$1<\beta\le2$ הפונקציה
+          דיפרנציאבילית ואינה גזירה ברציפות, כמו טענה 7.8.4 ב-$\beta=2$.
+        misconception: MC-c7-differentiable-implies-c1
+      - value: 3
+        feedback: >-
+          חסמתם את $|x|$ באיבר $x\rho^{\beta-3}\cos\frac1\rho$ ב-1, וקיבלתם $\rho^{\beta-3}$, שדורש $\beta>3$. אבל
+          $|x|\le\rho$, ולכן האיבר חסום ב-$\rho^{\beta-2}$, ו-$\beta>2$ כבר מספיק.
+      - value: 1.5
+        feedback: >-
+          $\frac32$ הוא הסף של המשפחה $\rho^{2\alpha}\sin\frac1{\rho^2}$ של דוגמה 5. שם בתוך הסינוס $\frac1{\rho^2}$,
+          והנגזרת שלו לפי $x$ בגודל עד $\frac2{\rho^3}$; כאן בתוך הסינוס $\frac1\rho$, והנגזרת שלו בגודל עד
+          $\frac1{\rho^2}$ בלבד.

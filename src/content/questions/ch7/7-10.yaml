@@ -1,0 +1,273 @@
+# Lesson 7.10 — the chain rule (chapter 7, beyond the 80132 syllabus).
+# Objectives (src/course.ts):
+#   OBJ-7.10-1  state and prove the chain rule for differentials; write it as a product of Jacobian matrices
+#   OBJ-7.10-2  compute the derivative along a path; identify what goes wrong when the hypotheses fail
+# Ported from advinfilab questions/ch5/5-5.yaml (slugs kept): statement, sizes, matrix, proof (items c and d reworded
+# for the Frobenius bound of lemma 7.6.5), hyp (moved off the lesson's own path: (t, 2t) instead of (t, t), and to
+# OBJ-7.10-2), curve. New: constant, path-3d, one-path. The polar and Euler questions of 5-5.yaml belong to 7.11.
+# Numbers recomputed with sympy on 2026-12-09: matrix — f(1,2) = (3,2), J_g(3,2)J_f(1,2) = [[6,6],[8,5]], entry
+# (2,1) = 8; reversed product J_f J_g = [[8,3],[14,3]] gives 14; J_g(1,2)J_f(1,2) = [[2,2],[4,3]] gives 4. curve —
+# d/dt e^t(1+2t)² at 0 = 5; ⟨∇f(1,1), γ(0)⟩ = 3; ⟨∇f(1,2), (1,2)⟩ = 12. path-3d — G∘γ = (t+t²+t³, t⁶), derivative
+# (6, 6) at t = 1, second component 6; ⟨(1,1,1),(1,1,1)⟩ = 3;
+# ⟨∇f(1,2,3), (1,2,3)⟩ = ⟨(6,3,2),(1,2,3)⟩ = 18. hyp — x²y/(x²+y²) at (t,2t) = 2t/5. one-path — x³/(x²+y²) at (t,t²)
+# = t/(1+t²), derivative 1 at 0; at (t,t) = t/2.
+chapter: 7
+questions:
+  - id: Q-7.10-statement
+    type: mc
+    objectives: [OBJ-7.10-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $f:\mathbb{R}^n\to\mathbb{R}^m$ דיפרנציאבילית ב-$a$, ו-$g:\mathbb{R}^m\to\mathbb{R}^k$ דיפרנציאבילית ב-$f(a)$.
+      מה אומר כלל השרשרת?
+    choices:
+      - text: '$g\circ f$ דיפרנציאבילית ב-$a$, ו-$D(g\circ f)(a)=Dg(f(a))\circ Df(a)$'
+        correct: true
+        feedback: >-
+          נכון. קודם $Df(a)$ מעביר תזוזה $h$ ב-$\mathbb{R}^n$ לתזוזה ב-$\mathbb{R}^m$, ואז $Dg(f(a))$ מעביר אותה
+          ל-$\mathbb{R}^k$. במטריצות: $J_{g\circ f}(a)=J_g(f(a))\,J_f(a)$.
+      - text: '$D(g\circ f)(a)=Dg(a)\circ Df(a)$'
+        feedback: >-
+          את $g$ גוזרים בנקודה שאליה $f$ שולחת את $a$, כלומר ב-$f(a)$. בכלל, $a\in\mathbb{R}^n$ ו-$g$ מוגדרת
+          על $\mathbb{R}^m$, כך ש-$Dg(a)$ אולי אינו מוגדר.
+        misconception: MC-c7-chain-wrong-point
+      - text: '$D(g\circ f)(a)=Df(a)\circ Dg(f(a))$'
+        feedback: >-
+          הסדר הפוך: $Dg(f(a))$ פועל על וקטורים ב-$\mathbb{R}^m$ ומחזיר וקטורים ב-$\mathbb{R}^k$, ו-$Df(a)$ אינו יכול
+          לפעול עליהם (אלא אם $k=n$, ואז זו בדרך כלל העתקה אחרת).
+        misconception: MC-c7-chain-order
+      - text: 'אותה נוסחה, ומספיק ש-$g$ תהיה בעלת נגזרות חלקיות ב-$f(a)$'
+        feedback: >-
+          לא מספיק: ל-$g=\frac{x^2y}{x^2+y^2}$ (ו-0 בראשית) הנגזרות החלקיות בראשית 0, אבל לאורך $f(t)=(t,t)$
+          מתקבל $g(f(t))=\frac t2$, עם נגזרת $\frac12\ne0$.
+        misconception: MC-c7-chain-partials-enough
+
+  - id: Q-7.10-sizes
+    type: mc
+    objectives: [OBJ-7.10-1]
+    level: basic
+    prompt: >-
+      $f:\mathbb{R}^3\to\mathbb{R}^2$ ו-$g:\mathbb{R}^2\to\mathbb{R}^4$ דיפרנציאביליות. מה הגודל של $J_{g\circ f}(a)$,
+      ואיך היא מתקבלת?
+    choices:
+      - text: '$4\times3$, כמכפלה של $J_g(f(a))$ ($4\times2$) ב-$J_f(a)$ ($2\times3$)'
+        correct: true
+        feedback: >-
+          נכון. $g\circ f:\mathbb{R}^3\to\mathbb{R}^4$, ולכן 4 שורות (רכיבים) ו-3 עמודות (משתנים). הממדים הפנימיים,
+          2 ו-2, מתאימים רק בסדר הזה.
+      - text: '$3\times4$, כמכפלה של $J_f(a)$ ב-$J_g(f(a))$'
+        feedback: >-
+          המכפלה $J_f(a)J_g(f(a))$, $(2\times3)(4\times2)$, אינה מוגדרת בכלל. מספר השורות של מטריצת יעקובי הוא ממד
+          הטווח, ומספר העמודות ממד התחום.
+        misconception: MC-c7-chain-order
+      - text: '$2\times2$, כי הכול עובר דרך $\mathbb{R}^2$'
+        feedback: >-
+          $\mathbb{R}^2$ הוא השלב האמצעי, ולכן הוא הממד **הפנימי** שמתבטל במכפלה. המטריצה של ההרכבה נקבעת מהתחום
+          של $f$ ומהטווח של $g$.
+        misconception: MC-c7-chain-order
+      - text: '$4\times3$, כמכפלה של $J_g(a)$ ב-$J_f(a)$'
+        feedback: >-
+          הגודל נכון, אבל $J_g$ מחושבת ב-$f(a)\in\mathbb{R}^2$, לא ב-$a\in\mathbb{R}^3$; שם $g$ בכלל אינה מוגדרת.
+        misconception: MC-c7-chain-wrong-point
+
+  - id: Q-7.10-matrix
+    type: numeric
+    objectives: [OBJ-7.10-1]
+    level: mid
+    prompt: >-
+      $f(x,y)=(x+y,\ xy)$ ו-$g(u,v)=(u^2,\ uv)$. חשבו את האיבר בשורה 2 ובעמודה 1 של $J_{g\circ f}(1,2)$, כלומר
+      $\frac{\partial (g\circ f)_2}{\partial x}(1,2)$, בעזרת כלל השרשרת.
+    answer: 8
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f(1,2)=(3,2)$, $J_g(3,2)=\begin{pmatrix}6&0\\2&3\end{pmatrix}$, $J_f(1,2)=\begin{pmatrix}1&1\\2&1\end{pmatrix}$,
+      ובמכפלה השורה השנייה היא $(2\cdot1+3\cdot2,\ 2\cdot1+3\cdot1)=(8,5)$. בדיקה ישירה:
+      $(g\circ f)_2=(x+y)xy=x^2y+xy^2$, והנגזרת לפי $x$ היא $2xy+y^2=8$.
+    wrongFeedback: >-
+      חשבו קודם את $f(1,2)$, ובנקודה הזו את $J_g$. אחר כך $J_g(f(a))\,J_f(a)$, בסדר הזה.
+    commonWrong:
+      - value: 14
+        feedback: >-
+          זה האיבר של $J_f(a)\,J_g(f(a))$, המכפלה בסדר ההפוך. הנגזרת הפנימית פועלת ראשונה, ולכן היא מימין.
+        misconception: MC-c7-chain-order
+      - value: 4
+        feedback: >-
+          זה מתקבל כש-$J_g$ מחושבת ב-$(1,2)$ במקום ב-$f(1,2)=(3,2)$.
+        misconception: MC-c7-chain-wrong-point
+
+  - id: Q-7.10-constant
+    type: mc
+    objectives: [OBJ-7.10-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בהוכחה של כלל השרשרת (משפט 7.10.1) חוסמים את $\frac{\|Br(h)\|}{\|h\|}$, כאשר $B=Dg(b)$ ו-$r(h)$ השארית של $f$.
+      באיזו תכונה של $B$ ההוכחה משתמשת?
+    choices:
+      - text: 'שיש קבוע $C$ עם $\|Bx\|\le C\|x\|$ לכל $x$, למשל $C=\|J_g(b)\|_F$'
+        correct: true
+        feedback: >-
+          נכון. זה כל מה שצריך: $\frac{\|Br(h)\|}{\|h\|}\le C\frac{\|r(h)\|}{\|h\|}\to0$. לכל העתקה לינארית יש קבוע כזה,
+          לפי חסם פרובניוס (למה 7.6.5), ולא צריך שהוא יהיה הקטן ביותר.
+      - text: 'ש-$B$ הפיכה'
+        feedback: >-
+          הפיכות אינה נחוצה: אם $g$ קבועה, $B=0$, וכלל השרשרת נותן נכון $D(g\circ f)(a)=0$. החסם $\|Bx\|\le C\|x\|$
+          מתקיים גם ל-$B=0$, עם $C=0$.
+        misconception: MC-c7-chain-sharp-constant
+      - text: 'ש-$\|Bx\|=\|x\|$ לכל $x$'
+        feedback: >-
+          זה נכון רק להעתקות ששומרות על אורך, כמו סיבובים, ואינו נחוץ. ההוכחה צריכה רק חסם מלמעלה, עם קבוע כלשהו.
+        misconception: MC-c7-chain-sharp-constant
+      - text: 'רק שהנגזרות החלקיות של $g$ ב-$b$ קיימות; שום חסם אינו נחוץ'
+        feedback: >-
+          חסם על $B$ נחוץ כדי ש-$Br(h)$ יהיה קטן ביחס ל-$\|h\|$, והוא מתקיים לכל העתקה לינארית. אבל ההוכחה צריכה מ-$g$ יותר
+          מנגזרות חלקיות: את הדיפרנציאביליות שלה ב-$b$, כדי לטפל בשארית $s(k)$ (טענה 7.10.4 מראה שבלעדיה הנוסחה נכשלת).
+        misconception: MC-c7-chain-partials-enough
+
+  - id: Q-7.10-proof
+    type: rank
+    objectives: [OBJ-7.10-1]
+    level: exam
+    prompt: >-
+      סדרו את שלבי ההוכחה של כלל השרשרת. סמנו $b=f(a)$, $A=Df(a)$, $B=Dg(b)$, ו-$\sigma(k)=\frac{\|s(k)\|}{\|k\|}$
+      ל-$k\ne0$, $\sigma(0)=0$.
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
+    items:
+      - id: a
+        label: 'כותבים את שתי ההגדרות: $f(a+h)=b+Ah+r(h)$ עם $\frac{\|r(h)\|}{\|h\|}\to0$, ו-$g(b+k)=g(b)+Bk+s(k)$ עם $\frac{\|s(k)\|}{\|k\|}\to0$; לכן $\sigma$ רציפה ב-0 ו-$\|s(k)\|=\sigma(k)\|k\|$ לכל $k$.'
+      - id: b
+        label: 'מציבים $k=f(a+h)-b=Ah+r(h)$: $g(f(a+h))-g(b)=BAh+R(h)$, עם השארית $R(h)=Br(h)+s(k)$.'
+      - id: c
+        label: 'המחובר הראשון של $R(h)$: $\frac{\|Br(h)\|}{\|h\|}\le\|J_g(b)\|_F\,\frac{\|r(h)\|}{\|h\|}\to0$ (חסם פרובניוס).'
+      - id: d
+        label: 'המחובר השני של $R(h)$: ל-$h$ קטן, $\|k\|\le(\|J_f(a)\|_F+1)\|h\|$; לכן $k\to0$ ו-$\frac{\|s(k)\|}{\|h\|}=\sigma(k)\frac{\|k\|}{\|h\|}\le(\|J_f(a)\|_F+1)\sigma(k)\to0$.'
+      - id: e
+        label: 'השארית $R(h)$ קטנה ביחס ל-$\|h\|$, ו-$BA$ לינארית: $g\circ f$ דיפרנציאבילית ב-$a$ ו-$D(g\circ f)(a)=BA$.'
+    order: [a, b, [c, d], e]
+    correctFeedback: >-
+      נכון (שני החסמים על השאריות יכולים לבוא בכל סדר). הצעד העדין הוא החסם $\|k\|\le C\|h\|$: הוא שמאפשר להעביר את
+      "קטן ביחס ל-$\|k\|$" ל"קטן ביחס ל-$\|h\|$", וכאן נכנסת הדיפרנציאביליות של $f$ (לא רק הרציפות שלה). כל קבוע
+      $C$ היה מספיק; חסם פרובניוס הוא דרך אחת לקבל אותו.
+    wrongFeedback: >-
+      מתחילים מההגדרות, מציבים את התזוזה $k$ שהפונקציה $f$ יוצרת, ורק אז חוסמים את שתי השאריות. המסקנה באה אחרונה.
+
+  - id: Q-7.10-curve
+    type: numeric
+    objectives: [OBJ-7.10-2]
+    level: basic
+    prompt: >-
+      $f(x,y)=xy^2$ ו-$\gamma(t)=(e^t,\ 1+2t)$. חשבו את $\frac{d}{dt}f(\gamma(t))$ ב-$t=0$.
+    answer: 5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\gamma(0)=(1,1)$, $\nabla f=(y^2,2xy)$ ולכן $\nabla f(1,1)=(1,2)$; $\gamma'(0)=(1,2)$; והנגזרת
+      $\langle\nabla f(\gamma(0)),\gamma'(0)\rangle=1+4=5$. בדיקה ישירה: $e^t(1+2t)^2$ גזירה ב-0 נותנת $1+4=5$.
+    wrongFeedback: >-
+      הנגזרת לאורך מסילה היא $\langle\nabla f(\gamma(t)),\gamma'(t)\rangle$: הגרדיאנט **בנקודה** כפול **וקטור המהירות**.
+    commonWrong:
+      - value: 3
+        feedback: >-
+          זה $\langle\nabla f(\gamma(0)),\gamma(0)\rangle=\langle(1,2),(1,1)\rangle$: כפלתם במיקום במקום במהירות $\gamma'(0)=(1,2)$.
+        misconception: MC-c7-curve-position
+      - value: 12
+        feedback: >-
+          זה $\langle\nabla f(1,2),(1,2)\rangle$: הגרדיאנט חושב ב-$\gamma'(0)$ במקום בנקודה $\gamma(0)=(1,1)$.
+        misconception: MC-c7-chain-wrong-point
+
+  - id: Q-7.10-path-3d
+    type: numeric
+    objectives: [OBJ-7.10-2]
+    level: mid
+    prompt: >-
+      $G:\mathbb{R}^3\to\mathbb{R}^2$, $G(x,y,z)=(x+y+z,\ xyz)$, ו-$\gamma(t)=(t,\ t^2,\ t^3)$. לפי מסקנה 7.10.3,
+      $(G\circ\gamma)'(1)=J_G(\gamma(1))\,\gamma'(1)$, וקטור ב-$\mathbb{R}^2$. חשבו את הרכיב **השני** שלו.
+    answer: 6
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\gamma(1)=(1,1,1)$; השורה השנייה של $J_G$ היא $\nabla(xyz)=(yz,xz,xy)$, ובנקודה $(1,1,1)$ היא $(1,1,1)$;
+      $\gamma'(t)=(1,2t,3t^2)$ ו-$\gamma'(1)=(1,2,3)$; והמכפלה $1+2+3=6$. בדיקה ישירה: הרכיב השני של $G(\gamma(t))$ הוא $t^6$,
+      ו-$(t^6)'=6t^5$ שווה 6 ב-$t=1$.
+    wrongFeedback: >-
+      הרכיב השני של $J_G(\gamma(1))\,\gamma'(1)$ הוא השורה השנייה של $J_G$ בנקודה $\gamma(1)$, כפול העמודה $\gamma'(1)$. שלושה צעדים:
+      הנקודה $\gamma(1)$, השורה **בנקודה הזו**, ואז מכפלה עם **המהירות** $\gamma'(1)$.
+    commonWrong:
+      - value: 3
+        feedback: >-
+          זה $\langle(1,1,1),\gamma(1)\rangle=\langle(1,1,1),(1,1,1)\rangle$: כפלתם את השורה במיקום במקום במהירות $(1,2,3)$.
+        misconception: MC-c7-curve-position
+      - value: 18
+        feedback: >-
+          זה $\langle(6,3,2),(1,2,3)\rangle$, עם השורה $(yz,xz,xy)$ מחושבת במהירות $\gamma'(1)=(1,2,3)$ במקום בנקודה
+          $\gamma(1)=(1,1,1)$.
+        misconception: MC-c7-chain-wrong-point
+
+  - id: Q-7.10-hyp
+    type: twotier
+    objectives: [OBJ-7.10-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $g(x,y)=\frac{x^2y}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$, $g(0,0)=0$, ו-$\gamma(t)=(t,2t)$. מחשבים: $g(\gamma(t))=\frac{2t}5$,
+      ולכן $(g\circ\gamma)'(0)=\frac25$; אבל $\langle\nabla g(0,0),\gamma'(0)\rangle=\langle(0,0),(1,2)\rangle=0$. האם זו סתירה
+      לכלל השרשרת?
+    choices:
+      - text: 'לא'
+        correct: true
+        feedback: >-
+          נכון. החישוב מראה דווקא משהו: אילו $g$ הייתה דיפרנציאבילית בראשית, שני המספרים היו שווים (מסקנה 7.10.3). לכן
+          $g$ **אינה** דיפרנציאבילית שם, אף שהיא רציפה ויש לה נגזרת בכל כיוון.
+      - text: 'כן'
+        feedback: >-
+          כלל השרשרת דורש ש-$g$ תהיה דיפרנציאבילית ב-$\gamma(0)$, ולא רק בעלת נגזרות חלקיות. ההנחה הזו נכשלת כאן.
+        misconception: MC-c7-chain-partials-enough
+    reasons:
+      - text: '$g$ אינה דיפרנציאבילית ב-$(0,0)$, ולכן המשפט אינו חל; זה גם מוכיח את אי-הדיפרנציאביליות'
+        correct: true
+        feedback: >-
+          בדיוק. זה שימוש נפוץ בכלל השרשרת: אם הנוסחה נכשלת לאורך מסילה גזירה אחת, הפונקציה החיצונית אינה
+          דיפרנציאבילית.
+      - text: '$\gamma$ אינה דיפרנציאבילית ב-0'
+        feedback: >-
+          $\gamma(t)=(t,2t)$ לינארית, ולכן דיפרנציאבילית עם $D\gamma(0)s=(s,2s)$. ההנחה שנכשלת היא על $g$.
+        misconception: MC-c7-chain-partials-enough
+      - text: 'כלל השרשרת נכון רק כשהתחום של הפונקציה הפנימית הוא $\mathbb{R}^2$ או יותר'
+        feedback: >-
+          כלל השרשרת נכון לכל הממדים, גם למסילה $\gamma:\mathbb{R}\to\mathbb{R}^2$ (מסקנה 7.10.3). הבעיה היא ש-$g$ אינה
+          דיפרנציאבילית בראשית.
+        misconception: MC-c7-chain-partials-enough
+
+  - id: Q-7.10-one-path
+    type: twotier
+    objectives: [OBJ-7.10-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $g(x,y)=\frac{x^3}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$, $g(0,0)=0$, ו-$\gamma(t)=(t,t^2)$. לאורך המסילה הזו
+      $g(\gamma(t))=\frac{t}{1+t^2}$, ולכן $(g\circ\gamma)'(0)=1$; וגם $\langle\nabla g(0,0),\gamma'(0)\rangle=\langle(1,0),(1,0)\rangle=1$.
+      נכון או לא נכון: מכאן ש-$g$ דיפרנציאבילית בראשית.
+    choices:
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון. הסכמה לאורך מסילה אחת אינה מוכיחה דבר. ובאמת $g$ אינה דיפרנציאבילית בראשית: לאורך $(t,t)$,
+          $g(t,t)=\frac t2$, עם נגזרת $\frac12$, ואילו $\langle\nabla g(0,0),(1,1)\rangle=1$.
+      - text: 'נכון'
+        feedback: >-
+          כלל השרשרת הוא גרירה בכיוון אחד: דיפרנציאבילית גוררת שהנוסחה מתקיימת לאורך **כל** מסילה גזירה. מכך שהנוסחה
+          מתקיימת לאורך מסילה אחת לא נובע דבר; ולאורך $(t,t)$ היא נכשלת.
+        misconception: MC-c7-chain-one-path
+    reasons:
+      - text: 'רק אי-הסכמה לאורך מסילה גזירה מכריעה (ואז $g$ אינה דיפרנציאבילית), ולאורך $(t,t)$ יש אי-הסכמה: $\frac12\ne1$'
+        correct: true
+        feedback: >-
+          בדיוק. מסקנה 7.10.3 בכיוון הנגדי: נוסחה שנכשלת לאורך מסילה אחת מוכיחה אי-דיפרנציאביליות.
+      - text: 'כלל השרשרת אומר שאם הנוסחה מתקיימת לאורך מסילה גזירה, הפונקציה דיפרנציאבילית'
+        feedback: >-
+          המשפט אומר את ההפך: ההנחה היא דיפרנציאביליות, והמסקנה היא הנוסחה. אי אפשר להפוך גרירה.
+        misconception: MC-c7-chain-one-path
+      - text: 'צריך לבדוק עוד מסילה אחת שאינה משיקה לציר $x$; אם גם לאורכה הנוסחה מתקיימת, $g$ דיפרנציאבילית'
+        feedback: >-
+          גם שתי מסילות, או אינסוף, אינן מספיקות: הנוסחה יכולה להתקיים לאורך מסילות רבות ולהיכשל לאורך אחרת. כאן היא נכשלת
+          כבר לאורך $(t,t)$, אבל גם אילו לא הייתה נכשלת לאורך מסילות שבדקנו, לא היה בזה הוכחה.
+        misconception: MC-c7-chain-one-path

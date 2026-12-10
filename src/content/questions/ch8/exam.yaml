@@ -1,0 +1,351 @@
+# Chapter 8 (bridge to Advanced Infi 1, beyond the 80132 syllabus) — exam questions in the style of an 80132 final
+# (original questions, not from a real exam). Each is worth 25 points in lettered parts, with at least one open part
+# graded against a model solution. Numbers recomputed in screens/tools/recompute-ch7.py.
+chapter: 8
+questions:
+  - id: Q-8-exam-1
+    type: exam
+    title: קפיצות של פונקציה מונוטונית
+    prompt: >-
+      תהי $f:[0,1]\to\mathbb{R}$ פונקציה עולה (לא בהכרח ממש), ותהי $D$ קבוצת הנקודות ב-$(0,1)$ שבהן $f$ אינה רציפה.
+    parts:
+      - label: א
+        points: 11
+        type: open
+        objectives: [OBJ-8.1-3, OBJ-8.1-1]
+        prompt: 'הוכיחו ש-$D$ סופית או בת מנייה.'
+        solution:
+          - kind: given
+            text: '$f$ עולה ב-$[0,1]$, ו-$D\subseteq(0,1)$ קבוצת נקודות האי-רציפות שלה.'
+          - kind: goal
+            text: '$D$ סופית או בת מנייה.'
+          - kind: idea
+            text: >-
+              בכל נקודת אי-רציפות יש קפיצה: קטע פתוח לא ריק בין הגבול השמאלי לימני. הקטעים של נקודות שונות זרים, ולכן
+              בחירה של רציונלי בכל קטע היא פונקציה חד-חד-ערכית מ-$D$ לתוך $\mathbb{Q}$.
+          - kind: definition
+            text: 'לכל $c\in(0,1)$: $f(c^-)=\sup_{x<c}f(x)$ ו-$f(c^+)=\inf_{x>c}f(x)$.'
+          - kind: step
+            text: >-
+              הקבוצה $\{f(x):0\le x<c\}$ לא ריקה וחסומה מלעיל על ידי $f(c)$ (כי $f$ עולה), ולכן לפי אקסיומת השלמות
+              $f(c^-)$ קיים ו-$f(c^-)\le f(c)$; באותה דרך, עם אינפימום, $f(c)\le f(c^+)$.
+          - kind: step
+            text: >-
+              $f(c^-)$ הוא הגבול משמאל: יהי $\varepsilon>0$; לפי אפיון הסופרמום יש $x_0<c$ עם
+              $f(x_0)>f(c^-)-\varepsilon$, ולכל $x\in(x_0,c)$ מתקיים $f(c^-)-\varepsilon<f(x_0)\le f(x)\le f(c^-)$.
+              לגבול מימין הטיעון זהה, עם אינפימום.
+          - kind: step
+            text: >-
+              אם $f(c^-)=f(c^+)$ אז שניהם שווים ל-$f(c)$ (כי $f(c)$ ביניהם), כלומר שני הגבולות החד-צדדיים שווים ל-$f(c)$
+              ו-$f$ רציפה ב-$c$. לכן לכל $c\in D$: $f(c^-)<f(c^+)$.
+          - kind: step
+            text: 'לכל $c\in D$ נבחר רציונלי $q_c$ בקטע $\left(f(c^-),f(c^+)\right)$, לפי צפיפות הרציונליים.'
+          - kind: step
+            text: >-
+              יהיו $c<d$ ב-$D$, ויהי $x\in(c,d)$. מכיוון ש-$x>c$ ו-$x<d$: $f(c^+)\le f(x)\le f(d^-)$. לכן
+              $q_c<f(c^+)\le f(d^-)<q_d$. ההתאמה $c\mapsto q_c$ עולה ממש, ובפרט חד-חד-ערכית.
+          - kind: theorem
+            text: >-
+              $D$ מתאימה חד-חד-ערכית לתמונה $\{q_c:c\in D\}\subseteq\mathbb{Q}$, ותת-קבוצה של קבוצה בת מנייה סופית או
+              בת מנייה.
+          - kind: result
+            text: 'קבוצת נקודות האי-רציפות של פונקציה עולה ב-$(0,1)$ סופית או בת מנייה.'
+        rubric:
+          - text: מגדירים את הגבולות החד-צדדיים ומוכיחים שהם קיימים בעזרת סופרמום ואינפימום
+            weight: 2
+          - text: מראים שבנקודת אי-רציפות הגבול השמאלי קטן ממש מהימני
+            weight: 2
+          - text: בוחרים רציונלי בכל קפיצה ומוכיחים שהקטעים של נקודות שונות זרים
+            weight: 5
+          - text: מסיקים מהפונקציה החד-חד-ערכית לתוך הרציונליים שהקבוצה סופית או בת מנייה
+            weight: 2
+
+      - label: ב
+        points: 5
+        type: numeric
+        objectives: [OBJ-8.1-3]
+        prompt: >-
+          נניח $f(0)=0$ ו-$f(1)=2$. מהו המספר הגדול ביותר האפשרי של נקודות $c\in(0,1)$ עם
+          $f(c^+)-f(c^-)\ge\frac15$?
+        answer: 10
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. לפי סעיף א הקטעים $\left(f(c^-),f(c^+)\right)$ זרים ומוכלים ב-$[0,2]$, ולכן $m$ נקודות כאלה נותנות
+          $\frac m5\le2$, כלומר $m\le10$; ופונקציית מדרגות עם עשר קפיצות של $\frac15$ מקבלת את החסם.
+        wrongFeedback: 'סכום כל הקפיצות קטן או שווה ל-$f(1)-f(0)$.'
+        commonWrong:
+          - value: 5
+            feedback: 'זה המספר עבור עלייה כוללת $1$; כאן $f(1)-f(0)=2$.'
+          - value: 11
+            feedback: 'אחת-עשרה קפיצות של $\frac15$ לפחות מצטברות ל-$\frac{11}{5}>2$.'
+
+      - label: ג
+        points: 9
+        type: twotier
+        objectives: [OBJ-8.1-3, OBJ-8.1-1]
+        prompt: >-
+          האם יש פונקציה עולה $f:[0,1]\to\mathbb{R}$ שקבוצת נקודות האי-רציפות שלה ב-$(0,1)$ היא בדיוק
+          $\mathbb{Q}\cap(0,1)$?
+        choices:
+          - text: כן
+            correct: true
+            feedback: 'נכון. קבוצת נקודות האי-רציפות חייבת להיות סופית או בת מנייה, אבל יכולה להיות צפופה.'
+          - text: 'לא: קבוצה צפופה של אי-רציפויות סותרת את סעיף א'
+            feedback: >-
+              סעיף א אומר רק שהקבוצה סופית או בת מנייה, ו-$\mathbb{Q}\cap(0,1)$ בת מנייה. צפיפות אינה גודל.
+            misconception: MC-c8-dense-not-countable
+        reasons:
+          - text: 'מסדרים $\mathbb{Q}\cap(0,1)=\{q_1,q_2,\dots\}$ ומגדירים $f(x)=\sum_{n:\ q_n\le x}2^{-n}$: הפונקציה עולה, קופצת ב-$2^{-n}$ בכל $q_n$, ורציפה בכל אי-רציונלי'
+            correct: true
+            feedback: >-
+              בדיוק. ליד אי-רציונלי $x$: לכל $N$ יש $\delta$ שהקטע $(x-\delta,x+\delta)$ אינו מכיל אף אחד מ-$q_1,\dots,q_N$,
+              ואז $|f(y)-f(x)|\le\sum_{n>N}2^{-n}=2^{-N}$ שם. ב-$q_n$: $f(q_n)-f(q_n^-)\ge2^{-n}$.
+          - text: 'בין שתי נקודות אי-רציפות של פונקציה עולה יש תמיד קטע שבו היא רציפה'
+            feedback: 'בדוגמה של הנימוק הנכון, בכל קטע יש רציונליים, ולכן אין קטע של רציפות.'
+            misconception: MC-c8-monotone-jumps-uncountable
+          - text: 'קבוצת נקודות האי-רציפות של פונקציה עולה סופית'
+            feedback: 'לא: $\sum_{n:\,1/n\le x}2^{-n}$ קופצת בכל $\frac1n$, אינסוף נקודות.'
+
+  - id: Q-8-exam-2
+    type: exam
+    title: מידה אפס, קבוצת קנטור ומשפט לבג
+    prompt: >-
+      $C_0=[0,1]$, ו-$C_{n+1}$ מתקבלת מ-$C_n$ בהוצאת השליש האמצעי הפתוח מכל אחד מהקטעים שלה, כך ש-$C_n$ איחוד של
+      $2^n$ קטעים סגורים זרים שאורך כל אחד $3^{-n}$. קבוצת קנטור היא $C=\bigcap_{n=0}^{\infty}C_n$.
+    parts:
+      - label: א
+        points: 4
+        type: numeric
+        objectives: [OBJ-8.2-1]
+        prompt: 'מהו סכום האורכים של הקטעים של $C_4$? תשובה מדויקת (שבר).'
+        answer: 0.197530864198
+        tolerance: 0.001
+        correctFeedback: 'נכון: $2^4\cdot3^{-4}=\left(\frac23\right)^4=\frac{16}{81}$.'
+        wrongFeedback: '$2^n$ קטעים, כל אחד באורך $3^{-n}$.'
+        commonWrong:
+          - value: 0.802469135802
+            feedback: '$\frac{65}{81}$ הוא סכום האורכים שהוצאו עד השלב הרביעי, לא מה שנשאר.'
+          - value: 0.0123456790123
+            feedback: '$\frac1{81}$ הוא האורך של קטע אחד. יש $16$ כאלה.'
+
+      - label: ב
+        points: 11
+        type: open
+        objectives: [OBJ-8.2-1, OBJ-8.1-1]
+        prompt: >-
+          הוכיחו: אם $A_1,A_2,A_3,\dots\subseteq\mathbb{R}$ קבוצות ממידה אפס, אז $A=\bigcup_{k=1}^{\infty}A_k$ ממידה אפס.
+        solution:
+          - kind: given
+            text: 'לכל $k\in\mathbb{N}$ הקבוצה $A_k$ ממידה אפס, ו-$A=\bigcup_kA_k$.'
+          - kind: goal
+            text: 'לכל $\varepsilon>0$ יש סדרה של קטעים פתוחים שמכסה את $A$ וסכום אורכיהם קטן מ-$\varepsilon$.'
+          - kind: idea
+            text: >-
+              מקצים ל-$A_k$ "תקציב" $\frac{\varepsilon}{2^{k+1}}$, ומסדרים את כל הקטעים של כל הכיסויים בסדרה אחת
+              בעזרת ההתאמה בין $\mathbb{N}$ ל-$\mathbb{N}\times\mathbb{N}$.
+          - kind: step
+            text: >-
+              יהי $\varepsilon>0$. לכל $k$ יש, לפי ההגדרה עם $\frac{\varepsilon}{2^{k+1}}$, קטעים פתוחים
+              $I_{k,1},I_{k,2},\dots$ שמכסים את $A_k$ עם $\sum_{j=1}^{\infty}|I_{k,j}|<\frac{\varepsilon}{2^{k+1}}$.
+          - kind: theorem
+            text: >-
+              $\mathbb{N}\times\mathbb{N}$ בת מנייה (שיעור 8.1): יש $\varphi:\mathbb{N}\to\mathbb{N}\times\mathbb{N}$
+              חד-חד-ערכית ועל.
+          - kind: definition
+            text: 'נגדיר $J_m=I_{\varphi(m)}$ לכל $m\in\mathbb{N}$.'
+          - kind: step
+            text: >-
+              הסדרה $(J_m)$ מכסה את $A$: אם $x\in A$ אז $x\in A_k$ עבור $k$ כלשהו, ולכן $x\in I_{k,j}$ עבור $j$ כלשהו,
+              כלומר $x\in J_m$ עם $m=\varphi^{-1}(k,j)$.
+          - kind: computation
+            text: >-
+              יהי $M\in\mathbb{N}$, ויהי $K$ הגדול מבין כל הרכיבים של $\varphi(1),\dots,\varphi(M)$. כל הזוגות
+              $\varphi(1),\dots,\varphi(M)$ שונים ונמצאים ב-$\{1,\dots,K\}^2$, ולכן
+              $\sum_{m=1}^{M}|J_m|\le\sum_{k=1}^{K}\sum_{j=1}^{K}|I_{k,j}|\le\sum_{k=1}^{K}\frac{\varepsilon}{2^{k+1}}<\frac\varepsilon2$.
+          - kind: step
+            text: >-
+              הסכומים החלקיים של הטור החיובי $\sum_m|J_m|$ חסומים ב-$\frac\varepsilon2$, ולכן הוא מתכנס וסכומו לכל
+              היותר $\frac\varepsilon2<\varepsilon$.
+          - kind: result
+            text: '$A=\bigcup_kA_k$ ממידה אפס.'
+        rubric:
+          - text: מחלקים את אפסילון בין הקבוצות כך שסכום החלקים קטן מאפסילון (למשל אפסילון חלקי 2 בחזקת k ועוד 1)
+            weight: 3
+          - text: מסדרים את כל הקטעים בסדרה אחת בעזרת מנייה של זוגות של טבעיים
+            weight: 3
+          - text: מוכיחים שהסדרה מכסה את האיחוד
+            weight: 2
+          - text: חוסמים את סכום האורכים בעזרת הסכומים החלקיים של טור חיובי
+            weight: 3
+
+      - label: ג
+        points: 10
+        type: open
+        objectives: [OBJ-8.2-2, OBJ-8.2-1]
+        prompt: >-
+          תהי $g=\mathbf{1}_C$ ($g(x)=1$ ל-$x\in C$ ו-$g(x)=0$ ל-$x\in[0,1]\setminus C$). הוכיחו ש-$g$ אינטגרבילית
+          ב-$[0,1]$ ושהאינטגרל שלה $0$.
+        solution:
+          - kind: given
+            text: '$g=\mathbf{1}_C$ על $[0,1]$.'
+          - kind: goal
+            text: '$g$ אינטגרבילית רימן ו-$\int_0^1g=0$.'
+          - kind: idea
+            text: >-
+              לפי משפט לבג מספיק ש-$g$ חסומה ושנקודות האי-רציפות שלה בקבוצה ממידה אפס: הן כולן ב-$C$, ו-$C$ ממידה אפס.
+              את הערך נותנים הסכומים התחתונים, שכולם $0$ כי $C$ אינה מכילה קטע.
+          - kind: step
+            text: >-
+              $C$ ממידה אפס: יהי $\varepsilon>0$ ונבחר $n$ עם $2\left(\frac23\right)^n<\varepsilon$. כל אחד מ-$2^n$
+              הקטעים $[a,a+3^{-n}]$ של $C_n$ מוכל בקטע הפתוח $\left(a-\frac{3^{-n}}{2},a+\frac{3^{-n}\cdot3}{2}\right)$
+              שאורכו $2\cdot3^{-n}$. אלה $2^n$ קטעים פתוחים (משלימים לסדרה בקטעים ריקים) שמכסים את $C_n\supseteq C$
+              וסכום אורכיהם $2\left(\frac23\right)^n<\varepsilon$.
+          - kind: step
+            text: >-
+              $g$ רציפה בכל $x\in[0,1]\setminus C$: יש $n$ עם $x\notin C_n$. $C_n$ איחוד סופי של קטעים סגורים שאינם
+              מכילים את $x$, ולכן המרחק $\delta$ מ-$x$ לכל אחד מהם חיובי, וגם המינימום על מספר סופי. לכל $y\in[0,1]$
+              עם $|y-x|<\delta$: $y\notin C_n$, לכן $y\notin C$ ו-$g(y)=0=g(x)$.
+          - kind: step
+            text: >-
+              לכן קבוצת נקודות האי-רציפות של $g$ מוכלת ב-$C$, ותת-קבוצה של קבוצה ממידה אפס ממידה אפס (אותו כיסוי).
+              בנוסף $0\le g\le1$, כלומר $g$ חסומה.
+          - kind: theorem
+            text: 'לפי משפט לבג $g$ אינטגרבילית רימן ב-$[0,1]$.'
+          - kind: step
+            text: >-
+              $C$ אינה מכילה קטע באורך חיובי $\ell$: נבחר $n$ עם $3^{-n}<\ell$. קטע שמוכל ב-$C_n$ אינו פוגש שני קטעים
+              שונים של $C_n$ (אחרת הוא מכיל את הפער הפתוח ביניהם, שאינו ב-$C_n$), ולכן מוכל בקטע אחד, שאורכו
+              $3^{-n}<\ell$.
+          - kind: computation
+            text: >-
+              לכל חלוקה $P=\{x_0<\dots<x_m\}$ של $[0,1]$, בכל קטע $[x_{i-1},x_i]$ יש נקודה שאינה ב-$C$, ולכן
+              $\inf_{[x_{i-1},x_i]}g=0$ ו-$L(g,P)=0$. מכיוון ש-$g$ אינטגרבילית,
+              $\int_0^1g=\sup_PL(g,P)=0$.
+          - kind: result
+            text: '$\mathbf{1}_C$ אינטגרבילית ב-$[0,1]$ ו-$\int_0^1\mathbf{1}_C=0$, אף ש-$C$ אינה בת מנייה.'
+        rubric:
+          - text: מוכיחים שקבוצת קנטור ממידה אפס בכיסוי מפורש בקטעים פתוחים
+            weight: 3
+          - text: מוכיחים שהפונקציה רציפה בכל נקודה מחוץ לקבוצת קנטור
+            weight: 3
+          - text: מצטטים את משפט לבג עם ההנחה שהפונקציה חסומה
+            weight: 2
+          - text: מחשבים את האינטגרל בעזרת סכומי דרבו תחתונים שכולם אפס
+            weight: 2
+
+  - id: Q-8-exam-3
+    type: exam
+    title: פולינומי ברנשטיין ומומנטים
+    prompt: >-
+      לפונקציה $f$ על $[0,1]$ פולינום ברנשטיין ה-$n$ הוא
+      $$B_nf(x)=\sum_{k=0}^{n}f\left(\tfrac kn\right)\binom nk x^k(1-x)^{n-k}.$$
+    parts:
+      - label: א
+        points: 5
+        type: expr
+        objectives: [OBJ-8.3-2]
+        prompt: 'חשבו את $B_3f$ עבור $f(x)=x^2$ (במשתנה x).'
+        answer: '2*x^2/3 + x/3'
+        answerTex: '$B_3f(x)=\frac{2x^2+x}{3}=x^2+\frac{x(1-x)}{3}$'
+        variables: [x]
+        domain: [0, 1]
+        correctFeedback: >-
+          נכון. $f\left(\frac k3\right)=0,\frac19,\frac49,1$ והמשקלים $(1-x)^3,\ 3x(1-x)^2,\ 3x^2(1-x),\ x^3$:
+          $\frac{x(1-x)^2}{3}+\frac{4x^2(1-x)}{3}+x^3=\frac{x+2x^2}{3}$.
+        wrongFeedback: 'הציבו $k=0,1,2,3$ ופשטו, או השתמשו בזהות $B_n\left(x^2\right)=x^2+\frac{x(1-x)}{n}$.'
+        commonWrong:
+          - expr: 'x^2'
+            feedback: '$B_n$ אינו משחזר את $x^2$; הוא מוסיף $\frac{x(1-x)}{n}$.'
+            misconception: MC-c8-bernstein-interpolates
+          - expr: 'x^2 + x*(1-x)/2'
+            feedback: 'זה $B_2f$. כאן $n=3$: $x^2+\frac{x(1-x)}{3}$.'
+
+      - label: ב
+        points: 4
+        type: numeric
+        standalone: false
+        objectives: [OBJ-8.3-1, OBJ-7.1-3]
+        prompt: 'חשבו את המרחק במידה שווה $\sup_{x\in[0,1]}|B_3f(x)-f(x)|$ עבור $f(x)=x^2$. תשובה מדויקת.'
+        answer: 0.0833333333333
+        tolerance: 0.001
+        correctFeedback: 'נכון: $\frac{x(1-x)}{3}$ מקבלת מקסימום ב-$\frac12$, שם ערכה $\frac{1}{12}$. באופן כללי $\frac1{4n}\to0$.'
+        wrongFeedback: 'מצאו את המקסימום של $\frac{x(1-x)}{3}$ ב-$[0,1]$.'
+        commonWrong:
+          - value: 0.25
+            feedback: '$\frac14$ הוא המקסימום של $x(1-x)$; יש לחלק עוד ב-$3$.'
+          - value: 0
+            feedback: '$B_3f\ne f$: ההפרש מתאפס רק בקצוות.'
+            misconception: MC-c8-bernstein-interpolates
+
+      - label: ג
+        points: 11
+        type: open
+        objectives: [OBJ-8.3-3, OBJ-8.3-1]
+        prompt: >-
+          תהי $f$ רציפה ב-$[0,1]$ עם $\int_0^1f(x)x^k\,dx=0$ לכל $k=0,1,2,\dots$. הוכיחו ש-$f\equiv0$. מותר להשתמש
+          במשפט הקירוב של ויירשטראס.
+        solution:
+          - kind: given
+            text: '$f$ רציפה ב-$[0,1]$, ו-$\int_0^1f(x)x^k\,dx=0$ לכל $k\ge0$.'
+          - kind: goal
+            text: '$f(x)=0$ לכל $x\in[0,1]$.'
+          - kind: idea
+            text: >-
+              $f$ "ניצבת" לכל הפולינומים. נקרב את $f$ בפולינום, ונקבל שהיא ניצבת לעצמה: $\int_0^1f^2=0$.
+          - kind: step
+            text: 'מלינאריות האינטגרל: $\int_0^1f(x)p(x)\,dx=0$ לכל פולינום $p(x)=\sum_ka_kx^k$.'
+          - kind: theorem
+            text: >-
+              לפי משפט הקירוב יש פולינומים $p_n$ עם $\varepsilon_n=\sup_{[0,1]}|f-p_n|\to0$. לפי משפט ויירשטראס (מאינפי 1)
+              $M=\max_{[0,1]}|f|$ קיים.
+          - kind: computation
+            text: >-
+              לפי המונוטוניות של האינטגרל (שיעור 1.4):
+              $\int_0^1f^2=\left|\int_0^1f^2-\int_0^1fp_n\right|=\left|\int_0^1f(f-p_n)\right|\le\int_0^1|f|\,|f-p_n|\le M\varepsilon_n$.
+          - kind: step
+            text: '$\int_0^1f^2$ אינו תלוי ב-$n$, אי-שלילי, וקטן או שווה ל-$M\varepsilon_n\to0$; לכן $\int_0^1f^2=0$.'
+          - kind: step
+            text: >-
+              נניח בשלילה ש-$f(x_0)\ne0$, ונסמן $c=f(x_0)^2>0$. $f^2$ רציפה, ולכן יש $\delta\in\left(0,\frac12\right]$
+              עם $f^2>\frac c2$ בקטע $I=[x_0-\delta,x_0+\delta]\cap[0,1]$, שאורכו לפחות $\delta$. מכיוון ש-$f^2\ge0$,
+              לפי אדיטיביות ומונוטוניות $\int_0^1f^2\ge\int_If^2\ge\frac c2\delta>0$, סתירה.
+          - kind: result
+            text: '$f\equiv0$ ב-$[0,1]$.'
+        rubric:
+          - text: מסיקים מלינאריות שהאינטגרל של f כפול כל פולינום מתאפס
+            weight: 2
+          - text: מקרבים את f בפולינומים במידה שווה וחוסמים את ההפרש באינטגרל בעזרת הסופרמום
+            weight: 4
+          - text: מסיקים שהאינטגרל של f בריבוע הוא אפס
+            weight: 2
+          - text: מוכיחים מרציפות שפונקציה רציפה אי-שלילית עם אינטגרל אפס מתאפסת
+            weight: 3
+
+      - label: ד
+        points: 5
+        type: twotier
+        objectives: [OBJ-8.3-3]
+        prompt: >-
+          נכון או לא נכון: אם $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^k\,dx=0$ לכל $k=0,1,\dots,100$, אז $f\equiv0$.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: 'נכון. מספר סופי של מומנטים אינו מספיק.'
+          - text: נכון
+            feedback: >-
+              ההוכחה בסעיף ג צריכה פולינומים מכל מעלה. עם מעלה חסומה יש פולינום שאינו אפס שמקיים את כל התנאים.
+            misconception: MC-c8-finite-moments
+        reasons:
+          - text: 'ההעתקה $p\mapsto\left(\int_0^1p(x)x^k\,dx\right)_{k=0}^{100}$ מהפולינומים ממעלה $101$ לכל היותר (מרחב ממימד $102$) ל-$\mathbb{R}^{101}$ לינארית, ולכן יש לה גרעין לא טריוויאלי'
+            correct: true
+            feedback: >-
+              בדיוק: פולינום $p\ne0$ בגרעין הוא דוגמה נגדית רציפה. במקרה הקטן, $6x^2-6x+1$ מקיים את התנאים עבור
+              $k=0,1$.
+          - text: 'לפי משפט הקירוב, $f$ מקורבת בפולינומים ממעלה $100$ לכל היותר'
+            feedback: >-
+              משפט הקירוב אינו חוסם את המעלה: כדי לקרב טוב יותר צריך בדרך כלל מעלה גבוהה יותר. פולינומים ממעלה $100$
+              לכל היותר אינם מקרבים במידה שווה את $x^{101}$ כרצוננו.
+            misconception: MC-c8-finite-moments
+          - text: 'כבר $k=0$ נותן $\int_0^1f=0$, ולכן $f\equiv0$'
+            feedback: '$x-\frac12$ רציפה עם אינטגרל $0$ ואינה אפס.'
+            misconception: MC-c8-finite-moments

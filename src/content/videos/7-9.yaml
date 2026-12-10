@@ -1,0 +1,30 @@
+# Videos of lesson 7.9 (the gradient and tangent planes). Ported from advinfilab videos/5-4.yaml; both ids re-verified
+# by YouTube oEmbed on 2026-12-09 (HTTP 200; title and channel as below). Durations from the watch pages'
+# lengthSeconds (632 s and 904 s), and `why` from their descriptions and chapter lists, read in this session; the
+# videos themselves were not watched.
+- id: v-7-9-khan-steepest
+  youtubeId: TEB2z7ZlRAw
+  title: Why the gradient is the direction of steepest ascent
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 11
+  why: >-
+    לפי תיאור הסרטון: הדרך שבה מחשבים את הגרדיאנט (וקטור הנגזרות החלקיות) נראית לא קשורה לפירוש שלו ככיוון העלייה
+    המהירה ביותר, והסרטון מראה איך השניים מתחברים. זה משפט 7.9.2: הנגזרת הכיוונית היא מכפלה פנימית עם הגרדיאנט,
+    וקושי-שוורץ בוחר את הכיוון. שימו לב איפה בהסבר משתמשים בכך שהפונקציה דיפרנציאבילית, ולא רק שיש לה נגזרות חלקיות.
+  verified: '2026-12-09'
+- id: v-7-9-brunton-gradient
+  youtubeId: yXD5IlDstNk
+  title: 'The Gradient Operator in Vector Calculus: Directions of Fastest Change & the Directional Derivative'
+  channel: Steve Brunton
+  lang: en
+  captions: []
+  start: 0
+  minutes: 15
+  why: >-
+    לפי תיאור הסרטון ופרקיו: הגרדיאנט של שדה סקלרי (טמפרטורה בחדר) ככיוון השינוי המהיר ביותר בכל נקודה, דוגמת
+    טמפרטורה (מ-5:02), ומ-7:30 הנגזרת הכיוונית. ההרצאה מכוונת לשימושים (אופטימיזציה, ירידה בגרדיאנט) ולא להוכחות: את
+    ההוכחות של משפטים 7.9.2 ו-7.9.4 קראו בשיעור.
+  verified: '2026-12-09'

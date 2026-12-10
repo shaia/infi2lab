@@ -1,0 +1,17 @@
+# Terms first defined in lesson 8.1.
+- id: countable-set
+  term: קבוצה בת מנייה
+  en: countable set
+  definition: >-
+    קבוצה $A$ היא בת מנייה אם יש פונקציה חד-חד-ערכית ועל $f:\mathbb{N}\to A$, כלומר אפשר לסדר את איבריה בסדרה
+    $a_1,a_2,a_3,\dots$ שבה כל איבר מופיע פעם אחת בדיוק. קבוצה סופית או בת מנייה נקראת "לכל היותר בת מנייה".
+    $\mathbb{Z}$, $\mathbb{Q}$ ו-$\mathbb{N}\times\mathbb{N}$ בנות מנייה; $\mathbb{R}$ אינה בת מנייה.
+  reject: ['בת מניה']
+  lesson: '8.1'
+- id: cantor-diagonal
+  term: האלכסון של קנטור
+  en: Cantor's diagonal argument
+  definition: >-
+    הוכחה שקבוצה אינה בת מנייה: בהינתן רשימה $x_1,x_2,\dots$ בונים איבר שהמקום ה-$n$ שלו שונה מהמקום ה-$n$ של
+    $x_n$, ולכן הוא שונה מכל איבר ברשימה. כך מוכיחים ש-$(0,1)$, ולכן $\mathbb{R}$, אינה בת מנייה.
+  lesson: '8.1'

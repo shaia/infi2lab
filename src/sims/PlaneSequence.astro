@@ -1,0 +1,7 @@
+---
+/** Lesson 7.1 figure: <Spread figure={PlaneSequence} figureProps={{…}}>. The API (props, presets, step keys, read-outs, tasks) is in the header of PlaneSequence.tsx. */
+import PlaneSequence, { type PlaneSequenceProps } from './PlaneSequence';
+type Props = PlaneSequenceProps;
+---
+
+<PlaneSequence client:visible {...Astro.props} />

@@ -1,0 +1,28 @@
+# Videos of lesson 7.4 (partial and directional derivatives). Both re-verified by YouTube oEmbed on 2026-12-09
+# (HTTP 200; title and channel as below). Durations from the watch pages' lengthSeconds (320 s and 398 s), and `why`
+# from their descriptions, read in this session; the videos themselves were not watched.
+- id: v-7-4-barilan
+  youtubeId: Xa9WrgY8RIQ
+  title: נגזרת כיוונית
+  channel: Physics Department Bar Ilan
+  lang: he
+  captions: []
+  start: 0
+  minutes: 5
+  why: >-
+    לפי הכותרת והתיאור: סרטון קצר בעברית על הנגזרת הכיוונית, מתוך סדרת "מתמטיקה לפיזיקאים 2" של עמנואל מאייר במחלקה
+    לפיזיקה בבר-אילן. בדקו אם הכיוון מנורמל לווקטור יחידה, כמו בהגדרה 7.4.2, ואם הנגזרת מחושבת מההגדרה או מנוסחה
+    עם הנגזרות החלקיות; הנוסחה תקפה רק לפונקציות דיפרנציאביליות (שיעור 7.7).
+  verified: '2026-12-09'
+- id: v-7-4-khan
+  youtubeId: 4RBkIJPG6Yo
+  title: Directional derivative, formal definition
+  channel: Khan Academy
+  lang: en
+  captions: []
+  start: 0
+  minutes: 7
+  why: >-
+    לפי תיאור הסרטון: הגדרת הגבול של הנגזרת הכיוונית, "כדי להבהיר מה היא עושה באמת". השוו להגדרה 7.4.2 ולפרוסה
+    $\varphi(t)=f(a+tv)$ שבאיור; אם הווקטור בסרטון אינו מנורמל, התוצאה גדולה פי $\|v\|$ (טענה 7.4.3 (ב)).
+  verified: '2026-12-09'

@@ -1,0 +1,505 @@
+# Workbook of lesson 7.12 — the mean value theorem in ℝⁿ.
+# Objectives (src/course.ts):
+#   OBJ-7.12-1  state and prove the mean value theorem for a real function on a segment in space
+#   OBJ-7.12-2  no mean value equality for vector functions; prove a mean value inequality
+#   OBJ-7.12-3  zero gradient on an open convex set ⇒ constant; a bound on the gradient on a convex set ⇒ Lipschitz
+# Ported from advinfilab workbook/ch5/5-6.yaml: W-01, 02, 03, 05, 07, 09 (results renumbered to 7.12.k); 04 restated
+# without the operator norm (7.12.7(ב) gives the sharp 2, and part (ד) shows Frobenius gives √5); 06 with a new part
+# (ג) (no path-connectedness here). New: 08 (one point for all components against one point per component) and 10
+# (a Frobenius bound on J_f − I gives injectivity), replacing the ∞-norm and ‖·‖_{1→2} problems, which are general.
+# Challenges: c1 = Lebl 8.4.3 and c2 = Lebl 8.4.10, both opened in this session (2026-12-09) at the URL below; the
+# source workbook's Spivak 2-23 is already lesson 7.4's challenge. Numbers recomputed with sympy on 2026-12-09:
+# (√7 − 1)/3 ≈ 0.548584; φ = t in W-01(ב); helix |γ′| = √2; W-03 f(1,1) = f(1,−2) = 4; ‖J_P h‖² = h₁² + r²h₂²,
+# ‖J_P‖_F² = 1 + r², probe 1.8999999; W-06 values 3, 1, −3, −1; ‖∇(eˣcos y)‖ = eˣ; W-08 ‖J‖_F = 1, displacement
+# (−2, 0), √2π ≈ 4.4429, π; W-10 ‖J − I‖_F² = (sin²x + cos²y)/16 ≤ 1/8, √2/4 ≈ 0.3536; det of (eˣcos y, eˣsin y) is
+# e^{2x}; c1 sup of 1 + x + y on the disc is 1 + √2.
+lesson: '7.12'
+practice:
+  - id: W-7.12-01
+    level: basic
+    objectives: [OBJ-7.12-1]
+    prompt: >-
+      מצאו את כל ה-$\tau\in(0,1)$ שמקיימים את משפט הערך הממוצע, $f(b)-f(a)=\langle\nabla f(c),b-a\rangle$ עם
+      $c=a+\tau(b-a)$.
+
+      (א) $f(x,y)=x^2+y^3$, $a=(0,0)$, $b=(1,1)$.
+
+      (ב) $f(x,y,z)=xy+z^2$, $a=(1,0,0)$, $b=(0,1,1)$.
+    answer: >-
+      (א) $\tau=\frac{\sqrt7-1}3\approx0.5486$ בלבד. (ב) כל $\tau\in(0,1)$.
+    solution:
+      - kind: idea
+        text: >-
+          מצמצמים לקטע: $\varphi(t)=f(a+t(b-a))$, ולפי ההוכחה של משפט 7.12.3,
+          $\varphi'(t)=\langle\nabla f(a+t(b-a)),b-a\rangle$. לכן מחפשים את ה-$\tau\in(0,1)$ עם $\varphi'(\tau)=\varphi(1)-\varphi(0)$.
+      - kind: computation
+        text: >-
+          (א) $\varphi(t)=t^2+t^3$, ו-$\varphi(1)-\varphi(0)=2$. המשוואה $\varphi'(\tau)=2\tau+3\tau^2=2$ היא
+          $3\tau^2+2\tau-2=0$, עם השורשים $\tau=\frac{-1\pm\sqrt7}3$. רק $\frac{\sqrt7-1}3\approx0.5486$ ב-$(0,1)$; השני שלילי.
+      - kind: computation
+        text: >-
+          (ב) $a+t(b-a)=(1-t,\ t,\ t)$, ולכן $\varphi(t)=(1-t)t+t^2=t$. $\varphi$ לינארית: $\varphi'\equiv1=\varphi(1)-\varphi(0)$,
+          וכל $\tau$ מתאים.
+      - kind: check
+        text: >-
+          (א) ישירות: $\nabla f=(2x,3y^2)$, ובנקודה $c=(\tau,\tau)$ המכפלה הפנימית עם $(1,1)$ היא $2\tau+3\tau^2=2=f(1,1)-f(0,0)$.
+          (ב) $\nabla f=(y,x,2z)$, ובנקודה $(1-t,t,t)$ המכפלה הפנימית עם $b-a=(-1,1,1)$ היא $-t+(1-t)+2t=1$ לכל $t$.
+      - kind: result
+        text: >-
+          (א) $\tau=\frac{\sqrt7-1}3$; (ב) כל $\tau\in(0,1)$.
+
+  - id: W-7.12-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.12-2]
+    prompt: >-
+      $\gamma(t)=(\cos t,\ \sin t,\ t)$, $t\in\mathbb{R}$ (סליל).
+
+      (א) הוכיחו שאין $c\in(0,2\pi)$ עם $\gamma(2\pi)-\gamma(0)=2\pi\,\gamma'(c)$.
+
+      (ב) בדקו שאי-שוויון הערך הממוצע (משפט 7.12.6 (ב)) מתקיים על $[0,2\pi]$.
+
+      (ג) לאילו $c$ משפט לגרנז' מתקיים לרכיב השלישי לבדו? האם זה מציל את השוויון?
+    answer: >-
+      (א) צריך $\sin c=\cos c=0$. (ב) $2\pi\le2\pi\sqrt2$. (ג) לכל $c\in(0,2\pi)$; לא.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $\gamma(2\pi)-\gamma(0)=(0,0,2\pi)$ ו-$2\pi\gamma'(c)=2\pi(-\sin c,\ \cos c,\ 1)$. שוויון דורש $\sin c=0$ וגם
+          $\cos c=0$, ואין $c$ כזה, כי $\sin^2c+\cos^2c=1$.
+      - kind: theorem
+        text: >-
+          (ב) $\gamma$ דיפרנציאבילית על $\mathbb{R}$, כי כל רכיב שלה גזיר (דוגמה 7.6.3 (ה) וטענה 7.6.4 (א)), ומטריצת יעקובי
+          שלה היא העמודה $\gamma'(c)$. לכן משפט 7.12.6 (ב) על הקטע $[0,2\pi]$ אומר
+          $\|\gamma(2\pi)-\gamma(0)\|\le\sup_{c\in[0,2\pi]}\|2\pi\gamma'(c)\|=2\pi\sup\|\gamma'\|$.
+      - kind: computation
+        text: >-
+          $\|\gamma'(c)\|=\sqrt{\sin^2c+\cos^2c+1}=\sqrt2$ לכל $c$, והאגף השמאלי $\|(0,0,2\pi)\|=2\pi$. אכן $2\pi\le2\sqrt2\,\pi$.
+      - kind: step
+        text: >-
+          (ג) הרכיב השלישי הוא $t$, לינארי: $2\pi\cdot1=2\pi-0$ לכל $c$. שני הרכיבים הראשונים הם בדיוק המעגל של טענה
+          7.12.5, ושם אין נקודה משותפת לשניהם (לפי (א)); לכן אין נקודה משותפת לשלושה.
+      - kind: result
+        text: >-
+          (א) אין $c$ כזה; (ב) $2\pi\le2\pi\sqrt2$; (ג) כל $c$ מתאים לרכיב השלישי, וזה לא מציל את השוויון.
+
+  - id: W-7.12-03
+    level: basic
+    objectives: [OBJ-7.12-3]
+    prompt: >-
+      $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית, $\nabla f(x,y)=(2x+y,\ x+2y)$ לכל $(x,y)$, ו-$f(0,0)=1$. מצאו את $f$ והוכיחו
+      שזו הפונקציה היחידה עם הנתונים האלה. חשבו את $f(1,1)$ ואת $f(1,-2)$.
+    answer: >-
+      $f(x,y)=x^2+xy+y^2+1$; $f(1,1)=4$, $f(1,-2)=4$.
+    solution:
+      - kind: idea
+        text: >-
+          מנחשים $g$ עם אותו גרדיאנט; לפי מסקנה 7.12.8 (ב) $f-g$ קבועה, כי $\mathbb{R}^2$ פתוחה וקמורה.
+      - kind: computation
+        text: >-
+          $g(x,y)=x^2+xy+y^2$: $\partial_xg=2x+y$, $\partial_yg=x+2y$. $g$ פולינום, ולכן גזירה ברציפות ודיפרנציאבילית (מסקנה
+          7.8.3), ו-$Dg=Df$ בכל נקודה, כי שני הדיפרנציאלים נתונים על ידי אותו גרדיאנט.
+      - kind: theorem
+        text: >-
+          $\mathbb{R}^2$ פתוחה וקמורה (טענה 7.12.2 (ב)), ולפי מסקנה 7.12.8 (ב) יש קבוע $C$ עם $f=g+C$. מ-$f(0,0)=1$: $C=1$.
+          לכן כל פונקציה עם הנתונים היא $x^2+xy+y^2+1$: זו היחידה.
+      - kind: computation
+        text: >-
+          $f(1,1)=1+1+1+1=4$, ו-$f(1,-2)=1-2+4+1=4$.
+      - kind: check
+        text: >-
+          הנקודות $(1,1)$ ו-$(1,-2)$ על אותו קו גובה $x^2+xy+y^2=3$. ו-$x^2+xy+y^2=(x+\frac y2)^2+\frac34y^2\ge0$, עם שוויון
+          רק בראשית: הראשית היא נקודת המינימום של $f$, עם הערך 1 (ושם אכן $\nabla f(0,0)=(0,0)$).
+      - kind: result
+        text: >-
+          $f(x,y)=x^2+xy+y^2+1$, היחידה; $f(1,1)=f(1,-2)=4$.
+
+  - id: W-7.12-04
+    level: mid
+    objectives: [OBJ-7.12-2]
+    prompt: >-
+      $P(r,\theta)=(r\cos\theta,\ r\sin\theta)$ על $U=(0,2)\times\mathbb{R}$.
+
+      (א) חשבו את $\|J_P(r,\theta)h\|^2$ לכל $h=(h_1,h_2)$.
+
+      (ב) הוכיחו ש-$\|P(p)-P(q)\|\le2\|p-q\|$ לכל $p,q\in U$.
+
+      (ג) הוכיחו שאין קבוע קטן מ-2 שמתאים ב-(ב).
+
+      (ד) איזה קבוע נותנת מסקנה 7.12.7 (א), עם נורמת פרובניוס?
+    answer: >-
+      (א) $h_1^2+r^2h_2^2$. (ב) $\le\max(1,r^2)\|h\|^2\le4\|h\|^2$, ו-$U$ קמורה. (ג) $\frac{\|P(r,\theta+h)-P(r,\theta)\|}{|h|}\to r$, ו-$r$
+      קרוב ל-2 כרצוננו. (ד) $\sqrt5$, חלש יותר.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $J_P=\begin{pmatrix}\cos\theta&-r\sin\theta\\ \sin\theta&r\cos\theta\end{pmatrix}$, ו-$J_Ph=(h_1\cos\theta-rh_2\sin\theta,\ h_1\sin\theta+rh_2\cos\theta)$.
+          מעלים בריבוע ומחברים; המחוברים המעורבים מתבטלים, ו-$\sin^2\theta+\cos^2\theta=1$: $\|J_Ph\|^2=h_1^2+r^2h_2^2$.
+      - kind: step
+        text: >-
+          (ב) $U$ פתוחה (מכפלה של קטע פתוח בישר: סביב $(r,\theta)$ הכדור ברדיוס $\min(r,2-r)$ מוכל בה, לפי טענה 7.1.4)
+          וקמורה: אם $r_1,r_2\in(0,2)$, גם כל ממוצע משוקלל שלהם ב-$(0,2)$, והרכיב השני אינו מוגבל. $P$ גזירה ברציפות
+          ולכן דיפרנציאבילית (מסקנה 7.8.3).
+      - kind: theorem
+        text: >-
+          לכל $c=(r,\theta)\in U$ ולכל $h$: $\|J_P(c)h\|^2=h_1^2+r^2h_2^2\le\max(1,r^2)\,\|h\|^2\le4\|h\|^2$, כי $r<2$. לפי
+          מסקנה 7.12.7 (ב) עם $L=2$: $\|P(p)-P(q)\|\le2\|p-q\|$.
+      - kind: computation
+        text: >-
+          (ג) עם $p=(r,\theta)$ ו-$q=(r,\theta+h)$, $h\ne0$: $\|p-q\|=|h|$, ו-$\|P(q)-P(p)\|$ הוא אורך מיתר של מעגל ברדיוס $r$
+          בזווית $h$, כלומר $2r|\sin\frac h2|$ (אותו חישוב כמו בטענה 7.12.5 (א)). המנה $\frac{2r|\sin(h/2)|}{|h|}\to r$ כש-$h\to0$
+          (משפט 4.5.9 באינפי 1).
+      - kind: step
+        text: >-
+          אילו $L<2$ התאים, היה $r\le L$ לכל $r\in(0,2)$ (מהגבול ב-$h\to0$, משפט 4.5.4 באינפי 1). אבל $r=\frac{L+2}2\in(L,2)$
+          סותר זאת (וגם $r>0$, כי $L\ge0$).
+      - kind: computation
+        text: >-
+          (ד) $\|J_P(r,\theta)\|_F^2=\cos^2\theta+r^2\sin^2\theta+\sin^2\theta+r^2\cos^2\theta=1+r^2$, והסופרמום על $U$ הוא $5$
+          (לא מתקבל). מסקנה 7.12.7 (א) נותנת $\sqrt5\approx2.236$: נכון, אבל לא הדוק.
+      - kind: check
+        text: >-
+          מספרית: $r=1.9$, $h=10^{-3}$ נותנים מנה $\approx1.9$. הקבוע 2 אינו מתקבל ב-$U$, ובכל זאת הוא הקטן ביותר.
+      - kind: result
+        text: >-
+          (א) $h_1^2+r^2h_2^2$; (ב) קבוע 2 ממסקנה 7.12.7 (ב); (ג) 2 הוא הקבוע הקטן ביותר; (ד) פרובניוס נותן רק $\sqrt5$.
+
+  - id: W-7.12-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.12-1]
+    prompt: >-
+      $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית, $a\ne b$ ו-$f(a)=f(b)$. נכון או לא נכון? הוכיחו או הפריכו.
+
+      (א) יש נקודה פנימית $c$ של הקטע $[a,b]$ עם $\nabla f(c)$ ניצב ל-$b-a$.
+
+      (ב) יש נקודה $c$ על הקטע $[a,b]$ עם $\nabla f(c)=0$.
+
+      (ג) יש נקודה $c\in\mathbb{R}^2$ עם $\nabla f(c)=0$.
+    answer: >-
+      (א) נכון (משפט 7.12.3). (ב) לא נכון. (ג) לא נכון. דוגמה נגדית לשניהם: $f(x,y)=y$, $a=(0,0)$, $b=(1,0)$.
+    solution:
+      - kind: theorem
+        text: >-
+          (א) לפי משפט 7.12.3 (הקטע ב-$\mathbb{R}^2$) יש $c$ פנימית עם $\langle\nabla f(c),b-a\rangle=f(b)-f(a)=0$: הגרדיאנט
+          ניצב לקטע. זה "משפט רול" בכמה משתנים.
+      - kind: step
+        text: >-
+          (ב)–(ג) $f(x,y)=y$, $a=(0,0)$, $b=(1,0)$: $f(a)=f(b)=0$, ו-$\nabla f=(0,1)$ בכל נקודה, כלומר לעולם אינו אפס.
+          ובהתאם ל-(א): $\langle(0,1),(1,0)\rangle=0$.
+      - kind: idea
+        text: >-
+          משפט הערך הממוצע מדבר על **רכיב אחד** של הגרדיאנט: הרכיב בכיוון $b-a$. על הרכיבים האחרים הוא אינו אומר
+          דבר, ולכן המסקנה של רול במשתנה אחד, "הנגזרת מתאפסת", הופכת כאן ל"הגרדיאנט ניצב לקטע".
+      - kind: result
+        text: >-
+          (א) נכון; (ב) ו-(ג) לא נכונים, עם $f(x,y)=y$ על הקטע מ-$(0,0)$ ל-$(1,0)$.
+
+  - id: W-7.12-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.12-3]
+    prompt: >-
+      $U=\{(x,y):\ xy\ne0\}$ (המישור בלי שני הצירים), ו-$f:U\to\mathbb{R}$ דיפרנציאבילית עם $\nabla f=0$ בכל נקודה.
+
+      (א) הוכיחו ש-$f$ מקבלת לכל היותר ארבעה ערכים שונים.
+
+      (ב) תנו דוגמה שבה היא מקבלת בדיוק ארבעה.
+
+      (ג) הוכיחו: אם בנוסף יש $F:\mathbb{R}^2\to\mathbb{R}$ רציפה בכל נקודה עם $F=f$ על $U$, אז $f$ קבועה.
+    answer: >-
+      (א) $f$ קבועה בכל רביע. (ב) $f=\operatorname{sgn}x+2\operatorname{sgn}y$, עם הערכים $3,1,-3,-1$. (ג) הרציפות על הצירים
+      משווה את הקבועים של רביעים שכנים.
+    solution:
+      - kind: step
+        text: >-
+          (א) $U$ היא האיחוד הזר של ארבעת הרביעים הפתוחים, למשל $Q_1=\{x>0,\ y>0\}$. כל רביע פתוח (סביב $(x_0,y_0)$ הכדור
+          ברדיוס $\min(|x_0|,|y_0|)$ מוכל בו, לפי טענה 7.1.4) וקמור (חיתוך של שני חצאי מישור קמורים, טענה 7.12.2 (ב)).
+      - kind: theorem
+        text: >-
+          הצמצום של $f$ לרביע דיפרנציאבילי עם דיפרנציאל 0 (דיפרנציאביליות בנקודה תלויה רק בכדור סביבה, טענה 7.6.4
+          (ג)), ולפי מסקנה 7.12.8 (א) הוא קבוע. ארבעה רביעים: לכל היותר ארבעה ערכים $C_1,C_2,C_3,C_4$.
+      - kind: computation
+        text: >-
+          (ב) $f=\operatorname{sgn}x+2\operatorname{sgn}y$ קבועה בכל רביע, ולכן (כמו בטענה 7.12.9) דיפרנציאבילית עם $\nabla f=0$. הערכים:
+          $3$ ב-$Q_1$, $1$ ברביע $\{x<0,y>0\}$, $-3$ ברביע $\{x<0,y<0\}$, $-1$ ברביע $\{x>0,y<0\}$. ארבעה ערכים שונים.
+      - kind: step
+        text: >-
+          (ג) $F$ רציפה ב-$(1,0)$, ולפי טענה 7.2.5 (ג) (הצורה הסדרתית) $F(1,0)=\lim_kF(1,\frac1k)=C_1$, כי $(1,\frac1k)\in Q_1$; וגם
+          $F(1,0)=\lim_kF(1,-\frac1k)=C_4$. לכן $C_1=C_4$.
+      - kind: step
+        text: >-
+          באותה דרך ב-$(0,1)$ עם הסדרות $(\pm\frac1k,1)$: $C_1=C_2$; וב-$(-1,0)$ עם $(-1,\pm\frac1k)$: $C_2=C_3$. לכן כל ארבעת
+          הקבועים שווים, ו-$f$ קבועה. ובהתאם: ל-$f$ של (ב) אין המשכה רציפה למישור.
+      - kind: result
+        text: >-
+          (א) לכל היותר ארבעה ערכים, אחד לכל רביע; (ב) $\operatorname{sgn}x+2\operatorname{sgn}y$; (ג) עם המשכה רציפה $f$ קבועה.
+
+  - id: W-7.12-07
+    level: mid
+    objectives: [OBJ-7.12-3, OBJ-7.12-1]
+    prompt: >-
+      $f(x,y)=e^x\cos y$.
+
+      (א) הוכיחו ש-$|f(p)-f(q)|\le e\,\|p-q\|$ לכל $p,q$ בחצי המישור $H=\{(x,y):\ x<1\}$.
+
+      (ב) הוכיחו שאין קבוע קטן מ-$e$ שמתאים ב-(א).
+
+      (ג) האם $f$ מקיימת תנאי ליפשיץ על כל $\mathbb{R}^2$? הוכיחו את תשובתכם.
+    answer: >-
+      (א) $\|\nabla f\|=e^x<e$ על $H$ הקמורה. (ב) על הציר $y=0$ ליד $x=1$ המנה קרובה ל-$e$ כרצוננו. (ג) לא.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $\nabla f=e^x(\cos y,\ -\sin y)$, ולכן $\|\nabla f(x,y)\|=e^x$, ועל $H$ זה פחות מ-$e$.
+      - kind: theorem
+        text: >-
+          $H$ פתוחה וקמורה (חצי מישור: ממוצע משוקלל של מספרים קטנים מ-1 קטן מ-1), ו-$f$ גזירה ברציפות ולכן
+          דיפרנציאבילית (מסקנה 7.8.3). לפי מסקנה 7.12.7 (א) עם $M=e$: $|f(p)-f(q)|\le e\|p-q\|$.
+      - kind: computation
+        text: >-
+          (ב) עם $p=(x+h,0)$ ו-$q=(x,0)$, $x<1$ ו-$0<h<1-x$: המנה $\frac{e^{x+h}-e^x}{h}\to e^x$ כש-$h\to0^+$ (הנגזרת של $e^x$). אילו
+          $L<e$ התאים, היה $e^x\le L$ לכל $x<1$; אבל $e^x\to e$ כש-$x\to1^-$, ואז $e\le L$: סתירה.
+      - kind: step
+        text: >-
+          (ג) לא: $p=(t+1,0)$, $q=(t,0)$ במרחק 1, ו-$|f(p)-f(q)|=e^t(e-1)\to\infty$ כש-$t\to\infty$. אף קבוע אינו מתאים: הגרדיאנט
+          אינו חסום על $\mathbb{R}^2$, ובלי חסם מסקנה 7.12.7 אינה אומרת דבר.
+      - kind: result
+        text: >-
+          (א) תנאי ליפשיץ עם הקבוע $e$ על $H$; (ב) הוא הקטן ביותר; (ג) $f$ אינה מקיימת תנאי ליפשיץ על $\mathbb{R}^2$.
+
+  - id: W-7.12-08
+    level: exam
+    objectives: [OBJ-7.12-2]
+    prompt: >-
+      תהי $U\subseteq\mathbb{R}^n$ פתוחה, $f=(f_1,\dots,f_m):U\to\mathbb{R}^m$ דיפרנציאבילית, ו-$[a,b]\subseteq U$. נסמן
+      $M_i=\sup_{c\in[a,b]}\|\nabla f_i(c)\|$ (נניח שכולם סופיים).
+
+      (א) הוכיחו, בעזרת משפט 7.12.6 (א) על כל רכיב לחוד: $\|f(b)-f(a)\|\le\big(\sum_{i=1}^mM_i^2\big)^{1/2}\|b-a\|$.
+
+      (ב) הוכיחו ש-$\sup_{c\in[a,b]}\|J_f(c)\|_F\le\big(\sum_{i=1}^mM_i^2\big)^{1/2}$, כלומר החסם של משפט 7.12.6 (ג) טוב לפחות כמו זה של (א).
+
+      (ג) $f(x,y)=(\cos x,\ \sin x)$, $a=(0,0)$, $b=(\pi,0)$. חשבו את $\|f(b)-f(a)\|$, את החסם של (א) ואת החסם של משפט 7.12.6 (ג).
+    answer: >-
+      (א) $|f_i(b)-f_i(a)|\le M_i\|b-a\|$ ומחברים ריבועים. (ב) $\|J_f(c)\|_F^2=\sum_i\|\nabla f_i(c)\|^2\le\sum_iM_i^2$. (ג) $2$, $\sqrt2\,\pi\approx4.443$,
+      $\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          לכל רכיב משפט הערך הממוצע נותן נקודה משלו, ולכן גם סופרמום משלו. ההטלה של משפט 7.12.6 (ב) נותנת נקודה **אחת**
+          לכל הרכיבים, ואז הסופרמום הוא של הסכום, לא סכום של סופרמומים.
+      - kind: step
+        text: >-
+          (א) כל $f_i$ דיפרנציאבילית (טענה 7.6.4 (א)), ולפי משפט 7.12.6 (א) $|f_i(b)-f_i(a)|\le M_i\|b-a\|$. מעלים בריבוע (שני
+          האגפים אי-שליליים) ומחברים: $\|f(b)-f(a)\|^2=\sum_i|f_i(b)-f_i(a)|^2\le\big(\sum_iM_i^2\big)\|b-a\|^2$, ומוציאים שורש.
+      - kind: step
+        text: >-
+          (ב) לפי משפט 7.7.1 (ב) והגדרה 7.9.1, השורה ה-$i$ של $J_f(c)$ היא $\nabla f_i(c)$, ולכן
+          $\|J_f(c)\|_F^2=\sum_i\|\nabla f_i(c)\|^2\le\sum_iM_i^2$ לכל $c$ על הקטע. לוקחים שורש ואז סופרמום על $c$.
+      - kind: computation
+        text: >-
+          (ג) $f(b)-f(a)=(\cos\pi-1,\ \sin\pi-0)=(-2,0)$, באורך 2; $\|b-a\|=\pi$. $\nabla f_1=(-\sin x,0)$ ו-$\nabla f_2=(\cos x,0)$,
+          ועל הקטע $M_1=\sup|\sin x|=1$, $M_2=\sup|\cos x|=1$: החסם של (א) הוא $\sqrt2\,\pi\approx4.443$. ו-$\|J_f\|_F^2=\sin^2x+\cos^2x=1$
+          בכל נקודה: החסם של משפט 7.12.6 (ג) הוא $\pi\approx3.142$.
+      - kind: check
+        text: >-
+          $2<\pi<\sqrt2\,\pi$, כמו ש-(ב) מבטיח. ההפסד ב-(א) בא מכך ש-$|\sin|$ ו-$|\cos|$ מגיעים ל-1 בנקודות **שונות**, ואילו
+          בכל נקודה אחת $\sin^2x+\cos^2x=1$.
+      - kind: result
+        text: >-
+          (א) ו-(ב) הוכחו; (ג) $\|f(b)-f(a)\|=2$, החסם רכיב-רכיב $\sqrt2\,\pi$, וחסם פרובניוס $\pi$.
+
+  - id: W-7.12-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.12-1, OBJ-7.12-3]
+    prompt: >-
+      $f:B(0,1)\to\mathbb{R}$ דיפרנציאבילית על הכדור הפתוח $B(0,1)$ של $\mathbb{R}^2$, ו-$\|\nabla f(x)\|\le\|x\|$ לכל $x$.
+
+      (א) הוכיחו ש-$|f(x)-f(0)|\le\frac12\|x\|^2$ לכל $x\in B(0,1)$.
+
+      (ב) נכון או לא נכון: $|f(x)-f(y)|\le\|x-y\|$ לכל $x,y\in B(0,1)$. הוכיחו או הפריכו.
+
+      (ג) הראו שהקבוע $\frac12$ ב-(א) אינו ניתן לשיפור.
+    answer: >-
+      (א) $\varphi(t)=f(tx)$ מקיימת $|\varphi'(t)|\le t\|x\|^2$; משווים ל-$\pm\frac12t^2\|x\|^2$. (ב) נכון. (ג) $f=\frac12(x^2+y^2)$.
+    solution:
+      - kind: idea
+        text: >-
+          משפט 7.12.6 עם הסופרמום לאורך הקטע $[0,x]$ נותן רק $\|x\|^2$: הוא משתמש בגרוע ביותר, $\|\nabla f\|\le\|x\|$, לכל אורך
+          הקטע. כדי לקבל $\frac12$ צריך לנצל שהחסם קטן ליד 0: משווים את $\varphi$ לפונקציה $\frac12t^2\|x\|^2$, שהנגזרת שלה
+          היא בדיוק החסם.
+      - kind: step
+        text: >-
+          (א) נקבע $x\ne0$ בכדור (ל-$x=0$ אין מה להוכיח). הכדור קמור (טענה 7.12.2 (א)), ולכן $tx\in B(0,1)$ לכל $t\in[0,1]$.
+          כמו בהוכחת משפט 7.12.3 (שלבים 2–3), $\varphi(t)=f(tx)$ רציפה על $[0,1]$ וגזירה ב-$(0,1)$ עם
+          $\varphi'(t)=\langle\nabla f(tx),x\rangle$. לפי קושי-שוורץ $|\varphi'(t)|\le\|tx\|\,\|x\|=t\|x\|^2$.
+      - kind: step
+        text: >-
+          נגדיר $g(t)=\varphi(t)-\varphi(0)-\frac12t^2\|x\|^2$. אז $g'(t)=\varphi'(t)-t\|x\|^2\le0$, ולפי לגרנז' (משפט 6.6.1 באינפי 1)
+          יש $\xi\in(0,1)$ עם $g(1)-g(0)=g'(\xi)\le0$. כלומר $f(x)-f(0)\le\frac12\|x\|^2$.
+      - kind: step
+        text: >-
+          עם $k(t)=\varphi(t)-\varphi(0)+\frac12t^2\|x\|^2$: $k'(t)=\varphi'(t)+t\|x\|^2\ge0$, ולפי לגרנז' $k(1)-k(0)\ge0$, כלומר
+          $f(x)-f(0)\ge-\frac12\|x\|^2$.
+      - kind: step
+        text: >-
+          (ב) נכון: בכדור $\|\nabla f(x)\|\le\|x\|<1$, הכדור פתוח וקמור, ולפי מסקנה 7.12.7 (א) עם $M=1$: $|f(x)-f(y)|\le\|x-y\|$.
+      - kind: computation
+        text: >-
+          (ג) $f(x,y)=\frac12(x^2+y^2)$: $\nabla f=(x,y)$, כלומר $\|\nabla f(x)\|=\|x\|$, ו-$f(x)-f(0)=\frac12\|x\|^2$ בדיוק. כל קבוע
+          $k<\frac12$ נכשל כבר ב-$x=(\frac12,0)$.
+      - kind: result
+        text: >-
+          (א) $|f(x)-f(0)|\le\frac12\|x\|^2$; (ב) נכון, עם הקבוע 1; (ג) $\frac12(x^2+y^2)$ משיגה שוויון.
+
+  - id: W-7.12-10
+    level: exam
+    objectives: [OBJ-7.12-2, OBJ-7.12-3]
+    prompt: >-
+      תהי $f:\mathbb{R}^n\to\mathbb{R}^n$ דיפרנציאבילית, ונניח ש-$\|J_f(x)-I\|_F\le\frac12$ לכל $x\in\mathbb{R}^n$ ($I$ מטריצת
+      היחידה).
+
+      (א) הוכיחו ש-$\|f(x)-f(y)\|\ge\frac12\|x-y\|$ לכל $x,y$, ובפרט ש-$f$ חד-חד-ערכית.
+
+      (ב) הוכיחו ש-$f(x,y)=\big(x+\frac14\sin y,\ y+\frac14\cos x\big)$ חד-חד-ערכית על $\mathbb{R}^2$.
+
+      (ג) הראו שאי-אפשר להחליף את ההנחה ב"$J_f(x)$ הפיכה לכל $x$": $g(x,y)=(e^x\cos y,\ e^x\sin y)$.
+    answer: >-
+      (א) $h(x)=f(x)-x$ מקיימת תנאי ליפשיץ עם $\frac12$, ואי-שוויון המשולש ההפוך. (ב) $\|J_f-I\|_F\le\frac{\sqrt2}4<\frac12$. (ג)
+      $\det J_g=e^{2x}\ne0$, אבל $g(0,0)=g(0,2\pi)$.
+    solution:
+      - kind: idea
+        text: >-
+          $f$ היא הזהות ועוד "תיקון" $h(x)=f(x)-x$. חסם על $J_h=J_f-I$ אומר שהתיקון מזיז זוג נקודות זו ביחס לזו לכל היותר בחצי המרחק ביניהן,
+          ולכן אינו יכול לסגור את המרחק בין שתי נקודות שונות.
+      - kind: step
+        text: >-
+          (א) $h(x)=f(x)-x$ דיפרנציאבילית עם $J_h(x)=J_f(x)-I$ (דוגמה 7.6.3 (ב), טענה 7.6.4 (ב) ומשפט 7.7.1 (ב)), ולכן
+          $\|J_h(x)\|_F\le\frac12$ בכל נקודה. $\mathbb{R}^n$ פתוחה וקמורה, ולפי מסקנה 7.12.7 (א): $\|h(x)-h(y)\|\le\frac12\|x-y\|$.
+      - kind: step
+        text: >-
+          $f(x)-f(y)=(x-y)+(h(x)-h(y))$, ולפי משפט 7.1.3 (ד) ו-(ב):
+          $\|f(x)-f(y)\|\ge\|x-y\|-\|h(x)-h(y)\|\ge\frac12\|x-y\|$. אם $x\ne y$ האגף הימני חיובי, ולכן $f(x)\ne f(y)$.
+      - kind: computation
+        text: >-
+          (ב) $f$ גזירה ברציפות ולכן דיפרנציאבילית (מסקנה 7.8.3), ו-$J_f-I=\begin{pmatrix}0&\frac14\cos y\\-\frac14\sin x&0\end{pmatrix}$,
+          כך ש-$\|J_f-I\|_F^2=\frac{\cos^2y+\sin^2x}{16}\le\frac18$ ו-$\|J_f-I\|_F\le\frac{\sqrt2}4\approx0.354<\frac12$. לפי (א), $f$ חד-חד-ערכית.
+      - kind: computation
+        text: >-
+          (ג) $J_g=\begin{pmatrix}e^x\cos y&-e^x\sin y\\e^x\sin y&e^x\cos y\end{pmatrix}$, עם דטרמיננטה $e^{2x}(\cos^2y+\sin^2y)=e^{2x}\ne0$: הפיכה בכל
+          נקודה. אבל $g(0,0)=(1,0)=g(0,2\pi)$. ההנחה של (א) נכשלת: ב-$(0,\pi)$, $J_g=-I$ ו-$\|J_g-I\|_F=\|{-2I}\|_F=2\sqrt2$.
+      - kind: check
+        text: >-
+          ב-(ב) (א) נותן אפילו יותר: עם $\frac{\sqrt2}4$ במקום $\frac12$, $\|f(p)-f(q)\|\ge(1-\frac{\sqrt2}4)\|p-q\|\approx0.646\|p-q\|$. ותנאי
+          מקומי (הפיכות בכל נקודה) אינו מספיק לחד-חד-ערכיות; את מה שהוא כן נותן, מקומית, מוכיח משפט הפונקציה ההפוכה
+          באינפי מתקדם 1.
+      - kind: result
+        text: >-
+          (א) $\|f(x)-f(y)\|\ge\frac12\|x-y\|$, ולכן $f$ חד-חד-ערכית; (ב) $f$ חד-חד-ערכית; (ג) $g$ הפיכה מקומית בכל נקודה ואינה
+          חד-חד-ערכית.
+
+challenge:
+  - id: W-7.12-c1
+    stars: 1
+    objectives: [OBJ-7.12-1, OBJ-7.12-3]
+    prompt: >-
+      תהי $f:B(0,1)\to\mathbb{R}$ דיפרנציאבילית על כדור היחידה הפתוח של $\mathbb{R}^2$, עם $|f(0,0)|\le1$, ו-$|\partial_xf|\le1$,
+      $|\partial_yf|\le1$ בכל נקודה של הכדור.
+
+      (א) מצאו $M$ עם $\|\nabla f(x,y)\|\le M$ בכל הכדור.
+
+      (ב) מצאו $B$ עם $|f(x,y)|\le B$ בכל הכדור.
+
+      (ג) הראו שה-$B$ שמצאתם ב-(ב) הוא הקטן ביותר שמתאים לכל הפונקציות האלה.
+    answer: >-
+      (א) $M=\sqrt2$. (ב) $B=1+\sqrt2$. (ג) $f=1+x+y$ מתקרבת ל-$1+\sqrt2$ ליד $(\frac1{\sqrt2},\frac1{\sqrt2})$.
+    solution:
+      - kind: idea
+        text: >-
+          חסם על כל נגזרת חלקית נותן חסם על אורך הגרדיאנט; משפט הערך הממוצע על הקטע מהראשית לנקודה (הכדור קמור) מעביר
+          את החסם הזה לחסם על $f$.
+      - kind: computation
+        text: >-
+          (א) $\|\nabla f\|^2=(\partial_xf)^2+(\partial_yf)^2\le2$, ולכן $M=\sqrt2$.
+      - kind: step
+        text: >-
+          (ב) תהי $p\in B(0,1)$. הכדור קמור (טענה 7.12.2 (א)), ולכן $[0,p]$ בכדור, ולפי משפט 7.12.6 (א)
+          $|f(p)-f(0)|\le\sqrt2\,\|p\|<\sqrt2$. לכן $|f(p)|\le|f(0)|+|f(p)-f(0)|<1+\sqrt2$.
+      - kind: step
+        text: >-
+          (ג) $f(x,y)=1+x+y$ מקיימת את ההנחות: $f(0,0)=1$ ו-$\partial_xf=\partial_yf=1$. עם $p_t=t(\frac1{\sqrt2},\frac1{\sqrt2})$, $0<t<1$:
+          $\|p_t\|=t<1$ ו-$f(p_t)=1+\sqrt2\,t\to1+\sqrt2$ כש-$t\to1^-$. לכן כל $B<1+\sqrt2$ נכשל ל-$t$ קרוב ל-1.
+      - kind: check
+        text: >-
+          החסם $1+\sqrt2\approx2.414$ אינו מתקבל (הכדור פתוח), ובכל זאת הוא הקטן ביותר. השוו לחסם הגס $|\partial_xf|\,|x|+|\partial_yf|\,|y|\le|x|+|y|$:
+          על הכדור $|x|+|y|<\sqrt2$ (קושי-שוורץ עם $(1,1)$), ולכן הוא נותן את אותו $B$.
+      - kind: result
+        text: >-
+          (א) $M=\sqrt2$; (ב) $|f|<1+\sqrt2$; (ג) $1+\sqrt2$ הוא החסם הקטן ביותר.
+    source:
+      name: 'Jiří Lebl, Basic Analysis II: Introduction to Real Analysis, Volume II (HTML edition), Section 8.4 "Continuity and the derivative"; part (ג) added here'
+      year: 2026
+      problem: 'Exercise 8.4.3'
+      url: 'https://jirka.org/ra/html/sec_svthedercont.html'
+      verified: '2026-12-09'
+      adapted: true
+
+  - id: W-7.12-c2
+    stars: 1
+    objectives: [OBJ-7.12-2, OBJ-7.12-3]
+    prompt: >-
+      תהי $U\subseteq\mathbb{R}^n$ פתוחה (לא בהכרח קמורה), $f:U\to\mathbb{R}^m$ דיפרנציאבילית עם $\|J_f(x)\|_F\le M$ לכל $x\in U$,
+      ו-$K\subseteq U$ סגורה וחסומה.
+
+      (א) הוכיחו שיש $M'\ge M$ כך ש-$\|f(p)-f(q)\|\le M'\|p-q\|$ לכל $p,q\in K$.
+
+      (ב) הראו שאי-אפשר תמיד לבחור $M'=M$.
+    answer: >-
+      (א) בשלילה: זוגות $p_k,q_k$ עם מנה גדולה מ-$k$; תת-סדרות מתכנסות לנקודות של $K$; אם הגבולות שונים, הרציפות
+      חוסמת את המונה; אם שווים, בכדור (קמור) סביב הגבול המנה לכל היותר $M$. (ב) $\pm1$ על $\{x\ne0\}$, עם $K=\{(1,0),(-1,0)\}$.
+    solution:
+      - kind: idea
+        text: >-
+          מקומית יש קמירות: כל נקודה של $K$ יושבת בכדור בתוך $U$, ושם החסם $M$ עובד. זוג נקודות רחוקות זו מזו מטופל
+          ברציפות של $f$. בולצאנו-ויירשטראס מחבר את שני המקרים.
+      - kind: step
+        text: >-
+          (א) **1.** נניח בשלילה שאין $M'$ כזה. אז לכל $k\in\mathbb{N}$ יש $p_k,q_k\in K$ עם $\|f(p_k)-f(q_k)\|>k\|p_k-q_k\|$; בפרט
+          $p_k\ne q_k$.
+      - kind: step
+        text: >-
+          **2.** $K$ חסומה: לפי משפט 7.1.7 (בולצאנו-ויירשטראס) יש תת-סדרה $p_{k_j}\to p$, ולפי אותו משפט על $q_{k_j}$ יש לה
+          תת-סדרה שמתכנסת ל-$q$; נמשיך עם תת-הסדרה הזו (וגם $p_{k_j}\to p$ לאורכה). $K$ סגורה, ולפי משפט 7.1.10 $p,q\in K$.
+      - kind: step
+        text: >-
+          **3.** אם $p\ne q$: $f$ רציפה ב-$p$ וב-$q$ (משפט 7.6.6), ולפי טענה 7.2.5 (ג) (הצורה הסדרתית) $\|f(p_{k_j})-f(q_{k_j})\|\to\|f(p)-f(q)\|$,
+          מספר סופי. אבל $\|p_{k_j}-q_{k_j}\|\to\|p-q\|>0$, ולכן $k_j\|p_{k_j}-q_{k_j}\|\to\infty$, בסתירה לשלב 1.
+      - kind: step
+        text: >-
+          **4.** אם $p=q$: $p\in U$ פתוחה, ויש $r>0$ עם $B(p,r)\subseteq U$. לכל $j$ גדול מספיק $p_{k_j},q_{k_j}\in B(p,r)$. הכדור
+          פתוח וקמור (טענה 7.12.2 (א)), ולפי מסקנה 7.12.7 (א) על הכדור
+          $\|f(p_{k_j})-f(q_{k_j})\|\le M\|p_{k_j}-q_{k_j}\|$. עם שלב 1 ו-$p_{k_j}\ne q_{k_j}$: $k_j<M$, וזה נכשל כש-$j$ גדול. סתירה.
+      - kind: step
+        text: >-
+          **5.** לכן יש $M'_0$ שמתאים לכל זוג נקודות של $K$, וגם $M'=\max(M'_0,M)$ מתאים.
+      - kind: computation
+        text: >-
+          (ב) $U=\{(x,y):\ x\ne0\}$ ו-$f=\pm1$ לפי סימן $x$, כמו בטענה 7.12.9: $J_f=0$, כלומר $M=0$ מתאים. עם
+          $K=\{(1,0),(-1,0)\}$ (קבוצה סופית: סגורה וחסומה, ב-$U$): $|f(1,0)-f(-1,0)|=2$ והמרחק 2. כל $M'$ מתאים מקיים
+          $M'\ge1>0=M$.
+      - kind: check
+        text: >-
+          איפה נכנסה כל הנחה: החסימות והסגירות של $K$ בשלב 2, הפתיחות של $U$ בשלב 4, והחסם על $J_f$ בשלב 4 בלבד. בלי
+          סגירות זה נכשל: $K=\{(\pm\frac1k,0):\ k\in\mathbb{N}\}$ חסומה ובתוך $U$ של (ב), ו-$|f(\frac1k,0)-f(-\frac1k,0)|=2$ בין נקודות
+          במרחק $\frac2k$, כך שאף $M'$ אינו מתאים.
+      - kind: result
+        text: >-
+          (א) יש $M'\ge M$ שמתאים לכל זוג נקודות של $K$; (ב) $M'=M$ אינו מתאים תמיד.
+    source:
+      name: 'Jiří Lebl, Basic Analysis II: Introduction to Real Analysis, Volume II (HTML edition), Section 8.4 "Continuity and the derivative"; "compact" read as closed and bounded, the operator norm replaced by the Frobenius norm, and part (ב) added here'
+      year: 2026
+      problem: 'Exercise 8.4.10'
+      url: 'https://jirka.org/ra/html/sec_svthedercont.html'
+      verified: '2026-12-09'
+      adapted: true

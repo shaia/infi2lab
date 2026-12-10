@@ -1,0 +1,590 @@
+# Workbook of lesson 7.6 — differentiability (chapter 7, beyond the 80132 syllabus).
+# Objectives (src/course.ts):
+#   OBJ-7.6-1  define differentiability as a linear approximation with error small relative to the step; uniqueness
+#   OBJ-7.6-2  decide differentiability of linear maps, sums, and a vector function by its components
+#   OBJ-7.6-3  prove that a differentiable function is continuous, with a bound on the norm of a matrix times a vector
+# Ported from advinfilab workbook/ch5/5-3.yaml: W-01 (its W-02), W-02 (its W-03, part (א) restated without directional
+# derivatives), W-08 (its W-10, the (⇒) direction proved from the definition instead of from the Jacobian theorem),
+# c2 (its c2, source re-opened). Its W-07 and W-09 are general and dropped; its W-01, W-04, W-05, W-06, W-08 and c1 use
+# the Jacobian and directional-derivative theorem and are left to lesson 7.7. The rest is new.
+# Numbers recomputed with sympy on 2026-12-09: x² + xy at (1,−1): f(a+h) = h₁ + h₂ + h₁² + h₁h₂, at h = (0.1,0.1) the
+# remainder is 0.02 ≤ √2·0.02 ≈ 0.0283; ‖[[2,1],[−1,3]]‖_F = √15, A(1,1) = (3,2), √13 ≤ √30; rank one u = (1,2),
+# w = (3,−1,2): ‖uwᵀ‖_F = √70 = ‖u‖‖w‖, ‖(uwᵀ)w‖ = 14√5 = √70·√14; γ′(π/2) = (−1, 0, π); ∂(x²y) at (1,2) = (4, 1);
+# c1: ⟨a,k⟩ + ⟨h,b⟩ = 5 at a = (1,2), b = (3,−1), h = e₁, k = e₂; c2: min over q ≤ 2000 of 3q²|p/q − √2| (fractions within
+# 0.1 of √2) = 1.0294 (a probe of step 2), 2√2 + 0.1 ≈ 2.928 < 3.
+# Challenge sources (both opened and read 2026-12-09): Spivak, Calculus on Manifolds, Problem 2-12, as stated in
+# M. Chien's "Spivak Solutions" PDF; Harvard Math 23b, Problem Set 6, Problem 3(e) (PDF read in full).
+# After a student read (2026-12-09) the Frobenius problem (rank-one matrices) moved to W-04 as mid, and the curve γ
+# problem to W-03 as basic, keeping 3 basic / 4 mid / 3 exam in that order.
+lesson: '7.6'
+practice:
+  - id: W-7.6-01
+    level: basic
+    objectives: [OBJ-7.6-1]
+    prompt: >-
+      תהי $f(x,y)=x^2+xy$ ו-$a=(1,-1)$.
+
+      (א) מצאו העתקה לינארית $T$ וכתבו במפורש את השארית $r(h)=f(a+h)-f(a)-Th$, עם $h=(h_1,h_2)$. הוכיחו מההגדרה
+      ש-$f$ דיפרנציאבילית ב-$a$.
+
+      (ב) הראו ישירות שההעתקה $S(h_1,h_2)=h_1$ **אינה** מקיימת את ההגדרה. למה זה צפוי מראש?
+    answer: >-
+      (א) $T(h_1,h_2)=h_1+h_2$, $r(h)=h_1^2+h_1h_2$, והמנה לכל היותר $\sqrt2\|h\|$. (ב) על $h=(0,t)$ המנה של $S$ שווה ל-1.
+      זה צפוי כי הדיפרנציאל יחיד (משפט 7.6.2), והוא $T\ne S$.
+    solution:
+      - kind: idea
+        text: >-
+          פותחים את $f(a+h)$ בחזקות של $h_1,h_2$: האיברים מדרגה ראשונה הם $T$, והשאר הוא השארית. ב-(ב) מספיק כיוון אחד
+          שבו השארית של $S$ אינה קטנה ביחס לצעד.
+      - kind: computation
+        text: >-
+          (א) $f(a)=1-1=0$. פותחים: $f(1+h_1,-1+h_2)=(1+h_1)^2+(1+h_1)(-1+h_2)=h_1+h_2+h_1^2+h_1h_2$.
+      - kind: step
+        text: >-
+          החלק הלינארי הוא $T(h_1,h_2)=h_1+h_2$, והשארית $r(h)=h_1^2+h_1h_2=h_1(h_1+h_2)$.
+      - kind: theorem
+        text: >-
+          לפי טענה 7.1.4, $|h_1|\le\|h\|$ ו-$|h_1|+|h_2|\le\sqrt2\|h\|$. לכן $|r(h)|\le|h_1|\,(|h_1|+|h_2|)\le\sqrt2\|h\|^2$, והמנה
+          $\frac{|r(h)|}{\|h\|}\le\sqrt2\|h\|<\varepsilon$ כש-$\|h\|<\frac{\varepsilon}{\sqrt2}$. לפי הגדרה 7.6.1, $f$ דיפרנציאבילית
+          ב-$a$, ולפי משפט 7.6.2 $Df(a)=T$.
+      - kind: step
+        text: >-
+          (ב) עם $S$, השארית היא $f(a+h)-f(a)-h_1=h_2+h_1^2+h_1h_2$. על $h=(0,t)$, $t\ne0$, היא $t$, והמנה $\frac{|t|}{|t|}=1$.
+          עם הסדרה $h_k=(0,\frac1k)\to0$ המנה אינה שואפת ל-0, ולפי טענה 7.2.5(ב) הגבול של המנה כש-$h\to0$ אינו 0: $S$
+          אינה מקיימת את ההגדרה.
+      - kind: check
+        text: >-
+          הצפי מראש: לפי משפט 7.6.2 רק העתקה אחת יכולה לקיים את ההגדרה, ו-$T$ כבר מקיימת אותה; $S\ne T$ כי $Se_2=0$ ואילו
+          $Te_2=1$. ובדיקה מספרית של (א): עם $h=(0.1,0.1)$, $r(h)=0.01+0.01=0.02$, מתחת לחסם $\sqrt2\cdot0.02\approx0.0283$.
+      - kind: result
+        text: >-
+          (א) $T(h)=h_1+h_2$, $r(h)=h_1^2+h_1h_2$, $\frac{|r(h)|}{\|h\|}\le\sqrt2\|h\|$; (ב) לאורך $(0,t)$ המנה של $S$ היא 1.
+
+  - id: W-7.6-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.6-1, OBJ-7.6-2]
+    prompt: >-
+      נכון או לא נכון? נמקו כל סעיף. בסעיפים (א)–(ג) $f:\mathbb{R}^2\to\mathbb{R}$, ובסעיף (ד) $f:\mathbb{R}\to\mathbb{R}$.
+
+      (א) אם $f$ דיפרנציאבילית ב-$a$, אז $Df(a)(-h)=-Df(a)h$ לכל $h$.
+
+      (ב) אם $f$ דיפרנציאבילית ב-$a$, אז הפונקציה $h\mapsto f(a+h)-f(a)$ לינארית.
+
+      (ג) אם $f$ דיפרנציאבילית ב-$a$ ו-$Df(a)=0$, אז $f(a+h)-f(a)=o(\|h\|)$.
+
+      (ד) $f(x)=x|x|$ דיפרנציאבילית ב-0, ו-$Df(0)=0$.
+    answer: >-
+      (א) נכון. (ב) לא נכון. (ג) נכון. (ד) נכון.
+    solution:
+      - kind: idea
+        text: >-
+          להבחין בין הדיפרנציאל, שהוא תמיד העתקה לינארית, לבין ההפרש $f(a+h)-f(a)$, שהוא הדיפרנציאל ועוד שארית.
+      - kind: step
+        text: >-
+          (א) **נכון.** $Df(a)$ היא העתקה לינארית (משפט 7.6.2), ולכל העתקה לינארית $T(-h)=-Th$.
+      - kind: step
+        text: >-
+          (ב) **לא נכון.** $f(x,y)=x^2$ ב-$a=0$: עם $T=0$ השארית היא $h_1^2\le\|h\|^2$ (טענה 7.1.4), ולכן $f$ דיפרנציאבילית
+          ו-$Df(0)=0$. אבל $h\mapsto h_1^2$ אינה לינארית: הצעד $2h$ נותן פי 4. רק **הקירוב** של ההפרש לינארי.
+      - kind: step
+        text: >-
+          (ג) **נכון.** זו הגדרה 7.6.1 עם $T=0$: השארית היא $f(a+h)-f(a)-0$, והיא $o(\|h\|)$.
+      - kind: step
+        text: >-
+          (ד) **נכון.** $f(0)=0$; עם $T=0$, $\frac{|f(h)-0-0|}{|h|}=\frac{|h|^2}{|h|}=|h|\to0$. לפי דוגמה 7.6.3(ה), זה אומר
+          גם ש-$f'(0)=0$ במובן של אינפי 1.
+      - kind: check
+        text: >-
+          (ב) הוא הבלבול בין הדיפרנציאל לבין ההפרש: $Df(a)$ לינארית תמיד, $h\mapsto f(a+h)-f(a)$ כמעט אף פעם. ב-(ד) הפונקציה
+          אינה גזירה פעמיים ב-0, ובכל זאת דיפרנציאבילית ב-0: ההגדרה דורשת רק קירוב מסדר ראשון.
+      - kind: result
+        text: >-
+          (א) נכון, לינאריות; (ב) לא נכון, למשל $x^2$ בראשית; (ג) נכון, זו ההגדרה עם $T=0$; (ד) נכון, השארית $h|h|$.
+
+  - id: W-7.6-03
+    level: basic
+    objectives: [OBJ-7.6-2]
+    prompt: >-
+      תהי $\gamma(t)=(\cos t,\ \sin t,\ t^2)$, מ-$\mathbb{R}$ ל-$\mathbb{R}^3$.
+
+      (א) הוכיחו ש-$\gamma$ דיפרנציאבילית בכל $t_0\in\mathbb{R}$, ש-$D\gamma(t_0)h=h\,(-\sin t_0,\ \cos t_0,\ 2t_0)$, ושהמטריצה
+      של $D\gamma(t_0)$ היא עמודה אחת.
+
+      (ב) חשבו את $D\gamma(\frac\pi2)h$ ואת נורמת פרובניוס של המטריצה שלו.
+    answer: >-
+      (א) רכיב-רכיב (טענה 7.6.4(א)) ודוגמה 7.6.3(ה). (ב) $D\gamma(\frac\pi2)h=h(-1,0,\pi)$, ו-$\|A\|_F=\sqrt{1+\pi^2}$.
+    solution:
+      - kind: idea
+        text: >-
+          פונקציה וקטורית דיפרנציאבילית בדיוק כשכל רכיב דיפרנציאבילי, וכשהמשתנה אחד ($n=1$) רכיב ממשי דיפרנציאבילי בדיוק כשהוא
+          גזיר במובן של אינפי 1.
+      - kind: theorem
+        text: >-
+          $\cos$ ו-$\sin$ גזירות בכל נקודה, עם $\cos'=-\sin$ ו-$\sin'=\cos$ (טענה 6.1.4 באינפי 1), ו-$(t^2)'=2t$. לפי דוגמה
+          7.6.3(ה), כל אחד משלושת הרכיבים דיפרנציאבילי ב-$t_0$, עם $D\gamma_1(t_0)h=-h\sin t_0$, $D\gamma_2(t_0)h=h\cos t_0$
+          ו-$D\gamma_3(t_0)h=2t_0h$.
+      - kind: theorem
+        text: >-
+          לפי טענה 7.6.4(א), $\gamma$ דיפרנציאבילית ב-$t_0$ ו-$D\gamma(t_0)h=\big(D\gamma_1(t_0)h,\ D\gamma_2(t_0)h,\ D\gamma_3(t_0)h\big)=h\,(-\sin t_0,\ \cos t_0,\ 2t_0)$.
+      - kind: step
+        text: >-
+          המטריצה של העתקה לינארית $\mathbb{R}\to\mathbb{R}^3$ היא $3\times1$: העמודה היחידה היא התמונה של $e_1=1$, כלומר
+          $(-\sin t_0,\ \cos t_0,\ 2t_0)$.
+      - kind: computation
+        text: >-
+          (ב) ב-$t_0=\frac\pi2$: $\sin\frac\pi2=1$ ו-$\cos\frac\pi2=0$, ולכן $D\gamma(\frac\pi2)h=h\,(-1,\ 0,\ \pi)$, ו-$\|A\|_F=\sqrt{1+0+\pi^2}=\sqrt{1+\pi^2}$.
+      - kind: check
+        text: >-
+          למטריצה עם עמודה אחת, $\|Ah\|=|h|\,\|A\|_F$ בדיוק: החסם של למה 7.6.5 מתקבל לכל $h$. בבעיה W-7.6-04(ב) תראו שזה
+          מקרה פרטי של מטריצות שכל השורות שלהן כפולות של וקטור אחד.
+      - kind: result
+        text: >-
+          (א) $D\gamma(t_0)h=h(-\sin t_0,\cos t_0,2t_0)$; (ב) $D\gamma(\frac\pi2)h=h(-1,0,\pi)$ ו-$\|A\|_F=\sqrt{1+\pi^2}$.
+
+  - id: W-7.6-04
+    level: mid
+    objectives: [OBJ-7.6-3]
+    prompt: >-
+      (א) חשבו את $\|A\|_F$ עבור $A=\begin{pmatrix}2&1\\-1&3\end{pmatrix}$, ובדקו את חסם פרובניוס $\|Ah\|\le\|A\|_F\|h\|$
+      עבור $h=(1,1)$.
+
+      (ב) יהיו $u\in\mathbb{R}^m$ ו-$w\in\mathbb{R}^n$ שונים מ-0, ותהי $A$ המטריצה עם האיברים $a_{ij}=u_iw_j$. הוכיחו
+      ש-$\|A\|_F=\|u\|\,\|w\|$, ושעבור $h=w$ יש **שוויון** בחסם פרובניוס.
+    answer: >-
+      (א) $\|A\|_F=\sqrt{15}$, $Ah=(3,2)$, ו-$\sqrt{13}\le\sqrt{15}\cdot\sqrt2=\sqrt{30}$. (ב) $\sum_{i,j}u_i^2w_j^2=\|u\|^2\|w\|^2$,
+      ו-$Aw=\|w\|^2u$.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $\|A\|_F^2=4+1+1+9=15$, ולכן $\|A\|_F=\sqrt{15}$. $Ah=(2+1,\ -1+3)=(3,2)$, $\|Ah\|=\sqrt{13}$, ו-$\|h\|=\sqrt2$.
+          החסם: $\sqrt{13}\le\sqrt{15}\cdot\sqrt2=\sqrt{30}$, נכון.
+      - kind: idea
+        text: >-
+          (ב) כל שורה של $A$ היא כפולה של אותו וקטור $w$: השורה ה-$i$ היא $u_iw$. בהוכחת למה 7.6.5 השתמשנו בקושי-שוורץ
+          לכל שורה עם $h$, ושם יש שוויון כשהשורה ו-$h$ כפולות זו של זו (משפט 7.1.2).
+      - kind: computation
+        text: >-
+          $\|A\|_F^2=\sum_i\sum_ju_i^2w_j^2=\Big(\sum_iu_i^2\Big)\Big(\sum_jw_j^2\Big)=\|u\|^2\|w\|^2$, ולכן $\|A\|_F=\|u\|\,\|w\|$.
+      - kind: step
+        text: >-
+          הרכיב ה-$i$ של $Aw$ הוא $\sum_ju_iw_jw_j=u_i\|w\|^2$, כלומר $Aw=\|w\|^2u$, ו-$\|Aw\|=\|w\|^2\|u\|=\big(\|u\|\,\|w\|\big)\|w\|=\|A\|_F\|w\|$.
+      - kind: check
+        text: >-
+          מספרית, עם $u=(1,2)$ ו-$w=(3,-1,2)$: $\|A\|_F=\sqrt{70}=\sqrt5\cdot\sqrt{14}$, ו-$\|Aw\|=14\sqrt5=\sqrt{70}\cdot\sqrt{14}$. ב-(א)
+          אין שוויון: השורות $(2,1)$ ו-$(-1,3)$ אינן כפולות של וקטור אחד, ולכן אין $h$ שמקיים שוויון בקושי-שוורץ בשתי השורות יחד.
+          והמקרה $n=1$, עם $w=1$: מטריצה עם עמודה אחת $u$, כמו המטריצה של $D\gamma(t_0)$ ב-W-7.6-03, שבה $\|Ah\|=\|A\|_F|h|$ לכל $h$.
+      - kind: result
+        text: >-
+          (א) $\|A\|_F=\sqrt{15}$ ו-$\|A(1,1)\|=\sqrt{13}\le\sqrt{30}$; (ב) $\|A\|_F=\|u\|\,\|w\|$ ו-$\|Aw\|=\|A\|_F\|w\|$.
+
+  - id: W-7.6-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.6-2]
+    prompt: >-
+      (א) תהי $f(x,y)=2x-3y+\frac{x^2y^2}{x^2+y^2}$ מחוץ לראשית, ו-$f(0,0)=0$. הוכיחו ש-$f$ דיפרנציאבילית בראשית, ומצאו
+      את $Df(0)$.
+
+      (ב) הפריכו: "אם $f\cdot g$ דיפרנציאבילית ב-$a$, אז $f$ ו-$g$ דיפרנציאביליות ב-$a$."
+
+      (ג) הוכיחו: אם $f+g$ ו-$f-g$ דיפרנציאביליות ב-$a$, אז $f$ ו-$g$ דיפרנציאביליות ב-$a$.
+    answer: >-
+      (א) $Df(0)h=2h_1-3h_2$. (ב) $f=g=|x|$ על $\mathbb{R}$: $fg=x^2$. (ג) $f=\frac12\big((f+g)+(f-g)\big)$ ו-$g=\frac12\big((f+g)-(f-g)\big)$.
+    solution:
+      - kind: idea
+        text: >-
+          (א) סכום של העתקה לינארית ושל הפונקציה של השיעור, $\frac{x^2y^2}{x^2+y^2}$, שהדיפרנציאל שלה בראשית 0. (ב)–(ג) טענה
+          7.6.4(ב) הולכת רק מהמחוברים אל הסכום; כדי לחזור אחורה צריך לכתוב את $f$ ו-$g$ כצירופים של פונקציות שידוע שהן
+          דיפרנציאביליות.
+      - kind: theorem
+        text: >-
+          (א) $\ell(x,y)=2x-3y$ לינארית, ולפי דוגמה 7.6.3(ב) $D\ell(0)h=2h_1-3h_2$. ל-$q=\frac{x^2y^2}{x^2+y^2}$ (ו-0 בראשית)
+          הראינו בשיעור, אחרי דוגמה 7.6.3, ש-$|q(h)|\le\frac14\|h\|^2$, ולכן $Dq(0)=0$. לפי טענה 7.6.4(ב), $f=\ell+q$ דיפרנציאבילית
+          בראשית ו-$Df(0)h=2h_1-3h_2$.
+      - kind: step
+        text: >-
+          (ב) **הפרכה.** על $\mathbb{R}$ ניקח $f=g=|x|$. $|x|$ אינה גזירה ב-0 (טענה 6.1.7(א) באינפי 1), ולפי דוגמה 7.6.3(ה)
+          אינה דיפרנציאבילית שם. אבל $f(x)g(x)=|x|^2=x^2$ גזירה ב-0, ולכן דיפרנציאבילית שם.
+      - kind: theorem
+        text: >-
+          (ג) נסמן $u=f+g$ ו-$w=f-g$, דיפרנציאביליות ב-$a$. אז $f=\frac12u+\frac12w$ ו-$g=\frac12u-\frac12w$, ולפי טענה 7.6.4(ב)
+          (סכום ומכפלה בסקלר) שתיהן דיפרנציאביליות ב-$a$, עם $Df(a)=\frac12\big(Du(a)+Dw(a)\big)$ ו-$Dg(a)=\frac12\big(Du(a)-Dw(a)\big)$.
+      - kind: check
+        text: >-
+          ב-(ב), גם הסכום אינו מציל: $|x|+|x|=2|x|$ אינה דיפרנציאבילית. ואילו עם $g=-|x|$ הסכום הוא 0. ב-(ג) צריך **שני**
+          צירופים בלתי תלויים: מ-$f+g$ לבד אי אפשר לשחזר את $f$.
+      - kind: result
+        text: >-
+          (א) $Df(0)h=2h_1-3h_2$; (ב) $f=g=|x|$, $fg=x^2$; (ג) $f$ ו-$g$ הן צירופים לינאריים של $f+g$ ושל $f-g$.
+
+  - id: W-7.6-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.6-2]
+    prompt: >-
+      תהי $f(x,y)=\max(x,y)$ על $\mathbb{R}^2$.
+
+      (א) הוכיחו ש-$f$ דיפרנציאבילית בכל נקודה $(a,b)$ עם $a\ne b$, ומצאו שם את $Df(a,b)$.
+
+      (ב) הוכיחו ש-$f$ אינה דיפרנציאבילית באף נקודה $(c,c)$ של האלכסון.
+    answer: >-
+      (א) כש-$a>b$, $Df(a,b)(h,k)=h$; כש-$a<b$, $Df(a,b)(h,k)=k$. (ב) לאורך $(t,0)$ השארית מכריחה מקדם 1 מימין ו-0 משמאל.
+    solution:
+      - kind: idea
+        text: >-
+          (א) ליד נקודה שאינה על האלכסון, $f$ שווה על כדור שלם לאחת הקואורדינטות, שהיא העתקה לינארית; מקומיות (טענה
+          7.6.4(ג)). (ב) על האלכסון, לאורך ציר ה-$x$ הפונקציה מתנהגת כמו $\max(t,0)$, שיש לה "פינה" ב-0: אף העתקה לינארית
+          אינה מתאימה משני הצדדים.
+      - kind: step
+        text: >-
+          (א) נניח $a>b$, ו-$s=\frac{a-b}2>0$. אם $\|(x,y)-(a,b)\|<s$, אז לפי טענה 7.1.4 $|x-a|<s$ ו-$|y-b|<s$, ולכן
+          $x>a-s=b+s>y$. כלומר $f(x,y)=x$ על $B((a,b),s)$.
+      - kind: theorem
+        text: >-
+          $(x,y)\mapsto x$ לינארית, ולפי דוגמה 7.6.3(ב) הדיפרנציאל שלה בכל נקודה הוא $(h,k)\mapsto h$. לפי טענה 7.6.4(ג), $f$
+          דיפרנציאבילית ב-$(a,b)$ ו-$Df(a,b)(h,k)=h$. כש-$a<b$, אותו טיעון עם התפקידים מוחלפים נותן $f(x,y)=y$ ליד $(a,b)$
+          ו-$Df(a,b)(h,k)=k$.
+      - kind: step
+        text: >-
+          (ב) נניח בשלילה ש-$f$ דיפרנציאבילית ב-$(c,c)$, עם $T(h,k)=\alpha h+\beta k$ (כל העתקה לינארית $\mathbb{R}^2\to\mathbb{R}$
+          היא כזו, עם $\alpha=Te_1$ ו-$\beta=Te_2$). על הצעדים $(t,0)$: $f(c+t,c)-f(c,c)=\max(c+t,c)-c=\max(t,0)$, והשארית
+          היא $\max(t,0)-\alpha t$.
+      - kind: computation
+        text: >-
+          עבור $t>0$ המנה היא $\frac{|t-\alpha t|}{t}=|1-\alpha|$, ועבור $t<0$ היא $\frac{|0-\alpha t|}{|t|}=|\alpha|$. שתיהן אינן
+          תלויות ב-$t$. עם הסדרות $(\frac1k,0)$ ו-$(-\frac1k,0)$ ולפי טענה 7.2.5(ב), שתיהן צריכות להיות 0: $\alpha=1$ וגם
+          $\alpha=0$. סתירה.
+      - kind: check
+        text: >-
+          $f$ רציפה בכל מקום ($\max(x,y)=\frac{x+y+|x-y|}2$, טענה 7.2.6(ד)), ולכן ההכרעה ב-(ב) אינה באה מאי-רציפות. ו-$\max(x,y)$
+          על האלכסון היא $\frac{x+y}2$ ועוד $\frac{|x-y|}2$, ו-$|x-y|$ היא בדיוק ה"פינה".
+      - kind: result
+        text: >-
+          (א) $Df(a,b)(h,k)=h$ כש-$a>b$ ו-$=k$ כש-$a<b$; (ב) אינה דיפרנציאבילית באף נקודה של האלכסון.
+
+  - id: W-7.6-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.6-2, OBJ-7.6-3]
+    prompt: >-
+      תהי $f(x,y)=1$ כש-$y>x^2$, ו-$f(x,y)=0$ כש-$y\le x^2$.
+
+      (א) הוכיחו ש-$f$ אינה רציפה באף נקודה של הפרבולה $y=x^2$, והסיקו שאינה דיפרנציאבילית שם.
+
+      (ב) הוכיחו ש-$f$ דיפרנציאבילית בכל נקודה שאינה על הפרבולה, ומצאו שם את $Df$.
+    answer: >-
+      (א) $f(x_0,x_0^2+\frac1k)=1\not\to0$; לפי משפט 7.6.6 אינה דיפרנציאבילית. (ב) $f$ קבועה על כדור סביב כל נקודה אחרת,
+      ולכן $Df=0$ שם.
+    solution:
+      - kind: idea
+        text: >-
+          על הפרבולה $f$ קופצת מ-0 ל-1, ופונקציה דיפרנציאבילית רציפה. מחוץ לפרבולה הקבוצות $\{y>x^2\}$ ו-$\{y<x^2\}$ פתוחות,
+          ו-$f$ קבועה על כל אחת מהן: מקומיות.
+      - kind: step
+        text: >-
+          (א) תהי $(x_0,x_0^2)$ על הפרבולה, ו-$p_k=(x_0,\ x_0^2+\frac1k)$. אז $p_k\to(x_0,x_0^2)$ (משפט 7.1.6), ו-$x_0^2+\frac1k>x_0^2$,
+          ולכן $f(p_k)=1$ לכל $k$, ואילו $f(x_0,x_0^2)=0$. לפי צורת היינה (טענה 7.2.5(ג)) $f$ אינה רציפה שם, ולפי משפט 7.6.6
+          אינה דיפרנציאבילית שם.
+      - kind: theorem
+        text: >-
+          (ב) $p(x,y)=y-x^2$ פולינום, ולכן רציף (טענה 7.2.6(ד)), ולפי טענה 7.2.7(ב) הקבוצות $\{p>0\}$ ו-$\{p<0\}$ פתוחות.
+      - kind: step
+        text: >-
+          תהי $(a,b)$ עם $b>a^2$. יש $s>0$ עם $B((a,b),s)\subseteq\{p>0\}$, ושם $f\equiv1$. לפי דוגמה 7.6.3(א) וטענה 7.6.4(ג),
+          $f$ דיפרנציאבילית ב-$(a,b)$ ו-$Df(a,b)=0$. אם $b<a^2$, אותו טיעון עם $\{p<0\}$, שעליה $f\equiv0$.
+      - kind: check
+        text: >-
+          הערכים של $f$ עצמה על הפרבולה אינם משנים את המסקנה: אילו הגדרנו $f=1$ גם על הפרבולה, הנקודות $(x_0,x_0^2-\frac1k)$, שבהן
+          $f=0$, היו מראות אי-רציפות. וגם בנקודות של (ב) הנגזרות החלקיות קיימות ושוות 0, כמו שמצופה מפונקציה קבועה מקומית.
+      - kind: result
+        text: >-
+          (א) $f$ אינה רציפה, ולכן אינה דיפרנציאבילית, באף נקודה של הפרבולה; (ב) מחוץ לה $f$ דיפרנציאבילית ו-$Df=0$.
+
+  - id: W-7.6-08
+    level: exam
+    objectives: [OBJ-7.6-1, OBJ-7.6-2]
+    prompt: >-
+      תהי $f:U\to\mathbb{R}$, עם $U\subseteq\mathbb{R}^n$ פתוחה, דיפרנציאבילית ב-$a\in U$, עם $f(a)=0$.
+
+      (א) הוכיחו: $|f|$ דיפרנציאבילית ב-$a$ אם ורק אם $Df(a)=0$.
+
+      (ב) הכריעו אם $|x+y|$ ואם $|x^2-y^2|$ דיפרנציאביליות בראשית.
+    answer: >-
+      (א) ($\Leftarrow$) השארית של $|f|$ עם $T=0$ היא $|r(h)|$. ($\Rightarrow$) לאורך $h=tv$ משני הצדדים מקבלים $|Tv|=Sv$ וגם
+      $|Tv|=-Sv$, ולכן $Tv=0$. (ב) $|x+y|$ לא; $|x^2-y^2|$ כן.
+    solution:
+      - kind: idea
+        text: >-
+          ($\Leftarrow$) אם החלק הלינארי של $f$ הוא 0, אז $|f|$ קטנה כמו השארית של $f$. ($\Rightarrow$) נשווה את שני הקירובים,
+          של $f$ ושל $|f|$, לאורך ישר $h=tv$, פעם עם $t>0$ ופעם עם $t<0$: הערך המוחלט "מקפל" את הסימן, ושתי הדרישות יחד
+          מכריחות את שני הדיפרנציאלים להתאפס.
+      - kind: step
+        text: >-
+          (א) ($\Leftarrow$) אם $Df(a)=0$, אז $f(a+h)=r(h)$ עם $r(h)=o(\|h\|)$. עם $T=0$ ל-$|f|$:
+          $\frac{\big||f(a+h)|-|f(a)|-0\big|}{\|h\|}=\frac{|r(h)|}{\|h\|}\to0$. לכן $|f|$ דיפרנציאבילית ב-$a$ עם $D|f|(a)=0$.
+      - kind: step
+        text: >-
+          ($\Rightarrow$) **1.** נסמן $T=Df(a)$ עם השארית $r$, ו-$S=D|f|(a)$ עם השארית $\rho$. יהי $v$ וקטור יחידה, ונבחר $\eta>0$
+          עם $B(a,\eta)\subseteq U$. לכל $0<|t|<\eta$, כי $f(a)=|f|(a)=0$: $|tTv+r(tv)|=|f(a+tv)|=tSv+\rho(tv)$.
+      - kind: computation
+        text: >-
+          **2.** מחלקים ב-$|t|=\|tv\|$. עבור $t>0$: $\left|Tv+\frac{r(tv)}{t}\right|=Sv+\frac{\rho(tv)}{t}$. עבור $t<0$, עם $\frac{t}{|t|}=-1$:
+          $\left|-Tv+\frac{r(tv)}{|t|}\right|=-Sv+\frac{\rho(tv)}{|t|}$.
+      - kind: theorem
+        text: >-
+          **3.** עם $t_k=\pm\frac{\eta}{k+1}$, הצעדים $t_kv$ שואפים ל-0, ולפי טענה 7.2.5(ב) המנות $\frac{\|r(t_kv)\|}{|t_k|}$ ו-$\frac{|\rho(t_kv)|}{|t_k|}$
+          שואפות ל-0. הערך המוחלט רציף, ולכן בגבול: $|Tv|=Sv$ (מ-$t>0$) ו-$|Tv|=-Sv$ (מ-$t<0$). לכן $Sv=-Sv$, כלומר $Sv=0$, ומכאן
+          $|Tv|=0$.
+      - kind: step
+        text: >-
+          **4.** $Tv=0$ לכל וקטור יחידה $v$, ולפי הלינאריות (כמו בשלב 5 של הוכחת משפט 7.6.2) $T=0$, כלומר $Df(a)=0$.
+      - kind: step
+        text: >-
+          (ב) $x+y$ לינארית, דיפרנציאבילית עם $D(x+y)(0)h=h_1+h_2\ne0$ (דוגמה 7.6.3(ב)), ו-$0+0=0$. לפי (א), $|x+y|$ **אינה**
+          דיפרנציאבילית בראשית. $g=x^2-y^2$: $g(0)=0$, ועם $T=0$, $|g(h)|\le h_1^2+h_2^2=\|h\|^2$, ולכן $g$ דיפרנציאבילית עם $Dg(0)=0$.
+          לפי (א), $|x^2-y^2|$ **כן** דיפרנציאבילית בראשית.
+      - kind: check
+        text: >-
+          איפה השתמשנו ב-$f(a)=0$: בשלב 1, כדי ש-$|f(a+tv)|$ יהיה בדיוק $|f(a+tv)-f(a)|$. כש-$f(a)\ne0$, $f$ רציפה ב-$a$ (משפט
+          7.6.6), ולכן שומרת על סימן קבוע בכדור סביב $a$; שם $|f|=\pm f$, ולפי טענה 7.6.4(ב),(ג) $|f|$ דיפרנציאבילית תמיד. ובמשתנה
+          אחד: $|x|$ ב-0 היא המקרה הראשון של (ב), ו-$|x^2|$ השני.
+      - kind: result
+        text: >-
+          (א) $|f|$ דיפרנציאבילית ב-$a$ אם ורק אם $Df(a)=0$; (ב) $|x+y|$ אינה דיפרנציאבילית בראשית, $|x^2-y^2|$ דיפרנציאבילית שם עם
+          דיפרנציאל 0.
+
+  - id: W-7.6-09
+    level: exam
+    objectives: [OBJ-7.6-2, OBJ-7.6-3]
+    prompt: >-
+      יהיו $f,g:U\to\mathbb{R}$, עם $U\subseteq\mathbb{R}^n$ פתוחה, דיפרנציאביליות ב-$a\in U$.
+
+      (א) הוכיחו ש-$fg$ דיפרנציאבילית ב-$a$, עם $D(fg)(a)h=f(a)\,Dg(a)h+g(a)\,Df(a)h$.
+
+      (ב) הסיקו שכל פולינום ב-$n$ משתנים דיפרנציאבילי בכל נקודה של $\mathbb{R}^n$.
+
+      (ג) חשבו בעזרת (א) ודוגמה 7.6.3(ד) את $Dp(1,2)$ עבור $p(x,y)=x^2y$.
+    answer: >-
+      (א) השארית היא $f(a)r_g+g(a)r_f+\big(f(a+h)-f(a)\big)\big(g(a+h)-g(a)\big)$, והמחובר האחרון קטן כי ההפרש הראשון קטן מקבוע
+      כפול $\|h\|$ והשני שואף ל-0 (משפט 7.6.6). (ב) אינדוקציה על מונומים. (ג) $Dp(1,2)(h,k)=4h+k$.
+    solution:
+      - kind: idea
+        text: >-
+          כמו כלל המכפלה של אינפי 1: פותחים את $f(a+h)g(a+h)$ כשכל גורם הוא ערך ועוד הפרש. האיבר הבעייתי היחיד הוא מכפלת שני
+          ההפרשים, ואותו חוסמים בעזרת שני החלקים של משפט 7.6.6: ההפרש של $f$ קטן מקבוע כפול $\|h\|$, וההפרש של $g$ שואף ל-0.
+      - kind: computation
+        text: >-
+          (א) נסמן $S=Df(a)$, $T=Dg(a)$, עם השאריות $r_f,r_g$, ו-$\Delta_f=f(a+h)-f(a)=Sh+r_f(h)$, $\Delta_g=g(a+h)-g(a)=Th+r_g(h)$. אז
+          $f(a+h)g(a+h)-f(a)g(a)=f(a)\Delta_g+g(a)\Delta_f+\Delta_f\Delta_g$.
+      - kind: step
+        text: >-
+          המועמד הוא $L(h)=f(a)Th+g(a)Sh$, לינארי ב-$h$ (צירוף של שתי העתקות לינאריות). השארית:
+          $R(h)=f(a)r_g(h)+g(a)r_f(h)+\Delta_f\Delta_g$.
+      - kind: theorem
+        text: >-
+          שני המחוברים הראשונים, מחולקים ב-$\|h\|$, שואפים ל-0 לפי ההגדרה. למחובר השלישי: לפי משפט 7.6.6, עם $A$ המטריצה
+          (השורה) של $S$, $|\Delta_f|\le\|A\|_F\|h\|+|r_f(h)|$, ולכן $\frac{|\Delta_f|}{\|h\|}\le\|A\|_F+\frac{|r_f(h)|}{\|h\|}$, שחסום
+          ליד 0 (קטן מ-$\|A\|_F+1$ כש-$\|h\|$ קטן מספיק). ולפי משפט 7.6.6 $g$ רציפה ב-$a$, ולכן $\Delta_g\to0$.
+      - kind: step
+        text: >-
+          לכן $\frac{|\Delta_f\Delta_g|}{\|h\|}\le(\|A\|_F+1)|\Delta_g|\to0$, ולפי אי-שוויון המשולש $\frac{|R(h)|}{\|h\|}\to0$: $fg$
+          דיפרנציאבילית ב-$a$ ו-$D(fg)(a)h=f(a)Dg(a)h+g(a)Df(a)h$.
+      - kind: theorem
+        text: >-
+          (ב) קבועים והקואורדינטות $x_i$ דיפרנציאביליים בכל נקודה (דוגמה 7.6.3(א),(ב)). מונום $c\,x_1^{k_1}\cdots x_n^{k_n}$ הוא
+          מכפלה של מספר סופי שלהם, ולפי (א), באינדוקציה על מספר הגורמים, הוא דיפרנציאבילי. פולינום הוא סכום סופי של מונומים,
+          ולפי טענה 7.6.4(ב), באינדוקציה על מספר המחוברים, הוא דיפרנציאבילי.
+      - kind: computation
+        text: >-
+          (ג) $p=x\cdot q$ עם $q(x,y)=xy$. לפי דוגמה 7.6.3(ד), $Dq(1,2)(h,k)=2h+k$, ו-$D x(1,2)(h,k)=h$. לפי (א):
+          $Dp(1,2)(h,k)=x(1,2)\cdot(2h+k)+q(1,2)\cdot h=(2h+k)+2h=4h+k$.
+      - kind: check
+        text: >-
+          גזירה לפי כללי אינפי 1: $\partial_x(x^2y)=2xy=4$ ו-$\partial_y(x^2y)=x^2=1$ ב-$(1,2)$, אותם מקדמים. ואיפה השתמשנו ברציפות
+          של $g$: בלעדיה $\Delta_g$ לא היה שואף ל-0, והמחובר השלישי היה עלול להיות מסדר $\|h\|$.
+      - kind: result
+        text: >-
+          (א) $D(fg)(a)=f(a)Dg(a)+g(a)Df(a)$; (ב) כל פולינום דיפרנציאבילי ב-$\mathbb{R}^n$; (ג) $Dp(1,2)(h,k)=4h+k$.
+
+  - id: W-7.6-10
+    level: exam
+    objectives: [OBJ-7.6-1]
+    prompt: >-
+      תהי $f:\mathbb{R}^n\to\mathbb{R}^m$ עם $\|f(x)-f(y)\|\le\|x-y\|^2$ לכל $x,y$.
+
+      (א) הוכיחו ש-$f$ דיפרנציאבילית בכל נקודה, עם $Df(a)=0$.
+
+      (ב) הוכיחו ש-$f$ קבועה.
+
+      (ג) הראו שעם $\|x-y\|$ במקום $\|x-y\|^2$ המסקנה של (ב) אינה נכונה.
+    answer: >-
+      (א) עם $T=0$, המנה לכל היותר $\|h\|$. (ב) מחלקים את הקטע מ-$x$ ל-$y$ ל-$N$ חלקים שווים: $\|f(y)-f(x)\|\le\frac{\|y-x\|^2}N$ לכל
+      $N$. (ג) $f(x)=x$ על $\mathbb{R}$.
+    solution:
+      - kind: idea
+        text: >-
+          (א) החסם הוא בדיוק "השארית של $T=0$ קטנה מ-$\|h\|^2$". (ב) הנגזרת 0 אינה מספיקה לבדה בלי משפט ערך ממוצע (שיעור
+          7.12), אבל כאן יש חסם בצורה חזקה יותר: בצעדים קטנים, השינוי קטן מריבוע הצעד, וסכום של $N$ ריבועים קטנים קטן מאוד.
+      - kind: step
+        text: >-
+          (א) יהי $a\in\mathbb{R}^n$. עם $T=0$ ו-$y=a$, $x=a+h$: $\frac{\|f(a+h)-f(a)-0\|}{\|h\|}\le\frac{\|h\|^2}{\|h\|}=\|h\|$, ולכן המנה
+          שואפת ל-0 (עם $\delta=\varepsilon$): $f$ דיפרנציאבילית ב-$a$ ו-$Df(a)=0$.
+      - kind: step
+        text: >-
+          (ב) יהיו $x,y\in\mathbb{R}^n$ ו-$N\in\mathbb{N}$. נגדיר $x_j=x+\frac jN(y-x)$ ל-$j=0,\dots,N$; אז $x_0=x$, $x_N=y$, ו-$\|x_j-x_{j-1}\|=\frac1N\|y-x\|$
+          (משפט 7.1.3, הומוגניות).
+      - kind: computation
+        text: >-
+          לפי אי-שוויון המשולש והחסם על כל צעד: $\|f(y)-f(x)\|\le\sum_{j=1}^N\|f(x_j)-f(x_{j-1})\|\le\sum_{j=1}^N\frac{\|y-x\|^2}{N^2}=\frac{\|y-x\|^2}{N}$.
+      - kind: step
+        text: >-
+          זה לכל $N\in\mathbb{N}$, ו-$\frac{\|y-x\|^2}N\to0$. מספר אי-שלילי שקטן מכל איבר של סדרה ששואפת ל-0, או שווה לו, הוא 0 (משפט 2.5.1(א)
+          באינפי 1). לכן $f(y)=f(x)$ לכל $x,y$: $f$ קבועה.
+      - kind: step
+        text: >-
+          (ג) $f(x)=x$ על $\mathbb{R}$ מקיימת $|f(x)-f(y)|=|x-y|$, ואינה קבועה. בחישוב של (ב) עם חזקה 1 מקבלים
+          $N\cdot\frac{|y-x|}N=|y-x|$, שאינו שואף ל-0.
+      - kind: check
+        text: >-
+          החלוקה ל-$N$ חלקים עובדת עם כל חזקה $\alpha>1$: $N\cdot\left(\frac{d}{N}\right)^\alpha=d^\alpha N^{1-\alpha}\to0$. ו-(א) לבדו אינו
+          מוכיח את (ב) בשיעור הזה: "$Df=0$ גוררת קבועה" הוא משפט, שיוכח בשיעור 7.12 לקבוצות קמורות.
+      - kind: result
+        text: >-
+          (א) $Df(a)=0$ בכל נקודה; (ב) $f$ קבועה; (ג) $f(x)=x$ מקיימת את החסם עם חזקה 1 ואינה קבועה.
+
+challenge:
+  - id: W-7.6-c1
+    stars: 1
+    objectives: [OBJ-7.6-1, OBJ-7.6-2]
+    prompt: >-
+      פונקציה $f:\mathbb{R}^n\times\mathbb{R}^m\to\mathbb{R}^p$ נקראת **בילינארית** אם לכל $x,x_1,x_2\in\mathbb{R}^n$, $y,y_1,y_2\in\mathbb{R}^m$
+      ו-$c\in\mathbb{R}$: $f(cx,y)=cf(x,y)=f(x,cy)$, $f(x_1+x_2,y)=f(x_1,y)+f(x_2,y)$ ו-$f(x,y_1+y_2)=f(x,y_1)+f(x,y_2)$. (את
+      $\mathbb{R}^n\times\mathbb{R}^m$ מזהים עם $\mathbb{R}^{n+m}$, כך ש-$\|(h,k)\|^2=\|h\|^2+\|k\|^2$.)
+
+      (א) הוכיחו שאם $f$ בילינארית, אז $\frac{\|f(h,k)\|}{\|(h,k)\|}\to0$ כש-$(h,k)\to0$.
+
+      (ב) הוכיחו ש-$f$ דיפרנציאבילית בכל נקודה $(a,b)$, עם $Df(a,b)(h,k)=f(a,k)+f(h,b)$.
+
+      (ג) הראו שדוגמה 7.6.3(ד) היא מקרה פרטי, וחשבו את $Df(a,b)(h,k)$ עבור המכפלה הפנימית $f(x,y)=\langle x,y\rangle$ על
+      $\mathbb{R}^2\times\mathbb{R}^2$, עם $a=(1,2)$, $b=(3,-1)$, $h=(1,0)$ ו-$k=(0,1)$.
+    answer: >-
+      (א) $\|f(h,k)\|\le M\sqrt{nm}\,\|h\|\,\|k\|\le\frac{M\sqrt{nm}}2\|(h,k)\|^2$. (ב) $f(a+h,b+k)-f(a,b)-f(a,k)-f(h,b)=f(h,k)$. (ג) $p(x,y)=xy$
+      בילינארית על $\mathbb{R}\times\mathbb{R}$; $Df(a,b)(h,k)=\langle a,k\rangle+\langle h,b\rangle=5$.
+    solution:
+      - kind: idea
+        text: >-
+          (א) בילינאריות מפרקת את $f(h,k)$ לסכום סופי $\sum_{i,j}h_ik_jf(e_i,e_j)$: כל איבר הוא מכפלה של **שתי** קואורדינטות
+          קטנות, ולכן מסדר $\|(h,k)\|^2$. (ב) פותחים את $f(a+h,b+k)$ בעזרת הבילינאריות, ממש כמו $(a+h)(b+k)$ בדוגמה 7.6.3(ד).
+      - kind: computation
+        text: >-
+          (א) נכתוב $h=\sum_ih_ie_i$ ו-$k=\sum_jk_je_j$ (בסיסים סטנדרטיים). מהבילינאריות $f(h,k)=\sum_{i=1}^n\sum_{j=1}^mh_ik_j\,f(e_i,e_j)$.
+          נסמן $M=\max_{i,j}\|f(e_i,e_j)\|$ (מקסימום של מספר סופי של מספרים).
+      - kind: theorem
+        text: >-
+          לפי אי-שוויון המשולש וטענה 7.1.4 (פעמיים: $\sum_i|h_i|\le\sqrt n\|h\|$ ו-$\sum_j|k_j|\le\sqrt m\|k\|$):
+          $\|f(h,k)\|\le M\Big(\sum_i|h_i|\Big)\Big(\sum_j|k_j|\Big)\le M\sqrt{nm}\,\|h\|\,\|k\|$. ולפי אי-שוויון הממוצעים,
+          $\|h\|\,\|k\|\le\frac12\big(\|h\|^2+\|k\|^2\big)=\frac12\|(h,k)\|^2$.
+      - kind: step
+        text: >-
+          לכן $\frac{\|f(h,k)\|}{\|(h,k)\|}\le\frac{M\sqrt{nm}}2\|(h,k)\|\to0$.
+      - kind: computation
+        text: >-
+          (ב) מהבילינאריות: $f(a+h,b+k)=f(a,b)+f(a,k)+f(h,b)+f(h,k)$. נגדיר $T(h,k)=f(a,k)+f(h,b)$. היא לינארית ב-$(h,k)$: כל
+          מחובר לינארי במשתנה אחד, לפי הבילינאריות. השארית היא $f(a+h,b+k)-f(a,b)-T(h,k)=f(h,k)$.
+      - kind: theorem
+        text: >-
+          לפי (א), $\frac{\|f(h,k)\|}{\|(h,k)\|}\to0$. לפי הגדרה 7.6.1 $f$ דיפרנציאבילית ב-$(a,b)$, ולפי משפט 7.6.2 $Df(a,b)=T$.
+      - kind: computation
+        text: >-
+          (ג) $p(x,y)=xy$ על $\mathbb{R}\times\mathbb{R}$ בילינארית, ו-(ב) נותן $Dp(a,b)(h,k)=ak+hb$, בדיוק דוגמה 7.6.3(ד). למכפלה
+          הפנימית: $Df(a,b)(h,k)=\langle a,k\rangle+\langle h,b\rangle=\langle(1,2),(0,1)\rangle+\langle(1,0),(3,-1)\rangle=2+3=5$.
+      - kind: check
+        text: >-
+          ישירות: $\langle a+h,b+k\rangle-\langle a,b\rangle=\langle(2,2),(3,0)\rangle-\langle(1,2),(3,-1)\rangle=6-1=5$, והשארית
+          $\langle h,k\rangle=\langle(1,0),(0,1)\rangle=0$ בדוגמה הזו. ובמקרה $x=y$, $\langle x,x\rangle=\|x\|^2$ והנוסחה נותנת
+          $\langle a,h\rangle+\langle h,a\rangle=2\langle a,h\rangle$ לאורך הצעדים $(h,h)$, הדיפרנציאל של דוגמה 7.6.3(ג).
+      - kind: result
+        text: >-
+          (א) $\frac{\|f(h,k)\|}{\|(h,k)\|}\le\frac{M\sqrt{nm}}2\|(h,k)\|\to0$; (ב) $Df(a,b)(h,k)=f(a,k)+f(h,b)$; (ג) 5.
+    source:
+      name: 'Spivak, Calculus on Manifolds (1965), as stated in Max Chien, Spivak Solutions (2024)'
+      year: 1965
+      problem: 'Exercise 2-12'
+      url: 'https://maxlchien.github.io/downloads/Spivak%20Solutions%20Only.pdf'
+      verified: '2026-12-09'
+      adapted: true
+    # The source's (a)-(c) are kept; the bound in (a) is proved here with Lemma 7.1.4 instead of Spivak's Problem 1-1, and
+    # the inner-product computation in (ג) is this workbook's.
+
+  - id: W-7.6-c2
+    stars: 1
+    objectives: [OBJ-7.6-2, OBJ-7.6-3]
+    prompt: >-
+      נגדיר $f:\mathbb{R}\to\mathbb{R}$ כך: $f(x)=0$ אם $x$ אי-רציונלי, ו-$f(\frac pq)=\frac1{q^3}$ כש-$\frac pq$ שבר מצומצם
+      עם $q\in\mathbb{N}$.
+
+      (א) הוכיחו ש-$f$ גזירה ב-$\sqrt2$ עם $f'(\sqrt2)=0$, אבל אינה רציפה באף קטע פתוח שמכיל את $\sqrt2$.
+
+      (ב) הסיקו ש-$F(x,y)=f(x)+y^2$ דיפרנציאבילית ב-$(\sqrt2,0)$, ושבכל כדור סביב הנקודה יש נקודות שבהן $F$ אינה רציפה,
+      ולכן גם אינה דיפרנציאבילית.
+    answer: >-
+      (א) לשבר $\frac pq$ קרוב ל-$\sqrt2$, $|\frac pq-\sqrt2|>\frac1{3q^2}$, ולכן מנת ההפרשים קטנה מ-$\frac3q$, ו-$q\to\infty$
+      כש-$\frac pq\to\sqrt2$; $f$ אינה רציפה באף נקודה רציונלית. (ב) $DF(\sqrt2,0)=0$, ו-$F$ אינה רציפה ב-$(r,0)$ לכל $r$ רציונלי.
+    solution:
+      - kind: idea
+        text: >-
+          $\sqrt2$ "רחוק" מכל שבר עם מכנה קטן: $p^2-2q^2$ הוא שלם שונה מ-0. לכן הערך $\frac1{q^3}$ קטן מאוד ביחס למרחק
+          $|\frac pq-\sqrt2|$, שהוא לפחות בערך $\frac1{q^2}$, והמנה קטנה מ-$\frac3q$. ב-(ב) מחברים את (א), שהיא משתנה אחד, עם
+          $y^2$, בכלי השיעור.
+      - kind: step
+        text: >-
+          (א) **1.** יהי $\frac pq$ שבר מצומצם. $\sqrt2$ אי-רציונלי, ולכן $p^2-2q^2$ שלם ושונה מ-0, ו-$|p^2-2q^2|\ge1$:
+          $\left|\frac{p^2}{q^2}-2\right|\ge\frac1{q^2}$.
+      - kind: step
+        text: >-
+          **2.** אם $|\frac pq-\sqrt2|<\frac1{10}$, אז $0<\frac pq+\sqrt2<2\sqrt2+\frac1{10}<3$, ולכן
+          $\left|\frac pq-\sqrt2\right|=\frac{|p^2/q^2-2|}{p/q+\sqrt2}>\frac1{3q^2}$.
+      - kind: step
+        text: >-
+          **3.** לכן לשבר כזה, $\frac{|f(p/q)-f(\sqrt2)|}{|p/q-\sqrt2|}<\frac{1/q^3}{1/(3q^2)}=\frac3q$. ולמספר אי-רציונלי $x$ המנה היא 0.
+      - kind: step
+        text: >-
+          **4.** יהי $\varepsilon>0$ ו-$Q\in\mathbb{N}$ עם $Q\ge\frac3\varepsilon$. בקטע $(\sqrt2-\frac1{10},\sqrt2+\frac1{10})$ יש רק מספר סופי
+          של שברים עם מכנה $q\le Q$ (לכל $q$ לכל היותר $\frac q5+1$ מונים), ואף אחד מהם אינו $\sqrt2$. יהי $\eta>0$ קטן מ-$\frac1{10}$
+          ומהמרחק של כל אחד מהם ל-$\sqrt2$. אם $0<|x-\sqrt2|<\eta$ ו-$x=\frac pq$, אז $q>Q$, ולפי שלב 3 המנה קטנה מ-$\frac3Q\le\varepsilon$;
+          ואם $x$ אי-רציונלי המנה 0. לכן $f'(\sqrt2)=0$.
+      - kind: step
+        text: >-
+          **5.** בנקודה רציונלית $r=\frac pq$, $f(r)=\frac1{q^3}>0$, ולפי משפט 1.6.9 באינפי 1 יש מספרים אי-רציונליים $x_k\in(r,r+\frac1k)$, עם
+          $x_k\to r$ ו-$f(x_k)=0$: $f$ אינה רציפה ב-$r$. בכל קטע פתוח יש מספר רציונלי (משפט 1.6.7 באינפי 1), ולכן $f$ אינה רציפה
+          באף קטע פתוח.
+      - kind: theorem
+        text: >-
+          (ב) **6.** $u(x,y)=f(x)$ דיפרנציאבילית ב-$(\sqrt2,0)$ עם $Du=0$: $u(\sqrt2+h,k)-u(\sqrt2,0)=f(\sqrt2+h)-f(\sqrt2)$, ולכן
+          המנה עם $T=0$ היא 0 כש-$h=0$, ואחרת, כי $|h|\le\|(h,k)\|$ (טענה 7.1.4), לכל היותר $\frac{|f(\sqrt2+h)-f(\sqrt2)|}{|h|}$, שקטן
+          מ-$\varepsilon$ כש-$0<|h|<\eta$, לפי שלב 4. ו-$v(x,y)=y^2$ מקיימת $|v(\sqrt2+h,k)-0|=k^2\le\|(h,k)\|^2$, ולכן $Dv(\sqrt2,0)=0$.
+          לפי טענה 7.6.4(ב), $F=u+v$ דיפרנציאבילית ב-$(\sqrt2,0)$ ו-$DF(\sqrt2,0)=0$.
+      - kind: step
+        text: >-
+          **7.** לכל $r$ רציונלי, $F$ אינה רציפה ב-$(r,0)$: על הסדרה $(x_k,0)$ משלב 5, $F(x_k,0)=0\not\to F(r,0)=\frac1{q^3}$ (טענה
+          7.2.5(ג)). בכל כדור סביב $(\sqrt2,0)$ יש נקודות $(r,0)$ עם $r$ רציונלי (משפט 1.6.7 באינפי 1), ולפי משפט 7.6.6 $F$ אינה
+          דיפרנציאבילית בהן.
+      - kind: check
+        text: >-
+          בדיקה מספרית של שלב 2 (בדיקה, לא הוכחה): לכל $q\le2000$ ולשברים במרחק קטן מ-$\frac1{10}$ מ-$\sqrt2$,
+          $3q^2|\frac pq-\sqrt2|\ge1.029$. והשוו לדוגמה הפתורה 5 בשיעור ("חסם על הערכים ליד נקודה"), סעיף (ב): שם הפונקציה דיפרנציאבילית בראשית בזכות חסם
+          $\|x\|^2$; כאן הנקודה אי-רציונלית, והחסם בא מתורת המספרים.
+      - kind: result
+        text: >-
+          (א) $f'(\sqrt2)=0$, ו-$f$ אינה רציפה באף נקודה רציונלית, ולכן באף קטע פתוח; (ב) $DF(\sqrt2,0)=0$, ו-$F$ אינה רציפה
+          ולא דיפרנציאבילית ב-$(r,0)$ לכל $r$ רציונלי.
+    source:
+      name: 'Math 23b, Theoretical Linear Algebra and Multivariable Calculus II, Problem Set 6, Harvard University'
+      year: 2006
+      problem: 'Problem 3(e)'
+      url: 'https://legacy-www.math.harvard.edu/archive/23b_spring_06/Problem_Sets/pset6.pdf'
+      verified: '2026-12-09'
+      adapted: true
+    # The source asks for (א) only, with hints 1-3 (|p²/q² − 2| ≥ 1/q², |p/q − √2| ≥ 1/(3q²), the quotient ≤ 3/q);
+    # part (ב), the function F of two variables, is this workbook's. PDF re-read in full 2026-12-09.

@@ -1,0 +1,30 @@
+# Videos of lesson 7.5 (what partial and directional derivatives do not give). Both verified by YouTube oEmbed on
+# 2026-12-09 (HTTP 200; title and channel exactly as below). Durations (551 s and 512 s) and what `why` says come from
+# each watch page's description, read in this session; the videos themselves were not watched. The search found no
+# Hebrew lecture on these counterexamples with a usable description.
+- id: v-7-5-bazett-cross
+  youtubeId: 6Wi1kT9kR1M
+  title: 'Continuity vs Partial Derivatives vs Differentiability | My Favorite Multivariable Function'
+  channel: Dr. Trefor Bazett
+  lang: en
+  captions: []
+  start: 0
+  minutes: 9
+  why: >-
+    לפי תיאור הסרטון: במשתנה אחד גזירות גוררת רציפות, ובכמה משתנים אפשר לצפות לקשר דומה בין נגזרות חלקיות לרציפות,
+    אבל בדוגמה שהמרצה קורא לה "פונקציית הצלב" שתי הנגזרות החלקיות קיימות והפונקציה אינה רציפה; ולכן צריך מושג חדש,
+    יותר מקיום הנגזרות החלקיות. זה התוכן של טענה 7.5.1, והמושג החדש הוא הדיפרנציאביליות של שיעור 7.6.
+  verified: '2026-12-09'
+- id: v-7-5-maultsby-directional
+  youtubeId: FWSKziP2P8o
+  title: 'Compute all directional derivatives and determine if f is differentiable, Real Analysis II'
+  channel: Dr. Bevin Maultsby
+  lang: en
+  captions: []
+  start: 0
+  minutes: 8.5
+  why: >-
+    לפי תיאור הסרטון (הרצאה 37 בקורס MA 426): מחשבים את כל הנגזרות הכיווניות בראשית של פונקציה מוגדרת למקוטעין, בעזרת
+    מנת הפרשים עם וקטור יחידה כללי, ומראים שאף שכולן קיימות, הן אינן מקיימות את הנוסחה שכל פונקציה דיפרנציאבילית
+    מקיימת. החישוב הוא השיטה של טענה 7.5.2; הנוסחה והמשפט שבחלק השני הם החומר של שיעור 7.7.
+  verified: '2026-12-09'

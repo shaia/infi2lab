@@ -1,0 +1,41 @@
+# Misconceptions first detected in lesson 7.9 (the gradient and tangent planes). Ported from advinfilab
+# misconceptions/5-4.yaml (MC-c5-* renamed MC-c7-*; ‖·‖₂ → ‖·‖, x·y → ⟨x,y⟩). MC-c5-differentiable-implies-c1
+# belongs to 7.8. Q-7.9-path uses MC-c7-curve-position, which lesson 7.10's writer ported into 7-10.yaml.
+- id: MC-c7-steepest-rate
+  title: טועים בכיוון או בקצב של העלייה המהירה ביותר
+  belief: >-
+    הקצב המרבי של עליית $f$ הוא הנגזרת החלקית הגדולה, או סכום הנגזרות החלקיות, או $\|\nabla f\|^2$; או שכיוון
+    הגרדיאנט הוא גם כיוון הירידה המהירה ביותר.
+  truth: >-
+    לפונקציה דיפרנציאבילית $D_vf(a)=\langle\nabla f(a),v\rangle$, ולפי קושי-שוורץ
+    $-\|\nabla f(a)\|\le D_vf(a)\le\|\nabla f(a)\|$ לכל וקטור יחידה. העלייה המהירה ביותר בכיוון
+    $\frac{\nabla f(a)}{\|\nabla f(a)\|}$ בקצב $\|\nabla f(a)\|$, והירידה המהירה ביותר בכיוון ההפוך.
+  remedy: { lesson: '7.9', anchor: steepest, label: 'הגרדיאנט: כיוון העלייה המהירה ביותר' }
+
+- id: MC-c7-gradient-tangent
+  title: חושבים שהגרדיאנט משיק לקווי הגובה
+  belief: >-
+    הגרדיאנט מצביע לאורך קו הגובה, או שהישר בכיוון הגרדיאנט הוא המשיק למשטח הגובה.
+  truth: >-
+    לאורך קו גובה $f$ קבועה, ולכן, כש-$f$ דיפרנציאבילית ב-$a$, $\langle\nabla f(a),\gamma'(0)\rangle=0$ לכל מסילה $\gamma$ בקו הגובה שעוברת ב-$a$ ב-$t=0$ ושרכיביה גזירים שם (משפט 7.9.4): הגרדיאנט
+    **ניצב** לקווי הגובה ולמשטחי הגובה, והוא הנורמל של המישור המשיק.
+  remedy: { lesson: '7.9', anchor: orthogonal, label: 'הגרדיאנט ניצב לקווי הגובה' }
+
+- id: MC-c7-tangent-plane-forget-point
+  title: כותבים מישור משיק שאינו עובר בנקודת ההשקה
+  belief: >-
+    המישור המשיק לגרף הוא $z=f(a)+\langle\nabla f(a),x\rangle$ או $z=\langle\nabla f(a),x-a\rangle$; המישור המשיק למשטח
+    גובה הוא $\langle\nabla F(a),x\rangle=0$.
+  truth: >-
+    לגרף: $z=f(a)+\langle\nabla f(a),x-a\rangle$. למשטח הגובה $F=c$: $\langle\nabla F(a),x-a\rangle=0$. בדיקה מהירה:
+    נקודת ההשקה חייבת לקיים את משוואת המישור.
+  remedy: { lesson: '7.9', anchor: tangent-plane, label: 'משוואת המישור המשיק' }
+
+- id: MC-c7-level-surface-always-plane
+  title: חושבים שלכל משטח גובה יש מישור משיק בכל נקודה
+  belief: >-
+    $\langle\nabla F(a),x-a\rangle=0$ הוא תמיד המישור המשיק למשטח הגובה של $F$ דרך $a$.
+  truth: >-
+    זה מישור רק כש-$\nabla F(a)\ne0$. בקודקוד החרוט $x^2+y^2-z^2=0$ הגרדיאנט מתאפס, המשוואה היא $0=0$, ולחרוט אין
+    שם מישור משיק (טענה 7.9.7).
+  remedy: { lesson: '7.9', anchor: cone, label: 'מישור משיק למשטח גובה: התנאי שהגרדיאנט אינו אפס' }

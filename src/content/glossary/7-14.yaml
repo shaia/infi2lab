@@ -1,0 +1,14 @@
+# Terms first defined in lesson 7.14 (when the mixed partials differ, and what the symmetry gives).
+# The terms of advinfilab glossary/5-7.yaml (higher-order-partial-derivatives, mixed-partial-derivatives, class-c-k,
+# schwarz-theorem, second-difference) belong to lesson 7.13, which first uses them. New here: vector-field (the
+# objective of 7.14 speaks of a field that is a gradient; advinfilab defines the same id in its lesson 8.3).
+- id: vector-field
+  term: שדה וקטורי
+  en: vector field
+  symbol: 'F:U\to\mathbb{R}^n'
+  definition: >-
+    פונקציה $F:U\to\mathbb{R}^n$ מקבוצה $U\subseteq\mathbb{R}^n$, שמצמידה לכל נקודה וקטור באותו מרחב. במישור כותבים
+    $F=(P,Q)$. אם יש $f:U\to\mathbb{R}$ עם $\nabla f=F$ בכל $U$, השדה הוא שדה גרדיאנט. לשדה גרדיאנט עם רכיבים גזירים
+    ברציפות מתקיים $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$ (טענה 7.14.3); התנאי הכרחי ואינו
+    מספיק (טענה 7.14.3א).
+  lesson: '7.14'

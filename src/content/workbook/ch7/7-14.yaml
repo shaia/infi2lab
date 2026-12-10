@@ -1,0 +1,593 @@
+# Workbook of lesson 7.14 — when the mixed partials differ, and what the symmetry gives.
+# Objectives (src/course.ts):
+#   OBJ-7.14-1  an example where the mixed partials differ, and the hypothesis that fails
+#   OBJ-7.14-2  use the symmetry of the mixed partials: a necessary condition for a gradient field, the chain rule twice
+# Ported from advinfilab workbook/ch5/5-7.yaml: W-5.7-05 → 04, 07 → 05, 08 → 08, 10 → 09, c2 → c2 (Putnam 1951 B1,
+# source re-opened). New: 01, 02, 03, 06, 07, 10, c1 (Putnam 1963 B3). W-5.7-01–04, 06 and 09 serve lesson 7.13; the
+# source's c1 (Spivak 2-21) is already W-7.4-c2.
+# Numbers recomputed with sympy on 2026-12-09: W-01 ∂_yP − ∂_xQ = 0, x − y, 0 and the potentials; W-02 ∂_y∂_x u = 2φ″,
+# ∂²u/∂y² − 4∂²u/∂x² = 0; W-03 ∂_x f_c(0,y) = −cy, ∂_y f_c(x,0) = x, f_{−1} = xy, ∂²f_c/∂y∂x = 1 on y = 0 (x ≠ 0);
+# W-04 ∂ₓw = 2xy⁴/(x²+y²)², ∂²w/∂y∂x = 8x³y³/(x²+y²)³, 1 on y = x, 0.40896137 at (0.4, 0.9); W-05 the three conditions
+# 0, 0, a − 1 and the potential; W-07 the formula for f(t, t²) checked on x²y³ + e^y, and 6t for xy; W-08 the radial
+# formula checked on x³ + xy² + e^{x−y}, and sin 2θ for xy; W-09 ∂ₓF = 2x arctan(y/x) − y, ∂²F/∂y∂x = (x²−y²)/(x²+y²),
+# ∂ₓF(0,3) = −3, −0.022057598 and −0.67010309 at (0.4, −0.9); W-10 ∂_yP − ∂_xQ = 0, derivative 1 along circles,
+# potential ½ln(x²+y²) + arctan(y/x) on x > 0; c1 (∂_yP − ∂_xQ)/(yQ − xP) = −1/(xy) for (y, 2x), Φ = ln x + 2ln y;
+# c2 x² − y², sin²x − sin²y, sinh²x − sinh²y factor as f(x+y)f(x−y), and ∂ₓ∂_y[f(x+y)f(x−y)] = f″(x+y)f(x−y) −
+# f(x+y)f″(x−y).
+# Challenge sources opened on 2026-12-09 (WebFetch of the Kalva Putnam archive pages): c1 — 11th Putnam 1951, B1
+# (psol518.html); c2 — 24th Putnam 1963, B3 (psol639.html).
+lesson: '7.14'
+practice:
+  - id: W-7.14-01
+    level: basic
+    objectives: [OBJ-7.14-2]
+    prompt: >-
+      לכל אחד מהשדות הבאים על $\mathbb{R}^2$ קבעו אם יש $f:\mathbb{R}^2\to\mathbb{R}$ עם $\nabla f=(P,Q)$. אם יש, מצאו את
+      כל ה-$f$ האלה; אם אין, הוכיחו שאין.
+
+      (א) $(P,Q)=\big(3x^2y+2x,\ x^3+2y\big)$.
+
+      (ב) $(P,Q)=\big(xy,\ xy\big)$.
+
+      (ג) $(P,Q)=\big(e^y+y,\ xe^y+x+1\big)$.
+    answer: >-
+      (א) $f=x^3y+x^2+y^2+C$. (ב) אין: $\frac{\partial P}{\partial y}=x$ ואילו $\frac{\partial Q}{\partial x}=y$. (ג)
+      $f=xe^y+xy+y+C$.
+    solution:
+      - kind: idea
+        text: >-
+          קודם בודקים את התנאי ההכרחי של טענה 7.14.3, $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$. אם הוא נכשל,
+          אין $f$. אם הוא מתקיים, הוא עדיין אינו מבטיח דבר (טענה 7.14.3א), ולכן בונים את $f$ במפורש, כמו בדוגמה 3.
+      - kind: computation
+        text: >-
+          (א) $\frac{\partial P}{\partial y}=3x^2=\frac{\partial Q}{\partial x}$. מ-$\partial_xf=3x^2y+2x$, לכל $y$ קבוע
+          (מסקנה 6.6.3 באינפי 1): $f=x^3y+x^2+c(y)$ עם $c(y)=f(0,y)$. אז $\partial_yf=x^3+c'(y)$, וההשוואה ל-$x^3+2y$ נותנת
+          $c'(y)=2y$, כלומר $c(y)=y^2+C$.
+      - kind: step
+        text: >-
+          (ב) $P,Q$ פולינומים, ולכן ב-$C^1(\mathbb{R}^2)$. $\frac{\partial P}{\partial y}=x$ ו-$\frac{\partial Q}{\partial x}=y$, ובנקודה
+          $(1,0)$ הם $1$ ו-$0$. אילו הייתה $f$, לפי טענה 7.14.3 הם היו שווים בכל נקודה. לכן אין $f$.
+      - kind: computation
+        text: >-
+          (ג) $\frac{\partial P}{\partial y}=e^y+1=\frac{\partial Q}{\partial x}$. מ-$\partial_xf=e^y+y$: $f=xe^y+xy+c(y)$, ואז
+          $\partial_yf=xe^y+x+c'(y)$, וההשוואה נותנת $c'(y)=1$, $c(y)=y+C$.
+      - kind: check
+        text: >-
+          (א) $\partial_x(x^3y+x^2+y^2)=3x^2y+2x$, $\partial_y=x^3+2y$. (ג) $\partial_x(xe^y+xy+y)=e^y+y$, $\partial_y=xe^y+x+1$.
+          ובכל פעם $C$ חופשי: שתי פונקציות עם אותו גרדיאנט על כל המישור נבדלות בקבוע (ההפרש קבוע לאורך כל קטע מקביל לציר).
+      - kind: result
+        text: >-
+          (א) $x^3y+x^2+y^2+C$; (ב) אין; (ג) $xe^y+xy+y+C$.
+
+  - id: W-7.14-02
+    level: basic
+    objectives: [OBJ-7.14-2]
+    prompt: >-
+      תהי $\varphi\in C^2(\mathbb{R})$ ו-$u(x,y)=\varphi(x+2y)$. הוכיחו ש-
+      $\frac{\partial^2u}{\partial y\,\partial x}=\frac{\partial^2u}{\partial x\,\partial y}=2\varphi''(x+2y)$, ושבכל נקודה
+      $\frac{\partial^2u}{\partial y^2}=4\,\frac{\partial^2u}{\partial x^2}$.
+    answer: >-
+      $\partial_xu=\varphi'(x+2y)$, $\partial_yu=2\varphi'(x+2y)$; לכן שתי המעורבות $2\varphi''$, $\frac{\partial^2u}{\partial x^2}=\varphi''$
+      ו-$\frac{\partial^2u}{\partial y^2}=4\varphi''$, כולן ב-$(x+2y)$.
+    solution:
+      - kind: idea
+        text: >-
+          כמו בטענה 7.14.4 (ב): כלל השרשרת במשתנה אחד, כשהמשתנה השני קבוע. הנגזרת הפנימית של $x+2y$ היא 1 לפי $x$ ו-2
+          לפי $y$.
+      - kind: computation
+        text: >-
+          לפי משפט 6.3.1 באינפי 1: $\partial_xu=\varphi'(x+2y)\cdot1$ ו-$\partial_yu=\varphi'(x+2y)\cdot2$.
+      - kind: computation
+        text: >-
+          שוב: $\frac{\partial^2u}{\partial y\,\partial x}=\partial_y\big(\varphi'(x+2y)\big)=2\varphi''(x+2y)$ ו-
+          $\frac{\partial^2u}{\partial x\,\partial y}=\partial_x\big(2\varphi'(x+2y)\big)=2\varphi''(x+2y)$. השוויון ביניהן הוא
+          מה שמשפט שוורץ מבטיח, כי $u\in C^2(\mathbb{R}^2)$ (טענה 7.13.4 (ב)).
+      - kind: computation
+        text: >-
+          $\frac{\partial^2u}{\partial x^2}=\partial_x\big(\varphi'(x+2y)\big)=\varphi''(x+2y)$ ו-
+          $\frac{\partial^2u}{\partial y^2}=\partial_y\big(2\varphi'(x+2y)\big)=4\varphi''(x+2y)$.
+      - kind: check
+        text: >-
+          עם $\varphi(s)=s^3$: $u=(x+2y)^3$, $\frac{\partial^2u}{\partial y\,\partial x}=\partial_y\big(3(x+2y)^2\big)=12(x+2y)=2\cdot6(x+2y)$.
+      - kind: result
+        text: >-
+          $\frac{\partial^2u}{\partial y\,\partial x}=\frac{\partial^2u}{\partial x\,\partial y}=2\varphi''(x+2y)$ ו-$\frac{\partial^2u}{\partial y^2}=4\,\frac{\partial^2u}{\partial x^2}$.
+
+  - id: W-7.14-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.14-1]
+    prompt: >-
+      לכל $c\in\mathbb{R}$ תהי $f_c(x,y)=xy\,\frac{x^2-cy^2}{x^2+y^2}$ מחוץ לראשית, ו-$f_c(0,0)=0$. (ל-$c=1$ זו הפונקציה של
+      טענה 7.14.2.)
+
+      (א) חשבו את $\partial_xf_c(0,y)$ ואת $\partial_yf_c(x,0)$, ומהם את שתי הנגזרות המעורבות בראשית.
+
+      (ב) לאילו $c$ הן שוות?
+
+      (ג) הוכיחו שלכל $c\ne-1$ אף אחת משתי הנגזרות המעורבות אינה רציפה בראשית. מה קורה ב-$c=-1$?
+    answer: >-
+      (א) $\partial_xf_c(0,y)=-cy$, $\partial_yf_c(x,0)=x$, ולכן $\frac{\partial^2f_c}{\partial y\,\partial x}(0,0)=-c$ ו-
+      $\frac{\partial^2f_c}{\partial x\,\partial y}(0,0)=1$. (ב) רק ב-$c=-1$. (ג) לפי משפט 7.14.1; ב-$c=-1$, $f_{-1}=xy$.
+    solution:
+      - kind: idea
+        text: >-
+          על הצירים חוזרים להגדרה, כמו בשלבים 2–3 של טענה 7.14.2. כשהנגזרות המעורבות בראשית שונות, משפט 7.14.1 אומר שאף
+          אחת מהן אינה יכולה להיות רציפה שם.
+      - kind: step
+        text: >-
+          (א) ל-$y\ne0$: $\frac{f_c(t,y)-f_c(0,y)}t=\frac{y\,(t^2-cy^2)}{t^2+y^2}\to\frac{-cy^3}{y^2}=-cy$ כש-$t\to0$. וב-$y=0$,
+          $f_c(t,0)=0$, ולכן $\partial_xf_c(0,0)=0=-c\cdot0$. כך $\partial_xf_c(0,y)=-cy$ לכל $y$.
+      - kind: step
+        text: >-
+          ל-$x\ne0$: $\frac{f_c(x,t)-f_c(x,0)}t=\frac{x\,(x^2-ct^2)}{x^2+t^2}\to x$; וב-$x=0$, $f_c(0,t)=0$. לכן $\partial_yf_c(x,0)=x$
+          לכל $x$.
+      - kind: computation
+        text: >-
+          $\frac{\partial^2f_c}{\partial y\,\partial x}(0,0)$ היא הנגזרת של $y\mapsto-cy$ ב-0, כלומר $-c$; ו-
+          $\frac{\partial^2f_c}{\partial x\,\partial y}(0,0)$ היא הנגזרת של $x\mapsto x$ ב-0, כלומר $1$. (ב) הן שוות בדיוק
+          כש-$-c=1$, כלומר $c=-1$.
+      - kind: step
+        text: >-
+          (ג) מחוץ לראשית $f_c$ רציונלית עם מכנה שאינו מתאפס, ולכן כל הנגזרות שלה עד סדר 2 קיימות שם (טענה 7.13.4 (ב));
+          בראשית הנגזרות הראשונות והמעורבות קיימות לפי (א). אם $c\ne-1$ ו-$\frac{\partial^2f_c}{\partial y\,\partial x}$ הייתה
+          רציפה בראשית, לפי משפט 7.14.1 הנגזרת המעורבת השנייה הייתה שווה לה שם, כלומר $1=-c$: סתירה. אותו דבר לנגזרת
+          השנייה, לפי הגרסה הסימטרית של המשפט.
+      - kind: step
+        text: >-
+          ב-$c=-1$: $x^2+y^2$ מצטמצם, ו-$f_{-1}(x,y)=xy$ בכל המישור (גם בראשית). זה פולינום, ושתי הנגזרות המעורבות שלו
+          קבועות ושוות ל-1: רציפות.
+      - kind: check
+        text: >-
+          ישירות, ל-$c\ne-1$: גזירה בנוסחה נותנת $\frac{\partial^2f_c}{\partial y\,\partial x}(x,0)=1$ לכל $x\ne0$, ואילו בראשית
+          הערך $-c\ne1$. ל-$c=1$ אלה $1$ ו-$-1$ של טענה 7.14.2.
+      - kind: result
+        text: >-
+          המעורבות בראשית $-c$ ו-$1$; שוות רק ב-$c=-1$; לכל $c\ne-1$ אף אחת אינה רציפה בראשית, וב-$c=-1$, $f_{-1}=xy$.
+
+  - id: W-7.14-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.14-1]
+    prompt: >-
+      תהי $w(x,y)=\frac{x^2y^2}{x^2+y^2}$ מחוץ לראשית, ו-$w(0,0)=0$.
+
+      (א) חשבו את שתי הנגזרות המעורבות בראשית.
+
+      (ב) הוכיחו ש-$\frac{\partial^2w}{\partial y\,\partial x}$ אינה רציפה בראשית.
+
+      (ג) נכון או לא נכון: "אם הנגזרות המעורבות שוות בנקודה, הן רציפות בה". מה הדוגמה אומרת על ההנחה של משפט שוורץ?
+    answer: >-
+      (א) שתיהן 0. (ב) מחוץ לראשית $\frac{\partial^2w}{\partial y\,\partial x}=\frac{8x^3y^3}{(x^2+y^2)^3}$, ועל הישר $y=x$ הערך 1. (ג) לא
+      נכון: ההנחה של שוורץ מספיקה, ואינה הכרחית.
+    solution:
+      - kind: step
+        text: >-
+          (א) על הציר $x=0$, $y\ne0$: $\frac{w(t,y)-w(0,y)}t=\frac{t\,y^2}{t^2+y^2}\to0$; וב-$y=0$, $w(t,0)=0$. לכן
+          $\partial_xw(0,y)=0$ לכל $y$, ו-$\frac{\partial^2w}{\partial y\,\partial x}(0,0)=0$. מהסימטריה $w(x,y)=w(y,x)$ גם
+          $\partial_yw(x,0)=0$ לכל $x$, ו-$\frac{\partial^2w}{\partial x\,\partial y}(0,0)=0$.
+      - kind: computation
+        text: >-
+          (ב) מחוץ לראשית, בכלל המנה: $\partial_xw=\frac{2xy^2(x^2+y^2)-x^2y^2\cdot2x}{(x^2+y^2)^2}=\frac{2xy^4}{(x^2+y^2)^2}$.
+      - kind: computation
+        text: >-
+          גוזרים לפי $y$:
+          $$\frac{\partial^2w}{\partial y\,\partial x}=2x\cdot\frac{4y^3(x^2+y^2)^2-y^4\cdot4y(x^2+y^2)}{(x^2+y^2)^4}=\frac{8x^3y^3}{(x^2+y^2)^3}.$$
+      - kind: step
+        text: >-
+          על הישר $y=x$, $x\ne0$: $\frac{8x^6}{(2x^2)^3}=1$. לכן לאורך המסילה $(t,t)$ הנגזרת שווה ל-1, ואילו הערך שלה בראשית
+          0 (מסעיף (א)): לפי מסקנה 7.3.1 היא אינה רציפה בראשית.
+      - kind: step
+        text: >-
+          (ג) לא נכון: ב-$w$ הנגזרות המעורבות שוות בראשית (שתיהן 0), ואינן רציפות שם. משפט שוורץ אומר "רציפות גוררת
+          שוויון"; הכיוון ההפוך אינו נכון, והרציפות היא תנאי מספיק ולא הכרחי. ב-$xy\frac{x^2-y^2}{x^2+y^2}$ (טענה 7.14.2) אין
+          רציפות ואין שוויון; כאן אין רציפות ויש שוויון. ומשפט 7.14.1 אינו אומר דבר על $w$: הוא מסיק מרציפות, ולא מכשל
+          שלה.
+      - kind: check
+        text: >-
+          בנקודה $(0.4,0.9)$ הנוסחה נותנת $\frac{8\cdot0.4^3\cdot0.9^3}{0.97^3}\approx0.40896$, וכך גם גזירה סימבולית של $w$
+          (בדיקה, לא הוכחה).
+      - kind: result
+        text: >-
+          (א) שתיהן 0; (ב) על $y=x$ הערך 1; (ג) לא נכון: שוויון בלי רציפות אפשרי.
+
+  - id: W-7.14-05
+    level: mid
+    objectives: [OBJ-7.14-2]
+    prompt: >-
+      יהי $a\in\mathbb{R}$ ו-
+      $$F(x,y,z)=\big(2xy+z^2,\ x^2+az,\ 2xz+y\big).$$
+      (א) הוכיחו שאם יש $f:\mathbb{R}^3\to\mathbb{R}$ עם $\nabla f=F$, אז $a=1$.
+
+      (ב) ל-$a=1$ מצאו את כל ה-$f$ האלה.
+    answer: >-
+      (א) לפי טענה 7.14.3 (ב), $\partial_z(x^2+az)=\partial_y(2xz+y)$, כלומר $a=1$. (ב) $f=x^2y+xz^2+yz+C$.
+    solution:
+      - kind: idea
+        text: >-
+          זו טענה 7.14.3 (ב) בשלושה משתנים: אם $\nabla f=F$ עם רכיבים ב-$C^1$, אז לכל זוג משתנים $\partial_jF_i=\partial_iF_j$.
+          יש שלושה זוגות.
+      - kind: step
+        text: >-
+          (א) הרכיבים של $F$ פולינומים, ולכן ב-$C^1(\mathbb{R}^3)$, וטענה 7.14.3 (ב) חלה.
+      - kind: computation
+        text: >-
+          שלושת התנאים: $\partial_y(2xy+z^2)=2x=\partial_x(x^2+az)$; $\partial_z(2xy+z^2)=2z=\partial_x(2xz+y)$;
+          $\partial_z(x^2+az)=a$ ו-$\partial_y(2xz+y)=1$. לכן צריך $a=1$.
+      - kind: step
+        text: >-
+          (ב) $a=1$. מ-$\partial_xf=2xy+z^2$, לכל $(y,z)$ קבועים (מסקנה 6.6.3 באינפי 1): $f=x^2y+xz^2+c(y,z)$ עם
+          $c(y,z)=f(0,y,z)$, שיש לה נגזרות חלקיות כי ל-$f$ יש.
+      - kind: step
+        text: >-
+          $\partial_yf=x^2+\partial_yc$ צריך להיות $x^2+z$, ולכן $\partial_yc=z$, ו-$c(y,z)=yz+d(z)$ (שוב מסקנה 6.6.3 באינפי 1,
+          לכל $z$ קבוע, על הפונקציה $y\mapsto c(y,z)-yz$).
+      - kind: step
+        text: >-
+          $\partial_zf=2xz+y+d'(z)$ צריך להיות $2xz+y$, ולכן $d'=0$ ו-$d$ קבועה.
+      - kind: check
+        text: >-
+          $f=x^2y+xz^2+yz$: $\partial_xf=2xy+z^2$, $\partial_yf=x^2+z$, $\partial_zf=2xz+y$. ול-$a\ne1$ אותו חישוב נתקע: אחרי
+          שני השלבים הראשונים $c(y,z)=ayz+d(z)$, ו-$\partial_zf=2xz+ay+d'(z)$ במקום $2xz+y$.
+      - kind: result
+        text: >-
+          (א) $a=1$; (ב) $f=x^2y+xz^2+yz+C$, $C\in\mathbb{R}$.
+
+  - id: W-7.14-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.14-2]
+    prompt: >-
+      (א) הוכיחו שאין $f\in C^2(\mathbb{R}^2)$ עם $\frac{\partial^2f}{\partial x^2}=y$ ו-$\frac{\partial^2f}{\partial y\,\partial x}=2x$
+      בכל המישור.
+
+      (ב) מצאו את כל ה-$f\in C^2(\mathbb{R}^2)$ עם $\frac{\partial^2f}{\partial x^2}=y$ ו-$\frac{\partial^2f}{\partial y\,\partial x}=x$.
+    answer: >-
+      (א) $P=\partial_xf$ הייתה מקיימת $\nabla P=(y,2x)$, ו-$\partial_y(y)=1\ne2=\partial_x(2x)$. (ב)
+      $f=\frac{x^2y}2+Cx+c(y)$, עם $C\in\mathbb{R}$ ו-$c\in C^2(\mathbb{R})$ כלשהי.
+    solution:
+      - kind: idea
+        text: >-
+          שתי הנגזרות הנתונות הן הגרדיאנט של הפונקציה $P=\partial_xf$: $\partial_xP=\frac{\partial^2f}{\partial x^2}$ ו-
+          $\partial_yP=\frac{\partial^2f}{\partial y\,\partial x}$. לכן מפעילים את טענה 7.14.3 על $P$, לא על $f$.
+      - kind: step
+        text: >-
+          (א) נניח ש-$f$ כזו קיימת, ונסמן $P=\partial_xf$. אז $\nabla P=(y,\ 2x)$ על כל המישור, והרכיבים פולינומים, ולכן
+          ב-$C^1(\mathbb{R}^2)$.
+      - kind: theorem
+        text: >-
+          לפי טענה 7.14.3 (א), על $P$ עם השדה $(y,2x)$: $\frac{\partial}{\partial y}(y)=\frac{\partial}{\partial x}(2x)$, כלומר
+          $1=2$. סתירה, ולכן אין $f$ כזו. (שימו לב: לא היה צריך להניח ש-$f\in C^3$; את הרציפות של הנגזרות של $P$ נותנים
+          הנתונים עצמם.)
+      - kind: step
+        text: >-
+          (ב) כאן $\nabla P=(y,x)$, והתנאי מתקיים: $1=1$. מ-$\partial_xP=y$: $P=xy+e(y)$ (מסקנה 6.6.3 באינפי 1), ואז
+          $\partial_yP=x+e'(y)=x$, ולכן $e$ קבועה, $P=xy+C$.
+      - kind: step
+        text: >-
+          $\partial_xf=xy+C$, ולכן, לכל $y$ קבוע, $f=\frac{x^2y}2+Cx+c(y)$ עם $c(y)=f(0,y)$. $f\in C^2$ מחייבת $c\in C^2(\mathbb{R})$,
+          כי $c''(y)=\frac{\partial^2f}{\partial y^2}(0,y)$; ולהפך, לכל $c\in C^2(\mathbb{R})$ הפונקציה הזו ב-$C^2(\mathbb{R}^2)$
+          (טענה 7.13.4 (ב)).
+      - kind: check
+        text: >-
+          $f=\frac{x^2y}2+Cx+c(y)$: $\partial_xf=xy+C$, $\frac{\partial^2f}{\partial x^2}=y$, $\frac{\partial^2f}{\partial y\,\partial x}=x$.
+          ב-(א) אותו ניסיון נתקע: $\partial_xP=y$ נותן $P=xy+e(y)$, ואז $\partial_yP=x+e'(y)$, שאינו $2x$ לכל $x$.
+      - kind: result
+        text: >-
+          (א) אין, כי $1\ne2$; (ב) $f=\frac{x^2y}2+Cx+c(y)$, $C\in\mathbb{R}$, $c\in C^2(\mathbb{R})$.
+
+  - id: W-7.14-07
+    level: mid
+    objectives: [OBJ-7.14-2]
+    prompt: >-
+      תהי $f\in C^2(\mathbb{R}^2)$ ו-$g(t)=f(t,t^2)$. הוכיחו ש-$g$ גזירה פעמיים ו-
+      $$g''(t)=\frac{\partial^2f}{\partial x^2}+4t\,\frac{\partial^2f}{\partial y\,\partial x}+4t^2\,\frac{\partial^2f}{\partial y^2}+2\,\frac{\partial f}{\partial y},$$
+      כשכל הנגזרות מחושבות ב-$(t,t^2)$. בדקו את הנוסחה על $f(x,y)=xy$.
+    answer: >-
+      כמו בטענה 7.14.4, עם המהירות $(1,2t)$; האיבר $2\,\partial_yf$ בא מגזירת המקדם $2t$. בבדיקה שני האגפים $6t$.
+    solution:
+      - kind: idea
+        text: >-
+          כאן המהירות $\gamma'(t)=(1,2t)$ תלויה ב-$t$, ולכן כשגוזרים את $g'$ שוב יש שני סוגי איברים: גזירה של הנגזרות
+          החלקיות לאורך המסילה (כמו בטענה 7.14.4), וגזירה של המקדם $2t$ (כלל המכפלה).
+      - kind: step
+        text: >-
+          $f\in C^1$ (טענה 7.13.4 (א)), ולכן דיפרנציאבילית (מסקנה 7.8.3). לפי מסקנה 7.10.3 עם $\gamma(t)=(t,t^2)$:
+          $g'(t)=\partial_xf(\gamma(t))+2t\,\partial_yf(\gamma(t))$.
+      - kind: step
+        text: >-
+          $\partial_xf,\partial_yf\in C^1$ (למה 7.13.3), ולכן דיפרנציאביליות, ושוב לפי מסקנה 7.10.3:
+          $\frac{d}{dt}\partial_xf(\gamma(t))=\frac{\partial^2f}{\partial x^2}+2t\,\frac{\partial^2f}{\partial y\,\partial x}$ ו-
+          $\frac{d}{dt}\partial_yf(\gamma(t))=\frac{\partial^2f}{\partial x\,\partial y}+2t\,\frac{\partial^2f}{\partial y^2}$.
+      - kind: computation
+        text: >-
+          לפי כלל המכפלה (אינפי 1), $\frac{d}{dt}\big(2t\,\partial_yf(\gamma(t))\big)=2\,\partial_yf+2t\Big(\frac{\partial^2f}{\partial x\,\partial y}+2t\,\frac{\partial^2f}{\partial y^2}\Big)$.
+          לכן
+          $g''=\frac{\partial^2f}{\partial x^2}+2t\,\frac{\partial^2f}{\partial y\,\partial x}+2t\,\frac{\partial^2f}{\partial x\,\partial y}+4t^2\,\frac{\partial^2f}{\partial y^2}+2\,\partial_yf$.
+      - kind: theorem
+        text: >-
+          לפי משפט שוורץ ($f\in C^2$) שני האיברים המעורבים שווים, ויחד הם $4t\,\frac{\partial^2f}{\partial y\,\partial x}$.
+      - kind: check
+        text: >-
+          $f=xy$: $g(t)=t^3$, $g''=6t$. בנוסחה: $\frac{\partial^2f}{\partial x^2}=\frac{\partial^2f}{\partial y^2}=0$,
+          $\frac{\partial^2f}{\partial y\,\partial x}=1$ ו-$\partial_yf=x=t$, ולכן $0+4t+0+2t=6t$. בלי האיבר $2\,\partial_yf$ היה
+          יוצא $4t$: שגוי.
+      - kind: result
+        text: >-
+          $g''=\frac{\partial^2f}{\partial x^2}+4t\,\frac{\partial^2f}{\partial y\,\partial x}+4t^2\,\frac{\partial^2f}{\partial y^2}+2\,\partial_yf$; בבדיקה
+          $6t$.
+
+  - id: W-7.14-08
+    level: exam
+    objectives: [OBJ-7.14-2]
+    prompt: >-
+      תהי $f\in C^2(\mathbb{R}^2)$ ו-$g(r,\theta)=f(r\cos\theta,\ r\sin\theta)$.
+
+      (א) הוכיחו שבכל נקודה
+      $$\frac{\partial^2g}{\partial r^2}=\cos^2\theta\,\frac{\partial^2f}{\partial x^2}+2\sin\theta\cos\theta\,\frac{\partial^2f}{\partial y\,\partial x}+\sin^2\theta\,\frac{\partial^2f}{\partial y^2},$$
+      כשהנגזרות של $f$ מחושבות ב-$(r\cos\theta,r\sin\theta)$.
+
+      (ב) בדקו את הנוסחה על $f(x,y)=xy$.
+
+      (ג) באילו שתי נקודות בהוכחה השתמשתם בכך ש-$f\in C^2$?
+    answer: >-
+      (א) כלל השרשרת לאורך הקרן $r\mapsto(r\cos\theta,r\sin\theta)$, פעמיים, ושוורץ מאחד את שני האיברים המעורבים. (ב) שני
+      האגפים $2\sin\theta\cos\theta$. (ג) כדי ש-$\partial_xf,\partial_yf$ יהיו דיפרנציאביליות (כלל השרשרת בפעם השנייה), וכדי
+      להפעיל את שוורץ.
+    solution:
+      - kind: idea
+        text: >-
+          עם $\theta$ קבוע, $r\mapsto(r\cos\theta,r\sin\theta)$ היא מסילה עם מהירות קבועה $(\cos\theta,\sin\theta)$. גוזרים לאורכה
+          פעם אחת, מקבלים צירוף של $\partial_xf$ ו-$\partial_yf$ לאורך אותה מסילה, וגוזרים כל אחת מהן שוב, כמו בטענה 7.14.4.
+      - kind: step
+        text: >-
+          (א) $f\in C^1$ (טענה 7.13.4 (א)), ולכן דיפרנציאבילית (מסקנה 7.8.3). לפי מסקנה 7.10.3,
+          $\partial_rg=\cos\theta\,\partial_xf+\sin\theta\,\partial_yf$.
+      - kind: step
+        text: >-
+          $\partial_xf$ ו-$\partial_yf$ הן ב-$C^1$ (למה 7.13.3), ולכן דיפרנציאביליות. שוב לפי מסקנה 7.10.3 לאורך אותה מסילה:
+          $\partial_r\big(\partial_xf\big)=\cos\theta\,\frac{\partial^2f}{\partial x^2}+\sin\theta\,\frac{\partial^2f}{\partial y\,\partial x}$
+          ו-$\partial_r\big(\partial_yf\big)=\cos\theta\,\frac{\partial^2f}{\partial x\,\partial y}+\sin\theta\,\frac{\partial^2f}{\partial y^2}$.
+      - kind: computation
+        text: >-
+          $\theta$ קבוע, ולכן $\frac{\partial^2g}{\partial r^2}=\cos\theta\,\partial_r(\partial_xf)+\sin\theta\,\partial_r(\partial_yf)$, כלומר
+          $\cos^2\theta\,\frac{\partial^2f}{\partial x^2}+\sin\theta\cos\theta\Big(\frac{\partial^2f}{\partial y\,\partial x}+\frac{\partial^2f}{\partial x\,\partial y}\Big)+\sin^2\theta\,\frac{\partial^2f}{\partial y^2}$.
+      - kind: theorem
+        text: >-
+          $f\in C^2$, ולפי משפט שוורץ שתי הנגזרות המעורבות שוות; הסוגריים הם פעמיים $\frac{\partial^2f}{\partial y\,\partial x}$.
+      - kind: check
+        text: >-
+          (ב) $f=xy$: $g=r^2\sin\theta\cos\theta$, ו-$\frac{\partial^2g}{\partial r^2}=2\sin\theta\cos\theta$. בנוסחה:
+          $\frac{\partial^2f}{\partial x^2}=\frac{\partial^2f}{\partial y^2}=0$ ו-$\frac{\partial^2f}{\partial y\,\partial x}=1$, ולכן
+          $2\sin\theta\cos\theta$. וטענה 7.14.4 (א) היא המקרה $\theta=\frac\pi4$, אחרי שינוי קנה מידה של המשתנה.
+      - kind: result
+        text: >-
+          (א) הנוסחה; (ב) שני האגפים $2\sin\theta\cos\theta$; (ג) הדיפרנציאביליות של הנגזרות הראשונות (כלל השרשרת בפעם
+          השנייה) ומשפט שוורץ.
+
+  - id: W-7.14-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.14-1]
+    prompt: >-
+      תהי $F(x,y)=x^2\arctan\frac yx-y^2\arctan\frac xy$ כש-$xy\ne0$, ו-$F(x,y)=0$ כש-$xy=0$.
+
+      (א) הוכיחו ש-$\partial_xF(0,y)=-y$ ו-$\partial_yF(x,0)=x$ לכל $x,y$.
+
+      (ב) חשבו את שתי הנגזרות המעורבות בראשית.
+
+      (ג) חשבו את $\frac{\partial^2F}{\partial y\,\partial x}$ בנקודות עם $xy\ne0$, והצביעו על ההנחה של משפט שוורץ שנכשלת.
+    answer: >-
+      (ב) $\frac{\partial^2F}{\partial y\,\partial x}(0,0)=-1$ ו-$\frac{\partial^2F}{\partial x\,\partial y}(0,0)=1$. (ג) כש-$xy\ne0$,
+      $\frac{\partial^2F}{\partial y\,\partial x}=\frac{x^2-y^2}{x^2+y^2}$, שהוא 0 על $y=x$: הנגזרת המעורבת אינה רציפה בראשית.
+    solution:
+      - kind: idea
+        text: >-
+          כמו בטענה 7.14.2: על הצירים חוזרים להגדרה, ומחוץ להם גוזרים בנוסחה. האנטי-סימטריה $F(y,x)=-F(x,y)$ חוסכת חצי
+          מהעבודה.
+      - kind: step
+        text: >-
+          (א) יהי $y\ne0$. ל-$t\ne0$, $ty\ne0$ ו-$F(0,y)=0$, ולכן
+          $\frac{F(t,y)-F(0,y)}t=t\arctan\frac yt-y^2\,\frac{\arctan(t/y)}t$.
+      - kind: step
+        text: >-
+          האיבר הראשון קטן מ-$\frac\pi2|t|$ בערכו המוחלט, ושואף ל-0. באיבר השני, $\frac{\arctan(t/y)}t$ היא מנת ההפרשים של
+          $s\mapsto\arctan\frac sy$ ב-0, ולכן שואפת לנגזרת $\frac1y$ (משפט 6.3.5 (ג) ומשפט 6.3.1 באינפי 1). לכן הגבול
+          $-y^2\cdot\frac1y=-y$.
+      - kind: step
+        text: >-
+          ב-$y=0$: $F(t,0)=0$ לכל $t$, ולכן $\partial_xF(0,0)=0=-0$. ומהאנטי-סימטריה,
+          $\partial_yF(x,0)=\lim_{t\to0}\frac{F(x,t)}t=-\lim_{t\to0}\frac{F(t,x)}t=-\partial_xF(0,x)=x$.
+      - kind: step
+        text: >-
+          (ב) $\frac{\partial^2F}{\partial y\,\partial x}(0,0)$ היא הנגזרת של $y\mapsto-y$ ב-0, כלומר $-1$; ו-$\frac{\partial^2F}{\partial x\,\partial y}(0,0)$
+          היא הנגזרת של $x\mapsto x$ ב-0, כלומר $1$.
+      - kind: computation
+        text: >-
+          (ג) כש-$xy\ne0$, עם $(\arctan s)'=\frac1{1+s^2}$:
+          $\partial_xF=2x\arctan\frac yx-\frac{x^2y}{x^2+y^2}-\frac{y^3}{x^2+y^2}=2x\arctan\frac yx-y$.
+      - kind: computation
+        text: >-
+          גוזרים לפי $y$: $\frac{\partial^2F}{\partial y\,\partial x}=\frac{2x\cdot\frac1x}{1+y^2/x^2}-1=\frac{2x^2}{x^2+y^2}-1=\frac{x^2-y^2}{x^2+y^2}$.
+      - kind: step
+        text: >-
+          גם על הצירים מחוץ לראשית הכול קיים. $F(x,0)=0$ לכל $x$, ולכן $\partial_xF(x,0)=0$, וזה גם הערך של
+          $2x\arctan\frac yx-y$ ב-$y=0$. לכן $\partial_xF=2x\arctan\frac yx-y$ בכל נקודה עם $x\ne0$, ו-$\partial_xF(0,y)=-y$
+          לפי (א): $\frac{\partial^2F}{\partial y\,\partial x}$ קיימת בכל המישור, והיא $\frac{x^2-y^2}{x^2+y^2}$ כש-$x\ne0$ ו-$-1$
+          כש-$x=0$. מהאנטי-סימטריה, $\partial_yF(x,y)=-\partial_xF(y,x)=x-2y\arctan\frac xy$ כש-$y\ne0$, ו-$\partial_yF(x,0)=x$;
+          לכן $\frac{\partial^2F}{\partial x\,\partial y}$ קיימת בכל המישור, והיא $\frac{x^2-y^2}{x^2+y^2}$ כש-$y\ne0$ ו-$1$ כש-$y=0$.
+      - kind: step
+        text: >-
+          על הישר $y=x$, $x\ne0$, שתי הנגזרות המעורבות שוות ל-0, ואילו בראשית הן $-1$ ו-$1$. לפי מסקנה 7.3.1 אף אחת מהן
+          אינה רציפה בראשית. זו ההנחה שנכשלת: הנגזרות הראשונות והמעורבות קיימות בכל המישור, ולו הנגזרות המעורבות היו
+          רציפות בראשית, לפי משפט 7.13.6 הן היו שוות שם.
+      - kind: check
+        text: >-
+          חישוב סימבולי (בדיקה, לא הוכחה): ב-$(0.4,-0.9)$, $\partial_xF\approx-0.022058$ כמו הנוסחה, ו-$\frac{\partial^2F}{\partial y\,\partial x}\approx-0.67010=\frac{0.16-0.81}{0.97}$.
+      - kind: result
+        text: >-
+          $-1$ ו-$1$; הנגזרות המעורבות אינן רציפות בראשית.
+
+  - id: W-7.14-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.14-2]
+    prompt: >-
+      על $U=\mathbb{R}^2\setminus\{0\}$ נגדיר
+      $$P(x,y)=\frac{x-y}{x^2+y^2},\qquad Q(x,y)=\frac{x+y}{x^2+y^2}.$$
+      (א) הוכיחו ש-$P,Q\in C^1(U)$ ו-$\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$ בכל $U$.
+
+      (ב) הוכיחו שאין $f:U\to\mathbb{R}$ עם $\nabla f=(P,Q)$ על $U$.
+
+      (ג) מצאו $f$ עם $\nabla f=(P,Q)$ על חצי המישור $\{x>0\}$.
+    answer: >-
+      (א) שתי הנגזרות שוות ל-$\frac{y^2-2xy-x^2}{(x^2+y^2)^2}$. (ב) הנגזרת של $f(\cos t,\sin t)$ הייתה 1. (ג)
+      $f=\frac12\ln(x^2+y^2)+\arctan\frac yx$.
+    solution:
+      - kind: idea
+        text: >-
+          השדה הוא סכום של שדה "רדיאלי" $\frac{(x,y)}{x^2+y^2}$ ושל השדה של טענה 7.14.3א. כמו שם, מסתכלים על $f$ לאורך מעגל
+          היחידה: הנגזרת שלה שם הייתה 1 בכל רגע, ואחרי סיבוב שלם $f$ חוזרת לאותה נקודה.
+      - kind: computation
+        text: >-
+          (א) $P,Q$ רציונליות עם מכנה שאינו מתאפס על הקבוצה הפתוחה $U$, ולכן ב-$C^1(U)$ (טענה 7.13.4 (ב)). בכלל המנה:
+          $\frac{\partial P}{\partial y}=\frac{-(x^2+y^2)-(x-y)\cdot2y}{(x^2+y^2)^2}=\frac{y^2-2xy-x^2}{(x^2+y^2)^2}$ ו-
+          $\frac{\partial Q}{\partial x}=\frac{(x^2+y^2)-(x+y)\cdot2x}{(x^2+y^2)^2}=\frac{y^2-2xy-x^2}{(x^2+y^2)^2}$.
+      - kind: step
+        text: >-
+          (ב) נניח בשלילה ש-$\nabla f=(P,Q)$ על $U$. הנגזרות החלקיות של $f$ רציפות, ולכן $f\in C^1(U)$ ודיפרנציאבילית (מסקנה
+          7.8.3).
+      - kind: computation
+        text: >-
+          עם $\gamma(t)=(\cos t,\sin t)$ ו-$\gamma'(t)=(-\sin t,\cos t)$, ועם $x^2+y^2=1$ על המעגל, לפי מסקנה 7.10.3 הפונקציה
+          $\varphi=f\circ\gamma$ גזירה ו-$\varphi'(t)=(\cos t-\sin t)(-\sin t)+(\cos t+\sin t)\cos t=\sin^2t+\cos^2t=1$.
+      - kind: step
+        text: >-
+          לכן $\varphi(t)-t$ קבועה (מסקנה 6.6.3 באינפי 1), ו-$\varphi(2\pi)=\varphi(0)+2\pi$. אבל $\gamma(2\pi)=\gamma(0)$, ולכן
+          $\varphi(2\pi)=\varphi(0)$: סתירה. התנאי של (א) מתקיים, והשדה אינו גרדיאנט: טענה 7.14.3 נותנת תנאי הכרחי בלבד.
+      - kind: computation
+        text: >-
+          (ג) על $\{x>0\}$: $\partial_x\frac12\ln(x^2+y^2)=\frac x{x^2+y^2}$ ו-$\partial_y\frac12\ln(x^2+y^2)=\frac y{x^2+y^2}$; ולפי
+          טענה 7.14.3א, $\nabla\arctan\frac yx=\Big(\frac{-y}{x^2+y^2},\frac x{x^2+y^2}\Big)$. הסכום הוא $(P,Q)$.
+      - kind: check
+        text: >-
+          הרכיב הרדיאלי לבדו, $\frac{(x,y)}{x^2+y^2}=\nabla\frac12\ln(x^2+y^2)$, **הוא** גרדיאנט על כל $U$, ולאורך המעגל הוא
+          תורם $\cos t\cdot(-\sin t)+\sin t\cdot\cos t=0$. כל ה-1 בא מהרכיב של טענה 7.14.3א, וזה מה שמונע את הגרדיאנט.
+      - kind: result
+        text: >-
+          (א) שתי הנגזרות $\frac{y^2-2xy-x^2}{(x^2+y^2)^2}$; (ב) אין $f$ על $U$; (ג) $f=\frac12\ln(x^2+y^2)+\arctan\frac yx$.
+
+challenge:
+  - id: W-7.14-c1
+    stars: 2
+    objectives: [OBJ-7.14-2]
+    prompt: >-
+      (פטנאם.) תהי $U=\{(x,y):x>0,\ y>0\}$, $P,Q\in C^1(U)$, ו-$h:(0,\infty)\to\mathbb{R}$ גזירה ברציפות עם $h(s)\ne0$ לכל
+      $s$. נניח שיש $\Phi:U\to\mathbb{R}$ עם
+      $$\partial_x\Phi=h(xy)\,P,\qquad\partial_y\Phi=h(xy)\,Q$$
+      בכל $U$ (במילים: $h(xy)$ הוא גורם אינטגרציה של המשוואה $P\,dx+Q\,dy=0$).
+
+      (א) הוכיחו שבכל נקודה של $U$
+      $$h'(xy)\,(yQ-xP)=h(xy)\,\big(\partial_yP-\partial_xQ\big),$$
+      והסיקו שבנקודות שבהן $yQ-xP\ne0$ המנה $\frac{\partial_yP-\partial_xQ}{yQ-xP}$ שווה ל-$\frac{h'}h$ ב-$xy$, כלומר תלויה רק
+      במכפלה $xy$.
+
+      (ב) ל-$P=y$ ו-$Q=2x$: הוכיחו שאין $\Phi$ עם $\nabla\Phi=(P,Q)$; מצאו $h$ כך ש-$h(xy)$ גורם אינטגרציה, ומצאו את $\Phi$.
+    answer: >-
+      (א) לפי טענה 7.14.3, $\partial_y\big(h(xy)P\big)=\partial_x\big(h(xy)Q\big)$. (ב) $\partial_yP=1\ne2=\partial_xQ$;
+      $h(s)=\frac1s$, $\Phi=\ln x+2\ln y$.
+    solution:
+      - kind: idea
+        text: >-
+          $\Phi$ היא פונקציה שהגרדיאנט שלה נתון, עם רכיבים ב-$C^1$, ולכן לפי טענה 7.14.3 התנאי הסימטרי מתקיים לגרדיאנט שלה.
+          כותבים אותו בכלל המכפלה ובכלל השרשרת, ומבודדים את $h'$.
+      - kind: step
+        text: >-
+          (א) $(x,y)\mapsto h(xy)$ היא הרכבה של $h\in C^1$ עם הפולינום $xy$, ולכן ב-$C^1(U)$ (טענה 7.13.4 (ב)); גם $h(xy)P$
+          ו-$h(xy)Q$ הן ב-$C^1(U)$. לפי טענה 7.14.3 (א), $\partial_y\big(h(xy)P\big)=\partial_x\big(h(xy)Q\big)$ בכל $U$.
+      - kind: computation
+        text: >-
+          לפי כלל המכפלה וכלל השרשרת (אינפי 1): $\partial_y\big(h(xy)P\big)=x\,h'(xy)\,P+h(xy)\,\partial_yP$, ו-
+          $\partial_x\big(h(xy)Q\big)=y\,h'(xy)\,Q+h(xy)\,\partial_xQ$.
+      - kind: computation
+        text: >-
+          משווים ומעבירים אגפים: $h'(xy)\,(yQ-xP)=h(xy)\,(\partial_yP-\partial_xQ)$. במקום שבו $yQ-xP\ne0$ מחלקים ב-$h(xy)(yQ-xP)$,
+          שאינו 0: $\frac{\partial_yP-\partial_xQ}{yQ-xP}=\frac{h'(xy)}{h(xy)}$, פונקציה של $xy$ בלבד.
+      - kind: step
+        text: >-
+          (ב) $\partial_yP=1$ ו-$\partial_xQ=2$: לפי טענה 7.14.3 אין $\Phi$ עם $\nabla\Phi=(y,2x)$ על $U$.
+      - kind: computation
+        text: >-
+          המנה: $\frac{1-2}{2xy-xy}=-\frac1{xy}$. לפי (א) צריך $\frac{h'(s)}{h(s)}=-\frac1s$, ו-$h(s)=\frac1s$ מקיימת זאת. אז
+          $h(xy)P=\frac1x$ ו-$h(xy)Q=\frac2y$, ו-$\Phi=\ln x+2\ln y$ מקיימת $\partial_x\Phi=\frac1x$, $\partial_y\Phi=\frac2y$.
+      - kind: check
+        text: >-
+          $\partial_y\frac1x=0=\partial_x\frac2y$: התנאי של טענה 7.14.3 מתקיים אחרי הכפל בגורם. השאלה המקורית מבקשת תנאי
+          הכרחי **ומספיק**. הכיוון "מספיק" דורש לבנות את $\Phi$ מתנאי הסימטריה, ועל קבוצה קמורה כמו $U$ זה אפשרי; את זה
+          תראו באינפי מתקדם 1.
+      - kind: result
+        text: >-
+          (א) הזהות, ולכן המנה היא $\frac{h'}h(xy)$; (ב) $h(s)=\frac1s$, $\Phi=\ln x+2\ln y$.
+    source:
+      name: '11th William Lowell Putnam Competition, 1951 (Kalva Putnam archive)'
+      year: 1951
+      problem: 'B1'
+      url: 'https://prase.cz/kalva/putnam/psoln/psol518.html'
+      verified: '2026-12-09'
+      adapted: true
+
+  - id: W-7.14-c2
+    stars: 2
+    objectives: [OBJ-7.14-2]
+    prompt: >-
+      (פטנאם.) מצאו את כל הפונקציות $f:\mathbb{R}\to\mathbb{R}$ הגזירות פעמיים שמקיימות, לכל $x,y\in\mathbb{R}$,
+      $$f(x)^2-f(y)^2=f(x+y)\,f(x-y).$$
+      הדרכה: גזרו את שני האגפים פעם לפי $y$ ופעם לפי $x$, כמו בטענה 7.14.4 (ב).
+    answer: >-
+      $f=0$, $f(x)=Ax$, $f(x)=A\sin(ax)$ ו-$f(x)=A\big(e^{ax}-e^{-ax}\big)$, עם $A,a\in\mathbb{R}$.
+    solution:
+      - kind: idea
+        text: >-
+          באגף שמאל המשתנים נפרדים, ולכן הנגזרת המעורבת שלו 0. באגף ימין יש פונקציה של $x+y$ כפול פונקציה של $x-y$, ושתי
+          גזירות, אחת לפי כל משתנה, נותנות $f''(x+y)f(x-y)-f(x+y)f''(x-y)$. מכאן $f''=kf$ לקבוע $k$, משוואה שאת הפתרונות שלה
+          מוצאים בעזרת מסקנה 6.6.3 באינפי 1.
+      - kind: computation
+        text: >-
+          נגזור את הזהות לפי $y$, כש-$x$ קבוע (כלל השרשרת וכלל המכפלה באינפי 1, משפטים 6.3.1 ו-6.2.2):
+          $-2f(y)f'(y)=f'(x+y)f(x-y)-f(x+y)f'(x-y)$ לכל $x,y$.
+      - kind: computation
+        text: >-
+          את הזהות החדשה נגזור לפי $x$, כש-$y$ קבוע. אגף שמאל אינו תלוי ב-$x$; באגף ימין האיברים $f'(x+y)f'(x-y)$ מתקזזים:
+          $0=f''(x+y)f(x-y)-f(x+y)f''(x-y)$. השתמשנו רק בכך ש-$f$ גזירה פעמיים: כל גזירה כאן היא במשתנה אחד, בסדר אחד.
+      - kind: step
+        text: >-
+          לכל $X,Y$ נציב $x=\frac{X+Y}2$, $y=\frac{X-Y}2$: $f''(X)f(Y)=f(X)f''(Y)$. אם $f=0$ זה פתרון. אחרת יש $Y_0$ עם
+          $f(Y_0)\ne0$, ועם $k=\frac{f''(Y_0)}{f(Y_0)}$ מקבלים $f''=kf$ על כל $\mathbb{R}$. בנוסף, $x=y=0$ בזהות המקורית נותן
+          $0=f(0)^2$, כלומר $f(0)=0$. נסמן $B=f'(0)$.
+      - kind: step
+        text: >-
+          $k=0$: $f''=0$, ולכן $f'$ קבועה ו-$f(x)=Bx+f(0)=Bx$ (מסקנה 6.6.3 באינפי 1, פעמיים).
+      - kind: step
+        text: >-
+          $k=-a^2$, $a>0$: נסמן $h=f-\frac Ba\sin(ax)$. אז $h''=-a^2h$, $h(0)=0$, $h'(0)=0$. ל-$E=h'^2+a^2h^2$:
+          $E'=2h'(h''+a^2h)=0$, ולכן $E$ קבועה ושווה ל-$E(0)=0$, ו-$h=0$. כלומר $f=\frac Ba\sin(ax)$.
+      - kind: step
+        text: >-
+          $k=a^2$, $a>0$: נסמן $s(x)=e^{ax}-e^{-ax}$, עם $s''=a^2s$, $s(0)=0$, $s'(0)=2a$, ו-$h=f-\frac B{2a}s$. אז $h''=a^2h$,
+          $h(0)=h'(0)=0$. ל-$w=h'-ah$: $w'=a^2h-ah'=-aw$, ולכן $(we^{ax})'=0$ ו-$we^{ax}=w(0)=0$. אז $h'=ah$, $(he^{-ax})'=0$,
+          ו-$h=h(0)e^{ax}=0$. כלומר $f=\frac B{2a}\big(e^{ax}-e^{-ax}\big)$. בכל המקרים, עם קבוע חדש $A$, אלה המשפחות שבתשובה.
+      - kind: check
+        text: >-
+          ולהפך, כל המשפחות מקיימות את הזהות: $x^2-y^2=(x+y)(x-y)$; $\sin^2x-\sin^2y=\sin(x+y)\sin(x-y)$ (מנוסחאות הסכום);
+          ו-$(e^x-e^{-x})^2-(e^y-e^{-y})^2=e^{2x}+e^{-2x}-e^{2y}-e^{-2y}=(e^{x+y}-e^{-x-y})(e^{x-y}-e^{y-x})$. הכפל ב-$A^2$
+          ושינוי קנה המידה $x\mapsto ax$ שומרים על הזהות.
+      - kind: result
+        text: >-
+          $f=0$, $f(x)=Ax$, $f(x)=A\sin(ax)$ ו-$f(x)=A\big(e^{ax}-e^{-ax}\big)$, $A,a\in\mathbb{R}$.
+    source:
+      name: '24th William Lowell Putnam Competition, 1963 (Kalva Putnam archive)'
+      year: 1963
+      problem: 'B3'
+      url: 'https://prase.cz/kalva/putnam/psoln/psol639.html'
+      verified: '2026-12-09'
+      adapted: true

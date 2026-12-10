@@ -1,0 +1,30 @@
+# Videos of lesson 7.11 (polar coordinates, differentiation rules, Euler's theorem). New for infi2lab (the two videos
+# of advinfilab videos/5-5.yaml are lesson 7.10's). Both verified by YouTube oEmbed on 2026-12-09 (HTTP 200; title and
+# channel exactly as below). Durations (419 s and 1864 s), the English captions and what `why` says come from each
+# watch page's description, read in this session; the videos themselves were not watched.
+- id: v-7-11-polar
+  youtubeId: ek0cIUh3aPc
+  title: The x partial Derivative in Polar Coordinates
+  channel: Mike, the Mathematician
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 7
+  why: >-
+    לפי תיאור הסרטון: משתמשים בכלל השרשרת כדי לחשב את הנגזרת החלקית של $f$ לפי $x$ בקואורדינטות קוטביות. זה הכיוון
+    של טענה 7.11.1(ג), הנוסחאות ההפוכות: מבטאים את $\partial_xf$ בעזרת $\partial_rg$ ו-$\partial_\theta g$. צפו בו אחרי הטענה,
+    והשוו את הנוסחה שמתקבלת שם לנוסחה של (ג).
+  verified: '2026-12-09'
+- id: v-7-11-euler
+  youtubeId: btLWNJdHzSQ
+  title: 'Lecture 12: Euler’s theorem for homogeneous functions'
+  channel: Multivariable calculus - IITR
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 31
+  why: >-
+    הרצאה בקורס חשבון דיפרנציאלי בכמה משתנים. לפי התיאור שלה: משפט אוילר לפונקציות הומוגניות, ופונקציות שאפשר להביא
+    לצורה הומוגנית. צפו בה אחרי משפט 7.11.4, ושימו לב שבקורס הזה ההגדרה היא רק עם $t>0$, ושההוכחה כאן עוברת דרך
+    הפונקציה של משתנה אחד $t\mapsto f(tx)$ ומשתמשת בכלל השרשרת (מסקנה 7.10.3).
+  verified: '2026-12-09'

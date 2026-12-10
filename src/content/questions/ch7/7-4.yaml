@@ -1,362 +1,265 @@
-# Lesson 7.4 — a first step in R^n: distance, convergence, open sets (chapter 7, bridge to Advanced Infi 1).
+# Lesson 7.4 — partial and directional derivatives (chapter 7, beyond the 80132 syllabus).
 # Objectives (src/course.ts):
-#   OBJ-7.4-1  define the Euclidean norm and distance in R^n; prove the triangle inequality with Cauchy–Schwarz
-#   OBJ-7.4-2  a sequence in R^n converges iff every coordinate does; Bolzano–Weierstrass in R^n
-#   OBJ-7.4-3  define open and closed sets; see uniform convergence as convergence in the sup-distance
-# The questions lead into advinfilab chapter 1 (norms 1, 2 and max, open and closed sets, the sup metric).
-# Numbers recomputed in screens/tools/recompute-ch7.py.
+#   OBJ-7.4-1  define and compute partial and directional derivatives
+#   OBJ-7.4-2  relate a directional derivative to the derivative of a one-variable slice; Lagrange along an axis
+# Ported from advinfilab questions/ch5/5-2.yaml (def, compute, dir-compute, norm, l1, mean-value). Q-5.2-along-function
+# is dropped (general: a function space). dir-compute, norm (now cone) and l1 get new functions, because lesson 7.4
+# proves the source's ones in its text (27/5, ‖x‖, |x|+|y|). New: opposite, mvl-theta, endpoint.
+# Convention: D_v f(a) = lim_{t→0} (f(a+tv) − f(a))/t, a two-sided limit, v a unit vector.
+# Numbers recomputed with sympy (screens/tools/cas.py) on 2026-12-09: ∂_y(x³y − 2xy² + y)(1,2) = −6, ∂_x = −2;
+# xy² − x² at (2,1): ∂_x = −3, ∂_y = 4, along (3,4)/5: 7/5, along (3,4): 7; √(t²u² + 4t²v²)/t → √(u² + 4v²) as t → 0⁺;
+# ∂_x|x² − 1| at x = 2: 4, at x = 0: 0; x³ + y on (0,1)–(2,1): 8 = 24θ², θ = 1/√3 ≈ 0.57735.
 chapter: 7
 questions:
-  - id: Q-7.4-norm
+  - id: Q-7.4-def
+    type: mc
+    objectives: [OBJ-7.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      תהי $f:U\to\mathbb{R}$, $U\subseteq\mathbb{R}^n$ פתוחה, $a\in U$ ו-$e_i$ וקטור היחידה ה-$i$. מהי ההגדרה
+      של $\frac{\partial f}{\partial x_i}(a)$?
+    choices:
+      - text: '$\lim_{t\to0}\frac{f(a+te_i)-f(a)}{t}$'
+        correct: true
+        feedback: >-
+          נכון. מקבעים את כל המשתנים פרט ל-$x_i$, וגוזרים פונקציה של משתנה אחד, $t\mapsto f(a+te_i)$, ב-$t=0$. זו
+          הנגזרת הכיוונית בכיוון $e_i$.
+      - text: '$\lim_{h\to0}\frac{f(a+h)-f(a)}{\|h\|}$, כש-$h\in\mathbb{R}^n$'
+        feedback: >-
+          כאן $h$ מתקרב ל-0 מכל הכיוונים, והמנה תלויה בכיוון: כבר ל-$f(x)=x_1$ ב-$a=0$ היא $\frac{h_1}{\|h\|}$, שאין
+          לה גבול. נגזרת חלקית זזה רק לאורך הציר ה-$i$.
+        misconception: MC-c7-partial-others-move
+      - text: '$\lim_{t\to0}\frac{f(a+te_i)-f(a)}{t}$ כש-$t\to0^+$ בלבד'
+        feedback: >-
+          זו הנגזרת החד-צדדית. ל-$f(x,y)=|x|$ ב-$(0,0)$ היא 1, אבל $\frac{\partial f}{\partial x}(0,0)$ אינה קיימת:
+          משמאל המנה $-1$. הגבול בהגדרה דו-צדדי.
+        misconception: MC-c7-one-sided-derivative
+      - text: '$\lim_{x\to a}\frac{f(x)-f(a)}{x_i-a_i}$'
+        feedback: >-
+          כאן $x$ מתקרב ל-$a$ גם בשאר הקואורדינטות, והמנה אינה מוגדרת כש-$x_i=a_i$ ו-$x\ne a$. בנגזרת חלקית כל
+          המשתנים האחרים **קבועים**.
+        misconception: MC-c7-partial-others-move
+
+  - id: Q-7.4-compute
     type: numeric
     objectives: [OBJ-7.4-1]
     level: basic
-    prompt: 'חשבו את הנורמה האוקלידית $\|x\|$ של $x=(1,-2,2)\in\mathbb{R}^3$.'
-    answer: 3
-    tolerance: 0.001
-    correctFeedback: 'נכון: $\|x\|=\sqrt{1^2+(-2)^2+2^2}=\sqrt9=3$.'
-    wrongFeedback: 'הנורמה האוקלידית היא שורש סכום הריבועים של הרכיבים.'
-    commonWrong:
-      - value: 1
-        feedback: 'זה סכום הרכיבים $1-2+2$. אורך אינו יכול לבטל רכיבים זה את זה: מעלים בריבוע.'
-        misconception: MC-c7-norm-sum
-      - value: 5
-        feedback: >-
-          $|1|+|-2|+|2|=5$ הוא סכום הערכים המוחלטים: נורמה אחרת (באינפי מתקדם 1, "נורמה 1"), לא האוקלידית.
-        misconception: MC-c7-norm-sum
-      - value: 9
-        feedback: 'זה $\|x\|^2$. שכחתם להוציא שורש.'
-
-  - id: Q-7.4-componentwise
-    type: twotier
-    objectives: [OBJ-7.4-2]
-    level: basic
-    qualitative: true
     prompt: >-
-      $x_k=\left(x_k^{(1)},\dots,x_k^{(n)}\right)$ סדרה ב-$\mathbb{R}^n$ ו-$a\in\mathbb{R}^n$. נכון או לא נכון:
-      $\|x_k-a\|\to0$ אם ורק אם $x_k^{(i)}\to a^{(i)}$ לכל $i=1,\dots,n$.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: 'נכון. כך מעבירים כל שאלת התכנסות ב-$\mathbb{R}^n$ ל-$n$ שאלות על סדרות של מספרים.'
-      - text: 'לא נכון: צריך גם שהנורמות $\|x_k\|$ יתכנסו'
-        feedback: >-
-          התכנסות של הנורמות נובעת מהתכנסות הרכיבים ($\big|\|x_k\|-\|a\|\big|\le\|x_k-a\|$), ואינה תנאי נוסף.
-    reasons:
-      - text: 'לכל $i$: $\left|x_k^{(i)}-a^{(i)}\right|\le\|x_k-a\|\le\sum_{j=1}^{n}\left|x_k^{(j)}-a^{(j)}\right|$'
-        correct: true
-        feedback: >-
-          בדיוק. האי-שוויון השמאלי נותן את הכיוון "$\Rightarrow$", והימני, עם סכום של $n$ סדרות ששואפות ל-$0$, את
-          "$\Leftarrow$". הימני נובע מאי-שוויון המשולש עם $x-a=\sum_j\left(x^{(j)}-a^{(j)}\right)e_j$.
-      - text: '$\|x_k-a\|=\sum_{i=1}^{n}\left|x_k^{(i)}-a^{(i)}\right|$'
-        feedback: >-
-          זה לא השוויון הנכון: הנורמה האוקלידית היא שורש סכום הריבועים. אבל הסכום הוא חסם עליון, וזה מה שצריך.
-        misconception: MC-c7-norm-sum
-      - text: 'אם הנורמות $\|x_k\|$ מתכנסות ל-$\|a\|$, גם כל רכיב מתכנס'
-        feedback: >-
-          לא: $x_k=\left((-1)^k,0\right)$ מקיימת $\|x_k\|=1$ לכל $k$, והרכיב הראשון אינו מתכנס.
-
-  - id: Q-7.4-limit-norm
-    type: numeric
-    objectives: [OBJ-7.4-2]
-    level: basic
-    prompt: >-
-      $x_k=\left(\frac{3k}{k+1},\ 4+\frac{(-1)^k}{k}\right)\in\mathbb{R}^2$. חשבו את $\lim_{k\to\infty}\|x_k\|$.
-    answer: 5
+      תהי $f(x,y)=x^3y-2xy^2+y$. חשבו את $\frac{\partial f}{\partial y}(1,2)$.
+    answer: -6
     tolerance: 0.001
     correctFeedback: >-
-      נכון. הרכיבים מתכנסים ל-$3$ ול-$4$, ולכן $x_k\to(3,4)$, והנורמה רציפה:
-      $\|x_k\|\to\sqrt{9+16}=5$.
-    wrongFeedback: 'מצאו את הגבול של כל רכיב, ואז את הנורמה של וקטור הגבול.'
+      נכון. $x$ קבוע: $\frac{\partial f}{\partial y}=x^3-4xy+1$, ובנקודה $(1,2)$: $1-8+1$, כלומר $-6$.
+    wrongFeedback: >-
+      גזרו לפי $y$ כש-$x$ קבוע: $x^3y\mapsto x^3$, $-2xy^2\mapsto -4xy$, $y\mapsto1$. אחר כך הציבו $(1,2)$.
+    commonWrong:
+      - value: -2
+        feedback: >-
+          זו $\frac{\partial f}{\partial x}(1,2)=3x^2y-2y^2$, הנגזרת לפי המשתנה האחר.
+        misconception: MC-c7-partial-others-move
+
+  - id: Q-7.4-dir-compute
+    type: numeric
+    objectives: [OBJ-7.4-1]
+    level: basic
+    prompt: >-
+      תהי $f(x,y)=xy^2-x^2$ ו-$a=(2,1)$. חשבו מההגדרה את הנגזרת הכיוונית של $f$ ב-$a$ בכיוון הווקטור $(3,4)$: גזרו
+      את הפרוסה $\varphi(t)=f(a+tv)$ ב-$t=0$, עם וקטור היחידה $v$ בכיוון הזה.
+    answer: 1.4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $v=\left(\tfrac35,\tfrac45\right)$, ו-$\varphi(t)=\left(2+\tfrac35t\right)\left(1+\tfrac45t\right)^2-\left(2+\tfrac35t\right)^2$.
+      לפי כלל המכפלה, $\varphi'(0)=\tfrac35\cdot1+2\cdot2\cdot\tfrac45-2\cdot2\cdot\tfrac35=\tfrac35+\tfrac{16}5-\tfrac{12}5=\tfrac75$.
+    wrongFeedback: >-
+      חלקו את $(3,4)$ באורכו, כתבו את $\varphi(t)$ במפורש, גזרו לפי $t$ והציבו $t=0$.
     commonWrong:
       - value: 7
-        feedback: '$3+4$ הוא סכום הרכיבים; הנורמה האוקלידית היא $\sqrt{3^2+4^2}$.'
-        misconception: MC-c7-norm-sum
-      - value: 25
-        feedback: 'זה $\|(3,4)\|^2$. שכחתם להוציא שורש.'
+        feedback: >-
+          זו התוצאה עם $(3,4)$ עצמו, שאורכו 5, במקום וקטור היחידה $\left(\tfrac35,\tfrac45\right)$: הנגזרת לאורך
+          הווקטור, גדולה פי 5 (טענה 7.4.3 (ב)).
+        misconception: MC-c7-nonunit-direction
+      - value: 1
+        feedback: >-
+          1 הוא $\frac{\partial f}{\partial x}(a)+\frac{\partial f}{\partial y}(a)=-3+4$, כאילו הכיוון היה $(1,1)$:
+          וקטור שאינו הכיוון הנתון וגם אינו באורך 1. הכיוון $\left(\tfrac35,\tfrac45\right)$ קובע את המשקל של כל
+          מחובר.
+        misconception: MC-c7-nonunit-direction
 
-  - id: Q-7.4-open-multi
-    type: multi
-    objectives: [OBJ-7.4-3]
-    level: basic
+  - id: Q-7.4-cone
+    type: twotier
+    objectives: [OBJ-7.4-1]
     qualitative: true
-    prompt: 'אילו מהקבוצות הבאות ב-$\mathbb{R}^2$ פתוחות? סמנו את כולן.'
-    choices:
-      - text: 'העיגול הפתוח $\{(x,y):x^2+y^2<1\}$'
-        correct: true
-        feedback: >-
-          נכון. אם $\|a\|<1$, הכדור ברדיוס $r=1-\|a\|$ סביב $a$ מוכל בעיגול: לפי אי-שוויון המשולש
-          $\|x\|\le\|x-a\|+\|a\|<1$.
-      - text: 'חצי המישור $\{(x,y):x>0\}$'
-        correct: true
-        feedback: 'נכון. סביב $(a,b)$ עם $a>0$ הכדור ברדיוס $a$ מוכל בחצי המישור, כי $|x-a|\le\|(x,y)-(a,b)\|<a$.'
-      - text: '$\mathbb{R}^2$ כולו'
-        correct: true
-        feedback: 'נכון: כל כדור מוכל ב-$\mathbb{R}^2$.'
-      - text: 'העיגול הסגור $\{(x,y):x^2+y^2\le1\}$'
-        feedback: >-
-          הנקודה $(1,0)$ שייכת לו, וכל כדור סביבה מכיל את $\left(1+\frac r2,0\right)$, שאינה בעיגול.
-        misconception: MC-c7-open-ball-everywhere
-      - text: 'ציר ה-$x$, $\{(x,0):x\in\mathbb{R}\}$'
-        feedback: >-
-          כל כדור סביב $(a,0)$ מכיל את $\left(a,\frac r2\right)$, שאינה על הציר. ב-$\mathbb{R}$ הישר פתוח, אבל כאן
-          הוא תת-קבוצה של המישור.
-        misconception: MC-c7-open-ball-everywhere
-
-  - id: Q-7.4-sup-dist
-    type: numeric
-    objectives: [OBJ-7.4-3]
-    level: basic
+    level: mid
     prompt: >-
-      מרחק הסופרמום בין שתי פונקציות רציפות ב-$[0,1]$ הוא $d_\infty(f,g)=\sup_{x\in[0,1]}|f(x)-g(x)|$. חשבו את
-      $d_\infty(f,g)$ עבור $f(x)=x$ ו-$g(x)=x^2$. תשובה מדויקת.
-    answer: 0.25
+      תהי $f(x,y)=\sqrt{x^2+4y^2}$ על $\mathbb{R}^2$. האם $D_vf(0,0)$ קיימת לווקטור יחידה $v$?
+    choices:
+      - text: לא, לאף כיוון
+        correct: true
+        feedback: >-
+          נכון. $f(tv)=|t|\sqrt{v_1^2+4v_2^2}$, והמנה היא $\sqrt{v_1^2+4v_2^2}\cdot\frac{|t|}{t}$: מימין מספר חיובי,
+          ומשמאל מינוס אותו מספר.
+      - text: 'כן, והיא $\sqrt{v_1^2+4v_2^2}$'
+        feedback: >-
+          זה הגבול החד-צדדי $t\to0^+$. ההגדרה דו-צדדית, ומשמאל המנה שלילית. (גם בכיוון $-v$ היה יוצא אותו מספר
+          חיובי, וזה כבר סימן: נגזרת אמיתית מקיימת $D_{-v}f=-D_vf$.)
+        misconception: MC-c7-one-sided-derivative
+      - text: 'כן, והיא 0 בכל כיוון'
+        feedback: >-
+          $f(tv)\to0=f(0,0)$, אבל זו רציפות לאורך הישר, לא נגזרת. המנה $\frac{f(tv)}{t}$ אינה שואפת ל-0: בערך מוחלט
+          היא קבועה ושונה מ-0.
+        misconception: MC-c7-value-vs-derivative
+    reasons:
+      - text: 'המנה היא קבוע חיובי כפול $\frac{|t|}{t}$, והגבולות החד-צדדיים שלה שונים'
+        correct: true
+        feedback: >-
+          בדיוק. לאורך כל ישר דרך הראשית $f$ היא קבוע חיובי כפול $|t|$, הפינה של $|t|$ באינפי 1.
+      - text: 'כי $f(tv)\to f(0,0)$ כש-$t\to0$, ולכן המנה שואפת ל-0'
+        feedback: >-
+          השאיפה של הערכים היא רציפות לאורך הישר. הנגזרת היא הגבול של המנה, שבה מחלקים עוד ב-$t$, והיא כאן בגודל
+          קבוע.
+        misconception: MC-c7-value-vs-derivative
+      - text: 'כי כש-$t>0$ המנה היא $\sqrt{v_1^2+4v_2^2}$, וזה מה שהנגזרת מודדת'
+        feedback: >-
+          זה רק הצד הימני. הנגזרת הכיוונית היא גבול דו-צדדי, וכש-$t<0$ המנה היא מינוס אותו מספר.
+        misconception: MC-c7-one-sided-derivative
+
+  - id: Q-7.4-l1
+    type: multi
+    objectives: [OBJ-7.4-1]
+    level: mid
+    prompt: >-
+      תהי $f(x,y)=|x^2-1|+|y|$. באילו מהנקודות הבאות קיימת $\frac{\partial f}{\partial x}$? סמנו את כל הנכונות.
+    choices:
+      - text: '$(0,1)$'
+        correct: true
+        feedback: >-
+          נכון. ליד $x=0$, $|x^2-1|=1-x^2$, ולכן $f(t,1)=1-t^2+1$, ו-$\frac{\partial f}{\partial x}(0,1)=0$. הערך
+          המוחלט של $y$ אינו מפריע: $y$ קבוע.
+      - text: '$(2,0)$'
+        correct: true
+        feedback: >-
+          נכון. ליד $x=2$, $|x^2-1|=x^2-1$, ולכן $\frac{\partial f}{\partial x}(2,0)=4$. (דווקא
+          $\frac{\partial f}{\partial y}(2,0)$ אינה קיימת: $f(2,t)=3+|t|$.)
+      - text: '$(1,0)$'
+        feedback: >-
+          $f(1+t,0)=|2t+t^2|$, ולמנה $\frac{|2t+t^2|}{t}=|2+t|\,\frac{|t|}{t}$ הגבולות החד-צדדיים $2$ ו-$-2$: אין
+          נגזרת. הנגזרת לפי $x$ קיימת בדיוק כש-$x\ne\pm1$, בלי קשר ל-$y$.
+        misconception: MC-c7-one-sided-derivative
+      - text: '$(-1,5)$'
+        feedback: >-
+          $f(-1+t,5)=|t^2-2t|+5$, והמנה $|t-2|\,\frac{|t|}{t}$ שואפת ל-$2$ מימין ול-$-2$ משמאל. ה-$y$ אינו משנה דבר.
+        misconception: MC-c7-one-sided-derivative
+
+  - id: Q-7.4-opposite
+    type: numeric
+    objectives: [OBJ-7.4-1, OBJ-7.4-2]
+    level: mid
+    prompt: >-
+      ידוע ש-$D_vf(a)=3$ עבור $v=\left(\tfrac35,\tfrac45\right)$. חשבו את הנגזרת של $f$ ב-$a$ לאורך הווקטור
+      $w=(-6,-8)$, כלומר $\lim_{t\to0}\frac{f(a+tw)-f(a)}{t}$.
+    answer: -30
     tolerance: 0.001
     correctFeedback: >-
-      נכון: $x-x^2$ מקבלת מקסימום ב-$x=\frac12$, שם ערכה $\frac14$. ב-$d_\infty$, $f_n\to f$ פירושו בדיוק התכנסות
-      במידה שווה (שיעור 4.2).
-    wrongFeedback: 'מצאו את המקסימום של $|x-x^2|$ בקטע.'
+      נכון. $w=10\cdot(-v)$. לפי טענה 7.4.3 (א) $D_{-v}f(a)=-3$, ולפי (ב) עם $\lambda=10$ הנגזרת לאורך $w$ היא
+      $10\cdot(-3)=-30$. במונחי הפרוסה: $f(a+tw)=\varphi(-10t)$, וכלל השרשרת נותן $-10\,\varphi'(0)$.
+    wrongFeedback: >-
+      כתבו את $w$ ככפולה של וקטור יחידה: $w=\lambda u$ עם $\lambda=\|w\|$. מהו $u$ ביחס ל-$v$?
     commonWrong:
-      - value: 0.166666666667
+      - value: 30
         feedback: >-
-          $\int_0^1(x-x^2)\,dx=\frac16$ הוא מרחק אחר, "מרחק האינטגרל". כאן לוקחים את ההפרש הגדול ביותר.
-      - value: 0
-        feedback: 'בקצוות ההפרש $0$, אבל הסופרמום נלקח על כל הקטע.'
+          הכיוון של $w$ הפוך לזה של $v$. לפי טענה 7.4.3 (א), הגבול הדו-צדדי נותן $D_{-v}f(a)=-D_vf(a)$, ולכן הסימן
+          מתחלף.
+        misconception: MC-c7-one-sided-derivative
+      - value: -3
+        feedback: >-
+          זו $D_{-v}f(a)$, הנגזרת בכיוון של $w$. אבל השאלה היא על הנגזרת **לאורך** $w$, שאורכו 10, והיא גדולה פי 10
+          (טענה 7.4.3 (ב)).
+        misconception: MC-c7-nonunit-direction
 
-  - id: Q-7.4-cs-max
-    type: numeric
-    objectives: [OBJ-7.4-1]
+  - id: Q-7.4-mean-value
+    type: mc
+    objectives: [OBJ-7.4-2]
+    qualitative: true
     level: mid
     prompt: >-
-      מהו הערך הגדול ביותר של $2a+3b+6c$ כאשר $a^2+b^2+c^2=1$?
-    answer: 7
+      ל-$f:\mathbb{R}^2\to\mathbb{R}$ הנגזרת החלקית $\frac{\partial f}{\partial x}(x,y)$ קיימת ושווה 0 בכל נקודה של
+      $\mathbb{R}^2$. (שום דבר לא ידוע על $\frac{\partial f}{\partial y}$ ולא על רציפות.) מה נובע בוודאות?
+    choices:
+      - text: '$f(x,y)=f(0,y)$ לכל $(x,y)$'
+        correct: true
+        feedback: >-
+          נכון. לפי למה 7.4.5 על הקטע האופקי מ-$(0,y)$ ל-$(x,y)$: $\partial_xf$ קיימת בכל נקודה שלו, ולכן
+          $s\mapsto f(s,y)$ רציפה עליו, ו-$f(x,y)-f(0,y)=x\,\partial_xf(\theta x,y)=0$.
+      - text: '$f$ קבועה'
+        feedback: >-
+          $f(x,y)=y$ מקיימת $\partial_xf=0$ בכל מקום ואינה קבועה. הנגזרת לפי $x$ רואה רק ישרים אופקיים.
+        misconception: MC-c7-partial-zero-constant
+      - text: 'לא נובע דבר, כי לא נתון ש-$f$ רציפה'
+        feedback: >-
+          הרציפות שצריך היא רק של $s\mapsto f(s,y)$, והיא נובעת מקיום $\partial_xf$ בכל נקודה (גזירה גוררת רציפה
+          במשתנה אחד). זו למה 7.4.5 (ב).
+        misconception: MC-c7-mvl-needs-more
+      - text: '$f(x,y)=f(x,0)$ לכל $(x,y)$'
+        feedback: >-
+          זה היה נובע מ-$\partial_yf=0$, לא מ-$\partial_xf=0$. עם $f(x,y)=y$: $f(0,1)=1\ne0=f(0,0)$.
+        misconception: MC-c7-partial-others-move
+
+  - id: Q-7.4-mvl-theta
+    type: numeric
+    objectives: [OBJ-7.4-2]
+    level: basic
+    prompt: >-
+      תהי $f(x,y)=x^3+y$. לפי למה 7.4.5 על הקטע מ-$a=(0,1)$ ל-$(2,1)$, כלומר עם $t=2$ ו-$i=1$, יש $\theta\in(0,1)$
+      עם $f(2,1)-f(0,1)=2\,\partial_xf(2\theta,1)$. מצאו את $\theta$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2,
+      2sqrt(3) או e-1).
+    answer: 0.5773502691896258
     tolerance: 0.001
     correctFeedback: >-
-      נכון. לפי קושי-שוורץ $2a+3b+6c=\langle(2,3,6),(a,b,c)\rangle\le\|(2,3,6)\|\cdot1=\sqrt{49}=7$, ויש שוויון
-      ב-$(a,b,c)=\frac17(2,3,6)$, כפולה של $(2,3,6)$.
-    wrongFeedback: 'כתבו את הביטוי כמכפלה פנימית של $(2,3,6)$ ו-$(a,b,c)$ והפעילו את קושי-שוורץ.'
+      נכון. $f(2,1)-f(0,1)=9-1=8$ ו-$\partial_xf(x,y)=3x^2$, ולכן $8=2\cdot3(2\theta)^2=24\theta^2$, $\theta^2=\frac13$,
+      ו-$\theta=\frac1{\sqrt3}$, היחיד בקטע $(0,1)$.
+    wrongFeedback: >-
+      חשבו את שני הצדדים: $f(2,1)-f(0,1)$, ו-$\partial_xf$ בנקודה $(2\theta,1)$. פתרו את המשוואה ב-$\theta$, ובחרו
+      את הפתרון שבקטע $(0,1)$.
     commonWrong:
-      - value: 11
+      - value: 0.3333333333333333
         feedback: >-
-          $2+3+6$ מתקבל ב-$a=b=c=1$, אבל אז $a^2+b^2+c^2=3\ne1$.
-        misconception: MC-c7-norm-sum
-      - value: 49
-        feedback: 'זה $\|(2,3,6)\|^2$; החסם הוא $\|(2,3,6)\|=7$.'
+          זה $\theta^2$. המשוואה היא $24\theta^2=8$, ולכן $\theta=\sqrt{\tfrac13}$.
+      - value: 1.1547005383792515
+        feedback: >-
+          זו נקודת הביניים $\xi=2\theta=\frac2{\sqrt3}$ על ציר ה-$x$, לא $\theta$. בלמה $\theta$ הוא החלק היחסי של
+          הקטע, ולכן הוא בין 0 ל-1.
 
-  - id: Q-7.4-cs-equality
-    type: mc
-    objectives: [OBJ-7.4-1]
-    level: mid
-    qualitative: true
-    prompt: >-
-      עם $\langle x,y\rangle=\sum_i x_iy_i$: מתי מתקיים שוויון $|\langle x,y\rangle|=\|x\|\,\|y\|$ עבור $x,y\in\mathbb{R}^n$?
-    choices:
-      - text: 'בדיוק כשאחד הווקטורים הוא כפולה של השני'
-        correct: true
-        feedback: >-
-          נכון. אם $y\ne0$, הפונקציה $\varphi(t)=\|x-ty\|^2$ מקבלת את הערך $0$ בדיוק כש-$x=ty$, וזה המקרה שבו
-          הדיסקרימיננטה מתאפסת.
-      - text: 'רק כש-$x=y$'
-        feedback: >-
-          $x=(1,2)$ ו-$y=(-2,-4)$: $|\langle x,y\rangle|=10=\sqrt5\cdot\sqrt{20}$. כל כפולה, גם שלילית, נותנת שוויון.
-        misconception: MC-c7-cs-equality-equal
-      - text: 'כש-$x$ ו-$y$ מאונכים, $\langle x,y\rangle=0$'
-        feedback: >-
-          אז אגף שמאל $0$, ואגף ימין $0$ רק אם אחד מהם $0$. ל-$(1,0)$ ו-$(0,1)$: $0<1$. ניצבות היא המקרה הרחוק ביותר
-          משוויון.
-      - text: 'אף פעם, האי-שוויון תמיד חזק'
-        feedback: 'ל-$y=x\ne0$: $\langle x,x\rangle=\|x\|^2$, שוויון.'
-        misconception: MC-c7-cs-equality-equal
-
-  - id: Q-7.4-triangle-rank
-    type: rank
-    objectives: [OBJ-7.4-1]
-    level: mid
-    prompt: 'הוכחה של אי-שוויון המשולש $\|x+y\|\le\|x\|+\|y\|$ ב-$\mathbb{R}^n$ בעזרת קושי-שוורץ.'
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: expand
-        label: '$\|x+y\|^2=\sum_i(x_i+y_i)^2=\|x\|^2+2\langle x,y\rangle+\|y\|^2$.'
-      - id: cs
-        label: 'את המחובר האמצעי חוסמים בקושי-שוורץ: $2\langle x,y\rangle\le2|\langle x,y\rangle|\le2\|x\|\,\|y\|$.'
-      - id: square
-        label: 'לכן $\|x+y\|^2\le\|x\|^2+2\|x\|\,\|y\|+\|y\|^2=\left(\|x\|+\|y\|\right)^2$.'
-      - id: root
-        label: 'שני האגפים אי-שליליים, והשורש עולה, ולכן $\|x+y\|\le\|x\|+\|y\|$.'
-    order: [expand, cs, square, root]
-    correctFeedback: >-
-      נכון. ממנו נובע אי-שוויון המשולש למרחק: $\|x-z\|\le\|x-y\|+\|y-z\|$ (מציבים $x-y$ ו-$y-z$). זו אחת משלוש
-      האקסיומות של מטריקה שבהן פותח אינפי מתקדם 1.
-    wrongFeedback: 'פתחו את הריבוע, חסמו את המחובר האמצעי בקושי-שוורץ, זהו ריבוע של סכום, ורק בסוף הוציאו שורש.'
-
-  - id: Q-7.4-norms-compare
-    type: mc
-    objectives: [OBJ-7.4-1]
-    level: mid
-    qualitative: true
-    prompt: >-
-      עבור $x\in\mathbb{R}^n$ נסמן $\|x\|_\infty=\max_i|x_i|$. איזה מהבאים נכון לכל $x\in\mathbb{R}^n$?
-    choices:
-      - text: '$\|x\|_\infty\le\|x\|\le\sqrt n\,\|x\|_\infty$'
-        correct: true
-        feedback: >-
-          נכון. $\max_i x_i^2\le\sum_i x_i^2\le n\max_i x_i^2$, ומוציאים שורש. לכן $\|x_k-a\|\to0$ אם ורק אם
-          $\|x_k-a\|_\infty\to0$: שתי הנורמות נותנות אותן סדרות מתכנסות. באינפי מתקדם 1 זו "שקילות ליפשיץ".
-      - text: '$\|x\|\le\|x\|_\infty$'
-        feedback: 'ל-$x=(1,1)$: $\|x\|=\sqrt2>1=\|x\|_\infty$.'
-      - text: '$\|x\|=|x_1|+\dots+|x_n|$, ולכן $\|x\|\le n\|x\|_\infty$ ואין חסם טוב יותר'
-        feedback: >-
-          $\|x\|$ אינו סכום הערכים המוחלטים; הוא שורש סכום הריבועים, והחסם הוא $\sqrt n\,\|x\|_\infty$, הדוק
-          ב-$x=(1,\dots,1)$.
-        misconception: MC-c7-norm-sum
-      - text: '$\|x\|=\|x\|_\infty$ ב-$\mathbb{R}^2$'
-        feedback: 'ל-$(3,-4)$: $\|x\|=5$ ו-$\|x\|_\infty=4$.'
-
-  - id: Q-7.4-bw
+  - id: Q-7.4-endpoint
     type: twotier
     objectives: [OBJ-7.4-2]
-    level: mid
     qualitative: true
-    prompt: 'נכון או לא נכון: לכל סדרה חסומה ב-$\mathbb{R}^2$ יש תת-סדרה מתכנסת.'
-    choices:
-      - text: נכון
-        correct: true
-        feedback: 'נכון: בולצאנו-ויירשטראס ב-$\mathbb{R}^n$. "חסומה" פירושו $\|x_k\|\le M$ לכל $k$.'
-      - text: 'לא נכון: זה נכון רק ב-$\mathbb{R}$'
-        feedback: 'כל רכיב של סדרה חסומה הוא סדרה חסומה של מספרים, ושני שימושים במשפט מ-$\mathbb{R}$ מספיקים.'
-    reasons:
-      - text: 'בוחרים תת-סדרה $x_{k_j}$ שבה הרכיב הראשון מתכנס, ו**מתוכה** תת-סדרה שבה גם הרכיב השני מתכנס; לפי ההתכנסות לפי רכיבים, התת-סדרה האחרונה מתכנסת'
-        correct: true
-        feedback: >-
-          בדיוק. תת-סדרה של סדרה מתכנסת מתכנסת לאותו גבול, ולכן ברכיב הראשון ההתכנסות נשמרת. ב-$\mathbb{R}^n$ חוזרים
-          על הצעד $n$ פעמים.
-      - text: 'בוחרים תת-סדרה שבה הרכיב הראשון מתכנס ותת-סדרה (אחרת) שבה הרכיב השני מתכנס'
-        feedback: >-
-          התת-סדרות יכולות להשתמש באינדקסים זרים: אם לרכיב הראשון נבחרו האינדקסים הזוגיים ולשני האי-זוגיים, הזוגות
-          $\left(x^{(1)}_{2j},x^{(2)}_{2j+1}\right)$ אינם איברים של הסדרה. צריך תת-סדרה **אחת** של הווקטורים.
-        misconception: MC-c7-bw-separate-subsequences
-      - text: 'סדרה חסומה ב-$\mathbb{R}^2$ מתכנסת'
-        feedback: '$x_k=\left((-1)^k,0\right)$ חסומה ואינה מתכנסת. המשפט מבטיח רק תת-סדרה.'
-
-  - id: Q-7.4-subseq-multi
-    type: multi
-    objectives: [OBJ-7.4-2]
-    level: mid
-    prompt: 'לאילו מהסדרות הבאות ב-$\mathbb{R}^2$ יש תת-סדרה מתכנסת? סמנו את כולן.'
-    choices:
-      - text: '$x_k=\left((-1)^k,\ \sin k\right)$'
-        correct: true
-        feedback: 'נכון: $\|x_k\|\le\sqrt2$, ולפי בולצאנו-ויירשטראס ב-$\mathbb{R}^2$ יש תת-סדרה מתכנסת.'
-      - text: '$x_k=\left(\cos k,\ k^{(-1)^k}\right)$'
-        correct: true
-        feedback: >-
-          נכון, אף שהסדרה אינה חסומה (ל-$k$ זוגי הרכיב השני $k$). התת-סדרה של האי-זוגיים,
-          $\left(\cos k,\frac1k\right)$, חסומה, ולה יש תת-סדרה מתכנסת. חסימות היא תנאי מספיק, לא הכרחי.
-      - text: '$x_k=\left(k,\ \frac1k\right)$'
-        feedback: >-
-          בכל תת-סדרה הרכיב הראשון שואף לאינסוף, ולכן אף תת-סדרה אינה מתכנסת.
-      - text: '$x_k=\left((-1)^kk,\ 0\right)$'
-        feedback: '$\|x_k\|=k\to\infty$ לאורך כל תת-סדרה, ולכן אין תת-סדרה מתכנסת.'
-
-  - id: Q-7.4-not-open-closed
-    type: twotier
-    objectives: [OBJ-7.4-3]
-    level: mid
-    qualitative: true
-    prompt: 'נכון או לא נכון: קבוצה ב-$\mathbb{R}$ שאינה פתוחה היא סגורה.'
-    choices:
-      - text: לא נכון
-        correct: true
-        feedback: 'נכון. "פתוחה" ו"סגורה" אינן הפכים.'
-      - text: נכון
-        feedback: '$[0,1)$ אינה פתוחה ואינה סגורה.'
-        misconception: MC-c7-not-open-is-closed
-    reasons:
-      - text: '$[0,1)$ אינה פתוחה (אין קטע סביב $0$ בתוכה) ואינה סגורה (הסדרה $1-\frac1n$ בתוכה מתכנסת ל-$1$, שאינו בה)'
-        correct: true
-        feedback: >-
-          בדיוק. ובכיוון השני, $\mathbb{R}$ והקבוצה הריקה גם פתוחות וגם סגורות. באינפי מתקדם 1 תכריעו את ארבע
-          האפשרויות במרחבים כלליים.
-      - text: 'סגורה מוגדרת כ"לא פתוחה"'
-        feedback: 'סגורה מוגדרת כקבוצה שהמשלים שלה פתוח; באופן שקול, כזו שמכילה את גבולות הסדרות המתכנסות שלה.'
-        misconception: MC-c7-not-open-is-closed
-      - text: 'כל קבוצה ב-$\mathbb{R}$ היא איחוד של קטעים, ולכן פתוחה או סגורה'
-        feedback: '$\mathbb{Q}$ אינה פתוחה ואינה סגורה, ו-$[0,1)$ היא קטע אחד שאינו פתוח ואינו סגור.'
-        misconception: MC-c7-not-open-is-closed
-
-  - id: Q-7.4-sup-uniform
-    type: twotier
-    objectives: [OBJ-7.4-3]
-    level: mid
-    qualitative: true
-    prompt: >-
-      נכון או לא נכון: עבור $f_n(x)=x^n$ ב-$[0,1)$ מתקיים $\sup_{x\in[0,1)}|f_n(x)-0|\to0$.
-    choices:
-      - text: לא נכון
-        correct: true
-        feedback: 'נכון. ההתכנסות ל-$0$ היא נקודתית ולא במידה שווה ב-$[0,1)$.'
-      - text: נכון
-        feedback: '$x^n\to0$ לכל $x\in[0,1)$, אבל לכל $n$ יש $x$ קרוב ל-$1$ עם $x^n>\frac12$.'
-        misconception: MC-c7-pointwise-is-sup-close
-    reasons:
-      - text: 'לכל $n$: $\sup_{[0,1)}x^n=1$, כי $x^n\to1$ כש-$x\to1^-$'
-        correct: true
-        feedback: >-
-          בדיוק. המרחק $d_\infty(f_n,0)=1$ לכל $n$, ולכן $f_n$ אינה מתכנסת ל-$0$ במרחק הסופרמום, כלומר לא במידה שווה
-          (שיעור 4.2). לעומת זאת ב-$\left[0,\frac12\right]$ המרחק $2^{-n}\to0$.
-      - text: 'לכל $x$ קבוע $x^n\to0$, ולכן גם הסופרמום שואף ל-$0$'
-        feedback: 'זו התכנסות נקודתית; את הסופרמום לוקחים לפני הגבול, וה-$x$ הגרוע זז עם $n$.'
-        misconception: MC-c7-pointwise-is-sup-close
-      - text: 'הסופרמום הוא $0$ כי $1\notin[0,1)$'
-        feedback: 'סופרמום אינו מקסימום: $1$ אינו מתקבל, אבל $x^n$ מתקרבת אליו כרצוננו.'
-
-  - id: Q-7.4-cs-proof
-    type: twotier
-    objectives: [OBJ-7.4-1]
     level: exam
-    qualitative: true
     prompt: >-
-      $x,y\in\mathbb{R}^n$, $y\ne0$, ו-$\varphi(t)=\|x-ty\|^2=\|y\|^2t^2-2\langle x,y\rangle t+\|x\|^2$. נכון או לא
-      נכון: מכך ש-$\varphi(t)\ge0$ לכל $t\in\mathbb{R}$ נובע $\langle x,y\rangle^2\le\|x\|^2\|y\|^2$.
+      תהי $f(x,y)=x$ כש-$x\ne2$, ו-$f(2,y)=0$ לכל $y$. על הקטע מ-$(0,0)$ ל-$(2,0)$ הנגזרת $\partial_xf$ קיימת בכל
+      נקודה פנימית ושווה 1. האם יש $\theta\in(0,1)$ עם $f(2,0)-f(0,0)=2\,\partial_xf(2\theta,0)$?
     choices:
-      - text: נכון
-        correct: true
-        feedback: 'נכון: זו ההוכחה של אי-שוויון קושי-שוורץ.'
-      - text: 'לא נכון: צריך גם ש-$\langle x,y\rangle\ge0$'
-        feedback: 'הסימן של $\langle x,y\rangle$ לא משנה: הוא מופיע בריבוע בדיסקרימיננטה.'
-    reasons:
-      - text: 'לפולינום ריבועי עם מקדם מוביל חיובי שאינו שלילי בשום מקום יש לכל היותר שורש ממשי אחד, ולכן הדיסקרימיננטה $4\langle x,y\rangle^2-4\|x\|^2\|y\|^2\le0$'
+      - text: לא
         correct: true
         feedback: >-
-          בדיוק. דרך שנייה: מציבים את נקודת המינימום $t_0=\frac{\langle x,y\rangle}{\|y\|^2}$ ומקבלים
-          $0\le\varphi(t_0)=\|x\|^2-\frac{\langle x,y\rangle^2}{\|y\|^2}$.
-      - text: 'כל המקדמים של $\varphi$ אי-שליליים'
-        feedback: 'המקדם $-2\langle x,y\rangle$ שלילי כש-$\langle x,y\rangle>0$. אי-שליליות של $\varphi$ אינה עוברת למקדמים.'
-      - text: '$\varphi(0)=\|x\|^2\ge0$'
-        feedback: 'ערך אחד לא אומר דבר על $\langle x,y\rangle$. צריך ש-$\varphi\ge0$ **לכל** $t$.'
-
-  - id: Q-7.4-intersection
-    type: twotier
-    objectives: [OBJ-7.4-3]
-    level: exam
-    qualitative: true
-    prompt: >-
-      נכון או לא נכון: אם $U_1,U_2,U_3,\dots$ קבוצות פתוחות ב-$\mathbb{R}$, אז $\bigcap_{k=1}^{\infty}U_k$ פתוחה.
-    choices:
-      - text: לא נכון
-        correct: true
-        feedback: 'נכון. רק חיתוך של מספר **סופי** של קבוצות פתוחות פתוח בהכרח.'
-      - text: נכון
-        feedback: '$\bigcap_{k}\left(-\frac1k,\frac1k\right)=\{0\}$, ונקודה אינה קבוצה פתוחה ב-$\mathbb{R}$.'
-        misconception: MC-c7-intersection-open
+          נכון. האגף השמאלי הוא $0-0=0$, והימני $2\cdot1=2$ לכל $\theta\in(0,1)$.
+      - text: 'כן, למשל $\theta=\frac12$'
+        feedback: >-
+          $\partial_xf(1,0)=1$, ולכן האגף הימני הוא 2, ואילו $f(2,0)-f(0,0)=0$. הנגזרת בפנים הקטע אינה מספיקה: הלמה
+          צריכה גם רציפות של הפרוסה עד הקצה.
+        misconception: MC-c7-mvl-interior-only
     reasons:
-      - text: '$\bigcap_{k=1}^{\infty}\left(-\frac1k,\frac1k\right)=\{0\}$: הרדיוס שעובד עבור $0$ בכל $U_k$ הוא $\frac1k$, והמינימום על אינסוף $k$-ים אינו חיובי'
+      - text: 'הפרוסה $s\mapsto f(s,0)$ אינה רציפה ב-$s=2$, ו-$\partial_xf(2,0)$ אינה קיימת: ההנחות של למה 7.4.5 אינן מתקיימות, לא של (א) ולא של (ב)'
         correct: true
         feedback: >-
-          בדיוק. בחיתוך סופי לוקחים $r=\min(r_1,\dots,r_m)>0$; באינסוף קבוצות האינפימום של הרדיוסים יכול להיות $0$.
-          (בכיוון השני, איחוד של כל משפחה של קבוצות פתוחות פתוח.)
-      - text: 'בכל $U_k$ יש כדור סביב כל נקודה של החיתוך, ולכן יש כדור בחיתוך'
-        feedback: 'הכדורים שונים בכל $U_k$; צריך כדור **אחד** שמוכל בכולן, והרדיוסים יכולים לשאוף ל-$0$.'
-        misconception: MC-c7-intersection-open
-      - text: 'החיתוך של קבוצות פתוחות הוא תמיד ריק'
-        feedback: '$(0,2)\cap(1,3)=(1,2)$ פתוח ולא ריק, ובדוגמה הנכונה החיתוך $\{0\}$.'
+          בדיוק. (א) דורשת רציפות על הקטע הסגור, ו-(ב) נותנת אותה רק כשהנגזרת קיימת גם בקצוות. כאן $f(s,0)\to2$
+          כש-$s\to2^-$, והערך 0.
+      - text: 'למה 7.4.5 צריכה ש-$f$ תהיה רציפה בכל המישור, ו-$f$ אינה רציפה על הישר $x=2$'
+        feedback: >-
+          הלמה אינה דורשת דבר מחוץ לקטע: רק את הפרוסה $s\mapsto f(s,0)$. הבעיה היא בנקודה אחת של הקטע, הקצה $s=2$.
+        misconception: MC-c7-mvl-needs-more
+      - text: 'משפט לגרנז׳ חל רק על פונקציות של משתנה אחד, ו-$f$ היא פונקציה של שני משתנים'
+        feedback: >-
+          הלמה מפעילה את משפט לגרנז' בדיוק על פונקציה של משתנה אחד, הפרוסה $s\mapsto f(s,0)$. לפרוסות רציפות שגזירות
+          בפנים היא עובדת, גם כש-$f$ של שני משתנים.
+        misconception: MC-c7-partial-others-move

@@ -1,0 +1,541 @@
+# Workbook of lesson 7.11 — polar coordinates, differentiation rules and Euler's theorem.
+# Objectives (src/course.ts):
+#   OBJ-7.11-1  compute derivatives of compositions, including the passage to polar coordinates
+#   OBJ-7.11-2  use the chain rule to prove differentiation rules and identities, such as Euler's theorem
+# Ported from advinfilab workbook/ch5/5-5.yaml: W-5.5-03 → 03, 05 → 04, 06 → 06, 09 → 09, 10 → 10 (the bound on the
+# unit circle now comes from the parametrized circle and infilab 5.4.1, not from compactness), c1 → c1 (the bound on
+# the sphere now from Bolzano–Weierstrass in ℝⁿ, 7.1.7; source re-opened). New: 01, 02, 05, 07, 08, c2.
+# Numbers recomputed with sympy on 2026-12-09: W-01 g = r²(cos²θ + cos θ sin θ), at (2, π/2) ∂rg = 0, ∂θg = −4, without
+# the factor r −2; W-02 ∇(fg) = (−1,1,12), ∇(f/g) = (−1,−5,−12), reversed numerator (1,5,12) (checked on
+# f = 3 + (x−1) + 2y, g = −1 + y + 4(z−2)); W-03 at (0.7,−1.3): (ב) ⟨x,∇f⟩ = −0.677285 = −f, (ד) 3.10184 = (3/2)·2.06789;
+# W-04 g = r² sin 2θ, ∂rg = 2√2, ∂θg = 0, ∇f(1,1) = (2,2); W-05 g = r³cos θ is f = x(x²+y²), at (1, π/2) ∂rg = 0,
+# ∂θg = −1, ∇f(0,1) = (1,0); W-06 x²/3 + 7y²/16: f(3,4) = 10, ∂ₓ = 2, ∂_y = 7/2, f(6,8) = 40, ∂ₓf(6,8) = 4; W-08
+# xy/(x²+y²): g = (sin 2θ)/2, ∂θg = cos 2θ, r²‖∇f‖² = cos²2θ; W-09 ∂θg = x∂_yf − y∂ₓf (sign checked); W-10
+# (x⁴+y⁴)/(x²+y²) on the unit circle between 1/2 and 1; c1 s = 3/2 at (0.03,−0.04): ‖∇‖x‖^s‖ = 1.5√0.05 = 0.33541;
+# c2 f = x²y + 3x: g₁ = 2xy/3 + 3, g₂ = x²/3, x g₁ + y g₂ = f; for x²y (degree 3) g₁ = 2xy/3 = ∂ₓf/3.
+# Challenge sources opened on 2026-12-09: c1 — the MA2321 Michaelmas 2015 Assignment 2 PDF (its text read: Question 4
+# (a)–(b)); c2 — the MA-570 (K. Kubota, 1999) page "Exercises: Chapter 2, Section 4", exercise 35 (Spivak 2-35; the
+# formulas, which the page shows as images, read from the images ch2d94–ch2d101).
+lesson: '7.11'
+practice:
+  - id: W-7.11-01
+    level: basic
+    objectives: [OBJ-7.11-1]
+    prompt: >-
+      $f(x,y)=x^2+xy$, ו-$g(r,\theta)=f(r\cos\theta,r\sin\theta)$. חשבו את $\partial_rg$ ואת $\partial_\theta g$ בנקודה
+      $(r,\theta)=(2,\frac\pi2)$ בעזרת טענה 7.11.1, ובדקו בהצבה.
+    answer: >-
+      $\partial_rg=0$ ו-$\partial_\theta g=-4$.
+    solution:
+      - kind: step
+        text: >-
+          **הנקודה קודם:** $P(2,\frac\pi2)=(2\cos\frac\pi2,\ 2\sin\frac\pi2)=(0,2)$. $f$ פולינום, ולכן דיפרנציאבילית
+          (מסקנה 7.8.3), עם $\nabla f=(2x+y,\ x)$, כלומר $\nabla f(0,2)=(2,0)$.
+      - kind: computation
+        text: >-
+          לפי 7.11.1(א), עם $\cos\frac\pi2=0$ ו-$\sin\frac\pi2=1$: $\partial_rg=0\cdot2+1\cdot0=0$, ו-
+          $\partial_\theta g=-2\cdot1\cdot2+2\cdot0\cdot0=-4$.
+      - kind: check
+        text: >-
+          בהצבה: $g=r^2\cos^2\theta+r^2\cos\theta\sin\theta$, ולכן $\partial_rg=2r(\cos^2\theta+\cos\theta\sin\theta)=0$
+          ב-$\theta=\frac\pi2$, ו-$\partial_\theta g=r^2(-2\cos\theta\sin\theta+\cos^2\theta-\sin^2\theta)=4\cdot(0+0-1)=-4$.
+          מי ששוכח את הגורם $r$ בנגזרת של $r\cos\theta$ לפי $\theta$ מקבל $-2$. $\partial_rg=0$ כי ב-$(0,2)$ הגרדיאנט
+          $(2,0)$ ניצב לכיוון הרדיאלי $(0,1)$.
+      - kind: result
+        text: >-
+          $\partial_rg(2,\frac\pi2)=0$, $\partial_\theta g(2,\frac\pi2)=-4$.
+
+  - id: W-7.11-02
+    level: basic
+    objectives: [OBJ-7.11-2]
+    prompt: >-
+      $f,g:\mathbb{R}^3\to\mathbb{R}$ דיפרנציאביליות בנקודה $a=(1,0,2)$, עם $f(a)=3$, $\nabla f(a)=(1,2,0)$, $g(a)=-1$
+      ו-$\nabla g(a)=(0,1,4)$. חשבו את $\nabla(fg)(a)$ ואת $\nabla\frac fg(a)$.
+    answer: >-
+      $\nabla(fg)(a)=(-1,1,12)$ ו-$\nabla\frac fg(a)=(-1,-5,-12)$.
+    solution:
+      - kind: theorem
+        text: >-
+          לפי טענה 7.11.2(ב), $\nabla(fg)(a)=g(a)\nabla f(a)+f(a)\nabla g(a)$; ולפי 7.11.2(ג), שחלה כי $g(a)=-1\ne0$,
+          $\nabla\frac fg(a)=\frac{g(a)\nabla f(a)-f(a)\nabla g(a)}{g(a)^2}$.
+      - kind: computation
+        text: >-
+          $\nabla(fg)(a)=-1\cdot(1,2,0)+3\cdot(0,1,4)=(-1,1,12)$.
+      - kind: computation
+        text: >-
+          $g(a)^2=1$, ולכן $\nabla\frac fg(a)=-1\cdot(1,2,0)-3\cdot(0,1,4)=(-1,-5,-12)$.
+      - kind: check
+        text: >-
+          על פונקציות קונקרטיות עם אותם נתונים, $f=3+(x-1)+2y$ ו-$g=-1+y+4(z-2)$, חישוב ישיר של הנגזרות החלקיות
+          ב-$(1,0,2)$ נותן אותם שני וקטורים. מי שהופך את הסדר במונה מקבל $(1,5,12)$, הנגדי. ושימו לב לסימן של $g(a)$:
+          הוא נכנס למונה, אבל במכנה מופיע $g(a)^2>0$.
+      - kind: result
+        text: >-
+          $\nabla(fg)(a)=(-1,1,12)$, $\nabla\frac fg(a)=(-1,-5,-12)$.
+
+  - id: W-7.11-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.11-2]
+    prompt: >-
+      אילו מהפונקציות הבאות (על $\mathbb{R}^2\setminus\{0\}$) הומוגניות, ומאיזו דרגה? לכל הומוגנית ודיפרנציאבילית, כתבו
+      מה אומר עליה משפט אוילר, ובדקו אותו ישירות באחת מהן.
+
+      (א) $x^2y-3y^3$. (ב) $\frac1{\sqrt{x^2+y^2}}$. (ג) $x+y^2$. (ד) $|x|^{3/2}+|y|^{3/2}$.
+    answer: >-
+      (א) דרגה 3; (ב) דרגה $-1$; (ג) אינה הומוגנית; (ד) דרגה $\frac32$.
+    solution:
+      - kind: definition
+        text: >-
+          לפי הגדרה 7.11.3, צריך $f(tx,ty)=t^kf(x,y)$ לכל $t>0$ ולכל $(x,y)\ne0$, עם אותו $k$.
+      - kind: step
+        text: >-
+          (א) $(tx)^2(ty)-3(ty)^3=t^3(x^2y-3y^3)$: דרגה 3. (ב) $\frac1{\sqrt{t^2(x^2+y^2)}}=t^{-1}\frac1{\sqrt{x^2+y^2}}$, כי
+          $\sqrt{t^2}=t$ ל-$t>0$: דרגה $-1$. (ד) $|tx|^{3/2}=t^{3/2}|x|^{3/2}$: דרגה $\frac32$.
+      - kind: step
+        text: >-
+          (ג) אינה הומוגנית: $f(t,0)=t=t^1f(1,0)$ דורש $k=1$, ו-$f(0,t)=t^2=t^2f(0,1)$ דורש $k=2$.
+      - kind: theorem
+        text: >-
+          (א), (ב), (ד) דיפרנציאביליות מחוץ לראשית: לנגזרות החלקיות שלהן יש נוסחאות רציפות שם (ב-(ד): $|s|^{3/2}$ גזירה
+          על $\mathbb{R}$, עם הנגזרת הרציפה $\frac32\operatorname{sgn}(s)|s|^{1/2}$), ולפי מסקנה 7.8.3 הן דיפרנציאביליות. לפי
+          משפט 7.11.4(א): $x\,\partial_xf+y\,\partial_yf$ שווה $3f$, $-f$ ו-$\frac32f$.
+      - kind: computation
+        text: >-
+          בדיקה ב-(ב): עם $\rho=\sqrt{x^2+y^2}$, $\partial_xf=-\frac x{\rho^3}$ ו-$\partial_yf=-\frac y{\rho^3}$, ולכן
+          $x\,\partial_xf+y\,\partial_yf=-\frac{x^2+y^2}{\rho^3}=-\frac1\rho=-f$.
+      - kind: check
+        text: >-
+          בדיקה מספרית ב-$(0.7,-1.3)$ (בדיקה, לא הוכחה): ב-(ב) $x\,\partial_xf+y\,\partial_yf=-0.677285$, ו-$f=0.677285$;
+          ב-(ד) $3.10184$, ו-$f=2.06789$, כלומר $\frac32f$. המקדם תמיד הדרגה, גם כשהיא שלילית או לא שלמה.
+      - kind: result
+        text: >-
+          (א) 3, (ב) $-1$, (ד) $\frac32$; (ג) אינה הומוגנית, ומשפט אוילר אינו חל עליה.
+
+  - id: W-7.11-04
+    level: mid
+    objectives: [OBJ-7.11-1]
+    prompt: >-
+      $f(x,y)=2xy$, ו-$g(r,\theta)=f(r\cos\theta,r\sin\theta)$.
+
+      (א) מצאו נוסחה ל-$g$, וחשבו את $\partial_rg$ ואת $\partial_\theta g$ בנקודה $(r,\theta)=(\sqrt2,\frac\pi4)$.
+
+      (ב) בעזרת הנוסחאות ההפוכות של טענה 7.11.1(ג), חשבו מהן את $\partial_xf(1,1)$ ואת $\partial_yf(1,1)$.
+    answer: >-
+      (א) $g=r^2\sin2\theta$; $\partial_rg=2\sqrt2$, $\partial_\theta g=0$. (ב) $(2,2)$.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $g=2r^2\cos\theta\sin\theta=r^2\sin2\theta$ (נוסחת החיבור, עובדה (ט4) בהגדרה 4.2.4 באינפי 1). לכן
+          $\partial_rg=2r\sin2\theta$ ו-$\partial_\theta g=2r^2\cos2\theta$. ב-$(\sqrt2,\frac\pi4)$: $\sin\frac\pi2=1$
+          ו-$\cos\frac\pi2=0$, ולכן $\partial_rg=2\sqrt2$ ו-$\partial_\theta g=0$.
+      - kind: step
+        text: >-
+          (ב) $P(\sqrt2,\frac\pi4)=(1,1)$: זו הנקודה. לפי 7.11.1(ג) עם $r=\sqrt2$, $\cos\theta=\sin\theta=\frac1{\sqrt2}$:
+      - kind: computation
+        text: >-
+          $\partial_xf=\frac1{\sqrt2}\cdot2\sqrt2-\frac{1/\sqrt2}{\sqrt2}\cdot0=2$, ו-$\partial_yf=\frac1{\sqrt2}\cdot2\sqrt2+\frac{1/\sqrt2}{\sqrt2}\cdot0=2$.
+      - kind: check
+        text: >-
+          ישירות: $\nabla(2xy)=(2y,2x)=(2,2)$ ב-$(1,1)$. ו-7.11.1(ב): $2^2+2^2=8=(2\sqrt2)^2+\frac12\cdot0^2$. $\partial_\theta g=0$
+          כי ב-$(1,1)$ המעגל משיק לקו הגובה $xy=1$: הגרדיאנט $(2,2)$ רדיאלי.
+      - kind: result
+        text: >-
+          $\partial_rg=2\sqrt2$, $\partial_\theta g=0$, ו-$\nabla f(1,1)=(2,2)$.
+
+  - id: W-7.11-05
+    level: mid
+    objectives: [OBJ-7.11-1]
+    prompt: >-
+      $f$ דיפרנציאבילית על $\mathbb{R}^2$, ובקואורדינטות קוטביות $g(r,\theta)=f(r\cos\theta,r\sin\theta)=r^3\cos\theta$.
+
+      (א) חשבו את $\nabla f(0,1)$ בעזרת טענה 7.11.1(ג), בלי למצוא את $f$.
+
+      (ב) מצאו נוסחה ל-$f$ ובדקו את (א).
+    answer: >-
+      (א) $\nabla f(0,1)=(1,0)$. (ב) $f(x,y)=x(x^2+y^2)$.
+    solution:
+      - kind: step
+        text: >-
+          (א) **הנקודה:** $(0,1)=P(1,\frac\pi2)$, עם $r=1>0$, ולכן (ג) חלה.
+      - kind: computation
+        text: >-
+          $\partial_rg=3r^2\cos\theta$ ו-$\partial_\theta g=-r^3\sin\theta$, וב-$(1,\frac\pi2)$: $\partial_rg=0$, $\partial_\theta g=-1$.
+      - kind: computation
+        text: >-
+          לפי 7.11.1(ג): $\partial_xf=\cos\frac\pi2\cdot0-\frac{\sin(\pi/2)}{1}\cdot(-1)=1$, ו-$\partial_yf=\sin\frac\pi2\cdot0+\frac{\cos(\pi/2)}1\cdot(-1)=0$.
+      - kind: step
+        text: >-
+          (ב) $r^3\cos\theta=r^2\cdot r\cos\theta$, ובנקודה $(x,y)=P(r,\theta)$, $r^2=x^2+y^2$ ו-$r\cos\theta=x$. לכן
+          $f(x,y)=x(x^2+y^2)$ בכל נקודה (לפי למה 7.3.3(א) כל נקודה $\ne0$ היא $P(r,\theta)$ עם $r>0$, וב-$(0,0)$ שני
+          הצדדים 0).
+      - kind: check
+        text: >-
+          $\nabla f=(3x^2+y^2,\ 2xy)$, ו-$\nabla f(0,1)=(1,0)$, כמו ב-(א). ו-7.11.1(ב): $1^2+0^2=0^2+\frac11(-1)^2$.
+          שימו לב למה ש-(ג) דורשת: ב-$r=0$ אי אפשר לחזור כך, כי $\partial_\theta g(0,\theta)=0$ תמיד.
+      - kind: result
+        text: >-
+          $\nabla f(0,1)=(1,0)$, ו-$f=x(x^2+y^2)$.
+
+  - id: W-7.11-06
+    level: mid
+    objectives: [OBJ-7.11-2]
+    prompt: >-
+      $f$ דיפרנציאבילית על $\mathbb{R}^2\setminus\{0\}$, הומוגנית מדרגה 2, $f(3,4)=10$ ו-$\partial_xf(3,4)=2$. חשבו את
+      $\partial_yf(3,4)$, את $f(6,8)$ ואת $\partial_xf(6,8)$, והוכיחו שיש פונקציה כזו.
+    answer: >-
+      $\partial_yf(3,4)=\frac72$, $f(6,8)=40$, $\partial_xf(6,8)=4$. כן, למשל $\frac{x^2}3+\frac{7y^2}{16}$.
+    solution:
+      - kind: theorem
+        text: >-
+          משפט 7.11.4(א) ב-$(3,4)$: $3\,\partial_xf(3,4)+4\,\partial_yf(3,4)=2f(3,4)$.
+      - kind: computation
+        text: >-
+          $3\cdot2+4\,\partial_yf(3,4)=20$, ולכן $\partial_yf(3,4)=\frac{14}4=\frac72$.
+      - kind: computation
+        text: >-
+          $(6,8)=2\cdot(3,4)$, ולכן מההומוגניות $f(6,8)=2^2\cdot10=40$, ולפי 7.11.4(ג) ($\partial_xf$ מדרגה 1)
+          $\partial_xf(6,8)=2\cdot\partial_xf(3,4)=4$.
+      - kind: check
+        text: >-
+          דוגמה שמקיימת הכול: מחפשים $ax^2+cy^2$ עם $9a+16c=10$ ו-$6a=2$: $a=\frac13$, $c=\frac7{16}$. אז
+          $\partial_yf(3,4)=2\cdot\frac7{16}\cdot4=\frac72$ ו-$\partial_xf(6,8)=\frac23\cdot6=4$, כמו בחישוב. טעות נפוצה:
+          $\partial_xf(6,8)=2^2\cdot2=8$, כאילו הנגזרת מאותה דרגה כמו $f$.
+      - kind: result
+        text: >-
+          $\frac72$, $40$, $4$; יש פונקציה כזו.
+
+  - id: W-7.11-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.11-2]
+    prompt: >-
+      תהי $U\subseteq\mathbb{R}^n$ פתוחה ו-$a\in U$. הכריעו, והוכיחו או הפריכו.
+
+      (א) אם $f,g:U\to\mathbb{R}$ ו-$fg$ דיפרנציאבילית ב-$a$, אז $f$ ו-$g$ דיפרנציאביליות ב-$a$.
+
+      (ב) אם $f:U\to\mathbb{R}$ דיפרנציאבילית ב-$a$ עם $f(a)=0$, ו-$g:U\to\mathbb{R}$ רק רציפה ב-$a$, אז $fg$
+      דיפרנציאבילית ב-$a$, ו-$D(fg)(a)=g(a)\,Df(a)$.
+
+      (ג) הסיקו ש-$x\sqrt{x^2+y^2}$ דיפרנציאבילית בראשית, אף שטענה 7.11.2(ב) אינה חלה שם.
+    answer: >-
+      (א) לא נכון: $f=g=\|x\|$ בראשית. (ב) נכון. (ג) לפי (ב) עם $f=x$, $g=\|(x,y)\|$; הדיפרנציאל 0.
+    solution:
+      - kind: idea
+        text: >-
+          כלל המכפלה נותן תנאי מספיק. כשאחד הגורמים מתאפס בנקודה, השארית של הגורם השני "נבלעת": מספיקה רציפות שלו.
+      - kind: step
+        text: >-
+          (א) **לא נכון.** $f=g=\|x\|$ ב-$a=0$: $fg=\|x\|^2$ דיפרנציאבילית בכל נקודה (דוגמה 7.6.3(ג)), ו-$\|x\|$ אינה
+          דיפרנציאבילית בראשית: אין לה שם אף נגזרת כיוונית (טענה 7.5.4(א)), ולפי משפט 7.7.1 דיפרנציאבילית הייתה מקבלת
+          נגזרת כיוונית בכל כיוון.
+      - kind: step
+        text: >-
+          (ב) **נכון.** **1.** נסמן $L=Df(a)$, ו-$f(a+h)=Lh+r(h)$ עם $\frac{|r(h)|}{\|h\|}\to0$ (הגדרה 7.6.1, $f(a)=0$).
+          אז $(fg)(a)=0$, ולכל $h$ עם $a+h\in U$:
+      - kind: computation
+        text: >-
+          $$\begin{aligned}&(fg)(a+h)-(fg)(a)-g(a)Lh\\&\quad=g(a+h)\big(Lh+r(h)\big)-g(a)Lh\\&\quad=\big(g(a+h)-g(a)\big)Lh+g(a+h)\,r(h) .\end{aligned}$$
+      - kind: step
+        text: >-
+          **2.** לפי הגדרה 7.9.1 ומשפט 7.7.1, $Lh=\langle\nabla f(a),h\rangle$, ולפי קושי-שוורץ (משפט 7.1.2)
+          $|Lh|\le C\|h\|$ עם $C=\|\nabla f(a)\|$. $g$ רציפה ב-$a$, ולכן יש $\delta>0$ עם $|g(a+h)|\le|g(a)|+1$ כש-$\|h\|<\delta$
+          (ו-$a+h\in U$). לכן, ל-$0<\|h\|<\delta$, המנה של השארית חסומה על ידי
+          $C\,|g(a+h)-g(a)|+(|g(a)|+1)\frac{|r(h)|}{\|h\|}$.
+      - kind: step
+        text: >-
+          **3.** המחובר הראשון שואף ל-0 מהרציפות של $g$, והשני מהדיפרנציאביליות של $f$. לפי טענה 7.2.5(ב) וכלל הסנדוויץ'
+          לסדרות (משפט 2.5.3 באינפי 1), המנה שואפת ל-0, ו-$g(a)L$ לינארית: לפי הגדרה 7.6.1, $fg$ דיפרנציאבילית ב-$a$
+          עם $D(fg)(a)=g(a)Df(a)$.
+      - kind: step
+        text: >-
+          (ג) $f(x,y)=x$ לינארית, ולכן דיפרנציאבילית (טענה 7.11.2(א)), ו-$f(0,0)=0$. $g=\|(x,y)\|$ רציפה (טענה 7.5.4(א))
+          ואינה דיפרנציאבילית בראשית, ולכן 7.11.2(ב) אינה חלה. לפי (ב), $fg=x\sqrt{x^2+y^2}$ דיפרנציאבילית בראשית, עם
+          $D(fg)(0)=g(0)Df(0)=0$.
+      - kind: check
+        text: >-
+          ישירות ב-(ג): $\frac{|x|\sqrt{x^2+y^2}}{\sqrt{x^2+y^2}}=|x|\to0$, כלומר עם $T=0$ השארית קטנה ביחס ל-$\|h\|$. איפה
+          השתמשנו ב-$f(a)=0$: בלעדיו היה נשאר המחובר $f(a)\big(g(a+h)-g(a)\big)$, שאין סיבה שיהיה קטן ביחס ל-$\|h\|$;
+          למשל $f\equiv1$ ו-$g=\|x\|$ נותנות $fg=\|x\|$, שאינה דיפרנציאבילית בראשית.
+      - kind: result
+        text: >-
+          (א) לא נכון; (ב) נכון, $D(fg)(a)=g(a)Df(a)$; (ג) $x\sqrt{x^2+y^2}$ דיפרנציאבילית בראשית עם דיפרנציאל 0.
+
+  - id: W-7.11-08
+    level: exam
+    objectives: [OBJ-7.11-1, OBJ-7.11-2]
+    prompt: >-
+      תהי $f$ דיפרנציאבילית על $\mathbb{R}^2\setminus\{0\}$ והומוגנית מדרגה 0, ו-$g(r,\theta)=f(r\cos\theta,r\sin\theta)$
+      ל-$r>0$. נסמן $u(\theta)=g(1,\theta)$.
+
+      (א) הוכיחו: $\partial_rg=0$, $g(r,\theta)=u(\theta)$, ו-$\|\nabla f(P(r,\theta))\|=\frac{|u'(\theta)|}r$ לכל $r>0$ ולכל $\theta$.
+
+      (ב) הוכיחו: אם יש $M$ עם $\|\nabla f(x)\|\le M$ לכל $0<\|x\|<1$, אז $f$ קבועה.
+
+      (ג) חשבו את $\|\nabla f\|$ עבור $f=\frac{xy}{x^2+y^2}$, והראו שהוא אינו חסום ליד הראשית.
+    answer: >-
+      (א) לפי משפט אוילר עם $k=0$ וטענה 7.11.1(ב). (ב) $|u'(\theta)|\le Mr$ לכל $r<1$, ולכן $u'=0$. (ג)
+      $\|\nabla f\|=\frac{|\cos2\theta|}r$.
+    solution:
+      - kind: idea
+        text: >-
+          פונקציה הומוגנית מדרגה 0 קבועה על קרניים, ולכן נקבעת מהערכים שלה על מעגל היחידה. הגרדיאנט שלה משיק למעגלים,
+          ואורכו $\frac1r$ כפול קצב השינוי לאורך מעגל היחידה: הוא גדל פי $\frac1r$ כשמתקרבים לראשית, אלא אם $f$ קבועה.
+      - kind: step
+        text: >-
+          (א) **1.** לפי משפט 7.11.4(א) עם $k=0$, $x\,\partial_xf+y\,\partial_yf=0$, ולפי טענה 7.11.1(ד) זה $r\,\partial_rg$
+          (עם $U=\mathbb{R}^2\setminus\{0\}$ ו-$W=\{r>0\}$). $r>0$, ולכן $\partial_rg=0$.
+      - kind: step
+        text: >-
+          **2.** מההומוגניות עם $t=r$ והנקודה $(\cos\theta,\sin\theta)\ne0$: $g(r,\theta)=f\big(r(\cos\theta,\sin\theta)\big)=f(\cos\theta,\sin\theta)=u(\theta)$.
+          לכן $\theta\mapsto g(r,\theta)$ היא $u$ לכל $r$, ו-$\partial_\theta g(r,\theta)=u'(\theta)$; $u$ גזירה לפי מסקנה 7.10.3
+          (המסילה $\theta\mapsto(\cos\theta,\sin\theta)$).
+      - kind: step
+        text: >-
+          **3.** לפי 7.11.1(ב): $\|\nabla f\|^2=(\partial_rg)^2+\frac1{r^2}(\partial_\theta g)^2=\frac{u'(\theta)^2}{r^2}$.
+      - kind: step
+        text: >-
+          (ב) **4.** אפשר להניח $M>0$. נקבע $\theta$ ונניח בשלילה $u'(\theta)\ne0$. נבחר $0<r<\min\big(1,\frac{|u'(\theta)|}M\big)$. אז
+          $0<\|P(r,\theta)\|=r<1$, ולפי (א), $\|\nabla f(P(r,\theta))\|=\frac{|u'(\theta)|}r>M$: סתירה. לכן $u'=0$ על $\mathbb{R}$.
+      - kind: step
+        text: >-
+          **5.** לפי מסקנה 6.6.3(א) באינפי 1, $u$ קבועה, $u\equiv c$. לפי למה 7.3.3(א), כל $x\ne0$ הוא $P(r,\theta)$ עם $r=\|x\|>0$,
+          ולפי שלב 2, $f(x)=u(\theta)=c$.
+      - kind: computation
+        text: >-
+          (ג) $u(\theta)=\cos\theta\sin\theta=\frac12\sin2\theta$, ו-$u'(\theta)=\cos2\theta$. לפי (א),
+          $\|\nabla f(P(r,\theta))\|=\frac{|\cos2\theta|}r$. על ציר ה-$x$ ($\theta=0$) זה $\frac1r$, שאינו חסום כש-$r\to0^+$.
+      - kind: check
+        text: >-
+          בדיקה ישירה ב-$(r,0)$: $\partial_xf=\frac{y(y^2-x^2)}{(x^2+y^2)^2}=0$ ו-$\partial_yf=\frac{x(x^2-y^2)}{(x^2+y^2)^2}=\frac1r$,
+          כמו ב-(ג). ההנחה ב-(ב) היא על הגרדיאנט בלבד; עם הנחה על $f$ זה פשוט יותר: אם $f$ מדרגה 0 נמשכת לפונקציה רציפה
+          בראשית, אז $f(x)=f(tx)\to f(0)$ כש-$t\to0^+$, ולכן $f\equiv f(0)$.
+      - kind: result
+        text: >-
+          (א) $\partial_rg=0$ ו-$\|\nabla f\|=\frac{|u'(\theta)|}r$; (ב) $f$ קבועה; (ג) $\|\nabla f\|=\frac{|\cos2\theta|}r$, לא חסום.
+
+  - id: W-7.11-09
+    level: exam
+    objectives: [OBJ-7.11-1]
+    prompt: >-
+      מצאו את כל הפונקציות $f$ הדיפרנציאביליות על $\mathbb{R}^2\setminus\{0\}$ שמקיימות בכל נקודה
+      $$y\,\partial_xf-x\,\partial_yf=f ,$$
+      והוכיחו שאין אחרות.
+    answer: >-
+      רק $f\equiv0$.
+    solution:
+      - kind: idea
+        text: >-
+          בקואורדינטות קוטביות האגף השמאלי הוא $-\partial_\theta g$ (טענה 7.11.1(ד)), והמשוואה הופכת למשוואה רגילה
+          במשתנה $\theta$, שהפתרונות שלה $ce^{-\theta}$. אבל $\theta$ ו-$\theta+2\pi$ הן אותה נקודה, ו-$e^{-\theta}$ אינה
+          מחזורית.
+      - kind: step
+        text: >-
+          **1.** נקבע $r>0$ ונגדיר $u(\theta)=g(r,\theta)=f(r\cos\theta,r\sin\theta)$ על $\mathbb{R}$. לפי מסקנה 7.10.3 $u$ גזירה,
+          ולפי טענה 7.11.1(א) ו-(ד), $u'(\theta)=x\,\partial_yf-y\,\partial_xf$ בנקודה $P(r,\theta)$. לפי המשוואה, $u'=-u$.
+      - kind: step
+        text: >-
+          **2.** $w(\theta)=e^\theta u(\theta)$ מקיימת $w'=e^\theta(u+u')=0$ על $\mathbb{R}$ (כלל המכפלה, משפט 6.2.2 באינפי 1),
+          ולכן קבועה (מסקנה 6.6.3(א) באינפי 1): $u(\theta)=ce^{-\theta}$.
+      - kind: step
+        text: >-
+          **3.** $P(r,\theta+2\pi)=P(r,\theta)$ (עובדה (ט3) בהגדרה 4.2.4 באינפי 1), ולכן $u(2\pi)=u(0)$, כלומר $ce^{-2\pi}=c$.
+          $e^{-2\pi}<1$, ולכן $c=0$, ו-$u\equiv0$.
+      - kind: step
+        text: >-
+          **4.** לפי למה 7.3.3(א), כל נקודה של $\mathbb{R}^2\setminus\{0\}$ היא $P(r,\theta)$ עם $r>0$, ולכן $f\equiv0$. ולהפך,
+          $f\equiv0$ מקיימת את המשוואה.
+      - kind: check
+        text: >-
+          הסימן: $\partial_\theta g=-r\sin\theta\,\partial_xf+r\cos\theta\,\partial_yf=x\,\partial_yf-y\,\partial_xf$, ולכן המשוואה
+          היא $-\partial_\theta g=g$. אילו התחום היה המישור בלי הקרן $\{(x,0):x\le0\}$, $\theta$ הייתה רצה רק על
+          $(-\pi,\pi)$ בלי לחזור לעצמה, ו-$f=e^{-\theta(x,y)}$ הייתה פתרון שאינו אפס: המחזוריות היא כל הטיעון.
+      - kind: result
+        text: >-
+          $f\equiv0$ הוא הפתרון היחיד.
+
+  - id: W-7.11-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.11-2]
+    prompt: >-
+      תהי $f:\mathbb{R}^2\to\mathbb{R}$, $f(0)=0$, דיפרנציאבילית בכל נקודה של $\mathbb{R}^2\setminus\{0\}$.
+
+      (א) הוכיחו: אם $f$ הומוגנית מדרגה 2 על $\mathbb{R}^2\setminus\{0\}$, אז $f$ דיפרנציאבילית בראשית ו-$Df(0)=0$.
+
+      (ב) האם אותו דבר נכון לדרגה 1?
+
+      (ג) נניח רק ש-$x\,\partial_xf+y\,\partial_yf=2f$ על $\mathbb{R}^2\setminus\{0\}$. האם $f$ דיפרנציאבילית בראשית?
+    answer: >-
+      (א) כן: $|f(x)|\le M\|x\|^2$. (ב) לא: $\|x\|$. (ג) כן, לפי משפט 7.11.4(ב) ו-(א).
+    solution:
+      - kind: idea
+        text: >-
+          פונקציה הומוגנית נקבעת מהערכים שלה על מעגל היחידה: $f(x)=\|x\|^2f\big(\frac x{\|x\|}\big)$. על המעגל הערכים חסומים,
+          כי המעגל הוא תמונה של הקטע הסגור $[0,2\pi]$, והשארית קטנה כמו $\|x\|^2$.
+      - kind: step
+        text: >-
+          (א) **1.** $f$ דיפרנציאבילית על $\mathbb{R}^2\setminus\{0\}$, ולכן רציפה שם (משפט 7.6.6). הפונקציה
+          $u(\theta)=f(\cos\theta,\sin\theta)$ היא הרכבה של המסילה הרציפה $\theta\mapsto(\cos\theta,\sin\theta)$, שערכיה מחוץ
+          לראשית, עם $f$, ולכן רציפה על $[0,2\pi]$ (טענה 7.2.6(ג)). לפי משפט 5.4.1 באינפי 1 (ויירשטראס הראשון) יש $M$ עם
+          $|u(\theta)|\le M$ לכל $\theta\in[0,2\pi]$.
+      - kind: step
+        text: >-
+          **2.** לפי למה 7.3.3(א) (עם $a=0$ ו-$\rho=1$), כל וקטור יחידה $v$ הוא $(\cos\theta,\sin\theta)$ עבור $\theta\in[0,2\pi)$,
+          ולכן $|f(v)|\le M$. ל-$x\ne0$, עם $t=\|x\|$ ו-$v=\frac x{\|x\|}$: $f(x)=f(tv)=t^2f(v)$, ולכן $|f(x)|\le M\|x\|^2$.
+      - kind: step
+        text: >-
+          **3.** עם המועמד $T=0$: $\frac{|f(h)-f(0)-0|}{\|h\|}\le M\|h\|\to0$. לפי הגדרה 7.6.1, $f$ דיפרנציאבילית בראשית
+          ו-$Df(0)=0$.
+      - kind: step
+        text: >-
+          (ב) **לא.** $\|x\|$ הומוגנית מדרגה 1, דיפרנציאבילית מחוץ לראשית (מסקנה 7.8.3: הנגזרות החלקיות $\frac x{\|x\|}$,
+          $\frac y{\|x\|}$ רציפות שם), ו-0 בראשית, ואינה דיפרנציאבילית שם (אין לה אפילו נגזרות כיווניות, טענה 7.5.4(א)).
+          בהוכחה של (א) נשבר שלב 3: החסם $M\|h\|$ אינו קטן ביחס ל-$\|h\|$.
+      - kind: step
+        text: >-
+          (ג) **כן.** לפי משפט 7.11.4(ב), $f$ הומוגנית מדרגה 2 על $\mathbb{R}^2\setminus\{0\}$, ולפי (א) היא דיפרנציאבילית
+          בראשית.
+      - kind: check
+        text: >-
+          דוגמה: $f=\frac{x^4+y^4}{x^2+y^2}$ (0 בראשית) הומוגנית מדרגה 2, ועל מעגל היחידה $u(\theta)=\cos^4\theta+\sin^4\theta$
+          נע בין $\frac12$ ל-1, ולכן $|f|\le\|x\|^2$. איפה השתמשנו בכל הנחה: הדיפרנציאביליות מחוץ לראשית רק דרך הרציפות
+          על המעגל, והקטע הסגור $[0,2\pi]$ דרך החסם $M$.
+      - kind: result
+        text: >-
+          (א) נכון, $Df(0)=0$; (ב) לא נכון, $\|x\|$; (ג) נכון.
+
+challenge:
+  - id: W-7.11-c1
+    stars: 1
+    objectives: [OBJ-7.11-2]
+    prompt: >-
+      תהי $f:\mathbb{R}^n\setminus\{0\}\to\mathbb{R}$ רציפה, הומוגנית מדרגה $s\in\mathbb{R}$, ולא זהותית אפס.
+
+      (א) הוכיחו שיש $M$ עם $|f(x)|\le M\|x\|^s$ לכל $x\ne0$. הסיקו: אם $s>0$, אז $\lim_{x\to0}f(x)=0$; ואם $s<0$, אין ערך
+      $f(0)$ שהופך את $f$ לרציפה בראשית.
+
+      (ב) נניח ש-$f$ מוגדרת על כל $\mathbb{R}^n$ (עם ערך כלשהו ב-0) וגזירה ברציפות על $\mathbb{R}^n$ (הגדרה 7.8.1). הוכיחו
+      ש-$s=0$ (ואז $f$ קבועה) או $s\ge1$. תנו דוגמה לכל $s\ge1$.
+    answer: >-
+      (א) $M$ חוסם את $|f|$ על ספירת היחידה, ו-$f(tu)=t^sf(u)$. (ב) הנגזרות החלקיות הומוגניות מדרגה $s-1$ ורציפות בראשית;
+      לכן הן אפס כש-$s<1$. דוגמה: $\|x\|^s$ עם $s>1$, או $x_1^s$ עם $s$ שלם.
+    solution:
+      - kind: idea
+        text: >-
+          פונקציה הומוגנית נקבעת מהערכים שלה על ספירת היחידה $S=\{\|x\|=1\}$. דרגה חיובית מכווצת את הערכים ליד הראשית,
+          ודרגה שלילית מנפחת אותם. ב-(ב) מפעילים את (א) על הנגזרות החלקיות, שהדרגה שלהן קטנה ב-1 (משפט 7.11.4(ג)).
+      - kind: step
+        text: >-
+          (א) **1. $f$ חסומה על $S$.** נניח בשלילה שלא: לכל $k\in\mathbb{N}$ יש $x_k\in S$ עם $|f(x_k)|>k$. הסדרה חסומה
+          ($\|x_k\|=1$), ולפי משפט 7.1.7 יש לה תת-סדרה $x_{k_j}\to a$. לפי אי-שוויון המשולש ההפוך (משפט 7.1.3),
+          $\big|\|x_{k_j}\|-\|a\|\big|\le\|x_{k_j}-a\|\to0$, ולכן $\|a\|=1$: $a\in S$, ובפרט $a\ne0$.
+      - kind: step
+        text: >-
+          **2.** $f$ רציפה ב-$a$, ולפי צורת היינה (טענה 7.2.5(ג)) $f(x_{k_j})\to f(a)$; סדרה מתכנסת חסומה, אבל
+          $|f(x_{k_j})|>k_j\ge j$. סתירה. לכן יש $M$ עם $|f|\le M$ על $S$.
+      - kind: step
+        text: >-
+          **3.** ל-$x\ne0$: $f(x)=\|x\|^sf\big(\frac x{\|x\|}\big)$, ולכן $|f(x)|\le M\|x\|^s$. אם $s>0$, $M\|x\|^s\to0$ כש-$x\to0$,
+          ולפי שיטת החסימה (טענה 7.3.4) $\lim_{x\to0}f(x)=0$.
+      - kind: step
+        text: >-
+          **4.** אם $s<0$: יש $x_0$ עם $f(x_0)\ne0$, ועם $u=\frac{x_0}{\|x_0\|}$, $f(u)=\|x_0\|^{-s}f(x_0)\ne0$. ל-$t\to0^+$,
+          $tu\to0$ ו-$|f(tu)|=t^s|f(u)|\to\infty$. לכן לאורך המסילה $t\mapsto tu$ אין ל-$f$ גבול סופי, ולפי מסקנה 7.3.1 אין
+          לה גבול בראשית; אין ערך שעושה אותה רציפה שם (טענה 7.2.5(ג)).
+      - kind: step
+        text: >-
+          (ב) **5.** $f\in C^1(\mathbb{R}^n)$, ולכן דיפרנציאבילית (מסקנה 7.8.3) ורציפה (משפט 7.6.6). לכן $s<0$ אינו אפשרי, לפי (א)
+          (אם $f$ מתאפסת מחוץ לראשית, מהרציפות גם $f(0)=0$, ו-$f$ זהותית אפס). נניח $0\le s<1$. לפי משפט 7.11.4(ג) כל
+          $\partial_if$ הומוגנית מדרגה $s-1<0$ על $\mathbb{R}^n\setminus\{0\}$. היא רציפה שם וגם בראשית, ולפי (א) (החלק של
+          דרגה שלילית) $\partial_if\equiv0$ מחוץ לראשית, ומרציפות גם בראשית.
+      - kind: step
+        text: >-
+          **6.** לכל $x$, $\varphi(t)=f(tx)$ גזירה על $\mathbb{R}$ עם $\varphi'(t)=\langle\nabla f(tx),x\rangle=0$ (מסקנה 7.10.3), ולכן
+          (מסקנה 6.6.3(א) באינפי 1) $f(x)=\varphi(1)=\varphi(0)=f(0)$: $f\equiv c$, ו-$c\ne0$ כי $f$ אינה זהותית אפס.
+          מההומוגניות $c=t^sc$ לכל $t>0$, ולכן $s=0$. כלומר $0<s<1$ בלתי אפשרי, ו-$s=0$ רק לקבועה.
+      - kind: step
+        text: >-
+          **7.** דוגמאות ל-$s\ge1$: ל-$s$ שלם, $x_1^s$ (פולינום). ל-$s>1$ כלשהו, $\|x\|^s=q(x)^{s/2}$ עם $q=\|x\|^2$:
+          מחוץ לראשית, לפי דוגמה 7.6.3(ג) ($\nabla q=2x$), משפט 6.3.4(א) באינפי 1 וכלל השרשרת (משפט 7.10.1),
+          $\nabla\|x\|^s=\frac s2\|x\|^{s-2}\cdot2x=s\|x\|^{s-2}x$, שאורכו $s\|x\|^{s-1}\to0$; בראשית
+          $\frac{\|h\|^s}{\|h\|}=\|h\|^{s-1}\to0$, ולכן $D(\|x\|^s)(0)=0$, והנגזרות החלקיות רציפות גם שם.
+      - kind: check
+        text: >-
+          $s=\frac12$: $\|x\|^{1/2}$ רציפה והומוגנית, אבל הגרדיאנט שלה, באורך $\frac12\|x\|^{-1/2}$, מתפוצץ בראשית: לא $C^1$,
+          כמו שהטענה צופה. ובדיקה מספרית ל-$s=\frac32$ ב-$(0.03,-0.04)$: אורך הגרדיאנט $\frac32\sqrt{0.05}\approx0.33541$. במקור
+          הטענה היא ל-$C^k$, עם המסקנה "$s$ שלם אי-שלילי או $s\ge k$"; כאן $k=1$, כי נגזרות מסדר גבוה הן שיעור 7.13.
+      - kind: result
+        text: >-
+          (א) $|f(x)|\le M\|x\|^s$; $\lim_0f=0$ ל-$s>0$, ואין המשך רציף ל-$s<0$; (ב) $s=0$ (קבועה) או $s\ge1$.
+    source:
+      name: 'MA2321 Analysis in Several Real Variables, Trinity College Dublin (D. R. Wilkins), Michaelmas Term 2015, Assignment 2'
+      year: 2015
+      problem: 'Question 4 (a)-(b), with k = 1 in part (b)'
+      url: 'https://www.maths.tcd.ie/~dwilkins/Courses/MA2321/MA2321_Mich2015/MA2321_Mich2015_Assign2.pdf'
+      verified: '2026-12-09'
+      adapted: true
+
+  - id: W-7.11-c2
+    stars: 1
+    objectives: [OBJ-7.11-2]
+    prompt: >-
+      תהי $f:\mathbb{R}^n\to\mathbb{R}$ גזירה ברציפות (הגדרה 7.8.1) עם $f(0)=0$.
+
+      (א) הוכיחו שהפונקציות $g_i(x)=\int_0^1\partial_if(tx)\,dt$ ($1\le i\le n$) מוגדרות, ו-$f(x)=\sum_{i=1}^nx_ig_i(x)$ לכל
+      $x\in\mathbb{R}^n$.
+
+      (ב) חשבו את $g_1$ ואת $g_2$ עבור $f(x,y)=x^2y+3x$, ובדקו את (א).
+
+      (ג) נניח בנוסף ש-$f$ הומוגנית מדרגה $k\ge1$ על $\mathbb{R}^n\setminus\{0\}$. הוכיחו ש-$g_i(x)=\frac1k\partial_if(x)$ לכל
+      $x\ne0$, והסיקו מ-(א) את הזהות של משפט אוילר.
+    answer: >-
+      (א) $h(t)=f(tx)$ מקיימת $h'(t)=\sum_ix_i\partial_if(tx)$, ו-$f(x)=h(1)-h(0)=\int_0^1h'$. (ב) $g_1=\frac{2xy}3+3$,
+      $g_2=\frac{x^2}3$. (ג) $\partial_if(tx)=t^{k-1}\partial_if(x)$, ו-$\int_0^1t^{k-1}dt=\frac1k$.
+    solution:
+      - kind: idea
+        text: >-
+          לאורך הקטע מ-0 ל-$x$, הפונקציה $h(t)=f(tx)$ היא פונקציה של משתנה אחד, והנגזרת שלה נתונה בכלל השרשרת. נוסחת
+          ניוטון-לייבניץ מחזירה את $f(x)=h(1)-h(0)$ כאינטגרל של הנגזרת, וזה מפרק את $f(x)$ לסכום של $x_i$ כפול משהו.
+      - kind: step
+        text: >-
+          (א) **1.** נקבע $x$. $f\in C^1(\mathbb{R}^n)$, ולכן דיפרנציאבילית בכל נקודה (מסקנה 7.8.3). המסילה $c(t)=tx$ על
+          $\mathbb{R}$ גזירה עם $c'(t)=x$, ולפי מסקנה 7.10.3, $h(t)=f(tx)$ גזירה על $\mathbb{R}$, עם
+          $h'(t)=\langle\nabla f(tx),x\rangle=\sum_ix_i\,\partial_if(tx)$.
+      - kind: step
+        text: >-
+          **2.** כל $\partial_if$ רציפה, ו-$t\mapsto tx$ רציפה, ולכן $t\mapsto\partial_if(tx)$ רציפה על $[0,1]$ (טענה 7.2.6(ג)),
+          ולפי משפט 1.3.2 אינטגרבילית שם: $g_i(x)$ מוגדרת. גם $h'$ רציפה ואינטגרבילית, ו-$h$ רציפה וגזירה.
+      - kind: step
+        text: >-
+          **3.** לפי נוסחת ניוטון-לייבניץ (משפט 1.5.5(א)), $\int_0^1h'(t)\,dt=h(1)-h(0)=f(x)-f(0)=f(x)$. ולפי לינאריות
+          האינטגרל (משפט 1.4.1), $\int_0^1h'=\sum_ix_i\int_0^1\partial_if(tx)\,dt=\sum_ix_ig_i(x)$.
+      - kind: computation
+        text: >-
+          (ב) $\partial_xf=2xy+3$ ו-$\partial_yf=x^2$. לכן $g_1(x,y)=\int_0^1(2t^2xy+3)\,dt=\frac{2xy}3+3$, ו-
+          $g_2(x,y)=\int_0^1t^2x^2\,dt=\frac{x^2}3$. בדיקה: $xg_1+yg_2=\frac{2x^2y}3+3x+\frac{x^2y}3=x^2y+3x$.
+      - kind: step
+        text: >-
+          (ג) **4.** יהי $x\ne0$. לפי משפט 7.11.4(ג) (ההומוגניות על $\mathbb{R}^n\setminus\{0\}$ והדיפרנציאביליות שם),
+          $\partial_if(tx)=t^{k-1}\partial_if(x)$ לכל $t\in(0,1]$. שני האגפים רציפים ב-$t$ על $[0,1]$ ($k-1\ge0$), ולכן שווים
+          גם ב-$t=0$, כגבולות כש-$t\to0^+$.
+      - kind: step
+        text: >-
+          **5.** לכן $g_i(x)=\partial_if(x)\int_0^1t^{k-1}\,dt=\frac1k\partial_if(x)$ (ניוטון-לייבניץ עם $\frac{t^k}k$), ולפי (א),
+          $f(x)=\frac1k\sum_ix_i\partial_if(x)$, כלומר $\langle x,\nabla f(x)\rangle=kf(x)$: הזהות של משפט 7.11.4(א).
+      - kind: check
+        text: >-
+          ב-(ב) החלק $x^2y$ הומוגני מדרגה 3, ותרומתו ל-$g_1$ היא $\frac{2xy}3=\frac13\partial_x(x^2y)$, כמו ב-(ג). ה-$g_i$ אינן
+          יחידות: ב-$\mathbb{R}^2$ אפשר להוסיף $y$ ל-$g_1$ ולהחסיר $x$ מ-$g_2$. במקור (Spivak) ההנחה היא רק
+          דיפרנציאביליות; כאן הנחנו $C^1$, כדי שהאינטגרנד יהיה רציף ואינטגרבילי.
+      - kind: result
+        text: >-
+          (א) $f(x)=\sum_ix_ig_i(x)$ עם $g_i(x)=\int_0^1\partial_if(tx)\,dt$; (ב) $g_1=\frac{2xy}3+3$, $g_2=\frac{x^2}3$; (ג)
+          $g_i=\frac1k\partial_if$, וזה משפט אוילר.
+    source:
+      name: 'M. Spivak, Calculus on Manifolds (W. A. Benjamin, 1965), as posted on the exercise pages of MA 570 (K. Kubota, Summer 1999)'
+      year: 1965
+      problem: 'Problem 2-35 (the page "Exercises: Chapter 2, Section 4", exercise 35)'
+      url: 'https://www.jmeiners.com/calculus-on-manifolds-site/homework/hw7/html/ch2d.htm'
+      verified: '2026-12-09'
+      adapted: true

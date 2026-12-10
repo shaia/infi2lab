@@ -2,8 +2,10 @@
 /** A handwritten margin note: asides, warnings, "notice that…". */
 interface Props {
   kind?: 'note' | 'warn';
+  /** An anchor other pages (misconception remedies) link to. */
+  id?: string;
 }
-const { kind = 'note' } = Astro.props;
+const { kind = 'note', id } = Astro.props;
 ---
 
-<aside class={`note hand note-${kind}`}><slot /></aside>
+<aside id={id} class={`note hand note-${kind}`}><slot /></aside>

@@ -1,0 +1,62 @@
+# Misconceptions first detected in lesson 7.10 (the chain rule). Ported from advinfilab misconceptions/5-5.yaml
+# (MC-c5-* renamed MC-c7-*): chain-order, chain-wrong-point, chain-partials-enough, curve-position. New:
+# chain-one-path (agreement along one path proves nothing) and chain-sharp-constant (the proof needs only some
+# constant C with ‖Bx‖ ≤ C‖x‖). The other entries of 5-5.yaml (polar-rule, euler-any-function,
+# chain-inner-derivative) belong to lesson 7.11.
+- id: MC-c7-chain-order
+  title: כופלים את מטריצות יעקובי בכלל השרשרת בסדר הפוך
+  belief: >-
+    $J_{g\circ f}(a)=J_f(a)\,J_g(f(a))$, או שהגודל של $J_{g\circ f}$ נקבע מהמרחב האמצעי.
+  truth: >-
+    $J_{g\circ f}(a)=J_g(f(a))\,J_f(a)$: הפונקציה הפנימית פועלת ראשונה, ולכן המטריצה שלה מימין. ל-$f:\mathbb{R}^n\to\mathbb{R}^m$
+    ו-$g:\mathbb{R}^m\to\mathbb{R}^k$ זו מכפלה $(k\times m)(m\times n)$, והתוצאה $k\times n$.
+  remedy: { lesson: '7.10', anchor: matrices, label: 'כלל השרשרת כמכפלת מטריצות' }
+
+- id: MC-c7-chain-wrong-point
+  title: גוזרים את הפונקציה החיצונית בנקודה הלא נכונה
+  belief: >-
+    בכלל השרשרת מחשבים את $Dg$ באותה נקודה $a$ שבה מחשבים את $Df$, או בווקטור המהירות.
+  truth: >-
+    $D(g\circ f)(a)=Dg(f(a))\circ Df(a)$: את $g$ גוזרים בנקודה $f(a)$, שאליה $f$ שולחת את $a$. לאורך מסילה:
+    $\frac{d}{dt}f(\gamma(t))=\langle\nabla f(\gamma(t)),\gamma'(t)\rangle$, הגרדיאנט בנקודה $\gamma(t)$.
+  remedy: { lesson: '7.10', anchor: paths, label: 'כלל השרשרת: באיזו נקודה גוזרים' }
+
+- id: MC-c7-chain-partials-enough
+  title: חושבים שכלל השרשרת עובד כשלפונקציה החיצונית יש רק נגזרות חלקיות
+  belief: >-
+    אם ל-$g$ יש נגזרות חלקיות ב-$f(a)$, אז $(g\circ f)'=\langle\nabla g(f(a)),f'\rangle$, גם בלי דיפרנציאביליות.
+  truth: >-
+    ההוכחה צריכה ש-$g(b+k)-g(b)-Bk$ יהיה קטן ביחס ל-$\|k\|$ לכל $k$ קטן, לא רק לאורך הצירים. ל-$g=\frac{x^2y}{x^2+y^2}$
+    (ו-0 בראשית) ו-$f(t)=(t,t)$: $(g\circ f)'(0)=\frac12$, ואילו $\langle\nabla g(0),f'(0)\rangle=0$. כשהנוסחה נכשלת,
+    הפונקציה החיצונית אינה דיפרנציאבילית.
+  remedy: { lesson: '7.10', anchor: hypotheses, label: 'ההנחות של כלל השרשרת' }
+
+- id: MC-c7-curve-position
+  title: כופלים את הגרדיאנט במיקום במקום במהירות
+  belief: >-
+    $\frac{d}{dt}f(\gamma(t))=\langle\nabla f(\gamma(t)),\gamma(t)\rangle$.
+  truth: >-
+    כלל השרשרת כופל בנגזרת של הפונקציה הפנימית: $\frac{d}{dt}f(\gamma(t))=\langle\nabla f(\gamma(t)),\gamma'(t)\rangle$,
+    הגרדיאנט בנקודה כפול וקטור המהירות.
+  remedy: { lesson: '7.10', anchor: paths, label: 'נגזרת לאורך מסילה' }
+
+- id: MC-c7-chain-one-path
+  title: חושבים שאם נוסחת כלל השרשרת מתקיימת לאורך מסילה אחת, הפונקציה דיפרנציאבילית
+  belief: >-
+    אם לאורך מסילה גזירה $\gamma$ עם $\gamma(0)=a$ מתקיים $(g\circ\gamma)'(0)=\langle\nabla g(a),\gamma'(0)\rangle$, אז
+    $g$ דיפרנציאבילית ב-$a$.
+  truth: >-
+    כלל השרשרת אומר רק דבר אחד בכיוון ההפוך: אם הנוסחה **נכשלת** לאורך מסילה גזירה אחת, $g$ אינה דיפרנציאבילית.
+    הסכמה לאורך מסילה אחת, או לאורך רבות, אינה מוכיחה דבר. ל-$g=\frac{x^3}{x^2+y^2}$ (ו-0 בראשית) לאורך $(t,t^2)$ שני
+    המספרים שווים 1, ולאורך $(t,t)$ הם $\frac12$ ו-1.
+  remedy: { lesson: '7.10', anchor: hypotheses, label: 'מה כלל השרשרת אומר כשהוא נכשל' }
+
+- id: MC-c7-chain-sharp-constant
+  title: חושבים שההוכחה של כלל השרשרת צריכה מהדיפרנציאל יותר מחסם לינארי
+  belief: >-
+    בהוכחה של כלל השרשרת צריך שהדיפרנציאל $B=Dg(b)$ יהיה הפיך, או ששומר על אורך, או את הקבוע הקטן ביותר $C$ עם
+    $\|Bx\|\le C\|x\|$.
+  truth: >-
+    ההוכחה משתמשת רק בכך שיש קבוע כלשהו $C$ עם $\|Bx\|\le C\|x\|$ לכל $x$. כל העתקה לינארית מקיימת זאת, למשל
+    עם $C=\|J_g(b)\|_F$ (למה 7.6.5); גם $B=0$ מותרת.
+  remedy: { lesson: '7.10', anchor: statement, label: 'ההוכחה של כלל השרשרת' }
