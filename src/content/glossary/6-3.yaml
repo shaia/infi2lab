@@ -1,9 +1,22 @@
-# Terms first defined in lesson 6.3.
-- id: abel-theorem-power-series
-  term: משפט אבל
-  en: Abel's theorem (power series)
+# Terms first defined in lesson 6.3 (uniform convergence and continuity of power series; the derived and integrated series).
+- id: derived-series
+  term: טור הנגזרות
+  en: derived series (of a power series)
+  symbol: '\sum_{n=1}^{\infty} n a_n x^{n-1}'
   definition: >-
-    אם טור החזקות $\sum a_nx^n$, עם רדיוס $R$ סופי וחיובי, מתכנס בקצה $x=R$, אז הוא מתכנס במידה שווה בקטע $[0,R]$,
-    ולכן סכומו $f$ רציף משמאל ב-$R$: $\lim_{x\to R^-}f(x)=\sum a_nR^n$. כך גם בקצה $-R$, מימין.
+    הטור $\sum_{n=1}^{\infty}na_nx^{n-1}$ שמתקבל מטור החזקות $\sum_{n=0}^{\infty}a_nx^n$ בגזירה של כל איבר לחוד (האיבר
+    הקבוע $a_0$ נעלם). זה שוב טור חזקות, ולפי למה 6.3.3 רדיוס ההתכנסות שלו שווה לזה של הטור המקורי; את הקצוות בודקים
+    מחדש, כי הם יכולים להשתנות. לפי משפט 6.4.1, בקטע $(-R,R)$ סכומו הוא הנגזרת של סכום הטור המקורי.
+  reject: []
+  lesson: '6.3'
+
+- id: integrated-series
+  term: טור הקדומות
+  en: integrated series (of a power series)
+  symbol: '\sum_{n=0}^{\infty} \frac{a_n}{n+1} x^{n+1}'
+  definition: >-
+    הטור $\sum_{n=0}^{\infty}\frac{a_n}{n+1}x^{n+1}$ שמתקבל מטור החזקות $\sum_{n=0}^{\infty}a_nx^n$ כשמחליפים כל איבר
+    $a_nx^n$ בפונקציה הקדומה שלו שמתאפסת ב-$0$. לפי למה 6.3.3 רדיוס ההתכנסות שלו שווה לזה של הטור המקורי, והקצוות
+    יכולים להשתנות. לפי משפט 6.4.3, בקטע $(-R,R)$ סכומו הוא $\int_0^xf$, כאשר $f$ סכום הטור המקורי.
   reject: []
   lesson: '6.3'

@@ -1,0 +1,37 @@
+# Videos of lesson 6.6 (Taylor series: when a function equals its series). Both verified by YouTube oEmbed on
+# 2026-12-10 (HTTP 200, title and channel as below). Durations and chapter lists come from the watch pages, read
+# 2026-12-10 (lengthSeconds and the description); the videos themselves were not watched.
+# - 1fDkXTPctkI (Erez Sheiner), 21:16. Chapters: 0:00 מפולינום טיילור לטור טיילור; 2:24 שאלות הקיום והיחידות של טור
+#   טיילור; 4:19 טור חזקות הוא טור טיילור; 5:16 הוכחת יחידות המקדמים באמצעות גזירה; 8:33 דוגמה נגדית: פונקציה עם
+#   נגזרות מתאפסות; 9:31 …; 13:43 צורת הנגזרות הגבוהות; 16:04 הוכחת התכונה באינדוקציה; 18:51 טור טיילור שאינו שווה
+#   לפונקציה. The segment ends at 8:33: the last part of the video (and its description) states exam-2(ב)'s answer.
+# - 3d6DsjIBzJ4 (3Blue1Brown), 22:19. Chapters: 0:00 Approximating cos(x); 8:24 Generalizing; 13:34 e^x; 14:25 Geometric
+#   meaning of the second term; 17:13 Convergence issues. The description credits a Hebrew translation of the
+#   subtitles (not confirmed in the player, so captions stays empty).
+- id: v-6-6-sheiner-uniqueness
+  youtubeId: 1fDkXTPctkI
+  title: ארז שיינר מציג - קיום ויחידות טור טיילור
+  channel: Erez Sheiner
+  lang: he
+  captions: []
+  start: 0
+  end: 513
+  minutes: 9
+  why: >-
+    לפי רשימת הפרקים של הסרטון: מ-0:00 המעבר מפולינום טיילור לטור טיילור, מ-2:24 שאלות הקיום והיחידות, מ-4:19 "טור
+    חזקות הוא טור טיילור", ומ-5:16 הוכחת יחידות המקדמים בגזירה. זה משפט 6.6.2, בהוכחה דרך גזירה איבר-איבר כמו בשיעור.
+  verified: 2026-12-10
+
+- id: v-6-6-3b1b-taylor
+  youtubeId: 3d6DsjIBzJ4
+  title: Taylor series | Chapter 11, Essence of calculus
+  channel: 3Blue1Brown
+  lang: en
+  captions: []
+  start: 1033
+  minutes: 6
+  why: >-
+    באנגלית. לפי רשימת הפרקים, הסרטון בונה פולינומי טיילור באנימציה (מ-0:00 לקוסינוס, מ-13:34 ל-$e^x$), והפרק
+    האחרון, "Convergence issues" מ-17:13, עוסק בשאלה מתי הסכום האינסופי מתכנס: שאלה (א) של הגדרה 6.6.1. השוויון
+    לפונקציה, שאלה (ב), הוא מה שהשיעור מוכיח דרך השארית.
+  verified: 2026-12-10

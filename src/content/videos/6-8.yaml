@@ -1,0 +1,19 @@
+# Videos of lesson 6.8 (the binomial series). Verified by YouTube oEmbed on 2026-12-10 in this session (HTTP 200,
+# title "The Binomial Series", author Andrew Misseldine). The video page's description, read in this session: "In this
+# video, we introduce Newton's Binomial Series, with proof. We provide an example on how to find a binomial series.
+# This is lecture 46 (part 5/5) of the lecture series offered by Dr. Andrew Misseldine for the course Math 1220 -
+# Calculus II at Southern Utah University ... based upon Section 11.10 of Calculus by James Stewart." Length 1050 s.
+# The video itself was not watched: `why` claims only what the description says. No Hebrew lecture on the binomial
+# series with a verifiable description was found by search in this session.
+- id: v-6-8-misseldine-binomial
+  youtubeId: 3ticTF3ftRM
+  title: 'The Binomial Series'
+  channel: Andrew Misseldine
+  lang: en
+  captions: []
+  minutes: 18
+  why: >-
+    הרצאה של אנדרו מיסלדיין (אוניברסיטת דרום יוטה, באנגלית), חלק מקורס חדו"א 2 שבנוי על הספר של סטיוארט. לפי התיאור
+    של הסרטון, היא מציגה את הטור הבינומי של ניוטון עם הוכחה, ונותנת דוגמה למציאת טור בינומי. השוו את ההוכחה שלו
+    להוכחה של משפט 6.8.3, שעוקפת את השארית בעזרת המשוואה $(1+x)g'=\alpha g$.
+  verified: 2026-12-10

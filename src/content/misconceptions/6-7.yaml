@@ -1,0 +1,31 @@
+# Misconceptions first detected in lesson 6.7 (expansions of the elementary functions). Anchors point at element ids of
+# lesson 6.7. MC-c6-expansion-where-defined moved here from the pre-split lesson (old 6.5). MC-c6-product-radius-formula
+# added in the second round (2026-12-10) for the distractors R = 3 and R = 6 of Q-6.7-product-radius.
+- id: MC-c6-expansion-where-defined
+  title: חושבים שפיתוח לטור נכון בכל מקום שבו הפונקציה מוגדרת
+  belief: >-
+    $\ln(1+x)=\sum_{n\ge1}\frac{(-1)^{n+1}x^n}{n}$ לכל $x>-1$, כי שם הלוגריתם מוגדר.
+  truth: >-
+    הפיתוח נכון רק במקום שבו הטור מתכנס ל-$f$: ל-$\ln(1+x)$ זה $(-1,1]$. ב-$x>1$ האיבר הכללי $\frac{x^n}{n}$ אינו
+    שואף לאפס והטור מתבדר, אף ש-$\ln(1+x)$ מוגדר.
+  remedy: { lesson: '6.7', anchor: 'where-expansions-hold', label: 'איפה כל פיתוח נכון' }
+
+- id: MC-c6-product-radius-min
+  title: חושבים שרדיוס ההתכנסות של מכפלת טורים הוא תמיד הקטן מבין שני הרדיוסים
+  belief: >-
+    לטור של $1-x$ רדיוס אינסופי ולטור ההנדסי $\sum x^n$ רדיוס $1$, ולכן לטור המכפלה שלהם רדיוס $1$.
+  truth: >-
+    לפי טענה 6.7.2 (ג), רדיוס המכפלה הוא **לפחות** הקטן מבין השניים, אבל ביטולים יכולים להגדיל אותו: המקדם של $x^n$
+    במכפלה של $1-x$ ב-$\sum x^n$ הוא $1-1=0$ לכל $n\ge1$, טור המכפלה הוא $1$, והרדיוס שלו אינסופי.
+  remedy: { lesson: '6.7', anchor: 'product-radius', label: 'רדיוס של מכפלת פיתוחים' }
+
+- id: MC-c6-product-radius-formula
+  title: חושבים שרדיוס ההתכנסות של מכפלת טורים נקבע מהרדיוסים בנוסחה, למשל הגדול מביניהם או מכפלתם
+  belief: >-
+    לטור של $e^x$ רדיוס אינסופי ולטור ההנדסי רדיוס $1$, ולכן לטור של $\frac{e^x}{1-x}$ רדיוס אינסופי: הגדול מבין
+    השניים, או מכפלת הרדיוסים.
+  truth: >-
+    טענה 6.7.2 (ג) מבטיחה התכנסות של טור המכפלה רק בתוך הקטן מבין שני הרדיוסים, ומעבר לזה הרדיוסים לבדם אינם קובעים
+    דבר. ל-$\frac{e^x}{1-x}$ הרדיוס בדיוק $1$: הפונקציה אינה חסומה כש-$x\to1^-$, ואילו סכום של טור חזקות עם רדיוס גדול
+    מ-$1$ רציף ב-$1$. ולמכפלה של $1-x$ בטור ההנדסי, עם אותם רדיוסים, הרדיוס אינסופי.
+  remedy: { lesson: '6.7', anchor: 'product-radius', label: 'רדיוס של מכפלת פיתוחים' }

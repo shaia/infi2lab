@@ -1,9 +1,13 @@
-# Lesson 6.1 — power series and the radius of convergence.
+# Lesson 6.1 — power series, the radius of convergence, Cauchy–Hadamard.
 # Objectives (src/course.ts):
 #   OBJ-6.1-1  the convergence set of a power series is an interval around the centre; define R
-#   OBJ-6.1-2  compute R by Cauchy–Hadamard and by the ratio test
-#   OBJ-6.1-3  test the endpoints, and show every possibility occurs
-# Keys recomputed in screens/tools/recompute-ch6.py.
+#   OBJ-6.1-2  compute R by Cauchy–Hadamard, also when the roots have no limit
+# Keys recomputed in screens/tools/recompute-ch6.py. Split of 6.1 (2026-12-10): the ratio, gaps and endpoint questions
+# moved to 6-2.yaml; Q-6.1-cauchy-hadamard relabelled mid (one lim sup step); Q-6.1-two-limits and Q-6.1-root-e are new
+# (sympy: lim (1 + 1/n)^n = e, lim (1 − 1/n)^n = 1/e, so lim sup ⁿ√|a_n| = e and R = 1/e = 0.367879441171).
+# Second fix round (2026-12-10): bounds-on-R relabelled mid (two inequalities, each from a theorem); untagged and
+# mistagged distractors tagged with MC-c6-interior-conditional, MC-c6-set-not-centred, MC-c6-R-pinned-by-point and
+# MC-c6-one-sided-convergence.
 chapter: 6
 questions:
   - id: Q-6.1-converge-at-3
@@ -17,14 +21,16 @@ questions:
       - text: נכון
         correct: true
         feedback: >-
-          נכון. זו הלמה של אבל: התכנסות בנקודה $x_0$ גוררת התכנסות בהחלט בכל $x$ עם $|x|<|x_0|$, ו-$|-2|<3$.
+          נכון. זו הלמה של אבל (למה 6.1.2): התכנסות בנקודה $x_1$ גוררת התכנסות בהחלט בכל $x$ עם $|x|<|x_1|$, ו-$|-2|<3$.
       - text: לא נכון, הסימן של $x$ התהפך ולכן אין מידע
         feedback: >-
           הלמה של אבל תלויה רק ב-$|x|$: היא משווה את $|a_nx^n|$ לטור הנדסי במנה $\frac{|x|}{3}$, והסימן נעלם בערך
           המוחלט.
+        misconception: MC-c6-one-sided-convergence
       - text: לא נכון, מהתכנסות ב-$3$ נובעת רק התכנסות בתנאי בנקודות פנימיות
         feedback: >-
           בפנים הקטע ההתכנסות היא תמיד בהחלט: $|a_nx^n|\le M\left(\frac{|x|}{3}\right)^n$ וזה טור הנדסי מתכנס.
+        misconception: MC-c6-interior-conditional
     reasons:
       - text: '$a_n3^n\to0$, ולכן $|a_n3^n|\le M$, ו-$|a_n(-2)^n|\le M\left(\frac23\right)^n$'
         correct: true
@@ -33,18 +39,19 @@ questions:
           ההנדסי $\sum M\left(\frac23\right)^n$ מסיים.
       - text: 'הטור מתכנס בכל $x$ עם $|x|\le3$, ובפרט ב-$-2$'
         feedback: >-
-          המסקנה כאן נכונה, אבל הנימוק לא: התכנסות ב-$3$ אינה נותנת התכנסות ב-$-3$. $\sum\frac{(-1)^n x^n}{n}$
-          מתכנס ב-$x=1$ ומתבדר ב-$x=-1$.
+          המסקנה כאן נכונה, אבל הנימוק לא: התכנסות ב-$3$ אינה נותנת התכנסות ב-$-3$. הטור
+          $\sum_{n\ge1}\frac{(-1)^nx^n}{\ln(n+1)}$ של השיעור מתכנס ב-$x=1$ ומתבדר ב-$x=-1$.
         misconception: MC-c6-converge-at-point-whole-disk
       - text: 'מבחן לייבניץ, כי ב-$x=-2$ הסימנים מתחלפים'
         feedback: >-
           אין לנו מידע שהמקדמים חיוביים ויורדים, ולכן הסימנים של $a_n(-2)^n$ לא בהכרח מתחלפים. וגם לייבניץ נותן
           התכנסות בתנאי, לא בהחלט.
+        misconception: MC-c6-interior-conditional
 
   - id: Q-6.1-bounds-on-R
     type: mc
     objectives: [OBJ-6.1-1]
-    level: basic
+    level: mid
     qualitative: true
     prompt: >-
       הטור $\sum_{n=0}^{\infty}a_nx^n$ מתכנס ב-$x=2$ ומתבדר ב-$x=-3$. מה אפשר לומר על רדיוס ההתכנסות $R$?
@@ -58,65 +65,21 @@ questions:
         feedback: >-
           ייתכן, אבל לא מחויב: $\sum\frac{x^n}{3^n}$ מתכנס ב-$2$ (טור הנדסי במנה $\frac23$) ומתבדר ב-$-3$ (האיבר
           הכללי $(-1)^n$), ושם $R=3$.
-        misconception: MC-c6-converge-at-point-whole-disk
+        misconception: MC-c6-R-pinned-by-point
       - text: '$2<R<3$'
         feedback: >-
           הקצוות אפשריים: $\sum\frac{x^n}{3^n}$ מקיים את הנתונים ו-$R=3$; $\sum\frac{x^n}{2^n n^2}$ מקיים אותם
           (ב-$-3$ האיבר הכללי לא שואף לאפס) ו-$R=2$.
-        misconception: MC-c6-endpoints-alike
+        misconception: MC-c6-R-pinned-by-point
       - text: אי אפשר לדעת דבר, כי הנקודות בצדדים שונים של המרכז
         feedback: >-
           רדיוס ההתכנסות תלוי רק במרחק מהמרכז: התכנסות במרחק $2$ ממנו נותנת $R\ge2$, והתבדרות במרחק $3$ נותנת
           $R\le3$, בלי קשר לצד.
-        misconception: MC-c6-endpoints-alike
-
-  - id: Q-6.1-ratio-n2
-    type: numeric
-    objectives: [OBJ-6.1-2]
-    level: basic
-    prompt: >-
-      חשבו את רדיוס ההתכנסות של $\sum_{n=1}^{\infty}\frac{n^2}{3^n}x^n$.
-    answer: 3
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $\left|\frac{a_{n+1}}{a_n}\right|=\frac{(n+1)^2}{3n^2}\to\frac13$, ולכן $R=3$. הגורם $n^2$ אינו משנה את
-      הרדיוס: $\sqrt[n]{n^2}\to1$.
-    wrongFeedback: >-
-      חשבו את $\lim\left|\frac{a_{n+1}}{a_n}\right|$ וקחו את ההפכי שלו.
-    commonWrong:
-      - value: 0.333333333333
-        feedback: >-
-          $\frac13$ הוא גבול המנה של המקדמים. הטור מתכנס כש-$\frac{|x|}{3}<1$, כלומר הרדיוס הוא ההפכי: $3$.
-        misconception: MC-c6-R-is-ratio-limit
-
-  - id: Q-6.1-match-interval
-    type: mc
-    objectives: [OBJ-6.1-3]
-    level: basic
-    qualitative: true
-    prompt: >-
-      לאיזה מהטורים הבאים קטע ההתכנסות הוא בדיוק $[-1,1)$?
-    choices:
-      - text: '$\sum_{n=1}^{\infty}\frac{x^n}{n}$'
-        correct: true
-        feedback: >-
-          נכון. $R=1$; ב-$x=1$ זה הטור ההרמוני (מתבדר), וב-$x=-1$ זה $\sum\frac{(-1)^n}{n}$, טור לייבניץ מתכנס.
-      - text: '$\sum_{n=1}^{\infty}\frac{x^n}{n^2}$'
-        feedback: >-
-          בשני הקצוות $\sum\frac{|x|^n}{n^2}=\sum\frac1{n^2}$ מתכנס, ולכן הקטע $[-1,1]$.
-        misconception: MC-c6-endpoints-alike
-      - text: '$\sum_{n=0}^{\infty}x^n$'
-        feedback: >-
-          בשני הקצוות האיבר הכללי $(\pm1)^n$ אינו שואף לאפס, ולכן הקטע $(-1,1)$.
-        misconception: MC-c6-endpoints-alike
-      - text: '$\sum_{n=1}^{\infty}\frac{(-1)^nx^n}{n}$'
-        feedback: >-
-          כאן ההפך: ב-$x=1$ טור לייבניץ וב-$x=-1$ הטור ההרמוני, ולכן הקטע $(-1,1]$.
-        misconception: MC-c6-endpoints-alike
+        misconception: MC-c6-one-sided-convergence
 
   - id: Q-6.1-which-sets
     type: multi
-    objectives: [OBJ-6.1-1, OBJ-6.1-3]
+    objectives: [OBJ-6.1-1]
     level: mid
     qualitative: true
     prompt: >-
@@ -140,26 +103,27 @@ questions:
         feedback: >-
           כל טור חזקות שמרכזו $0$ מתכנס ב-$x=0$, וקבוצת ההתכנסות היא קטע **סביב** המרכז. $(0,2)$ היא קטע
           ההתכנסות של טור שמרכזו $1$.
+        misconception: MC-c6-set-not-centred
       - text: '$[-1,2]$'
         feedback: >-
           לפי הלמה של אבל, התכנסות ב-$2$ גוררת התכנסות בכל $|x|<2$, ובפרט ב-$-1.5$. הקבוצה לא סימטרית מספיק:
           אם $R\ge2$ היא חייבת להכיל את $(-2,2)$.
-        misconception: MC-c6-converge-at-point-whole-disk
+        misconception: MC-c6-one-sided-convergence
 
   - id: Q-6.1-abel-lemma-proof
     type: rank
     objectives: [OBJ-6.1-1]
     level: mid
     prompt: >-
-      סדרו את ההוכחה של הלמה של אבל: אם $\sum a_nx_0^n$ מתכנס ו-$|x|<|x_0|$, אז $\sum a_nx^n$ מתכנס בהחלט.
+      סדרו את ההוכחה של הלמה של אבל: אם $\sum a_nx_1^n$ מתכנס ו-$|x|<|x_1|$, אז $\sum a_nx^n$ מתכנס בהחלט.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
       - id: zero
-        label: 'הטור $\sum a_nx_0^n$ מתכנס, ולכן $a_nx_0^n\to0$.'
+        label: 'הטור $\sum a_nx_1^n$ מתכנס, ולכן $a_nx_1^n\to0$.'
       - id: bound
-        label: 'סדרה מתכנסת חסומה: יש $M$ עם $|a_nx_0^n|\le M$ לכל $n$.'
+        label: 'סדרה מתכנסת חסומה: יש $M$ עם $|a_nx_1^n|\le M$ לכל $n$.'
       - id: compare
-        label: 'עם $q=\frac{|x|}{|x_0|}$, שלפי ההנחה מקיים $0\le q<1$: $|a_nx^n|=|a_nx_0^n|\,q^n\le Mq^n$ לכל $n$.'
+        label: 'עם $q=\frac{|x|}{|x_1|}$, שלפי ההנחה מקיים $0\le q<1$: $|a_nx^n|=|a_nx_1^n|\,q^n\le Mq^n$ לכל $n$.'
       - id: done
         label: 'הטור ההנדסי $\sum Mq^n$ מתכנס, ולפי מבחן ההשוואה $\sum|a_nx^n|$ מתכנס.'
     order: [zero, bound, compare, done]
@@ -169,147 +133,10 @@ questions:
     wrongFeedback: >-
       ההוכחה מתחילה מהאיבר הכללי של הטור המתכנס, עוברת לחסם, ומשווה לטור הנדסי. ההשוואה באה אחרי שיש חסם.
 
-  - id: Q-6.1-factorial-over-power
-    type: numeric
-    objectives: [OBJ-6.1-2]
-    level: mid
-    prompt: >-
-      חשבו את רדיוס ההתכנסות של $\sum_{n=1}^{\infty}\frac{n!}{n^n}x^n$. תשובה מדויקת (אפשר להקליד e).
-    answer: 2.71828182846
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $R=e$. $\frac{a_{n+1}}{a_n}=\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}=\left(\frac{n}{n+1}\right)^n=\frac{1}{\left(1+\frac1n\right)^n}\to\frac1e$,
-      והרדיוס הוא ההפכי.
-    wrongFeedback: >-
-      צמצמו את המנה $\frac{a_{n+1}}{a_n}$: העצרות מתקצרות ל-$n+1$, ונשאר $\left(\frac{n}{n+1}\right)^n$.
-    commonWrong:
-      - value: 0.367879441171
-        feedback: >-
-          $\frac1e$ הוא גבול המנה $\frac{a_{n+1}}{a_n}$. הטור מתכנס כש-$\frac{|x|}{e}<1$: $R=e$.
-        misconception: MC-c6-R-is-ratio-limit
-      - value: 1
-        feedback: >-
-          $\left(\frac{n}{n+1}\right)^n$ אינו שואף ל-$1$: זו צורת $1^\infty$, והגבול שלה $\frac1e$ (מאינפי 1,
-          המספר $e$).
-
-  - id: Q-6.1-gaps
-    type: numeric
-    objectives: [OBJ-6.1-2]
-    level: mid
-    prompt: >-
-      חשבו את רדיוס ההתכנסות של $\sum_{n=0}^{\infty}\frac{x^{2n}}{4^n}$.
-    answer: 2
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $\sum\frac{x^{2n}}{4^n}=\sum\left(\frac{x^2}{4}\right)^n$ הוא טור הנדסי שמתכנס כש-$\frac{x^2}{4}<1$, כלומר
-      כש-$|x|<2$.
-    wrongFeedback: >-
-      המקדמים של החזקות האי-זוגיות הם אפס, ולכן מנת המקדמים אינה מוגדרת. הפעילו את מבחן השורש על האיברים
-      $\frac{x^{2n}}{4^n}$ עצמם, או זהו טור הנדסי.
-    commonWrong:
-      - value: 4
-        feedback: >-
-          קראתם את $\frac1{4^n}$ כמקדם של $x^n$. הוא המקדם של $x^{2n}$: $\sqrt[n]{\frac{x^{2n}}{4^n}}=\frac{x^2}{4}$, ו-$\frac{x^2}{4}<1$
-          פירושו $|x|<2$.
-        misconception: MC-c6-gap-coefficients
-      - value: 0.5
-        feedback: >-
-          $\frac12$ הוא $\limsup\sqrt[m]{|a_m|}$, ההפכי של הרדיוס. לפי קושי-הדמר $R=\frac{1}{1/2}=2$.
-        misconception: MC-c6-R-is-ratio-limit
-
-  - id: Q-6.1-ratio-no-limit
-    type: twotier
-    objectives: [OBJ-6.1-2]
-    level: mid
-    qualitative: true
-    prompt: >-
-      נגדיר $a_n=2^n$ ל-$n$ זוגי ו-$a_n=3^n$ ל-$n$ אי-זוגי. נכון או לא נכון: לא ניתן לחשב את רדיוס ההתכנסות
-      של $\sum a_nx^n$, כי למנה $\frac{a_{n+1}}{a_n}$ אין גבול.
-    choices:
-      - text: לא נכון
-        correct: true
-        feedback: >-
-          נכון. המנה אכן קופצת בין ערכים ששואפים ל-$0$ ול-$\infty$, אבל נוסחת קושי-הדמר תמיד חלה:
-          $\limsup\sqrt[n]{|a_n|}=3$, ולכן $R=\frac13$.
-      - text: נכון
-        feedback: >-
-          רדיוס ההתכנסות קיים לכל טור חזקות, ונוסחת קושי-הדמר נותנת אותו תמיד, כי הגבול העליון קיים תמיד.
-        misconception: MC-c6-R-from-liminf
-    reasons:
-      - text: '$\sqrt[n]{|a_n|}$ שווה $2$ או $3$, הגבול העליון $3$, ו-$\frac1R=3$'
-        correct: true
-        feedback: >-
-          בדיוק. ב-$|x|<\frac13$ האיברים מתנהגים לכל היותר כמו $(3|x|)^n$, וב-$|x|>\frac13$ האיברים האי-זוגיים
-          $(3|x|)^n$ אינם שואפים לאפס.
-      - text: 'הגבול התחתון של $\sqrt[n]{|a_n|}$ הוא $2$, ולכן $R=\frac12$'
-        feedback: >-
-          ב-$x=0.4$, למשל, מתקיים $|x|<\frac12$, אבל לכל $n$ אי-זוגי $|a_nx^n|=1.2^n\to\infty$, והטור מתבדר. המקדמים
-          הגדולים קובעים: גבול עליון, לא תחתון.
-        misconception: MC-c6-R-from-liminf
-      - text: 'מבחן המנה בגרסת הגבול העליון נותן $\limsup\frac{a_{n+1}}{a_n}=\infty$, ולכן $R=0$'
-        feedback: >-
-          מבחן המנה בגרסת הגבול העליון נותן רק תנאי מספיק להתכנסות; כשהגבול העליון של המנה גדול מ-$1$ והתחתון
-          קטן מ-$1$, הוא אינו מכריע. הטור מתכנס ב-$x=0.1$, למשל.
-
-  - id: Q-6.1-abs-endpoint
-    type: twotier
-    objectives: [OBJ-6.1-3]
-    level: mid
-    qualitative: true
-    prompt: >-
-      לטור $\sum a_nx^n$ רדיוס $R=1$, והוא מתכנס **בהחלט** ב-$x=1$. נכון או לא נכון: הוא מתכנס גם ב-$x=-1$.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: >-
-          נכון. התכנסות בהחלט בקצה אחד נותנת התכנסות בהחלט בקצה השני.
-      - text: לא נכון
-        feedback: >-
-          זה היה נכון לו נאמר "מתכנס" בלבד: $\sum\frac{(-1)^nx^n}{n}$ מתכנס ב-$1$ ומתבדר ב-$-1$. אבל שם ההתכנסות
-          ב-$1$ היא בתנאי. כאן היא בהחלט.
-        misconception: MC-c6-endpoints-alike
-    reasons:
-      - text: '$|a_n(-1)^n|=|a_n\cdot1^n|$, ולכן הטור של הערכים המוחלטים זהה בשני הקצוות'
-        correct: true
-        feedback: >-
-          בדיוק. ובאופן כללי: אם הטור מתכנס בהחלט באחד הקצוות, הוא מתכנס בהחלט בכל הקטע הסגור $[-R,R]$.
-      - text: 'לפי הלמה של אבל, התכנסות ב-$1$ גוררת התכנסות בכל $|x|\le1$'
-        feedback: >-
-          הלמה של אבל נותנת התכנסות רק ב-$|x|<1$, בפתוח. ב-$-1$ צריך את ההתכנסות **בהחלט**.
-        misconception: MC-c6-converge-at-point-whole-disk
-      - text: 'קטע ההתכנסות תמיד סימטרי סביב המרכז'
-        feedback: >-
-          הקטע $(-1,1]$ של $\sum\frac{(-1)^nx^n}{n}$ אינו סימטרי. רק הרדיוס סימטרי; הקצוות נבדקים לבד.
-        misconception: MC-c6-endpoints-alike
-
-  - id: Q-6.1-shifted-interval
-    type: mc
-    objectives: [OBJ-6.1-2, OBJ-6.1-3]
-    level: mid
-    prompt: >-
-      מהו קטע ההתכנסות של $\sum_{n=1}^{\infty}\frac{(x-2)^n}{n\,3^n}$?
-    choices:
-      - text: '$[-1,5)$'
-        correct: true
-        feedback: >-
-          נכון. המרכז $2$ ו-$R=3$ (מבחן המנה: $\frac{n}{3(n+1)}\to\frac13$). ב-$x=5$: $\sum\frac{3^n}{n3^n}=\sum\frac1n$
-          מתבדר. ב-$x=-1$: $\sum\frac{(-3)^n}{n3^n}=\sum\frac{(-1)^n}{n}$ מתכנס (לייבניץ).
-      - text: '$(-1,5)$'
-        feedback: >-
-          הרדיוס והמרכז נכונים, אבל ב-$x=-1$ מתקבל $\sum\frac{(-1)^n}{n}$, טור לייבניץ מתכנס.
-        misconception: MC-c6-endpoints-alike
-      - text: '$[-3,3)$'
-        feedback: >-
-          המרכז של הטור הוא $2$, לא $0$: הקטע הוא $(2-3,2+3)$ עם הקצוות.
-      - text: '$\left[\frac53,\frac73\right)$'
-        feedback: >-
-          לקחתם $R=\frac13$, את גבול המנה עצמו. הרדיוס הוא ההפכי שלו, $3$.
-        misconception: MC-c6-R-is-ratio-limit
-
   - id: Q-6.1-cauchy-hadamard
     type: numeric
     objectives: [OBJ-6.1-2]
-    level: exam
+    level: mid
     prompt: >-
       חשבו את רדיוס ההתכנסות של $\sum_{n=1}^{\infty}\left(2+(-1)^n\right)^n x^n$. תשובה מדויקת (שבר מותר).
     answer: 0.333333333333
@@ -334,34 +161,64 @@ questions:
           $3=\limsup\sqrt[n]{|a_n|}$ הוא $\frac1R$, לא $R$.
         misconception: MC-c6-R-is-ratio-limit
 
-  - id: Q-6.1-all-cases
+  - id: Q-6.1-two-limits
     type: twotier
-    objectives: [OBJ-6.1-3]
-    level: exam
+    objectives: [OBJ-6.1-2]
+    level: mid
     qualitative: true
     prompt: >-
-      נכון או לא נכון: יש טור חזקות עם $R=1$ שמתכנס ב-$x=-1$, מתבדר ב-$x=1$, ובנוסף מתכנס ב-$x=-1$ **בתנאי** בלבד.
+      לסדרה $\left(\sqrt[n]{|a_n|}\right)$ יש בדיוק שני גבולות חלקיים, $2$ ו-$5$. נכון או לא נכון: הטור
+      $\sum_{n=0}^{\infty}a_nx^n$ מתכנס בנקודה $x=\frac13$.
     choices:
-      - text: נכון
-        correct: true
-        feedback: >-
-          נכון: $\sum_{n\ge1}\frac{x^n}{n}$. ב-$x=-1$ הוא $\sum\frac{(-1)^n}{n}$, שמתכנס לפי לייבניץ ולא בהחלט.
       - text: לא נכון
-        feedback: >-
-          $\sum\frac{x^n}{n}$ מקיים את שלושת התנאים. מה שאי אפשר הוא התכנסות **בהחלט** בקצה אחד והתבדרות בשני.
-        misconception: MC-c6-endpoints-alike
-    reasons:
-      - text: 'התכנסות בהחלט ב-$-1$ הייתה גוררת התכנסות ב-$1$, אבל התכנסות בתנאי אינה גוררת זאת, ו-$\sum\frac{x^n}{n}$ מממש את זה'
         correct: true
         feedback: >-
-          בדיוק. בקצה שבו הטור מתכנס ולא בהחלט, הטור של הערכים המוחלטים מתבדר, והוא הטור בקצה השני כשהמקדמים
-          חיוביים.
-      - text: 'בקצוות הטור תמיד מתכנס בתנאי או מתבדר, אף פעם לא בהחלט'
+          נכון. לפי נוסחת קושי-הדמר $\frac1R$ הוא הגבול העליון, הגבול החלקי הגדול ביותר, $5$. לכן $R=\frac15$,
+          והנקודה $\frac13$ רחוקה מהמרכז יותר מ-$R$: שם הטור מתבדר.
+      - text: נכון
         feedback: >-
-          $\sum\frac{x^n}{n^2}$ מתכנס בהחלט בשני הקצוות, כי $\sum\frac1{n^2}$ מתכנס.
-        misconception: MC-c6-endpoints-alike
-      - text: 'הלמה של אבל, מהתכנסות ב-$-1$'
+          זה היה נכון אילו הרדיוס היה $\frac12$, מהגבול החלקי $2$. אבל לאורך תת-הסדרה שבה השורשים שואפים ל-$5$,
+          $\sqrt[n]{|a_nx^n|}=\frac13\sqrt[n]{|a_n|}$ שואף ל-$\frac53>1$, והאיברים שם גדולים מ-$1$.
+        misconception: MC-c6-R-from-liminf
+    reasons:
+      - text: 'הגבול העליון $5$, ולכן $R=\frac15<\frac13$, ולפי משפט 6.1.3 (ב) האיברים ב-$\frac13$ אינם חסומים'
+        correct: true
         feedback: >-
-          הלמה של אבל אומרת שמהתכנסות ב-$-1$ נובעת התכנסות ב-$|x|<1$; היא אינה אומרת דבר על $x=1$, ובוודאי לא
-          שהטור מתבדר שם.
-        misconception: MC-c6-converge-at-point-whole-disk
+          בדיוק. מספיקה תת-סדרה אחת של מקדמים גדולים כדי שהאיברים לא ישאפו לאפס.
+      - text: 'הגבול התחתון $2$, ולכן $R=\frac12$, ו-$\frac13<\frac12$'
+        feedback: >-
+          הגבול התחתון מתעלם מהמקדמים הגדולים. לאורך המקומות שבהם $\sqrt[n]{|a_n|}$ קרוב ל-$5$, האיברים
+          $|a_n|\left(\frac13\right)^n$ גדולים בערך כמו $\left(\frac53\right)^n$.
+        misconception: MC-c6-R-from-liminf
+      - text: 'לסדרת השורשים אין גבול, ולכן אין לטור רדיוס מוגדר, ואי אפשר לדעת'
+        feedback: >-
+          לכל טור חזקות יש רדיוס (משפט 6.1.3), והגבול העליון קיים תמיד, ולכן נוסחת קושי-הדמר חלה תמיד.
+        misconception: MC-c6-R-from-liminf
+
+  - id: Q-6.1-root-e
+    type: numeric
+    objectives: [OBJ-6.1-2]
+    level: exam
+    prompt: >-
+      חשבו את רדיוס ההתכנסות של $\sum_{n=1}^{\infty}\left(1+\frac{(-1)^n}{n}\right)^{n^2}x^n$. תשובה מדויקת (למשל בכתיב
+      3pi/8, ln(5)/2, 2sqrt(3) או e-1).
+    answer: 0.367879441171
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $R=\frac1e$. השורש ה-$n$-י של המקדם הוא $\left(1+\frac{(-1)^n}{n}\right)^n$. על המקומות הזוגיים זה
+      $\left(1+\frac1n\right)^n\to e$, ועל האי-זוגיים $\left(1-\frac1n\right)^n\to\frac1e$. שתי תת-הסדרות מכסות את כל
+      המקומות, ולכן הגבולות החלקיים הם $e$ ו-$\frac1e$, הגבול העליון $e$, ולפי קושי-הדמר $R=\frac1e$.
+    wrongFeedback: >-
+      חשבו את $\sqrt[n]{|a_n|}$ בנפרד על המקומות הזוגיים ועל האי-זוגיים, מצאו את שני הגבולות, וקחו את ההפכי של
+      הגדול מהם.
+    commonWrong:
+      - value: 2.71828182846
+        feedback: >-
+          $e$ הוא מה שמתקבל מהגבול **התחתון** של השורשים, $\frac1e$: ההפכי שלו הוא $e$. אבל קושי-הדמר לוקח את הגבול
+          העליון, $e$, ו-$R=\frac1e$. (גם מי שלקח את הגבול העליון $e$ ושכח להפוך אותו מקבל $e$: הגבול העליון הוא
+          $\frac1R$, לא $R$.)
+        misconception: MC-c6-R-from-liminf
+      - value: 1
+        feedback: >-
+          $\left(1\pm\frac1n\right)^n$ אינו שואף ל-$1$: זו צורת $1^\infty$, והגבולות הם $e$ ו-$\frac1e$ (מאינפי 1, המספר
+          $e$).

@@ -1,0 +1,531 @@
+# Workbook of lesson 6.7 — expansions of the elementary functions (split from the pre-split lesson 6.5, 2026-12-10).
+# Objectives (src/course.ts):
+#   OBJ-6.7-1  expand exp, sin, cos, log and arctan, and say where each expansion holds
+#   OBJ-6.7-2  use expansions to compute limits, integrals and sums of numerical series
+# Kept from the pre-split workbook (numbers recomputed there, scratchpad w65.py, and again here): W-01 (old 01: sin²x =
+# x² − x⁴/3 + 2x⁶/45 − …), W-02 (old 03, part (ג) replaced: ln(1/2) at x = −1/2), W-04 (old 05), W-05 (old 07: terms 1/2,
+# 1/72, 1/800, 1/6272, 1/41472, sum of four 687539/1411200 ≈ 0.487202, integral ≈ 0.4872224), W-10 (old 10, rewritten:
+# its general part (א) was W-6.5-c1's statement; now the specific series, with convergence proved: H_m ≤ 2√m, u_n
+# decreasing; d_n = (−1)^n 2H_{n+1}/(n + 2) for n ≤ 5; the average of the partial sums 199998 and 199999 is 0.4804530 ≈
+# (ln 2)²). New, recomputed with sympy/mpmath on 2026-12-10 (scratchpad w78/check.py): W-03 (1/2, ln(4/3) = 0.2876821,
+# e³ = 20.085537); W-06 (arctan x sin x = x² − x⁴/2 + 19x⁶/72; part (א) replaced in the second round, 2026-12-10: it
+# repeated ex-6-4-6 (א), even function ⇒ odd coefficients 0; now the parity of Cauchy-product coefficients); W-07 (−1/6; the slip x² − x⁴/6 for sin² gives −1/3);
+# W-08 (a = 1/6, b = 2/3, the limit over x⁴ is −1/36; 7/10 at x = 1); W-09 (ln(3/2) at x = 1, ln(1/3) at x = −0.4).
+# Challenges: c1 Rudin, Principles, chapter 8, exercise 5, as quoted in W. Wu's Selected Solutions (PDF opened and its
+# text extracted in this session; Wu's own answer to (a) is e, a slip: sympy and the proof give e/2); limits e/2, 1, 2/3,
+# 1/2 by sympy. c2 the 60th Putnam (1999), A3 (Kedlaya's archive PDF re-opened and its text extracted in this session):
+# a_n = 1, 2, 5, 12, 29, 70, … and a_n² + a_{n+1}² = a_{2n+2} for n ≤ 11 (sympy, pre-split).
+lesson: '6.7'
+practice:
+
+  - id: W-6.7-01
+    level: basic
+    objectives: [OBJ-6.7-1]
+    prompt: >-
+      הוכיחו שלכל $x\in\mathbb{R}$:
+      $$\sin^2x=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}2^{2n-1}}{(2n)!}x^{2n},$$
+      וכתבו את פולינום הטיילור מסדר $6$ של $\sin^2x$ סביב $0$.
+    answer: 'השוויון בכל הישר; $T_6(x)=x^2-\frac{x^4}{3}+\frac{2x^6}{45}$.'
+    solution:
+      - kind: idea
+        text: >-
+          לא גוזרים את $\sin^2x$ שש פעמים. הזהות $\sin^2x=\frac{1-\cos2x}{2}$ מחזירה את הבעיה לפיתוח של $\cos$, שנכון
+          בכל הישר, ופעולות על פיתוחים (הצבה, צירוף ליניארי) שומרות על הקבוצה.
+      - kind: step
+        text: >-
+          לפי הזהות $\cos2x=1-2\sin^2x$ (מאינפי 1), $\sin^2x=\frac12-\frac12\cos2x$ לכל $x$.
+      - kind: theorem
+        text: >-
+          לפי משפט 6.7.1 (א), $\cos t=\sum_{n\ge0}\frac{(-1)^nt^{2n}}{(2n)!}$ לכל $t$. לפי טענה 6.7.2 (ב) עם $\lambda=2$,
+          $m=1$, $r=\infty$: $\cos2x=\sum_{n\ge0}\frac{(-1)^n2^{2n}x^{2n}}{(2n)!}$ לכל $x$.
+      - kind: step
+        text: >-
+          לפי טענה 6.7.2 (א), עם הפונקציה הקבועה $\frac12$, שהטור שלה הוא $\frac12$ ואחריו אפסים: באיבר $n=0$ מתקבל
+          $\frac12-\frac12\cdot1=0$, ולכל $n\ge1$ המקדם הוא $-\frac12\cdot\frac{(-1)^n2^{2n}}{(2n)!}=\frac{(-1)^{n+1}2^{2n-1}}{(2n)!}$.
+          זה השוויון המבוקש, בכל הישר.
+      - kind: computation
+        text: >-
+          המקדמים: $n=1$: $\frac{2}{2!}=1$; $n=2$: $-\frac{2^3}{4!}=-\frac13$; $n=3$: $\frac{2^5}{6!}=\frac{32}{720}=\frac{2}{45}$.
+          לפי החלק האחרון של טענה 6.7.2 (טור הטיילור), $T_6$ הוא סכום האיברים עד $x^6$: $T_6(x)=x^2-\frac{x^4}{3}+\frac{2x^6}{45}$.
+      - kind: check
+        text: >-
+          לפי משפט 6.7.1 (א), $\sin x=x-\frac{x^3}{6}+\dots$, ולכן $\sin^2x=x^2-2\cdot\frac{x^4}{6}+\dots=x^2-\frac{x^4}{3}+\dots$,
+          בהתאם לשני המקדמים הראשונים (חישוב ממוחשב נותן את כל שלושתם).
+      - kind: result
+        text: '$\sin^2x=\sum_{n\ge1}\frac{(-1)^{n+1}2^{2n-1}}{(2n)!}x^{2n}$ בכל הישר, ו-$T_6(x)=x^2-\frac{x^4}{3}+\frac{2x^6}{45}$.'
+
+  - id: W-6.7-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.7-1]
+    prompt: >-
+      הוכיחו או הפריכו כל טענה.
+
+      (א) $e^{-3}=\sum_{n=0}^{\infty}\frac{(-3)^n}{n!}$.
+
+      (ב) $\arctan\sqrt3=\sum_{k=0}^{\infty}\frac{(-1)^k(\sqrt3)^{2k+1}}{2k+1}$.
+
+      (ג) $\ln\frac12=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}\left(-\frac12\right)^n$.
+    answer: '(א) נכון; (ב) לא נכון (האיברים אינם שואפים לאפס); (ג) נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          בכל סעיף שואלים אם הנקודה בקבוצה שבה הפיתוח הוכח. מחוץ לקבוצה בודקים את האיברים: אם הם אינם שואפים לאפס,
+          הטור מתבדר. אם הנקודה בקבוצה, משפט 6.7.1 נותן את השוויון ישירות.
+      - kind: step
+        text: '(א) לפי משפט 6.7.1 (א), $e^x=\sum\frac{x^n}{n!}$ לכל $x\in\mathbb{R}$, ובפרט ב-$x=-3$. נכון.'
+      - kind: step
+        text: >-
+          (ב) זה הטור של $\arctan$ בנקודה $x=\sqrt3>1$. הערך המוחלט של האיבר ה-$k$ הוא
+          $\frac{(\sqrt3)^{2k+1}}{2k+1}$, איבר של הסדרה $\frac{(\sqrt3)^m}{m}$, ששואפת ל-$\infty$ לפי אינפי 1, מסקנה
+          2.8.5 (א) ($a=\sqrt3>1$). האיברים אינם שואפים לאפס, ולפי אינפי 1, משפט 3.2.4 הטור מתבדר. לא נכון, אף
+          ש-$\arctan\sqrt3=\frac\pi3$ מוגדר.
+      - kind: step
+        text: >-
+          (ג) זה הטור של $\ln(1+x)$ בנקודה $x=-\frac12$, שנמצאת בקטע $(-1,1]$. לפי משפט 6.7.1 (ב) סכומו
+          $\ln\left(1-\frac12\right)=\ln\frac12$. נכון.
+      - kind: check
+        text: >-
+          ב-(ג), $(-1)^{n+1}\left(-\frac12\right)^n=-\frac1{2^n}$, ולכן הטור הוא $-\sum\frac1{n2^n}$, שלילי, כמו
+          $\ln\frac12\approx-0.6931$ (בדיקה מספרית, בחישוב ממוחשב: אותו מספר). ב-(ב) באיבר $k=5$: $\frac{(\sqrt3)^{11}}{11}=\frac{243\sqrt3}{11}\approx38.3$,
+          והאיברים ממשיכים לגדול.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון: הטור מתבדר, אף ש-$\arctan\sqrt3$ מוגדר; (ג) נכון.'
+
+  - id: W-6.7-03
+    level: basic
+    objectives: [OBJ-6.7-2]
+    prompt: >-
+      חשבו את סכומי הטורים, ונמקו בכל סעיף למה הנקודה שבה אתם משתמשים בפיתוח נמצאת בקבוצה שבה הוא נכון. תשובות
+      מדויקות.
+
+
+      (א) $\sum_{n=0}^{\infty}\frac{(-1)^n\pi^{2n+1}}{6^{2n+1}\,(2n+1)!}$.
+
+
+      (ב) $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n\,3^n}$.
+
+
+      (ג) $\sum_{n=0}^{\infty}\frac{3^n}{n!}$.
+    answer: '(א) $\frac12$; (ב) $\ln\frac43$; (ג) $e^3$.'
+    solution:
+      - kind: idea
+        text: >-
+          בכל סעיף מזהים פיתוח יסודי בנקודה מסוימת: את הפונקציה לפי המכנה ($n!$, $(2n+1)!$ או $n$) ולפי הסימנים, ואת
+          הנקודה לפי החזקה. אחר כך בודקים שהנקודה בקבוצה שבה הפיתוח נכון (משפט 6.7.1), ורק אז מציבים.
+      - kind: step
+        text: >-
+          (א) $\frac{\pi^{2n+1}}{6^{2n+1}}=\left(\frac\pi6\right)^{2n+1}$, ולכן זה הטור של $\sin$ בנקודה $x=\frac\pi6$. לפי
+          משפט 6.7.1 (א) הפיתוח של $\sin$ נכון בכל הישר, ולכן הסכום הוא $\sin\frac\pi6=\frac12$.
+      - kind: step
+        text: >-
+          (ב) $\frac{(-1)^{n+1}}{n3^n}=\frac{(-1)^{n+1}}{n}\left(\frac13\right)^n$: זה הטור של $\ln(1+x)$ בנקודה
+          $x=\frac13$. הנקודה בקטע $(-1,1]$, ולפי משפט 6.7.1 (ב) הסכום הוא $\ln\left(1+\frac13\right)=\ln\frac43$.
+      - kind: step
+        text: >-
+          (ג) זה הטור של $e^x$ בנקודה $x=3$, והפיתוח נכון בכל הישר (משפט 6.7.1 (א)): הסכום $e^3$.
+      - kind: check
+        text: >-
+          בדיקה מספרית (חישוב ממוחשב): (א) $0.5000000$; (ב) $0.2876821$, ו-$\ln\frac43\approx0.2876821$; (ג) $20.085537$,
+          ו-$e^3\approx20.085537$. ב-(ב), אילו היה האיבר $\frac{(-1)^{n+1}3^n}{n}$, הנקודה הייתה $x=3$,
+          מחוץ לקבוצה, והטור היה מתבדר.
+      - kind: result
+        text: '(א) $\frac12$; (ב) $\ln\frac43$; (ג) $e^3$.'
+
+  - id: W-6.7-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.7-1]
+    prompt: >-
+      הוכיחו שאין טור חזקות סביב $0$ שסכומו שווה ל-$\ln(1+x)$ בכל הקטע $(-1,2)$, אף ש-$\ln(1+x)$ מוגדרת וגזירה אינסוף
+      פעמים בקטע הזה.
+    answer: 'טור כזה היה שווה ל-$\ln(1+x)$ ב-$(-1,1)$, ולכן לפי היחידות הוא הטור $\sum\frac{(-1)^{n+1}x^n}{n}$, שמתבדר ב-$x=\frac32$.'
+    solution:
+      - kind: idea
+        text: >-
+          יחידות הפיתוח: טור שסכומו $\ln(1+x)$ בקטע סביב $0$ חייב להיות הטור הידוע. והטור הידוע מתבדר ב-$x>1$. לכן שום
+          טור אינו יכול "להמשיך" את הפיתוח מעבר ל-$1$.
+      - kind: step
+        text: >-
+          נניח בשלילה ש-$\sum a_nx^n=\ln(1+x)$ לכל $x\in(-1,2)$. בפרט השוויון נכון בקטע $(-1,1)$, קטע פתוח סביב $0$.
+      - kind: theorem
+        text: >-
+          לפי משפט 6.7.1 (ב), גם $\sum_{n\ge1}\frac{(-1)^{n+1}x^n}{n}=\ln(1+x)$ ב-$(-1,1)$. לפי משפט 6.6.2 (יחידות הפיתוח),
+          שני טורים שסכומיהם שווים בסביבה של $0$ שווים מקדם-מקדם: $a_0=0$ ו-$a_n=\frac{(-1)^{n+1}}{n}$ ל-$n\ge1$.
+      - kind: step
+        text: >-
+          לכן ב-$x=\frac32\in(-1,2)$ הטור $\sum a_n\left(\frac32\right)^n$ הוא הטור של $\ln(1+x)$ ב-$\frac32$. לפי משפט 6.7.1
+          (ב) הוא מתבדר שם (האיברים $\frac{(3/2)^n}{n}$ שואפים ל-$\infty$), בסתירה להנחה שהוא מתכנס ל-$\ln\frac52$.
+      - kind: check
+        text: >-
+          איפה השתמשנו בכך שהקטע $(-1,2)$ עובר את $1$: רק בשלב האחרון. בקטע $(-1,1]$ טור כזה קיים (משפט 6.7.1 (ב)). ומה
+          שהוכחנו נכון לכל קטע שמכיל את $0$ ונקודה $x>1$: הגזירות אינסוף פעמים של $\ln(1+x)$ אינה עוזרת.
+      - kind: result
+        text: 'אין טור חזקות סביב $0$ ששווה ל-$\ln(1+x)$ בכל $(-1,2)$.'
+
+  - id: W-6.7-05
+    level: mid
+    objectives: [OBJ-6.7-2]
+    prompt: >-
+      תהי $g(x)=\frac{\arctan x}{x}$ ל-$x\ne0$ ו-$g(0)=1$. חשבו את $\int_0^{1/2}g(x)\,dx$ בשגיאה קטנה מ-$10^{-4}$, והוכיחו
+      שהשגיאה מובטחת.
+    answer: '$\frac12-\frac1{72}+\frac1{800}-\frac1{6272}=\frac{687539}{1411200}\approx0.48720$, עם שגיאה לכל היותר $\frac{1}{41472}\approx2.4\cdot10^{-5}$.'
+    solution:
+      - kind: idea
+        text: >-
+          מחלקים את הטור של $\arctan$ ב-$x$, מבצעים אינטגרציה איבר-איבר בקטע שבתוך הרדיוס, ומקבלים טור לייבניץ. השגיאה
+          לכל היותר האיבר הראשון שהושמט.
+      - kind: step
+        text: >-
+          לפי משפט 6.7.1 (ג) ולינאריות, לכל $0<|x|<1$: $g(x)=\sum_{k\ge0}\frac{(-1)^kx^{2k}}{2k+1}$; וב-$x=0$ הטור שווה
+          ל-$1=g(0)$. זה טור חזקות שמתכנס ב-$(-1,1)$, ולכן רדיוסו לפחות $1$.
+      - kind: theorem
+        text: >-
+          לפי משפט 6.4.3 (שיעור 6.4, אינטגרציה איבר-איבר) ב-$x=\frac12$:
+          $\int_0^{1/2}g=\sum_{k\ge0}\frac{(-1)^k}{(2k+1)^2}\left(\frac12\right)^{2k+1}$.
+      - kind: step
+        text: >-
+          $b_k=\frac{1}{(2k+1)^2\,2^{2k+1}}$ יורדת (שני הגורמים במכנה עולים) ושואפת ל-$0$. לפי אינפי 1, מסקנה 3.7.2 (א),
+          אחרי ארבעה איברים ($k=0,1,2,3$) השגיאה לכל היותר $b_4=\frac{1}{81\cdot512}=\frac1{41472}\approx2.41\cdot10^{-5}<10^{-4}$.
+      - kind: computation
+        text: >-
+          $b_0=\frac12$, $b_1=\frac1{9\cdot8}=\frac1{72}$, $b_2=\frac1{25\cdot32}=\frac1{800}$, $b_3=\frac1{49\cdot128}=\frac1{6272}$, והסכום
+          $\frac12-\frac1{72}+\frac1{800}-\frac1{6272}=\frac{687539}{1411200}\approx0.487202$.
+      - kind: check
+        text: >-
+          לפי אינפי 1, מסקנה 3.7.2 (ב), אחרי מספר זוגי של איברים הסכום החלקי קטן מהסכום או שווה לו: האינטגרל בין
+          $0.487202$ ל-$0.487226$. ערך מספרי (חישוב ממוחשב): $0.487222$. שלושה איברים לא היו מספיקים: $b_3\approx1.6\cdot10^{-4}$.
+      - kind: result
+        text: '$\int_0^{1/2}\frac{\arctan x}{x}dx\approx0.48720$, בשגיאה קטנה מ-$2.5\cdot10^{-5}$.'
+
+  - id: W-6.7-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.7-1]
+    prompt: >-
+      יהי $r>0$, ונניח ש-$f(x)=\sum_{n=0}^{\infty}a_nx^n$ ו-$g(x)=\sum_{n=0}^{\infty}b_nx^n$ לכל $|x|<r$. נסמן ב-$c_n$
+      את המקדם של $x^n$ בטור של $fg$ שבטענה 6.7.2 (ג).
+
+
+      (א) נניח שבשני הטורים יש רק חזקות אי-זוגיות: $a_n=b_n=0$ לכל $n$ זוגי. הוכיחו ש-$c_n=0$ לכל $n$ אי-זוגי. ומה
+      אפשר לומר על $c_n$ אם בטור של $f$ יש רק חזקות אי-זוגיות ובטור של $g$ רק חזקות זוגיות?
+
+
+      (ב) הסיקו מ-(א), בלי לחשב מקדמים, שבטור המקלורן של $\arctan x\cdot\sin x$ יש רק חזקות זוגיות, ואחר כך מצאו את שני
+      האיברים הראשונים שאינם אפס.
+    answer: '(א) בכל מכפלה $a_kb_{n-k}$ עם $n$ אי-זוגי אחד האינדקסים זוגי, ולכן $c_n=0$; במקרה השני $c_n=0$ לכל $n$ זוגי; (ב) $x^2-\frac{x^4}{2}+\dots$'
+    solution:
+      - kind: idea
+        text: >-
+          המקדם $c_n=\sum_{k=0}^{n}a_kb_{n-k}$ הוא סכום של מכפלות, ומכפלה מתאפסת ברגע שאחד הגורמים אפס. לכן מספיק לבדוק
+          את הזוגיות של שני האינדקסים $k$ ו-$n-k$, שסכומם $n$.
+      - kind: step
+        text: >-
+          (א) לפי טענה 6.7.2 (ג), $c_n=\sum_{k=0}^{n}a_kb_{n-k}$. יהי $n$ אי-זוגי ויהי $0\le k\le n$. סכום של שני מספרים
+          זוגיים, וגם סכום של שני מספרים אי-זוגיים, הוא זוגי; מכיוון ש-$k+(n-k)=n$ אי-זוגי, אחד מ-$k$ ו-$n-k$ זוגי ואחד
+          אי-זוגי.
+      - kind: step
+        text: >-
+          אם $k$ זוגי, $a_k=0$; ואם $n-k$ זוגי, $b_{n-k}=0$. בכל מקרה $a_kb_{n-k}=0$, ולכן $c_n$ הוא סכום של אפסים:
+          $c_n=0$ לכל $n$ אי-זוגי. בטור של $fg$ יש רק חזקות זוגיות.
+      - kind: step
+        text: >-
+          (א, המקרה השני) עכשיו $a_k=0$ לכל $k$ זוגי ו-$b_j=0$ לכל $j$ אי-זוגי. יהי $n$ זוגי. אז ל-$k$ ול-$n-k$ אותה
+          זוגיות: אם $k$ זוגי, $a_k=0$; ואם $k$ אי-זוגי, גם $n-k$ אי-זוגי ו-$b_{n-k}=0$. לכן $c_n=0$ לכל $n$ זוגי: בטור
+          של $fg$ יש רק חזקות אי-זוגיות.
+      - kind: theorem
+        text: >-
+          (ב) לפי משפט 6.7.1 (ג), $\arctan x=\sum_{k\ge0}\frac{(-1)^kx^{2k+1}}{2k+1}$ ב-$(-1,1)$, ולפי משפט 6.7.1 (א),
+          $\sin x=\sum_{k\ge0}\frac{(-1)^kx^{2k+1}}{(2k+1)!}$ בכל הישר: בשני הטורים רק חזקות אי-זוגיות. לפי טענה 6.7.2
+          (ג) עם $r=1$, $\arctan x\cdot\sin x=\sum c_nx^n$ ב-$(-1,1)$, ולפי החלק האחרון של אותה טענה זה טור המקלורן של
+          המכפלה. לפי (א), $c_n=0$ לכל $n$ אי-זוגי.
+      - kind: computation
+        text: >-
+          במכפלת קושי, עם $a_1=1$, $a_3=-\frac13$ (של $\arctan$) ו-$b_1=1$, $b_3=-\frac16$ (של $\sin$), ושאר המקדמים עד
+          החזקה $3$ אפס: המקדם של $x^2$ הוא $a_1b_1=1$, והמקדם של $x^4$ הוא $a_1b_3+a_3b_1=-\frac16-\frac13=-\frac12$.
+      - kind: check
+        text: >-
+          חישוב ממוחשב נותן $\arctan x\sin x=x^2-\frac{x^4}{2}+\frac{19x^6}{72}+\dots$: רק חזקות זוגיות, כפי ש-(א)
+          מבטיח. ובכיוון אחר: $\arctan$ ו-$\sin$ אי-זוגיות, ולכן המכפלה זוגית; (א) נותן את אותה מסקנה ישירות מהמקדמים,
+          בלי להשתמש בזוגיות של הפונקציה.
+      - kind: result
+        text: '(א) $c_n=0$ לכל $n$ אי-זוגי (ובמקרה השני לכל $n$ זוגי); (ב) $\arctan x\sin x=x^2-\frac{x^4}{2}+\dots$, רק חזקות זוגיות.'
+
+  - id: W-6.7-07
+    level: mid
+    objectives: [OBJ-6.7-2]
+    prompt: >-
+      חשבו את $\displaystyle\lim_{x\to0}\frac{\ln\left(1+x^2\right)-\sin^2x}{x^4}$. תשובה מדויקת, עם נימוק לכל מעבר.
+    answer: '$-\frac16$.'
+    solution:
+      - kind: idea
+        text: >-
+          נכתוב את המונה כטור חזקות אחד בקטע סביב $0$: $\ln(1+x^2)$ בהצבה, $\sin^2x$ כמכפלה. אם המקדמים מתחת ל-$x^4$
+          מתבטלים, טענה 6.7.3 עם $k=4$ נותנת את הגבול: המקדם של $x^4$.
+      - kind: step
+        text: >-
+          לפי משפט 6.7.1 (ב) וטענה 6.7.2 (ב) עם $\lambda=1$, $m=2$, $r=1$: לכל $|x|<1$ (אז $|x^2|<1$),
+          $\ln(1+x^2)=\sum_{n\ge1}\frac{(-1)^{n+1}x^{2n}}{n}=x^2-\frac{x^4}{2}+\dots$
+      - kind: step
+        text: >-
+          לפי משפט 6.7.1 (א) וטענה 6.7.2 (ג) עם $f=g=\sin$, $r=\infty$: $\sin^2x=\sum_n\big(\sum_{k\le n}b_kb_{n-k}\big)x^n$,
+          עם $b_1=1$, $b_3=-\frac16$ ו-$b_k=0$ ל-$k$ זוגי. המקדם של $x^2$ הוא $b_1b_1=1$; של $x^4$ הוא
+          $b_1b_3+b_3b_1=-\frac13$; ובכל חזקה אי-זוגית $n$, בכל מכפלה $b_kb_{n-k}$ אחד האינדקסים זוגי, ולכן המקדם $0$.
+      - kind: computation
+        text: >-
+          לפי טענה 6.7.2 (א), ב-$(-1,1)$ המונה הוא טור חזקות שהמקדמים שלו: ב-$x^2$, $1-1=0$; ב-$x^3$, $0$; וב-$x^4$,
+          $-\frac12-\left(-\frac13\right)=-\frac16$. המקדמים של $x^0,x^1$ הם $0$ בשני הטורים.
+      - kind: theorem
+        text: >-
+          לפי טענה 6.7.3 עם $k=4$ ו-$r=1$, הגבול הוא המקדם של $x^4$: $-\frac16$.
+      - kind: check
+        text: >-
+          חישוב ממוחשב נותן $\ln(1+x^2)-\sin^2x=-\frac{x^4}{6}+\frac{13x^6}{45}+\dots$, והגבול $-\frac16$. טעות נפוצה: לכתוב
+          $\sin^2x=x^2-\frac{x^4}{6}$ (לרבע רק את האיבר הראשון ולשכוח את המכפלה הכפולה $2\cdot x\cdot\left(-\frac{x^3}{6}\right)$),
+          שנותן $-\frac13$.
+      - kind: result
+        text: 'הגבול הוא $-\frac16$.'
+
+  - id: W-6.7-08
+    level: exam
+    objectives: [OBJ-6.7-1, OBJ-6.7-2]
+    prompt: >-
+      (א) מצאו מספרים $a,b$ כך ש-$\displaystyle\lim_{x\to0}\frac{1}{x^3}\left(\ln(1+x)-\frac{x+ax^2}{1+bx}\right)=0$, והוכיחו
+      שאין זוג אחר.
+
+
+      (ב) עם $a,b$ האלה, חשבו את $\displaystyle\lim_{x\to0}\frac{1}{x^4}\left(\ln(1+x)-\frac{x+ax^2}{1+bx}\right)$. תשובה
+      מדויקת.
+    answer: '(א) $a=\frac16$, $b=\frac23$; (ב) $-\frac1{36}$.'
+    solution:
+      - kind: idea
+        text: >-
+          נפתח את המנה כמכפלה של פולינום בטור הנדסי, ונחסיר מהטור של $\ln(1+x)$. ההפרש $D(x)$ הוא טור חזקות, ולפי טענה
+          6.7.3 התנהגות $\frac{D(x)}{x^k}$ ליד $0$ נקבעת מהמקדם הראשון שאינו אפס. לכן הגבול הראשון הוא $0$ בדיוק כשהמקדמים
+          של $x$, $x^2$ ו-$x^3$ ב-$D$ מתאפסים: שתי משוואות בשני נעלמים.
+      - kind: step
+        text: >-
+          לפי משפט 6.7.1 (ד) וטענה 6.7.2 (ב) עם $\lambda=-b$, $m=1$ (כש-$b\ne0$; כש-$b=0$ אין צורך): לכל $|x|$ קטן מספיק
+          ($|bx|<1$), $\frac1{1+bx}=\sum_j(-b)^jx^j$. לפי טענה 6.7.2 (ג), כשהגורם השני הוא הפולינום $x+ax^2$ (טור
+          שרדיוסו אינסופי), המקדמים של $\frac{x+ax^2}{1+bx}$ הם: ב-$x$, $1$; ב-$x^2$, $a-b$; ב-$x^3$, $-ab+b^2=b(b-a)$;
+          ב-$x^4$, $b^3\cdot(-1)+ab^2=b^2(a-b)$.
+      - kind: computation
+        text: >-
+          לפי משפט 6.7.1 (ב) וטענה 6.7.2 (א), ליד $0$: $D(x)=\sum_{n\ge1}e_nx^n$ עם $e_1=1-1=0$,
+          $e_2=-\frac12-(a-b)$, $e_3=\frac13-b(b-a)$, $e_4=-\frac14-b^2(a-b)$.
+      - kind: step
+        text: >-
+          אם $e_2=e_3=0$, אז לפי טענה 6.7.3 עם $k=4$, $\frac{D(x)}{x^4}\to e_4$, ולכן $\frac{D(x)}{x^3}=x\cdot\frac{D(x)}{x^4}\to0$.
+          להפך: אם $e_2\ne0$, אז $\frac{D(x)}{x^2}\to e_2\ne0$ (טענה 6.7.3 עם $k=2$), ולכן $\frac{D(x)}{x^3}=\frac1x\cdot\frac{D(x)}{x^2}$
+          אינו חסום ליד $0$; ואם $e_2=0$ ו-$e_3\ne0$, אז $\frac{D(x)}{x^3}\to e_3\ne0$. לכן הגבול הראשון הוא $0$ אם ורק אם
+          $e_2=e_3=0$.
+      - kind: computation
+        text: >-
+          $e_2=0$ פירושו $a-b=-\frac12$, ואז $e_3=\frac13-b\cdot\frac12$, ו-$e_3=0$ פירושו $b=\frac23$, ולכן $a=\frac16$. זה
+          הפתרון היחיד. (ב) $e_4=-\frac14-\frac49\left(\frac16-\frac23\right)=-\frac14+\frac29=-\frac1{36}$, ולפי טענה 6.7.3 עם
+          $k=4$ הגבול השני הוא $-\frac1{36}$.
+      - kind: check
+        text: >-
+          חישוב ממוחשב פותר את המערכת ונותן $a=\frac16$, $b=\frac23$, והגבול $-\frac1{36}$. ב-$x=1$: $\frac{1+\frac16}{1+\frac23}=\frac{7}{10}=0.7$,
+          קרוב ל-$\ln2\approx0.6931$ הרבה יותר מפולינום הטיילור מאותו סדר, $1-\frac12+\frac13\approx0.833$. (מנה כזו של שני
+          פולינומים נקראת קירוב פאדה.)
+      - kind: result
+        text: '(א) $a=\frac16$, $b=\frac23$, ורק הם; (ב) $-\frac1{36}$.'
+
+  - id: W-6.7-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-6.7-1, OBJ-6.7-2]
+    prompt: >-
+      מצאו את כל ה-$x$ הממשיים שבהם הטור
+      $$\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}\left(\frac{x}{1+x}\right)^n$$
+      מתכנס, והוכיחו שבכל נקודה כזו סכומו $\ln\frac{1+2x}{1+x}$.
+    answer: 'הטור מתכנס בדיוק כש-$x>-\frac12$, וסכומו $\ln\frac{1+2x}{1+x}$.'
+    solution:
+      - kind: idea
+        text: >-
+          זה אינו טור חזקות ב-$x$, אבל בכל $x$ קבוע הוא הטור של $\ln(1+y)$ בנקודה המספרית $y=\frac{x}{1+x}$. משפט 6.7.1
+          (ב) נותן את הקבוצה **המדויקת** של ה-$y$ שבהם הטור מתכנס, $(-1,1]$, ולכן צריך רק לפתור אי-שוויון.
+      - kind: step
+        text: >-
+          ב-$x=-1$ האיברים אינם מוגדרים. יהי $x\ne-1$ ו-$y=\frac{x}{1+x}$. לפי משפט 6.7.1 (ב), הטור מתכנס אם ורק אם
+          $y\in(-1,1]$, ואז סכומו $\ln(1+y)$; בכל $y$ אחר הוא מתבדר.
+      - kind: step
+        text: >-
+          אם $1+x>0$: $y\le1$ שקול ל-$x\le1+x$, שתמיד נכון (ולכן $y<1$); ו-$y>-1$ שקול ל-$x>-(1+x)$, כלומר $x>-\frac12$.
+          אם $1+x<0$, כלומר $x<-1$: $y=\frac{x}{1+x}=1-\frac{1}{1+x}=1+\frac{1}{|1+x|}>1$, והטור מתבדר.
+      - kind: computation
+        text: >-
+          לכן הטור מתכנס בדיוק כש-$x>-\frac12$, וסכומו $\ln\left(1+\frac{x}{1+x}\right)=\ln\frac{1+2x}{1+x}$. ב-$x=-\frac12$
+          הנקודה היא $y=-1$, והטור הוא מינוס הטור ההרמוני.
+      - kind: check
+        text: >-
+          בדיקה מספרית (חישוב ממוחשב): ב-$x=1$, $y=\frac12$, סכום הטור $0.4054651=\ln\frac32$; ב-$x=-0.4$, $y=-\frac23$, הסכום
+          $-1.0986123=\ln\frac13$. שימו לב שקבוצת ההתכנסות, $\left(-\frac12,\infty\right)$, אינה סימטרית סביב שום נקודה:
+          אין כאן רדיוס, כי זה אינו טור חזקות ב-$x$.
+      - kind: result
+        text: 'הטור מתכנס בדיוק כש-$x>-\frac12$, ושם סכומו $\ln\frac{1+2x}{1+x}$.'
+
+  - id: W-6.7-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-6.7-2]
+    prompt: >-
+      יהיו $a_n=\frac{(-1)^n}{n+1}$ ($n\ge0$), ותהי $d_n=\sum_{k=0}^{n}a_ka_{n-k}$ מכפלת קושי של $\sum a_n$ בעצמו. נסמן
+      $H_m=\sum_{j=1}^{m}\frac1j$.
+
+
+      (א) הוכיחו ש-$d_n=(-1)^n\frac{2H_{n+1}}{n+2}$.
+
+
+      (ב) הוכיחו ש-$\sum_{n\ge0}d_n$ מתכנס. (רמז: $H_m\le2\sqrt m$.)
+
+
+      (ג) הוכיחו ש-$\sum_{n\ge0}d_n=(\ln2)^2$, והסבירו למה כאן אי אפשר להשתמש ישירות במשפט קושי על מכפלת טורים.
+    answer: '(א) שברים חלקיים; (ב) לייבניץ; (ג) טורי החזקות $\sum a_nx^n$, $\sum d_nx^n$, טענה 6.7.2 (ג) ומשפט אבל ב-$x\to1^-$.'
+    solution:
+      - kind: idea
+        text: >-
+          $\sum a_n$ מתכנס רק בתנאי, ולכן משפט קושי (אינפי 1, מסקנה 3.10.4) ומשפט מרטנס אינם חלים. מכניסים $x$: בתוך הרדיוס
+          מכפלת טורי החזקות נכונה (טענה 6.7.2 (ג)), ומשפט אבל מעביר כל טור לקצה $x=1$. בשביל משפט אבל צריך לדעת שטור
+          המכפלה מתכנס ב-$x=1$: זה (ב).
+      - kind: computation
+        text: >-
+          (א) $d_n=\sum_{k=0}^{n}\frac{(-1)^k}{k+1}\cdot\frac{(-1)^{n-k}}{n-k+1}=(-1)^n\sum_{k=0}^{n}\frac{1}{(k+1)(n-k+1)}$, ולפי
+          $\frac{1}{(k+1)(n-k+1)}=\frac{1}{n+2}\left(\frac1{k+1}+\frac1{n-k+1}\right)$ כל אחד משני החלקים מסתכם ל-$H_{n+1}$:
+          $d_n=(-1)^n\frac{2H_{n+1}}{n+2}$.
+      - kind: step
+        text: >-
+          (ב, הרמז) נפצל את $H_m$: האיברים $\frac1j$ עם $j\le\sqrt m$ הם לכל היותר $\sqrt m$ איברים, כל אחד לכל היותר $1$;
+          האיברים עם $j>\sqrt m$ הם לכל היותר $m$ איברים, כל אחד קטן מ-$\frac1{\sqrt m}$. לכן $H_m\le\sqrt m+\sqrt m=2\sqrt m$.
+      - kind: step
+        text: >-
+          (ב) נסמן $u_n=\frac{2H_{n+1}}{n+2}$. היא יורדת: $u_{n+1}\le u_n$ שקול ל-$H_{n+2}(n+2)\le H_{n+1}(n+3)$, ומכיוון
+          ש-$H_{n+2}=H_{n+1}+\frac1{n+2}$ זה שקול ל-$1\le H_{n+1}$, שנכון. והיא שואפת ל-$0$: $0<u_n\le\frac{4\sqrt{n+1}}{n+2}\le\frac{4}{\sqrt{n+1}}$.
+          לפי אינפי 1, משפט 3.7.1 (לייבניץ), $\sum d_n=\sum(-1)^nu_n$ מתכנס.
+      - kind: theorem
+        text: >-
+          (ג) $\sum a_n$ ו-$\sum d_n$ מתכנסים, כלומר טורי החזקות $f(x)=\sum a_nx^n$ ו-$h(x)=\sum d_nx^n$ מתכנסים ב-$x=1$,
+          ולכן לפי משפט 6.1.3 הרדיוס של כל אחד לפחות $1$. לפי טענה 6.7.2 (ג) עם $r=1$: $f(x)^2=h(x)$ לכל $|x|<1$.
+      - kind: theorem
+        text: >-
+          לפי משפט 6.5.1 (א) (משפט אבל; ואם רדיוס גדול מ-$1$, הנקודה $1$ פנימית ובמקומו מסקנה 6.3.2): כש-$x\to1^-$,
+          $f(x)\to\sum a_n$ ו-$h(x)\to\sum d_n$. ו-$\sum_{n\ge0}\frac{(-1)^n}{n+1}=\sum_{m\ge1}\frac{(-1)^{m+1}}{m}=\ln2$ (טענה
+          6.5.3). לכן $\sum d_n=\lim_{x\to1^-}h(x)=\lim_{x\to1^-}f(x)^2=(\ln2)^2$.
+      - kind: check
+        text: >-
+          $d_0=1$, $d_1=-1$, $d_2=\frac{11}{12}$, בהתאם לנוסחה ($\frac{2H_3}{4}=\frac{11}{12}$). בדיקה מספרית: הממוצע של
+          הסכומים החלקיים ה-$199998$ וה-$199999$ הוא $0.480453$, ו-$(\ln2)^2\approx0.480453$. ולמה לא משפט קושי:
+          $\sum|a_n|=\sum\frac1{n+1}$ הוא הטור ההרמוני, שמתבדר, ומשפט קושי דורש ששני הטורים יתכנסו בהחלט.
+      - kind: result
+        text: '(א) $d_n=(-1)^n\frac{2H_{n+1}}{n+2}$; (ב) $\sum d_n$ מתכנס; (ג) $\sum_{n\ge0}(-1)^n\frac{2H_{n+1}}{n+2}=(\ln2)^2$.'
+
+
+challenge:
+
+  - id: W-6.7-c1
+    stars: 1
+    objectives: [OBJ-6.7-2]
+    prompt: >-
+      חשבו את הגבולות, והצדיקו כל מעבר בעזרת פיתוחים לטורי חזקות.
+
+
+      (א) $\displaystyle\lim_{x\to0}\frac{e-(1+x)^{1/x}}{x}$.
+
+
+      (ב) $\displaystyle\lim_{n\to\infty}\frac{n}{\ln n}\left(\sqrt[n]{n}-1\right)$.
+
+
+      (ג) $\displaystyle\lim_{x\to0}\frac{\tan x-x}{x(1-\cos x)}$.
+
+
+      (ד) $\displaystyle\lim_{x\to0}\frac{x-\sin x}{\tan x-x}$.
+    answer: '(א) $\frac e2$; (ב) $1$; (ג) $\frac23$; (ד) $\frac12$.'
+    solution:
+      - kind: idea
+        text: >-
+          כל ביטוי הוא מכפלה או מנה של פונקציות מהצורה "טור חזקות שמתחיל ב-$x^k$", ולכל אחת מהן טענה 6.7.3 נותנת גבול
+          של המנה ב-$x^k$. כשפונקציה מוצבת בתוך פונקציה (כמו $e^{\ln(1+x)/x}$), מצמצמים לגבול של $\frac{e^v-1}{v}$ כש-$v\to0$.
+      - kind: step
+        text: >-
+          (שני כלים) לפי משפט 6.7.1 (א), $e^v-1=\sum_{n\ge1}\frac{v^n}{n!}$, ולפי טענה 6.7.3 עם $k=1$:
+          $E(v)=\frac{e^v-1}{v}\to1$ כש-$v\to0$. לפי משפט 6.7.1 (ב) וחלוקה ב-$x$, לכל $0<|x|<1$:
+          $L(x)=\frac{\ln(1+x)}{x}=\sum_{n\ge0}\frac{(-1)^nx^n}{n+1}$, ולפי טענה 6.7.3 (על $L(x)-1$ עם $k=1$; עם $L(0)=1$ השוויון נכון בכל $|x|<1$),
+          $\frac{L(x)-1}{x}\to-\frac12$.
+      - kind: computation
+        text: >-
+          (א) $(1+x)^{1/x}=e^{L(x)}$ (אינפי 1, טענה 5.6.6 (א)). נסמן $v=L(x)-1$; מהכלי השני $v\to0$, ו-$v\ne0$ ליד $0$
+          (כי $\frac vx\to-\frac12\ne0$). אז $e-e^{L(x)}=-e\left(e^{v}-1\right)=-e\,E(v)\,v$, ולכן
+          $\frac{e-(1+x)^{1/x}}{x}=-e\,E(v)\cdot\frac{v}{x}\to-e\cdot1\cdot\left(-\frac12\right)=\frac e2$ (גבול של הרכבה, עם $E(v)\to1$).
+      - kind: computation
+        text: >-
+          (ב) $\sqrt[n]{n}=e^{v_n}$ עם $v_n=\frac{\ln n}{n}$. לפי אינפי 1, טענה 2.8.3, $\sqrt[n]n\to1$, ולכן מרציפות $\ln$,
+          $v_n\to0$, ו-$v_n>0$ ל-$n\ge2$. אז $\frac{n}{\ln n}\left(\sqrt[n]n-1\right)=\frac{e^{v_n}-1}{v_n}=E(v_n)\to1$ (היינה).
+      - kind: computation
+        text: >-
+          (ג) $\tan x-x=\frac{\sin x-x\cos x}{\cos x}$. לפי משפט 6.7.1 (א) וטענה 6.7.2 (א),
+          $\sin x-x\cos x=\sum_{k\ge0}(-1)^k\left(\frac1{(2k+1)!}-\frac1{(2k)!}\right)x^{2k+1}$, שהמקדם של $x$ בו $0$ ושל $x^3$
+          בו $-\left(\frac16-\frac12\right)=\frac13$; לפי טענה 6.7.3, $\frac{\sin x-x\cos x}{x^3}\to\frac13$. באותה טענה,
+          $\frac{1-\cos x}{x^2}\to\frac12$. לכן $\frac{\tan x-x}{x(1-\cos x)}=\frac{(\sin x-x\cos x)/x^3}{\cos x\cdot(1-\cos x)/x^2}\to\frac{1/3}{1\cdot1/2}=\frac23$.
+      - kind: computation
+        text: >-
+          (ד) לפי טענה 6.7.3, $\frac{x-\sin x}{x^3}\to\frac16$, ומ-(ג), $\frac{\tan x-x}{x^3}=\frac{\sin x-x\cos x}{x^3\cos x}\to\frac13$.
+          לכן המנה שואפת ל-$\frac{1/6}{1/3}=\frac12$.
+      - kind: check
+        text: >-
+          חישוב ממוחשב נותן את ארבעת הגבולות: $\frac e2$, $1$, $\frac23$, $\frac12$. ב-(א), טעות נפוצה היא "להציב" $(1+x)^{1/x}\approx e$
+          ולקבל $0$ במונה: צריך את האיבר הבא, $e\left(1-\frac x2\right)$.
+      - kind: result
+        text: '(א) $\frac e2$; (ב) $1$; (ג) $\frac23$; (ד) $\frac12$.'
+    source:
+      name: "W. Rudin, Principles of Mathematical Analysis, 3rd ed. (statement as quoted in W. Wu, Selected Solutions to Rudin's Principles of Mathematical Analysis)"
+      year: 1976
+      problem: 'Chapter 8, Exercise 5'
+      url: 'https://pages.cs.wisc.edu/~wentaowu/other-docs/POMA_Solution_Sheet.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-6.7-c2
+    stars: 2
+    objectives: [OBJ-6.7-1]
+    prompt: >-
+      נתבונן בפיתוח לטור חזקות $\frac{1}{1-2x-x^2}=\sum_{n=0}^{\infty}a_nx^n$. הוכיחו שלכל $n\ge0$ שלם יש $m$ שלם
+      כך ש-$a_n^2+a_{n+1}^2=a_m$.
+    answer: '$a_n=\frac{\alpha^{n+1}-\beta^{n+1}}{\alpha-\beta}$ עם $\alpha=1+\sqrt2$, $\beta=1-\sqrt2$, ו-$a_n^2+a_{n+1}^2=a_{2n+2}$.'
+    solution:
+      - kind: idea
+        text: >-
+          מפרקים את $\frac1{1-2x-x^2}$ לשברים חלקיים, וכל שבר הוא טור הנדסי: כך מקבלים נוסחה סגורה ל-$a_n$, בדיוק כמו
+          בנוסחה של פיבונאצ'י. הזהות $1+\alpha^2=\alpha(\alpha-\beta)$ הופכת את סכום הריבועים לאיבר אחד של אותה סדרה.
+      - kind: step
+        text: >-
+          יהיו $\alpha=1+\sqrt2$, $\beta=1-\sqrt2$. אז $\alpha+\beta=2$ ו-$\alpha\beta=-1$, ולכן
+          $(1-\alpha x)(1-\beta x)=1-2x-x^2$. בדיקה ישירה: $\alpha(1-\beta x)-\beta(1-\alpha x)=\alpha-\beta$, ולכן
+          $\frac{1}{1-2x-x^2}=\frac{1}{\alpha-\beta}\left(\frac{\alpha}{1-\alpha x}-\frac{\beta}{1-\beta x}\right)$.
+      - kind: theorem
+        text: >-
+          ל-$|x|<\frac1\alpha=\sqrt2-1$ גם $|\beta x|<1$ (כי $|\beta|=\sqrt2-1<\alpha$), ולפי הטור ההנדסי וטענה 6.7.2 (א):
+          $\frac1{1-2x-x^2}=\sum_n\frac{\alpha^{n+1}-\beta^{n+1}}{\alpha-\beta}x^n$. לפי משפט 6.6.2 זה הפיתוח היחיד בסביבה
+          של $0$, ולכן $a_n=\frac{\alpha^{n+1}-\beta^{n+1}}{\alpha-\beta}$.
+      - kind: computation
+        text: >-
+          $1+\alpha^2=\alpha^2-\alpha\beta=\alpha(\alpha-\beta)$ ו-$1+\beta^2=\beta^2-\alpha\beta=-\beta(\alpha-\beta)$, ו-$1+\alpha\beta=0$.
+      - kind: computation
+        text: >-
+          $(\alpha-\beta)^2\left(a_n^2+a_{n+1}^2\right)=\alpha^{2n+2}(1+\alpha^2)+\beta^{2n+2}(1+\beta^2)-2(\alpha\beta)^{n+1}(1+\alpha\beta)
+          =(\alpha-\beta)\left(\alpha^{2n+3}-\beta^{2n+3}\right)$. נחלק ב-$(\alpha-\beta)^2$: $a_n^2+a_{n+1}^2=a_{2n+2}$.
+      - kind: step
+        text: >-
+          כל $a_n$ שלם: מ-$(1-2x-x^2)\sum a_nx^n=1$ (טענה 6.7.2 (ג) והיחידות) נובע $a_0=1$, $a_1=2$ ו-$a_n=2a_{n-1}+a_{n-2}$.
+          לכן $m=2n+2$ מתאים.
+      - kind: check
+        text: '$a_n=1,2,5,12,29,70,\dots$; $n=0$: $1+4=5=a_2$; $n=1$: $4+25=29=a_4$; $n=2$: $25+144=169=a_6$.'
+      - kind: result
+        text: 'לכל $n\ge0$: $a_n^2+a_{n+1}^2=a_{2n+2}$.'
+    source:
+      name: 'The 60th William Lowell Putnam Mathematical Competition (problem sheet, Kiran Kedlaya''s Putnam archive)'
+      year: 1999
+      problem: 'A3'
+      url: 'https://kskedlaya.org/putnam-archive/1999.pdf'
+      verified: '2026-12-10'
+      adapted: true

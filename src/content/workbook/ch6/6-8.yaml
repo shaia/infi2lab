@@ -1,0 +1,487 @@
+# Workbook of lesson 6.8 — the binomial series (split from the pre-split lesson 6.5, 2026-12-10).
+# Objectives (src/course.ts):
+#   OBJ-6.8-1  expand the binomial series for a real exponent and find its radius of convergence
+#   OBJ-6.8-2  use the binomial series and the arcsin expansion to compute coefficients, approximations and sums
+# Kept from the pre-split workbook (numbers recomputed there, scratchpad w65.py): W-01 (old 02: 1/√(1 − x), c₄ = 35/128),
+# W-04 (old 04: (−1)^k binom(−m − 1, k) = binom(m + k, k) for m ≤ 4, k ≤ 7), W-06 (old 06: the limit 4/9,
+# binom(−1/3, 2) = 2/9), W-08 (old 08: terms 1/2, 1/128, 3/7168, tail bound after k = 2: 1/8960, sum 3643/7168 ≈
+# 0.508231, integral ≈ 0.5082644), W-09 (old 09: Σ c_k/2^k = √2, Σ k c_k/2^k = √2/2). New, recomputed with sympy/mpmath
+# on 2026-12-10 (scratchpad w78/check8.py): W-02 (|binom(−3/2, 2)| = 15/8; |binom(1/3, k)| = 1, 1/3, 1/9, 5/81); W-03
+# (1/√(1 + x²) = 1 − x²/2 + 3x⁴/8 − 5x⁶/16 + …; c_k ≥ 1/(2k)); W-05 (the two bounds on a grid of α and x, and 1.375 ≤
+# √2 ≤ 1.5); W-07 ((1 − x²)^(−3/2) = Σ(2k + 1)c_k x^{2k}, the x¹⁰ coefficient 693/256); W-10 (asinh(1/2) = ln φ, the sum
+# 2 ln φ = 0.9624236501 by mpmath nsum and by the closed form).
+# Challenges: c1 Keller and Trotter, Applied Combinatorics, Section 8.4, Theorem 8.13 and Corollary 8.14 (HTML page
+# re-opened in this session); the identity for n ≤ 9 (sympy, pre-split). c2 OpenStax, Calculus Volume 2, Section 6.4,
+# Example 6.24 (the period integral and the binomial series of its integrand) and Exercise 251 (the sin⁴ term), page
+# opened in this session; T/(2π√(L/g)) at θmax = π/3 is 1.0731820 by the series and by quadrature (mpmath), the bounds
+# 1.0625 and 1.07421875; Wallis W_{2n} = c_n π/2 for n ≤ 3 (sympy).
+lesson: '6.8'
+practice:
+
+  - id: W-6.8-01
+    level: basic
+    objectives: [OBJ-6.8-1]
+    prompt: >-
+      מצאו את טור המקלורן של $\frac{1}{\sqrt{1-x}}$, הוכיחו שהמקדם הכללי שלו הוא המכפלה $c_k$ של מסקנה 6.8.4, מצאו את רדיוס ההתכנסות, וחשבו
+      את המקדם של $x^4$. תשובה מדויקת.
+    answer: '$\frac{1}{\sqrt{1-x}}=\sum_{k\ge0}c_kx^k$ ב-$(-1,1)$ עם $c_k=\prod_{j=1}^{k}\frac{2j-1}{2j}$; $R=1$; המקדם של $x^4$ הוא $\frac{35}{128}$.'
+    solution:
+      - kind: idea
+        text: >-
+          $\frac{1}{\sqrt{1-x}}=(1+y)^{-1/2}$ בנקודה $y=-x$: הטור הבינומי עם $\alpha=-\frac12$, בהצבה. הסימנים
+          $(-1)^k$ של ההצבה מבטלים את הסימנים של המקדמים, כמו בהוכחה של מסקנה 6.8.4.
+      - kind: theorem
+        text: >-
+          לפי משפט 6.8.3 עם $\alpha=-\frac12$ וטענה 6.7.2 (ב) עם $\lambda=-1$, $m=1$, $r=1$: לכל $|x|<1$,
+          $\frac{1}{\sqrt{1-x}}=\sum_{k\ge0}(-1)^k\binom{-1/2}{k}x^k$.
+      - kind: step
+        text: >-
+          לפי שלב 2 בהוכחה של מסקנה 6.8.4, $(-1)^k\binom{-1/2}{k}=c_k=\prod_{j=1}^{k}\frac{2j-1}{2j}$. לפי טענה 6.7.2,
+          זה טור המקלורן של $\frac1{\sqrt{1-x}}$.
+      - kind: step
+        text: >-
+          (הרדיוס) $c_k>0$ ו-$\frac{c_{k+1}}{c_k}=\frac{2k+1}{2k+2}\to1$, ולפי מסקנה 6.2.1 (נוסחת המנה) $R=1$.
+      - kind: computation
+        text: '$c_4=\frac12\cdot\frac34\cdot\frac56\cdot\frac78=\frac{1\cdot3\cdot5\cdot7}{2\cdot4\cdot6\cdot8}=\frac{105}{384}=\frac{35}{128}$.'
+      - kind: check
+        text: >-
+          לפי מסקנה 6.8.4, $c_4=\frac{1}{4^4}\binom84=\frac{70}{256}=\frac{35}{128}$: אותו מספר בשתי הנוסחאות. וחישוב ממוחשב
+          נותן את המקדם $\frac{35}{128}$ ב-$x^4$.
+      - kind: result
+        text: '$c_k=\prod_{j=1}^{k}\frac{2j-1}{2j}$, $R=1$, והמקדם של $x^4$ הוא $\frac{35}{128}$.'
+
+  - id: W-6.8-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.8-1]
+    prompt: >-
+      הוכיחו או הפריכו כל טענה.
+
+
+      (א) אם $\binom{\alpha}{k}=0$ עבור $k$ כלשהו, אז $\alpha\in\{0,1,2,\dots\}$.
+
+
+      (ב) אם $\alpha\notin\{0,1,2,\dots\}$, אז $\left|\binom{\alpha}{k}\right|\le1$ לכל $k$.
+
+
+      (ג) אם $0<\alpha<1$, הסדרה $\left|\binom{\alpha}{k}\right|$ ($k\ge0$) יורדת.
+    answer: '(א) נכון; (ב) לא נכון: $\left|\binom{-3/2}{2}\right|=\frac{15}{8}$; (ג) נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          המקדם הוא מכפלה של הגורמים $\alpha-j$ חלקי $k!$, והיחס בין שני מקדמים עוקבים נתון בנוסחת הצעד. שתי העובדות
+          האלה מכריעות את שלוש הטענות.
+      - kind: step
+        text: >-
+          (א) נכון. מכפלה של מספרים היא אפס רק אם אחד הגורמים אפס. אם $\binom{\alpha}{k}=0$, אז $k\ge1$ ו-$\alpha-j=0$
+          עבור $j$ כלשהו בין $0$ ל-$k-1$, כלומר $\alpha=j\in\{0,1,2,\dots\}$.
+      - kind: step
+        text: >-
+          (ב) לא נכון. עם $\alpha=-\frac32$: $\binom{-3/2}{2}=\frac{\left(-\frac32\right)\left(-\frac52\right)}{2}=\frac{15}{8}>1$.
+      - kind: step
+        text: >-
+          (ג) נכון. לפי נוסחת הצעד, $\frac{\left|\binom{\alpha}{k+1}\right|}{\left|\binom{\alpha}{k}\right|}=\frac{|\alpha-k|}{k+1}$.
+          כש-$k=0$ זה $\alpha<1$. כש-$k\ge1$, $|\alpha-k|=k-\alpha<k<k+1$, והמנה קטנה מ-$1$. המקדמים אינם אפס (לפי (א)),
+          ולכן הסדרה יורדת ממש.
+      - kind: check
+        text: >-
+          ל-$\alpha=\frac13$ (חישוב ממוחשב): $\left|\binom{1/3}{k}\right|=1,\frac13,\frac19,\frac5{81},\dots$, יורדת. וב-(ב), ל-$\alpha<-1$
+          המקדמים אפילו אינם חסומים: למשל $\left|\binom{-2}{k}\right|=k+1$.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון, למשל $\alpha=-\frac32$, $k=2$; (ג) נכון.'
+
+  - id: W-6.8-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.8-1]
+    prompt: >-
+      הפונקציה $\frac{1}{\sqrt{1+x^2}}$ מוגדרת וגזירה אינסוף פעמים בכל הישר. מצאו את טור המקלורן שלה, והוכיחו שרדיוס
+      ההתכנסות שלו הוא בדיוק $1$.
+    answer: '$\sum_{k\ge0}(-1)^kc_kx^{2k}$ עם $c_k=\prod_{j=1}^{k}\frac{2j-1}{2j}$, ו-$R=1$.'
+    solution:
+      - kind: idea
+        text: >-
+          הצבה של $y=x^2$ בטור הבינומי עם $\alpha=-\frac12$ נותנת את הטור ב-$(-1,1)$, ולכן הרדיוס לפחות $1$. כדי להראות
+          שהוא לא יותר, צריך חסם **מלמטה** על המקדמים: אז מחוץ ל-$[-1,1]$ האיברים גדלים.
+      - kind: theorem
+        text: >-
+          לפי משפט 6.8.3 עם $\alpha=-\frac12$ וטענה 6.7.2 (ב) עם $\lambda=1$, $m=2$, $r=1$: לכל $|x|<1$,
+          $\frac1{\sqrt{1+x^2}}=\sum_k\binom{-1/2}{k}x^{2k}$. לפי שלב 2 בהוכחה של מסקנה 6.8.4, $\binom{-1/2}{k}=(-1)^kc_k$.
+          לפי משפט 6.6.2 זה טור המקלורן, והרדיוס שלו לפחות $1$.
+      - kind: step
+        text: >-
+          (חסם מלמטה) ל-$k\ge1$: $c_k=\frac12\prod_{j=2}^{k}\frac{2j-1}{2j}\ge\frac12\prod_{j=2}^{k}\frac{2j-2}{2j}=\frac12\prod_{j=2}^{k}\frac{j-1}{j}=\frac1{2k}$,
+          כי $2j-1\ge2j-2$, והמכפלה $\frac12\cdot\frac23\cdots\frac{k-1}{k}$ מצטמצמת ל-$\frac1k$.
+      - kind: step
+        text: >-
+          יהי $|x|>1$. אז $|(-1)^kc_kx^{2k}|\ge\frac{(x^2)^k}{2k}$, ולפי אינפי 1, מסקנה 2.8.5 (א) עם $a=x^2>1$, זה שואף
+          ל-$\infty$. האיברים אינם שואפים לאפס, והטור מתבדר (אינפי 1, משפט 3.2.4). לכן הרדיוס לכל היותר $1$, כלומר בדיוק $1$.
+      - kind: check
+        text: >-
+          חישוב ממוחשב נותן $\frac1{\sqrt{1+x^2}}=1-\frac{x^2}2+\frac{3x^4}8-\frac{5x^6}{16}+\dots$, כלומר $c_1=\frac12$, $c_2=\frac38$,
+          $c_3=\frac5{16}$, וכולם לפחות $\frac1{2k}$. הפונקציה חלקה בכל הישר, ובכל זאת הרדיוס $1$: החלקות על הישר אינה קובעת
+          את הרדיוס.
+      - kind: result
+        text: '$\frac1{\sqrt{1+x^2}}=\sum_{k\ge0}(-1)^kc_kx^{2k}$ ב-$(-1,1)$, ורדיוס ההתכנסות בדיוק $1$.'
+
+  - id: W-6.8-04
+    level: mid
+    objectives: [OBJ-6.8-1]
+    prompt: >-
+      יהי $m\in\mathbb{N}$. הוכיחו שלכל $x\in(-1,1)$:
+      $$\frac{1}{(1-x)^{m+1}}=\sum_{k=0}^{\infty}\binom{m+k}{k}x^k ,$$
+      ושרדיוס ההתכנסות של הטור הוא $1$. מה מקבלים ב-$m=1$?
+    answer: 'מהטור הבינומי עם $\alpha=-(m+1)$ בנקודה $y=-x$: $(-1)^k\binom{-m-1}{k}=\binom{m+k}{k}$; $R=1$; ב-$m=1$: $\sum(k+1)x^k=\frac1{(1-x)^2}$.'
+    solution:
+      - kind: idea
+        text: >-
+          זה הטור הבינומי עם מעריך שלם שלילי, $\alpha=-(m+1)$, בהצבה $y=-x$. כשכל גורם במונה שלילי, הסימן $(-1)^k$
+          מתבטל, ונשארת מכפלה של מספרים עוקבים, כלומר מקדם בינומי רגיל.
+      - kind: theorem
+        text: >-
+          $-(m+1)$ אינו טבעי או אפס. לפי משפט 6.8.3 וטענה 6.7.2 (ב) עם $\lambda=-1$, $m'=1$, $r=1$: לכל $|x|<1$,
+          $(1-x)^{-(m+1)}=\sum_k\binom{-m-1}{k}(-1)^kx^k$.
+      - kind: computation
+        text: >-
+          המונה של $\binom{-m-1}{k}$ הוא $(-m-1)(-m-2)\cdots(-m-k)$: $k$ גורמים שליליים. לכן
+          $(-1)^k\binom{-m-1}{k}=\frac{(m+1)(m+2)\cdots(m+k)}{k!}=\frac{(m+k)!}{m!\,k!}=\binom{m+k}{k}$ (וב-$k=0$ שני האגפים $1$).
+      - kind: step
+        text: >-
+          (הרדיוס) $\frac{\binom{m+k+1}{k+1}}{\binom{m+k}{k}}=\frac{m+k+1}{k+1}\to1$, ולפי מסקנה 6.2.1 $R=1$.
+      - kind: check
+        text: >-
+          ב-$m=1$: $\binom{1+k}{k}=k+1$, והשוויון הוא $\sum_{k\ge0}(k+1)x^k=\frac{1}{(1-x)^2}$, כלומר טענה 5.3.4 (הנגזרת של
+          הטור ההנדסי), שהוכח שם בדרך אחרת. ובדיקה מספרית ב-$m=2$, $k=3$: $\binom{5}{3}=10$, ו-$(-1)^3\binom{-3}{3}=\frac{3\cdot4\cdot5}{6}=10$.
+      - kind: result
+        text: '$\frac{1}{(1-x)^{m+1}}=\sum_k\binom{m+k}{k}x^k$ ב-$(-1,1)$, עם $R=1$.'
+
+  - id: W-6.8-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.8-2]
+    prompt: >-
+      יהי $0<\alpha<1$. הוכיחו שלכל $x\in[0,1]$:
+      $$1+\alpha x+\binom{\alpha}{2}x^2\le(1+x)^\alpha\le1+\alpha x .$$
+      (אגף ימין הוא מקרה של אי-שוויון ברנולי; האגף השמאלי משלים אותו בחסם מלמטה.)
+    answer: 'ב-$0\le x<1$, זנב הטור הבינומי מ-$k=1$ הוא טור לייבניץ, והסכום נמצא בין שני הסכומים החלקיים הראשונים; ב-$x=1$ מרציפות.'
+    solution:
+      - kind: idea
+        text: >-
+          כש-$0<\alpha<1$ הסימנים של $\binom{\alpha}{k}$ מתחלפים מ-$k=1$, ובנקודה $0<x<1$ הערכים המוחלטים של האיברים יורדים.
+          לכן הזנב הוא טור לייבניץ, והסכום נמצא בין כל שני סכומים חלקיים עוקבים.
+      - kind: step
+        text: >-
+          ב-$x=0$ שלושת האגפים שווים ל-$1$. יהי $0<x<1$. לפי משפט 6.8.3, $(1+x)^\alpha=1+\sum_{k\ge1}t_k$ עם
+          $t_k=\binom{\alpha}{k}x^k$. לפי עובדה (3) של הגדרה 6.8.1, הסימן של $t_k$ הוא $(-1)^{k-1}$; לפי נוסחת הצעד,
+          $\frac{|t_{k+1}|}{|t_k|}=\frac{k-\alpha}{k+1}\,x<1$; ו-$t_k\to0$, כי הטור מתכנס (אינפי 1, משפט 3.2.4).
+      - kind: theorem
+        text: >-
+          לכן $\sum_{k\ge1}t_k$ הוא טור לייבניץ, ולפי אינפי 1, מסקנה 3.7.2 (ב): אחרי איבר אחד הסכום החלקי גדול מהסכום או
+          שווה לו, ואחרי שניים קטן ממנו או שווה לו: $t_1+t_2\le\sum_{k\ge1}t_k\le t_1$. נוסיף $1$, עם $t_1=\alpha x$ ו-$t_2=\binom{\alpha}{2}x^2$.
+      - kind: step
+        text: >-
+          (הקצה $x=1$) שלושת האגפים הם פונקציות רציפות של $x$ ב-$[0,1]$ (פולינומים, ו-$(1+x)^\alpha$ לפי אינפי 1, טענה
+          5.6.6 (ב)). אי-שוויון חלש שנכון לכל $x\in[0,1)$ נשמר בגבול $x\to1^-$ (אינפי 1, משפט 2.5.1, בגרסת היינה), ולכן
+          הוא נכון גם ב-$x=1$.
+      - kind: check
+        text: >-
+          עם $\alpha=\frac12$ ו-$x=1$: $1+\frac12-\frac18=1.375\le\sqrt2\approx1.4142\le1.5$. בדיקה מספרית על רשת של
+          $\alpha\in\{0.1,0.5,0.9\}$ ו-$x\in\{0,0.3,0.7,0.99,1\}$: שני האי-שוויונים מתקיימים בכולן.
+      - kind: result
+        text: 'לכל $0<\alpha<1$ ו-$x\in[0,1]$: $1+\alpha x+\binom{\alpha}{2}x^2\le(1+x)^\alpha\le1+\alpha x$.'
+
+  - id: W-6.8-06
+    level: mid
+    objectives: [OBJ-6.8-2]
+    prompt: >-
+      חשבו את $\displaystyle\lim_{x\to0}\frac{(1+x)^{-1/3}-1+\frac{x}{3}}{1-\cos x}$. תשובה מדויקת.
+    answer: '$\frac49$.'
+    solution:
+      - kind: idea
+        text: >-
+          מפתחים את המונה בטור הבינומי ואת המכנה בטור של $\cos$. שניהם מתחילים ב-$x^2$; מחלקים ב-$x^2$, ומה שנשאר הוא
+          סכום של טורי חזקות, רציף באפס.
+      - kind: computation
+        text: >-
+          $\binom{-1/3}{1}=-\frac13$ ו-$\binom{-1/3}{2}=\frac{\left(-\frac13\right)\left(-\frac43\right)}{2}=\frac29$.
+      - kind: step
+        text: >-
+          לפי משפט 6.8.3, לכל $0<|x|<1$: $(1+x)^{-1/3}-1+\frac x3=\frac29x^2+x^3P(x)$, כאשר
+          $P(x)=\sum_{k\ge3}\binom{-1/3}{k}x^{k-3}$ הוא טור חזקות שמתכנס ב-$(-1,1)$ (לינאריות, אינפי 1, טענה 3.2.6),
+          ורדיוסו לפחות $1$; לפי מסקנה 6.3.2 $P$ רציף ב-$0$.
+      - kind: step
+        text: >-
+          לפי משפט 6.7.1 (א), לכל $x$: $1-\cos x=\frac{x^2}{2}-\frac{x^4}{24}+\dots=x^2\left(\frac12+x^2Q(x)\right)$, עם
+          $Q(x)=\sum_{k\ge2}\frac{(-1)^{k+1}x^{2k-4}}{(2k)!}$, טור שמתכנס בכל הישר ולכן רציף ב-$0$.
+      - kind: computation
+        text: >-
+          לכל $0<|x|<1$ שבו המכנה שונה מאפס, המנה היא $\frac{\frac29+xP(x)}{\frac12+x^2Q(x)}$. המונה שואף ל-$\frac29$
+          והמכנה ל-$\frac12\ne0$ (ולכן אינו מתאפס בסביבה מנוקבת של $0$), והגבול הוא $\frac{2/9}{1/2}=\frac49$.
+      - kind: check
+        text: >-
+          חישוב ממוחשב נותן $\frac49$. וטעות נפוצה: לקחת $\binom{-1/3}{2}=\frac{(-1/3)^2}{2}=\frac1{18}$, שנותן $\frac19$.
+      - kind: result
+        text: 'הגבול הוא $\frac49$.'
+
+  - id: W-6.8-07
+    level: mid
+    objectives: [OBJ-6.8-1, OBJ-6.8-2]
+    prompt: >-
+      יהי $c_k=\prod_{j=1}^{k}\frac{2j-1}{2j}$ ($c_0=1$). הוכיחו בשתי דרכים שלכל $x\in(-1,1)$:
+      $$\left(1-x^2\right)^{-3/2}=\sum_{k=0}^{\infty}(2k+1)c_kx^{2k} :$$
+      (א) מהטור הבינומי עם $\alpha=-\frac32$; (ב) בגזירה איבר-איבר של הפיתוח של $\frac1{\sqrt{1-x^2}}$ (מסקנה 6.8.4).
+      אחר כך חשבו את המקדם של $x^{10}$. תשובה מדויקת.
+    answer: 'שתי הדרכים נותנות $(2k+1)c_k$; המקדם של $x^{10}$ הוא $11c_5=\frac{693}{256}$.'
+    solution:
+      - kind: idea
+        text: >-
+          בשתי הדרכים מקבלים טור חזקות ששווה לאותה פונקציה ב-$(-1,1)$. ב-(א) צריך לפשט מכפלה של גורמים; ב-(ב) צריך להזיז
+          אינדקס ולהשתמש ביחס בין $c_{j+1}$ ל-$c_j$. (ולפי משפט 6.6.2 שתי הדרכים חייבות לתת אותם מקדמים.)
+      - kind: theorem
+        text: >-
+          (א) לפי משפט 6.8.3 עם $\alpha=-\frac32$ וטענה 6.7.2 (ב) עם $\lambda=-1$, $m=2$, $r=1$: לכל $|x|<1$,
+          $(1-x^2)^{-3/2}=\sum_k(-1)^k\binom{-3/2}{k}x^{2k}$.
+      - kind: computation
+        text: >-
+          במונה של $\binom{-3/2}{k}$ יש $k$ גורמים שליליים, $-\frac32-j$ עם $j=0,\dots,k-1$, ולכן
+          $(-1)^k\binom{-3/2}{k}=\frac1{k!}\prod_{j=0}^{k-1}\frac{2j+3}{2}=\prod_{i=1}^{k}\frac{2i+1}{2i}$ (עם $i=j+1$, ו-$k!=\prod_{i=1}^{k}i$).
+          ו-$\prod_{i=1}^{k}\frac{2i+1}{2i}=\prod_{i=1}^{k}\frac{2i-1}{2i}\cdot\prod_{i=1}^{k}\frac{2i+1}{2i-1}=c_k\,(2k+1)$, כי המכפלה
+          השנייה מצטמצמת (טלסקופית) ל-$\frac{2k+1}{1}$.
+      - kind: theorem
+        text: >-
+          (ב) לפי מסקנה 6.8.4, $F(x)=\frac1{\sqrt{1-x^2}}=\sum_kc_kx^{2k}$ ב-$(-1,1)$, והרדיוס לפחות $1$. לפי משפט 6.4.1,
+          $F'(x)=\sum_{k\ge1}2kc_kx^{2k-1}$. מצד שני, לפי כללי הגזירה של אינפי 1 (הנגזרת של חזקה ממשית וכלל השרשרת), $F'(x)=x(1-x^2)^{-3/2}$.
+      - kind: step
+        text: >-
+          ל-$x\ne0$ נחלק ב-$x$ (אינפי 1, טענה 3.2.6) ונקרא לאינדקס $j=k-1$:
+          $(1-x^2)^{-3/2}=\sum_{j\ge0}2(j+1)c_{j+1}x^{2j}$; ב-$x=0$ שני האגפים $1$, כי $2c_1=1$. ולפי ההגדרה של $c_k$,
+          $c_{j+1}=c_j\cdot\frac{2j+1}{2j+2}$, ולכן $2(j+1)c_{j+1}=(2j+1)c_j$.
+      - kind: computation
+        text: >-
+          המקדם של $x^{10}$: $k=5$, $c_5=\frac{1\cdot3\cdot5\cdot7\cdot9}{2\cdot4\cdot6\cdot8\cdot10}=\frac{945}{3840}=\frac{63}{256}$,
+          והמקדם $11\cdot\frac{63}{256}=\frac{693}{256}$.
+      - kind: check
+        text: >-
+          חישוב ממוחשב נותן $(1-x^2)^{-3/2}=1+\frac32x^2+\frac{15}8x^4+\frac{35}{16}x^6+\frac{315}{128}x^8+\frac{693}{256}x^{10}+\dots$,
+          ואכן $3c_1=\frac32$, $5c_2=\frac{15}8$.
+      - kind: result
+        text: '$(1-x^2)^{-3/2}=\sum_k(2k+1)c_kx^{2k}$ ב-$(-1,1)$; המקדם של $x^{10}$ הוא $\frac{693}{256}$.'
+
+  - id: W-6.8-08
+    level: exam
+    objectives: [OBJ-6.8-1, OBJ-6.8-2]
+    prompt: >-
+      הוכיחו שלכל $x\in(-1,1)$: $\frac{1}{\sqrt{1-x^3}}=\sum_{k\ge0}c_kx^{3k}$, עם $c_k=\prod_{j=1}^{k}\frac{2j-1}{2j}$
+      ($c_0=1$), וחשבו בעזרת זה את $\int_0^{1/2}\frac{dx}{\sqrt{1-x^3}}$ בשגיאה קטנה מ-$10^{-3}$. הוכיחו שהשגיאה
+      מובטחת. (כאן כל האיברים חיוביים: אין טור לייבניץ.)
+    answer: '$\frac12+\frac1{128}+\frac3{7168}=\frac{3643}{7168}\approx0.50823$; השגיאה בין $0$ ל-$\frac1{8960}\approx1.12\cdot10^{-4}$.'
+    solution:
+      - kind: idea
+        text: >-
+          הטור בא מהטור הבינומי עם $\alpha=-\frac12$ בהצבה $y=-x^3$. אחרי אינטגרציה איבר-איבר מקבלים טור חיובי, ואת הזנב
+          שלו חוסמים בטור הנדסי, בעזרת $c_k\le1$.
+      - kind: theorem
+        text: >-
+          לפי משפט 6.8.3 עם $\alpha=-\frac12$ וטענה 6.7.2 (ב) עם $\lambda=-1$, $m=3$, $r=1$: לכל $x$ עם $|x^3|<1$, כלומר
+          $x\in(-1,1)$, $\frac{1}{\sqrt{1-x^3}}=\sum_k(-1)^k\binom{-1/2}{k}x^{3k}$, ולפי שלב 2 בהוכחה של מסקנה 6.8.4
+          $(-1)^k\binom{-1/2}{k}=c_k$.
+      - kind: theorem
+        text: >-
+          הטור מתכנס ב-$(-1,1)$, ולכן רדיוסו לפחות $1$, ולפי משפט 6.4.3 ב-$x=\frac12$:
+          $\int_0^{1/2}\frac{dx}{\sqrt{1-x^3}}=\sum_{k\ge0}\frac{c_k}{3k+1}\left(\frac12\right)^{3k+1}$.
+      - kind: step
+        text: >-
+          (חסם הזנב) כל גורם $\frac{2j-1}{2j}$ קטן מ-$1$, ולכן $0<c_k\le1$. הזנב אחרי $k\le K$ הוא טור חיובי, וכל איבר בו
+          לכל היותר $\frac{1}{3K+4}\left(\frac12\right)^{3k+1}$ (כי $3k+1\ge3K+4$). לפי הטור ההנדסי עם מנה $\frac18$:
+          $\sum_{k>K}\frac{c_k}{3k+1}2^{-(3k+1)}\le\frac{1}{3K+4}\cdot\frac{2^{-(3K+4)}}{1-\frac18}$.
+      - kind: computation
+        text: >-
+          ב-$K=1$ החסם $\frac17\cdot\frac1{128}\cdot\frac87=\frac{1}{784}\approx1.28\cdot10^{-3}$: לא מספיק. ב-$K=2$:
+          $\frac1{10}\cdot\frac1{1024}\cdot\frac87=\frac{1}{8960}\approx1.12\cdot10^{-4}<10^{-3}$. לכן שלושה איברים:
+          $\frac12+\frac{1/2}{4}\cdot\frac1{16}+\frac{3/8}{7}\cdot\frac1{128}=\frac12+\frac1{128}+\frac3{7168}=\frac{3643}{7168}\approx0.508231$.
+      - kind: check
+        text: >-
+          כל האיברים חיוביים, ולכן הסכום החלקי קטן מהאינטגרל, והאינטגרל בין $0.508231$ ל-$0.508343$. ערך מספרי (אינטגרציה
+          נומרית בחישוב ממוחשב): $0.508264$, בתוך הקטע. החסם $c_k\le1$ גס, אבל מספיק כאן, כי הקצב $2^{-3k}$ מהיר.
+      - kind: result
+        text: '$\int_0^{1/2}\frac{dx}{\sqrt{1-x^3}}\approx\frac{3643}{7168}\approx0.5082$, בשגיאה קטנה מ-$1.2\cdot10^{-4}$.'
+
+  - id: W-6.8-09
+    level: exam
+    objectives: [OBJ-6.8-2]
+    prompt: >-
+      יהי $c_k=\prod_{j=1}^{k}\frac{2j-1}{2j}$ ($c_0=1$). הוכיחו:
+      $$\sum_{k=0}^{\infty}\frac{c_k}{2^k}=\sqrt2,\qquad \sum_{k=1}^{\infty}\frac{k\,c_k}{2^k}=\frac{\sqrt2}{2} .$$
+    answer: 'שני הסכומים הם $f(x)=\frac1{\sqrt{1-x}}=\sum c_kx^k$ ו-$xf''(x)$ בנקודה $x=\frac12$.'
+    solution:
+      - kind: idea
+        text: >-
+          $\sum c_kx^k=\frac1{\sqrt{1-x}}$ ב-$(-1,1)$. הסכום הראשון הוא הערך ב-$\frac12$; השני הוא $xf'(x)$ שם, וגזירה
+          איבר-איבר מותרת כי $\frac12$ בתוך הרדיוס. אין צורך במשפט אבל.
+      - kind: step
+        text: >-
+          לפי משפט 6.8.3 עם $\alpha=-\frac12$, טענה 6.7.2 (ב) עם $\lambda=-1$, $m=1$, ושלב 2 בהוכחה של מסקנה 6.8.4:
+          $f(x)=\frac{1}{\sqrt{1-x}}=\sum_{k\ge0}c_kx^k$ לכל $|x|<1$.
+      - kind: computation
+        text: '$\frac12\in(-1,1)$, ולכן $\sum\frac{c_k}{2^k}=f\left(\frac12\right)=\frac{1}{\sqrt{1/2}}=\sqrt2$.'
+      - kind: theorem
+        text: >-
+          לפי משפט 6.4.1 (גזירה איבר-איבר, הרדיוס לפחות $1$): $f'(x)=\sum_{k\ge1}kc_kx^{k-1}$ ב-$(-1,1)$. מצד שני, לפי כללי
+          הגזירה של אינפי 1 (הנגזרת של חזקה ממשית וכלל השרשרת), $f'(x)=\frac12(1-x)^{-3/2}$.
+      - kind: computation
+        text: >-
+          נכפול ב-$x$ (אינפי 1, טענה 3.2.6): $\sum_{k\ge1}kc_kx^k=\frac{x}{2}(1-x)^{-3/2}$. ב-$x=\frac12$:
+          $\frac14\cdot\left(\frac12\right)^{-3/2}=\frac14\cdot2\sqrt2=\frac{\sqrt2}{2}$.
+      - kind: check
+        text: >-
+          בדיקה מספרית (חישוב ממוחשב): שני הסכומים $1.414214$ ו-$0.707107$. וזהירות: בלי הכפל ב-$x$ מקבלים
+          $\sum kc_k2^{-(k-1)}=\sqrt2$, פי שניים.
+      - kind: result
+        text: '$\sum_{k\ge0}\frac{c_k}{2^k}=\sqrt2$ ו-$\sum_{k\ge1}\frac{kc_k}{2^k}=\frac{\sqrt2}2$.'
+
+  - id: W-6.8-10
+    level: exam
+    objectives: [OBJ-6.8-2]
+    prompt: >-
+      תהי $F(x)=\ln\left(x+\sqrt{1+x^2}\right)$, ויהי $c_k=\prod_{j=1}^{k}\frac{2j-1}{2j}$ ($c_0=1$).
+
+
+      (א) הוכיחו שלכל $x\in(-1,1)$: $F(x)=\sum_{k=0}^{\infty}\frac{(-1)^kc_k}{2k+1}x^{2k+1}$.
+
+
+      (ב) הוכיחו ש-$\displaystyle\sum_{k=0}^{\infty}\frac{(-1)^kc_k}{(2k+1)\,4^k}=2\ln\frac{1+\sqrt5}{2}$.
+    answer: '(א) $F''(x)=\frac1{\sqrt{1+x^2}}$, הטור הבינומי בהצבה ואינטגרציה איבר-איבר; (ב) $F\left(\frac12\right)$.'
+    solution:
+      - kind: idea
+        text: >-
+          כמו ב-$\arcsin$ (מסקנה 6.8.4): הנגזרת של $F$ היא $\frac{1}{\sqrt{1+x^2}}$, שהטור שלה בא מהטור הבינומי בהצבה, ו-$F$
+          היא האינטגרל שלה מ-$0$. הסכום של (ב) הוא הערך בנקודה הפנימית $x=\frac12$.
+      - kind: step
+        text: >-
+          $\sqrt{1+x^2}>\sqrt{x^2}=|x|\ge-x$, ולכן $x+\sqrt{1+x^2}>0$ ו-$F$ מוגדרת בכל הישר, ו-$F(0)=\ln1=0$. לפי כלל השרשרת:
+          $F'(x)=\frac{1+\frac{x}{\sqrt{1+x^2}}}{x+\sqrt{1+x^2}}=\frac{\frac{\sqrt{1+x^2}+x}{\sqrt{1+x^2}}}{x+\sqrt{1+x^2}}=\frac1{\sqrt{1+x^2}}$.
+      - kind: theorem
+        text: >-
+          לפי משפט 6.8.3 עם $\alpha=-\frac12$ וטענה 6.7.2 (ב) עם $\lambda=1$, $m=2$, $r=1$: לכל $|t|<1$,
+          $\frac1{\sqrt{1+t^2}}=\sum_k\binom{-1/2}{k}t^{2k}=\sum_k(-1)^kc_kt^{2k}$ (שלב 2 בהוכחה של מסקנה 6.8.4). הטור מתכנס
+          ב-$(-1,1)$, ולכן הרדיוס לפחות $1$.
+      - kind: theorem
+        text: >-
+          לפי משפט 6.4.3 (אינטגרציה איבר-איבר), לכל $x\in(-1,1)$: $\int_0^x\frac{dt}{\sqrt{1+t^2}}=\sum_k\frac{(-1)^kc_k}{2k+1}x^{2k+1}$.
+          $F'$ רציפה, ולפי נוסחת ניוטון-לייבניץ (משפט 1.5.5) האגף השמאלי הוא $F(x)-F(0)=F(x)$. זה (א).
+      - kind: computation
+        text: >-
+          (ב) $\frac12\in(-1,1)$: $F\left(\frac12\right)=\sum_k\frac{(-1)^kc_k}{2k+1}\cdot\frac1{2\cdot4^k}$, כי
+          $\left(\frac12\right)^{2k+1}=\frac12\cdot\frac1{4^k}$. ו-$F\left(\frac12\right)=\ln\left(\frac12+\sqrt{\frac54}\right)=\ln\frac{1+\sqrt5}{2}$.
+          נכפול ב-$2$.
+      - kind: check
+        text: >-
+          בדיקה מספרית (חישוב ממוחשב): סכום הטור $0.9624237$, ו-$2\ln\frac{1+\sqrt5}2\approx0.9624237$. השוו לדוגמה 4 בשיעור:
+          שם $\arcsin\frac12$, כאן $F\left(\frac12\right)$, והמקדמים נבדלים רק בסימן $(-1)^k$.
+      - kind: result
+        text: '(א) $F(x)=\sum_k\frac{(-1)^kc_k}{2k+1}x^{2k+1}$ ב-$(-1,1)$; (ב) $\sum_k\frac{(-1)^kc_k}{(2k+1)4^k}=2\ln\frac{1+\sqrt5}2$.'
+
+
+challenge:
+
+  - id: W-6.8-c1
+    stars: 1
+    objectives: [OBJ-6.8-1]
+    prompt: >-
+      הוכיחו שלכל $n\ge0$:
+      $$\sum_{k=0}^{n}\binom{2k}{k}\binom{2n-2k}{n-k}=4^n .$$
+      (רמז: מצאו את טור המקלורן של $\frac{1}{\sqrt{1-4x}}$.)
+    answer: '$\frac{1}{\sqrt{1-4x}}=\sum\binom{2k}{k}x^k$ ב-$|x|<\frac14$; הריבוע שלו הוא $\frac1{1-4x}=\sum4^nx^n$, ולפי היחידות המקדמים שווים.'
+    solution:
+      - kind: idea
+        text: >-
+          הסכום הוא המקדם של $x^n$ בריבוע של הטור $\sum\binom{2k}{k}x^k$ (מכפלת קושי). אם הטור הזה הוא $(1-4x)^{-1/2}$,
+          הריבוע הוא $(1-4x)^{-1}$, טור הנדסי שמקדמיו $4^n$. היחידות משווה מקדמים.
+      - kind: theorem
+        text: >-
+          לפי משפט 6.8.3 עם $\alpha=-\frac12$ וטענה 6.7.2 (ב) עם $\lambda=-4$, $m=1$, $r=1$: לכל $|x|<\frac14$ (אז $|-4x|<1$),
+          $\frac{1}{\sqrt{1-4x}}=\sum_k\binom{-1/2}{k}(-4)^kx^k$.
+      - kind: computation
+        text: >-
+          לפי שלבים 2–3 בהוכחה של מסקנה 6.8.4, $(-1)^k\binom{-1/2}{k}=c_k=\frac{1}{4^k}\binom{2k}{k}$. לכן
+          $\binom{-1/2}{k}(-4)^k=4^kc_k=\binom{2k}{k}$, ו-$\frac1{\sqrt{1-4x}}=\sum_k\binom{2k}{k}x^k$ ב-$|x|<\frac14$.
+      - kind: theorem
+        text: >-
+          לפי טענה 6.7.2 (ג) עם $r=\frac14$: לכל $|x|<\frac14$,
+          $\frac{1}{1-4x}=\left(\frac1{\sqrt{1-4x}}\right)^2=\sum_n\Big(\sum_{k=0}^{n}\binom{2k}{k}\binom{2n-2k}{n-k}\Big)x^n$.
+      - kind: step
+        text: >-
+          מצד שני, לפי הטור ההנדסי (אינפי 1, טענה 3.2.2) עם $q=4x$, $\frac1{1-4x}=\sum_n4^nx^n$ ב-$|x|<\frac14$. שני טורי
+          חזקות שסכומיהם שווים בסביבה של $0$ שווים מקדם-מקדם (משפט 6.6.2), ולכן המקדם של $x^n$ בשניהם שווה.
+      - kind: check
+        text: >-
+          $n=2$: $1\cdot6+2\cdot2+6\cdot1=16=4^2$; $n=3$: $1\cdot20+2\cdot6+6\cdot2+20\cdot1=64=4^3$. בשפת $c_k$ הזהות היא
+          $\sum_{k=0}^{n}c_kc_{n-k}=1$ לכל $n$.
+      - kind: result
+        text: '$\sum_{k=0}^{n}\binom{2k}{k}\binom{2n-2k}{n-k}=4^n$ לכל $n\ge0$.'
+    source:
+      name: 'M. T. Keller, W. T. Trotter, Applied Combinatorics (open textbook, HTML edition)'
+      year: 2017
+      problem: 'Section 8.4 (An Application of the Binomial Theorem), Theorem 8.13 and Corollary 8.14'
+      url: 'https://www.rellek.net/book/s_genfunction_binom-app.html'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-6.8-c2
+    stars: 1
+    objectives: [OBJ-6.8-2]
+    prompt: >-
+      (מטוטלת.) נתון שזמן המחזור של מטוטלת באורך $L$ שמשוחררת מזווית $\theta_{\max}$ הוא
+      $$T=4\sqrt{\frac Lg}\int_0^{\pi/2}\frac{d\theta}{\sqrt{1-k^2\sin^2\theta}},\qquad k=\sin\frac{\theta_{\max}}{2},\quad0\le k<1 .$$
+      יהי $c_n=\prod_{j=1}^{n}\frac{2j-1}{2j}$ ($c_0=1$).
+
+
+      (א) הוכיחו: $T=2\pi\sqrt{\frac Lg}\,\sum_{n=0}^{\infty}c_n^2k^{2n}$.
+
+
+      (ב) הוכיחו שלכל $0\le k<1$:
+      $$1+\frac{k^2}{4}\le\frac{T}{2\pi\sqrt{L/g}}\le1+\frac{k^2}{4}+\frac{9k^4}{64\,(1-k^2)},$$
+      וחשבו את שני החסמים כש-$\theta_{\max}=\frac\pi3$.
+    answer: '(א) הטור הבינומי בנקודה $-k^2\sin^2\theta$, מבחן ה-M, אינטגרציה איבר-איבר ואינטגרלי וואליס; (ב) ב-$\theta_{\max}=\frac\pi3$: $1.0625$ ו-$1.0742$.'
+    solution:
+      - kind: idea
+        text: >-
+          בכל $\theta$ קבוע, האינטגרנד הוא $(1+y)^{-1/2}$ בנקודה $y=-k^2\sin^2\theta$, ו-$|y|\le k^2<1$. מפתחים בטור הבינומי,
+          מראים שהטור מתכנס במידה שווה ב-$\theta\in\left[0,\frac\pi2\right]$, מבצעים אינטגרציה איבר-איבר, וכל איבר הוא
+          אינטגרל וואליס.
+      - kind: step
+        text: >-
+          יהי $\theta\in\left[0,\frac\pi2\right]$. לפי משפט 6.8.3 עם $\alpha=-\frac12$ בנקודה $y=-k^2\sin^2\theta\in(-1,1)$,
+          ולפי שלב 2 בהוכחה של מסקנה 6.8.4 ($(-1)^n\binom{-1/2}{n}=c_n$):
+          $\frac1{\sqrt{1-k^2\sin^2\theta}}=\sum_n\binom{-1/2}{n}(-1)^nk^{2n}\sin^{2n}\theta=\sum_nc_nk^{2n}\sin^{2n}\theta$.
+      - kind: theorem
+        text: >-
+          כל גורם $\frac{2j-1}{2j}$ קטן מ-$1$, ולכן $0<c_n\le1$, ו-$\left|c_nk^{2n}\sin^{2n}\theta\right|\le k^{2n}$. הטור
+          $\sum k^{2n}$ מתכנס ($k^2<1$), ולפי מבחן ה-M של ויירשטראס (משפט 5.1.4) הטור מתכנס במידה שווה ב-$\left[0,\frac\pi2\right]$.
+          כל איבר רציף, ולפי משפט 5.3.2 (אינטגרציה איבר-איבר): $\int_0^{\pi/2}\frac{d\theta}{\sqrt{1-k^2\sin^2\theta}}=\sum_nc_nk^{2n}\int_0^{\pi/2}\sin^{2n}\theta\,d\theta$.
+      - kind: theorem
+        text: >-
+          לפי מסקנה 2.2.4 (אינטגרלי וואליס), $\int_0^{\pi/2}\sin^{2n}\theta\,d\theta=\frac{(2n-1)!!}{(2n)!!}\cdot\frac\pi2=c_n\cdot\frac\pi2$.
+          לכן $T=4\sqrt{\frac Lg}\sum_nc_nk^{2n}\cdot c_n\frac\pi2=2\pi\sqrt{\frac Lg}\sum_nc_n^2k^{2n}$. זה (א).
+      - kind: step
+        text: >-
+          (ב) כל האיברים אי-שליליים, ולכן הסכום לפחות סכום שני האיברים הראשונים, $1+c_1^2k^2=1+\frac{k^2}4$. ולמעלה: $c_n$
+          יורדת (כל גורם קטן מ-$1$), ולכן $c_n^2\le c_2^2=\frac9{64}$ לכל $n\ge2$, והזנב
+          $\sum_{n\ge2}c_n^2k^{2n}\le\frac9{64}\sum_{n\ge2}k^{2n}=\frac{9}{64}\cdot\frac{k^4}{1-k^2}$ (טור הנדסי).
+      - kind: computation
+        text: >-
+          ב-$\theta_{\max}=\frac\pi3$: $k=\sin\frac\pi6=\frac12$, $k^2=\frac14$. החסם התחתון $1+\frac1{16}=1.0625$, והעליון
+          $1.0625+\frac9{64}\cdot\frac{1/16}{3/4}=1.0625+\frac3{256}=1.07421875$.
+      - kind: check
+        text: >-
+          בדיקה מספרית (חישוב ממוחשב): גם הטור וגם אינטגרציה נומרית של האינטגרל נותנים $\frac{T}{2\pi\sqrt{L/g}}\approx1.0731820$,
+          בין שני החסמים. כש-$k\to0$ (תנודות קטנות) מקבלים את הנוסחה המוכרת $T\approx2\pi\sqrt{L/g}$.
+      - kind: result
+        text: '(א) $T=2\pi\sqrt{L/g}\sum_nc_n^2k^{2n}$; (ב) החסמים, וב-$\theta_{\max}=\frac\pi3$: $1.0625\le\frac{T}{2\pi\sqrt{L/g}}\le1.07421875$.'
+    source:
+      name: 'OpenStax, Calculus Volume 2 (Strang, Herman et al.)'
+      year: 2016
+      problem: 'Section 6.4 (Working with Taylor Series), Example 6.24 and Exercise 251'
+      url: 'https://openstax.org/books/calculus-volume-2/pages/6-4-working-with-taylor-series'
+      verified: '2026-12-10'
+      adapted: true

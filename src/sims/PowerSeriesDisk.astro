@@ -1,0 +1,7 @@
+---
+/** Lesson-6.1–6.3 figure: <Spread figure={PowerSeriesDisk} figureProps={{…}}>. The API is in the header of PowerSeriesDisk.tsx. */
+import PowerSeriesDisk, { type PowerSeriesDiskProps } from './PowerSeriesDisk';
+type Props = PowerSeriesDiskProps;
+---
+
+<PowerSeriesDisk client:visible {...Astro.props} />

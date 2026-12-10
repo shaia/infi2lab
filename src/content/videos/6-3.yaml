@@ -1,0 +1,36 @@
+# Videos of lesson 6.3 (uniform convergence of power series on closed subintervals, continuity of the sum, the radius of the
+# derived and integrated series). Both verified by YouTube oEmbed on 2026-12-10 (HTTP 200, title and channel as below). The
+# lengths and chapter lists were read from the watch pages' descriptions on 2026-12-10; what `why` says rests on the titles,
+# descriptions and chapter titles only. The videos themselves were not watched. Captions were not checked: left empty.
+# v-6-3-sheiner-uniform: the video of lesson 6.1 (HgyjO0-wdmE, 1573 s), its chapter 15:26 "התכנסות במידה שווה בתת קטע" up to
+#   17:41 "הוכחת התחום באמצעות מבחן השורש"; its last chapter, 24:10 "הוכחת ההתכנסות במידה שווה", is named in the lesson text.
+# v-6-3-sheiner-same-radius: the video of lesson 6.4 (DARWl_gkXQ8, 1279 s), chapters 8:40 "שימור רדיוס ההתכנסות בגזירה
+#   ובאינטגרציה" and 11:36 "הוכחת שוויון רדיוסי ההתכנסות", up to 14:43 "הוכחת נוסחת האינטגרציה איבר איבר".
+# Searched and not found (2026-12-10): a dedicated Hebrew or English video on uniform convergence of power series with
+# chapters a `why` could rest on.
+- id: v-6-3-sheiner-uniform
+  youtubeId: HgyjO0-wdmE
+  title: ארז שיינר מציג - טורי חזקות (או טיילור, או מקלורן)
+  channel: Erez Sheiner
+  lang: he
+  captions: []
+  start: 926
+  end: 1061
+  minutes: 3
+  why: >-
+    בעברית, מ-15:26 עד 17:41: לפי רשימת הפרקים, "התכנסות במידה שווה בתת קטע", כלומר הטענה של משפט 6.3.1 (א). ההוכחה
+    בפרק האחרון של אותו סרטון, מ-24:10.
+  verified: 2026-12-10
+- id: v-6-3-sheiner-same-radius
+  youtubeId: DARWl_gkXQ8
+  title: ארז שיינר מציג - גזירה ואינטגרציה איבר איבר של טורי חזקות
+  channel: Erez Sheiner
+  lang: he
+  captions: []
+  start: 520
+  end: 883
+  minutes: 6
+  why: >-
+    בעברית, מ-8:40 עד 14:43. לפי רשימת הפרקים: שימור רדיוס ההתכנסות בגזירה ובאינטגרציה, והוכחת שוויון הרדיוסים, כמו
+    בלמה 6.3.3.
+  verified: 2026-12-10

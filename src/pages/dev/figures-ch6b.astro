@@ -1,0 +1,66 @@
+---
+/**
+ * Test-only page: mounts the mode 'series' of the chapter-6 figure TaylorFit (every preset) outside any lesson, so the e2e specs and
+ * the visual check can drive it before the lessons exist. It is linked from nowhere. The text steps are wired only with ?steps in
+ * the URL. Figure ids: fig-dev-tf-<key>, key one of sin, sin-far, exp, ln, arctan, binom, flat, flat-right, modes.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import TaylorFit from '~/sims/TaylorFit.astro';
+import { SERIES_PRESETS, type SeriesId } from '~/math/taylor';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  preset: SeriesId;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  { key: 'sin', preset: 'sin', props: { mode: 'series', presets: ['sin', 'cos', 'exp', 'flat', 'flat-right'], N: 5, x1: 3, tasks: ['far', 'flat-zero'] }, step: { N: 29, x1: 10 } },
+  { key: 'sin-far', preset: 'sin', props: { mode: 'series', N: 20, x1: 10, tasks: ['far'] }, step: { N: 29 } },
+  { key: 'exp', preset: 'exp', props: { mode: 'series', N: 10, x1: 5, tasks: ['exp-far'] }, step: { N: 16 } },
+  { key: 'ln', preset: 'ln1p', props: { mode: 'series', presets: ['ln1p', 'arctan'], N: 10, x1: 1.2, tasks: ['ln-edge'] }, step: { N: 30 } },
+  { key: 'arctan', preset: 'arctan', props: { mode: 'series', N: 50, x1: 1, tasks: ['arctan-one'] }, step: { N: 99 } },
+  { key: 'binom', preset: 'binom', props: { mode: 'series', alpha: 0.5, N: 6, x1: 0.5, tasks: ['binom-int'] }, step: { alpha: 3 } },
+  { key: 'flat', preset: 'flat', props: { mode: 'series', N: 5, x1: 0.5, tasks: ['flat-zero'] }, step: { N: 20 } },
+  { key: 'flat-right', preset: 'flat-right', props: { mode: 'series', N: 8, x1: 0.5 }, step: { x1: -1 } },
+  { key: 'modes', preset: 'sin', props: { mode: 'series', modes: ['approx', 'remainder', 'series'], preset: 'sin', N: 7, x1: 3 }, step: { mode: 'remainder', preset: 'exp', n: 4 } },
+];
+---
+
+<BaseLayout title="איורי פרק 6, חלק ב (בדיקה)" description="דף בדיקה של מצב הטור באיור טיילור">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 6, חלק ב: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את מצב הטור של איור טיילור (שיעורים 6.6-6.5) לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-tf-${f.key}`}
+          n={`מ-${f.key}`}
+          caption={`הטור של ${SERIES_PRESETS[f.preset].name}: הסכום החלקי מצויר מהמקדמים המדויקים; השגיאה בנקודה אחת היא בדיקה מספרית, לא הוכחה.`}
+          figure={TaylorFit}
+          figureProps={{ preset: f.preset, ...f.props }}
+        >
+          <h2>
+            טור טיילור: {f.key} ({SERIES_PRESETS[f.preset].name})
+          </h2>
+          <Step fig={`fig-dev-tf-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

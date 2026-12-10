@@ -1,10 +1,16 @@
 /**
  * MODEL SPECIFICATION
  *
- * System:        the figure TaylorFit of lessons 6.4 and 6.5: a function f, a centre a, its Taylor polynomial
- *                Tₙ(x) = Σ_{k=0}^{n} c_k (x − a)^k with c_k = f^{(k)}(a)/k! (הגדרה 6.4.3), the remainder
- *                Rₙ(x) = f(x) − Tₙ(x), the Peano ratio Rₙ(x)/(x − a)ⁿ (משפט 6.4.4) and the Lagrange bound
- *                M·|x − a|^{n+1}/(n + 1)! (מסקנה 6.5.2) with a stated M ≥ |f^{(n+1)}| between a and x.
+ * System:        the figure TaylorFit (lesson 2.2 and lessons 6.4, 6.5): a function f, a centre a, its Taylor polynomial
+ *                Tₙ(x) = Σ_{k=0}^{n} c_k (x − a)^k with c_k = f^{(k)}(a)/k! (הגדרה 7.1.3 באינפי 1), the remainder
+ *                Rₙ(x) = f(x) − Tₙ(x), the Peano ratio Rₙ(x)/(x − a)ⁿ (משפט 7.1.4 באינפי 1) and the Lagrange bound
+ *                M·|x − a|^{n+1}/(n + 1)! (מסקנה 7.2.2 באינפי 1; the remainder itself is משפט 7.2.1) with a stated
+ *                M ≥ |f^{(n+1)}| between a and x.
+ *                MODE 'series' (chapter 6; the second half of this file): the Taylor series of f about 0, its partial
+ *                sums S_N = T_N for N up to 120, the function f where it is defined, the radius R of the series (data
+ *                of the preset, proved in the lessons), an evaluation point x₁, the error |f(x₁) − S_N(x₁)|, and a
+ *                bound: the Lagrange bound for exp, sin, cos, or the first omitted term for ln1p and arctan at
+ *                0 ≤ x₁ ≤ 1 (Leibniz, משפט 3.7.2 באינפי 1), or none.
  * Dynamics:      none.
  * Boundary:      every coefficient is a closed form (never a numerical derivative):
  *                  exp          f = eˣ on ℝ,              c_k = eᵃ/k!
@@ -14,7 +20,7 @@
  *                  binom-half   (1 + x)^{−1/2} on (−1, ∞), c_k = C(−1/2, k)(1 + a)^{−1/2−k}
  *                  sqrt-at-4    √x on (0, ∞),             c_k = C(1/2, k)·a^{1/2−k}  (a = 4: c₂ = −1/64)
  *                  cos-plus-x4  x⁴ + cos x on ℝ,          cos's c_k + C(4, k)·a^{4−k} for k ≤ 4
- *                  flat         e^{−1/x²}, f(0) = 0, a = 0 only: every derivative at 0 is 0 (טענה 6.5.6א), c_k = 0
+ *                  flat         e^{−1/x²}, f(0) = 0, a = 0 only: every derivative at 0 is 0 (טענה 7.2.6א באינפי 1), c_k = 0
  *                C(α, k) = α(α − 1)…(α − k + 1)/k! is the generalised binomial coefficient.
  *                The bound M on |f^{(n+1)}(t)| for t between a and x (lo = min(a, x), hi = max(a, x)):
  *                  exp          f^{(n+1)} = eᵗ ≤ e^{hi}. If hi ≤ 0, M = 1; else M = 3^{⌈hi⌉} (e < 3, 2.7).
@@ -33,6 +39,17 @@
  *                when both are close; elsewhere as f(x) − Tₙ(x). The tail is a computing device only: series are
  *                Infi 2's subject, and the lessons never use it as a tool.
  * Valid when:    a is one of the preset's centres and x lies in the domain; n ≤ 40 (factorials stay exact enough).
+ *                Mode 'series': coefficients are closed forms (never numerical derivatives); S_N by Horner in doubles is
+ *                exact enough for |x₁| ≤ 12 and N ≤ 120 except where the terms reach 10¹⁶ (sin and exp at |x₁| ≥ 10 pass
+ *                ~1.4·10³ and ~1.5·10²: fine); outside the radius S_N is shown clipped with an arrow and the read-out says
+ *                "הטור מתבדר כאן" from the preset's R, not from the numbers.
+ * Boundary (series): N ∈ [0, 120]; α ∈ {−2, −1.5, …, 4} for `binom` (steps of ½, integers included); x₁ in the preset's
+ *                window. Presets: exp, sin, cos (R = ∞), ln1p (R = 1), arctan (R = 1; c_{2k+1} = (−1)ᵏ/(2k + 1)), binom
+ *                ((1 + x)^α, c_k = C(α, k), R = 1, or ∞ with a terminating series when α is a nonnegative integer),
+ *                flat (R = ∞, every c_k = 0), flat-right (ψ(x) = e^{−1/x²} for x > 0, 0 for x ≤ 0; every c_k = 0).
+ * Ignored (series): equality of f with its series is never inferred from the window (6.6.4 is the counterexample on
+ *                screen); the endpoint behaviour of ln1p, arctan and binom (`seriesEnds`) is data of the preset.
+ * Failure modes (series): ln1p and binom for x₁ ≤ −1 (f undefined: no f read-out); flat-right at x ≤ 0 is 0 exactly.
  * Failure modes: a grid maximum of |f − Tₙ| is evidence, exact only at the grid points (`maxErrorOn`); the Peano ratio
  *                near a is a probe, never the limit; the true error and the bound agree with the theorems only up to
  *                rounding (relative ~1e-15).
@@ -342,7 +359,7 @@ export function remainder(id: TaylorId, a: number, n: number, x: number): number
 export const trueError = (id: TaylorId, a: number, n: number, x: number): number => Math.abs(remainder(id, a, n, x));
 
 /**
- * The Peano ratio Rₙ(x)/(x − a)ⁿ (משפט 6.4.4 says it tends to 0 as x → a). Inside the radius it is the tail divided
+ * The Peano ratio Rₙ(x)/(x − a)ⁿ (משפט 7.1.4 באינפי 1 says it tends to 0 as x → a). Inside the radius it is the tail divided
  * term by term, Σ_{k>n} c_k (x − a)^{k−n}, which neither underflows nor cancels near a.
  */
 export function peanoRatio(id: TaylorId, a: number, n: number, x: number): number {
@@ -357,7 +374,7 @@ export const boundM = (id: TaylorId, a: number, n: number, x: number): number | 
   return M ? M(n, a, x) : null;
 };
 
-/** The Lagrange bound M·|x − a|^{n+1}/(n + 1)! (מסקנה 6.5.2), or null */
+/** The Lagrange bound M·|x − a|^{n+1}/(n + 1)! (מסקנה 7.2.2 באינפי 1), or null */
 export function lagrangeBound(id: TaylorId, a: number, n: number, x: number): number | null {
   const M = boundM(id, a, n, x);
   if (M === null) return null;
@@ -444,4 +461,167 @@ export function coefText(id: TaylorId, a: number, k: number): string {
   if (!q) return decimal(c);
   const p = q.p < 0 ? `−${-q.p}` : String(q.p);
   return q.q === 1 ? p : `${p}/${q.q}`;
+}
+
+/* ------------------------------------------------------------------------------------------------ mode 'series' */
+
+export type SeriesId = 'exp' | 'sin' | 'cos' | 'ln1p' | 'arctan' | 'binom' | 'flat' | 'flat-right';
+export const SERIES_IDS: SeriesId[] = ['sin', 'cos', 'exp', 'ln1p', 'arctan', 'binom', 'flat', 'flat-right'];
+export const isSeriesId = (v: unknown): v is SeriesId => typeof v === 'string' && (SERIES_IDS as string[]).includes(v);
+
+export const N_SERIES_MAX = 120;
+export const ALPHA_MIN = -2;
+export const ALPHA_MAX = 4;
+export const ALPHA_DEFAULT = 0.5;
+
+/** how a series behaves at an endpoint of its interval: absolutely convergent, conditionally convergent, divergent */
+export type EndKind = 'abs' | 'cond' | 'div';
+/** where x₁ stands against the interval of convergence (−R, R) */
+export type Where = 'in' | 'edge' | 'out';
+
+export interface SeriesPreset {
+  id: SeriesId;
+  /** the function as a chip and readout write it (LTR text); binom is written with α */
+  name: string;
+  /** the default window of the upper graph (also the range of x₁) */
+  window: [number, number];
+  /** the fixed vertical range of the upper graph: S_N is clipped there */
+  yRange: [number, number];
+  /** the default x₁ */
+  x1: number;
+}
+
+export const SERIES_PRESETS: Record<SeriesId, SeriesPreset> = {
+  sin: { id: 'sin', name: 'sin x', window: [-12, 12], yRange: [-3, 3], x1: 3 },
+  cos: { id: 'cos', name: 'cos x', window: [-12, 12], yRange: [-3, 3], x1: 3 },
+  exp: { id: 'exp', name: 'eˣ', window: [-12, 12], yRange: [-30, 160], x1: 1 },
+  ln1p: { id: 'ln1p', name: 'ln(1 + x)', window: [-1.5, 2], yRange: [-4, 3], x1: 0.5 },
+  arctan: { id: 'arctan', name: 'arctan x', window: [-2, 2], yRange: [-2.5, 2.5], x1: 0.5 },
+  binom: { id: 'binom', name: '(1 + x)^α', window: [-1.5, 3], yRange: [-2, 8], x1: 0.5 },
+  flat: { id: 'flat', name: 'e^(−1/x²)', window: [-2, 2], yRange: [-0.5, 1.5], x1: 0.5 },
+  'flat-right': { id: 'flat-right', name: 'ψ(x)', window: [-2, 2], yRange: [-0.5, 1.5], x1: 0.5 },
+};
+
+const isNonnegInt = (a: number) => Number.isInteger(a) && a >= 0;
+
+/** the α the figure offers: a multiple of ½ in [−2, 4] */
+export const snapAlpha = (a: number): number => Math.max(ALPHA_MIN, Math.min(ALPHA_MAX, Math.round(a * 2) / 2));
+
+/** f(x), or NaN where f is not defined (ln1p and binom at x ≤ −1; binom with α a nonnegative integer is a polynomial: everywhere) */
+export function seriesF(id: SeriesId, x: number, alpha = ALPHA_DEFAULT): number {
+  switch (id) {
+    case 'exp':
+      return Math.exp(x);
+    case 'sin':
+      return Math.sin(x);
+    case 'cos':
+      return Math.cos(x);
+    case 'arctan':
+      return Math.atan(x);
+    case 'ln1p':
+      return x > -1 ? Math.log1p(x) : NaN;
+    case 'binom':
+      return x > -1 || isNonnegInt(alpha) ? (1 + x) ** alpha : NaN;
+    case 'flat':
+      return x === 0 ? 0 : Math.exp(-1 / (x * x));
+    case 'flat-right':
+      return x > 0 ? Math.exp(-1 / (x * x)) : 0;
+  }
+}
+
+/** c₀ … c_N of the Maclaurin series, closed forms (sin x and cos x via the cycle of 1/k!, signs exact) */
+export function seriesCoeffs(id: SeriesId, N: number, alpha = ALPHA_DEFAULT): number[] {
+  const inv = invFactorials(N);
+  switch (id) {
+    case 'exp':
+      return inv;
+    case 'sin':
+      return inv.map((v, k) => [0, 1, 0, -1][k % 4] * v);
+    case 'cos':
+      return inv.map((v, k) => [1, 0, -1, 0][k % 4] * v);
+    case 'ln1p':
+      return Array.from({ length: N + 1 }, (_, k) => (k === 0 ? 0 : (-1) ** (k + 1) / k));
+    case 'arctan':
+      return Array.from({ length: N + 1 }, (_, k) => (k % 2 === 1 ? (-1) ** ((k - 1) / 2) / k : 0));
+    case 'binom':
+      return genBinomials(alpha, N);
+    case 'flat':
+    case 'flat-right':
+      return Array.from({ length: N + 1 }, () => 0);
+  }
+}
+
+/** Σ_{k≤n} c_k xᵏ by Horner's rule */
+export function horner(c: number[], n: number, x: number): number {
+  let s = 0;
+  for (let k = n; k >= 0; k--) s = s * x + c[k];
+  return s;
+}
+
+/** S_N(x) = T_N(x) of the Maclaurin series */
+export const seriesPartial = (id: SeriesId, N: number, x: number, alpha = ALPHA_DEFAULT): number => horner(seriesCoeffs(id, N, alpha), N, x);
+
+/** |f(x) − S_n(x)| for n = 0 … N (NaN where f is undefined) */
+export function seriesErrors(id: SeriesId, N: number, x: number, alpha = ALPHA_DEFAULT): number[] {
+  const c = seriesCoeffs(id, N, alpha);
+  const f = seriesF(id, x, alpha);
+  return Array.from({ length: N + 1 }, (_, n) => Math.abs(f - horner(c, n, x)));
+}
+
+/** |f(x) − S_N(x)| */
+export const seriesError = (id: SeriesId, N: number, x: number, alpha = ALPHA_DEFAULT): number => Math.abs(seriesF(id, x, alpha) - seriesPartial(id, N, x, alpha));
+
+/** M·|x|^{N+1}/(N + 1)! computed factor by factor (no overflow of 120!) */
+function lagrange(M: number, N: number, x: number): number {
+  let b = M;
+  for (let k = 1; k <= N + 1; k++) b *= Math.abs(x) / k;
+  return b;
+}
+
+/**
+ * A bound on |f(x) − S_N(x)| where the preset has one, else null:
+ *   exp: Lagrange (infilab 7.2.2) with M = e^{max(x, 0)}; sin, cos: Lagrange with M = 1;
+ *   ln1p, arctan at 0 ≤ x ≤ 1: the first omitted nonzero term (Leibniz, infilab 3.7.2): xᵐ/m with m = N + 1 (ln1p),
+ *   or the least odd m > N (arctan); binom, flat, flat-right: none.
+ */
+export function seriesBound(id: SeriesId, N: number, x: number): number | null {
+  switch (id) {
+    case 'exp':
+      return lagrange(Math.exp(Math.max(x, 0)), N, x);
+    case 'sin':
+    case 'cos':
+      return lagrange(1, N, x);
+    case 'ln1p':
+      return x >= 0 && x <= 1 ? x ** (N + 1) / (N + 1) : null;
+    case 'arctan': {
+      if (!(x >= 0 && x <= 1)) return null;
+      const m = (N + 1) % 2 === 1 ? N + 1 : N + 2;
+      return x ** m / m;
+    }
+    default:
+      return null;
+  }
+}
+
+/** which bound the preset's `seriesBound` is (for the readout's wording) */
+export const seriesBoundKind = (id: SeriesId): 'lagrange' | 'leibniz' | null =>
+  id === 'exp' || id === 'sin' || id === 'cos' ? 'lagrange' : id === 'ln1p' || id === 'arctan' ? 'leibniz' : null;
+
+/** the radius R of the series: data of the preset, proved in the lessons (flat's series is 0, so ∞) */
+export const seriesRadius = (id: SeriesId, alpha = ALPHA_DEFAULT): number =>
+  id === 'ln1p' || id === 'arctan' ? 1 : id === 'binom' ? (isNonnegInt(alpha) ? Infinity : 1) : Infinity;
+
+/** the behaviour at x = −R and x = R (data of the preset), or null when R = ∞. binom: right abs for α ≥ 0, cond for −1 < α < 0; left abs for α ≥ 0 */
+export function seriesEnds(id: SeriesId, alpha = ALPHA_DEFAULT): { left: EndKind; right: EndKind } | null {
+  if (seriesRadius(id, alpha) === Infinity) return null;
+  if (id === 'ln1p') return { left: 'div', right: 'cond' };
+  if (id === 'arctan') return { left: 'cond', right: 'cond' };
+  return { left: alpha >= 0 ? 'abs' : 'div', right: alpha >= 0 ? 'abs' : alpha > -1 ? 'cond' : 'div' };
+}
+
+/** x against (−R, R), from R alone */
+export function seriesWhere(id: SeriesId, x: number, alpha = ALPHA_DEFAULT): Where {
+  const R = seriesRadius(id, alpha);
+  if (R === Infinity || Math.abs(x) < R - 1e-12) return 'in';
+  return Math.abs(Math.abs(x) - R) <= 1e-12 ? 'edge' : 'out';
 }

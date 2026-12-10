@@ -1,0 +1,37 @@
+# Videos of lesson 6.2 (the ratio formula, substitution, endpoints). Both verified by YouTube oEmbed on 2026-12-10
+# (HTTP 200, title and channel as below). Descriptions and chapter lists were read from the watch pages on 2026-12-10;
+# what `why` says rests on the titles, descriptions and chapter titles only. The videos themselves were not watched.
+# v-6-2-sheiner-ratio: the same video as v-6-1-sheiner-radius (HgyjO0-wdmE), its chapters 8:43 "חישוב הרדיוס באמצעות
+#   כלל המנה", 10:54 "תחום ההתכנסות לפי הרדיוס", 14:21 "בדיקת ההתכנסות בקצות התחום"; the segment 8:43–15:26 is used
+#   (it ends where the chapter "התכנסות במידה שווה בתת קטע" begins).
+# v-6-2-sheiner-gaps (moved from the 6.1 file): description "נחשב תחום התכנסות של טור חזקות, שמופיעות בו רק חלק
+#   מהחזקות … הגדרת רדיוס ההתכנסות באמצעות גבול חלקי עליון ולא גבול רגיל בלבד … נוסחא שמסבירה כיצד לחשב רדיוס
+#   התכנסות של טורים שלא מופיעים בהן כל החזקות"; chapters 0:00 "טור חזקות עם חזקות זוגיות בלבד", 1:19 "זיהוי סדרת
+#   המקדמים והמקדמים המתאפסים", 3:03 "הגבול העליון והתאמת השורש לחזקה", 5:36 "חישוב רדיוס ההתכנסות", 7:11 "נוסחה
+#   כללית כשחלק מהחזקות חסרות", 8:26 "תחום ההתכנסות ובדיקת הקצוות", 10:56 "השפעת הזזת מרכז טור החזקות".
+- id: v-6-2-sheiner-ratio
+  youtubeId: HgyjO0-wdmE
+  title: ארז שיינר מציג - טורי חזקות (או טיילור, או מקלורן)
+  channel: Erez Sheiner
+  lang: he
+  captions: []
+  start: 523
+  end: 926
+  minutes: 7
+  why: >-
+    בעברית, מ-8:43 עד 15:26. לפי רשימת הפרקים של הסרטון: חישוב הרדיוס בכלל המנה (מסקנה 6.2.1), תחום ההתכנסות לפי
+    הרדיוס, ובדיקת ההתכנסות בקצות התחום, כל קצה לבד, כמו בטענה 6.2.2.
+  verified: 2026-12-10
+- id: v-6-2-sheiner-gaps
+  youtubeId: SjQGanyldmk
+  title: ארז שיינר מציג - דוגמא לחישוב תחום התכנסות של טור חזקות
+  channel: Erez Sheiner
+  lang: he
+  captions: []
+  start: 0
+  minutes: 13
+  why: >-
+    בעברית, כשלוש-עשרה דקות. לפי התיאור והפרקים: טור חזקות שמופיעות בו רק החזקות הזוגיות, זיהוי המקדמים שמתאפסים,
+    והגבול העליון של השורש במקום גבול רגיל; אחר כך נוסחה כללית לטורים שחסרות בהם חזקות, בדיקת הקצוות, והזזת המרכז. זה
+    הנושא של אזהרה (ג) אחרי מסקנה 6.2.1 ושל טענה 6.2.3 (הצבה).
+  verified: 2026-12-10

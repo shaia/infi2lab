@@ -12,7 +12,7 @@ questions:
       - label: א
         points: 4
         type: numeric
-        objectives: [OBJ-6.1-2]
+        objectives: [OBJ-6.2-1]
         prompt: 'חשבו את רדיוס ההתכנסות של הטור.'
         answer: 1
         tolerance: 0.001
@@ -27,7 +27,7 @@ questions:
       - label: ב
         points: 5
         type: mc
-        objectives: [OBJ-6.1-3]
+        objectives: [OBJ-6.2-2]
         qualitative: true
         prompt: 'מהו קטע ההתכנסות של הטור?'
         choices:
@@ -47,7 +47,7 @@ questions:
       - label: ג
         points: 10
         type: open
-        objectives: [OBJ-6.2-3, OBJ-6.2-2]
+        objectives: [OBJ-6.4-2, OBJ-6.4-1]
         prompt: >-
           הוכיחו שלכל $x\in(-1,1)$, $x\ne0$, מתקיים $f(x)=1+\frac{1-x}{x}\ln(1-x)$.
         solution:
@@ -63,7 +63,7 @@ questions:
             text: 'נגדיר $g(x)=xf(x)=\sum_{n\ge1}\frac{x^{n+1}}{n(n+1)}$ ב-$(-1,1)$; הרדיוס של טור זה גם $1$.'
           - kind: theorem
             text: >-
-              סכום של טור חזקות גזיר בפנים קטע ההתכנסות, ואת הנגזרת מקבלים בגזירה איבר-איבר (שיעור 6.2):
+              סכום של טור חזקות גזיר בפנים קטע ההתכנסות, ואת הנגזרת מקבלים בגזירה איבר-איבר (שיעור 6.4):
               $g'(x)=\sum_{n\ge1}\frac{x^n}{n}$ לכל $|x|<1$.
           - kind: step
             text: >-
@@ -96,9 +96,9 @@ questions:
         points: 6
         type: numeric
         standalone: false
-        objectives: [OBJ-6.3-1, OBJ-6.3-2]
+        objectives: [OBJ-6.5-1, OBJ-6.5-2]
         prompt: >-
-          בעזרת סעיף ג ומשפט אבל, חשבו את $\sum_{n=1}^{\infty}\frac{(-1)^n}{n(n+1)}$. תשובה מדויקת (אפשר להקליד למשל 1-2*ln(2)).
+          בעזרת סעיף ג ומשפט אבל, חשבו את $\sum_{n=1}^{\infty}\frac{(-1)^n}{n(n+1)}$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
         answer: -0.386294361120
         tolerance: 0.001
         correctFeedback: >-
@@ -124,7 +124,7 @@ questions:
       - label: א
         points: 12
         type: open
-        objectives: [OBJ-6.4-2]
+        objectives: [OBJ-6.6-2]
         prompt: >-
           הוכיחו ש-$f$ גזירה אינסוף פעמים בכל הישר, ו-$f^{(n)}(0)=0$ לכל $n\ge0$.
         solution:
@@ -171,7 +171,7 @@ questions:
       - label: ב
         points: 6
         type: twotier
-        objectives: [OBJ-6.4-2, OBJ-6.4-1]
+        objectives: [OBJ-6.6-2, OBJ-6.6-1]
         qualitative: true
         prompt: >-
           האם יש סביבה $(-\delta,\delta)$ של $0$ שבה $f$ שווה לסכום של טור חזקות סביב $0$?
@@ -188,7 +188,7 @@ questions:
           - text: 'טור כזה היה בהכרח טור הטיילור של $f$ באפס, שהוא טור האפס (סעיף א); אבל $f(x)>0$ לכל $x\ne0$'
             correct: true
             feedback: >-
-              בדיוק: יחידות הפיתוח (שיעור 6.4) הופכת את השאלה "יש טור כלשהו?" לשאלה על טור הטיילור.
+              בדיוק: יחידות הפיתוח (שיעור 6.6) הופכת את השאלה "יש טור כלשהו?" לשאלה על טור הטיילור.
           - text: 'טור הטיילור של $f$ מתבדר בכל $x\ne0$'
             feedback: >-
               טור האפס מתכנס בכל נקודה. הבעיה היא שהוא מתכנס לפונקציה הלא נכונה.
@@ -200,7 +200,7 @@ questions:
       - label: ג
         points: 7
         type: numeric
-        objectives: [OBJ-6.4-1, OBJ-6.4-2]
+        objectives: [OBJ-6.6-1, OBJ-6.6-2]
         prompt: >-
           נגדיר $g(x)=\frac{1}{1-x}+f(x)$ ב-$(-1,1)$, ונסמן ב-$S(x)$ את סכום טור הטיילור של $g$ סביב $0$. חשבו את
           $g\left(\frac12\right)-S\left(\frac12\right)$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
@@ -225,13 +225,13 @@ questions:
     type: exam
     title: הטור של ארקסינוס והסכום שלו בקצה
     prompt: >-
-      ידוע (שיעור 6.5) שלכל $x\in(-1,1)$:
+      ידוע (שיעור 6.8, מסקנה 6.8.4) שלכל $x\in(-1,1)$:
       $$\arcsin x=\sum_{k=0}^{\infty}\frac{c_k}{2k+1}x^{2k+1},\qquad c_k=\frac{1}{4^k}\binom{2k}{k}=\prod_{j=1}^{k}\frac{2j-1}{2j}\ (c_0=1).$$
     parts:
       - label: א
         points: 5
         type: numeric
-        objectives: [OBJ-6.5-2]
+        objectives: [OBJ-6.8-2]
         prompt: 'חשבו את המקדם של $x^7$ בטור. תשובה מדויקת (שבר מותר).'
         answer: 0.0446428571429
         tolerance: 0.001
@@ -246,7 +246,7 @@ questions:
       - label: ב
         points: 5
         type: mc
-        objectives: [OBJ-6.1-2, OBJ-6.5-2]
+        objectives: [OBJ-6.2-1, OBJ-6.8-1]
         prompt: 'מהו רדיוס ההתכנסות של הטור?'
         choices:
           - text: '$1$'
@@ -264,7 +264,7 @@ questions:
       - label: ג
         points: 15
         type: open
-        objectives: [OBJ-6.3-1, OBJ-6.3-2, OBJ-6.5-3]
+        objectives: [OBJ-6.5-1, OBJ-6.5-2, OBJ-6.8-2]
         prompt: >-
           הוכיחו ש-$\displaystyle\sum_{k=0}^{\infty}\frac{c_k}{2k+1}=\frac{\pi}{2}$.
         solution:
@@ -291,7 +291,7 @@ questions:
               זה בדיוק טור החזקות בנקודה $x=1$.
           - kind: theorem
             text: >-
-              משפט אבל (שיעור 6.3): טור החזקות מתכנס בקצה $x=1$, ולכן סכומו רציף משמאל ב-$1$:
+              משפט אבל (שיעור 6.5): טור החזקות מתכנס בקצה $x=1$, ולכן סכומו רציף משמאל ב-$1$:
               $\sum_{k\ge0}\frac{c_k}{2k+1}=\lim_{x\to1^-}\sum_{k\ge0}\frac{c_k}{2k+1}x^{2k+1}=\lim_{x\to1^-}\arcsin x$.
           - kind: step
             text: '$\arcsin$ רציפה ב-$[-1,1]$, ולכן $\lim_{x\to1^-}\arcsin x=\arcsin1=\frac\pi2$.'

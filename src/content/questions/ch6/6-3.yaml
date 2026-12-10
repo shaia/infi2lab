@@ -1,271 +1,256 @@
-# Lesson 6.3 — Abel's theorem at the endpoint.
+# Lesson 6.3 — uniform convergence and continuity of power series; the radius of the derived and integrated series.
 # Objectives (src/course.ts):
-#   OBJ-6.3-1  state and prove Abel's theorem: convergence at an endpoint gives one-sided continuity there
-#   OBJ-6.3-2  compute with it the sums of the alternating harmonic series and of Leibniz's series for pi/4
-#   OBJ-6.3-3  show that the converse of Abel's theorem is false
-# Keys recomputed in screens/tools/recompute-ch6.py.
+#   OBJ-6.3-1  a power series converges uniformly on every closed interval contained in the open interval (-R,R)
+#   OBJ-6.3-2  the derived and the integrated series have the same radius; the sum is continuous inside
+# Moved from the old 6.2 bank on 2026-12-10 (split of lesson 6.2). Keys recomputed in screens/tools/recompute-ch6.py;
+# Q-6.3-what-follows added 2026-12-10 (its counterexamples checked by hand: sum (x/2)^n = 2/(2-x); sum x^(n+1)/((n+1)2^n)
+# at x = 2 is 2 sum 1/(n+1)). Levels: uniform-closed-endpoints relabelled exam -> mid (one M-test).
+# Second round (2026-12-10): what-follows relabelled exam -> mid (a student read found it recall); Q-6.3-log-ends added
+# (exam, the -R end of 6.3.1(b); the Leibniz bound sup_[0,1) |ln(1+x) - S_N| <= 1/(N+1) probed in scratchpad c63.py:
+# 0.307 <= 1/2, 0.090 <= 1/6, 0.024 <= 1/21 at N = 1, 5, 20).
 chapter: 6
 questions:
-  - id: Q-6.3-statement
+  - id: Q-6.3-where-uniform
     type: mc
     objectives: [OBJ-6.3-1]
     level: basic
     qualitative: true
     prompt: >-
-      לטור $\sum_{n=0}^{\infty}a_nx^n$ רדיוס התכנסות $1$, ובקטע $(-1,1)$ נסמן את סכומו $f(x)$. מה אומר משפט אבל?
+      באיזו מהקבוצות הבאות הטור $\sum_{n=0}^{\infty}x^n$ מתכנס במידה שווה?
     choices:
-      - text: 'אם $\sum a_n$ מתכנס, אז $\lim_{x\to1^-}f(x)=\sum_{n=0}^{\infty}a_n$'
+      - text: '$[-0.9,\,0.9]$'
         correct: true
         feedback: >-
-          נכון. התכנסות בקצה גוררת שהסכום רציף שם מצד אחד: מותר "להציב" את הקצה, אבל רק בגבול מבפנים.
-      - text: 'אם $\lim_{x\to1^-}f(x)$ קיים, אז $\sum a_n$ מתכנס לגבול הזה'
+          נכון. $|x^n|\le0.9^n$ שם, ו-$\sum0.9^n$ מתכנס: מבחן ה-M של ויירשטראס (שיעור 5.1). זה משפט 6.3.1 (א)
+          במקרה פרטי: קטע סגור בתוך $(-1,1)$.
+      - text: '$(-1,1)$'
         feedback: >-
-          זה הכיוון ההפוך, והוא לא נכון: ל-$\sum(-1)^nx^n=\frac1{1+x}$ הגבול ב-$1$ הוא $\frac12$, ו-$\sum(-1)^n$
-          מתבדר.
-        misconception: MC-c6-abel-converse
-      - text: 'הטור תמיד מתכנס ב-$x=1$, והסכום רציף שם'
+          $\sup_{|x|<1}|x^n|=1$ לכל $n$, ולכן האיבר הכללי אינו שואף לאפס במידה שווה, והטור אינו מתכנס שם במידה
+          שווה (מסקנה 5.1.3).
+        misconception: MC-c6-uniform-on-open-interval
+      - text: '$[0,1)$'
         feedback: >-
-          $\sum x^n$ מתבדר ב-$x=1$. משפט אבל מניח את ההתכנסות בקצה, ואינו מבטיח אותה.
+          גם כאן $\sup_{0\le x<1}x^n=1$: ככל ש-$x$ מתקרב ל-$1$ צריך יותר איברים. הטור מתכנס בכל נקודה, לא במידה
+          שווה.
+        misconception: MC-c6-uniform-on-open-interval
+      - text: '$[-1,1]$'
+        feedback: >-
+          בנקודות $\pm1$ הטור כלל אינו מתכנס: האיבר הכללי $(\pm1)^n$ אינו שואף לאפס. התכנסות במידה שווה בקבוצה
+          דורשת קודם כל התכנסות בכל נקודה שלה.
         misconception: MC-c6-endpoints-alike
-      - text: '$f$ רציפה בכל הקטע $(-1,1)$'
-        feedback: >-
-          זה נכון, אבל זה המשפט משיעור 6.2 (התכנסות במידה שווה בקטעים סגורים בפנים). משפט אבל עוסק בקצה.
 
-  - id: Q-6.3-ln2
-    type: numeric
+  - id: Q-6.3-same-radius
+    type: mc
     objectives: [OBJ-6.3-2]
     level: basic
+    qualitative: true
     prompt: >-
-      חשבו את $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}$. תשובה מדויקת (אפשר להקליד ln 2).
-    answer: 0.693147180560
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\ln2$. ב-$(-1,1)$: $\ln(1+x)=\sum\frac{(-1)^{n+1}x^n}{n}$ (אינטגרציה איבר-איבר של
-      $\frac1{1+t}=\sum(-1)^nt^n$). ב-$x=1$ הטור מתכנס לפי לייבניץ, ולפי משפט אבל סכומו
-      $\lim_{x\to1^-}\ln(1+x)=\ln2$.
-    wrongFeedback: >-
-      מצאו פונקציה שזה הטור שלה בנקודה $x=1$, ובדקו שהטור מתכנס שם כדי להפעיל את משפט אבל.
-    commonWrong:
-      - value: 1
+      לטור $\sum_{n=0}^{\infty}a_nx^n$ רדיוס התכנסות $R=2$. מהו רדיוס ההתכנסות של טור הנגזרות $\sum_{n=1}^{\infty}na_nx^{n-1}$?
+    choices:
+      - text: '$2$'
+        correct: true
         feedback: >-
-          $1$ הוא האיבר הראשון בלבד, וגם חסם עליון לסכום. הסכומים החלקיים מתנודדים: $1,\frac12,\frac56,\dots$
-          ומתכנסים ל-$\ln2\approx0.693$.
+          נכון. $\sqrt[n]{n}\to1$, ולכן $\limsup\sqrt[n]{n|a_n|}=\limsup\sqrt[n]{|a_n|}=\frac12$: אותו רדיוס (למה 6.3.3).
+      - text: '$1$'
+        feedback: >-
+          הגורם $n$ גדל לאט מדי כדי לשנות רדיוס: $\sqrt[n]{n}\to1$. הרדיוס תלוי רק בקצב המעריכי של המקדמים.
+        misconception: MC-c6-derived-radius-changes
+      - text: 'אי אפשר לדעת בלי לדעת את $a_n$'
+        feedback: >-
+          הרדיוס של טור הנגזרות נקבע לגמרי על ידי הרדיוס של הטור המקורי: לפי למה 6.3.3 הם שווים תמיד.
+        misconception: MC-c6-derived-radius-changes
+      - text: 'לפחות $2$, אולי יותר'
+        feedback: >-
+          גם הכיוון ההפוך נכון: הטור המקורי מתקבל מטור הנגזרות באינטגרציה איבר-איבר, ולשניהם אותו
+          $\limsup\sqrt[n]{\cdot}$. לכן הרדיוס בדיוק $2$.
+        misconception: MC-c6-derived-radius-changes
 
-  - id: Q-6.3-pi4
-    type: numeric
-    objectives: [OBJ-6.3-2]
-    level: basic
-    prompt: >-
-      חשבו את $\sum_{k=0}^{\infty}\frac{(-1)^k}{2k+1}=1-\frac13+\frac15-\dots$. תשובה מדויקת (אפשר להקליד pi/4).
-    answer: 0.785398163397
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\frac\pi4$. $\arctan x=\sum\frac{(-1)^kx^{2k+1}}{2k+1}$ ב-$(-1,1)$; ב-$x=1$ הטור מתכנס (לייבניץ), ולפי
-      משפט אבל סכומו $\lim_{x\to1^-}\arctan x=\arctan1=\frac\pi4$.
-    wrongFeedback: >-
-      זה טור הארקטנגנס בנקודה $x=1$. מה $\arctan1$?
-    commonWrong:
-      - value: 1.5707963268
-        feedback: >-
-          $\frac\pi2$ הוא הגבול של $\arctan x$ באינסוף. כאן מציבים $x=1$: $\arctan1=\frac\pi4$.
-      - value: 0.693147180560
-        feedback: >-
-          $\ln2$ הוא סכום הטור ההרמוני המתחלף $\sum\frac{(-1)^{n+1}}{n}$. כאן המכנים אי-זוגיים בלבד.
-
-  - id: Q-6.3-converse-limit
-    type: numeric
-    objectives: [OBJ-6.3-3]
-    level: basic
-    prompt: >-
-      חשבו את $\lim_{x\to1^-}\sum_{n=0}^{\infty}(-1)^nx^n$. תשובה מדויקת (שבר מותר).
-    answer: 0.5
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. ב-$(-1,1)$ הסכום הוא $\frac{1}{1+x}$, והגבול ב-$1$ הוא $\frac12$. ובכל זאת הטור $\sum(-1)^n$ מתבדר:
-      קיום הגבול לא גורר התכנסות בקצה.
-    wrongFeedback: >-
-      זה טור הנדסי במנה $-x$. מצאו את סכומו ב-$(-1,1)$ וקחו גבול.
-    commonWrong:
-      - value: 0
-        feedback: >-
-          ייתכן שחשבתם שהסכומים החלקיים של $\sum(-1)^n$, $1,0,1,0,\dots$, קובעים את הגבול. אבל הגבול הוא של
-          הפונקציה $\frac{1}{1+x}$, והוא $\frac12$.
-        misconception: MC-c6-plug-endpoint
-      - value: 1
-        feedback: >-
-          $\frac{1}{1-x}$ הוא סכום $\sum x^n$. כאן המנה $-x$, והסכום $\frac{1}{1+x}$.
-
-  - id: Q-6.3-uniform-on-01
+  - id: Q-6.3-not-uniform-open
     type: twotier
     objectives: [OBJ-6.3-1]
     level: mid
     qualitative: true
     prompt: >-
-      נכון או לא נכון: אם $\sum_{n=0}^{\infty}a_n$ מתכנס, אז $\sum_{n=0}^{\infty}a_nx^n$ מתכנס במידה שווה בקטע $[0,1]$.
+      לטור החזקות $\sum a_nx^n$ רדיוס $R=1$. נכון או לא נכון: הוא בהכרח מתכנס במידה שווה בכל קטע $[a,b]\subset(-1,1)$.
     choices:
       - text: נכון
         correct: true
         feedback: >-
-          נכון, וזה לב ההוכחה של משפט אבל: מהתכנסות במידה שווה ב-$[0,1]$ נובע שהסכום רציף שם, ובפרט משמאל ב-$1$.
-      - text: לא נכון, מבחן ה-M לא חל כש-$\sum|a_n|$ מתבדר
+          נכון. זה משפט 6.3.1 (א), והוא חל על כל קטע סגור בתוך הקטע הפתוח, קרוב לקצוות ככל שנרצה.
+      - text: לא נכון
         feedback: >-
-          מבחן ה-M הוא תנאי מספיק בלבד. כש-$\sum|a_n|$ מתבדר (כמו ב-$a_n=\frac{(-1)^n}{n+1}$) מבחן אבל להתכנסות
-          במידה שווה עדיין חל.
+          ייתכן שחשבתם על $(-1,1)$ כולו, ושם זה אכן נכשל ל-$\sum x^n$. אבל קטע סגור $[a,b]\subset(-1,1)$ רחוק
+          מהקצוות במרחק חיובי, וזה מספיק.
+        misconception: MC-c6-uniform-on-open-interval
     reasons:
-      - text: 'מבחן אבל במידה שווה: $\sum a_n$ מתכנס (במידה שווה, כי אינו תלוי ב-$x$), ו-$x^n$ מונוטונית ב-$n$ וחסומה ב-$1$ בכל $[0,1]$'
+      - text: '$r=\max(|a|,|b|)<1$, $|a_nx^n|\le|a_n|r^n$ על $[a,b]$, ו-$\sum|a_n|r^n$ מתכנס; מבחן ה-M'
         correct: true
         feedback: >-
-          בדיוק (שיעור 5.2). ההנחות: טור שמתכנס במידה שווה, כפול סדרה מונוטונית ב-$n$ לכל $x$ וחסומה במשותף.
-      - text: 'מבחן ה-M עם $M_n=|a_n|$'
+          בדיוק. $\sum|a_n|r^n$ מתכנס כי $r<R$, וטור חזקות מתכנס בהחלט בתוך קטע ההתכנסות (משפט 6.1.3).
+      - text: 'הטור מתכנס בהחלט בכל נקודה של $[a,b]$'
         feedback: >-
-          זה עובד רק כש-$\sum|a_n|$ מתכנס. ל-$a_n=\frac{(-1)^n}{n+1}$ הוא מתבדר, ובכל זאת הטענה נכונה.
-      - text: 'טור חזקות מתכנס במידה שווה בכל קטע ההתכנסות שלו'
+          התכנסות בהחלט בכל נקודה אינה התכנסות במידה שווה: $\sum x^n$ מתכנס בהחלט בכל נקודה של $[0,1)$, ושם
+          ההתכנסות אינה במידה שווה. צריך מספר אחד, $\sum|a_n|r^n$, ששולט בכל הנקודות יחד.
+        misconception: MC-c6-uniform-on-open-interval
+      - text: 'הסכום רציף בקטע הסגור $[a,b]$, ולכן לפי קנטור ההתכנסות במידה שווה'
         feedback: >-
-          לא: $\sum x^n$ אינו מתכנס במידה שווה ב-$[0,1)$. כאן ההתכנסות בקצה היא שעושה את ההבדל.
+          משפט קנטור עוסק ברציפות במידה שווה של פונקציה אחת, לא בהתכנסות של סדרה. הסכום של $\sum x^n$ רציף
+          ב-$[0,1)$ וההתכנסות שם אינה במידה שווה.
         misconception: MC-c6-uniform-on-open-interval
 
-  - id: Q-6.3-why-abel
-    type: twotier
-    objectives: [OBJ-6.3-1, OBJ-6.3-2]
+  - id: Q-6.3-proof-uniform
+    type: rank
+    objectives: [OBJ-6.3-1]
     level: mid
-    qualitative: true
     prompt: >-
-      ידוע ש-$\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}x^n}{n}$ לכל $x\in(-1,1)$. נכון או לא נכון: השוויון נכון
-      גם ב-$x=1$.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: >-
-          נכון: $\sum\frac{(-1)^{n+1}}{n}=\ln2$. אבל זה דורש נימוק, כי מה שהוכח הוא השוויון בפנים הקטע.
-      - text: לא נכון, הפיתוח נכון רק בקטע הפתוח
-        feedback: >-
-          ההוכחה בגזירה או באינטגרציה איבר-איבר עובדת רק בפנים, אבל משפט אבל מרחיב את השוויון לקצה שבו הטור
-          מתכנס.
-    reasons:
-      - text: 'הטור מתכנס ב-$1$ (לייבניץ), ולפי משפט אבל סכומו שם הוא $\lim_{x\to1^-}\ln(1+x)=\ln2$, מרציפות $\ln$'
-        correct: true
-        feedback: >-
-          בדיוק: שלושה מרכיבים, התכנסות בקצה, משפט אבל, ורציפות הפונקציה בקצה.
-      - text: 'השוויון נכון בכל $(-1,1)$, ולכן מותר להציב את $x=1$'
-        feedback: >-
-          הצבה ישירה אינה מוצדקת: $\frac1{1+x}=\sum(-1)^nx^n$ ב-$(-1,1)$, וב-$x=1$ השוויון נכשל, כי הטור
-          $\sum(-1)^n$ מתבדר.
-        misconception: MC-c6-plug-endpoint
-      - text: 'הטור מתכנס ב-$x=1$, ולכן סכומו $\ln2$'
-        feedback: >-
-          התכנסות אומרת שיש לטור סכום, לא מהו. כדי לקשר את הסכום ל-$\ln2$ צריך את משפט אבל.
-        misconception: MC-c6-plug-endpoint
+      סדרו את ההוכחה: טור חזקות $\sum a_nx^n$ עם רדיוס $R>0$ מתכנס במידה שווה בכל קטע $[-r,r]$ עם $0<r<R$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: take
+        label: 'יהי $0<r<R$. הנקודה $x=r$ בתוך קטע ההתכנסות.'
+      - id: bound
+        label: 'לכל $x\in[-r,r]$ ולכל $n$: $|a_nx^n|\le|a_n|r^n=:M_n$.'
+      - id: abs
+        label: 'בתוך הקטע הטור מתכנס בהחלט, ובפרט ב-$x=r$, ולכן $\sum M_n=\sum|a_n|r^n$ מתכנס.'
+      - id: mtest
+        label: 'לפי מבחן ה-M של ויירשטראס הטור מתכנס במידה שווה ב-$[-r,r]$.'
+    order: [take, bound, abs, mtest]
+    correctFeedback: >-
+      נכון. כל קטע סגור $[a,b]\subset(-R,R)$ מוכל ב-$[-r,r]$ עם $r=\max(|a|,|b|)<R$, ולכן מתכנס עליו במידה שווה.
+    wrongFeedback: >-
+      מבחן ה-M דורש קודם סדרת מספרים $M_n$ עם טור מתכנס וחסם $|a_nx^n|\le M_n$. בנו אותם לפני שמפעילים את המבחן.
 
-  - id: Q-6.3-converse-false
+  - id: Q-6.3-endpoint-lost
     type: twotier
-    objectives: [OBJ-6.3-3]
+    objectives: [OBJ-6.3-2]
     level: mid
     qualitative: true
     prompt: >-
-      נכון או לא נכון: אם $\lim_{x\to1^-}\sum_{n=0}^{\infty}a_nx^n=L$ קיים וסופי, אז $\sum_{n=0}^{\infty}a_n$ מתכנס
-      ל-$L$.
+      נכון או לא נכון: לטור הנגזרות של טור חזקות יש אותו **קטע** התכנסות כמו לטור המקורי, כולל הקצוות.
     choices:
       - text: לא נכון
         correct: true
         feedback: >-
-          נכון. $a_n=(-1)^n$: הגבול $\frac12$, והטור מתבדר.
+          נכון. $\sum_{n\ge1}\frac{x^n}{n^2}$ מתכנס בכל $[-1,1]$, וטור הנגזרות שלו $\sum_{n\ge1}\frac{x^{n-1}}{n}$
+          מתבדר ב-$x=1$ (הטור ההרמוני).
       - text: נכון
         feedback: >-
-          זה הכיוון ההפוך של משפט אבל. $\sum(-1)^nx^n=\frac1{1+x}\to\frac12$, ו-$\sum(-1)^n$ מתבדר, כי האיבר הכללי
-          אינו שואף לאפס.
-        misconception: MC-c6-abel-converse
+          הרדיוס נשמר, לא הקצוות. ב-$\sum\frac{x^n}{n^2}$ הקטע $[-1,1]$, ולטור הנגזרות $[-1,1)$.
+        misconception: MC-c6-derivative-keeps-endpoints
     reasons:
-      - text: 'ב-$a_n=(-1)^n$ הגבול $\frac12$ קיים, ו-$a_n\not\to0$, ולכן $\sum a_n$ מתבדר'
+      - text: 'גזירה מכפילה את המקדם ב-$n$; זה לא משנה את $\limsup\sqrt[n]{|a_n|}$, אבל יכול להפוך טור מספרי מתכנס בקצה לטור מתבדר'
         correct: true
         feedback: >-
-          בדיוק. דוגמה נגדית אחת מספיקה. הכיוון ההפוך נכון רק עם הנחות נוספות (משפטים "טאובריים"), למשל $a_n\ge0$.
-      - text: 'משפט אבל הוא "אם ורק אם"'
+          בדיוק. בקצה מתקבל טור מספרי, וגורם $n$ במקדם משנה את ההתכנסות שלו: $\frac1{n^2}$ מול $\frac1n$.
+      - text: 'גזירה איבר-איבר מותרת רק בקטעים סגורים בתוך קטע ההתכנסות, ולכן בקצה הנגזרת לא קיימת'
         feedback: >-
-          משפט אבל הוא כיוון אחד: מהתכנסות בקצה לרציפות. הדוגמה $(-1)^n$ מפריכה את הכיוון השני.
-        misconception: MC-c6-abel-converse
-      - text: 'הגבול קיים רק כשהטור מתכנס בקצה'
+          זה מסביר למה אין מידע על הנגזרת בקצה, לא שטור הנגזרות מתבדר שם. ההתבדרות נקבעת בדוגמה עצמה.
+        misconception: MC-c6-derivative-keeps-endpoints
+      - text: 'הרדיוס נשמר, ולכן גם הקצוות'
         feedback: >-
-          $\frac1{1+x}$ רציפה ב-$1$, אף שהטור שלה מתבדר שם. גבול של הסכום בקצה יכול להתקיים בלי התכנסות.
-        misconception: MC-c6-abel-converse
+          הרדיוס קובע רק את הפנים. הקצוות הם טורים מספריים שנבדקים לבד (שיעור 6.2).
+        misconception: MC-c6-derivative-keeps-endpoints
 
-  - id: Q-6.3-proof
-    type: rank
-    objectives: [OBJ-6.3-1]
-    level: exam
-    prompt: >-
-      סדרו את ההוכחה של משפט אבל: אם $\sum_{n=0}^{\infty}a_n$ מתכנס ו-$f(x)=\sum a_nx^n$ ב-$(-1,1)$, אז
-      $\lim_{x\to1^-}f(x)=\sum_{n=0}^{\infty}a_n$.
-    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
-    items:
-      - id: def
-        label: 'נגדיר $g(x)=\sum_{n=0}^{\infty}a_nx^n$ לכל $x\in[0,1]$; ב-$x=1$ הטור מתכנס לפי ההנחה, ו-$g=f$ ב-$[0,1)$.'
-      - id: abel
-        label: 'ההנחות של מבחן אבל במידה שווה מתקיימות לטור שמגדיר את $g$: לכל $x\in[0,1]$ הסדרה $x^n$ יורדת ב-$n$ ו-$0\le x^n\le1$, והטור $\sum a_n$ מתכנס במידה שווה כי אינו תלוי ב-$x$.'
-      - id: uniform
-        label: 'לפי מבחן אבל להתכנסות במידה שווה, $\sum a_nx^n$ מתכנס במידה שווה ב-$[0,1]$.'
-      - id: cont
-        label: 'כל איבר $a_nx^n$ רציף, ולכן הסכום $g$ רציף ב-$[0,1]$ (שיעור 5.3), ובפרט משמאל ב-$1$.'
-      - id: done
-        label: '$\lim_{x\to1^-}f(x)=\lim_{x\to1^-}g(x)=g(1)=\sum a_n$.'
-    order: [def, abel, uniform, cont, done]
-    correctFeedback: >-
-      נכון. ההוכחה משתמשת בכל הכלים של פרקים 4–5: מבחן אבל במידה שווה ורציפות סכום של טור שמתכנס במידה שווה.
-    wrongFeedback: >-
-      הרציפות היא המסקנה של ההתכנסות במידה שווה, וזו של מבחן אבל. התחילו מהגדרת הפונקציה על הקטע הסגור.
-
-  - id: Q-6.3-cube
-    type: numeric
-    objectives: [OBJ-6.3-2]
-    level: exam
-    prompt: >-
-      חשבו את $\sum_{k=0}^{\infty}\frac{(-1)^k}{3k+1}=1-\frac14+\frac17-\dots$ בעזרת הטור
-      $\frac1{1+t^3}=\sum_{k\ge0}(-1)^kt^{3k}$ ומשפט אבל. תשובה מדויקת (אפשר להקליד למשל ln(2)/3+pi/(3*sqrt(3))).
-    answer: 0.835648848265
-    tolerance: 0.0005
-    correctFeedback: >-
-      נכון: $\frac{\ln2}{3}+\frac{\pi}{3\sqrt3}\approx0.8356$. אינטגרציה איבר-איבר ב-$[0,x]$, $0<x<1$:
-      $\int_0^x\frac{dt}{1+t^3}=\sum\frac{(-1)^kx^{3k+1}}{3k+1}$. ב-$x=1$ הטור מתכנס (לייבניץ), ולפי אבל סכומו
-      $\int_0^1\frac{dt}{1+t^3}$, שמחשבים בשברים חלקיים (שיעור 2.3).
-    wrongFeedback: >-
-      הסכום הוא $\int_0^1\frac{dt}{1+t^3}$. פרקו $\frac{1}{1+t^3}=\frac{1}{3(1+t)}+\frac{2-t}{3(t^2-t+1)}$.
-    commonWrong:
-      - value: 0.231049060187
-        feedback: >-
-          $\frac{\ln2}{3}$ הוא רק החלק של $\frac{1}{3(1+t)}$. חסר האינטגרל של $\frac{2-t}{3(t^2-t+1)}$, שנותן
-          $\frac{\pi}{3\sqrt3}$.
-      - value: 0.785398163397
-        feedback: >-
-          $\frac\pi4$ הוא סכום $\sum\frac{(-1)^k}{2k+1}$. כאן המכנים $3k+1$, והפונקציה המתאימה היא $\frac{1}{1+t^3}$.
-
-  - id: Q-6.3-positive-tauber
+  - id: Q-6.3-uniform-closed-endpoints
     type: twotier
-    objectives: [OBJ-6.3-1, OBJ-6.3-3]
-    level: exam
+    objectives: [OBJ-6.3-1]
+    level: mid
     qualitative: true
     prompt: >-
-      שאלת העמקה, מעבר למה שהשיעור דורש: הכיוון ההפוך של משפט אבל בתוספת הנחה. נתון $a_n\ge0$ לכל $n$, הרדיוס של
-      $\sum a_nx^n$ לפחות $1$, ו-$\lim_{x\to1^-}\sum_{n=0}^{\infty}a_nx^n=L$ סופי. נכון או לא נכון: $\sum a_n$ מתכנס
-      ל-$L$.
+      נכון או לא נכון: הטור $\sum_{n=1}^{\infty}\frac{x^n}{n^2}$ מתכנס במידה שווה בכל הקטע הסגור $[-1,1]$, כולל
+      הקצוות.
     choices:
       - text: נכון
         correct: true
         feedback: >-
-          נכון. בלי ההנחה $a_n\ge0$ הכיוון ההפוך של משפט אבל נכשל (הדוגמה $(-1)^n$); איתה הוא נכון, וההוכחה קצרה.
-      - text: לא נכון, כמו בדוגמה $(-1)^n$
+          נכון. משפט 6.3.1 (א) מבטיח התכנסות במידה שווה בקטעים סגורים בפנים, אבל הוא תנאי מספיק; כאן אפשר להגיע עד
+          הקצוות.
+      - text: לא נכון, טור חזקות מתכנס במידה שווה רק בקטעים סגורים בתוך הקטע הפתוח
         feedback: >-
-          בדוגמה $(-1)^n$ יש איברים שליליים. ההנחה $a_n\ge0$ משנה את התמונה: הסכומים החלקיים מונוטוניים.
-        misconception: MC-c6-abel-converse
+          המשפט אינו אומר שמחוץ לקטעים האלה ההתכנסות אינה במידה שווה. כאן $\left|\frac{x^n}{n^2}\right|\le\frac1{n^2}$
+          בכל $[-1,1]$.
+        misconception: MC-c6-endpoints-alike
     reasons:
-      - text: 'לכל $N$: $\sum_{n\le N}a_nx^n\le f(x)\le L$ ל-$x\in[0,1)$ (הפונקציה עולה); ב-$x\to1^-$ מקבלים $S_N\le L$. סדרה עולה וחסומה מתכנסת, ואז אבל נותן שהסכום $L$'
+      - text: '$\left|\frac{x^n}{n^2}\right|\le\frac1{n^2}$ לכל $|x|\le1$, ו-$\sum\frac1{n^2}$ מתכנס: מבחן ה-M'
         correct: true
         feedback: >-
-          בדיוק. $f$ עולה ב-$[0,1)$ כי כל איבר עולה, ולכן $f(x)\le L$. מכאן $S_N\le L$ לכל $N$, והטור החיובי
-          מתכנס; עכשיו משפט אבל נותן $\sum a_n=\lim_{x\to1^-}f(x)=L$.
-      - text: 'משפט אבל אומר שהטור מתכנס בקצה'
+          בדיוק. בכלל, טור שמתכנס בהחלט בקצה $R$ מתכנס במידה שווה בכל $[-R,R]$, באותו נימוק.
+      - text: 'הטור מתכנס בכל נקודה של $[-1,1]$'
         feedback: >-
-          משפט אבל מניח התכנסות בקצה; הוא לא מוכיח אותה. כאן צריך להוכיח קודם התכנסות, בעזרת $a_n\ge0$.
-        misconception: MC-c6-abel-converse
-      - text: 'כל טור חזקות עם מקדמים חיוביים מתכנס בקצה'
+          התכנסות נקודתית לא מספיקה: $\sum x^n$ מתכנס בכל נקודה של $[0,1)$, ושם ההתכנסות אינה במידה שווה
+          ($\sup_{0\le x<1}x^n=1$). צריך חסם אחד לכל הנקודות יחד.
+        misconception: MC-c6-uniform-on-open-interval
+      - text: 'הסכום רציף ב-$[-1,1]$'
         feedback: >-
-          $\sum x^n$ מתבדר ב-$1$. אבל שם $\lim_{x\to1^-}\frac1{1-x}=\infty$, והנתון כאן הוא גבול סופי.
+          רציפות הגבול אינה גוררת התכנסות במידה שווה: $x^n$ ב-$[0,1)$ שואפת לפונקציה הרציפה $0$, לא במידה שווה.
+          (ולגבי הסכום כאן, את הרציפות שלו בקצוות מוכיחים דווקא **מתוך** ההתכנסות במידה שווה.)
+        misconception: MC-c6-uniform-on-open-interval
+
+  - id: Q-6.3-what-follows
+    type: multi
+    objectives: [OBJ-6.3-2, OBJ-6.3-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      לטור החזקות $\sum_{n=0}^{\infty}a_nx^n$ רדיוס התכנסות $R=2$, וסכומו $f$. אילו מהטענות הבאות נובעות מזה בהכרח,
+      לכל טור כזה? סמנו את כולן.
+    choices:
+      - text: '$f$ רציפה בכל נקודה של $(-2,2)$.'
+        correct: true
+        feedback: >-
+          נכון: מסקנה 6.3.2. כל נקודה של $(-2,2)$ היא בתוך איזה $[-r,r]$ עם $r<2$, ושם ההתכנסות במידה שווה.
+      - text: 'טור הנגזרות $\sum_{n\ge1}na_nx^{n-1}$ מתכנס בהחלט בנקודה $x=1.9$.'
+        correct: true
+        feedback: >-
+          נכון. לפי למה 6.3.3 גם לטור הנגזרות הרדיוס $2$, ו-$|1.9|<2$: לפי משפט 6.1.3 (א) הוא מתכנס שם בהחלט.
+      - text: 'טור הנגזרות מתכנס במידה שווה בקטע $[-1.9,1.9]$.'
+        correct: true
+        feedback: >-
+          נכון: למה 6.3.3 נותנת לו רדיוס $2$, ומשפט 6.3.1 (א) חל עליו כמו על כל טור חזקות.
+      - text: 'טור הקדומות $\sum_{n\ge0}\frac{a_n}{n+1}x^{n+1}$ מתכנס בנקודה $x=2$.'
+        feedback: >-
+          לא בהכרח. הרדיוס שלו $2$, אבל הקצה הוא טור מספרי שבודקים לבד. עם $a_n=\frac1{2^n}$, ב-$x=2$ הוא
+          $\sum\frac{2^{n+1}}{(n+1)2^n}=2\sum\frac1{n+1}$, ומתבדר.
         misconception: MC-c6-endpoints-alike
+      - text: '$f$ חסומה בקטע $(-2,2)$.'
+        feedback: >-
+          לא בהכרח: $\sum\frac{x^n}{2^n}=\frac{2}{2-x}$ ב-$(-2,2)$, ואינה חסומה ליד $2$. רציפות בכל נקודה של קטע פתוח
+          אינה גוררת חסימות.
+        misconception: MC-c6-uniform-on-open-interval
+      - text: 'הטור מתכנס במידה שווה בקטע $(-2,2)$.'
+        feedback: >-
+          לא בהכרח: $\sum\frac{x^n}{2^n}$ אינו מתכנס שם במידה שווה, כי $\sup_{|x|<2}\left|\frac{x^n}{2^n}\right|=1$ אינו שואף
+          לאפס (מסקנה 5.1.3).
+        misconception: MC-c6-uniform-on-open-interval
+
+  - id: Q-6.3-log-ends
+    type: multi
+    objectives: [OBJ-6.3-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      לטור $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}x^n}{n}$ רדיוס התכנסות $1$, והוא מתכנס ב-$x=1$ ומתבדר ב-$x=-1$. אילו מהטענות
+      הבאות נכונות? סמנו את כולן.
+    choices:
+      - text: 'הטור מתכנס במידה שווה בקטע $[-0.99,\,0.99]$.'
+        correct: true
+        feedback: >-
+          נכון: משפט 6.3.1 (א) עם $r=0.99<1$, ו-$\sum\frac{0.99^n}{n}$ הוא טור החסמים של מבחן ה-M.
+      - text: 'הטור מתכנס במידה שווה בקטע $(-1,0]$.'
+        feedback: >-
+          לא נכון, אף ש-$\sup_{-1<x\le0}\left|\frac{x^n}{n}\right|=\frac1n\to0$: התנאי ההכרחי של מסקנה 5.1.3 אינו מספיק. אילו
+          ההתכנסות ב-$(-1,0]$ הייתה במידה שווה, לפי משפט 6.3.1 (ב) (הקצה $-R$) הטור היה מתכנס ב-$-1$; אבל שם כל האיברים
+          $\frac{(-1)^{n+1}(-1)^n}{n}=-\frac1n$, והטור הוא $-\sum\frac1n$, שמתבדר.
+        misconception: MC-c5-terms-uniform-zero-enough
+      - text: 'הטור מתכנס במידה שווה בקטע $[0,1)$.'
+        correct: true
+        feedback: >-
+          נכון, אף שמשפט 6.3.1 אינו נותן את זה. לכל $x\in[0,1)$ זה טור לייבניץ: הסדרה $\frac{x^n}{n}$ יורדת
+          ($\frac{x^{n+1}}{n+1}\le\frac{x^n}{n}$ כי $x\le1$) ושואפת לאפס. לפי אינפי 1, מסקנה 3.7.2 (א) (השגיאה בטור לייבניץ
+          קטנה מהאיבר הראשון שהושמט), $|f(x)-S_N(x)|\le\frac{x^{N+1}}{N+1}\le\frac1{N+1}$ לכל $x$ בקטע. החסם אינו תלוי
+          ב-$x$ ושואף לאפס, ולפי מבחן הסופרמום (משפט 4.2.2) ההתכנסות במידה שווה.
+      - text: 'ההתכנסות ב-$[0,1)$ אינה במידה שווה: כל חסם $M_n$ של מבחן ה-M מקיים $M_n\ge\sup_{0\le x<1}\frac{x^n}{n}=\frac1n$, והטור $\sum\frac1n$ מתבדר.'
+        feedback: >-
+          מבחן ה-M הוא תנאי מספיק, לא הכרחי: כשהוא נכשל, אין מזה שום מסקנה. כאן ההתכנסות ב-$[0,1)$ במידה שווה בכל
+          זאת, בזכות הסימנים המתחלפים (חסם השגיאה של לייבניץ). ומשפט 6.3.1 (ב) אינו סותר את זה: הטור מתכנס ב-$1$.
+        misconception: MC-c5-m-test-necessary

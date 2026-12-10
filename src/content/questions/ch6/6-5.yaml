@@ -1,356 +1,282 @@
-# Lesson 6.5 — expansions of the elementary functions and the binomial series.
+# Lesson 6.5 — Abel's theorem at the endpoint (was 6.3 before the split of 2026-12-10).
 # Objectives (src/course.ts):
-#   OBJ-6.5-1  expand exp, sin, cos, log and arctan, and say where each expansion holds
-#   OBJ-6.5-2  expand the binomial series for a real exponent and find its radius of convergence
-#   OBJ-6.5-3  use expansions to compute limits, integrals and sums of numerical series
+#   OBJ-6.5-1  state and prove Abel's theorem: convergence at an endpoint gives one-sided continuity there
+#   OBJ-6.5-2  compute with it the sums of the alternating harmonic series and of Leibniz's series for pi/4
+#   OBJ-6.5-3  show that the converse of Abel's theorem is false
 # Keys recomputed in screens/tools/recompute-ch6.py.
 chapter: 6
 questions:
-  - id: Q-6.5-ln-where
+  - id: Q-6.5-statement
     type: mc
     objectives: [OBJ-6.5-1]
     level: basic
     qualitative: true
     prompt: >-
-      באיזו קבוצה בדיוק מתקיים $\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}x^n}{n}$?
+      לטור $\sum_{n=0}^{\infty}a_nx^n$ רדיוס התכנסות $1$, ובקטע $(-1,1)$ נסמן את סכומו $f(x)$. מה אומר משפט אבל?
     choices:
-      - text: '$(-1,1]$'
+      - text: 'אם $\sum a_n$ מתכנס, אז $\lim_{x\to1^-}f(x)=\sum_{n=0}^{\infty}a_n$'
         correct: true
         feedback: >-
-          נכון. ב-$(-1,1)$ מאינטגרציה איבר-איבר של הטור ההנדסי; ב-$x=1$ הטור מתכנס (לייבניץ) ומשפט אבל נותן
-          $\ln2$; ב-$x=-1$ הטור הוא מינוס הטור ההרמוני ומתבדר, וגם $\ln0$ אינו מוגדר; וב-$|x|>1$ האיבר הכללי אינו
-          שואף לאפס.
-      - text: '$(-1,\infty)$'
+          נכון. התכנסות בקצה גוררת שהסכום רציף שם מצד אחד: מותר "להציב" את הקצה, אבל רק בגבול מבפנים.
+      - text: 'אם $\lim_{x\to1^-}f(x)$ קיים, אז $\sum a_n$ מתכנס לגבול הזה'
         feedback: >-
-          שם מוגדר הלוגריתם, אבל הטור מתבדר לכל $x>1$: $\frac{x^n}{n}\to\infty$. פיתוח נכון רק איפה שהטור מתכנס
-          לפונקציה.
-        misconception: MC-c6-expansion-where-defined
-      - text: '$(-1,1)$'
+          זה הכיוון ההפוך, והוא לא נכון. בדוגמה 2 של השיעור המקדמים חוזרים במחזור $1,-1,0$, הסכום בקטע $(-1,1)$ הוא
+          $\frac{1}{1+x+x^2}$, והגבול שלו ב-$1$ הוא $\frac13$; אבל האיברים בנקודה $1$ אינם שואפים לאפס, והטור מתבדר
+          שם.
+        misconception: MC-c6-abel-converse
+      - text: 'הטור תמיד מתכנס ב-$x=1$, והסכום רציף שם'
         feedback: >-
-          חסר הקצה $x=1$: שם הטור מתכנס, ולפי משפט אבל השוויון נשמר (שיעור 6.3).
+          $\sum x^n$ מתבדר ב-$x=1$. משפט אבל מניח את ההתכנסות בקצה, ואינו מבטיח אותה.
         misconception: MC-c6-endpoints-alike
-      - text: '$[-1,1]$'
+      - text: '$f$ רציפה בכל הקטע $(-1,1)$'
         feedback: >-
-          ב-$x=-1$ הטור הוא $-\sum\frac1n$, שמתבדר, ו-$\ln(1+x)$ אינו מוגדר שם.
-        misconception: MC-c6-endpoints-alike
+          נכון, אבל זה אינו משפט אבל: זו מסקנה 6.3.2 (שיעור 6.3), שנובעת מהתכנסות במידה שווה בקטעים סגורים
+          בפנים. משפט אבל עוסק בקצה.
 
-  - id: Q-6.5-cos-square
-    type: expr
-    objectives: [OBJ-6.5-1]
-    level: basic
-    prompt: >-
-      כתבו את פולינום הטיילור מסדר $6$ של $\cos\left(x^2\right)$ סביב $0$ (במשתנה x), בעזרת הטור של $\cos$.
-    answer: '1 - x^4/2'
-    answerTex: '$T_6(x)=1-\frac{x^4}{2}$'
-    variables: [x]
-    domain: [-1, 1]
-    correctFeedback: >-
-      נכון. $\cos t=1-\frac{t^2}{2}+\frac{t^4}{24}-\dots$, ובהצבה $t=x^2$: $1-\frac{x^4}{2}+\frac{x^8}{24}-\dots$. עד
-      חזקה $6$ נשארים שני האיברים הראשונים; לפי יחידות הפיתוח זה טור הטיילור של $\cos(x^2)$.
-    wrongFeedback: >-
-      הציבו $t=x^2$ בטור של $\cos t$ ושמרו רק חזקות של $x$ עד $6$.
-    commonWrong:
-      - expr: '1 - x^2/2 + x^4/24 - x^6/720'
-        feedback: >-
-          זה $T_6$ של $\cos x$. כאן מציבים $x^2$ במקום $t$, וכל חזקה מוכפלת.
-      - expr: '1 - x^4/2 + x^8/24'
-        feedback: >-
-          האיבר $\frac{x^8}{24}$ ממעלה $8$, ולכן אינו שייך לפולינום מסדר $6$.
-
-  - id: Q-6.5-sqrt-coefficient
+  - id: Q-6.5-ln2
     type: numeric
     objectives: [OBJ-6.5-2]
     level: basic
     prompt: >-
-      מהו המקדם של $x^3$ בפיתוח של $\sqrt{1+x}$ לטור חזקות סביב $0$? תשובה מדויקת (שבר מותר).
-    answer: 0.0625
+      חשבו את $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
+    answer: 0.693147180560
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac1{16}$. $\binom{1/2}{3}=\frac{\frac12\cdot\left(-\frac12\right)\cdot\left(-\frac32\right)}{3!}=\frac{3/8}{6}=\frac1{16}$.
+      נכון, $\ln2$. ב-$(-1,1)$: $\ln(1+x)=\sum\frac{(-1)^{n+1}x^n}{n}$ (אינטגרציה איבר-איבר של
+      $\frac1{1+t}=\sum(-1)^nt^n$). ב-$x=1$ הטור מתכנס לפי לייבניץ, ולפי משפט אבל סכומו
+      $\lim_{x\to1^-}\ln(1+x)=\ln2$.
     wrongFeedback: >-
-      $\binom{\alpha}{3}=\frac{\alpha(\alpha-1)(\alpha-2)}{3!}$ עם $\alpha=\frac12$. שימו לב לסימנים.
+      מצאו פונקציה שזה הטור שלה בנקודה $x=1$, ובדקו שהטור מתכנס שם כדי להפעיל את משפט אבל.
     commonWrong:
-      - value: -0.0625
+      - value: 1
         feedback: >-
-          שני הגורמים $\alpha-1=-\frac12$ ו-$\alpha-2=-\frac32$ שליליים, והמכפלה שלהם חיובית.
-        misconception: MC-c6-binomial-coefficient
-      - value: 0.0208333333333
-        feedback: >-
-          $\frac{1}{48}=\frac{(1/2)^3}{3!}$: לקחתם $\alpha^3$ במקום $\alpha(\alpha-1)(\alpha-2)$.
-        misconception: MC-c6-binomial-coefficient
-      - value: 0.375
-        feedback: >-
-          $\frac38$ הוא המונה $\alpha(\alpha-1)(\alpha-2)$. חסרה החלוקה ב-$3!$.
-        misconception: MC-c6-binomial-coefficient
+          $1$ הוא האיבר הראשון בלבד, וגם חסם עליון לסכום. הסכומים החלקיים מתנודדים: $1,\frac12,\frac56,\dots$
+          ומתכנסים ל-$\ln2\approx0.693$.
 
-  - id: Q-6.5-limit-sin
+  - id: Q-6.5-pi4
+    type: numeric
+    objectives: [OBJ-6.5-2]
+    level: basic
+    prompt: >-
+      חשבו את $\sum_{k=0}^{\infty}\frac{(-1)^k}{2k+1}=1-\frac13+\frac15-\dots$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
+    answer: 0.785398163397
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac\pi4$. $\arctan x=\sum\frac{(-1)^kx^{2k+1}}{2k+1}$ ב-$(-1,1)$; ב-$x=1$ הטור מתכנס (לייבניץ), ולפי
+      משפט אבל סכומו $\lim_{x\to1^-}\arctan x=\arctan1=\frac\pi4$.
+    wrongFeedback: >-
+      זה טור הארקטנגנס בנקודה $x=1$. מה $\arctan1$?
+    commonWrong:
+      - value: 1.5707963268
+        feedback: >-
+          $\frac\pi2$ הוא הגבול של $\arctan x$ באינסוף. כאן מציבים $x=1$: $\arctan1=\frac\pi4$.
+      - value: 0.693147180560
+        feedback: >-
+          $\ln2$ הוא סכום הטור ההרמוני המתחלף $\sum\frac{(-1)^{n+1}}{n}$. כאן המכנים אי-זוגיים בלבד.
+
+  - id: Q-6.5-converse-limit
     type: numeric
     objectives: [OBJ-6.5-3]
     level: basic
     prompt: >-
-      חשבו את $\lim_{x\to0}\frac{\sin x-x+\frac{x^3}{6}}{x^5}$. תשובה מדויקת (שבר מותר).
-    answer: 0.00833333333333
+      חשבו את $\lim_{x\to1^-}\sum_{n=0}^{\infty}(-1)^nx^n$. תשובה מדויקת (שבר מותר).
+    answer: 0.5
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac1{120}$. $\sin x-x+\frac{x^3}{6}=\frac{x^5}{120}-\frac{x^7}{5040}+\dots$, ואחרי חלוקה ב-$x^5$ נשאר
-      $\frac{1}{120}+O(x^2)$.
+      נכון. ב-$(-1,1)$ הסכום הוא $\frac{1}{1+x}$ (טור הנדסי במנה $-x$), והיא רציפה ב-$1$, ולכן הגבול שם הוא
+      $\frac12$.
     wrongFeedback: >-
-      כתבו את הטור של $\sin x$; שני האיברים הראשונים מתבטלים.
+      זה טור הנדסי במנה $-x$. מצאו את סכומו ב-$(-1,1)$ וקחו גבול.
     commonWrong:
-      - value: -0.00833333333333
+      - value: 0
         feedback: >-
-          הסימנים בטור של $\sin$ מתחלפים: $x-\frac{x^3}{6}+\frac{x^5}{120}$, והאיבר עם $x^5$ חיובי.
-      - value: 0.166666666667
+          ייתכן שחשבתם שהסכומים החלקיים של $\sum(-1)^n$, $1,0,1,0,\dots$, קובעים את הגבול. אבל הגבול הוא של
+          הפונקציה $\frac{1}{1+x}$, והוא $\frac12$.
+        misconception: MC-c6-plug-endpoint
+      - value: 1
         feedback: >-
-          $\frac16$ הוא המקדם של $x^3$, שכבר בוטל במונה. האיבר הראשון שנשאר הוא $\frac{x^5}{5!}$.
+          $\frac{1}{1-x}$ הוא סכום $\sum x^n$. כאן המנה $-x$, והסכום $\frac{1}{1+x}$.
 
-  - id: Q-6.5-sum-cos1
-    type: numeric
-    objectives: [OBJ-6.5-3]
-    level: basic
-    qualitative: true
-    prompt: >-
-      חשבו את $\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k)!}$. תשובה מדויקת (אפשר להקליד cos(1)).
-    answer: 0.540302305868
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\cos1$: זה הטור של $\cos x=\sum\frac{(-1)^kx^{2k}}{(2k)!}$ בנקודה $x=1$, והפיתוח נכון בכל הישר.
-    wrongFeedback: >-
-      איזו פונקציה אלמנטרית יש לה טור עם $(2k)!$ במכנה וסימנים מתחלפים?
-    commonWrong:
-      - value: 0.841470984808
-        feedback: >-
-          $\sin1$ הוא סכום הטור עם $(2k+1)!$. כאן החזקות זוגיות: זה $\cos$.
-      - value: 0.367879441171
-        feedback: >-
-          $e^{-1}=\sum\frac{(-1)^n}{n!}$ על כל ה-$n$. כאן רק ה-$n$ הזוגיים.
-
-  - id: Q-6.5-exp-sin
-    type: expr
-    objectives: [OBJ-6.5-1]
-    level: mid
-    prompt: >-
-      כתבו את פולינום הטיילור מסדר $4$ של $e^x\sin x$ סביב $0$ (במשתנה x), בעזרת מכפלת הטורים.
-    answer: 'x + x^2 + x^3/3'
-    answerTex: '$T_4(x)=x+x^2+\frac{x^3}{3}$'
-    variables: [x]
-    domain: [-1, 1]
-    correctFeedback: >-
-      נכון. $\left(1+x+\frac{x^2}{2}+\frac{x^3}{6}+\dots\right)\left(x-\frac{x^3}{6}+\dots\right)$: המקדם של $x^3$
-      הוא $\frac12-\frac16=\frac13$, ושל $x^4$ הוא $\frac16-\frac16=0$. מכפלת קושי של שני טורים שמתכנסים בהחלט
-      מתכנסת למכפלה (משפט מרטנס, מאינפי 1).
-    wrongFeedback: >-
-      כפלו את שני הטורים ואספו את המקדמים של $x^1,\dots,x^4$ לפי מכפלת קושי.
-    commonWrong:
-      - expr: 'x + x^2 + x^3/2'
-        feedback: >-
-          המקדם של $x^3$ מקבל שתי תרומות: $\frac{x^2}{2}\cdot x$ ו-$1\cdot\left(-\frac{x^3}{6}\right)$. שכחתם את
-          השנייה.
-      - expr: 'x + x^2 + x^3/3 - x^4/6'
-        feedback: >-
-          ל-$x^4$ יש שתי תרומות שמבטלות זו את זו: $\frac{x^3}{6}\cdot x$ ו-$x\cdot\left(-\frac{x^3}{6}\right)$.
-
-  - id: Q-6.5-exp-equality
+  - id: Q-6.5-uniform-on-01
     type: twotier
     objectives: [OBJ-6.5-1]
     level: mid
     qualitative: true
     prompt: >-
-      נכון או לא נכון: $e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ לכל $x\in\mathbb{R}$.
+      נכון או לא נכון: אם $\sum_{n=0}^{\infty}a_n$ מתכנס, אז $\sum_{n=0}^{\infty}a_nx^n$ מתכנס במידה שווה בקטע $[0,1]$.
     choices:
       - text: נכון
         correct: true
         feedback: >-
-          נכון. אבל שימו לב לנימוק: מה שמוכיח את השוויון הוא השארית, לא רדיוס ההתכנסות.
-      - text: 'לא נכון, השוויון נכון רק ב-$(-1,1)$'
+          נכון, וזה לב ההוכחה של משפט אבל: מהתכנסות במידה שווה ב-$[0,1]$ נובע שהסכום רציף שם, ובפרט משמאל ב-$1$.
+      - text: לא נכון, מבחן ה-M לא חל כש-$\sum|a_n|$ מתבדר
         feedback: >-
-          $(-1,1)$ הוא תחום הפיתוח של $\ln(1+x)$ ושל $\frac1{1-x}$. לאקספוננט השארית שואפת לאפס לכל $x$.
-        misconception: MC-c6-expansion-where-defined
+          מבחן ה-M הוא תנאי מספיק בלבד. כש-$\sum|a_n|$ מתבדר (כמו ב-$a_n=\frac{(-1)^n}{n+1}$) מבחן אבל להתכנסות
+          במידה שווה עדיין חל.
+        misconception: MC-c6-abel-needs-absolute
     reasons:
-      - text: 'לפי שארית לגרנז'' $|R_n(x)|\le e^{|x|}\frac{|x|^{n+1}}{(n+1)!}\to0$ לכל $x$'
+      - text: 'מבחן אבל במידה שווה: $\sum a_n$ מתכנס (במידה שווה, כי אינו תלוי ב-$x$), ו-$x^n$ מונוטונית ב-$n$ וחסומה ב-$1$ בכל $[0,1]$'
         correct: true
         feedback: >-
-          בדיוק. כל הנגזרות של $e^x$ הן $e^x$, ובקטע בין $0$ ל-$x$ הן חסומות ב-$e^{|x|}$.
-      - text: 'מבחן המנה נותן $R=\infty$, ולכן הטור שווה ל-$e^x$ בכל הישר'
+          בדיוק (שיעור 5.2). ההנחות: טור שמתכנס במידה שווה, כפול סדרה מונוטונית ב-$n$ לכל $x$ וחסומה במשותף.
+      - text: 'מבחן ה-M עם $M_n=|a_n|$'
         feedback: >-
-          $R=\infty$ אומר שהטור מתכנס בכל נקודה, לא שהוא מתכנס ל-$e^x$. טור הטיילור של $e^{-1/x^2}$ מתכנס בכל הישר
-          ושווה לה רק באפס.
-        misconception: MC-c6-convergence-is-equality
-      - text: '$e^x$ גזירה אינסוף פעמים בכל הישר'
+          זה עובד רק כש-$\sum|a_n|$ מתכנס. ל-$a_n=\frac{(-1)^n}{n+1}$ הוא מתבדר, ובכל זאת הטענה נכונה.
+      - text: 'טור חזקות מתכנס במידה שווה בכל קטע ההתכנסות שלו'
         feedback: >-
-          גם $e^{-1/x^2}$ (עם $0$ באפס) גזירה אינסוף פעמים בכל הישר, ואינה שווה לטור שלה.
-        misconception: MC-c6-smooth-is-analytic
+          לא: $\sum x^n$ אינו מתכנס במידה שווה ב-$[0,1)$. כאן ההתכנסות בקצה היא שעושה את ההבדל.
+        misconception: MC-c6-uniform-on-open-interval
 
-  - id: Q-6.5-binomial-radius
+  - id: Q-6.5-why-abel
     type: twotier
-    objectives: [OBJ-6.5-2]
+    objectives: [OBJ-6.5-1, OBJ-6.5-2]
     level: mid
     qualitative: true
     prompt: >-
-      יהי $\alpha=\frac12$. מהו רדיוס ההתכנסות של הטור הבינומי $\sum_{k=0}^{\infty}\binom{\alpha}{k}x^k$?
+      ידוע ש-$\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}x^n}{n}$ לכל $x\in(-1,1)$. נכון או לא נכון: השוויון נכון
+      גם ב-$x=1$.
     choices:
-      - text: '$1$'
+      - text: נכון
         correct: true
         feedback: >-
-          נכון. וזה נכון לכל $\alpha$ שאינו טבעי או אפס; ל-$\alpha$ טבעי הטור הוא פולינום ו-$R=\infty$.
-      - text: '$\infty$, כי $\sqrt{1+x}$ מוגדרת לכל $x\ge-1$'
+          נכון: $\sum\frac{(-1)^{n+1}}{n}=\ln2$. אבל זה דורש נימוק, כי מה שהוכח הוא השוויון בפנים הקטע.
+      - text: לא נכון, הפיתוח נכון רק בקטע הפתוח
         feedback: >-
-          תחום ההגדרה אינו קובע את הרדיוס. ב-$x=2$, למשל, האיבר הכללי אינו שואף לאפס.
-        misconception: MC-c6-expansion-where-defined
-      - text: '$\frac12$'
-        feedback: >-
-          $\alpha$ אינו הרדיוס. הרדיוס בא מגבול המנה של המקדמים.
+          ההוכחה בגזירה או באינטגרציה איבר-איבר עובדת רק בפנים, אבל משפט אבל מרחיב את השוויון לקצה שבו הטור
+          מתכנס.
     reasons:
-      - text: '$\left|\frac{\binom{\alpha}{k+1}}{\binom{\alpha}{k}}\right|=\frac{|\alpha-k|}{k+1}\to1$, ולכן $R=1$'
+      - text: 'הטור מתכנס ב-$1$ (לייבניץ), ולפי משפט אבל סכומו שם הוא $\lim_{x\to1^-}\ln(1+x)=\ln2$, מרציפות $\ln$'
         correct: true
         feedback: >-
-          בדיוק. המנה מחושבת ישר מההגדרה: $\binom{\alpha}{k+1}=\binom{\alpha}{k}\cdot\frac{\alpha-k}{k+1}$, והיא אינה
-          מתאפסת כש-$\alpha\notin\{0,1,2,\dots\}$.
-      - text: '$|\binom{\alpha}{k}|\le1$ לכל $k$, ולכן $R=\infty$'
+          בדיוק: שלושה מרכיבים, התכנסות בקצה, משפט אבל, ורציפות הפונקציה בקצה.
+      - text: 'השוויון נכון בכל $(-1,1)$, ולכן מותר להציב את $x=1$'
         feedback: >-
-          חסימות של המקדמים נותנת רק $R\ge1$ (השוואה לטור הנדסי), לא $R=\infty$. כדי לדעת את $R$ בדיוק צריך את
-          גבול המנה.
-      - text: 'בגלל $\sqrt{1+x}$ לא מוגדרת ב-$x<-1$'
+          הצבה ישירה אינה מוצדקת. בדוגמה 2 של השיעור $\frac{1}{1+x+x^2}=1-x+x^3-x^4+\dots$ בכל $(-1,1)$, וב-$x=1$
+          השוויון נכשל: האגף השמאלי הוא $\frac13$, והטור $1-1+0+1-1+0+\dots$ מתבדר.
+        misconception: MC-c6-plug-endpoint
+      - text: 'הטור מתכנס ב-$x=1$, ולכן סכומו $\ln2$'
         feedback: >-
-          תחום ההגדרה אינו קובע את הרדיוס: $\sqrt{1+x}$ מוגדרת לכל $x>1$, ובכל זאת הטור מתבדר שם. ההוכחה היא מבחן
-          המנה על המקדמים.
-        misconception: MC-c6-expansion-where-defined
+          התכנסות אומרת שיש לטור סכום, לא מהו. כדי לקשר את הסכום ל-$\ln2$ צריך את משפט אבל.
+        misconception: MC-c6-plug-endpoint
 
-  - id: Q-6.5-cube-root
-    type: expr
-    objectives: [OBJ-6.5-2]
-    level: mid
-    prompt: >-
-      כתבו את פולינום הטיילור מסדר $2$ של $\sqrt[3]{1+x}$ סביב $0$ (במשתנה x), מהטור הבינומי.
-    answer: '1 + x/3 - x^2/9'
-    answerTex: '$T_2(x)=1+\frac{x}{3}-\frac{x^2}{9}$'
-    variables: [x]
-    domain: [-0.9, 0.9]
-    correctFeedback: >-
-      נכון. $\alpha=\frac13$: $\binom{1/3}{1}=\frac13$, $\binom{1/3}{2}=\frac{\frac13\cdot\left(-\frac23\right)}{2}=-\frac19$.
-    wrongFeedback: >-
-      $\binom{\alpha}{2}=\frac{\alpha(\alpha-1)}{2}$ עם $\alpha=\frac13$.
-    commonWrong:
-      - expr: '1 + x/3 + x^2/9'
-        feedback: >-
-          $\alpha-1=-\frac23$ שלילי, ולכן $\binom{1/3}{2}<0$.
-        misconception: MC-c6-binomial-coefficient
-      - expr: '1 + x/3 - x^2/18'
-        feedback: >-
-          $\binom{1/3}{2}=\frac{\frac13\cdot\left(-\frac23\right)}{2}=-\frac{2}{18}=-\frac19$. חילקתם פעמיים.
-        misconception: MC-c6-binomial-coefficient
-
-  - id: Q-6.5-limit-mix
-    type: numeric
+  - id: Q-6.5-converse-false
+    type: twotier
     objectives: [OBJ-6.5-3]
     level: mid
+    qualitative: true
     prompt: >-
-      חשבו את $\lim_{x\to0}\frac{e^{x^2}-\cos x-\frac32x^2}{x^4}$. תשובה מדויקת (שבר מותר).
-    answer: 0.458333333333
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $\frac{11}{24}$. $e^{x^2}=1+x^2+\frac{x^4}{2}+\dots$ ו-$\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}-\dots$; ההפרש
-      $\frac32x^2+\left(\frac12-\frac1{24}\right)x^4+\dots$.
-    wrongFeedback: >-
-      פתחו את שתי הפונקציות עד $x^4$ והחסירו. האיברים עם $x^2$ מתבטלים מול $\frac32x^2$.
-    commonWrong:
-      - value: 0.541666666667
+      נכון או לא נכון: אם $\lim_{x\to1^-}\sum_{n=0}^{\infty}a_nx^n=L$ קיים וסופי, אז $\sum_{n=0}^{\infty}a_n$ מתכנס
+      ל-$L$.
+    choices:
+      - text: לא נכון
+        correct: true
         feedback: >-
-          $\frac{13}{24}=\frac12+\frac1{24}$: המקדם של $x^4$ ב-$\cos x$ הוא $+\frac1{24}$, ומחסירים אותו.
-      - value: 0.5
+          נכון. מספיקה דוגמה נגדית אחת: טור שהגבול שלו ב-$1^-$ קיים, ואיבריו בנקודה $1$ אינם שואפים לאפס.
+      - text: נכון
         feedback: >-
-          זה רק המקדם של $x^4$ ב-$e^{x^2}$. גם $\cos x$ תורם איבר עם $x^4$.
+          זה הכיוון ההפוך של משפט אבל, והוא לא נכון: $\sum(-1)^n(n+1)x^n=\frac1{(1+x)^2}\to\frac14$ כש-$x\to1^-$,
+          והטור $\sum(-1)^n(n+1)$ מתבדר, כי האיבר הכללי אינו שואף לאפס (טענה 6.5.5).
+        misconception: MC-c6-abel-converse
+    reasons:
+      - text: 'יש טור שהגבול שלו ב-$1^-$ קיים וסופי, ואיבריו בנקודה $1$ אינם שואפים לאפס, למשל $\sum(-1)^n(n+1)x^n=\frac1{(1+x)^2}$'
+        correct: true
+        feedback: >-
+          בדיוק: הגבול $\frac14$ קיים, ו-$|(-1)^n(n+1)|\to\infty$, ולכן הטור מתבדר ב-$1$ (טענה 6.5.5). גם מקדמים
+          חסומים אינם מצילים את הכיוון ההפוך (דוגמה 2). הוא נכון רק כשמוסיפים הנחה, למשל $a_n\ge0$: זו שאלת העמקה
+          בעמוד התרגול של פרק 6, בשאלות של שיעור 6.5.
+      - text: 'משפט אבל הוא "אם ורק אם"'
+        feedback: >-
+          משפט אבל הוא כיוון אחד: מהתכנסות בקצה לרציפות. הטור של אוילר, $\sum(-1)^n(n+1)x^n$, מפריך את הכיוון
+          השני (טענה 6.5.5).
+        misconception: MC-c6-abel-converse
+      - text: 'הגבול קיים רק כשהטור מתכנס בקצה'
+        feedback: >-
+          $\frac1{(1+x)^2}$ רציפה ב-$1$, אף שהטור שלה, $\sum(-1)^n(n+1)x^n$, מתבדר שם. גבול של הסכום בקצה יכול
+          להתקיים בלי התכנסות.
+        misconception: MC-c6-abel-converse
 
-  - id: Q-6.5-sum-2e
-    type: numeric
-    objectives: [OBJ-6.5-3]
-    level: mid
-    prompt: >-
-      חשבו את $\sum_{n=1}^{\infty}\frac{n^2}{n!}$. תשובה מדויקת (אפשר להקליד 2e).
-    answer: 5.43656365692
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $2e$. $\sum\frac{n^2x^n}{n!}=x\frac{d}{dx}\left(x\frac{d}{dx}e^x\right)=(x^2+x)e^x$, ובנקודה $x=1$: $2e$.
-      (בדרך אחרת: $\frac{n^2}{n!}=\frac{n}{(n-1)!}=\frac{1}{(n-2)!}+\frac{1}{(n-1)!}$.)
-    wrongFeedback: >-
-      פעלו פעמיים ב"גזרו ואז כפלו ב-$x$" על $e^x=\sum\frac{x^n}{n!}$, והציבו $x=1$.
-    commonWrong:
-      - value: 2.71828182846
-        feedback: >-
-          $e=\sum\frac{n}{n!}$. עם $n^2$ צריך עוד גזירה: $(x^2+x)e^x$.
-        misconception: MC-c6-derivative-index-shift
-      - value: 8.15484548538
-        feedback: >-
-          $3e$: ייתכן שפתחתם $(x^2+2x)e^x$. $x\frac{d}{dx}\left(xe^x\right)=x(e^x+xe^x)=(x+x^2)e^x$.
-
-  - id: Q-6.5-binomial-proof
+  - id: Q-6.5-proof
     type: rank
-    objectives: [OBJ-6.5-2]
+    objectives: [OBJ-6.5-1]
     level: exam
     prompt: >-
-      סדרו את ההוכחה ש-$g(x)=\sum_{k=0}^{\infty}\binom{\alpha}{k}x^k$ שווה ל-$(1+x)^\alpha$ לכל $x\in(-1,1)$.
+      סדרו את ההוכחה של משפט אבל: אם $\sum_{n=0}^{\infty}a_n$ מתכנס ו-$f(x)=\sum a_nx^n$ ב-$(-1,1)$, אז
+      $\lim_{x\to1^-}f(x)=\sum_{n=0}^{\infty}a_n$.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
-      - id: radius
-        label: 'רדיוס ההתכנסות לפחות $1$ (גבול המנה של המקדמים), ולכן $g$ גזירה איבר-איבר ב-$(-1,1)$.'
-      - id: ode
-        label: 'מהזהות $(k+1)\binom{\alpha}{k+1}+k\binom{\alpha}{k}=\alpha\binom{\alpha}{k}$ נובע $(1+x)g''(x)=\alpha g(x)$.'
-      - id: h
-        label: 'נגדיר $h(x)=\frac{g(x)}{(1+x)^\alpha}$; אז $h''(x)=\frac{(1+x)g''(x)-\alpha g(x)}{(1+x)^{\alpha+1}}=0$.'
-      - id: const
-        label: 'לפי לגרנז'' $h$ קבועה ב-$(-1,1)$, ו-$h(0)=g(0)=1$.'
+      - id: def
+        label: 'נגדיר $g(x)=\sum_{n=0}^{\infty}a_nx^n$ לכל $x\in[0,1]$; ב-$x=1$ הטור מתכנס לפי ההנחה, ו-$g=f$ ב-$[0,1)$.'
+      - id: abel
+        label: 'ההנחות של מבחן אבל במידה שווה מתקיימות לטור שמגדיר את $g$: לכל $x\in[0,1]$ הסדרה $x^n$ יורדת ב-$n$ ו-$0\le x^n\le1$, והטור $\sum a_n$ מתכנס במידה שווה כי אינו תלוי ב-$x$.'
+      - id: uniform
+        label: 'לפי מבחן אבל להתכנסות במידה שווה, $\sum a_nx^n$ מתכנס במידה שווה ב-$[0,1]$.'
+      - id: cont
+        label: 'כל איבר $a_nx^n$ רציף, ולכן הסכום $g$ רציף ב-$[0,1]$ (שיעור 5.3), ובפרט משמאל ב-$1$.'
       - id: done
-        label: 'לכן $g(x)=(1+x)^\alpha$ לכל $x\in(-1,1)$.'
-    order: [radius, ode, h, const, done]
+        label: '$\lim_{x\to1^-}f(x)=\lim_{x\to1^-}g(x)=g(1)=\sum a_n$.'
+    order: [def, abel, uniform, cont, done]
     correctFeedback: >-
-      נכון. ההוכחה עוקפת את השארית: במקום להעריך $R_n$, מראים ששתי הפונקציות פותרות אותה משוואה עם אותו ערך באפס.
+      נכון. ההוכחה משתמשת בכל הכלים של פרקים 4–5: מבחן אבל במידה שווה ורציפות סכום של טור שמתכנס במידה שווה.
     wrongFeedback: >-
-      את הגזירה איבר-איבר מותר לבצע רק אחרי שיודעים את הרדיוס; המשוואה $(1+x)g'=\alpha g$ באה לפני הפונקציה העזר $h$.
+      הרציפות היא המסקנה של ההתכנסות במידה שווה, וזו של מבחן אבל. התחילו מהגדרת הפונקציה על הקטע הסגור.
 
-  - id: Q-6.5-arcsin
-    type: expr
+  - id: Q-6.5-cube
+    type: numeric
     objectives: [OBJ-6.5-2]
     level: exam
     prompt: >-
-      בעזרת הטור הבינומי של $\left(1-t^2\right)^{-1/2}$ ואינטגרציה איבר-איבר מ-$0$ עד $x$, כתבו את פולינום הטיילור
-      מסדר $5$ של $\arcsin x$ סביב $0$ (במשתנה x).
-    answer: 'x + x^3/6 + 3*x^5/40'
-    answerTex: '$T_5(x)=x+\frac{x^3}{6}+\frac{3x^5}{40}$'
-    variables: [x]
-    domain: [-0.9, 0.9]
+      חשבו את $\sum_{k=0}^{\infty}\frac{(-1)^k}{3k+1}=1-\frac14+\frac17-\dots$ בעזרת הטור
+      $\frac1{1+t^3}=\sum_{k\ge0}(-1)^kt^{3k}$ ומשפט אבל, לפי המתכון שאחרי טענה 6.5.4 עם $m=3$. לאינטגרל שתקבלו
+      אפשר להיעזר בפירוק לשברים חלקיים (שיעור 2.3)
+      $\frac{1}{1+t^3}=\frac{1}{3(1+t)}+\frac{2-t}{3(t^2-t+1)}$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2,
+      2sqrt(3) או e-1).
+    answer: 0.835648848265
+    tolerance: 0.001
     correctFeedback: >-
-      נכון. $(1-t^2)^{-1/2}=1+\frac12t^2+\frac38t^4+\dots$ (המקדמים $\binom{-1/2}{k}(-1)^k$), ואינטגרציה נותנת
-      $x+\frac{x^3}{6}+\frac{3x^5}{40}+\dots$.
+      נכון: $\frac{\ln2}{3}+\frac{\pi}{3\sqrt3}\approx0.8356$. אינטגרציה איבר-איבר ב-$[0,x]$, $0<x<1$:
+      $\int_0^x\frac{dt}{1+t^3}=\sum\frac{(-1)^kx^{3k+1}}{3k+1}$. ב-$x=1$ הטור מתכנס (לייבניץ), ולפי משפט אבל סכומו
+      $\int_0^1\frac{dt}{1+t^3}$, שמחשבים בשברים חלקיים (שיעור 2.3).
     wrongFeedback: >-
-      $\binom{-1/2}{1}=-\frac12$, $\binom{-1/2}{2}=\frac38$; הציבו $-t^2$, ואחר כך חלקו כל חזקה $t^{2k}$ ב-$2k+1$.
+      הסכום הוא $\int_0^1\frac{dt}{1+t^3}$. בחלק השני כתבו $2-t=-\frac12(2t-1)+\frac32$ והשלימו לריבוע:
+      $t^2-t+1=\left(t-\frac12\right)^2+\frac34$.
     commonWrong:
-      - expr: 'x - x^3/6 + 3*x^5/40'
+      - value: 0.231049060187
         feedback: >-
-          בהצבה של $-t^2$ ב-$(1+u)^{-1/2}$ הסימנים מתבטלים: $\binom{-1/2}{1}(-t^2)=+\frac12t^2$.
-        misconception: MC-c6-binomial-coefficient
-      - expr: 'x + x^3/2 + 3*x^5/8'
+          $\frac{\ln2}{3}$ הוא רק החלק של $\frac{1}{3(1+t)}$. חסר האינטגרל של $\frac{2-t}{3(t^2-t+1)}$, שנותן
+          $\frac{\pi}{3\sqrt3}$.
+      - value: 0.785398163397
         feedback: >-
-          אלה המקדמים של $(1-t^2)^{-1/2}$ לפני האינטגרציה. האינטגרל של $t^{2k}$ הוא $\frac{x^{2k+1}}{2k+1}$.
+          $\frac\pi4$ הוא סכום $\sum\frac{(-1)^k}{2k+1}$. כאן המכנים $3k+1$, והפונקציה המתאימה היא $\frac{1}{1+t^3}$.
 
-  - id: Q-6.5-si-integral
-    type: numeric
-    objectives: [OBJ-6.5-3]
+  - id: Q-6.5-positive-tauber
+    type: twotier
+    objectives: [OBJ-6.5-1, OBJ-6.5-3]
     level: exam
+    qualitative: true
     prompt: >-
-      חשבו את $\int_0^1\frac{\sin x}{x}\,dx$ בעזרת טור (עד ארבע ספרות אחרי הנקודה לפחות).
-    answer: 0.946083070367
-    tolerance: 0.0001
-    correctFeedback: >-
-      נכון, בערך $0.94608$. $\frac{\sin x}{x}=\sum\frac{(-1)^kx^{2k}}{(2k+1)!}$ מתכנס במידה שווה ב-$[0,1]$, ולכן
-      $\int_0^1\frac{\sin x}{x}dx=\sum\frac{(-1)^k}{(2k+1)\,(2k+1)!}=1-\frac1{18}+\frac1{600}-\frac1{35280}+\dots$. זה טור
-      לייבניץ, והשגיאה אחרי שלושה איברים קטנה מ-$\frac1{35280}<3\cdot10^{-5}$.
-    wrongFeedback: >-
-      חלקו את הטור של $\sin x$ ב-$x$, בצעו אינטגרציה איבר-איבר מ-$0$ עד $1$, וסכמו איברים עד שהבא קטן מהדיוק
-      הנדרש.
-    commonWrong:
-      - value: 0.944444444444
+      שאלת העמקה, מעבר למה שהשיעור דורש: הכיוון ההפוך של משפט אבל בתוספת הנחה. נתון $a_n\ge0$ לכל $n$, הרדיוס של
+      $\sum a_nx^n$ לפחות $1$, ו-$\lim_{x\to1^-}\sum_{n=0}^{\infty}a_nx^n=L$ סופי. נכון או לא נכון: $\sum a_n$ מתכנס
+      ל-$L$.
+    choices:
+      - text: נכון
+        correct: true
         feedback: >-
-          $1-\frac1{18}$: עצרתם אחרי שני איברים. האיבר הבא, $\frac1{600}\approx0.0017$, עדיין גדול מהדיוק הנדרש.
-      - value: 0.841470984808
+          נכון. בלי ההנחה $a_n\ge0$ הכיוון ההפוך של משפט אבל נכשל (הדוגמה $(-1)^n$); איתה הוא נכון, וההוכחה קצרה.
+      - text: לא נכון, כמו בדוגמה $(-1)^n$
         feedback: >-
-          $\sin 1$ הוא $\sum\frac{(-1)^k}{(2k+1)!}$, בלי החלוקה ב-$2k+1$ שבאה מהאינטגרציה.
+          בדוגמה $(-1)^n$ יש איברים שליליים. ההנחה $a_n\ge0$ משנה את התמונה: הסכומים החלקיים מונוטוניים.
+        misconception: MC-c6-abel-converse
+    reasons:
+      - text: 'לכל $N$: $\sum_{n\le N}a_nx^n\le f(x)\le L$ ל-$x\in[0,1)$ (הפונקציה עולה); ב-$x\to1^-$ מקבלים $S_N\le L$. סדרה עולה וחסומה מתכנסת, ואז אבל נותן שהסכום $L$'
+        correct: true
+        feedback: >-
+          בדיוק. $f$ עולה ב-$[0,1)$ כי כל איבר עולה, ולכן $f(x)\le L$. מכאן $S_N\le L$ לכל $N$, והטור החיובי
+          מתכנס; עכשיו משפט אבל נותן $\sum a_n=\lim_{x\to1^-}f(x)=L$.
+      - text: 'משפט אבל אומר שהטור מתכנס בקצה'
+        feedback: >-
+          משפט אבל מניח התכנסות בקצה; הוא לא מוכיח אותה. כאן צריך להוכיח קודם התכנסות, בעזרת $a_n\ge0$.
+        misconception: MC-c6-abel-converse
+      - text: 'כל טור חזקות עם מקדמים חיוביים מתכנס בקצה'
+        feedback: >-
+          $\sum x^n$ מתבדר ב-$1$. אבל שם $\lim_{x\to1^-}\frac1{1-x}=\infty$, והנתון כאן הוא גבול סופי.
+        misconception: MC-c6-endpoints-alike

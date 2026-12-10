@@ -1,36 +1,43 @@
-# Misconceptions first detected in lesson 6.2 (uniform convergence, differentiation and integration of power series).
-- id: MC-c6-uniform-on-open-interval
-  title: חושבים שטור חזקות מתכנס במידה שווה בכל קטע ההתכנסות הפתוח
+# Misconceptions first detected in lesson 6.2 (the ratio formula, substitution, endpoints). The first three moved
+# here from 6-1.yaml with the split of 6.1 (2026-12-10); MC-c6-substitution-radius is new.
+# Anchors point at element ids of src/content/lessons/ch6/6-2-ratio-endpoints.mdx.
+- id: MC-c6-R-is-ratio-limit
+  title: לוקחים את גבול המנה של המקדמים כרדיוס ההתכנסות, במקום את ההפכי שלו
   belief: >-
-    טור חזקות עם רדיוס $R$ מתכנס במידה שווה בכל הקטע $(-R,R)$, כי הוא מתכנס בהחלט בכל נקודה שלו.
+    אם $\left|\frac{a_{n+1}}{a_n}\right|\to L$ אז רדיוס ההתכנסות של $\sum a_nx^n$ הוא $R=L$.
   truth: >-
-    המשפט נותן התכנסות במידה שווה בכל קטע סגור $[-r,r]$ עם $r<R$, לא בכל $(-R,R)$. ל-$\sum x^n$ ב-$(-1,1)$:
-    $\sup_{|x|<1}|x^n|=1$, כך שהאיבר הכללי אינו שואף לאפס במידה שווה, ולכן הטור אינו מתכנס שם במידה שווה.
-  remedy: { lesson: '6.2', label: 'התכנסות במידה שווה בקטעים סגורים שבפנים' }
+    מבחן המנה מופעל על האיברים $a_nx^n$: $\left|\frac{a_{n+1}x^{n+1}}{a_nx^n}\right|\to L|x|$, והטור מתכנס כש-$L|x|<1$,
+    כלומר $R=\frac1L$ (עם $\frac10=\infty$ ו-$\frac1\infty=0$). ל-$\sum\frac{(n!)^2}{(2n)!}x^n$ גבול המנה
+    $\frac{(n+1)^2}{(2n+1)(2n+2)}\to\frac14$, והרדיוס $4$.
+  remedy: { lesson: '6.2', anchor: 'ratio-formula', label: 'רדיוס ההתכנסות במבחן המנה: ההפכי של גבול המנה' }
 
-- id: MC-c6-derivative-keeps-endpoints
-  title: חושבים שגזירה איבר-איבר שומרת גם את קצוות קטע ההתכנסות
+- id: MC-c6-gap-coefficients
+  title: בטור עם חורים קוראים את המקדם של x בחזקת kn כמקדם ה-n-י
   belief: >-
-    לטור הנגזרות יש אותו קטע התכנסות כמו לטור המקורי, כולל הקצוות.
+    ב-$\sum\frac{x^{3n}}{27^n}$ המקדמים הם $\frac1{27^n}$, ולכן לפי נוסחת המנה $R=27$.
   truth: >-
-    הרדיוס נשמר, הקצוות לא בהכרח: $\sum\frac{x^n}{n^2}$ מתכנס ב-$[-1,1]$, וטור הנגזרות $\sum\frac{x^{n-1}}{n}$
-    מתבדר ב-$x=1$. באינטגרציה איבר-איבר קורה ההפך: קצה יכול להצטרף.
-  remedy: { lesson: '6.2', label: 'גזירה איבר-איבר: אותו רדיוס, קצוות לבדוק מחדש' }
+    המקדם של $x^m$ הוא $a_m$: כאן $a_{3n}=\frac1{27^n}$ ושאר המקדמים אפס, ולכן $\frac{a_{m+1}}{a_m}$ אינו מוגדר.
+    מפעילים את מבחן השורש על הטור כפי שהוא כתוב, לפי $n$: $\sqrt[n]{\frac{|x|^{3n}}{27^n}}=\frac{|x|^3}{27}<1$ כש-$|x|<3$,
+    ולכן $R=3$. בדרך אחרת: זה טור הנדסי במשתנה $\frac{x^3}{27}$ (טענה 6.2.3).
+  remedy: { lesson: '6.2', anchor: 'substitution', label: 'טור עם חורים: הצבה, או מבחן על האיברים' }
 
-- id: MC-c6-derivative-index-shift
-  title: שוכחים את הגורם x או את הזזת האינדקס כשגוזרים טור הנדסי
+- id: MC-c6-endpoints-alike
+  title: חושבים שבשני הקצוות של קטע ההתכנסות הטור מתנהג אותו דבר
   belief: >-
-    מכיוון ש-$\sum_{n\ge1}nx^{n-1}=\frac1{(1-x)^2}$, גם $\sum_{n\ge1}nx^n=\frac1{(1-x)^2}$.
+    קטע ההתכנסות של טור חזקות הוא תמיד פתוח, או תמיד סגור, או שבשני הקצוות $\pm R$ מתקבלת אותה תשובה.
   truth: >-
-    $\sum_{n\ge1}nx^n=x\sum_{n\ge1}nx^{n-1}=\frac{x}{(1-x)^2}$. כל גזירה מורידה חזקה אחת, ומחזירים אותה בכפל
-    ב-$x$. ב-$x=\frac12$: $\sum\frac{n}{2^n}=2$, לא $4$.
-  remedy: { lesson: '6.2', label: 'גזירת הטור ההנדסי והחזרת החזקה' }
+    הקצוות נבדקים כל אחד לבד, כטורים מספריים, וכל צירוף אפשרי (טענה 6.2.2): $\sum x^n$ על $(-1,1)$,
+    $\sum_{n\ge1}\frac{x^n}{\ln(n+1)}$ על $[-1,1)$, $\sum_{n\ge1}\frac{(-1)^nx^n}{\ln(n+1)}$ על $(-1,1]$, ו-$\sum_{n\ge1}\frac{x^n}{n^{3/2}}$
+    על $[-1,1]$. לכל ארבעת הטורים אותו רדיוס, $1$: הרדיוס אינו מכריע אף קצה.
+  remedy: { lesson: '6.2', anchor: 'endpoints', label: 'בדיקת הקצוות: כל קצה לבד' }
 
-- id: MC-c6-coef-is-derivative
-  title: שוכחים את העצרת בקשר בין המקדם לנגזרת
+- id: MC-c6-substitution-radius
+  title: בהצבה של חזקה של x במקום המשתנה מעלים את הרדיוס בחזקה או מעתיקים את הקצוות כמו שהם
   belief: >-
-    המקדם של $x^n$ בטור החזקות של $f$ סביב $0$ הוא $f^{(n)}(0)$.
+    אם ל-$\sum a_ny^n$ רדיוס $R$, אז ל-$\sum a_nx^{kn}$ רדיוס $R^k$ (או $\frac Rk$), וקבוצת ההתכנסות החדשה סגורה או
+    פתוחה באותם צדדים כמו הישנה.
   truth: >-
-    גזירה $n$ פעמים איבר-איבר והצבה של $0$ נותנות $f^{(n)}(0)=n!\,a_n$, כלומר $a_n=\frac{f^{(n)}(0)}{n!}$. לכן
-    ל-$\arctan$, שבה $a_9=\frac19$: $\arctan^{(9)}(0)=\frac{9!}{9}=8!$.
-  remedy: { lesson: '6.2', label: 'נגזרות של סכום טור חזקות באפס' }
+    הטור $\sum a_nc^nx^{kn}$ בנקודה $x$ הוא $\sum a_ny^n$ בנקודה $y=cx^k$. לכן הוא מתכנס בדיוק כש-$cx^k$ בקבוצת
+    ההתכנסות הישנה, ורדיוסו $\left(\frac{R}{|c|}\right)^{1/k}$: **שורש**, לא חזקה. כל קצה חדש נקבע לפי ה-$y$ שהוא נותן:
+    אם ל-$\sum a_ny^n$ הקבוצה $(-1,1]$, אז ל-$\sum a_nx^{2n}$ הקבוצה $[-1,1]$, כי שני הקצוות נותנים $y=1$.
+  remedy: { lesson: '6.2', anchor: 'substitution', label: 'טענה 6.2.3: ההצבה מעבירה את הקבוצה, לא את צורתה' }

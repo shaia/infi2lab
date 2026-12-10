@@ -1,0 +1,21 @@
+# Videos of lesson 6.5 (Abel's theorem at the endpoint). Verified by YouTube oEmbed on 2026-12-10 (HTTP 200, title and
+# channel as below). Length (1653 s), upload date (2020-04-26) and the chapter list come from the watch page's description,
+# read 2026-12-10. A Hebrew caption track ('iw') is listed; whether it is auto-generated was not checked, so captions are left
+# empty. The video was not watched.
+#   Yi6Q-e1hAWY chapters: 0:00 הטור ההרמוני המתחלף ולוגריתם שתיים; 2:21 משפט אבל: רציפות בקצה תחום ההתכנסות; 4:37 טענת
+#     עזר: סכימה בחלקים; 6:34 הוכחת זהות הסכימה בחלקים; 10:27 מעבר מהסכום הסופי לטור האינסופי; 11:54 משפט אבל במקרה של
+#     קצה באחד; 13:47 שכתוב ההפרש באמצעות טור הנדסי; 17:58 הוכחת הגבול לפי הגדרת אפסילון; 19:30 פיצול הטור וחסימת הסכום
+#     הסופי; 21:51 חסימת זנב הטור; 24:13 הכללה למרכז ולרדיוס התכנסות כלשהם; 26:19 רציפות בקצה השמאלי.
+- id: v-6-5-sheiner-abel
+  youtubeId: Yi6Q-e1hAWY
+  title: ארז שיינר מציג - משפט אבל על רציפות טורי חזקות בקצה תחום ההתכנסות
+  channel: Erez Sheiner
+  lang: he
+  captions: []
+  start: 141
+  minutes: 25
+  why: >-
+    לפי רשימת הפרקים של הסרטון, מ-2:21 הוא מנסח את משפט אבל כרציפות בקצה תחום ההתכנסות, מוכיח זהות של סכימה בחלקים
+    (4:37–10:27), מוכיח את המשפט בקצה $1$ מהגדרת הגבול, בפיצול לסכום סופי ולזנב (11:54–21:51), ומכליל למרכז ולרדיוס
+    כלשהם ולקצה השמאלי (24:13, 26:19). ההוכחה שלו ישירה; שלנו עוברת דרך מבחן אבל להתכנסות במידה שווה (משפט 5.2.3).
+  verified: 2026-12-10

@@ -1,0 +1,178 @@
+# Lesson 6.8 — the binomial series (split from the pre-split lesson 6.5 on 2026-12-10).
+# Objectives (src/course.ts):
+#   OBJ-6.8-1  expand the binomial series for a real exponent and find its radius of convergence
+#   OBJ-6.8-2  use the binomial series and the arcsin expansion to compute coefficients, approximations and sums
+# Keys recomputed in screens/tools/recompute-ch6.py (pre-split) and again with sympy on 2026-12-10 (scratchpad w78).
+chapter: 6
+questions:
+  - id: Q-6.8-sqrt-coefficient
+    type: numeric
+    objectives: [OBJ-6.8-1, OBJ-6.8-2]
+    level: basic
+    prompt: >-
+      מהו המקדם של $x^3$ בפיתוח של $\sqrt{1+x}$ לטור חזקות סביב $0$? תשובה מדויקת (שבר מותר).
+    answer: 0.0625
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac1{16}$. $\binom{1/2}{3}=\frac{\frac12\cdot\left(-\frac12\right)\cdot\left(-\frac32\right)}{3!}=\frac{3/8}{6}=\frac1{16}$.
+    wrongFeedback: >-
+      $\binom{\alpha}{3}=\frac{\alpha(\alpha-1)(\alpha-2)}{3!}$ עם $\alpha=\frac12$. שימו לב לסימנים.
+    commonWrong:
+      - value: -0.0625
+        feedback: >-
+          שני הגורמים $\alpha-1=-\frac12$ ו-$\alpha-2=-\frac32$ שליליים, והמכפלה שלהם חיובית.
+        misconception: MC-c6-binomial-coefficient
+      - value: 0.0208333333333
+        feedback: >-
+          $\frac{1}{48}=\frac{(1/2)^3}{3!}$: לקחתם $\alpha^3$ במקום $\alpha(\alpha-1)(\alpha-2)$.
+        misconception: MC-c6-binomial-coefficient
+      - value: 0.375
+        feedback: >-
+          $\frac38$ הוא המונה $\alpha(\alpha-1)(\alpha-2)$. חסרה החלוקה ב-$3!$.
+        misconception: MC-c6-binomial-coefficient
+
+  - id: Q-6.8-binomial-radius
+    type: twotier
+    objectives: [OBJ-6.8-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      יהי $\alpha=\frac12$. מהו רדיוס ההתכנסות של הטור הבינומי $\sum_{k=0}^{\infty}\binom{\alpha}{k}x^k$?
+    choices:
+      - text: '$1$'
+        correct: true
+        feedback: >-
+          נכון. וזה נכון לכל $\alpha$ שאינו טבעי או אפס; ל-$\alpha$ טבעי הטור הוא פולינום ו-$R=\infty$.
+      - text: '$\infty$, כי $\sqrt{1+x}$ מוגדרת לכל $x\ge-1$'
+        feedback: >-
+          תחום ההגדרה אינו קובע את הרדיוס. ב-$x=2$, למשל, האיבר הכללי אינו שואף לאפס.
+        misconception: MC-c6-expansion-where-defined
+      - text: '$\frac12$'
+        feedback: >-
+          $\alpha$ אינו הרדיוס. הרדיוס בא מגבול המנה של המקדמים.
+        misconception: MC-c6-binomial-radius-from-alpha
+    reasons:
+      - text: '$\left|\frac{\binom{\alpha}{k+1}}{\binom{\alpha}{k}}\right|=\frac{|\alpha-k|}{k+1}\to1$, ולכן $R=1$'
+        correct: true
+        feedback: >-
+          בדיוק. המנה מחושבת ישר מההגדרה: $\binom{\alpha}{k+1}=\binom{\alpha}{k}\cdot\frac{\alpha-k}{k+1}$, והיא אינה
+          מתאפסת כש-$\alpha\notin\{0,1,2,\dots\}$.
+      - text: '$|\binom{\alpha}{k}|\le1$ לכל $k$, ולכן $R=\infty$'
+        feedback: >-
+          חסימות של המקדמים נותנת רק $R\ge1$ (השוואה לטור הנדסי), לא $R=\infty$. כדי לדעת את $R$ בדיוק צריך את
+          גבול המנה.
+        misconception: MC-c6-binomial-radius-from-alpha
+      - text: 'בגלל ש-$\sqrt{1+x}$ אינה מוגדרת ב-$x<-1$'
+        feedback: >-
+          תחום ההגדרה אינו קובע את הרדיוס: $\sqrt{1+x}$ מוגדרת בכל $x>-1$, ובכל זאת הטור מתבדר בכל $x>1$. את
+          הרדיוס קובעת נוסחת המנה על המקדמים.
+        misconception: MC-c6-expansion-where-defined
+
+  - id: Q-6.8-cube-root
+    type: expr
+    objectives: [OBJ-6.8-1, OBJ-6.8-2]
+    level: basic
+    prompt: >-
+      כתבו את פולינום הטיילור מסדר $2$ של $\sqrt[3]{1+x}$ סביב $0$ (במשתנה x), מהטור הבינומי.
+    answer: '1 + x/3 - x^2/9'
+    answerTex: '$T_2(x)=1+\frac{x}{3}-\frac{x^2}{9}$'
+    variables: [x]
+    domain: [-0.9, 0.9]
+    correctFeedback: >-
+      נכון. $\alpha=\frac13$: $\binom{1/3}{1}=\frac13$, $\binom{1/3}{2}=\frac{\frac13\cdot\left(-\frac23\right)}{2}=-\frac19$.
+    wrongFeedback: >-
+      $\binom{\alpha}{2}=\frac{\alpha(\alpha-1)}{2}$ עם $\alpha=\frac13$.
+    commonWrong:
+      - expr: '1 + x/3 + x^2/9'
+        feedback: >-
+          $\alpha-1=-\frac23$ שלילי, ולכן $\binom{1/3}{2}<0$.
+        misconception: MC-c6-binomial-coefficient
+      - expr: '1 + x/3 - x^2/18'
+        feedback: >-
+          $\binom{1/3}{2}=\frac{\frac13\cdot\left(-\frac23\right)}{2}=-\frac{2}{18}=-\frac19$. חילקתם פעמיים.
+        misconception: MC-c6-binomial-coefficient
+
+  - id: Q-6.8-binomial-proof
+    type: rank
+    objectives: [OBJ-6.8-1]
+    level: exam
+    prompt: >-
+      סדרו את ההוכחה ש-$g(x)=\sum_{k=0}^{\infty}\binom{\alpha}{k}x^k$ שווה ל-$(1+x)^\alpha$ לכל $x\in(-1,1)$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: radius
+        label: 'רדיוס ההתכנסות לפחות $1$ (גבול המנה של המקדמים), ולכן $g$ גזירה איבר-איבר ב-$(-1,1)$.'
+      - id: ode
+        label: 'מהזהות $(k+1)\binom{\alpha}{k+1}+k\binom{\alpha}{k}=\alpha\binom{\alpha}{k}$ נובע $(1+x)g''(x)=\alpha g(x)$.'
+      - id: h
+        label: 'נגדיר $h(x)=\frac{g(x)}{(1+x)^\alpha}$; אז $h''(x)=\frac{(1+x)g''(x)-\alpha g(x)}{(1+x)^{\alpha+1}}=0$.'
+      - id: const
+        label: 'נגזרת אפס בקטע (אינפי 1, מסקנה של משפט לגרנז''): $h$ קבועה ב-$(-1,1)$, ו-$h(0)=g(0)=1$.'
+      - id: done
+        label: 'לכן $g(x)=(1+x)^\alpha$ לכל $x\in(-1,1)$.'
+    order: [radius, ode, h, const, done]
+    correctFeedback: >-
+      נכון. ההוכחה עוקפת את השארית: במקום להעריך $R_n$, מראים ששתי הפונקציות פותרות אותה משוואה עם אותו ערך באפס.
+    wrongFeedback: >-
+      את הגזירה איבר-איבר מותר לבצע רק אחרי שיודעים את הרדיוס; המשוואה $(1+x)g'=\alpha g$ באה לפני פונקציית העזר $h$.
+
+  - id: Q-6.8-arcsin
+    type: expr
+    objectives: [OBJ-6.8-2]
+    level: mid
+    prompt: >-
+      בעזרת הטור הבינומי של $\left(1-t^2\right)^{-1/2}$ ואינטגרציה איבר-איבר מ-$0$ עד $x$, כתבו את פולינום הטיילור
+      מסדר $5$ של $\arcsin x$ סביב $0$ (במשתנה x).
+    answer: 'x + x^3/6 + 3*x^5/40'
+    answerTex: '$T_5(x)=x+\frac{x^3}{6}+\frac{3x^5}{40}$'
+    variables: [x]
+    domain: [-0.9, 0.9]
+    correctFeedback: >-
+      נכון. $(1-t^2)^{-1/2}=1+\frac12t^2+\frac38t^4+\dots$ (המקדמים $\binom{-1/2}{k}(-1)^k$), ואינטגרציה נותנת
+      $x+\frac{x^3}{6}+\frac{3x^5}{40}+\dots$.
+    wrongFeedback: >-
+      $\binom{-1/2}{1}=-\frac12$, $\binom{-1/2}{2}=\frac38$; הציבו $-t^2$, ואחר כך חלקו כל חזקה $t^{2k}$ ב-$2k+1$.
+    commonWrong:
+      - expr: 'x - x^3/6 + 3*x^5/40'
+        feedback: >-
+          בהצבה של $-t^2$ ב-$(1+u)^{-1/2}$ הסימנים מתבטלים: $\binom{-1/2}{1}(-t^2)=+\frac12t^2$.
+        misconception: MC-c6-binomial-coefficient
+      - expr: 'x + x^3/2 + 3*x^5/8'
+        feedback: >-
+          אלה המקדמים של $(1-t^2)^{-1/2}$ לפני האינטגרציה. האינטגרל של $t^{2k}$ הוא $\frac{x^{2k+1}}{2k+1}$.
+
+
+  - id: Q-6.8-which-approx
+    type: multi
+    objectives: [OBJ-6.8-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      רוצים לחשב את $\sqrt{17}$ בעזרת הטור הבינומי $\sqrt{1+x}=\sum_{k\ge0}\binom{1/2}{k}x^k$. אילו מהכתיבות הבאות
+      נותנות טור שמתכנס ל-$\sqrt{17}$? סמנו את כולן.
+    choices:
+      - text: '$\sqrt{17}=4\sqrt{1+\frac1{16}}$, עם $x=\frac1{16}$'
+        correct: true
+        feedback: >-
+          נכון. $\frac1{16}\in(-1,1)$, ולפי משפט 6.8.3 הטור מתכנס ל-$\sqrt{1+\frac1{16}}$; כפל בקבוע $4$ שומר על
+          השוויון. והאיברים קטנים כמו $16^{-k}$: זו הבחירה המהירה ביותר כאן.
+      - text: '$\sqrt{17}=\sqrt{1+16}$, עם $x=16$'
+        feedback: >-
+          $16$ מחוץ לקטע $(-1,1)$: לפי טענה 6.8.2 הרדיוס $1$, ולפי משפט 6.1.3 (ב) האיברים $\binom{1/2}{k}16^k$
+          אינם חסומים, והטור מתבדר, אף ש-$\sqrt{17}$ מוגדר.
+        misconception: MC-c6-expansion-where-defined
+      - text: '$\sqrt{17}=5\sqrt{1-\frac{8}{25}}$, עם $x=-\frac{8}{25}$'
+        correct: true
+        feedback: >-
+          נכון. $25\left(1-\frac8{25}\right)=17$, ו-$-\frac8{25}\in(-1,1)$. הטור מתכנס ל-$\sqrt{17}/5$, אבל לאט יותר
+          מהטור של הכתיבה הראשונה, כי $\frac8{25}$ גדול מ-$\frac1{16}$.
+      - text: '$\sqrt{17}=3\sqrt{1+\frac{8}{9}}$, עם $x=\frac89$'
+        correct: true
+        feedback: >-
+          נכון. $9\left(1+\frac89\right)=17$, ו-$\frac89<1$: הנקודה בתוך הקטע, והטור מתכנס ל-$\sqrt{17}/3$. הוא מתכנס
+          לאט, כי $\frac89$ קרוב לקצה.
+      - text: '$\sqrt{17}=2\sqrt{1+\frac{13}{4}}$, עם $x=\frac{13}{4}$'
+        feedback: >-
+          $\frac{13}{4}>1$: הנקודה מחוץ לקטע ההתכנסות, והטור מתבדר. מכאן הכלל: מוציאים מהשורש את הריבוע שהכי
+          קרוב למספר, כך ש-$|x|$ יהיה קטן.
+        misconception: MC-c6-expansion-where-defined

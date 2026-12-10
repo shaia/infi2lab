@@ -1,0 +1,517 @@
+# Workbook of lesson 6.5 — Abel's theorem at the endpoint.
+# Objectives (src/course.ts):
+#   OBJ-6.5-1  state and prove Abel's theorem: convergence at an endpoint gives one-sided continuity there
+#   OBJ-6.5-2  compute with it the sums of the alternating harmonic series and of Leibniz's series for pi/4
+#   OBJ-6.5-3  show that the converse of Abel's theorem is false
+# Written 2026-12-10. Numbers recomputed with sympy / mpmath on 2026-12-10 (scratchpad l63.py and inline checks):
+# ln(5/4) = 0.223144 (= the series Σ(−1)^(n+1)/(n4^n) by mpmath nsum); Σ(−1)^k/((2k+1)(2k+3)) = π/4 − 1/2 = 0.285398;
+# Σ(−1)^(n+1)/(n(n+2)) = 1/4; ∫₀¹ arctan = π/4 − ln2/2 = 0.438825 (sympy), the series Σ(−1)^k/((2k+1)(2k+2)) agrees;
+# Σ(2n+1)y^n = (1+y)/(1−y)² (sympy); (1 − x²)/(1 + x²)² = d/dx[x/(1 + x²)] (sympy); 1/(1 + x²)² = 1 − 2x² + 3x⁴ − …;
+# c1: the Cauchy product of Σ(−1)^n/(n+1) with itself, c_n = (−1)^n·2H_{n+1}/(n+2): mean of S_N and S_(N−1) at N = 2·10⁵
+# is 0.4804530141, (ln 2)² = 0.4804530139; c2: ∫₀¹ t²/(1+t²)² dt = π/8 − 1/4 = 0.142699 (sympy), Σ_{n ≤ 4·10⁵}(T_n − π/4)
+# = 0.1426988 (exact float partial sums; the remainder alternates and is below 1/(2N+3)).
+# Challenge sources (both opened 2026-12-10): Harvard Math 55a, Assignment #4 (October 10, 2003), Problem 4(d) (PDF read in
+# this session); Rutgers Math 642:491 (Fall 2012), "Problems on power series", Problem 5 (PDF read in this session; the
+# value π/8 − 1/4 is garbled in the PDF's text layer and was recomputed here).
+lesson: '6.5'
+practice:
+  - id: W-6.5-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.5-2]
+    prompt: >-
+      תהי $f(x)=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}x^n}{n}$.
+
+
+      (א) חשבו את $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n4^n}$.
+
+
+      (ב) לאיזה מהסכומים $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n4^n}$ ו-$\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}$ צריך את
+      משפט אבל, ולמה?
+    answer: '(א) $\ln\frac54$; (ב) רק לשני: $x=\frac14$ בתוך קטע ההתכנסות, ו-$x=1$ הוא קצה שלו.'
+    solution:
+      - kind: idea
+        text: >-
+          שני הסכומים הם $f$ בשתי נקודות: $x=\frac14$ ו-$x=1$. השאלה היא איפה הזהות $f(x)=\ln(1+x)$ כבר הוכחה.
+      - kind: theorem
+        text: >-
+          לפי טענה 6.4.4, $f(x)=\ln(1+x)$ לכל $x\in(-1,1)$. לטור רדיוס $1$ (מסקנה 6.2.1: $\frac{n}{n+1}\to1$).
+      - kind: computation
+        text: >-
+          (א) $\frac14\in(-1,1)$, ולכן
+          $\sum_{n\ge1}\frac{(-1)^{n+1}}{n4^n}=f\left(\frac14\right)=\ln\frac54\approx0.223144$.
+      - kind: step
+        text: >-
+          (ב) בסעיף (א) לא השתמשנו במשפט אבל: הנקודה $\frac14$ בפנים הקטע, שם הזהות הוכחה. הנקודה $x=1$ היא קצה,
+          והזהות לא הוכחה בה: צריך קודם שהטור $\sum\frac{(-1)^{n+1}}{n}$ יתכנס (לייבניץ), ואז משפט 6.5.1 (א) אומר
+          שסכומו הוא $\lim_{x\to1^-}\ln(1+x)=\ln2$. זו טענה 6.5.3.
+      - kind: check
+        text: >-
+          בדיקה מספרית: סכום ארבעת האיברים הראשונים של הטור הוא
+          $\frac14-\frac1{32}+\frac1{192}-\frac1{1024}\approx0.22298$, והשגיאה לכל היותר האיבר הבא,
+          $\frac{1}{5\cdot4^5}\approx0.0002$ (לייבניץ). מתאים ל-$\ln1.25\approx0.22314$.
+      - kind: result
+        text: '(א) $\ln\frac54$; (ב) משפט אבל נחוץ רק בקצה $x=1$, כלומר לסכום השני ($\ln2$).'
+
+  - id: W-6.5-02
+    level: basic
+    objectives: [OBJ-6.5-1]
+    prompt: >-
+      נתון $f(x)=\sum_{n=1}^{\infty}\frac{(-1)^nx^n}{\sqrt n\,3^n}$.
+
+
+      (א) מצאו את קבוצת ההתכנסות.
+
+
+      (ב) הוכיחו שהטור מתכנס במידה שווה בקטע $[0,3]$.
+
+
+      (ג) הוכיחו שהוא אינו מתכנס במידה שווה בקטע $(-3,0]$.
+    answer: '(א) $(-3,3]$; (ב) משפט אבל בקצה $3$; (ג) לפי משפט 6.3.1 (ב), כי ב-$-3$ הטור מתבדר.'
+    solution:
+      - kind: idea
+        text: >-
+          רדיוס מנוסחת המנה, כל קצה בנפרד. בקצה שבו הטור מתכנס, משפט אבל נותן התכנסות במידה שווה עד הקצה; בקצה שבו
+          הוא מתבדר, משפט 6.3.1 (ב) שולל התכנסות במידה שווה.
+      - kind: computation
+        text: >-
+          (א) $|a_n|=\frac{1}{\sqrt n\,3^n}$ ו-$\frac{|a_{n+1}|}{|a_n|}=\frac13\sqrt{\frac{n}{n+1}}\to\frac13$. לפי מסקנה
+          6.2.1, $R=3$.
+      - kind: step
+        text: >-
+          ב-$x=3$ האיברים הם $\frac{(-1)^n}{\sqrt n}$; $\frac1{\sqrt n}$ יורדת לאפס, ולפי משפט לייבניץ הטור מתכנס.
+          ב-$x=-3$ האיברים הם $\frac{(-1)^n(-1)^n}{\sqrt n}=\frac{1}{\sqrt n}$, וטור $p$ עם $p=\frac12$ מתבדר (אינפי 1,
+          מסקנה 3.5.2, הטורים של $p$). קבוצת ההתכנסות: $(-3,3]$.
+      - kind: theorem
+        text: >-
+          (ב) $0<R=3<\infty$ והטור מתכנס ב-$x=R$. לפי משפט 6.5.1 (א), הוא מתכנס במידה שווה בקטע $[0,3]$.
+      - kind: step
+        text: >-
+          (ג) נניח בשלילה שהטור מתכנס במידה שווה ב-$(-3,0]$. לפי משפט 6.3.1 (ב) (בגרסה של הקצה השמאלי) הוא מתכנס
+          בנקודה $-3$, בסתירה ל-(א).
+      - kind: check
+        text: >-
+          מבחן ה-M לא היה מספיק ל-(ב): $\sup_{0\le x\le3}\left|\frac{(-1)^nx^n}{\sqrt n\,3^n}\right|=\frac1{\sqrt n}$,
+          ו-$\sum\frac1{\sqrt n}=\infty$. ההתכנסות ב-$3$ היא בתנאי, ומשפט אבל מסתפק בה.
+      - kind: result
+        text: 'קבוצת ההתכנסות $(-3,3]$; במידה שווה ב-$[0,3]$, ולא במידה שווה ב-$(-3,0]$.'
+
+  - id: W-6.5-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.5-3, OBJ-6.5-1]
+    prompt: >-
+      לטור החזקות $\sum_{n=0}^{\infty}a_nx^n$ רדיוס $1$, ונתון ש-$\lim_{x\to1^-}f(x)=5$. הוכיחו כל טענה שנובעת מזה, ותנו
+      דוגמה נגדית לכל טענה שאינה נובעת:
+
+
+      (א) $\sum a_n$ מתכנס;
+
+
+      (ב) אם $\sum a_n$ מתכנס, אז $\sum a_n=5$;
+
+
+      (ג) $a_n\to0$.
+    answer: '(א) לא נובעת; (ב) נובעת (משפט אבל); (ג) לא נובעת. דוגמה נגדית ל-(א) ול-(ג): $a_n=20(-1)^n(n+1)$.'
+    solution:
+      - kind: idea
+        text: >-
+          משפט אבל עובד בכיוון אחד: מהתכנסות בקצה לגבול. דוגמה נגדית לכיוון ההפוך היא הטור של טענה 6.5.5, מוכפל
+          בקבוע כך שהגבול יהיה $5$.
+      - kind: step
+        text: >-
+          (א) נבחר $a_n=20(-1)^n(n+1)$. לפי טענה 6.5.5 ולינאריות, $\sum a_nx^n=\frac{20}{(1+x)^2}$ ב-$(-1,1)$, הרדיוס
+          $1$, ו-$\lim_{x\to1^-}f(x)=\frac{20}{4}=5$. אבל $|a_n|=20(n+1)\not\to0$, ולכן $\sum a_n$ מתבדר (אינפי 1,
+          משפט 3.2.4, התנאי ההכרחי). הטענה אינה נובעת.
+      - kind: theorem
+        text: >-
+          (ב) אם $\sum a_n$ מתכנס, אז לפי משפט 6.5.1 (א) עם $R=1$, $\sum a_n=\lim_{x\to1^-}f(x)=5$. הטענה נובעת.
+      - kind: step
+        text: >-
+          (ג) באותה דוגמה $|a_n|=20(n+1)\to\infty$. הטענה אינה נובעת. (אילו $\sum a_n$ היה מתכנס, (ג) הייתה נובעת
+          מהתנאי ההכרחי; אבל זה לא נתון.)
+      - kind: result
+        text: 'רק (ב) נובעת; (א) ו-(ג) נכשלות ב-$a_n=20(-1)^n(n+1)$.'
+
+  - id: W-6.5-04
+    level: mid
+    objectives: [OBJ-6.5-2]
+    prompt: >-
+      הוכיחו ש-$\displaystyle\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k+1)(2k+3)}=\frac\pi4-\frac12$.
+    answer: '$\frac\pi4-\frac12\approx0.285398$.'
+    solution:
+      - kind: idea
+        text: >-
+          שברים חלקיים מפרקים כל איבר לשני איברים של טור לייבניץ לפאי רבעים, אחד מהם מוזז באינדקס אחד. שני הטורים
+          מתכנסים, ולכן מותר לפצל.
+      - kind: computation
+        text: >-
+          $\frac{1}{(2k+1)(2k+3)}=\frac12\left(\frac{1}{2k+1}-\frac{1}{2k+3}\right)$, כי
+          $(2k+3)-(2k+1)=2$.
+      - kind: theorem
+        text: >-
+          לפי טענה 6.5.4, $\sum_{k=0}^{\infty}\frac{(-1)^k}{2k+1}=\frac\pi4$.
+      - kind: computation
+        text: >-
+          עם $j=k+1$: $\sum_{k=0}^{\infty}\frac{(-1)^k}{2k+3}=\sum_{j=1}^{\infty}\frac{(-1)^{j-1}}{2j+1}=-\sum_{j=1}^{\infty}\frac{(-1)^j}{2j+1}$.
+          לפי אינפי 1, טענה 3.2.7 (א) (השמטת האיבר $j=0$, שערכו $1$),
+          $\sum_{j=1}^{\infty}\frac{(-1)^j}{2j+1}=\frac\pi4-1$, ולכן $\sum_{k=0}^{\infty}\frac{(-1)^k}{2k+3}=1-\frac\pi4$.
+      - kind: step
+        text: >-
+          שני הטורים מתכנסים, ולפי אינפי 1, טענה 3.2.6 (א) (לינאריות):
+          $\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k+1)(2k+3)}=\frac12\left(\frac\pi4-\left(1-\frac\pi4\right)\right)=\frac\pi4-\frac12$.
+      - kind: check
+        text: >-
+          בדיקה מספרית: $\frac\pi4-\frac12\approx0.285398$, והסכום החלקי של שלושת האיברים הראשונים,
+          $\frac13-\frac1{15}+\frac1{35}\approx0.29524$, גדול ממנו בפחות מהאיבר הבא, $\frac1{63}\approx0.0159$ (לייבניץ).
+          משפט אבל נכנס דרך טענה 6.5.4, הערך של הטור בקצה $x=1$.
+      - kind: result
+        text: '$\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k+1)(2k+3)}=\frac\pi4-\frac12$.'
+
+  # W-05 uses the technique of Q-6-review-12 (linearity with ln 2) on a different series, Σ(−1)^(n+1)/(n(n+2));
+  # part (ב) adds the telescoping route, which the review question does not ask for.
+  - id: W-6.5-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.5-2]
+    prompt: >-
+      הוכיחו בשתי דרכים ש-$\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n(n+2)}=\frac14$:
+
+
+      (א) בעזרת טענה 6.5.3;
+
+
+      (ב) בלי משפט אבל ובלי $\ln2$.
+
+
+      מה מלמדת ההשוואה בין שתי הדרכים?
+    answer: '$\frac14$. בשתי הדרכים $\ln2$ מתבטל, ולכן משפט אבל אינו נחוץ כאן: הסכומים החלקיים טלסקופיים.'
+    solution:
+      - kind: idea
+        text: >-
+          $\frac{1}{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right)$, והזזה באינדקס $2$ אינה משנה את הסימן $(-1)^{n+1}$.
+          לכן האיבר הוא הפרש $b_n-b_{n+2}$ של איברים של אותו טור, והסכום טלסקופי.
+      - kind: computation
+        text: >-
+          (א) לפי טענה 6.5.3, $\sum_{n\ge1}\frac{(-1)^{n+1}}{n}=\ln2$. עם $m=n+2$:
+          $\sum_{n\ge1}\frac{(-1)^{n+1}}{n+2}=\sum_{m\ge3}\frac{(-1)^{m+1}}{m}=\ln2-1+\frac12=\ln2-\frac12$ (השמטת שני
+          האיברים הראשונים: אינפי 1, טענה 3.2.7 (א)).
+      - kind: step
+        text: >-
+          שני הטורים מתכנסים, ולפי לינאריות הסכום הוא $\frac12\left(\ln2-\left(\ln2-\frac12\right)\right)=\frac14$.
+      - kind: step
+        text: >-
+          (ב) נסמן $b_n=\frac{(-1)^{n+1}}{n}$. אז $\frac{(-1)^{n+1}}{n+2}=\frac{(-1)^{n+3}}{n+2}=b_{n+2}$, והאיבר הוא
+          $\frac12(b_n-b_{n+2})$. הסכום החלקי טלסקופי:
+          $S_N=\frac12\sum_{n=1}^{N}(b_n-b_{n+2})=\frac12\left(b_1+b_2-b_{N+1}-b_{N+2}\right)$.
+      - kind: step
+        text: >-
+          $b_n\to0$, ולכן $S_N\to\frac12(b_1+b_2)=\frac12\left(1-\frac12\right)=\frac14$.
+      - kind: check
+        text: >-
+          מה מלמדת ההשוואה: ב-(א) הערך $\ln2$ הופיע פעמיים והתבטל, ו-(ב) מסבירה למה: הטור הוא טלסקופי. לפני שמפעילים
+          את משפט אבל כדאי לבדוק אם הערך שהוא נותן בכלל נשאר בתשובה. בדיקה מספרית: $S_4=\frac13-\frac18+\frac1{15}-\frac1{24}=0.2333\ldots$
+          ו-$S_5=S_4+\frac1{35}\approx0.2619$, ו-$\frac14$ ביניהם.
+      - kind: result
+        text: '$\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n(n+2)}=\frac14$, בשתי הדרכים.'
+
+  - id: W-6.5-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.5-1]
+    prompt: >-
+      הוכיחו או הפריכו: אם $\sum_{n=0}^{\infty}a_nx^n$ מתכנס במידה שווה בקטע $[0,1]$, אז $\sum_{n=0}^{\infty}|a_n|$ מתכנס.
+    answer: 'לא נכון: $a_n=\frac{(-1)^n}{\sqrt{n+1}}$.'
+    solution:
+      - kind: idea
+        text: >-
+          משפט אבל נותן התכנסות במידה שווה ב-$[0,1]$ מכל התכנסות ב-$1$, גם בתנאי. לכן מספיק טור שמתכנס בתנאי ב-$1$.
+      - kind: step
+        text: >-
+          $a_n=\frac{(-1)^n}{\sqrt{n+1}}$. $\frac1{\sqrt{n+1}}$ יורדת לאפס, ולפי משפט לייבניץ $\sum a_n$ מתכנס.
+          $\left|\frac{a_{n+1}}{a_n}\right|=\sqrt{\frac{n+1}{n+2}}\to1$, ולפי מסקנה 6.2.1 $R=1$.
+      - kind: theorem
+        text: >-
+          לפי משפט 6.5.1 (א) עם $R=1$, הטור $\sum a_nx^n$ מתכנס במידה שווה בקטע $[0,1]$: ההנחה של הטענה מתקיימת.
+      - kind: step
+        text: >-
+          $\sum|a_n|=\sum_{n\ge0}\frac1{\sqrt{n+1}}=\sum_{m\ge1}\frac{1}{\sqrt m}$, טור $p$ עם $p=\frac12$, מתבדר (אינפי 1,
+          מסקנה 3.5.2). המסקנה של הטענה נכשלת.
+      - kind: check
+        text: >-
+          הכיוון ההפוך נכון: אם $\sum|a_n|<\infty$, מבחן ה-M עם $M_n=|a_n|$ נותן התכנסות במידה שווה בכל $[-1,1]$. ובדוגמה
+          שלנו ב-$x=-1$ הטור הוא $\sum\frac{1}{\sqrt{n+1}}$, מתבדר: ההתכנסות במידה שווה היא רק עד הקצה שבו הטור מתכנס.
+      - kind: result
+        text: 'הטענה לא נכונה; דוגמה נגדית: $\sum\frac{(-1)^nx^n}{\sqrt{n+1}}$.'
+
+  - id: W-6.5-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.5-3, OBJ-6.5-1]
+    prompt: >-
+      (א) הוכיחו או הפריכו: אם לטור חזקות עם רדיוס $1$ יש גבולות סופיים $\lim_{x\to1^-}f(x)$ ו-$\lim_{x\to-1^+}f(x)$, אז
+      הטור מתכנס במידה שווה בקטע $[-1,1]$.
+
+
+      (ב) אילו הנחה על הטור עצמו (ולא על $f$) מבטיחה את המסקנה של (א)? הוכיחו.
+    answer: '(א) לא נכון: $\sum(-1)^n(n+1)x^{2n}=\frac{1}{(1+x^2)^2}$; (ב) התכנסות של הטור ב-$1$ וב-$-1$ (מסקנה 6.5.2).'
+    solution:
+      - kind: idea
+        text: >-
+          גבולות של $f$ בקצוות אינם אומרים דבר על הטור בקצוות (הכיוון ההפוך של משפט אבל נכשל). דוגמה נגדית זוגית
+          מטפלת בשני הקצוות בבת אחת: נציב $y=-x^2$ בטור של טענה 5.3.4.
+      - kind: computation
+        text: >-
+          (א) לפי טענה 5.3.4, אחרי הזזת אינדקס, $\sum_{n\ge0}(n+1)y^n=\frac{1}{(1-y)^2}$ לכל $|y|<1$. ל-$|x|<1$ גם
+          $y=-x^2$ ב-$(-1,1)$, ולכן $f(x)=\sum_{n\ge0}(-1)^n(n+1)x^{2n}=\frac{1}{(1+x^2)^2}$.
+      - kind: step
+        text: >-
+          הרדיוס $1$: הטור מתכנס בכל $(-1,1)$, ולכל $|x|\ge1$ הערך המוחלט של האיבר, $(n+1)|x|^{2n}\ge n+1$, אינו שואף
+          לאפס. הגבולות: $\frac{1}{(1+x^2)^2}$ רציפה, ולכן שני הגבולות $\frac14$.
+      - kind: step
+        text: >-
+          ב-$x=\pm1$ הטור $\sum(-1)^n(n+1)$ מתבדר (האיברים אינם שואפים לאפס), ולכן הוא אינו מתכנס במידה שווה ב-$[-1,1]$;
+          אפילו לא נקודתית. הטענה לא נכונה.
+      - kind: theorem
+        text: >-
+          (ב) אם הטור מתכנס ב-$x=1$ וב-$x=-1$, אז לפי מסקנה 6.5.2 הוא מתכנס במידה שווה ב-$[-1,1]$: לפי משפט 6.5.1 (א)
+          ב-$[0,1]$, לפי 6.5.1 (ב) ב-$[-1,0]$, ולפי טענה 4.2.4 (ב) באיחוד. (כאן $R=1$, כנתון.)
+      - kind: result
+        text: '(א) לא נכון; (ב) ההנחה הנכונה היא התכנסות של הטור בשני הקצוות.'
+
+  - id: W-6.5-08
+    level: exam
+    objectives: [OBJ-6.5-1]
+    prompt: >-
+      הוכיחו: אם טור החזקות $\sum_{n=0}^{\infty}a_nx^n$ מתכנס במידה שווה בקטע $(-1,1)$, אז הוא מתכנס במידה שווה בקטע
+      $[-1,1]$, וסכומו רציף ב-$[-1,1]$.
+    answer: 'נכון: $R\ge1$; אם $R>1$, משפט 6.3.1 (א); אם $R=1$, משפט 6.3.1 (ב) בשני הקצוות ואז מסקנה 6.5.2.'
+    solution:
+      - kind: given
+        text: 'הטור מתכנס במידה שווה בקטע $(-1,1)$.'
+      - kind: goal
+        text: 'התכנסות במידה שווה בקטע $[-1,1]$, וסכום רציף שם.'
+      - kind: idea
+        text: >-
+          משפט 6.3.1 (ב) מעביר התכנסות במידה שווה עד הקצה להתכנסות בקצה, ומשפט אבל (דרך מסקנה 6.5.2) מעביר התכנסות
+          בשני הקצוות להתכנסות במידה שווה בקטע הסגור. צריך לטפל בנפרד במקרה שהקצוות $\pm1$ בכלל אינם קצוות של קטע
+          ההתכנסות.
+      - kind: step
+        text: >-
+          הטור מתכנס בכל נקודה של $(-1,1)$, ולכן לפי משפט 6.1.3 $R\ge1$.
+      - kind: step
+        text: >-
+          המקרה $1<R\le\infty$: $[-1,1]$ הוא קטע סגור בתוך $(-R,R)$, ולפי משפט 6.3.1 (א) עם $r=1$ הטור מתכנס שם
+          במידה שווה. הסכום רציף ב-$(-R,R)\supseteq[-1,1]$ לפי מסקנה 6.3.2.
+      - kind: step
+        text: >-
+          המקרה $R=1$: לפי טענה 4.2.4 (א) הטור מתכנס במידה שווה בתת-הקטעים $[0,1)$ ו-$(-1,0]$. לפי משפט 6.3.1 (ב), הוא
+          מתכנס בנקודה $1$; ולפי אותו משפט בקצה השמאלי, בנקודה $-1$.
+      - kind: theorem
+        text: >-
+          לפי מסקנה 6.5.2 (התכנסות בשני הקצוות), הטור מתכנס במידה שווה בקטע $[-1,1]$, וסכומו רציף בכל קבוצת ההתכנסות,
+          כלומר ב-$[-1,1]$.
+      - kind: check
+        text: >-
+          ההנחה "במידה שווה" אינה ניתנת להחלשה ל"מתכנס בכל $(-1,1)$ וסכומו חסום": $\sum(-1)^nx^{2n}=\frac{1}{1+x^2}$ חסום
+          ב-$(-1,1)$, ומתבדר ב-$\pm1$. ובלי משפט אבל ההוכחה הייתה נתקעת במקרה $R=1$: ההתכנסות בקצוות יכולה להיות בתנאי,
+          ואז מבחן ה-M לא חל.
+      - kind: result
+        text: 'הטור מתכנס במידה שווה בקטע $[-1,1]$, וסכומו רציף שם.'
+
+  - id: W-6.5-09
+    level: exam
+    objectives: [OBJ-6.5-2, OBJ-6.5-1]
+    prompt: >-
+      (א) הוכיחו שהטור $\sum_{k=0}^{\infty}\frac{(-1)^kx^{2k+1}}{2k+1}$ מתכנס במידה שווה בקטע $[0,1]$, והסיקו ש-
+      $\int_0^1\arctan x\,dx=\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k+1)(2k+2)}$.
+
+
+      (ב) חשבו את האינטגרל, והסיקו את סכום הטור.
+
+
+      (ג) בדקו את התוצאה בדרך אחרת, בעזרת טענות 6.5.3 ו-6.5.4.
+    answer: '$\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k+1)(2k+2)}=\frac\pi4-\frac{\ln2}{2}\approx0.438825$.'
+    solution:
+      - kind: idea
+        text: >-
+          משפט אבל נותן יותר מגבול: התכנסות במידה שווה עד הקצה. התכנסות במידה שווה בקטע הסגור $[0,1]$ מרשה אינטגרציה
+          איבר-איבר על כל הקטע, כולל הקצה.
+      - kind: theorem
+        text: >-
+          (א) לפי טענה 6.5.4 הטור מתכנס ב-$x=1$, והרדיוס שלו $1$. לפי משפט 6.5.1 (א) הוא מתכנס במידה שווה בקטע $[0,1]$,
+          ולפי טענה 6.5.4 סכומו שם הוא $\arctan x$ (גם ב-$x=1$).
+      - kind: step
+        text: >-
+          כל איבר $\frac{(-1)^kx^{2k+1}}{2k+1}$ רציף ב-$[0,1]$, ולפי משפט 5.3.2 (אינטגרציה איבר-איבר) מותר להחליף:
+          $\int_0^1\arctan x\,dx=\sum_{k\ge0}\frac{(-1)^k}{2k+1}\int_0^1x^{2k+1}dx=\sum_{k\ge0}\frac{(-1)^k}{(2k+1)(2k+2)}$.
+      - kind: computation
+        text: >-
+          (ב) באינטגרציה בחלקים (משפט 2.2.1), עם $u=\arctan x$ ו-$v'=1$:
+          $\int_0^1\arctan x\,dx=\big[x\arctan x\big]_0^1-\int_0^1\frac{x}{1+x^2}dx=\frac\pi4-\frac12\ln2$.
+      - kind: computation
+        text: >-
+          (ג) $\frac{1}{(2k+1)(2k+2)}=\frac{1}{2k+1}-\frac{1}{2k+2}$. לפי טענה 6.5.4, $\sum_{k\ge0}\frac{(-1)^k}{2k+1}=\frac\pi4$.
+          לפי טענה 6.5.3 עם $n=k+1$ ולינאריות, $\sum_{k\ge0}\frac{(-1)^k}{2k+2}=\frac12\sum_{n\ge1}\frac{(-1)^{n+1}}{n}=\frac{\ln2}2$.
+          שני הטורים מתכנסים, וההפרש $\frac\pi4-\frac{\ln2}2$: אותה תוצאה.
+      - kind: check
+        text: >-
+          בדיקה מספרית: $\frac\pi4-\frac{\ln2}2\approx0.438825$. האיבר הראשון של הטור, $\frac12$, גדול מהסכום, והסכום של
+          שני הראשונים, $\frac12-\frac1{12}\approx0.4167$, קטן ממנו: כמו שלייבניץ מבטיח.
+      - kind: result
+        text: '$\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k+1)(2k+2)}=\int_0^1\arctan x\,dx=\frac\pi4-\frac{\ln2}{2}$.'
+
+  - id: W-6.5-10
+    level: exam
+    objectives: [OBJ-6.5-3, OBJ-6.5-1]
+    prompt: >-
+      נתון $f(x)=\sum_{n=0}^{\infty}(-1)^n(2n+1)x^{2n}$.
+
+
+      (א) מצאו את רדיוס ההתכנסות, והוכיחו ש-$f(x)=\frac{1-x^2}{(1+x^2)^2}$ בקטע $(-1,1)$.
+
+
+      (ב) הוכיחו ש-$\lim_{x\to1^-}f(x)=0$, ושהטור מתבדר ב-$x=1$.
+
+
+      (ג) הוכיחו שהטור מתכנס במידה שווה בכל קטע $[0,r]$ עם $0<r<1$, ואינו מתכנס במידה שווה בקטע $[0,1)$.
+    answer: '(א) $R=1$; (ב) הגבול $0$, והאיברים $(-1)^n(2n+1)$ אינם שואפים לאפס; (ג) משפט 6.3.1 (א) ו-(ב).'
+    solution:
+      - kind: idea
+        text: >-
+          $(2n+1)y^n=2ny^n+y^n$: הטור הוא צירוף של $\sum ny^n$ ו-$\sum y^n$ ב-$y=-x^2$, ששניהם ידועים מטענה 5.3.4 ומהטור
+          ההנדסי.
+          אחר כך: גבול של פונקציה רציונלית, התנאי ההכרחי, ומשפט 6.3.1.
+      - kind: computation
+        text: >-
+          (א) ל-$|y|<1$: $\sum_{n\ge0}ny^n=y\sum_{n\ge1}ny^{n-1}=\frac{y}{(1-y)^2}$ (טענה 5.3.4 ולינאריות), ו-$\sum y^n=\frac1{1-y}$.
+          לכן $\sum_{n\ge0}(2n+1)y^n=\frac{2y}{(1-y)^2}+\frac{1-y}{(1-y)^2}=\frac{1+y}{(1-y)^2}$.
+      - kind: step
+        text: >-
+          ל-$|x|<1$ גם $y=-x^2$ ב-$(-1,1)$, ו-$(2n+1)(-x^2)^n=(-1)^n(2n+1)x^{2n}$; לכן $f(x)=\frac{1-x^2}{(1+x^2)^2}$. הרדיוס:
+          הטור מתכנס בכל $(-1,1)$, ולכל $|x|\ge1$ הערך המוחלט של האיבר, $(2n+1)|x|^{2n}\ge2n+1$, אינו שואף לאפס, ולכן
+          הטור מתבדר שם (אינפי 1, משפט 3.2.4, התנאי ההכרחי). לפי משפט 6.1.3, $R=1$.
+      - kind: step
+        text: >-
+          (ב) $\frac{1-x^2}{(1+x^2)^2}$ רציפה ב-$1$ (המכנה $4$), ולכן $\lim_{x\to1^-}f(x)=\frac{0}{4}=0$. ב-$x=1$ האיברים
+          $(-1)^n(2n+1)$ אינם שואפים לאפס, והטור מתבדר. זו דוגמה נגדית נוספת לכיוון ההפוך של משפט אבל.
+      - kind: theorem
+        text: >-
+          (ג) $[0,r]\subseteq[-r,r]$ עם $r<1=R$, ולפי משפט 6.3.1 (א) וטענה 4.2.4 (א) הטור מתכנס במידה שווה ב-$[0,r]$.
+          אילו הטור היה מתכנס במידה שווה ב-$[0,1)$, לפי משפט 6.3.1 (ב) הוא היה מתכנס ב-$x=1$, בסתירה ל-(ב).
+      - kind: check
+        text: >-
+          $\sum_{n\ge0}(-1)^nx^{2n+1}=\frac{x}{1+x^2}$ ב-$(-1,1)$, ולפי משפט 6.4.1 הנגזרת שלו היא $f$. ואכן
+          $\left(\frac{x}{1+x^2}\right)'=\frac{1-x^2}{(1+x^2)^2}$. גם הפיתוח מתאים: $1-3x^2+5x^4-\dots$.
+      - kind: result
+        text: '$R=1$, $f(x)=\frac{1-x^2}{(1+x^2)^2}$, $\lim_{x\to1^-}f(x)=0$, הטור מתבדר ב-$1$, ובמידה שווה רק בקטעים $[0,r]$, $r<1$.'
+
+challenge:
+  - id: W-6.5-c1
+    stars: 1
+    objectives: [OBJ-6.5-1]
+    prompt: >-
+      (משפט המכפלה של אבל.) יהיו $\sum_{n=0}^{\infty}a_n=A$ ו-$\sum_{n=0}^{\infty}b_n=B$ טורים מתכנסים, ותהי
+      $c_n=\sum_{k=0}^{n}a_kb_{n-k}$ (מכפלת קושי). הוכיחו: אם גם $\sum_{n=0}^{\infty}c_n$ מתכנס, אז
+      $\sum_{n=0}^{\infty}c_n=AB$. (שימו לב: לא נתון שאחד הטורים מתכנס בהחלט.)
+    answer: 'מתקיים $\sum c_nx^n=\Big(\sum a_nx^n\Big)\Big(\sum b_nx^n\Big)$ ל-$0\le x<1$ (משפט קושי מאינפי 1), ומשפט אבל ב-$x\to1^-$ בשלושת הטורים.'
+    solution:
+      - kind: given
+        text: '$\sum a_n=A$, $\sum b_n=B$, $\sum c_n=C$ מתכנסים, עם $c_n=\sum_{k=0}^na_kb_{n-k}$.'
+      - kind: goal
+        text: '$C=AB$.'
+      - kind: idea
+        text: >-
+          בנקודה $x$ עם $0\le x<1$ שלושת טורי החזקות מתכנסים **בהחלט**, ושם משפט קושי למכפלת טורים מאינפי 1 חל. השוויון
+          בין המכפלה לבין טור המכפלה עובר לקצה $x=1$ כגבול, ומשפט אבל מזהה כל אחד משלושת הגבולות עם הסכום של הטור
+          המספרי.
+      - kind: step
+        text: >-
+          (רדיוסים.) $\sum a_n$ מתכנס, ולכן $a_n\to0$ והסדרה $(a_n\cdot1^n)$ חסומה. לפי הלמה של אבל (למה 6.1.2 עם $x_1=1$),
+          $\sum a_nx^n$ מתכנס בהחלט לכל $|x|<1$, ולכן הרדיוס שלו לפחות $1$. כך גם $\sum b_nx^n$ ו-$\sum c_nx^n$. נסמן
+          את הסכומים $A(x)$, $B(x)$, $C(x)$.
+      - kind: step
+        text: >-
+          (מכפלה בפנים.) יהי $0\le x<1$. מכפלת קושי של $\sum a_nx^n$ ו-$\sum b_nx^n$ היא
+          $\sum_{n}\sum_{k=0}^{n}a_kx^k\,b_{n-k}x^{n-k}=\sum_nc_nx^n$. שני הטורים מתכנסים בהחלט, ולפי אינפי 1, מסקנה 3.10.4
+          (משפט קושי למכפלת טורים), המכפלה מתכנסת ל-$A(x)B(x)$. לכן $C(x)=A(x)B(x)$ לכל $0\le x<1$.
+      - kind: step
+        text: >-
+          (גבול בקצה, לכל אחד מהטורים.) יהי $\sum d_n$ טור מתכנס, ו-$D(x)=\sum d_nx^n$. הרדיוס $R$ שלו לפחות $1$. אם
+          $R=1$, לפי משפט 6.5.1 (א) $\lim_{x\to1^-}D(x)=\sum d_n$. אם $R>1$, הנקודה $1$ בתוך $(-R,R)$ ו-$D$ רציפה בה
+          (מסקנה 6.3.2), ושוב $\lim_{x\to1^-}D(x)=D(1)=\sum d_n$.
+      - kind: computation
+        text: >-
+          לפי השלב הקודם $A(x)\to A$, $B(x)\to B$ ו-$C(x)\to C$ כש-$x\to1^-$. לפי אריתמטיקה של גבולות, $A(x)B(x)\to AB$.
+          אבל $C(x)=A(x)B(x)$ ב-$[0,1)$, ולכן, מיחידות הגבול, $C=AB$.
+      - kind: check
+        text: >-
+          בלי ההנחה ש-$\sum c_n$ מתכנס המסקנה חסרת משמעות, ומשפט אבל אינו יכול לספק אותה (הוא מניח התכנסות בקצה).
+          בדיקה מספרית: מכפלת קושי של $\sum\frac{(-1)^n}{n+1}$ בעצמו היא $c_n=(-1)^n\frac{2H_{n+1}}{n+2}$ (עם
+          $H_m=1+\frac12+\dots+\frac1m$); הממוצע של הסכומים החלקיים ה-$2\cdot10^5$ וה-$2\cdot10^5-1$ הוא $0.4804530$,
+          ו-$(\ln2)^2\approx0.4804530$, כמו שהמשפט צופה.
+      - kind: result
+        text: 'אם $\sum a_n=A$, $\sum b_n=B$ ומכפלת קושי שלהם מתכנסת, סכומה $AB$.'
+    source:
+      name: 'Harvard University, Math 55a (Fall 2003), Assignment #4'
+      year: 2003
+      problem: Problem 4(d)
+      url: https://legacy-www.math.harvard.edu/archive/55a_fall_03/assignments/math55a_assignment4.pdf
+      verified: 2026-12-10
+      adapted: true
+    # The source states it for complex series and asks for the proof through its parts (a)–(c), a uniform Cauchy argument
+    # with x_ν → 1 (PDF read 2026-12-10). Here: real series, and the proof goes through Abel's theorem 6.5.1 directly.
+
+  - id: W-6.5-c2
+    stars: 1
+    objectives: [OBJ-6.5-2]
+    prompt: >-
+      יהי $T_n=\sum_{i=1}^{n}\frac{(-1)^{i+1}}{2i-1}=1-\frac13+\dots\pm\frac{1}{2n-1}$, ו-$T=\lim_{n\to\infty}T_n$. הוכיחו
+      ש-$\displaystyle\sum_{n=1}^{\infty}\left(T_n-T\right)=\frac\pi8-\frac14$.
+    answer: '$T=\frac\pi4$, $T_n-T=(-1)^{n+1}\int_0^1\frac{t^{2n}}{1+t^2}dt$, והסכום $\int_0^1\frac{t^2}{(1+t^2)^2}dt=\frac\pi8-\frac14$.'
+    solution:
+      - kind: given
+        text: '$T_n$ הסכומים החלקיים של טור לייבניץ $\sum_{i\ge1}\frac{(-1)^{i+1}}{2i-1}$, ו-$T$ סכומו.'
+      - kind: goal
+        text: '$\sum_{n\ge1}(T_n-T)=\frac\pi8-\frac14$.'
+      - kind: idea
+        text: >-
+          $T=\frac\pi4$ לפי טענה 6.5.4. את ההפרש $T_n-T$ כותבים כאינטגרל, בעזרת סכום **סופי** של טור הנדסי ב-$-t^2$ (אין
+          כאן החלפה של אינטגרל בטור אינסופי). אחר כך סוכמים את האינטגרלים, שוב בעזרת סכום הנדסי סופי, ושולטים בשארית.
+      - kind: computation
+        text: >-
+          לכל $t$: $\sum_{i=1}^{n}(-1)^{i+1}t^{2i-2}=\sum_{j=0}^{n-1}(-t^2)^j=\frac{1-(-t^2)^n}{1+t^2}$. נבצע אינטגרציה
+          על $[0,1]$, עם $\int_0^1t^{2i-2}dt=\frac1{2i-1}$ ו-$\int_0^1\frac{dt}{1+t^2}=\arctan1=\frac\pi4$ (ניוטון-לייבניץ,
+          משפט 1.5.5): $T_n=\frac\pi4+(-1)^{n+1}I_n$, כאשר $I_n=\int_0^1\frac{t^{2n}}{1+t^2}dt$.
+      - kind: step
+        text: >-
+          לפי טענה 6.5.4, $T=\frac\pi4$, ולכן $T_n-T=(-1)^{n+1}I_n$. (וגם בלי 6.5.4: $0\le I_n\le\int_0^1t^{2n}dt=\frac1{2n+1}\to0$,
+          כך שהשוויון הזה הוא הוכחה נוספת ל-$T=\frac\pi4$.)
+      - kind: computation
+        text: >-
+          לכל $N$: $\sum_{n=1}^{N}(-1)^{n+1}t^{2n}=\frac{t^2\left(1-(-t^2)^N\right)}{1+t^2}$, ולכן, מלינאריות האינטגרל,
+          $\sum_{n=1}^{N}(T_n-T)=\int_0^1\frac{t^2}{(1+t^2)^2}dt-(-1)^N\int_0^1\frac{t^{2N+2}}{(1+t^2)^2}dt$.
+      - kind: step
+        text: >-
+          האינטגרל האחרון בין $0$ ל-$\int_0^1t^{2N+2}dt=\frac{1}{2N+3}$, ולכן שואף ל-$0$. לכן הטור $\sum(T_n-T)$ מתכנס,
+          וסכומו $\int_0^1\frac{t^2}{(1+t^2)^2}dt$.
+      - kind: computation
+        text: >-
+          $\frac{t^2}{(1+t^2)^2}=\frac{1}{1+t^2}-\frac{1}{(1+t^2)^2}$, ו-$\left(\frac{t}{2(1+t^2)}+\frac{\arctan t}{2}\right)'=\frac{1}{(1+t^2)^2}$
+          (גזירה ישירה). לכן האינטגרל הוא $\frac\pi4-\left(\frac14+\frac\pi8\right)=\frac\pi8-\frac14$.
+      - kind: check
+        text: >-
+          בדיקה מספרית: $\frac\pi8-\frac14\approx0.142699$, והסכום החלקי של $4\cdot10^5$ האיברים הראשונים של $\sum(T_n-T)$
+          הוא $0.1426988$; לפי השלב הקודם השגיאה שלו לכל היותר $\frac{1}{800003}$. והסימנים: $T_1-T=1-\frac\pi4>0$,
+          $T_2-T=\frac23-\frac\pi4<0$, כמו $(-1)^{n+1}I_n$.
+      - kind: result
+        text: '$\sum_{n=1}^{\infty}\left(T_n-\frac\pi4\right)=\frac\pi8-\frac14$.'
+    source:
+      name: 'Rutgers University, Math 642:491 (Fall 2012), Problems on power series'
+      year: 2012
+      problem: Problem 5
+      url: https://www.math.toronto.edu/swastik/courses/rutgers/problemsolving-F12/ps8.pdf
+      verified: 2026-12-10
+      adapted: true
+    # Read 2026-12-10. The right-hand side is garbled in the PDF's text layer ("1 … − 8 4", the π glyph lost); it reads
+    # π/8 − 1/4, which the computation above confirms (sympy and exact partial sums).

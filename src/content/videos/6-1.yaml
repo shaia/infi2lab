@@ -1,0 +1,26 @@
+# Videos of lesson 6.1 (power series, the radius of convergence, Cauchy–Hadamard). Re-verified by YouTube oEmbed on
+# 2026-12-10 (HTTP 200, title and channel as below). The length (1573 s), description and chapter list were read from
+# the watch page on 2026-12-10; what `why` says rests on the title, description and chapter titles only. The video
+# itself was not watched.
+# v-6-1-sheiner-radius: chapters 5:37 "הגדרת רדיוס ההתכנסות", 8:43 "חישוב הרדיוס באמצעות כלל המנה", 10:54 "תחום
+#   ההתכנסות לפי הרדיוס", 14:21 "בדיקת ההתכנסות בקצות התחום", 15:26 "התכנסות במידה שווה בתת קטע", 17:41 "הוכחת התחום
+#   באמצעות מבחן השורש", 20:34 "רדיוס אפס ורדיוס אינסופי", 22:09 "הוכחת המקרה של רדיוס חיובי סופי", 24:10 "הוכחת
+#   ההתכנסות במידה שווה". The segment 5:37–24:10 is used; the ratio and endpoint chapters (8:43–10:54, 14:21–15:26)
+#   are lesson 6.2's (its v-6-2-sheiner-ratio is 8:43–15:26 of the same video), the uniform chapter is lesson 6.3's.
+# Also verified (200) and not used: oTTo3qP0Z-I "Ratio Test -- Radius of Convergence | MIT 18.01SC" (a calculus
+# recitation that names the Taylor series of e^x and cos, which this course reaches only in 6.6).
+- id: v-6-1-sheiner-radius
+  youtubeId: HgyjO0-wdmE
+  title: ארז שיינר מציג - טורי חזקות (או טיילור, או מקלורן)
+  channel: Erez Sheiner
+  lang: he
+  captions: []
+  start: 337
+  end: 1450
+  minutes: 19
+  why: >-
+    בעברית, מ-5:37 עד 24:10. לפי רשימת הפרקים של הסרטון: הגדרת רדיוס ההתכנסות, תחום ההתכנסות לפי הרדיוס, ואז הוכחה
+    של צורת הקטע במבחן השורש, עם המקרים של רדיוס אפס ורדיוס אינסופי, כמו בהוכחה של משפט 6.1.5. שני פרקים באמצע שייכים
+    לשיעורים הבאים: כלל המנה ובדיקת הקצוות (8:43–10:54, 14:21–15:26) לשיעור 6.2, וההתכנסות במידה שווה (15:26–17:41)
+    לשיעור 6.3. שימו לב איך ההגדרה שלו לרדיוס מתחברת לשלנו, הסופרמום של משפט 6.1.3.
+  verified: 2026-12-10

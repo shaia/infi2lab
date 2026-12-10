@@ -3,8 +3,12 @@
 import { describe, expect, it } from 'vitest';
 import { centralDiff, factorial, relativeError, secondDiff } from '~/math/analysis';
 import {
+  ALPHA_MAX,
+  ALPHA_MIN,
   IDS,
   MATCH_SIN_N,
+  SERIES_IDS,
+  SERIES_PRESETS,
   PRESETS,
   asFraction,
   coefText,
@@ -14,7 +18,17 @@ import {
   peanoRatio,
   remainder,
   smallestN,
+  seriesBound,
+  seriesCoeffs,
+  seriesEnds,
+  seriesError,
+  seriesErrors,
+  seriesF,
+  seriesPartial,
+  seriesRadius,
+  seriesWhere,
   smallestUniformN,
+  snapAlpha,
   taylorAt,
   trueError,
   type TaylorId,
@@ -66,7 +80,7 @@ describe('exact identities (closed-form coefficients)', () => {
     ]);
   });
 
-  it('e^(−1/x²): every coefficient at 0 is 0, so Tₙ ≡ 0 and the error at x is f(x) itself, for every n (טענה 6.5.6א)', () => {
+  it('e^(−1/x²): every coefficient at 0 is 0, so Tₙ ≡ 0 and the error at x is f(x) itself, for every n (טענה 7.2.6א באינפי 1)', () => {
     expect(coefficients('flat', 0, 12).every((c) => c === 0)).toBe(true);
     const errs = [0, 3, 6, 12].map((n) => trueError('flat', 0, n, 0.5));
     expect(errs.every((e) => e === Math.exp(-4))).toBe(true);
@@ -171,7 +185,7 @@ describe('the bank’s numbers (recomputed)', () => {
 });
 
 describe('inequalities (the theorems, at sampled points)', () => {
-  it('the Lagrange bound is at least the true error for every preset, centre, n ≤ 12 and 41 points x₁ (מסקנה 6.5.2)', () => {
+  it('the Lagrange bound is at least the true error for every preset, centre, n ≤ 12 and 41 points x₁ (מסקנה 7.2.2 באינפי 1)', () => {
     let worst = Infinity;
     for (const [id, a] of pairs) {
       const P = PRESETS[id];
@@ -206,5 +220,138 @@ describe('convergence (Peano, evidence)', () => {
   it('flat: the ratio e^(−1/x²)/xⁿ at x = 0.1 is below 10⁻³⁰ for every n ≤ 12', () => {
     const r = Math.max(...Array.from({ length: 13 }, (_, n) => Math.abs(peanoRatio('flat', 0, n, 0.1))));
     expect(r).toBeLessThan(1e-30);
+  });
+});
+
+describe("mode 'series': exact identities and the contract's numbers (recomputed with sympy/mpmath, 2026-12-10)", () => {
+  const leastN = (ok: (N: number) => boolean) => {
+    for (let N = 0; N <= 120; N++) if (ok(N)) return N;
+    return null;
+  };
+
+  it('sin at x₁ = 10: the least N with error < 0.01 is 29 (0.0102 at 27 and 28, 0.00110996 at 29); max_{N≤40} |S_N(10)| = 1448.27', () => {
+    expect(leastN((N) => seriesError('sin', N, 10) < 0.01)).toBe(29);
+    expect([27, 28].map((N) => Number(seriesError('sin', N, 10).toPrecision(3)))).toEqual([0.0102, 0.0102]);
+    expect(Number(seriesError('sin', 29, 10).toPrecision(6))).toBe(0.00110996);
+    let m = 0;
+    for (let N = 0; N <= 40; N++) m = Math.max(m, Math.abs(seriesPartial('sin', N, 10)));
+    expect(Number(m.toFixed(2))).toBe(1448.27);
+  });
+
+  it('exp at x₁ = 5: the least N with error < 0.01 is 16 (0.0102417 at 15, 0.00294883 at 16); the Lagrange bound e⁵·5^{N+1}/(N + 1)! is 0.318342 at N = 16', () => {
+    expect(leastN((N) => seriesError('exp', N, 5) < 0.01)).toBe(16);
+    expect(Number(seriesError('exp', 15, 5).toPrecision(6))).toBe(0.0102417);
+    expect(Number(seriesError('exp', 16, 5).toPrecision(6))).toBe(0.00294883);
+    expect(Number(seriesBound('exp', 16, 5)!.toPrecision(6))).toBe(0.318342);
+    expect(relativeError(seriesBound('exp', 16, 5)!, (Math.exp(5) * 5 ** 17) / factorial(17))).toBeLessThan(1e-12);
+  });
+
+  it('ln(1 + x) at x₁ = 1.2 (outside R = 1): S₁₀ = 0.466141, S₂₀ = −0.233272, S₄₀ = −19.0257', () => {
+    expect([10, 20, 40].map((N) => Number(seriesPartial('ln1p', N, 1.2).toPrecision(6)))).toEqual([0.466141, -0.233272, -19.0257]);
+    expect(seriesWhere('ln1p', 1.2)).toBe('out');
+    expect(seriesBound('ln1p', 10, 1.2)).toBeNull();
+  });
+
+  it('arctan at x₁ = 1: the first omitted term is below 0.01 first at N = 99 (1/101); at N = 97 and 98 it is 1/99', () => {
+    expect(leastN((N) => seriesBound('arctan', N, 1)! < 0.01)).toBe(99);
+    expect(seriesBound('arctan', 97, 1)).toBe(1 / 99);
+    expect(seriesBound('arctan', 98, 1)).toBe(1 / 99);
+    expect(seriesBound('arctan', 99, 1)).toBe(1 / 101);
+    expect(seriesWhere('arctan', 1)).toBe('edge');
+  });
+
+  it('binom with α = 1/2: the coefficients are 1, 1/2, −1/8, 1/16, −5/128 (lesson 6.5 must not quote 1/16: it is the bank’s answer)', () => {
+    expect(seriesCoeffs('binom', 4, 0.5).map(asFraction)).toEqual([
+      { p: 1, q: 1 },
+      { p: 1, q: 2 },
+      { p: -1, q: 8 },
+      { p: 1, q: 16 },
+      { p: -5, q: 128 },
+    ]);
+  });
+
+  it('flat at 0.5: f = e^{−4} = 0.0183156 and every S_N is 0, so the error is f for every N; flat-right is 0 exactly for x ≤ 0', () => {
+    expect(Number(seriesF('flat', 0.5).toPrecision(6))).toBe(0.0183156);
+    for (const id of ['flat', 'flat-right'] as const) {
+      const worst = Math.max(...[0, 5, 20, 120].map((N) => Math.abs(seriesPartial(id, N, 0.5))));
+      expect(worst).toBe(0);
+      expect(seriesErrors(id, 120, 0.5).every((e) => e === Math.exp(-4))).toBe(true);
+    }
+    expect([-2, -0.5, 0].every((x) => seriesF('flat-right', x) === 0 && seriesError('flat-right', 30, x) === 0)).toBe(true);
+    expect(seriesF('flat', 0)).toBe(0);
+  });
+
+  it('the closed-form coefficients: exp 1/k!, sin and cos cycles, ln1p (−1)^{k+1}/k, arctan (−1)^k/(2k + 1) on odd degrees', () => {
+    expect(seriesCoeffs('sin', 5).map(asFraction)).toEqual([0, 1, 0, -1, 0, 1].map((p, k) => asFraction(p / factorial(k))));
+    expect(seriesCoeffs('cos', 4).map(asFraction)).toEqual([1, 0, -1, 0, 1].map((p, k) => asFraction(p / factorial(k))));
+    expect(seriesCoeffs('ln1p', 4).map(asFraction)).toEqual([0, 1, -1 / 2, 1 / 3, -1 / 4].map(asFraction));
+    expect(seriesCoeffs('arctan', 7).map(asFraction)).toEqual([0, 1, 0, -1 / 3, 0, 1 / 5, 0, -1 / 7].map(asFraction));
+    expect(seriesCoeffs('exp', 3).map(asFraction)).toEqual([{ p: 1, q: 1 }, { p: 1, q: 1 }, { p: 1, q: 2 }, { p: 1, q: 6 }]);
+  });
+
+  it('binom with α a nonnegative integer terminates: S_N(x) = (1 + x)^α exactly for N ≥ α, R = ∞; otherwise R = 1 with the endpoint kinds', () => {
+    for (const a of [0, 1, 2, 3, 4]) {
+      expect(seriesRadius('binom', a)).toBe(Infinity);
+      expect(seriesEnds('binom', a)).toBeNull();
+      expect(seriesCoeffs('binom', 10, a).slice(a + 1).every((c) => c === 0)).toBe(true);
+      expect(relativeError(seriesPartial('binom', a, 2, a), 3 ** a)).toBeLessThan(1e-14);
+      expect(seriesF('binom', -3, a)).toBe((-2) ** a);
+    }
+    expect(seriesEnds('binom', 0.5)).toEqual({ left: 'abs', right: 'abs' });
+    expect(seriesEnds('binom', -0.5)).toEqual({ left: 'div', right: 'cond' });
+    expect(seriesEnds('binom', -1)).toEqual({ left: 'div', right: 'div' });
+    expect(seriesEnds('ln1p')).toEqual({ left: 'div', right: 'cond' });
+    expect(seriesEnds('arctan')).toEqual({ left: 'cond', right: 'cond' });
+    expect(SERIES_IDS.map((id) => seriesRadius(id, 0.5))).toEqual([Infinity, Infinity, Infinity, 1, 1, 1, Infinity, Infinity]);
+    expect(Number.isNaN(seriesF('ln1p', -1)) && Number.isNaN(seriesF('binom', -1.2, 0.5))).toBe(true);
+    expect([snapAlpha(0.7), snapAlpha(-9), snapAlpha(9)]).toEqual([0.5, ALPHA_MIN, ALPHA_MAX]);
+  });
+});
+
+describe("mode 'series': convergence inside R and the bounds (evidence at sample points)", () => {
+  it('inside the radius S_N(x) → f(x): |f − S_120| < 1e-9 for every preset at |x| ≤ 0.8 (ln1p, arctan, binom) and |x| ≤ 12 (exp, sin, cos); flat never', () => {
+    let worst = 0;
+    for (const id of SERIES_IDS) {
+      if (id === 'flat' || id === 'flat-right') continue;
+      const lim = seriesRadius(id, 0.5) === Infinity ? 12 : 0.8;
+      for (let i = 0; i <= 36; i++) {
+        const x = -lim + (2 * lim * i) / 36;
+        if (id === 'exp' && Math.abs(x) > 6) continue;
+        const e = seriesError(id, 120, x, 0.5);
+        worst = Math.max(worst, e / Math.max(1, Math.abs(seriesF(id, x, 0.5))));
+      }
+    }
+    expect(worst).toBeLessThan(1e-9);
+    expect(seriesError('flat', 120, 0.5)).toBeGreaterThan(0.018);
+  });
+
+  it('the bound is at least the error: Lagrange (exp, sin, cos on [−12, 12]) and Leibniz (ln1p, arctan on [0, 1]) for every N ≤ 120, where the bound exceeds the rounding floor 1e-9', () => {
+    let worst = Infinity;
+    for (const id of ['exp', 'sin', 'cos', 'ln1p', 'arctan'] as const) {
+      const [lo, hi] = id === 'ln1p' || id === 'arctan' ? [0, 1] : [-12, 12];
+      for (let i = 0; i <= 24; i++) {
+        const x = lo + ((hi - lo) * i) / 24;
+        const errs = seriesErrors(id, 120, x);
+        errs.forEach((e, N) => {
+          const b = seriesBound(id, N, x)!;
+          if (b > 1e-9) worst = Math.min(worst, b / e);
+        });
+      }
+    }
+    expect(worst).toBeGreaterThanOrEqual(1);
+  });
+
+  it('every number stays finite for N ≤ 120 over the preset windows and every α (no overflow of Horner or of the bound)', () => {
+    let bad = 0;
+    for (const id of SERIES_IDS)
+      for (const alpha of id === 'binom' ? [ALPHA_MIN, -0.5, 0.5, 4] : [0.5]) {
+        const [lo, hi] = SERIES_PRESETS[id].window;
+        for (const x of [lo, (lo + hi) / 2, hi]) {
+          const S = seriesPartial(id, 120, x, alpha);
+          const b = seriesBound(id, 120, x);
+          if (!Number.isFinite(S) || (b !== null && !Number.isFinite(b))) bad++;
+        }
+      }
+    expect(bad).toBe(0);
   });
 });

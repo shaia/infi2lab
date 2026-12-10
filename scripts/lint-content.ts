@@ -345,12 +345,14 @@ for (const { q, file, part, parent } of units) {
     const relTol = (q as { tolerance?: unknown }).tolerance;
     // "תשובה מדויקת (למשל …)" shows the format; in chapter 2's bank (2026-11-28) 33 such examples were the key itself.
     // Every candidate in the example must differ from the key by more than the grading tolerance.
+    // Chapter 6's bank (2026-12-10) wrote the key as "(אפשר להקליד 2e)" as well, so both openers are checked.
     const prompt = String(q.prompt ?? '');
-    for (let k = prompt.indexOf('(למשל '); k >= 0; k = prompt.indexOf('(למשל ', k + 1)) {
+    for (const m of prompt.matchAll(/\((?:אפשר להקליד\s+(?:למשל\s+)?|למשל\s+)/g)) {
+      const k = m.index;
       let depth = 0;
       let j = k;
       for (; j < prompt.length; j++) if (prompt[j] === '(') depth++; else if (prompt[j] === ')' && --depth === 0) break;
-      const candidates = prompt.slice(k + 6, j).replace(/^בכתיב\s+/, '').split(/,|\sאו\s/).map((s) => s.trim());
+      const candidates = prompt.slice(k + m[0].length, j).replace(/^בכתיב\s+/, '').split(/,|\sאו\s/).map((s) => s.trim());
       const tol = (typeof relTol === 'number' ? relTol : 0.001) * Math.max(1, Math.abs(key));
       for (const c of candidates) {
         const v = parseNumber(c);
@@ -456,8 +458,10 @@ function mdxMathProblems(body: string): string[] {
 // `minutes` is the honest estimate, and a proof is never cut to fit a sitting: a lesson over MINUTES_CAP is split
 // (in course.ts, by the user's decision). Chapter 7 is exempt (user, 2026-12-10): it is beyond the syllabus, its
 // numbers 7.k.m are cited by advinfilab, and splitting would renumber them; its lessons declare their measured time.
+// Chapter 6 is exempt too (user, 2026-12-10): after splitting it from five lessons into eight, every half still read at
+// 190–250 minutes, so a student read does not shrink with content; its lessons declare their measured time.
 const MINUTES_CAP = 180;
-const MINUTES_CAP_EXEMPT = new Set([7]);
+const MINUTES_CAP_EXEMPT = new Set([6, 7]);
 /** A numbered result: **למה 0.5.3.**, **משפט 2.2.4 (יחידות).**, **מסקנה 0.6.7א.** */
 const NUMBERED = /\*\*(למה|טענה|משפט|מסקנה)\s+(\d+\.\d+\.\d+[א-ת]?)/g;
 /** Words that stand in for an argument. */
@@ -573,6 +577,7 @@ const seenW = new Set<string>();
 const seenSource = new Map<string, string>(); // "<url> <problem number>" or "@<page url>" -> the challenge id that uses it
 const workbookOf = new Map<string, string>();
 for (const { file, data } of workbooks) {
+  if (!data) continue; // yamlFile has already reported the parse error
   const lesson = lessonById.get(data.lesson);
   if (!lesson) {
     fail(file, `lesson ${data.lesson} is not written`);

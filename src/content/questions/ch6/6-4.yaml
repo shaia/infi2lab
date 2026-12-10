@@ -1,325 +1,241 @@
-# Lesson 6.4 — Taylor series: when a function equals its series.
+# Lesson 6.4 — termwise differentiation and integration of power series.
 # Objectives (src/course.ts):
-#   OBJ-6.4-1  define the Taylor series; a power series equal to f is its Taylor series
-#   OBJ-6.4-2  exp(-1/x^2), extended by 0: its derivatives at 0 vanish (proved in Infi 1), so its Taylor series at 0
-#              converges everywhere and equals it only at 0
-#   OBJ-6.4-3  f equals its Taylor series when the remainder tends to 0, e.g. with uniformly bounded derivatives;
-#              e^x, sin, cos equal their Maclaurin series on the whole line (moved here from Infi 1)
-# Keys recomputed in screens/tools/recompute-ch6.py.
+#   OBJ-6.4-1  the sum is infinitely differentiable inside; differentiate and integrate termwise; coefficients from derivatives at 0
+#   OBJ-6.4-2  expand functions by differentiating and integrating the geometric series term by term
+# Moved from the old 6.2 bank on 2026-12-10 (split of lesson 6.2). Keys recomputed in screens/tools/recompute-ch6.py.
+# Levels after the student read: sum-n-over-2n and closed-form-n basic -> mid (differentiate, restore the power, substitute);
+# third-derivative mid -> basic and arctan-coef mid -> basic (one reading of a coefficient). Q-6.4-why-closed added 2026-12-10.
+# Second read (2026-12-10): why-closed rewritten (5.3.3's "any interval I" part applies to (-R,R) directly: both routes are
+# valid); Q-6.4-log-partial-fractions added (exam): 5/4 - (3/2)ln 2 = 0.210279229160, wrongs -3/2 ln 2, 1 - 3/2 ln 2,
+# 5/2 - 3 ln 2 (cas.py).
 chapter: 6
 questions:
-  - id: Q-6.4-definition
-    type: mc
-    objectives: [OBJ-6.4-1]
-    level: basic
-    qualitative: true
-    prompt: >-
-      $f$ גזירה אינסוף פעמים בסביבה של $0$. מהו טור הטיילור שלה סביב $0$?
-    choices:
-      - text: '$\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^n$, והסכומים החלקיים שלו הם פולינומי הטיילור של $f$'
-        correct: true
-        feedback: >-
-          נכון. ההגדרה אינה טוענת דבר על התכנסות או על השוויון ל-$f$: את אלה צריך להוכיח.
-      - text: '$\sum_{n=0}^{\infty}f^{(n)}(0)\,x^n$'
-        feedback: >-
-          חסרה העצרת. גזירה $n$ פעמים של $x^n$ נותנת $n!$, ולכן המקדם שמתאים לנגזרת הוא $\frac{f^{(n)}(0)}{n!}$.
-        misconception: MC-c6-coef-is-derivative
-      - text: 'טור החזקות היחיד שמתכנס ל-$f$ בסביבה של $0$'
-        feedback: >-
-          ייתכן שאין כזה: לפונקציה $e^{-1/x^2}$ טור הטיילור הוא טור האפס, והוא אינו מתכנס אליה. ההגדרה היא
-          בעזרת הנגזרות, בלי קשר להתכנסות.
-        misconception: MC-c6-smooth-is-analytic
-      - text: 'הגבול של פולינומי הטיילור $T_n(x)$, שהוא תמיד $f(x)$'
-        feedback: >-
-          הגבול יכול לא להתקיים, ויכול להיות שונה מ-$f(x)$. השוויון לגבול הוא בדיוק השאלה שהשיעור עוסק בה.
-        misconception: MC-c6-smooth-is-analytic
-
-  - id: Q-6.4-fourth-derivative
+  - id: Q-6.4-third-derivative
     type: numeric
     objectives: [OBJ-6.4-1]
     level: basic
     prompt: >-
-      תהי $f(x)=\sum_{n=0}^{\infty}\frac{x^n}{n^2+1}$ ב-$(-1,1)$. חשבו את $f^{(4)}(0)$. תשובה מדויקת (שבר מותר).
-    answer: 1.41176470588
+      תהי $f(x)=\sum_{n=1}^{\infty}\frac{n}{2^n}x^n$ ב-$(-2,2)$. חשבו את $f'''(0)$. תשובה מדויקת (שבר מותר).
+    answer: 2.25
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac{24}{17}$. טור חזקות ששווה ל-$f$ הוא טור הטיילור שלה, ולכן $a_4=\frac{f^{(4)}(0)}{4!}$ ו-
-      $f^{(4)}(0)=4!\cdot\frac1{17}$.
+      נכון, $\frac94$. סכום של טור חזקות גזיר אינסוף פעמים איבר-איבר, ובהצבת $0$ נשאר רק האיבר עם $x^3$:
+      $f'''(0)=3!\,a_3=6\cdot\frac{3}{8}=\frac94$ (מסקנה 6.4.2).
     wrongFeedback: >-
-      $a_n=\frac{f^{(n)}(0)}{n!}$. מצאו את $a_4$ וכפלו ב-$4!$.
+      גזרו שלוש פעמים איבר-איבר והציבו $x=0$: כל איבר עם $x^n$, $n\ne3$, נעלם. נשאר $3!\,a_3$.
     commonWrong:
-      - value: 0.0588235294118
+      - value: 0.375
         feedback: >-
-          $\frac{1}{17}=a_4$ הוא המקדם, לא הנגזרת. הנגזרת הרביעית באפס היא $4!\,a_4$.
+          $\frac38=a_3$ הוא המקדם. הנגזרת השלישית באפס היא $3!\,a_3$: גזירת $x^3$ שלוש פעמים נותנת $6$.
         misconception: MC-c6-coef-is-derivative
-      - value: 1.6
+      - value: 0.75
         feedback: >-
-          $\frac{24}{15}$: המכנה של $a_4$ הוא $4^2+1=17$.
+          $\frac{3!}{8}$: שכחתם את הגורם $n=3$ שבמונה של המקדם, $a_3=\frac{3}{2^3}$.
 
-  - id: Q-6.4-flat-series
-    type: mc
-    objectives: [OBJ-6.4-2]
-    level: basic
-    qualitative: true
-    prompt: >-
-      $f(x)=e^{-1/x^2}$ ל-$x\ne0$ ו-$f(0)=0$. מה נכון לגבי טור הטיילור של $f$ סביב $0$?
-    choices:
-      - text: 'הוא טור האפס; הוא מתכנס בכל הישר, ושווה ל-$f(x)$ רק ב-$x=0$'
-        correct: true
-        feedback: >-
-          נכון. $f^{(n)}(0)=0$ לכל $n$, ולכן כל המקדמים אפס. אבל $f(x)>0$ לכל $x\ne0$.
-      - text: 'הוא מתכנס ל-$f$ בכל הישר, כי $f$ גזירה אינסוף פעמים'
-        feedback: >-
-          זו בדיוק הדוגמה שמפריכה את זה: הטור הוא אפס ו-$f(1)=e^{-1}\ne0$.
-        misconception: MC-c6-smooth-is-analytic
-      - text: 'אין לה טור טיילור באפס, כי היא לא מוגדרת שם בנוסחה'
-        feedback: >-
-          ההגדרה $f(0)=0$ משלימה אותה לפונקציה גזירה אינסוף פעמים בכל הישר, ולכן יש לה טור טיילור באפס.
-      - text: 'רדיוס ההתכנסות שלו $0$'
-        feedback: >-
-          טור האפס מתכנס בכל נקודה, ולכן $R=\infty$. הבעיה אינה התבדרות אלא התכנסות לפונקציה הלא נכונה.
-
-  - id: Q-6.4-flat-limit
+  - id: Q-6.4-arctan-coef
     type: numeric
     objectives: [OBJ-6.4-2]
     level: basic
     prompt: >-
-      חשבו את $\lim_{x\to0}\frac{e^{-1/x^2}}{x^{10}}$.
-    answer: 0
+      פתחו את $\arctan x$ לטור חזקות סביב $0$ בעזרת אינטגרציה איבר-איבר של טור הנדסי. מהו המקדם של $x^7$?
+      תשובה מדויקת (שבר מותר).
+    answer: -0.142857142857
+    tolerance: 0.0005
+    correctFeedback: >-
+      נכון, $-\frac17$. $\frac1{1+t^2}=\sum_{k\ge0}(-1)^kt^{2k}$ ב-$(-1,1)$; אינטגרציה איבר-איבר מ-$0$ עד $x$
+      (מותרת, כי ההתכנסות במידה שווה בקטע הסגור שבין $0$ ל-$x$) נותנת $\arctan x=\sum_{k\ge0}\frac{(-1)^kx^{2k+1}}{2k+1}$. ל-$x^7$:
+      $k=3$, המקדם $\frac{(-1)^3}{7}$.
+    wrongFeedback: >-
+      הציבו $-t^2$ בטור ההנדסי, בצעו אינטגרציה מ-$0$ עד $x$, ומצאו את $k$ שבו $2k+1=7$.
+    commonWrong:
+      - value: 0.142857142857
+        feedback: >-
+          הסימן: $\frac1{1+t^2}=1-t^2+t^4-t^6+\dots$, והאיבר $-t^6$ נותן $-\frac{x^7}{7}$.
+      - value: -1
+        feedback: >-
+          $-1$ הוא המקדם של $t^6$ ב-$\frac1{1+t^2}$. אינטגרציה של $t^6$ מחלקת ב-$7$.
+        misconception: MC-c6-derivative-index-shift
+
+  - id: Q-6.4-sum-n-over-2n
+    type: numeric
+    objectives: [OBJ-6.4-2]
+    level: mid
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{n}{2^n}$ בעזרת גזירה של הטור ההנדסי.
+    answer: 2
     tolerance: 0.001
     correctFeedback: >-
-      נכון. עם $t=\frac1{x^2}\to\infty$ הביטוי הוא $t^5e^{-t}\to0$: האקספוננט גובר על כל חזקה. זה הצעד שמראה
-      שכל הנגזרות של $e^{-1/x^2}$ באפס מתאפסות.
+      נכון. גזירת $\sum_{n\ge0}x^n=\frac1{1-x}$ ב-$(-1,1)$ נותנת $\sum_{n\ge1}nx^{n-1}=\frac1{(1-x)^2}$, ולכן
+      $\sum nx^n=\frac{x}{(1-x)^2}$. ב-$x=\frac12$: $\frac{1/2}{1/4}=2$.
     wrongFeedback: >-
-      הציבו $t=\frac{1}{x^2}$ ובדקו מי גובר: $t^5$ או $e^{t}$.
+      כתבו $\sum nx^n=x\sum nx^{n-1}$, ומצאו את $\sum nx^{n-1}$ בגזירה של $\frac{1}{1-x}$.
     commonWrong:
+      - value: 4
+        feedback: >-
+          $\frac1{(1-x)^2}$ ב-$x=\frac12$ הוא $\sum nx^{n-1}$, לא $\sum nx^n$. חסר הגורם $x=\frac12$.
+        misconception: MC-c6-derivative-index-shift
       - value: 1
         feedback: >-
-          המונה שואף ל-$0$ מהר יותר מכל חזקה של $x$: $t^5e^{-t}\to0$ כש-$t\to\infty$.
+          $1=\sum\frac1{2^n}$, בלי הגורם $n$. כאן כל איבר מוכפל ב-$n$.
 
-  - id: Q-6.4-arctan-ninth
-    type: numeric
-    objectives: [OBJ-6.4-1]
-    level: mid
-    prompt: >-
-      חשבו את $\arctan^{(9)}(0)$, הנגזרת התשיעית של $\arctan$ באפס, בעזרת טור החזקות שלה.
-    answer: 40320
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון, $8!=40320$. $\arctan x=\sum\frac{(-1)^kx^{2k+1}}{2k+1}$, והמקדם של $x^9$ ($k=4$) הוא $\frac19$. לפי
-      יחידות הפיתוח $\frac{f^{(9)}(0)}{9!}=\frac19$, ולכן $f^{(9)}(0)=\frac{9!}{9}=8!$. גזירה ישירה תשע פעמים הייתה
-      מייגעת מאוד.
-    wrongFeedback: >-
-      מצאו את המקדם של $x^9$ בטור של $\arctan$, והשתמשו ב-$a_9=\frac{f^{(9)}(0)}{9!}$.
-    commonWrong:
-      - value: 0.111111111111
-        feedback: >-
-          $\frac19$ הוא המקדם $a_9$. הנגזרת היא $9!\,a_9$.
-        misconception: MC-c6-coef-is-derivative
-      - value: 362880
-        feedback: >-
-          $9!$ הוא הנגזרת של $x^9$ עצמו. המקדם של $x^9$ ב-$\arctan$ הוא $\frac19$, ולכן התשובה $\frac{9!}{9}$.
-      - value: -40320
-        feedback: >-
-          הסימן: המקדם של $x^{2k+1}$ הוא $\frac{(-1)^k}{2k+1}$, ול-$k=4$ הוא חיובי.
-
-  - id: Q-6.4-uniqueness
-    type: twotier
-    objectives: [OBJ-6.4-1]
-    level: mid
-    qualitative: true
-    prompt: >-
-      נכון או לא נכון: יש שני טורי חזקות **שונים** סביב $0$, $\sum a_nx^n$ ו-$\sum b_nx^n$, שסכומיהם שווים בכל
-      $x\in\left(-\frac12,\frac12\right)$.
-    choices:
-      - text: לא נכון
-        correct: true
-        feedback: >-
-          נכון. אם שני טורי חזקות שווים בסביבה של המרכז, כל המקדמים שלהם שווים: זו יחידות הפיתוח.
-      - text: נכון
-        feedback: >-
-          פונקציה אחת $f$ קובעת את $f^{(n)}(0)$ לכל $n$, ולכן גם את המקדמים $a_n=\frac{f^{(n)}(0)}{n!}$. שני הטורים
-          חייבים להיות זהים.
-        misconception: MC-c6-smooth-is-analytic
-    reasons:
-      - text: 'אם $f=\sum a_nx^n$ בסביבה של $0$, גזירה $n$ פעמים איבר-איבר והצבת $0$ נותנות $a_n=\frac{f^{(n)}(0)}{n!}$, וכך גם $b_n$'
-        correct: true
-        feedback: >-
-          בדיוק. הגזירה איבר-איבר מותרת בפנים קטע ההתכנסות (שיעור 6.2), ואז שני הטורים הם טור הטיילור של אותה $f$.
-      - text: 'שני טורים שווים רק אם הם שווים בכל הישר'
-        feedback: >-
-          השוויון בסביבה קטנה כלשהי של המרכז כבר מספיק כדי לקבוע את כל הנגזרות במרכז, ואיתן את כל המקדמים.
-      - text: '$e^{-1/x^2}$ מראה שפונקציה אינה נקבעת על ידי טור הטיילור שלה'
-        feedback: >-
-          זה נכון, אבל עוסק בשאלה אחרת: ל-$e^{-1/x^2}$ אין טור חזקות ששווה לה. כאן שני הטורים כן שווים לאותה
-          פונקציה, ולכן הם זהים.
-        misconception: MC-c6-smooth-is-analytic
-
-  - id: Q-6.4-smooth-not-analytic
-    type: twotier
+  - id: Q-6.4-closed-form-n
+    type: expr
     objectives: [OBJ-6.4-2]
     level: mid
+    prompt: >-
+      מצאו נוסחה סגורה ל-$\sum_{n=1}^{\infty}nx^n$ בקטע $(-1,1)$ (במשתנה x).
+    answer: 'x/(1-x)^2'
+    answerTex: '$\sum_{n=1}^{\infty}nx^n=\frac{x}{(1-x)^2}$'
+    variables: [x]
+    domain: [-0.9, 0.9]
+    correctFeedback: >-
+      נכון. גזירה איבר-איבר של $\frac1{1-x}=\sum x^n$ (מותרת בתוך הקטע, משפט 6.4.1) נותנת $\frac1{(1-x)^2}=\sum nx^{n-1}$,
+      ואז כופלים ב-$x$.
+    wrongFeedback: >-
+      גזרו את $\frac1{1-x}=\sum_{n\ge0}x^n$ איבר-איבר, ותקנו את החזקה בכפל ב-$x$.
+    commonWrong:
+      - expr: '1/(1-x)^2'
+        feedback: >-
+          זה $\sum nx^{n-1}$. הטור המבוקש $\sum nx^n$ גדול פי $x$.
+        misconception: MC-c6-derivative-index-shift
+      - expr: 'x/(1-x)'
+        feedback: >-
+          $\frac{x}{1-x}=\sum_{n\ge1}x^n$, בלי המקדמים $n$. את ה-$n$ מקבלים מגזירה.
+
+  - id: Q-6.4-why-closed
+    type: mc
+    objectives: [OBJ-6.4-1]
+    level: mid
     qualitative: true
     prompt: >-
-      נכון או לא נכון: אם $f$ גזירה אינסוף פעמים בכל הישר וטור הטיילור שלה סביב $0$ מתכנס בכל הישר, אז הוא מתכנס
-      ל-$f$.
+      תלמיד כותב: "לטור הנגזרות $\sum na_nx^{n-1}$ אותו רדיוס $R$ כמו לטור $\sum a_nx^n$, ולכן הוא מתכנס במידה שווה בכל
+      $(-R,R)$; לפי משפט 5.3.3 (גזירה איבר-איבר של טור), $f$ גזירה ב-$(-R,R)$ ו-$f'=\sum na_nx^{n-1}$ שם." המסקנה נכונה:
+      זה משפט 6.4.1. מה נכון לגבי הנימוק?
     choices:
-      - text: לא נכון
+      - text: 'הצעד "מתכנס במידה שווה בכל $(-R,R)$" שגוי, אבל אין בו צורך: מספיקה התכנסות במידה שווה בכל קטע סגור $[-r,r]$ עם $r<R$, ואותה יש. משפט 5.3.3 חל אז על קטע כזה סביב כל נקודה, או, בחלק שלו על קטע כלשהו, ישירות על $(-R,R)$.'
         correct: true
         feedback: >-
-          נכון. $f(x)=e^{-1/x^2}$, $f(0)=0$: גזירה אינסוף פעמים, טור הטיילור שלה טור האפס שמתכנס בכל הישר, ו-$f\ne0$
-          מחוץ לאפס.
-      - text: נכון
+          נכון. ב-$(-1,1)$ טור הנגזרות של $\sum x^n$, כלומר $\sum nx^{n-1}$, אינו מתכנס במידה שווה (שיעור 6.3, סעיף (1) אחרי
+          משפט 6.3.1); אבל לפי למה 6.3.3 ומשפט 6.3.1 (א) הוא מתכנס במידה שווה בכל $[-r,r]$ עם $r<1$. שתי הדרכים תקפות, וזה
+          אותו טיעון: ההנחה היא רק על קטעים סגורים שבפנים, וכל נקודה של $(-R,R)$ נמצאת בפנים של קטע כזה.
+      - text: 'הנימוק נכון כמו שהוא: לטור ולטור הנגזרות אותו רדיוס, ולכן שניהם מתכנסים במידה שווה בכל קטע ההתכנסות הפתוח.'
         feedback: >-
-          התכנסות של הטור אומרת רק שיש לו סכום. $e^{-1/x^2}$ מראה שהסכום יכול להיות פונקציה אחרת.
-        misconception: MC-c6-smooth-is-analytic
-    reasons:
-      - text: 'כל הנגזרות של $e^{-1/x^2}$ באפס הן $0$, ולכן הטור הוא $0$, ואילו $f(x)>0$ ל-$x\ne0$'
-        correct: true
-        feedback: >-
-          בדיוק. השארית $R_n(x)=f(x)-T_n(x)=f(x)$ אינה שואפת לאפס באף $x\ne0$.
-      - text: 'יש פונקציות חלקות שטור הטיילור שלהן מתבדר בכל $x\ne0$'
-        feedback: >-
-          זה נכון, אבל אינו עונה על הטענה, שבה הטור כן מתכנס. צריך דוגמה שבה הטור מתכנס לפונקציה אחרת.
-      - text: 'הטור מתכנס ל-$f$ רק בקטע סגור בתוך קטע ההתכנסות'
-        feedback: >-
-          ההתכנסות במידה שווה בקטעים סגורים עוסקת באופן ההתכנסות, לא בשאלה לאיזו פונקציה הטור מתכנס.
+          אותו רדיוס פירושו התכנסות באותן נקודות, לא התכנסות במידה שווה. כבר $\sum x^n$ עצמו אינו מתכנס במידה שווה
+          ב-$(-1,1)$, כי $\sup_{|x|<1}|x^n|=1$ והאיבר הכללי אינו שואף לאפס במידה שווה; וכך גם $\sum nx^{n-1}$.
         misconception: MC-c6-uniform-on-open-interval
+      - text: 'הנימוק שגוי, וגם המסקנה אינה מוכחת ליד הקצוות: משפט 5.3.3 נותן גזירות רק בקטעים סגורים $[-r,r]$, ולכן $f$ גזירה רק בהם, ולא בכל $(-R,R)$.'
+        feedback: >-
+          כל נקודה $x_1\in(-R,R)$ היא נקודה פנימית של קטע $[-r,r]$ עם $|x_1|<r<R$, והנגזרת בנקודה תלויה רק בסביבה שלה.
+          לכן $f$ גזירה בכל $(-R,R)$, גם קרוב מאוד לקצה; והחלק של משפט 5.3.3 על קטע כלשהו נותן זאת ישירות.
+        misconception: MC-c6-termwise-needs-whole-interval
+      - text: 'הנימוק שגוי כי לטור הנגזרות רדיוס קטן מ-$R$, ולכן צריך להתרחק מהקצוות.'
+        feedback: >-
+          לטור הנגזרות אותו רדיוס $R$ (למה 6.3.3): $\sqrt[n]{n}\to1$. הבעיה בנימוק אינה הרדיוס, אלא המעבר מ"אותו רדיוס"
+          ל"במידה שווה בכל הקטע הפתוח".
+        misconception: MC-c6-derived-radius-changes
 
-  - id: Q-6.4-bounded-derivatives
-    type: twotier
-    objectives: [OBJ-6.4-3]
+  - id: Q-6.4-log-expansion
+    type: expr
+    objectives: [OBJ-6.4-2]
     level: mid
     qualitative: true
     prompt: >-
-      $f$ גזירה אינסוף פעמים בקטע $(-r,r)$, ויש $M$ כך ש-$|f^{(n)}(x)|\le M$ לכל $n$ ולכל $x\in(-r,r)$. נכון או לא
-      נכון: $f$ שווה לטור הטיילור שלה סביב $0$ בכל הקטע.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: >-
-          נכון. זה התנאי שמראה ש-$e^x$, $\sin x$ ו-$\cos x$ שוות לטורים שלהן.
-      - text: לא נכון, כמו בדוגמה $e^{-1/x^2}$
-        feedback: >-
-          ל-$e^{-1/x^2}$ הנגזרות אינן חסומות במשותף: הן גדלות מהר מאוד עם $n$ ליד $0$. כאן ההנחה מונעת זאת.
-        misconception: MC-c6-smooth-is-analytic
-    reasons:
-      - text: 'לפי שארית לגרנז'': $|R_n(x)|=\frac{|f^{(n+1)}(c)|}{(n+1)!}|x|^{n+1}\le\frac{Mr^{n+1}}{(n+1)!}\to0$'
-        correct: true
-        feedback: >-
-          בדיוק. $\frac{r^{n+1}}{(n+1)!}\to0$ לכל $r$ (האיבר הכללי של הטור המתכנס $\sum\frac{r^n}{n!}$), ולכן
-          $T_n(x)\to f(x)$.
-      - text: 'הנגזרות חסומות, ולכן טור הטיילור מתכנס'
-        feedback: >-
-          התכנסות הטור לא מספיקה, צריך שיתכנס **ל-$f$**. את זה נותנת השארית.
-        misconception: MC-c6-convergence-is-equality
-      - text: 'פונקציה עם נגזרות חסומות היא פולינום'
-        feedback: >-
-          $\sin x$ אינה פולינום, וכל הנגזרות שלה חסומות ב-$1$.
-
-  - id: Q-6.4-how-many-terms
-    type: numeric
-    objectives: [OBJ-6.4-3]
-    level: mid
-    prompt: >-
-      מקרבים את $e=e^1$ בפולינום הטיילור $T_n(1)=\sum_{k=0}^{n}\frac{1}{k!}$, ומעריכים את השגיאה בשארית לגרנז'
-      עם החסם $e<3$: $|R_n(1)|<\frac{3}{(n+1)!}$. מהו ה-$n$ הקטן ביותר שעבורו החסם הזה קטן מ-$10^{-6}$?
-    answer: 9
-    tolerance: 0.001
+      ב-$(-1,1)$ מתקיים $\sum_{n=0}^{\infty}\frac{x^{n+1}}{n+1}=g(x)$. מצאו את $g$ (במשתנה x). רמז: גזרו את הטור.
+    answer: '-log(1-x)'
+    answerTex: '$\sum_{n=0}^{\infty}\frac{x^{n+1}}{n+1}=-\ln(1-x)$'
+    variables: [x]
+    domain: [-0.9, 0.9]
     correctFeedback: >-
-      נכון. $\frac{3}{10!}\approx8.3\cdot10^{-7}<10^{-6}$, ואילו $\frac{3}{9!}\approx8.3\cdot10^{-6}$ גדול מדי.
+      נכון. גזירה איבר-איבר נותנת $\sum x^n=\frac1{1-x}$, כך ש-$g'(x)=\frac1{1-x}$ ו-$g(0)=0$; לכן
+      $g(x)=\int_0^x\frac{dt}{1-t}=-\ln(1-x)$.
     wrongFeedback: >-
-      חשבו את $\frac{3}{(n+1)!}$ ל-$n=7,8,9,10$ ובחרו את הראשון שקטן מ-$10^{-6}$.
+      $g'(x)=\sum_{n\ge0}x^n=\frac1{1-x}$ ו-$g(0)=0$. איזו פונקציה מקיימת את שני התנאים?
     commonWrong:
-      - value: 10
+      - expr: 'log(1-x)'
         feedback: >-
-          ב-$n=10$ החסם $\frac{3}{11!}$ אכן קטן מ-$10^{-6}$, אבל כבר ב-$n=9$: $\frac{3}{10!}\approx8.3\cdot10^{-7}$.
-      - value: 8
+          הנגזרת של $\ln(1-x)$ היא $-\frac1{1-x}$, בגלל הנגזרת הפנימית $-1$. הסימן הפוך.
+      - expr: 'log(1+x)'
         feedback: >-
-          ב-$n=8$ השארית היא עם $(n+1)!=9!$, והחסם $\frac{3}{9!}\approx8.3\cdot10^{-6}$, גדול מ-$10^{-6}$.
+          $\ln(1+x)=\sum\frac{(-1)^nx^{n+1}}{n+1}$, עם סימנים מתחלפים. כאן כל המקדמים חיוביים.
 
-  - id: Q-6.4-flat-proof
+  - id: Q-6.4-smooth-why
     type: rank
-    objectives: [OBJ-6.4-2]
+    objectives: [OBJ-6.4-1]
     level: exam
     prompt: >-
-      סדרו את ההוכחה ש-$f(x)=e^{-1/x^2}$ ($x\ne0$), $f(0)=0$, מקיימת $f^{(n)}(0)=0$ לכל $n$.
+      סדרו את ההוכחה שהסכום $f(x)=\sum a_nx^n$ של טור חזקות עם רדיוס $R>0$ גזיר ב-$(-R,R)$ ו-$f'(x)=\sum na_nx^{n-1}$.
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
-      - id: form
-        label: 'באינדוקציה: לכל $n$ יש פולינום $P_n$ עם $f^{(n)}(x)=P_n\left(\frac1x\right)e^{-1/x^2}$ לכל $x\ne0$ (גזירה של צורה כזו נותנת שוב צורה כזו).'
-      - id: lim
-        label: 'לכן, לכל $n$, $\frac1hf^{(n)}(h)=\frac1hP_n\left(\frac1h\right)e^{-1/h^2}$ הוא סכום סופי של איברים $\frac{c}{h^k}e^{-1/h^2}$, וכל אחד מהם שואף ל-$0$ כש-$h\to0$: עם $t=\frac1{|h|}$, $\frac{1}{|h|^k}e^{-1/h^2}=t^ke^{-t^2}\to0$ כש-$t\to\infty$.'
-      - id: step
-        label: 'אינדוקציה: $f^{(0)}(0)=f(0)=0$; ואם $f^{(n)}(0)=0$, אז $f^{(n+1)}(0)=\lim_{h\to0}\frac{f^{(n)}(h)-0}{h}=0$, לפי השלב הקודם.'
-      - id: done
-        label: 'לכן $f^{(n)}(0)=0$ לכל $n$, וטור הטיילור של $f$ סביב $0$ הוא טור האפס.'
-    order: [form, lim, step, done]
+      - id: radius
+        label: 'לטור הנגזרות אותו רדיוס $R$, כי $\sqrt[n]{n}\to1$ ולכן $\limsup\sqrt[n]{n|a_n|}=\limsup\sqrt[n]{|a_n|}$.'
+      - id: point
+        label: 'תהי $x_1\in(-R,R)$, ונבחר $r$ עם $|x_1|<r<R$; הקטע $[-r,r]$ סגור ומוכל בקטע $(-R,R)$ של **שני** הטורים.'
+      - id: uniform
+        label: 'לכן טור הנגזרות מתכנס במידה שווה ב-$[-r,r]$, וגם הטור עצמו מתכנס בנקודה $0$.'
+      - id: theorem
+        label: 'לפי משפט 5.3.3 (גזירה איבר-איבר של טור), $f$ גזירה ב-$[-r,r]$ ו-$f''=\sum na_nx^{n-1}$ שם, ובפרט בנקודה הפנימית $x_1$.'
+      - id: induct
+        label: '$f''$ היא שוב סכום של טור חזקות עם רדיוס $R$, ובאינדוקציה $f$ גזירה אינסוף פעמים.'
+    order: [radius, point, uniform, theorem, induct]
     correctFeedback: >-
-      נכון. השלב השני משתמש בצורה שבשלב הראשון, והאינדוקציה משתמשת בגבול שבשלב השני.
+      נכון. שימו לב לבחירת $r$: היא מאפשרת להשתמש בהתכנסות במידה שווה שמתקבלת רק בקטעים סגורים בפנים.
     wrongFeedback: >-
-      את הנגזרות באפס מחשבים מהגדרת הנגזרת, ולשם כך צריך קודם את הצורה של $f^{(n)}(x)$ מחוץ לאפס, ואחריה את הגבול
-      של $\frac1hf^{(n)}(h)$.
+      משפט הגזירה איבר-איבר דורש התכנסות במידה שווה של טור הנגזרות. קודם צריך את הרדיוס שלו, אחר כך בוחרים
+      נקודה וקטע סגור סביבה שמוכל בקטע ההתכנסות של שני הטורים, ורק אז מפעילים את המשפט.
 
-  - id: Q-6.4-small-radius
-    type: twotier
-    objectives: [OBJ-6.4-1, OBJ-6.4-3]
+  - id: Q-6.4-sum-n2
+    type: expr
+    objectives: [OBJ-6.4-1, OBJ-6.4-2]
     level: exam
-    qualitative: true
     prompt: >-
-      נכון או לא נכון: $g(x)=\frac{1}{1+x^2}$ גזירה אינסוף פעמים בכל הישר, ולכן טור הטיילור שלה סביב $0$ מתכנס
-      בכל הישר.
-    choices:
-      - text: לא נכון
-        correct: true
+      מצאו נוסחה סגורה ל-$\sum_{n=1}^{\infty}n^2x^n$ בקטע $(-1,1)$ (במשתנה x).
+    answer: 'x*(1+x)/(1-x)^3'
+    answerTex: '$\sum_{n=1}^{\infty}n^2x^n=\frac{x(1+x)}{(1-x)^3}$'
+    variables: [x]
+    domain: [-0.9, 0.9]
+    correctFeedback: >-
+      נכון. $\sum n^2x^n=x\frac{d}{dx}\sum nx^n=x\frac{d}{dx}\frac{x}{(1-x)^2}=x\cdot\frac{1+x}{(1-x)^3}$. כל גזירה
+      מותרת בתוך הקטע, כי לטור הנגזרות אותו רדיוס $1$. בדיקה: ב-$x=\frac12$ מתקבל $6=\sum\frac{n^2}{2^n}$.
+    wrongFeedback: >-
+      הפעילו פעמיים את הפעולה "גזרו ואז כפלו ב-$x$" על $\frac{1}{1-x}$.
+    commonWrong:
+      - expr: '(1+x)/(1-x)^3'
         feedback: >-
-          נכון. טור הטיילור הוא $\sum(-1)^nx^{2n}$, ורדיוס ההתכנסות שלו $1$.
-      - text: נכון
+          זה $\sum n^2x^{n-1}$: אחרי הגזירה השנייה צריך שוב לכפול ב-$x$.
+        misconception: MC-c6-derivative-index-shift
+      - expr: '2/(1-x)^3'
         feedback: >-
-          ב-$x=2$ האיבר הכללי $(-1)^n4^n$ אינו שואף לאפס. החלקות בכל הישר אינה מבטיחה רדיוס אינסופי.
-        misconception: MC-c6-smooth-on-R-means-R-infinite
-    reasons:
-      - text: 'ב-$(-1,1)$, $g(x)=\sum(-1)^nx^{2n}$ (טור הנדסי); לפי יחידות הפיתוח זה טור הטיילור, וב-$|x|\ge1$ האיבר הכללי אינו שואף לאפס'
-        correct: true
-        feedback: >-
-          בדיוק. (הסיבה העמוקה נמצאת במספרים המרוכבים: ל-$\frac{1}{1+z^2}$ יש "בעיה" ב-$z=\pm i$, במרחק $1$ מהאפס.)
-      - text: 'הנגזרות של $g$ חסומות במשותף, ולכן השארית שואפת לאפס בכל הישר'
-        feedback: >-
-          הנגזרות של $g$ באפס הן $g^{(2n)}(0)=(-1)^n(2n)!$, והן אינן חסומות במשותף.
-        misconception: MC-c6-smooth-on-R-means-R-infinite
-      - text: 'כל פונקציה רציונלית שמוגדרת בכל הישר היא אנליטית עם רדיוס אינסופי'
-        feedback: >-
-          $\frac1{1+x^2}$ עצמה מפריכה את זה: מוגדרת בכל הישר, ורדיוס הטור סביב $0$ הוא $1$.
-        misconception: MC-c6-smooth-on-R-means-R-infinite
+          $\frac{2}{(1-x)^3}$ הוא הנגזרת השנייה של $\frac{1}{1-x}$, כלומר $\sum n(n-1)x^{n-2}$, לא $\sum n^2x^n$.
+        misconception: MC-c6-derivative-index-shift
 
-  - id: Q-6.4-which-equal
-    type: multi
-    objectives: [OBJ-6.4-2, OBJ-6.4-3]
+  - id: Q-6.4-log-partial-fractions
+    type: numeric
+    objectives: [OBJ-6.4-2]
     level: exam
-    qualitative: true
     prompt: >-
-      אילו מהפונקציות הבאות שוות לטור הטיילור שלהן סביב $0$ **בכל הישר**? סמנו את כולן.
-    choices:
-      - text: '$e^x$'
-        correct: true
+      חשבו את $\sum_{n=1}^{\infty}\frac{1}{n(n+2)2^n}$ בעזרת הטור של הלוגריתם (טענה 6.4.4). תשובה מדויקת (למשל בכתיב 3pi/8,
+      ln(5)/2, 2sqrt(3) או e-1).
+    answer: 0.210279229160
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac54-\frac32\ln2$. פירוק לשברים: $\frac{1}{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right)$. מטענה 6.4.4 עם
+      $-x$ במקום $x$: $\sum_{n\ge1}\frac{x^n}{n}=-\ln(1-x)$ לכל $|x|<1$, וב-$x=\frac12$ זה $\ln2$. ובהזזה $m=n+2$:
+      $\sum_{n\ge1}\frac{x^n}{n+2}=\frac{1}{x^2}\sum_{m\ge3}\frac{x^m}{m}=\frac{1}{x^2}\left(-\ln(1-x)-x-\frac{x^2}{2}\right)$,
+      וב-$x=\frac12$ זה $4\ln2-\frac52$. לכן הסכום $\frac12\left(\ln2-4\ln2+\frac52\right)=\frac54-\frac32\ln2\approx0.2103$.
+      שני הטורים מתכנסים, ולכן מותר לחסר אותם איבר-איבר.
+    wrongFeedback: >-
+      פרקו $\frac{1}{n(n+2)}$ לשני שברים. את $\sum\frac{x^n}{n}$ ואת $\sum\frac{x^n}{n+2}$ קחו מהטור של $\ln(1-x)$, ובשני
+      בדקו מאיזה $m$ מתחיל הטור אחרי ההזזה $m=n+2$.
+    commonWrong:
+      - value: -1.03972077084
         feedback: >-
-          נכון. בכל קטע $(-r,r)$ כל הנגזרות חסומות ב-$e^r$, ולכן השארית שואפת לאפס.
-      - text: '$\cos(2x)$'
-        correct: true
+          $-\frac32\ln2$, מספר שלילי לסכום של איברים חיוביים: כתבתם $\sum_{n\ge1}\frac{x^n}{n+2}=\frac{-\ln(1-x)}{x^2}$, אבל
+          אחרי ההזזה $m=n+2$ הטור מתחיל ב-$m=3$, וצריך להוריד את האיברים $m=1,2$, כלומר $x+\frac{x^2}{2}$.
+        misconception: MC-c6-derivative-index-shift
+      - value: -0.0397207708399
         feedback: >-
-          נכון. $|g^{(n)}(x)|\le2^n$, ולכן $|R_n(x)|\le\frac{(2|x|)^{n+1}}{(n+1)!}\to0$.
-      - text: '$x^3-2x$'
-        correct: true
+          $1-\frac32\ln2$: הורדתם את האיבר $m=1$ אבל לא את $m=2$. הטור $\sum_{m\ge3}\frac{x^m}{m}$ חסר גם את $\frac{x^2}{2}$.
+        misconception: MC-c6-derivative-index-shift
+      - value: 0.42055845832
         feedback: >-
-          נכון. לפולינום טור הטיילור הוא הפולינום עצמו (כל הנגזרות מסדר $4$ ומעלה מתאפסות).
-      - text: '$\frac{1}{1+x^2}$'
-        feedback: >-
-          רדיוס ההתכנסות של הטור שלה $1$, ולכן ב-$|x|>1$ הטור מתבדר.
-        misconception: MC-c6-smooth-on-R-means-R-infinite
-      - text: '$e^{-1/x^2}$ (עם $0$ באפס)'
-        feedback: >-
-          טור הטיילור שלה הוא אפס, והיא חיובית מחוץ לאפס.
-        misconception: MC-c6-smooth-is-analytic
-      - text: '$|x|^3$'
-        feedback: >-
-          היא אינה גזירה שלוש פעמים באפס: $(|x|^3)''=6|x|$, שאינה גזירה ב-$0$. לכן אין לה טור טיילור באפס כלל.
+          $\frac52-3\ln2$, פי שניים מהתשובה: $\frac1n-\frac1{n+2}=\frac{2}{n(n+2)}$, ולכן בפירוק יש גורם $\frac12$.

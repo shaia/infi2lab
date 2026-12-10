@@ -24,7 +24,7 @@ questions:
 
   - id: Q-6-review-02
     type: mc
-    objectives: [OBJ-6.1-2, OBJ-6.1-3]
+    objectives: [OBJ-6.2-1, OBJ-6.2-2]
     level: basic
     prompt: >-
       מהו קטע ההתכנסות של $\sum_{n=1}^{\infty}\frac{(x+1)^n}{\sqrt n}$?
@@ -46,11 +46,11 @@ questions:
           ב-$x=0$ הטור $\sum\frac{1}{\sqrt n}$ מתבדר: $p=\frac12\le1$.
         misconception: MC-c6-endpoints-alike
     hints:
-      - 'חזרו לשיעור 6.1: בדיקת הקצוות, כל קצה לבד.'
+      - 'חזרו לשיעור 6.2: בדיקת הקצוות, כל קצה לבד.'
 
   - id: Q-6-review-03
     type: numeric
-    objectives: [OBJ-6.2-3, OBJ-6.5-3]
+    objectives: [OBJ-6.4-2, OBJ-6.7-2]
     level: basic
     prompt: >-
       חשבו את $\sum_{n=1}^{\infty}\frac{1}{n\,3^n}$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
@@ -70,11 +70,11 @@ questions:
         feedback: >-
           $\frac12=\sum\frac1{3^n}$, בלי החלוקה ב-$n$. את ה-$\frac1n$ נותנת אינטגרציה של הטור ההנדסי.
     hints:
-      - 'חזרו לשיעור 6.2: אינטגרציה איבר-איבר של הטור ההנדסי.'
+      - 'חזרו לשיעור 6.4: אינטגרציה איבר-איבר של הטור ההנדסי.'
 
   - id: Q-6-review-04
     type: mc
-    objectives: [OBJ-6.4-1]
+    objectives: [OBJ-6.6-1]
     level: basic
     qualitative: true
     prompt: >-
@@ -95,11 +95,11 @@ questions:
           חסרה העצרת: המקדם הוא $\frac{f^{(n)}(1)}{n!}$.
         misconception: MC-c6-coef-is-derivative
     hints:
-      - 'חזרו לשיעור 6.4: הגדרת טור טיילור סביב נקודה כלשהי.'
+      - 'חזרו לשיעור 6.6: הגדרת טור טיילור סביב נקודה כלשהי.'
 
   - id: Q-6-review-05
     type: numeric
-    objectives: [OBJ-6.4-1, OBJ-6.5-1]
+    objectives: [OBJ-6.6-1, OBJ-6.7-1]
     level: basic
     prompt: >-
       מהו המקדם של $x^4$ בטור החזקות של $e^x\cos x$ סביב $0$? תשובה מדויקת (שבר מותר).
@@ -119,11 +119,11 @@ questions:
           $-4$ הוא הנגזרת הרביעית באפס, $4!\cdot\left(-\frac16\right)$. השאלה שואלת על המקדם.
         misconception: MC-c6-coef-is-derivative
     hints:
-      - 'חזרו לשיעור 6.5: מכפלה של פיתוחים (ומשפט מרטנס מאינפי 1).'
+      - 'חזרו לשיעור 6.7: מכפלה של פיתוחים (טענה 6.7.2 (ג); מסקנה 3.10.4 באינפי 1).'
 
   - id: Q-6-review-06
     type: twotier
-    objectives: [OBJ-6.2-1, OBJ-4.3-3]
+    objectives: [OBJ-6.3-1, OBJ-4.3-3]
     level: mid
     qualitative: true
     prompt: >-
@@ -141,7 +141,7 @@ questions:
       - text: 'לכל $x_0\in(-1,1)$ יש $r$ עם $|x_0|<r<1$; ב-$[-r,r]$ ההתכנסות במידה שווה, ולכן הסכום רציף שם, ובפרט ב-$x_0$'
         correct: true
         feedback: >-
-          בדיוק: התכנסות במידה שווה בקטעים סגורים בפנים (שיעור 6.2), וגבול במידה שווה של רציפות רציף (שיעור 4.3).
+          בדיוק: התכנסות במידה שווה בקטעים סגורים בפנים (שיעור 6.3), וגבול במידה שווה של רציפות רציף (שיעור 4.3).
       - text: 'הטור מתכנס במידה שווה בכל $(-1,1)$'
         feedback: >-
           לא בהכרח: $\sum x^n$ אינו מתכנס במידה שווה ב-$(-1,1)$. ובכל זאת סכומו $\frac{1}{1-x}$ רציף שם.
@@ -151,11 +151,11 @@ questions:
           לא נכון לטורי פונקציות באופן כללי: $\sum_{n\ge0}\left(x^{n+1}-x^n\right)$ ב-$[0,1]$ הוא טלסקופי, וסכומו $-1$
           ב-$[0,1)$ ו-$0$ ב-$x=1$.
     hints:
-      - 'חזרו לשיעור 6.2, ולשיעור 4.3: רציפות של גבול במידה שווה.'
+      - 'חזרו לשיעור 6.3, ולשיעור 4.3: רציפות של גבול במידה שווה.'
 
   - id: Q-6-review-07
     type: twotier
-    objectives: [OBJ-6.2-1, OBJ-6.3-1]
+    objectives: [OBJ-6.3-1, OBJ-6.5-1]
     level: mid
     qualitative: true
     prompt: >-
@@ -182,11 +182,11 @@ questions:
         feedback: >-
           החסם נכון, אבל $\sum\frac1n$ מתבדר, ולכן הוא אינו מוכיח דבר.
     hints:
-      - 'חזרו לשיעור 6.3: משפט אבל נותן התכנסות במידה שווה עד הקצה.'
+      - 'חזרו לשיעור 6.5: משפט אבל נותן התכנסות במידה שווה עד הקצה.'
 
   - id: Q-6-review-08
     type: numeric
-    objectives: [OBJ-6.4-1, OBJ-6.5-1]
+    objectives: [OBJ-6.6-1, OBJ-6.7-1]
     level: mid
     prompt: >-
       תהי $f(x)=e^{x^2}$. חשבו את $f^{(6)}(0)$ בעזרת טור.
@@ -206,11 +206,11 @@ questions:
         feedback: >-
           $\frac{1}{720}=\frac{1}{6!}$ הוא המקדם של $x^6$ ב-$e^x$, לא ב-$e^{x^2}$.
     hints:
-      - 'חזרו לשיעור 6.4: המקדם הוא $\frac{f^{(n)}(0)}{n!}$.'
+      - 'חזרו לשיעור 6.6: המקדם הוא $\frac{f^{(n)}(0)}{n!}$.'
 
   - id: Q-6-review-09
     type: expr
-    objectives: [OBJ-6.2-3]
+    objectives: [OBJ-6.4-2]
     level: mid
     prompt: >-
       מצאו נוסחה סגורה ל-$\sum_{k=0}^{\infty}\frac{x^{2k+1}}{2k+1}$ בקטע $(-1,1)$ (במשתנה x).
@@ -234,11 +234,11 @@ questions:
         feedback: >-
           $\arctan x=\sum\frac{(-1)^kx^{2k+1}}{2k+1}$ עם סימנים מתחלפים. כאן כל הסימנים חיוביים.
     hints:
-      - 'חזרו לשיעור 6.2: גזירה ואינטגרציה איבר-איבר של טור הנדסי.'
+      - 'חזרו לשיעור 6.4: גזירה ואינטגרציה איבר-איבר של טור הנדסי.'
 
   - id: Q-6-review-10
     type: numeric
-    objectives: [OBJ-6.5-3]
+    objectives: [OBJ-6.7-2]
     level: mid
     prompt: >-
       חשבו את $\lim_{x\to0}\frac{\ln(1+x)-x+\frac{x^2}{2}}{x^3}$. תשובה מדויקת (שבר מותר).
@@ -259,11 +259,11 @@ questions:
           היא $2$.)
         misconception: MC-c6-coef-is-derivative
     hints:
-      - 'חזרו לשיעור 6.5: חישוב גבולות בעזרת פיתוחים.'
+      - 'חזרו לשיעור 6.7: חישוב גבולות בעזרת פיתוחים.'
 
   - id: Q-6-review-11
     type: multi
-    objectives: [OBJ-6.2-1, OBJ-6.3-1, OBJ-5.1-2]
+    objectives: [OBJ-6.3-1, OBJ-6.5-1, OBJ-5.1-2]
     level: mid
     qualitative: true
     prompt: >-
@@ -289,14 +289,14 @@ questions:
         feedback: >-
           הרדיוס $1$, ובקצוות האיבר הכללי $n(\pm1)^n$ אינו שואף לאפס.
     hints:
-      - 'חזרו לשיעורים 6.2 ו-6.3, ולמבחן ה-M משיעור 5.1.'
+      - 'חזרו לשיעורים 6.3 ו-6.5, ולמבחן ה-M משיעור 5.1.'
 
   - id: Q-6-review-12
     type: numeric
-    objectives: [OBJ-6.3-2]
+    objectives: [OBJ-6.5-2]
     level: exam
     prompt: >-
-      חשבו את $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n(n+1)}$. תשובה מדויקת (אפשר להקליד למשל 2*ln(2)-1).
+      חשבו את $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n(n+1)}$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
     answer: 0.386294361120
     tolerance: 0.001
     correctFeedback: >-
@@ -313,11 +313,11 @@ questions:
           $\ln2-\ln2$: שני הטורים אינם שווים, כי ב-$\sum\frac{(-1)^{n+1}}{n+1}$ האינדקס מוזז, והסימן של כל איבר
           מתהפך.
     hints:
-      - 'חזרו לשיעור 6.3: הסכום של הטור ההרמוני המתחלף.'
+      - 'חזרו לשיעור 6.5: הסכום של הטור ההרמוני המתחלף.'
 
   - id: Q-6-review-13
     type: twotier
-    objectives: [OBJ-6.3-1, OBJ-6.2-3, OBJ-1.5-1]
+    objectives: [OBJ-6.5-1, OBJ-6.4-2, OBJ-1.5-1]
     level: exam
     qualitative: true
     prompt: >-
@@ -341,17 +341,17 @@ questions:
       - text: 'ל-$r<1$: $\int_0^r\frac{dx}{1+x}=\sum\frac{(-1)^nr^{n+1}}{n+1}$ (במידה שווה ב-$[0,r]$); כש-$r\to1^-$ האגף השמאלי שואף ל-$\int_0^1$ (רציפות הפונקציה הצוברת) והימני לסכום ב-$1$ (משפט אבל)'
         correct: true
         feedback: >-
-          בדיוק: שיעור 6.2 בפנים, שיעור 6.3 בקצה, ורציפות של $F(r)=\int_0^r$ (שיעור 1.5).
+          בדיוק: שיעור 6.3 בפנים, שיעור 6.5 בקצה, ורציפות של $F(r)=\int_0^r$ (שיעור 1.5).
       - text: 'כל טור חזקות מותר לבצע עליו אינטגרציה איבר-איבר בכל קטע ההתכנסות'
         feedback: >-
           רק בקטעים סגורים בתוך הקטע הפתוח, שם ההתכנסות במידה שווה. בקצה צריך את משפט אבל.
         misconception: MC-c6-uniform-on-open-interval
     hints:
-      - 'חזרו לשיעור 6.3 (משפט אבל), ולשיעור 1.5: הפונקציה הצוברת רציפה.'
+      - 'חזרו לשיעור 6.5 (משפט אבל), ולשיעור 1.5: הפונקציה הצוברת רציפה.'
 
   - id: Q-6-review-14
     type: twotier
-    objectives: [OBJ-6.4-3]
+    objectives: [OBJ-6.6-3]
     level: exam
     qualitative: true
     prompt: >-
@@ -378,4 +378,39 @@ questions:
           זה מראה רק שהטור מתכנס, לא שהוא מתכנס ל-$f$. בלי הערכת השארית $e^{-1/x^2}$ הייתה דוגמה נגדית.
         misconception: MC-c6-convergence-is-equality
     hints:
-      - 'חזרו לשיעור 6.4: השארית שואפת לאפס, ונוסחת טיילור עם שארית מאינפי 1.'
+      - 'חזרו לשיעור 6.6: השארית שואפת לאפס, ונוסחת טיילור עם שארית מאינפי 1.'
+  - id: Q-6-review-15
+    type: twotier
+    objectives: [OBJ-6.8-1, OBJ-6.2-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: לכל $x$ עם $|x|<1$ מתקיים
+      $\left(1+4x^2\right)^{1/3}=\sum_{k=0}^{\infty}\binom{1/3}{k}4^kx^{2k}$.
+    choices:
+      - text: נכון
+        feedback: >-
+          לא. הטור הבינומי נכון רק כשהמשתנה שמציבים בו נמצא ב-$(-1,1)$. כאן מציבים $y=4x^2$, ובנקודה $x=0.6$, למשל,
+          $y=1.44>1$, והטור $\sum\binom{1/3}{k}y^k$ מתבדר שם (טענה 6.8.2: הרדיוס $1$, כי $\frac13$ אינו טבעי).
+        misconception: MC-c6-substitution-radius
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. השוויון נכון כש-$4x^2<1$, כלומר $|x|<\frac12$ (משפט 6.8.3 בהצבה $y=4x^2$), והרדיוס של הטור במשתנה
+          $x$ הוא $\frac12$ (טענה 6.2.3). ב-$\frac12<|x|<1$ הטור מתבדר (האיברים אינם שואפים לאפס), אף שהפונקציה
+          מוגדרת שם.
+    reasons:
+      - text: 'בהצבה $y=4x^2$ הטור מתכנס לפונקציה כש-$|x|<\frac12$ ומתבדר כש-$|x|>\frac12$: הרדיוס במשתנה $x$ הוא $\frac12$'
+        correct: true
+        feedback: >-
+          בדיוק. הצבה של $cx^k$ משנה את הרדיוס: $\left(\frac{R}{|c|}\right)^{1/k}=\left(\frac14\right)^{1/2}=\frac12$.
+      - text: 'לטור בינומי תמיד רדיוס $1$, ולכן השוויון נכון לכל $|x|<1$'
+        feedback: >-
+          הרדיוס $1$ הוא של $\sum\binom{\alpha}{k}y^k$ במשתנה $y$. אחרי הצבה של $4x^2$ הרדיוס במשתנה $x$ אחר.
+        misconception: MC-c6-substitution-radius
+      - text: 'הטור הבינומי נכון רק לחזקה טבעית, ו-$\frac13$ אינו טבעי'
+        feedback: >-
+          לא: משפט 6.8.3 נכון לכל $\alpha$ ממשי ב-$(-1,1)$. כשהחזקה טבעית הטור הוא פולינום ונכון בכל הישר.
+        misconception: MC-c6-binomial-coefficient
+    hints:
+      - 'חזרו לשיעור 6.8 (הטור הבינומי ואיפה הוא נכון), ולשיעור 6.2: הצבה משנה את הרדיוס.'

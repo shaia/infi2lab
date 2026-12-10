@@ -1,0 +1,26 @@
+# Misconceptions first detected in lesson 6.8 (the binomial series). Anchors point at element ids of lesson 6.8.
+# MC-c6-binomial-coefficient moved here from the pre-split lesson (old 6.5); its truth does not quote 1/16, the key of
+# Q-6.8-sqrt-coefficient: its example is alpha = 1/3, k = 3 (5/81, sympy).
+- id: MC-c6-binomial-coefficient
+  title: מחשבים מקדם בינומי מוכלל כמו מקדם בינומי רגיל, או מאבדים סימן
+  belief: >-
+    המקדם של $x^3$ ב-$\sqrt[3]{1+x}$ הוא $\frac{(1/3)^3}{3!}$, או שכל המקדמים של $\sqrt{1+x}$ חיוביים.
+  truth: >-
+    $\binom{\alpha}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$: הגורמים יורדים באחד בכל צעד. ל-$\alpha=\frac13$,
+    $k=3$: $\frac{\frac13\cdot\left(-\frac23\right)\cdot\left(-\frac53\right)}{6}=\frac{5}{81}$, ולא $\frac{1}{162}$. ול-$\alpha=\frac12$,
+    $k=2$: $\binom{1/2}{2}=\frac{\frac12\cdot\left(-\frac12\right)}{2}$, שהוא $-\frac18$, שלילי.
+  remedy: { lesson: '6.8', anchor: 'binomial-coefficient', label: 'המקדם הבינומי המוכלל' }
+
+# Added 2026-12-10 (second-round fix) for the distractors "1/2" and "|C(α,k)| ≤ 1, so R = ∞" of Q-6.8-binomial-radius.
+# Its truth states the mechanism (the ratio formula) without the bank's key.
+- id: MC-c6-binomial-radius-from-alpha
+  title: קובעים את רדיוס הטור הבינומי מהמעריך או מגודל המקדמים
+  belief: >-
+    רדיוס ההתכנסות של $\sum_k\binom{\alpha}{k}x^k$ תלוי ב-$\alpha$ (למשל $R=\alpha$); או: המקדמים קטנים,
+    $\left|\binom{\alpha}{k}\right|\le1$, ולכן הטור מתכנס בכל הישר.
+  truth: >-
+    את הרדיוס קובע הקצב שבו המקדמים מתנהגים כש-$k\to\infty$, לא המעריך עצמו ולא חסם עליהם. מקדמים חסומים,
+    $|a_k|\le M$, נותנים רק $R\ge1$ (השוואה לטור הנדסי): לטור $\sum x^k$ כל המקדמים $1$, והוא מתבדר ב-$x=1$. בטור
+    הבינומי עם $\alpha\notin\{0,1,2,\dots\}$ (אז כל המקדמים שונים מאפס) נוסחת הצעד נותנת $\left|\frac{\binom{\alpha}{k+1}}{\binom{\alpha}{k}}\right|=\frac{|\alpha-k|}{k+1}$, ולגבול של
+    המנה הזו כש-$k\to\infty$ אין שום תלות ב-$\alpha$; את הרדיוס נותנת נוסחת המנה (מסקנה 6.2.1).
+  remedy: { lesson: '6.8', anchor: 'binomial-radius', label: 'טענה 6.8.2: רדיוס הטור הבינומי' }

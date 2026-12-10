@@ -1,0 +1,23 @@
+# Terms first defined in lesson 6.8 (the binomial series). Moved from the pre-split lesson (old 6.5).
+- id: generalized-binomial-coefficient
+  term: המקדם הבינומי המוכלל
+  en: generalized binomial coefficient
+  symbol: '\binom{\alpha}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}'
+  definition: >-
+    לכל $\alpha\in\mathbb{R}$ ולכל $k\ge0$ שלם, $\binom{\alpha}{0}=1$ ו-$\binom{\alpha}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$:
+    מכפלה של $k$ גורמים שיורדים באחד בכל צעד, חלקי $k!$ (הגדרה 6.8.1). נוסחת הצעד:
+    $\binom{\alpha}{k+1}=\binom{\alpha}{k}\cdot\frac{\alpha-k}{k+1}$. כש-$\alpha$ טבעי או אפס זה המקדם הבינומי הרגיל,
+    והוא מתאפס לכל $k>\alpha$; אחרת אף מקדם אינו מתאפס. אלה המקדמים של הטור הבינומי.
+  reject: []
+  lesson: '6.8'
+- id: binomial-series
+  term: הטור הבינומי
+  en: binomial series
+  symbol: '\sum_{k=0}^{\infty}\binom{\alpha}{k}x^k'
+  definition: >-
+    לכל $\alpha$ ממשי, הטור $\sum_{k=0}^{\infty}\binom{\alpha}{k}x^k$ עם המקדם הבינומי המוכלל
+    $\binom{\alpha}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$ (ו-$\binom{\alpha}{0}=1$). אם $\alpha$ אינו
+    מספר טבעי או אפס, רדיוס ההתכנסות שלו $1$ (טענה 6.8.2), וב-$(-1,1)$ סכומו $(1+x)^\alpha$ (משפט 6.8.3, הטור הבינומי
+    של ניוטון). אם $\alpha$ טבעי או אפס, הטור הוא פולינום, הבינום של ניוטון, ושווה ל-$(1+x)^\alpha$ בכל הישר.
+  reject: []
+  lesson: '6.8'

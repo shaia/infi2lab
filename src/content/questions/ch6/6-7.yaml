@@ -1,0 +1,286 @@
+# Lesson 6.7 — expansions of the elementary functions (split from the pre-split lesson 6.5 on 2026-12-10).
+# Objectives (src/course.ts):
+#   OBJ-6.7-1  expand exp, sin, cos, log and arctan, and say where each expansion holds
+#   OBJ-6.7-2  use expansions to compute limits, integrals and sums of numerical series
+# Keys recomputed in screens/tools/recompute-ch6.py (pre-split) and again with sympy on 2026-12-10 (scratchpad w78).
+# Q-6.7-harmonic-sum (second round, 2026-12-10, mpmath, scratchpad w67.py): sum H_n/2^n = 2 ln 2 = 1.3862944;
+# commonWrong ln 2 (geometric factor from n = 1 gives H_{n-1}) and 2 ln(3/2) = 0.8109302 (ln(1+x) for -ln(1-x)).
+chapter: 6
+questions:
+  - id: Q-6.7-ln-where
+    type: mc
+    objectives: [OBJ-6.7-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      באיזו קבוצה בדיוק מתקיים $\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}x^n}{n}$?
+    choices:
+      - text: '$(-1,1]$'
+        correct: true
+        feedback: >-
+          נכון. ב-$(-1,1)$ מאינטגרציה איבר-איבר של הטור ההנדסי; ב-$x=1$ הטור מתכנס (לייבניץ) ומשפט אבל נותן
+          $\ln2$; ב-$x=-1$ הטור הוא מינוס הטור ההרמוני ומתבדר, וגם $\ln0$ אינו מוגדר; וב-$|x|>1$ האיבר הכללי אינו
+          שואף לאפס.
+      - text: '$(-1,\infty)$'
+        feedback: >-
+          שם מוגדר הלוגריתם, אבל הטור מתבדר לכל $x>1$: $\frac{x^n}{n}\to\infty$. פיתוח נכון רק במקום שבו הטור מתכנס
+          לפונקציה.
+        misconception: MC-c6-expansion-where-defined
+      - text: '$(-1,1)$'
+        feedback: >-
+          חסר הקצה $x=1$: שם הטור מתכנס, ולפי משפט אבל השוויון נשמר (שיעור 6.5).
+        misconception: MC-c6-endpoints-alike
+      - text: '$[-1,1]$'
+        feedback: >-
+          ב-$x=-1$ הטור הוא $-\sum\frac1n$, שמתבדר, ו-$\ln(1+x)$ אינו מוגדר שם.
+        misconception: MC-c6-endpoints-alike
+
+  - id: Q-6.7-cos-square
+    type: expr
+    objectives: [OBJ-6.7-1]
+    level: basic
+    prompt: >-
+      כתבו את פולינום הטיילור מסדר $6$ של $\cos\left(x^2\right)$ סביב $0$ (במשתנה x), בעזרת הטור של $\cos$.
+    answer: '1 - x^4/2'
+    answerTex: '$T_6(x)=1-\frac{x^4}{2}$'
+    variables: [x]
+    domain: [-1, 1]
+    correctFeedback: >-
+      נכון. $\cos t=1-\frac{t^2}{2}+\frac{t^4}{24}-\dots$, ובהצבה $t=x^2$: $1-\frac{x^4}{2}+\frac{x^8}{24}-\dots$. עד
+      חזקה $6$ נשארים שני האיברים הראשונים; לפי יחידות הפיתוח זה טור הטיילור של $\cos(x^2)$.
+    wrongFeedback: >-
+      הציבו $t=x^2$ בטור של $\cos t$ ושמרו רק חזקות של $x$ עד $6$.
+    commonWrong:
+      - expr: '1 - x^2/2 + x^4/24 - x^6/720'
+        feedback: >-
+          זה $T_6$ של $\cos x$. כאן מציבים $x^2$ במקום $t$, וכל חזקה מוכפלת.
+      - expr: '1 - x^4/2 + x^8/24'
+        feedback: >-
+          האיבר $\frac{x^8}{24}$ ממעלה $8$, ולכן אינו שייך לפולינום מסדר $6$.
+
+  - id: Q-6.7-limit-sin
+    type: numeric
+    objectives: [OBJ-6.7-2]
+    level: basic
+    prompt: >-
+      חשבו את $\lim_{x\to0}\frac{\sin x-x+\frac{x^3}{6}}{x^5}$. תשובה מדויקת (שבר מותר).
+    answer: 0.00833333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac1{120}$. $\sin x-x+\frac{x^3}{6}=\frac{x^5}{120}-\frac{x^7}{5040}+\dots$, ולפי טענה 6.7.3 (עם $k=5$) הגבול
+      הוא המקדם של $x^5$.
+    wrongFeedback: >-
+      כתבו את הטור של $\sin x$; שני האיברים הראשונים מתבטלים.
+    commonWrong:
+      - value: -0.00833333333333
+        feedback: >-
+          הסימנים בטור של $\sin$ מתחלפים: $x-\frac{x^3}{6}+\frac{x^5}{120}$, והאיבר עם $x^5$ חיובי.
+      - value: 0.166666666667
+        feedback: >-
+          $\frac16$ הוא המקדם של $x^3$, שכבר בוטל במונה. האיבר הראשון שנשאר הוא $\frac{x^5}{5!}$.
+
+  - id: Q-6.7-sum-cos1
+    type: numeric
+    objectives: [OBJ-6.7-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      חשבו את $\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k)!}$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3), e-1 או sin(2)).
+    answer: 0.540302305868
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\cos1$: זה הטור של $\cos x=\sum\frac{(-1)^kx^{2k}}{(2k)!}$ בנקודה $x=1$, והפיתוח נכון בכל הישר.
+    wrongFeedback: >-
+      איזו פונקציה אלמנטרית יש לה טור עם $(2k)!$ במכנה וסימנים מתחלפים?
+    commonWrong:
+      - value: 0.841470984808
+        feedback: >-
+          $\sin1$ הוא סכום הטור עם $(2k+1)!$. כאן החזקות זוגיות: זה $\cos$.
+      - value: 0.367879441171
+        feedback: >-
+          $e^{-1}=\sum\frac{(-1)^n}{n!}$ על כל ה-$n$. כאן רק ה-$n$ הזוגיים.
+
+  - id: Q-6.7-exp-sin
+    type: expr
+    objectives: [OBJ-6.7-1]
+    level: mid
+    prompt: >-
+      כתבו את פולינום הטיילור מסדר $4$ של $e^x\sin x$ סביב $0$ (במשתנה x), בעזרת מכפלת הטורים.
+    answer: 'x + x^2 + x^3/3'
+    answerTex: '$T_4(x)=x+x^2+\frac{x^3}{3}$'
+    variables: [x]
+    domain: [-1, 1]
+    correctFeedback: >-
+      נכון. $\left(1+x+\frac{x^2}{2}+\frac{x^3}{6}+\dots\right)\left(x-\frac{x^3}{6}+\dots\right)$: המקדם של $x^3$
+      הוא $\frac12-\frac16=\frac13$, ושל $x^4$ הוא $\frac16-\frac16=0$. בתוך הרדיוס שני הטורים מתכנסים בהחלט,
+      ומכפלת קושי שלהם מתכנסת למכפלה (טענה 6.7.2 (ג), שנשענת על משפט קושי: אינפי 1, מסקנה 3.10.4).
+    wrongFeedback: >-
+      כפלו את שני הטורים ואספו את המקדמים של $x^1,\dots,x^4$ לפי מכפלת קושי.
+    commonWrong:
+      - expr: 'x + x^2 + x^3/2'
+        feedback: >-
+          המקדם של $x^3$ מקבל שתי תרומות: $\frac{x^2}{2}\cdot x$ ו-$1\cdot\left(-\frac{x^3}{6}\right)$. שכחתם את
+          השנייה.
+      - expr: 'x + x^2 + x^3/3 - x^4/6'
+        feedback: >-
+          ל-$x^4$ יש שתי תרומות שמבטלות זו את זו: $\frac{x^3}{6}\cdot x$ ו-$x\cdot\left(-\frac{x^3}{6}\right)$.
+
+  - id: Q-6.7-exp-equality
+    type: twotier
+    objectives: [OBJ-6.7-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: $e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ לכל $x\in\mathbb{R}$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. אבל שימו לב לנימוק: מה שמוכיח את השוויון הוא השארית, לא רדיוס ההתכנסות.
+      - text: 'לא נכון, השוויון נכון רק ב-$(-1,1)$'
+        feedback: >-
+          $(-1,1)$ הוא הקבוצה שבה נכון הפיתוח של $\frac1{1-x}$ (ושל $\ln(1+x)$ בלי הקצה $1$). לאקספוננט השארית שואפת
+          לאפס לכל $x$.
+        misconception: MC-c6-expansion-where-defined
+    reasons:
+      - text: 'לפי שארית לגרנז'' $|R_n(x)|\le e^{|x|}\frac{|x|^{n+1}}{(n+1)!}\to0$ לכל $x$'
+        correct: true
+        feedback: >-
+          בדיוק. כל הנגזרות של $e^x$ הן $e^x$, ובקטע בין $0$ ל-$x$ הן חסומות ב-$e^{|x|}$.
+      - text: 'מבחן המנה נותן $R=\infty$, ולכן הטור שווה ל-$e^x$ בכל הישר'
+        feedback: >-
+          $R=\infty$ אומר שהטור מתכנס בכל נקודה, לא שהוא מתכנס ל-$e^x$. טור הטיילור של $e^{-1/x^2}$ מתכנס בכל הישר
+          ושווה לה רק באפס.
+        misconception: MC-c6-convergence-is-equality
+      - text: '$e^x$ גזירה אינסוף פעמים בכל הישר'
+        feedback: >-
+          גם $e^{-1/x^2}$ (עם $0$ באפס) גזירה אינסוף פעמים בכל הישר, ואינה שווה לטור שלה.
+        misconception: MC-c6-smooth-is-analytic
+
+  - id: Q-6.7-limit-mix
+    type: numeric
+    objectives: [OBJ-6.7-2]
+    level: mid
+    prompt: >-
+      חשבו את $\lim_{x\to0}\frac{e^{x^2}-\cos x-\frac32x^2}{x^4}$. תשובה מדויקת (שבר מותר).
+    answer: 0.458333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{11}{24}$. $e^{x^2}=1+x^2+\frac{x^4}{2}+\dots$ ו-$\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}-\dots$; ההפרש
+      $\frac32x^2+\left(\frac12-\frac1{24}\right)x^4+\dots$.
+    wrongFeedback: >-
+      פתחו את שתי הפונקציות עד $x^4$ והחסירו. האיברים עם $x^2$ מתבטלים מול $\frac32x^2$.
+    commonWrong:
+      - value: 0.541666666667
+        feedback: >-
+          $\frac{13}{24}=\frac12+\frac1{24}$: המקדם של $x^4$ ב-$\cos x$ הוא $+\frac1{24}$, ומחסירים אותו.
+      - value: 0.5
+        feedback: >-
+          זה רק המקדם של $x^4$ ב-$e^{x^2}$. גם $\cos x$ תורם איבר עם $x^4$.
+
+  - id: Q-6.7-sum-2e
+    type: numeric
+    objectives: [OBJ-6.7-2]
+    level: mid
+    prompt: >-
+      חשבו את $\sum_{n=1}^{\infty}\frac{n^2}{n!}$. תשובה מדויקת (למשל בכתיב 3pi/8, ln(5)/2, 2sqrt(3) או e-1).
+    answer: 5.43656365692
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $2e$. $\sum\frac{n^2x^n}{n!}=x\frac{d}{dx}\left(x\frac{d}{dx}e^x\right)=(x^2+x)e^x$, ובנקודה $x=1$: $2e$.
+      (בדרך אחרת: $\frac{n^2}{n!}=\frac{n}{(n-1)!}=\frac{1}{(n-2)!}+\frac{1}{(n-1)!}$.)
+    wrongFeedback: >-
+      פעלו פעמיים ב"גזרו ואז כפלו ב-$x$" על $e^x=\sum\frac{x^n}{n!}$ (גזירה איבר-איבר, שיעור 6.4), והציבו $x=1$. או
+      בלי גזירה: לכל $n\ge1$, $\frac{n^2}{n!}=\frac{n}{(n-1)!}=\frac{(n-1)+1}{(n-1)!}$.
+    commonWrong:
+      - value: 2.71828182846
+        feedback: >-
+          $e=\sum\frac{n}{n!}$. עם $n^2$ צריך עוד גזירה: $(x^2+x)e^x$.
+        misconception: MC-c6-derivative-index-shift
+      - value: 8.15484548538
+        feedback: >-
+          $3e$: ייתכן שפתחתם $(x^2+2x)e^x$. $x\frac{d}{dx}\left(xe^x\right)=x(e^x+xe^x)=(x+x^2)e^x$.
+
+  - id: Q-6.7-si-integral
+    type: numeric
+    objectives: [OBJ-6.7-2]
+    level: exam
+    prompt: >-
+      תהי $g(x)=\frac{\sin x}{x}$ ל-$x\ne0$ ו-$g(0)=1$ (ההמשך הרציף שלה לאפס). חשבו את $\int_0^1g(x)\,dx$ בעזרת טור
+      (עד ארבע ספרות אחרי הנקודה לפחות).
+    answer: 0.946083070367
+    tolerance: 0.0001
+    correctFeedback: >-
+      נכון, בערך $0.94608$. $g(x)=\sum\frac{(-1)^kx^{2k}}{(2k+1)!}$ לכל $x$ (גם ב-$0$, שם הטור שווה ל-$1=g(0)$), ולפי
+      אינטגרציה איבר-איבר (משפט 6.4.3) $\int_0^1g=\sum\frac{(-1)^k}{(2k+1)\,(2k+1)!}=1-\frac1{18}+\frac1{600}-\frac1{35280}+\dots$. זה טור
+      לייבניץ, והשגיאה אחרי שלושה איברים קטנה מ-$\frac1{35280}<3\cdot10^{-5}$.
+    wrongFeedback: >-
+      חלקו את הטור של $\sin x$ ב-$x$, בצעו אינטגרציה איבר-איבר מ-$0$ עד $1$, וסכמו איברים עד שהבא קטן מהדיוק
+      הנדרש.
+    commonWrong:
+      - value: 0.944444444444
+        feedback: >-
+          $1-\frac1{18}$: עצרתם אחרי שני איברים. האיבר הבא, $\frac1{600}\approx0.0017$, עדיין גדול מהדיוק הנדרש.
+      - value: 0.841470984808
+        feedback: >-
+          $\sin 1$ הוא $\sum\frac{(-1)^k}{(2k+1)!}$, בלי החלוקה ב-$2k+1$ שבאה מהאינטגרציה.
+
+
+  - id: Q-6.7-product-radius
+    type: mc
+    objectives: [OBJ-6.7-1]
+    level: mid
+    qualitative: true
+    prompt: >-
+      לטור החזקות של $f$ סביב $0$ רדיוס התכנסות $2$, ולטור של $g$ רדיוס $3$. יהי $R$ רדיוס ההתכנסות של מכפלת קושי של
+      שני הטורים (טור החזקות של $fg$). מה אפשר לומר על $R$ בוודאות?
+    choices:
+      - text: '$R\ge2$'
+        correct: true
+        feedback: >-
+          נכון. לפי טענה 6.7.2 (ג) עם $r=2$, טור המכפלה מתכנס בכל $|x|<2$, ולכן לפי משפט 6.1.3 $R\ge2$. יותר מזה אי אפשר
+          לומר: ביטולים יכולים להגדיל את הרדיוס.
+      - text: '$R=2$, הקטן מבין השניים'
+        feedback: >-
+          $2$ הוא רק חסם מלמטה. דוגמה: $f(x)=\frac{3-x}{2-x}=1+\frac{1}{2-x}$ ו-$g(x)=\frac{2-x}{3-x}=1-\frac{1}{3-x}$; בכל
+          אחת, $1$ ועוד טור הנדסי, עם רדיוסים $2$ ו-$3$. המכפלה היא $1$, עם רדיוס אינסופי.
+        misconception: MC-c6-product-radius-min
+      - text: '$R=3$, הגדול מבין השניים'
+        feedback: >-
+          המכפלה מתכנסת בוודאות רק ב-$|x|<2$; כש-$g$ אינה מבטלת את מה שקורה ל-$f$ ליד $|x|=2$, הרדיוס יכול להיות בדיוק
+          $2$, כמו ב-$\frac{1}{2-x}\cdot\frac1{3-x}$.
+        misconception: MC-c6-product-radius-formula
+      - text: '$R=6$, המכפלה של הרדיוסים'
+        feedback: >-
+          אין כלל כזה. למשל ב-$\frac{1}{2-x}\cdot\frac1{3-x}$ הרדיוס $2$: המכפלה אינה חסומה כש-$x\to2^-$, ואילו סכום של טור
+          חזקות עם רדיוס גדול מ-$2$ רציף ב-$2$.
+        misconception: MC-c6-product-radius-formula
+
+  - id: Q-6.7-harmonic-sum
+    type: numeric
+    objectives: [OBJ-6.7-2]
+    level: exam
+    prompt: >-
+      נסמן $H_n=1+\frac12+\dots+\frac1n$. חשבו את $\sum_{n=1}^{\infty}\frac{H_n}{2^n}$. תשובה מדויקת (למשל בכתיב 3pi/8,
+      ln(5)/2, 2sqrt(3) או e-1).
+    answer: 1.38629436112
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $2\ln2$. $H_n=\sum_{k=1}^{n}\frac1k\cdot1$ הוא המקדם של $x^n$ במכפלת קושי של $\sum_{k\ge1}\frac{x^k}{k}$
+      בטור ההנדסי $\sum_{j\ge0}x^j$. לפי משפט 6.7.1 (ב) וטענה 6.7.2 (ב) עם $\lambda=-1$, $m=1$:
+      $\sum_{k\ge1}\frac{x^k}{k}=-\ln(1-x)$ לכל $|x|<1$; ולפי טענה 6.7.2 (ג) עם $r=1$:
+      $\sum_{n\ge1}H_nx^n=\frac{-\ln(1-x)}{1-x}$ לכל $|x|<1$. הנקודה $\frac12$ בפנים, והסכום הוא
+      $\frac{\ln2}{1/2}=2\ln2$.
+    wrongFeedback: >-
+      $H_n$ הוא סכום של $\frac1k$ על $k\le n$, כמו $s_n$ בדוגמה 3 של השיעור: מקדם במכפלה של טור ידוע בטור ההנדסי.
+      לאיזה טור ידוע יש מקדמים $\frac1k$? ובדקו שהנקודה שבה אתם מציבים נמצאת בקבוצה שבה שני הפיתוחים נכונים.
+    commonWrong:
+      - value: 0.69314718056
+        feedback: >-
+          $\ln2=\ln2\cdot1$: כפלתם בטור ההנדסי מ-$n=1$, $\sum_{j\ge1}x^j$, שסכומו ב-$\frac12$ הוא $1$. אבל במכפלה עם
+          הטור הזה המקדם של $x^n$ הוא $H_{n-1}$ ולא $H_n$. צריך את $\sum_{j\ge0}x^j=\frac1{1-x}$, שסכומו ב-$\frac12$
+          הוא $2$.
+      - value: 0.810930216216
+        feedback: >-
+          $2\ln\frac32=\frac{\ln(1+\frac12)}{1-\frac12}$: השתמשתם ב-$\ln(1+x)$, שבטור שלו הסימנים מתחלפים. הטור שכל
+          איבריו חיוביים, $\sum\frac{x^k}{k}$, הוא $-\ln(1-x)$.

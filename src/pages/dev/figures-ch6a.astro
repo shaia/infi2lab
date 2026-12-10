@@ -1,0 +1,83 @@
+---
+/**
+ * Test-only page: mounts every preset of the three modes of the chapter-6 figure PowerSeriesDisk outside any lesson, so the e2e specs
+ * and the visual check can drive it before the lessons exist. It is linked from nowhere. The text steps are wired only with ?steps in
+ * the URL. Figure ids: fig-dev-ps-<key>, key one of
+ *   radius: r-two-rates, r-squares, r-log-coef, r-alt-log, r-p32, r-geom, r-fact, r-inv-fact, r-central, r-terms, r-compare, r-terms-fact
+ *   uniform: u-log, u-log-d, u-arctan, u-log-coef
+ *   abel: a-log, a-arctan, a-alt-n1, a-pm, a-period3
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import PowerSeriesDisk from '~/sims/PowerSeriesDisk.astro';
+import { PRESETS, type PsId } from '~/math/powerseries';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  preset: PsId;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const RADIUS: PsId[] = ['two-rates', 'squares', 'log-coef', 'alt-log', 'p32', 'geom', 'fact', 'inv-fact', 'central'];
+
+const figs: Fig[] = [
+  { key: 'r-two-rates', preset: 'two-rates', props: { mode: 'radius', presets: RADIUS, tasks: ['beyond'] }, step: { N: 100, x: 0.5 } },
+  { key: 'r-squares', preset: 'squares', props: { mode: 'radius', N: 10, tasks: ['limsup'] }, step: { N: 64 } },
+  { key: 'r-log-coef', preset: 'log-coef', props: { mode: 'radius', tasks: ['ends'] }, step: { x: 1 } },
+  { key: 'r-alt-log', preset: 'alt-log', props: { mode: 'radius', x: -1 }, step: { x: 1 } },
+  { key: 'r-p32', preset: 'p32', props: { mode: 'radius' }, step: { x: 1 } },
+  { key: 'r-geom', preset: 'geom', props: { mode: 'radius', x: 1.4, N: 100 }, step: { view: 'terms' } },
+  { key: 'r-fact', preset: 'fact', props: { mode: 'radius' }, step: { N: 100 } },
+  { key: 'r-inv-fact', preset: 'inv-fact', props: { mode: 'radius', view: 'terms', x: 6, N: 100 }, step: { x: -6 } },
+  { key: 'r-central', preset: 'central', props: { mode: 'radius', ratio: true, N: 30 }, step: { N: 200 } },
+  { key: 'r-terms', preset: 'two-rates', props: { mode: 'radius', view: 'terms', x: 0.2, N: 60 }, step: { x: 0.4 } },
+  { key: 'r-compare', preset: 'log-coef', props: { mode: 'radius', view: 'terms', compare: true, x: 0.6, N: 80 }, step: { x: 0.9 } },
+  { key: 'r-terms-fact', preset: 'fact', props: { mode: 'radius', view: 'terms', x: 0.5, N: 150 }, step: { x: 0.1 } },
+  { key: 'u-log', preset: 'log', props: { mode: 'uniform', presets: ['log', 'arctan', 'log-coef'], r: 0.9, N: 10, tasks: ['m-tail', 'edge'] }, step: { N: 30 } },
+  { key: 'u-log-d', preset: 'log', props: { mode: 'uniform', derivative: true, r: 0.9, N: 20, tasks: ['derived'] }, step: { N: 66 } },
+  { key: 'u-arctan', preset: 'arctan', props: { mode: 'uniform', N: 15, r: 0.8 }, step: { r: 0.99 } },
+  { key: 'u-log-coef', preset: 'log-coef', props: { mode: 'uniform', N: 20, r: 0.7 }, step: { N: 100 } },
+  { key: 'a-log', preset: 'log', props: { mode: 'abel', presets: ['log', 'arctan', 'alt-n1', 'pm', 'period3'], x: 0.9, N: 20, tasks: ['approach', 'uniform-01'] }, step: { x: 0.99, N: 100 } },
+  { key: 'a-arctan', preset: 'arctan', props: { mode: 'abel', x: 0.9, N: 20 }, step: { x: 0.99 } },
+  { key: 'a-alt-n1', preset: 'alt-n1', props: { mode: 'abel', x: 0.5, N: 10, tasks: ['converse'] }, step: { x: 0.99, N: 20 } },
+  { key: 'a-pm', preset: 'pm', props: { mode: 'abel', x: 0.9, N: 40 }, step: { N: 200 } },
+  { key: 'a-period3', preset: 'period3', props: { mode: 'abel', x: 0.9, N: 12 }, step: { x: 0.99 } },
+];
+---
+
+<BaseLayout title="איורי פרק 6, חלק א (בדיקה)" description="דף בדיקה של איור הטור החזקות ורדיוס ההתכנסות">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 6, חלק א: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור טורי החזקות של שיעורים 6.1-6.3 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-ps-${f.key}`}
+          n={`מ-${f.key}`}
+          caption={`טור החזקות ${PRESETS[f.preset].label}: הרדיוס והקצוות הם נתוני הטור ומוכחים בשיעור; מה שמצויר על רשת הוא בדיקה מספרית.`}
+          figure={PowerSeriesDisk}
+          figureProps={{ preset: f.preset, ...f.props }}
+        >
+          <h2>
+            טור חזקות: {f.key} ({PRESETS[f.preset].label})
+          </h2>
+          <Step fig={`fig-dev-ps-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

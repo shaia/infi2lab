@@ -1,0 +1,22 @@
+# Videos of lesson 6.4 (termwise differentiation and integration of power series). Verified by YouTube oEmbed on 2026-12-10
+# (HTTP 200, title and channel as below). The chapter list and the length (1279 s) were read from the description on the
+# watch page on 2026-12-10:
+#   0:00 ניסוח גזירת טור חזקות איבר איבר; 4:33 מדוע נדרש רדיוס התכנסות זהה; 5:26 אינטגרציה איבר איבר ואינטגרל מסוים;
+#   8:40 שימור רדיוס ההתכנסות בגזירה ובאינטגרציה; 11:36 הוכחת שוויון רדיוסי ההתכנסות; 14:43 הוכחת נוסחת האינטגרציה איבר
+#   איבר; 17:53 הוכחת נוסחת הגזירה איבר איבר; 20:26 טורי חזקות גזירים אינסוף פעמים.
+# The description reads: "בשיעור זה נוכיח שטורי חזקות גזירים אינסוף פעמים בתחום תחום ההתכנסות (לא כולל הקצוות)."
+# A caption track 'iw' is listed; whether it is auto-generated was not checked, so captions are left empty. The video was not
+# watched. Its segment 8:40-14:43 is also used by lesson 6.3 (v-6-3-sheiner-same-radius).
+- id: v-6-4-sheiner-termwise
+  youtubeId: DARWl_gkXQ8
+  title: ארז שיינר מציג - גזירה ואינטגרציה איבר איבר של טורי חזקות
+  channel: Erez Sheiner
+  lang: he
+  captions: []
+  start: 0
+  minutes: 21
+  why: >-
+    לפי התיאור ורשימת הפרקים, הסרטון מוכיח שסכום של טור חזקות גזיר אינסוף פעמים בתוך קטע ההתכנסות, בלי הקצוות. מ-14:43
+    הוא מוכיח את נוסחת האינטגרציה איבר-איבר ומ-17:53 את נוסחת הגזירה (משפטים 6.4.3 ו-6.4.1), ומ-20:26 מסיק שהסכום גזיר
+    אינסוף פעמים. החלק 8:40–14:43, שימור הרדיוס, שייך ללמה 6.3.3.
+  verified: 2026-12-10

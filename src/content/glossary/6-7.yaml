@@ -1,0 +1,11 @@
+# Terms first defined in lesson 6.7 (expansions of the elementary functions).
+- id: power-series-expansion
+  term: פיתוח לטור חזקות
+  en: power series expansion
+  symbol: 'f(x)=\sum_{n=0}^{\infty}a_nx^n\ \ (x\in I)'
+  definition: >-
+    פיתוח של פונקציה $f$ לטור חזקות בקבוצה $I$ הוא טור חזקות $\sum a_nx^n$ שמתכנס בכל $x\in I$, וסכומו $f(x)$. אומרים
+    שהפיתוח "נכון ב-$I$". הקבוצה הזו אינה תחום ההגדרה של $f$: $\ln(1+x)$ מוגדרת בכל $x>-1$, והפיתוח שלה נכון רק
+    ב-$(-1,1]$ (משפט 6.7.1). לפי משפט 6.6.2, פיתוח שנכון בקטע פתוח סביב $0$ הוא טור המקלורן של $f$.
+  reject: []
+  lesson: '6.7'

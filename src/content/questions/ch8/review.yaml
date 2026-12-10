@@ -177,7 +177,7 @@ questions:
 
   - id: Q-8-review-08
     type: twotier
-    objectives: [OBJ-6.2-2, OBJ-8.3-1]
+    objectives: [OBJ-6.4-1, OBJ-8.3-1]
     level: mid
     qualitative: true
     prompt: >-
@@ -194,7 +194,7 @@ questions:
           גזיר בתוך קטע ההתכנסות, ו-$\left|x-\frac12\right|$ אינה.
         misconception: MC-c8-approx-is-taylor
     reasons:
-      - text: 'סכום של טור חזקות גזיר אינסוף פעמים בתוך קטע ההתכנסות (שיעור 6.2), ו-$\left|x-\frac12\right|$ אינה גזירה ב-$\frac12$'
+      - text: 'סכום של טור חזקות גזיר אינסוף פעמים בתוך קטע ההתכנסות (שיעור 6.4), ו-$\left|x-\frac12\right|$ אינה גזירה ב-$\frac12$'
         correct: true
         feedback: >-
           בדיוק. אם טור סביב $\frac12$ מתכנס ב-$[0,1]$, הרדיוס שלו לפחות $\frac12$, והנקודה $\frac12$ היא מרכז הקטע,
@@ -208,7 +208,7 @@ questions:
         feedback: 'בקטע סגור אין כאלה: זה בדיוק משפט הקירוב.'
         misconception: MC-c8-approx-on-R
     hints:
-      - 'חזרו לשיעור 8.3 (משפט הקירוב) ולשיעור 6.2 (גזירות של סכום טור חזקות).'
+      - 'חזרו לשיעור 8.3 (משפט הקירוב) ולשיעור 6.4 (גזירות של סכום טור חזקות).'
 
   - id: Q-8-review-09
     type: twotier

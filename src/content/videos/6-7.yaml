@@ -1,0 +1,22 @@
+# Videos of lesson 6.7 (expansions of the elementary functions). Re-verified by YouTube oEmbed on 2026-12-10 in this
+# session (HTTP 200; title "Lec 38 | MIT 18.01 Single Variable Calculus, Fall 2007", author MIT OpenCourseWare). The
+# segment and what `why` says come from the English transcript of the lecture, read by the writer of the pre-split
+# lesson on 2026-12-10 (ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/1fe56f1374585c15c7af492fefccf195_wOHrNt9ScYs.srt):
+# 00:32:36 "now I need to give you the basic facts", 00:34:2x "The rules for convergent power series are just like
+# polynomials ... add ... multiply ... substitutions ... differentiate ... integrate", 00:40:37 "here's Taylor's
+# formula", then the series of e^x, sine and cosine; the lecture ends at 00:47:29. The video itself was not watched.
+# Moved here from the pre-split lesson (old 6.5): its segment is the operations and the series of e^x, sin, cos.
+- id: v-6-7-mit-power-series
+  youtubeId: wOHrNt9ScYs
+  title: 'Lec 38 | MIT 18.01 Single Variable Calculus, Fall 2007'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 1956
+  minutes: 15
+  why: >-
+    רבע השעה האחרונה של הרצאה של דייוויד ג'רייסון בקורס 18.01 של MIT (באנגלית), מ-32:36. לפי התמליל: הוא אומר שטורי
+    חזקות מתכנסים מתנהגים כמו פולינומים, ושמותר לחבר, לכפול, להציב, לגזור ולבצע אינטגרציה איבר-איבר; כותב את הנוסחה
+    של טיילור למקדמים, $a_n=\frac{f^{(n)}(0)}{n!}$; ומחשב את הטורים של $e^x$, סינוס וקוסינוס. זה קורס חדו"א בלי הוכחות:
+    השוו כל "מותר" שלו לטענה 6.7.2, שמוכיחה אותו רק בתוך הרדיוס.
+  verified: 2026-12-10
