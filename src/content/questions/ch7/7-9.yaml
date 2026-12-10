@@ -8,7 +8,10 @@
 # from xy at (4,3) (the lesson's own example) to (12,5), and Q-7.9-orthogonal from x² + 4y² at (2,1) (the lesson's
 # prediction) to x² + 3y² at (3,1). The lesson's level-surface example is xy + yz + zx = 3, not the bank's ellipsoid.
 # Numbers recomputed with sympy on 2026-12-09: ∇(xy)(12,5) = (5,12), ‖·‖ = 13 (17 = 5 + 12, 169 = 13²);
-# ∇(x² + 3y²)(3,1) = (6,6), level 12, tangent (1,−1); recover: ∂y = 4 from 4/5·3 + 3/5·∂y = 24/5, max 5;
+# ∇(x² + 3y²)(3,1) = (6,6), level 12, tangent (1,−1); recover (data changed 2026-12-10, so that the swap of v's
+# components no longer lands within tolerance of a commonWrong): ∂y = 15 from 3/5·8 + 4/5·∂y = 84/5, max 17; wrong
+# methods 84/5 = 16.8 (the given rate), 8 + 15 = 23, 15 (the missing partial), with v's components swapped ∂y = 52/3
+# and 4√205/3 ≈ 19.0904, ignoring the ∂x term ∂y = 21 and √505 ≈ 22.4722, 17² = 289: all pairwise distinct;
 # plane of x² + y² at (1,2): z = 2x + 4y − 5; (x²y)∘(cos t, sin t) has derivative 1 at 0; ∇(x² + 2y² + 3z²)(1,1,1) =
 # (2,4,6), plane x + 2y + 3z = 6.
 chapter: 7
@@ -62,10 +65,10 @@ questions:
         feedback: >-
           לאורך קו הגובה $f$ אינה משתנה (בסדר ראשון): $D_vf(a)=0$ בכיוון המשיק, כי המשיק ניצב לגרדיאנט.
         misconception: MC-c7-gradient-tangent
-      - text: 'הכיוון $-e_i$ של הציר שבו $\left|\frac{\partial f}{\partial x_i}(a)\right|$ הכי גדול (עם הסימן המתאים)'
+      - text: 'לאורך הציר שבו $\left|\frac{\partial f}{\partial x_i}(a)\right|$ הגדול ביותר, בכיוון שבו $f$ יורדת'
         feedback: >-
-          ציר הוא רק כיוון אחד מתוך כולם. ל-$\nabla f(a)=(3,4)$ הציר הכי טוב נותן ירידה בקצב 4, וכיוון מינוס הגרדיאנט
-          בקצב 5.
+          ציר הוא רק כיוון אחד מתוך כולם. ל-$\nabla f(a)=(3,4)$ הציר הכי טוב הוא ציר ה-$y$, בכיוון $(0,-1)$, והוא נותן
+          ירידה בקצב 4; כיוון מינוס הגרדיאנט נותן ירידה בקצב 5.
         misconception: MC-c7-steepest-rate
 
   - id: Q-7.9-plane
@@ -184,7 +187,7 @@ questions:
     type: mc
     objectives: [OBJ-7.9-2]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
       מהו המישור המשיק למשטח הגובה $x^2+2y^2+3z^2=6$ בנקודה $(1,1,1)$?
     choices:
@@ -210,34 +213,47 @@ questions:
   - id: Q-7.9-recover
     type: numeric
     objectives: [OBJ-7.9-1]
-    level: exam
+    level: mid
     prompt: >-
-      $f$ דיפרנציאבילית ב-$a$, $\frac{\partial f}{\partial x}(a)=3$, ובכיוון $v=\left(\tfrac45,\tfrac35\right)$
-      מתקיים $D_vf(a)=\tfrac{24}{5}$. מהו הקצב הגדול ביותר של עליית $f$ מ-$a$, כלומר המקסימום של $D_uf(a)$ על וקטורי
+      $f$ דיפרנציאבילית ב-$a$, $\frac{\partial f}{\partial x}(a)=8$, ובכיוון $v=\left(\tfrac35,\tfrac45\right)$
+      מתקיים $D_vf(a)=\tfrac{84}{5}$. מהו הקצב הגדול ביותר של עליית $f$ מ-$a$, כלומר המקסימום של $D_uf(a)$ על וקטורי
       היחידה $u$?
-    answer: 5
+    answer: 17
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $D_vf(a)=\tfrac45\cdot3+\tfrac35\cdot\frac{\partial f}{\partial y}(a)=\tfrac{24}{5}$ נותן
-      $\frac{\partial f}{\partial y}(a)=4$. לכן $\nabla f(a)=(3,4)$ והקצב המרבי $\|\nabla f(a)\|=5$.
+      נכון. $D_vf(a)=\tfrac35\cdot8+\tfrac45\cdot\frac{\partial f}{\partial y}(a)=\tfrac{84}{5}$ נותן
+      $\frac{\partial f}{\partial y}(a)=15$. לכן $\nabla f(a)=(8,15)$ והקצב המרבי $\|\nabla f(a)\|=\sqrt{64+225}=17$.
     wrongFeedback: >-
       השתמשו ב-$D_vf(a)=\langle\nabla f(a),v\rangle$ כדי למצוא את הנגזרת החלקית החסרה, ואז בקצב המרבי $\|\nabla f(a)\|$.
     commonWrong:
-      - value: 4.8
+      - value: 16.8
         feedback: >-
-          $\tfrac{24}{5}$ הוא הקצב בכיוון אחד מסוים. הקצב המרבי מתקבל בכיוון הגרדיאנט, ובדרך כלל גדול יותר.
+          $\tfrac{84}{5}$ הוא הקצב בכיוון אחד מסוים. הקצב המרבי מתקבל בכיוון הגרדיאנט, ובדרך כלל גדול יותר.
         misconception: MC-c7-steepest-rate
-      - value: 7
+      - value: 23
         feedback: >-
-          $3+4$ הוא סכום הנגזרות החלקיות, $\langle\nabla f(a),(1,1)\rangle$, ו-$(1,1)$ אינו וקטור יחידה. הקצב המרבי על
-          וקטורי יחידה הוא $\|\nabla f(a)\|=\sqrt{9+16}$.
+          $8+15$ הוא סכום הנגזרות החלקיות, $\langle\nabla f(a),(1,1)\rangle$, ו-$(1,1)$ אינו וקטור יחידה. הקצב המרבי על
+          וקטורי יחידה הוא $\|\nabla f(a)\|=\sqrt{64+225}$.
+        misconception: MC-c7-steepest-rate
+      - value: 15
+        feedback: >-
+          15 היא הנגזרת החלקית החסרה, $\frac{\partial f}{\partial y}(a)$, והגדולה מבין השתיים: זה הקצב בכיוון הציר $e_2$
+          בלבד. כיוון הגרדיאנט נותן יותר: $\|(8,15)\|=17$.
+        misconception: MC-c7-steepest-rate
+      - value: 19.0904
+        feedback: >-
+          זה $\frac{4\sqrt{205}}3$, מה שיוצא כשמחליפים את רכיבי $v$: מ-$\tfrac45\cdot8+\tfrac35\cdot\frac{\partial f}{\partial y}(a)=\tfrac{84}5$
+          יוצא $\frac{\partial f}{\partial y}(a)=\frac{52}3$. ב-$\langle\nabla f(a),v\rangle$ הרכיב הראשון של $v$ מוכפל
+          ב-$\frac{\partial f}{\partial x}(a)$, והשני ב-$\frac{\partial f}{\partial y}(a)$.
+      - value: 289
+        feedback: '$289=\|\nabla f(a)\|^2$. הקצב המרבי הוא הנורמה עצמה, $\sqrt{289}$.'
         misconception: MC-c7-steepest-rate
 
   - id: Q-7.9-cone
     type: twotier
     objectives: [OBJ-7.9-2]
     qualitative: true
-    level: exam
+    level: mid
     prompt: >-
       $F(x,y,z)=x^2+y^2-z^2$, ומשטח הגובה $F=0$ הוא חרוט. סטודנט כתב "המישור המשיק לחרוט בנקודה $(0,0,0)$ הוא
       $\langle\nabla F(0),x-0\rangle=0$". האם יש לחרוט מישור משיק בקודקוד?
@@ -266,3 +282,48 @@ questions:
         feedback: >-
           הוא כן: $F=x^2+y^2-z^2$ פולינום, ולכן גזירה ברציפות. הבעיה אינה ב-$F$ אלא בכך שהגרדיאנט שלה מתאפס בקודקוד.
         misconception: MC-c7-level-surface-always-plane
+
+  # Exam level (added 2026-12-10 after the student read): build a counterexample to the converse of the cone.
+  # f = y³: ∇f = (0, 3y²) vanishes at 0, and L₀(f) = {y = 0}; x² − y² at 0: L₀ = {y = ±x}, velocities (1,1), (1,−1).
+  - id: Q-7.9-zero-grad-line
+    type: twotier
+    objectives: [OBJ-7.9-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      תהי $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית בכל נקודה, ותהי $a$ נקודה עם $f(a)=c$ ו-$\nabla f(a)=0$. נכון או
+      לא נכון: לכל $f$ ו-$a$ כאלה, אין ישר דרך $0$ שמכיל את וקטורי המהירות $\gamma'(0)$ של כל המסילות $\gamma$ בקו הגובה $L_c(f)$ שעוברות
+      ב-$a$ ב-$t=0$ ושרכיביהן גזירים ב-0. (בקודקוד החרוט של טענה 7.9.7 קורה הדבר המקביל במרחב.)
+    choices:
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון. כש-$\nabla f(a)=0$ המשוואה $\langle\nabla f(a),x-a\rangle=0$ אינה מגדירה ישר, ולכן הגרדיאנט אינו
+          מוצא את הישר; אבל ישר כזה עשוי להתקיים. ל-$f(x,y)=y^3$ בראשית כל המהירויות על ציר ה-$x$.
+      - text: 'נכון'
+        feedback: >-
+          זה קורה לפעמים: ל-$x^2-y^2$ בראשית קו הגובה $L_0$ הוא שני הישרים $y=\pm x$, עם המהירויות $(1,1)$ ו-$(1,-1)$,
+          ואין ישר שמכיל את שתיהן. אבל לא תמיד: ל-$f(x,y)=y^3$, $\nabla f(0,0)=0$, ו-$L_0(f)$ הוא ציר ה-$x$.
+        misconception: MC-c7-zero-gradient-no-tangent
+    reasons:
+      - text: 'ל-$f(x,y)=y^3$ ב-$a=(0,0)$: $\nabla f(a)=(0,0)$, אבל $L_0(f)$ הוא ציר ה-$x$, ולכן מהירות של כל מסילה בו על ציר ה-$x$'
+        correct: true
+        feedback: >-
+          בדיוק. $\nabla f=(0,3y^2)$ מתאפס בראשית, ו-$y^3=0$ רק כש-$y=0$. לכן מסילה $\gamma$ בקו הגובה מקיימת
+          $\gamma_2(t)=0$ לכל $t$, ו-$\gamma'(0)=(\gamma_1'(0),0)$. התנאי $\nabla f(a)\ne0$ מבטיח שהנוסחה נותנת ישר; הוא
+          אינו הכרחי לכך שיהיה ישר כזה.
+      - text: 'כש-$\nabla f(a)=0$ המשוואה $\langle\nabla f(a),x-a\rangle=0$ היא $0=0$, כל המישור, ולכן אין ישר כזה'
+        feedback: >-
+          המשוואה אינה מגדירה ישר, אבל זה אומר רק שהגרדיאנט אינו **מוצא** את הישר, ולא שאין ישר. ל-$y^3$ בראשית הישר
+          הוא ציר ה-$x$.
+        misconception: MC-c7-zero-gradient-no-tangent
+      - text: 'כמו בטענה 7.9.7: בקודקוד החרוט הגרדיאנט מתאפס ואין מישור כזה, ובמישור $\mathbb{R}^2$ זה אותו דבר'
+        feedback: >-
+          טענה 7.9.7 היא דוגמה אחת שבה אין מישור כזה; היא אינה אומרת שכך קורה בכל נקודה שבה הגרדיאנט מתאפס. דוגמה אחת
+          אינה מוכיחה טענה כללית, ול-$y^3$ בראשית יש ישר כזה.
+        misconception: MC-c7-zero-gradient-no-tangent
+      - text: 'לפי משפט 7.9.4 כל מהירות ניצבת ל-$\nabla f(a)=0$; זה לא מגביל אותן, ולכן הן ממלאות את המישור'
+        feedback: >-
+          כאן משפט 7.9.4 נותן תנאי שכל וקטור מקיים, ומתנאי כזה לא נובע דבר: לא שהמהירויות מוגבלות, וגם לא שהן ממלאות את
+          המישור. ל-$y^3$ בראשית כולן על ציר ה-$x$.
+        misconception: MC-c7-zero-gradient-no-tangent

@@ -135,9 +135,9 @@ test.describe('lesson 7.10: the chain rule', () => {
     for (const t of ['rate-two', 'tangent', 'formula-fails']) expect(await task(page, t)).toBeFalsy();
   });
 
-  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-7.10-statement', 'Q-7.10-curve', 'Q-7.10-matrix', 'Q-7.10-constant', 'Q-7.10-one-path']) {
+    for (const id of ['Q-7.10-statement', 'Q-7.10-curve', 'Q-7.10-matrix', 'Q-7.10-constant', 'Q-7.10-one-path', 'Q-7.10-curved-path']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-7-10-"]');

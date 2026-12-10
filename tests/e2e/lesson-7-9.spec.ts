@@ -113,9 +113,9 @@ test.describe('lesson 7.9: the gradient and tangent planes', () => {
     for (const t of ['descent', 'wave-level']) expect(tasks[`${FIG_B}:${t}`]).toBeFalsy();
   });
 
-  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-7.9-descent', 'Q-7.9-cs', 'Q-7.9-orthogonal', 'Q-7.9-plane', 'Q-7.9-level-plane']) {
+    for (const id of ['Q-7.9-descent', 'Q-7.9-cs', 'Q-7.9-orthogonal', 'Q-7.9-plane', 'Q-7.9-level-plane', 'Q-7.9-zero-grad-line']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-7-9-"]');

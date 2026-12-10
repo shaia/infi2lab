@@ -14,6 +14,9 @@
 # potential ½ln(x²+y²) + arctan(y/x) on x > 0; c1 (∂_yP − ∂_xQ)/(yQ − xP) = −1/(xy) for (y, 2x), Φ = ln x + 2ln y;
 # c2 x² − y², sin²x − sin²y, sinh²x − sinh²y factor as f(x+y)f(x−y), and ∂ₓ∂_y[f(x+y)f(x−y)] = f″(x+y)f(x−y) −
 # f(x+y)f″(x−y).
+# 2026-12-10, after the student read: W-03 → mid (three parts), W-05 → basic (a direct use of 7.14.3 (ב)); W-08 gains
+# (ד), which makes it exam level: for the f of 7.14.2, g(r,θ) = (r²/4) sin 4θ (sympy), so ∂²g/∂r² = sin 2θ cos 2θ against
+# ∓sin 2θ from the formula, equal only when sin 2θ = 0. c1 no longer uses "integrating factor" or P dx + Q dy.
 # Challenge sources opened on 2026-12-09 (WebFetch of the Kalva Putnam archive pages): c1 — 11th Putnam 1951, B1
 # (psol518.html); c2 — 24th Putnam 1963, B3 (psol639.html).
 lesson: '7.14'
@@ -94,7 +97,7 @@ practice:
           $\frac{\partial^2u}{\partial y\,\partial x}=\frac{\partial^2u}{\partial x\,\partial y}=2\varphi''(x+2y)$ ו-$\frac{\partial^2u}{\partial y^2}=4\,\frac{\partial^2u}{\partial x^2}$.
 
   - id: W-7.14-03
-    level: basic
+    level: mid
     qualitative: true
     objectives: [OBJ-7.14-1]
     prompt: >-
@@ -192,7 +195,7 @@ practice:
           (א) שתיהן 0; (ב) על $y=x$ הערך 1; (ג) לא נכון: שוויון בלי רציפות אפשרי.
 
   - id: W-7.14-05
-    level: mid
+    level: basic
     objectives: [OBJ-7.14-2]
     prompt: >-
       יהי $a\in\mathbb{R}$ ו-
@@ -330,10 +333,15 @@ practice:
       (ב) בדקו את הנוסחה על $f(x,y)=xy$.
 
       (ג) באילו שתי נקודות בהוכחה השתמשתם בכך ש-$f\in C^2$?
+
+      (ד) תהי $f$ הפונקציה של טענה 7.14.2, שהיא $C^1$ ואינה $C^2$, ונציב בנוסחה של (א) את הנגזרות שלה בראשית. הוכיחו
+      שב-$r=0$ הנוסחה נכשלת לכל $\theta$ שאינו כפולה שלמה של $\frac\pi2$, ושהיא נכשלת גם אם מציבים בה את הנגזרת המעורבת
+      בסדר ההפוך.
     answer: >-
       (א) כלל השרשרת לאורך הקרן $r\mapsto(r\cos\theta,r\sin\theta)$, פעמיים, ושוורץ מאחד את שני האיברים המעורבים. (ב) שני
       האגפים $2\sin\theta\cos\theta$. (ג) כדי ש-$\partial_xf,\partial_yf$ יהיו דיפרנציאביליות (כלל השרשרת בפעם השנייה), וכדי
-      להפעיל את שוורץ.
+      להפעיל את שוורץ. (ד) $g(r,\theta)=\frac{r^2}4\sin4\theta$, ולכן $\frac{\partial^2g}{\partial r^2}=\sin2\theta\cos2\theta$,
+      ואילו הנוסחה נותנת $\mp\sin2\theta$; השוויון מחייב $\sin2\theta=0$.
     solution:
       - kind: idea
         text: >-
@@ -360,10 +368,37 @@ practice:
           (ב) $f=xy$: $g=r^2\sin\theta\cos\theta$, ו-$\frac{\partial^2g}{\partial r^2}=2\sin\theta\cos\theta$. בנוסחה:
           $\frac{\partial^2f}{\partial x^2}=\frac{\partial^2f}{\partial y^2}=0$ ו-$\frac{\partial^2f}{\partial y\,\partial x}=1$, ולכן
           $2\sin\theta\cos\theta$. וטענה 7.14.4 (א) היא המקרה $\theta=\frac\pi4$, אחרי שינוי קנה מידה של המשתנה.
+      - kind: step
+        text: >-
+          (ג) $f\in C^2$ נכנסה פעמיים: בשלב השני, כדי ש-$\partial_xf$ ו-$\partial_yf$ יהיו ב-$C^1$ ולכן דיפרנציאביליות, ואפשר
+          יהיה לגזור אותן לאורך הקרן; ובשלב של שוורץ, כדי לאחד את שני האיברים המעורבים.
+      - kind: computation
+        text: >-
+          (ד) לפונקציה $f$ של טענה 7.14.2, מחוץ לראשית
+          $f(r\cos\theta,r\sin\theta)=r^2\cos\theta\sin\theta\,(\cos^2\theta-\sin^2\theta)=\frac{r^2}2\sin2\theta\cos2\theta$, וב-$r=0$
+          שני האגפים 0. לכן $g(r,\theta)=\frac{r^2}2\sin2\theta\cos2\theta$ לכל $r$, ו-$\frac{\partial^2g}{\partial r^2}=\sin2\theta\cos2\theta$
+          לכל $r$, ובפרט ב-$r=0$.
+      - kind: computation
+        text: >-
+          בראשית $\frac{\partial^2f}{\partial x^2}(0,0)=\frac{\partial^2f}{\partial y^2}(0,0)=0$ (שלב 1 של דוגמה 4 בשיעור),
+          $\frac{\partial^2f}{\partial y\,\partial x}(0,0)=-1$ ו-$\frac{\partial^2f}{\partial x\,\partial y}(0,0)=1$ (טענה 7.14.2 (ג)). הנוסחה
+          של (א) נותנת $2\sin\theta\cos\theta\cdot(-1)=-\sin2\theta$, ועם הנגזרת המעורבת השנייה $\sin2\theta$.
+      - kind: step
+        text: >-
+          שוויון $\sin2\theta\cos2\theta=-\sin2\theta$ פירושו $\sin2\theta\,(\cos2\theta+1)=0$; ושוויון $\sin2\theta\cos2\theta=\sin2\theta$
+          פירושו $\sin2\theta\,(\cos2\theta-1)=0$. בשני המקרים, אם $\sin2\theta\ne0$ אז $\cos2\theta=\mp1$, ואז
+          $\sin^22\theta=1-\cos^22\theta=0$: סתירה. לכן הנוסחה נכונה רק כש-$\sin2\theta=0$, כלומר כש-$\theta$ כפולה שלמה של
+          $\frac\pi2$ (על הצירים, שם $f=0$).
+      - kind: check
+        text: >-
+          ב-$\theta=\frac\pi4$: $g(r,\frac\pi4)=f\big(\frac r{\sqrt2},\frac r{\sqrt2}\big)=0$, ו-$\frac{\partial^2g}{\partial r^2}=0$, ואילו
+          הנוסחה נותנת $-1$. זו בדיוק דוגמה 4 בשיעור, לאורך האלכסון. נשבר כבר השימוש הראשון מבין השניים של (ג):
+          $\partial_xf$ אינה דיפרנציאבילית בראשית.
       - kind: result
         text: >-
           (א) הנוסחה; (ב) שני האגפים $2\sin\theta\cos\theta$; (ג) הדיפרנציאביליות של הנגזרות הראשונות (כלל השרשרת בפעם
-          השנייה) ומשפט שוורץ.
+          השנייה) ומשפט שוורץ; (ד) $\frac{\partial^2g}{\partial r^2}(0,\theta)=\sin2\theta\cos2\theta$ מול $\mp\sin2\theta$, שווים רק
+          כש-$\theta$ כפולה של $\frac\pi2$.
 
   - id: W-7.14-09
     level: exam
@@ -485,14 +520,15 @@ challenge:
       (פטנאם.) תהי $U=\{(x,y):x>0,\ y>0\}$, $P,Q\in C^1(U)$, ו-$h:(0,\infty)\to\mathbb{R}$ גזירה ברציפות עם $h(s)\ne0$ לכל
       $s$. נניח שיש $\Phi:U\to\mathbb{R}$ עם
       $$\partial_x\Phi=h(xy)\,P,\qquad\partial_y\Phi=h(xy)\,Q$$
-      בכל $U$ (במילים: $h(xy)$ הוא גורם אינטגרציה של המשוואה $P\,dx+Q\,dy=0$).
+      בכל $U$. כלומר: אחרי הכפל בפונקציה $h(xy)$, השדה $(P,Q)$ הופך לגרדיאנט.
 
       (א) הוכיחו שבכל נקודה של $U$
       $$h'(xy)\,(yQ-xP)=h(xy)\,\big(\partial_yP-\partial_xQ\big),$$
       והסיקו שבנקודות שבהן $yQ-xP\ne0$ המנה $\frac{\partial_yP-\partial_xQ}{yQ-xP}$ שווה ל-$\frac{h'}h$ ב-$xy$, כלומר תלויה רק
       במכפלה $xy$.
 
-      (ב) ל-$P=y$ ו-$Q=2x$: הוכיחו שאין $\Phi$ עם $\nabla\Phi=(P,Q)$; מצאו $h$ כך ש-$h(xy)$ גורם אינטגרציה, ומצאו את $\Phi$.
+      (ב) ל-$P=y$ ו-$Q=2x$: הוכיחו שאין $\Phi$ עם $\nabla\Phi=(P,Q)$; מצאו $h$ כך שיש $\Phi$ עם
+      $\nabla\Phi=\big(h(xy)P,\ h(xy)Q\big)$, ומצאו את $\Phi$.
     answer: >-
       (א) לפי טענה 7.14.3, $\partial_y\big(h(xy)P\big)=\partial_x\big(h(xy)Q\big)$. (ב) $\partial_yP=1\ne2=\partial_xQ$;
       $h(s)=\frac1s$, $\Phi=\ln x+2\ln y$.
@@ -522,7 +558,7 @@ challenge:
           $h(xy)P=\frac1x$ ו-$h(xy)Q=\frac2y$, ו-$\Phi=\ln x+2\ln y$ מקיימת $\partial_x\Phi=\frac1x$, $\partial_y\Phi=\frac2y$.
       - kind: check
         text: >-
-          $\partial_y\frac1x=0=\partial_x\frac2y$: התנאי של טענה 7.14.3 מתקיים אחרי הכפל בגורם. השאלה המקורית מבקשת תנאי
+          $\partial_y\frac1x=0=\partial_x\frac2y$: התנאי של טענה 7.14.3 מתקיים אחרי הכפל ב-$h(xy)$. השאלה המקורית מבקשת תנאי
           הכרחי **ומספיק**. הכיוון "מספיק" דורש לבנות את $\Phi$ מתנאי הסימטריה, ועל קבוצה קמורה כמו $U$ זה אפשרי; את זה
           תראו באינפי מתקדם 1.
       - kind: result

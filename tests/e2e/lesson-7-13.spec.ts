@@ -98,14 +98,17 @@ test.describe('lesson 7.13: higher-order derivatives and Schwarz', () => {
     expect(await task(page, FIG, 'settle')).toBeFalsy();
   });
 
-  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-7.13-compute', 'Q-7.13-count', 'Q-7.13-schwarz', 'Q-7.13-classes', 'Q-7.13-second-difference']) {
+    for (const id of ['Q-7.13-compute', 'Q-7.13-count', 'Q-7.13-schwarz', 'Q-7.13-classes', 'Q-7.13-second-difference', 'Q-7.13-hypothesis-needed']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-7-13-"]');
     await expect(examples).toHaveCount(6);
     await expect(examples.first().locator('details').first()).not.toHaveAttribute('open', '');
+    // the proof of 7.13.4 (b)-(c) is collapsed too
+    await expect(page.locator('#classes details.solution')).toHaveCount(1);
+    await expect(page.locator('#classes details.solution')).not.toHaveAttribute('open', '');
   });
 
   test('the anchors the misconceptions link to exist, and the numbered statements appear in order', async ({ page }) => {

@@ -11,6 +11,11 @@
 # with the other order 3 + 2 = 5. chain-diagonal — 2 + 2·3 − 1 = 7; without the 2: 4; without the mixed term: 1. alpha —
 # ∂_y(axy² + 1) = 2axy, ∂_x(4x²y) = 8xy, a = 4, potential 2x²y² + x; a = 8 drops the 2 of y², a = 2 differentiates x² as x.
 # sufficient — the angle field: ∂_yP − ∂_xQ = 0 on ℝ²∖{0}, derivative 1 along the unit circle.
+# Added 2026-12-10 after the student read (sympy): not-c2 — g = (x³y + x²y² − 2xy³)/(x² + y²): ∂ₓg(0,y) = −2y,
+# ∂_y g(x,0) = x, mixed partials −2 and 1 at the origin. two-diagonals — f(t,t)'' = 6, f(t,−t)'' = −2 at 0, so
+# 4·∂²f/∂y∂x(0,0) = 8, key 2; witness x² + 2xy + (x³ + y³)/2 (∂²f/∂x² = 2 at 0); 4 = without the 2, 8 = not divided,
+# 3 = diagonal only. Levels: fx-axis, mixed-value → basic (one step); which-fails, one-continuous, no-potential → mid
+# (recall of the lesson's own statements). alpha's commonWrong 8 and 2 are differentiation slips: untagged.
 chapter: 7
 questions:
   - id: Q-7.14-combine
@@ -45,7 +50,7 @@ questions:
   - id: Q-7.14-fx-axis
     type: numeric
     objectives: [OBJ-7.14-1]
-    level: mid
+    level: basic
     prompt: >-
       $f(x,y)=xy\,\frac{x^2-y^2}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$ ו-$f(0,0)=0$. חשבו מההגדרה את $\frac{\partial f}{\partial x}(0,2)$.
     answer: -2
@@ -70,7 +75,7 @@ questions:
   - id: Q-7.14-mixed-value
     type: numeric
     objectives: [OBJ-7.14-1]
-    level: mid
+    level: basic
     prompt: >-
       לאותה $f(x,y)=xy\,\frac{x^2-y^2}{x^2+y^2}$ (ו-0 בראשית), ידוע ש-$\frac{\partial f}{\partial x}(0,y)=-y$ לכל $y$.
       חשבו את $\frac{\partial^2f}{\partial y\,\partial x}(0,0)=\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right)(0,0)$.
@@ -110,7 +115,7 @@ questions:
           ו-$1$.
         misconception: MC-c7-c1-enough-schwarz
     reasons:
-      - text: 'שוורץ דורש רציפות של הנגזרות המעורבות עצמן; בדוגמה הנגדית $f$ היא $C^1$ אבל הנגזרות המעורבות אינן רציפות בראשית'
+      - text: 'שוורץ דורש רציפות של הנגזרות המעורבות, ובדוגמה הנגדית הן אינן רציפות בראשית'
         correct: true
         feedback: >-
           בדיוק. קיום של נגזרות מסדר שני, ואפילו רציפות של הראשונות, אינם מחליפים את רציפות המעורבות.
@@ -118,7 +123,7 @@ questions:
         feedback: >-
           דיפרנציאביליות היא תכונה של הנגזרות הראשונות. הדוגמה הנגדית דיפרנציאבילית בכל מקום.
         misconception: MC-c7-c1-enough-schwarz
-      - text: 'הנגזרות המעורבות תמיד שוות כשהן קיימות'
+      - text: 'הנגזרות המעורבות שוות בכל נקודה שבה שתיהן קיימות, גם בלי רציפות'
         feedback: >-
           לא: בדוגמה הנגדית שתיהן קיימות בראשית ושונות.
         misconception: MC-c7-mixed-always-equal
@@ -127,7 +132,7 @@ questions:
     type: mc
     objectives: [OBJ-7.14-1]
     qualitative: true
-    level: exam
+    level: mid
     prompt: >-
       ל-$f(x,y)=xy\,\frac{x^2-y^2}{x^2+y^2}$ (ו-0 בראשית) הנגזרות המעורבות בראשית הן $-1$ ו-$1$. איזו הנחה של משפט שוורץ
       נכשלת?
@@ -185,7 +190,7 @@ questions:
     type: twotier
     objectives: [OBJ-7.14-1]
     qualitative: true
-    level: exam
+    level: mid
     prompt: >-
       נכון או לא נכון: אם $\partial_xf$ ו-$\partial_yf$ קיימות בכדור סביב $(a,b)$, ו-$\frac{\partial^2f}{\partial y\,\partial x}$
       קיימת בכדור ורציפה ב-$(a,b)$, אז $\frac{\partial^2f}{\partial x\,\partial y}(a,b)$ קיימת ושווה ל-$\frac{\partial^2f}{\partial y\,\partial x}(a,b)$.
@@ -199,16 +204,16 @@ questions:
           בראשית; כאן אחת רציפה, וזה מספיק.
         misconception: MC-c7-c1-enough-schwarz
     reasons:
-      - text: 'לפי לגרנז'' פעמיים, $Q(h,k)=\frac{\partial^2f}{\partial y\,\partial x}(\xi,\eta)$, ולכן $Q$ קרובה ל-$L$ בבת אחת לכל $h,k$ קטנים מספיק; כש-$k\to0$ עם $h$ קבוע, אי-השוויון עובר למנת ההפרשים של $\partial_yf$'
+      - text: 'לגרנז'' פעמיים נותן ש-$Q(h,k)$ קרובה ל-$L$ לכל $h,k$ קטנים, וכש-$k\to0$ זה עובר למנת ההפרשים של $\partial_yf$'
         correct: true
         feedback: >-
           בדיוק. הרציפות של הנגזרת האחת נותנת הערכה $|Q(h,k)-L|<\varepsilon$ לכל $h,k$ קטנים, והגבול הפנימי לפי $k$ הוא
           $\frac{\partial_yf(a+h,b)-\partial_yf(a,b)}{h}$.
-      - text: 'כי הנגזרות המעורבות שוות בכל נקודה שבה שתיהן קיימות'
+      - text: 'הנגזרות המעורבות שוות בכל נקודה שבה שתיהן קיימות, וכאן הקיום של השנייה נובע מהרציפות של הראשונה'
         feedback: >-
           לא: בדוגמה $xy\frac{x^2-y^2}{x^2+y^2}$ שתיהן קיימות בראשית ושונות. מה שעובד כאן הוא הרציפות של אחת מהן.
         misconception: MC-c7-mixed-always-equal
-      - text: 'כי $f$ היא בהכרח $C^2$ בכדור'
+      - text: 'מההנחות נובע ש-$f$ היא $C^2$ בכדור, ואז משפט שוורץ חל ישירות בנקודה $(a,b)$'
         feedback: >-
           לא נתון שהנגזרות השניות רציפות בכדור, ואפילו לא ש-$\frac{\partial^2f}{\partial x\,\partial y}$ קיימת מחוץ לנקודה.
           ההוכחה משתמשת רק ברציפות של נגזרת אחת בנקודה אחת.
@@ -242,7 +247,7 @@ questions:
         feedback: >-
           משפט 7.14.1 הולך בכיוון השני: רציפות של אחת גוררת שוויון. שוויון אינו גורר רציפות.
         misconception: MC-c7-equal-means-continuous
-      - text: 'נגזרות מעורבות שקיימות בכדור הן תמיד רציפות'
+      - text: 'נגזרות מעורבות שקיימות בכל נקודה של כדור הן תמיד רציפות בו'
         feedback: >-
           לא: בפונקציה של טענה 7.14.2 הנגזרות המעורבות קיימות בכל המישור ואינן רציפות בראשית. קיום אינו רציפות.
         misconception: MC-c7-ck-confusion
@@ -288,18 +293,18 @@ questions:
     commonWrong:
       - value: 8
         feedback: >-
-          $\frac{\partial}{\partial y}(axy^2)=2axy$, לא $axy$: שכחתם את המקדם 2 של $y^2$.
-        misconception: MC-c7-schwarz-unused
+          $\frac{\partial}{\partial y}(axy^2)=2axy$, לא $axy$: שכחתם את המקדם 2 של $y^2$. זו טעות גזירה, לא טעות בשיטה:
+          ההשוואה בין שתי הנגזרות היא הדרך הנכונה.
       - value: 2
         feedback: >-
-          $\frac{\partial}{\partial x}(4x^2y)=8xy$, לא $4xy$. בדקו: עם $a=2$ אין $f$, כי $4xy\ne8xy$.
-        misconception: MC-c7-schwarz-unused
+          $\frac{\partial}{\partial x}(4x^2y)=8xy$, לא $4xy$. בדקו: עם $a=2$ אין $f$, כי $4xy\ne8xy$. זו טעות גזירה; השיטה
+          נכונה.
 
   - id: Q-7.14-no-potential
     type: twotier
     objectives: [OBJ-7.14-2]
     qualitative: true
-    level: exam
+    level: mid
     prompt: >-
       האם קיימת $f:\mathbb{R}^2\to\mathbb{R}$ עם $\frac{\partial f}{\partial x}=y^2+x$ ו-$\frac{\partial f}{\partial y}=xy$
       בכל המישור?
@@ -314,17 +319,17 @@ questions:
           $\frac{\partial f}{\partial y}=2xy+c'(y)$, שאינו יכול להיות $xy$ לכל $x$.
         misconception: MC-c7-schwarz-unused
     reasons:
-      - text: 'אם $f$ כזו הייתה קיימת, נגזרותיה הראשונות פולינומים ולכן $f\in C^2$; לפי שוורץ $\frac{\partial}{\partial y}(y^2+x)=\frac{\partial}{\partial x}(xy)$, כלומר $2y=y$, סתירה'
+      - text: 'אילו הייתה, היא הייתה ב-$C^2$, ושוורץ היה נותן $2y=y$ בכל המישור'
         correct: true
         feedback: >-
           בדיוק. שוורץ נותן תנאי הכרחי לכך ששדה $(P,Q)$ הוא גרדיאנט: $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$
           (טענה 7.14.3).
-      - text: 'כן, כי כל זוג פונקציות רציפות הוא הנגזרות החלקיות של פונקציה כלשהי'
+      - text: 'כל זוג פונקציות רציפות הוא הנגזרות החלקיות של פונקציה כלשהי'
         feedback: >-
           לא: לגרדיאנט עם רכיבים ב-$C^1$ יש תנאי סימטריה, $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$, וזוג
           כללי אינו מקיים אותו.
         misconception: MC-c7-schwarz-unused
-      - text: 'לא, כי הנגזרות המעורבות של כל פונקציה חייבות להיות שוות'
+      - text: 'הנגזרות המעורבות של כל פונקציה חייבות להיות שוות'
         feedback: >-
           המסקנה נכונה, אבל לא "של כל פונקציה": בלי רציפות של הנגזרות המעורבות הן יכולות להיות שונות (טענה 7.14.2). כאן
           הרציפות מובטחת, כי הנגזרות הראשונות פולינומים.
@@ -350,7 +355,7 @@ questions:
           $\left(\frac{-y}{x^2+y^2},\frac{x}{x^2+y^2}\right)$ מקיים את התנאי על $\mathbb{R}^2\setminus\{0\}$, ואינו גרדיאנט שם.
         misconception: MC-c7-symmetry-sufficient
     reasons:
-      - text: 'אילו היה גרדיאנט של $f$, הנגזרת של $f(\cos t,\sin t)$ הייתה 1 בכל רגע, ואחרי סיבוב שלם $f$ הייתה צריכה לגדול ב-$2\pi$ ולחזור לאותו ערך'
+      - text: 'אילו היה גרדיאנט, $f$ הייתה גדלה ב-$2\pi$ לאורך סיבוב שלם על מעגל היחידה'
         correct: true
         feedback: >-
           בדיוק. כלל השרשרת לאורך המסילה (מסקנה 7.10.3) ונגזרת 1 נותנים $f(\gamma(2\pi))-f(\gamma(0))=2\pi$, אבל
@@ -359,8 +364,78 @@ questions:
         feedback: >-
           שוורץ מדבר על פונקציה $f$ שכבר קיימת: הוא אומר שהנגזרות המעורבות **שלה** שוות. הוא אינו בונה $f$.
         misconception: MC-c7-symmetry-sufficient
-      - text: 'בשדה הנגדי הנגזרות אינן רציפות על $U$, ולכן טענה 7.14.3 אינה חלה'
+      - text: 'בשדה הנגדי הנגזרות החלקיות אינן רציפות על $U$, ולכן טענה 7.14.3 אינה חלה עליו'
         feedback: >-
           $P$ ו-$Q$ רציונליות עם מכנה שאינו מתאפס על $\mathbb{R}^2\setminus\{0\}$, ולכן ב-$C^1$ שם. ההנחות מתקיימות; מה
           שחסר הוא הכיוון ההפוך.
         misconception: MC-c7-ck-confusion
+
+  - id: Q-7.14-not-c2
+    type: twotier
+    objectives: [OBJ-7.14-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      תהי $g(x,y)=\frac{x^3y+x^2y^2-2xy^3}{x^2+y^2}$ מחוץ לראשית, ו-$g(0,0)=0$. האם $g\in C^2(\mathbb{R}^2)$?
+    choices:
+      - text: 'לא'
+        correct: true
+        feedback: >-
+          נכון. ל-$y\ne0$, $\frac{g(t,y)-g(0,y)}t=\frac{t^2y+ty^2-2y^3}{t^2+y^2}\to-2y$, וב-$y=0$, $g(t,0)=0$: לכן
+          $\partial_xg(0,y)=-2y$ לכל $y$. באותה דרך $\frac{g(x,t)-g(x,0)}t=\frac{x^3+x^2t-2xt^2}{x^2+t^2}\to x$, ולכן
+          $\partial_yg(x,0)=x$. מכאן $\frac{\partial^2g}{\partial y\,\partial x}(0,0)=-2$ ו-$\frac{\partial^2g}{\partial x\,\partial y}(0,0)=1$.
+          אילו $g\in C^2$, לפי משפט שוורץ הן היו שוות; ולפי משפט 7.14.1 אף אחת מהן אינה רציפה בראשית.
+      - text: 'כן'
+        feedback: >-
+          על הצירים חוזרים להגדרה: $\partial_xg(0,y)=-2y$ ו-$\partial_yg(x,0)=x$, ולכן הנגזרות המעורבות בראשית הן $-2$ ו-$1$.
+          לפונקציה ב-$C^2$ הן היו שוות (משפט שוורץ). קיום של כל הנגזרות אינו רציפות שלהן.
+        misconception: MC-c7-ck-confusion
+    reasons:
+      - text: 'מההגדרה, הנגזרות המעורבות בראשית הן $-2$ ו-$1$, ולפונקציה ב-$C^2$ הן שוות'
+        correct: true
+        feedback: >-
+          בדיוק. זו הדרך להוכיח ש-$g\notin C^2$ בלי לגזור את הנוסחה פעמיים: הנגזרות המעורבות בנקודה נקבעות מהערכים של
+          $\partial_xg$ ושל $\partial_yg$ על הצירים.
+      - text: 'מחוץ לראשית $g$ רציונלית עם מכנה שאינו מתאפס, ובראשית כל הנגזרות שלה קיימות'
+        feedback: >-
+          שני החלקים נכונים, אבל קיום אינו רציפות. בראשית הנגזרות המעורבות הן $-2$ ו-$1$, ולפי משפט 7.14.1 אף אחת מהן אינה
+          רציפה שם.
+        misconception: MC-c7-ck-confusion
+      - text: 'הנוסחאות של הנגזרות החלקיות אינן מוגדרות בראשית, ולכן הנגזרות המעורבות אינן קיימות שם'
+        feedback: >-
+          בנקודה שבה הנוסחה אינה חלה הולכים להגדרה. שם $\partial_xg(0,y)=-2y$ ו-$\partial_yg(x,0)=x$, והנגזרות המעורבות
+          בראשית קיימות: $-2$ ו-$1$.
+        misconception: MC-c7-formula-at-point
+
+  - id: Q-7.14-two-diagonals
+    type: numeric
+    objectives: [OBJ-7.14-2]
+    level: exam
+    prompt: >-
+      תהי $f\in C^2(\mathbb{R}^2)$ כך שלכל $t\in\mathbb{R}$: $f(t,t)=t^3+3t^2$ ו-$f(t,-t)=-t^2$. חשבו את
+      $\frac{\partial^2f}{\partial y\,\partial x}(0,0)$.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי טענה 7.14.4 (א), $\frac{d^2}{dt^2}f(t,t)=\frac{\partial^2f}{\partial x^2}+2\,\frac{\partial^2f}{\partial y\,\partial x}+\frac{\partial^2f}{\partial y^2}$,
+      ובאותה דרך, עם המהירות $(1,-1)$ (דוגמה 1 (ב)),
+      $\frac{d^2}{dt^2}f(t,-t)=\frac{\partial^2f}{\partial x^2}-2\,\frac{\partial^2f}{\partial y\,\partial x}+\frac{\partial^2f}{\partial y^2}$.
+      ב-$t=0$ אלה $6$ ו-$-2$. מחסרים: הנגזרות הטהורות מתקזזות, ו-$4\,\frac{\partial^2f}{\partial y\,\partial x}(0,0)=8$. פונקציה
+      כזו קיימת, למשל $x^2+2xy+\frac{x^3+y^3}2$.
+    wrongFeedback: >-
+      כתבו את כלל השרשרת פעמיים לאורך $(t,t)$ ולאורך $(t,-t)$, ב-$t=0$, וחסרו את שתי הנוסחאות: הנגזרות הטהורות
+      מתקזזות.
+    commonWrong:
+      - value: 4
+        feedback: >-
+          4 מתקבל אם בכל נוסחה הנגזרת המעורבת מופיעה פעם אחת, בלי המקדם 2: אז ההפרש הוא $2\,\frac{\partial^2f}{\partial y\,\partial x}=8$.
+          כל אחד משני המחוברים של הנגזרת הראשונה תורם איבר מעורב, ולפי שוורץ שניהם שווים.
+        misconception: MC-c7-chain-second-order
+      - value: 8
+        feedback: >-
+          $8=6-(-2)$ הוא $4\,\frac{\partial^2f}{\partial y\,\partial x}(0,0)$, לא הנגזרת עצמה: נשאר לחלק ב-4.
+      - value: 3
+        feedback: >-
+          3 מתקבל אם משתמשים רק באלכסון ומניחים שהנגזרות הטהורות מתאפסות: $6=2\,\frac{\partial^2f}{\partial y\,\partial x}$.
+          אין לכך סיבה (בדוגמה $x^2+2xy+\frac{x^3+y^3}2$, $\frac{\partial^2f}{\partial x^2}(0,0)=2$); את הנגזרות הטהורות מבטלים
+          בעזרת האלכסון השני.

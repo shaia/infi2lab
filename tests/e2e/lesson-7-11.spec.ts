@@ -106,9 +106,16 @@ test.describe('lesson 7.11: polar coordinates, differentiation rules and Euler',
     for (const t of ['polar-min', 'polar-zero']) expect(await task(page, t)).toBeFalsy();
   });
 
-  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-7.11-polar-r', 'Q-7.11-polar-theta', 'Q-7.11-euler-check', 'Q-7.11-quotient', 'Q-7.11-euler-value']) {
+    for (const id of [
+      'Q-7.11-polar-r',
+      'Q-7.11-polar-theta',
+      'Q-7.11-euler-check',
+      'Q-7.11-quotient',
+      'Q-7.11-euler-value',
+      'Q-7.11-radial-gradient',
+    ]) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-7-11-"]');

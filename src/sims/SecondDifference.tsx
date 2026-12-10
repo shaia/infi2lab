@@ -237,7 +237,7 @@ export default function SecondDifference(props: SecondDifferenceProps) {
       });
       ctx.strokeStyle = p.eps;
       ctx.lineWidth = 1.8;
-      ctx.setLineDash([6, 4]);
+      ctx.setLineDash([10, 3, 2, 3]); // dash-dot: apart from path 1 ([7, 4]) by shape, not only colour
       for (const L of band) stroke(L.points);
       ctx.setLineDash([]);
     }

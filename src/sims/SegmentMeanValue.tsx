@@ -667,7 +667,7 @@ export default function SegmentMeanValue(props: SegmentMeanValueProps) {
           )}
         </span>
         <span data-readout="ratio">
-          מהירות ממוצעת <Q>{`‖γ(t₁) − γ(t₀)‖/(t₁ − t₀) ≈ ${sig(vf.q, 4)}`}</Q> לעומת <Q>{`sup‖γ′‖ = ${sig(vf.sup, 4)}`}</Q>
+          אורך ההעתק חלקי הזמן <Q>{`‖γ(t₁) − γ(t₀)‖/(t₁ − t₀) ≈ ${sig(vf.q, 4)}`}</Q> לעומת <Q>{`sup‖γ′‖ = ${sig(vf.sup, 4)}`}</Q>
         </span>
       </>
     );

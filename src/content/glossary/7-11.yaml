@@ -19,3 +19,11 @@
     $\langle x,\nabla f(x)\rangle=kf(x)$ בכל נקודה $x\ne0$ (משפט 7.11.4). ההוכחה: גוזרים את $t\mapsto f(tx)$ פעמיים,
     פעם לפי ההומוגניות ופעם לפי כלל השרשרת.
   lesson: '7.11'
+- id: radial-function
+  term: פונקציה רדיאלית
+  en: radial function
+  definition: >-
+    פונקציה על $\mathbb{R}^n$ (או על $\mathbb{R}^n\setminus\{0\}$) שהערך שלה בנקודה $x$ תלוי רק במרחק $\|x\|$ מהראשית,
+    כלומר $f(x)=\varphi(\|x\|)$. למשל $e^{-(x^2+y^2)}$. בקואורדינטות קוטביות היא אינה תלויה ב-$\theta$, ולכן
+    $\partial_\theta g=0$ (שיעור 7.11, דוגמה 1 ודוגמה 5).
+  lesson: '7.11'

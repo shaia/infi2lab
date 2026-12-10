@@ -1,5 +1,6 @@
 # Terms first defined in lesson 7.9 (the gradient and tangent planes). gradient and tangent-plane are ported from
-# advinfilab glossary/5-4.yaml (‖·‖₂ → ‖·‖, x·y → ⟨x,y⟩); path-velocity and normal-vector are new. The third entry of
+# advinfilab glossary/5-4.yaml (‖·‖₂ → ‖·‖, x·y → ⟨x,y⟩); path-velocity and normal-vector are new; level-tangent-line and vertical-plane were added on 2026-12-10, after a student
+# read found both terms used undefined. The third entry of
 # 5-4.yaml, continuously-differentiable, belongs to lesson 7.8.
 - id: gradient
   term: גרדיאנט
@@ -36,4 +37,19 @@
   definition: >-
     וקטור שונה מאפס שניצב למישור: ניצב לכל וקטור $q-p$ בין שתי נקודות $p,q$ של המישור. מישור דרך $p$ עם נורמל $N$ הוא
     הקבוצה $\{x:\ \langle N,x-p\rangle=0\}$ (אלגברה לינארית 1).
+  lesson: '7.9'
+- id: level-tangent-line
+  term: הקו המשיק לקו גובה
+  en: tangent line to a level curve
+  definition: >-
+    ל-$f:U\to\mathbb{R}$ ($U\subseteq\mathbb{R}^2$ פתוחה) הדיפרנציאבילית ב-$a$, עם $f(a)=c$ ו-$\nabla f(a)\ne0$: הישר
+    $\{x\in\mathbb{R}^2:\ \langle\nabla f(a),x-a\rangle=0\}$, כלומר הישר דרך $a$ שניצב לגרדיאנט. לפי משפט 7.9.4, לכל מסילה
+    $\gamma$ בקו הגובה $L_c(f)$ עם $\gamma(0)=a$ שרכיביה גזירים ב-0, הנקודה $a+\gamma'(0)$ עליו.
+  lesson: '7.9'
+- id: vertical-plane
+  term: מישור אנכי
+  en: vertical plane
+  definition: >-
+    מישור ב-$\mathbb{R}^3$ (עם הקואורדינטות $(x_1,x_2,z)$) שמכיל, עם כל נקודה שלו, את הישר האנכי דרכה, המקביל לציר
+    ה-$z$: מישור שמשוואתו $m_1x_1+m_2x_2=d$, בלי $z$. מישור אנכי אינו גרף של פונקציה של $(x_1,x_2)$.
   lesson: '7.9'

@@ -101,7 +101,10 @@ test.describe('lesson 7.14: when the mixed partials differ', () => {
     await expect(ro(fig, 'fn')).toContainText('eˣ cos y');
     await step(page, 'counterexample-step');
     await expect(ro(fig, 'fn')).toContainText('xy(x² − y²)/(x² + y²)');
+    // the which-fails step stays on the counterexample; eˣ cos y comes back only where the text compares with it
     await step(page, 'which-fails');
+    await expect(ro(fig, 'fn')).toContainText('xy(x² − y²)/(x² + y²)');
+    await step(page, 'smooth-compare');
     await expect(ro(fig, 'fn')).toContainText('eˣ cos y');
   });
 
@@ -117,9 +120,9 @@ test.describe('lesson 7.14: when the mixed partials differ', () => {
     for (const t of ['minus-one', 'plus-one', 'half']) expect(await task(page, t)).toBeFalsy();
   });
 
-  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-7.14-combine', 'Q-7.14-fx-axis', 'Q-7.14-iterated', 'Q-7.14-chain-diagonal', 'Q-7.14-alpha']) {
+    for (const id of ['Q-7.14-combine', 'Q-7.14-fx-axis', 'Q-7.14-iterated', 'Q-7.14-chain-diagonal', 'Q-7.14-alpha', 'Q-7.14-not-c2']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-7-14-"]');
@@ -129,7 +132,7 @@ test.describe('lesson 7.14: when the mixed partials differ', () => {
 
   test('the anchors the misconceptions link to exist, and the numbered statements appear in order', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['schwarz-weak', 'counterexample', 'counterexample-step', 'which-fails', 'consequences', 'not-sufficient', 'chain-twice']) {
+    for (const id of ['schwarz-weak', 'counterexample', 'counterexample-step', 'which-fails', 'smooth-compare', 'consequences', 'not-sufficient', 'chain-twice']) {
       await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
     }
     const labels = await page.locator('strong').allInnerTexts();

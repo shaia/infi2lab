@@ -1,6 +1,15 @@
 # Terms first defined in lesson 7.3 (deciding limits: paths, bounds and polar coordinates). Ported from advinfilab
 # 5.1's glossary (limit-along-a-path, iterated-limit, separately-continuous); polar-coordinates is new. The terms of the
 # first half of advinfilab 5.1 (function of several variables, level set, limit, accumulation point…) belong to 7.2.
+- id: path-to-a-point
+  term: מסילה
+  en: path (to a point)
+  symbol: '\gamma:(0,t_0)\to A\setminus\{a\}'
+  definition: >-
+    מסילה אל נקודה $a$ בתחום $A$ היא פונקציה $\gamma:(0,t_0)\to A\setminus\{a\}$ (עם $t_0>0$) שמקיימת $\gamma(t)\to a$
+    כש-$t\to0^+$: דרך להתקרב ל-$a$ בלי לפגוע בה. למשל $\gamma(t)=(t,t^2)$, חצי הפרבולה $y=x^2$, היא מסילה אל הראשית.
+    בשם "מבחן שני המסלולים" (מסקנה 7.3.1) המילה "מסלול" באה באותה משמעות.
+  lesson: '7.3'
 - id: limit-along-a-path
   term: גבול לאורך מסילה
   en: limit along a path
@@ -16,8 +25,8 @@
   en: iterated limit
   symbol: '\lim_{x\to a}\lim_{y\to b}f(x,y)'
   definition: >-
-    גבול של גבול: קודם, לכל $x$ קבוע, הגבול $\varphi(x)=\lim_{y\to b}f(x,y)$ במשתנה אחד, ואחר כך
-    $\lim_{x\to a}\varphi(x)$. שני הגבולות הנשנים יכולים להיות שווים בלי שיהיה גבול בשני משתנים
+    גבול של גבול: קודם, לכל $x$ קבוע בסביבה מנוקבת $0<|x-a|<r$ של $a$, הגבול $\varphi(x)=\lim_{y\to b}f(x,y)$
+    במשתנה אחד, ואחר כך $\lim_{x\to a}\varphi(x)$. שני הגבולות הנשנים יכולים להיות שווים בלי שיהיה גבול בשני משתנים
     ($\frac{xy}{x^2+y^2}$ בראשית); אם הגבול בשני משתנים קיים והגבולות הפנימיים קיימים, הגבול הנשנה שווה לו.
   lesson: '7.3'
 - id: separately-continuous

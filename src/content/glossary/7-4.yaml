@@ -1,5 +1,13 @@
 # Terms first defined in lesson 7.4 (partial and directional derivatives). Ported from advinfilab glossary/5-2.yaml;
 # lesson 7.5 uses the same terms.
+- id: unit-vector
+  term: וקטור יחידה
+  en: unit vector
+  symbol: '\|v\|=1'
+  definition: >-
+    וקטור $v\in\mathbb{R}^n$ שאורכו 1, כלומר $\|v\|=1$. לכל $w\ne0$ הווקטור $\frac{w}{\|w\|}$ הוא וקטור יחידה באותו
+    כיוון, ובקורס כיוון מיוצג תמיד על ידי וקטור יחידה. וקטורי הבסיס הסטנדרטי $e_1,\dots,e_n$ הם וקטורי יחידה.
+  lesson: '7.4'
 - id: partial-derivative
   term: נגזרת חלקית
   en: partial derivative

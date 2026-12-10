@@ -65,6 +65,14 @@
   en: continuity of a function of several variables
   definition: >-
     $f:A\to\mathbb{R}^m$ רציפה בנקודה $a\in A$ אם לכל $\varepsilon>0$ יש $\delta>0$ כך שלכל $x\in A$ עם
-    $\|x-a\|<\delta$ מתקיים $\|f(x)-f(a)\|<\varepsilon$; באופן שקול, אם לכל סדרה $x_k\in A$ עם $x_k\to a$ מתקיים
-    $f(x_k)\to f(a)$. בנקודת הצטברות של התחום זה אומר שהגבול קיים ושווה לערך; בנקודה מבודדת כל פונקציה רציפה.
+    $\|x-a\|<\delta$ מתקיים $\|f(x)-f(a)\|<\varepsilon$; באופן שקול, אם לכל סדרה $\left(x^{(k)}\right)$ ב-$A$ עם $x^{(k)}\to a$
+    מתקיים $f(x^{(k)})\to f(a)$. בנקודת הצטברות של התחום זה אומר שהגבול קיים ושווה לערך; בנקודה מבודדת כל פונקציה רציפה.
+  lesson: '7.2'
+- id: polynomial-several-variables
+  term: פולינום בכמה משתנים
+  en: polynomial in several variables
+  definition: >-
+    סכום סופי של מונומים $c\,x_1^{d_1}\cdots x_n^{d_n}$, עם $c\in\mathbb{R}$ ומעריכים $d_i\in\{0,1,2,\dots\}$; למשל
+    $x^2y-3y^3+5$ הוא פולינום בשני משתנים. מנה $\frac PQ$ של שני פולינומים נקראת פונקציה רציונלית, והיא מוגדרת
+    בנקודות שבהן $Q\ne0$.
   lesson: '7.2'

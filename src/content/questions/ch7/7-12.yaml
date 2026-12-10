@@ -280,7 +280,7 @@ questions:
   - id: Q-7.12-ineq-proof
     type: rank
     objectives: [OBJ-7.12-2]
-    level: exam
+    level: mid
     prompt: >-
       סדרו את שלבי ההוכחה של אי-שוויון הערך הממוצע $\|f(b)-f(a)\|\le M\|b-a\|$, כש-$M=\sup_{c\in[a,b]}\|J_f(c)\|_F$.
     help: סדרו את שלבי ההוכחה מהראשון לאחרון.

@@ -95,6 +95,18 @@ test.describe('lesson 7.2: limits and continuity in several variables', () => {
     }
   });
 
+  test('the step after definition 7.2.3 answers the third Explore step: on the circle ρ = 0.2 the largest |x³/(x²+y²)| is 0.2', async ({ page }) => {
+    await page.goto(LESSON);
+    const fig = page.locator(`#${FIG}`);
+    await fig.scrollIntoViewIfNeeded();
+    await hydrated(fig.locator('canvas'));
+    const s = page.locator('#explore-x3-resolved');
+    await s.scrollIntoViewIfNeeded();
+    await s.click();
+    await expect(fig.locator('[data-readout="preset"]')).toContainText('x³/(x² + y²)');
+    await expect(fig.locator('[data-readout="circle"]')).toContainText('0.2');
+  });
+
   test('a text step never ticks a task', async ({ page }) => {
     test.setTimeout(120_000);
     await page.goto(LESSON);
@@ -107,9 +119,16 @@ test.describe('lesson 7.2: limits and continuity in several variables', () => {
     for (const k of ['line-04', 'circle-small']) expect(t[`${FIG}:${k}`]).toBeFalsy();
   });
 
-  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-7.2-level', 'Q-7.2-accumulation', 'Q-7.2-fill-in', 'Q-7.2-components', 'Q-7.2-composition']) {
+    for (const id of [
+      'Q-7.2-level',
+      'Q-7.2-accumulation',
+      'Q-7.2-fill-in',
+      'Q-7.2-components',
+      'Q-7.2-composition',
+      'Q-7.2-continuous-off-line',
+    ]) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-7-2-"]');
@@ -125,6 +144,7 @@ test.describe('lesson 7.2: limits and continuity in several variables', () => {
       'limit-def',
       'accumulation',
       'limit-definition',
+      'explore-x3-resolved',
       'continuity-def',
       'sequences',
       'sequential',

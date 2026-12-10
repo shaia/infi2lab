@@ -93,9 +93,9 @@ test.describe('lesson 7.1: a first step in Rⁿ', () => {
     expect((await tasks(page))[`${FIG}:sup-no-N`]).toBeFalsy();
   });
 
-  test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('the Check has its seven bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-7.1-norm', 'Q-7.1-cs-equality', 'Q-7.1-componentwise', 'Q-7.1-bw', 'Q-7.1-open-multi', 'Q-7.1-sup-uniform']) {
+    for (const id of ['Q-7.1-norm', 'Q-7.1-cs-equality', 'Q-7.1-componentwise', 'Q-7.1-bw', 'Q-7.1-open-multi', 'Q-7.1-sup-uniform', 'Q-7.1-closed-hyperbola']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-7-1-"]');

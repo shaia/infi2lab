@@ -12,6 +12,10 @@
 # ‖∇f(0,2)‖² = 1 + 16/4 = 5 (directly ∇f(0,2) = (2,1)); without 1/r² 17, with 1/r 9. euler-value — f(2,4) = 8·5 = 40,
 # 3·40 = 120; wrong 15, 40, 30. quotient — (2·1 − 3·4)/4 = −5/2; reversed 5/2, ∂ₓf/∂ₓg = 1/4, no square −5.
 # homogeneous — ⟨x,∇f⟩ for x²−3xy, (x⁴+y⁴)/(x²+y²), x²+y, x²y: 2f, 2f, 2x²+y, 3f.
+# Levels revised after the student read of 2026-12-10: quotient and polar-norm (one step) basic; euler-proof (the
+# lesson's own proof) and homogeneous mid. New exam questions: radial-gradient (x/√(x²+y²): g = cos θ, ∂rg = 0,
+# ‖∇f‖ = |sin θ|/r, on the unit circle 0 at (1,0) and 1 at (0,1); ∇f(0,1) = (1,0); recomputed with sympy) and
+# constant-proof (the order of a new proof: Euler with k = 0 on rays, ∂θg = 0 on the unit circle).
 chapter: 7
 questions:
   - id: Q-7.11-polar-r
@@ -77,7 +81,7 @@ questions:
     type: twotier
     objectives: [OBJ-7.11-1]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
       $f$ גזירה ברציפות ו-$g(r,\theta)=f(r\cos\theta,r\sin\theta)$. נכון או לא נכון: ל-$r>0$,
       $$\left(\frac{\partial f}{\partial x}\right)^2+\left(\frac{\partial f}{\partial y}\right)^2=\left(\frac{\partial g}{\partial r}\right)^2+\frac{1}{r^2}\left(\frac{\partial g}{\partial\theta}\right)^2.$$
@@ -226,7 +230,7 @@ questions:
   - id: Q-7.11-quotient
     type: numeric
     objectives: [OBJ-7.11-2]
-    level: mid
+    level: basic
     prompt: >-
       $f,g:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאביליות בנקודה $a=(1,2)$, עם $f(a)=3$, $\nabla f(a)=(1,-1)$, $g(a)=2$
       ו-$\nabla g(a)=(4,0)$. חשבו את $\frac{\partial}{\partial x}\Big(\frac fg\Big)(a)$. תשובה מדויקת (שבר או מספר
@@ -291,7 +295,7 @@ questions:
   - id: Q-7.11-euler-proof
     type: rank
     objectives: [OBJ-7.11-2]
-    level: exam
+    level: mid
     prompt: >-
       סדרו את שלבי ההוכחה של משפט אוילר: אם $f$ דיפרנציאבילית על $\mathbb{R}^n\setminus\{0\}$ והומוגנית מדרגה $k$,
       אז $\langle x,\nabla f(x)\rangle=kf(x)$.
@@ -315,7 +319,7 @@ questions:
   - id: Q-7.11-homogeneous
     type: multi
     objectives: [OBJ-7.11-2]
-    level: exam
+    level: mid
     prompt: >-
       אילו מהפונקציות הבאות מקיימות $x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}=2f$ בכל נקודה של
       $\mathbb{R}^2\setminus\{0\}$? סמנו את כולן.
@@ -336,3 +340,67 @@ questions:
         feedback: >-
           הומוגנית, אבל מדרגה 3: $x\cdot2xy+y\cdot x^2=3x^2y=3f$. המקדם במשפט אוילר הוא הדרגה.
         misconception: MC-c7-euler-any-function
+
+  - id: Q-7.11-radial-gradient
+    type: twotier
+    objectives: [OBJ-7.11-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $f$ דיפרנציאבילית על $\mathbb{R}^2\setminus\{0\}$, ו-$g(r,\theta)=f(r\cos\theta,r\sin\theta)$ מקיימת
+      $\partial_rg(r,\theta)=0$ לכל $r>0$ ולכל $\theta$. נכון או לא נכון: $\|\nabla f\|$ קבוע על כל מעגל שמרכזו
+      בראשית.
+    choices:
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון. $\partial_rg=0$ אומר רק ש-$f$ קבועה על כל קרן מהראשית. לפי טענה 7.11.1(ב),
+          $\|\nabla f\|^2=0+\frac1{r^2}(\partial_\theta g)^2$, והאיבר הזה משתנה לאורך המעגל כש-$f$ משתנה לאורכו.
+      - text: 'נכון'
+        feedback: >-
+          בזהות של טענה 7.11.1(ב) נשאר גם האיבר $\frac1{r^2}(\partial_\theta g)^2$. ל-$f=\frac{x}{\sqrt{x^2+y^2}}$,
+          $g=\cos\theta$, ועל מעגל היחידה $\|\nabla f\|=|\sin\theta|$: 0 ב-$(1,0)$ ו-1 ב-$(0,1)$.
+        misconception: MC-c7-polar-rule
+    reasons:
+      - text: 'ל-$f=\frac{x}{\sqrt{x^2+y^2}}$, $g=\cos\theta$ ו-$\partial_rg=0$, אבל לפי 7.11.1(ב) $\|\nabla f\|=\frac{|\sin\theta|}r$'
+        correct: true
+        feedback: >-
+          בדיוק. $f$ גזירה ברציפות מחוץ לראשית (הנגזרות החלקיות $\frac{y^2}{\rho^3}$ ו-$-\frac{xy}{\rho^3}$, עם
+          $\rho=\sqrt{x^2+y^2}$, רציפות שם), ולכן דיפרנציאבילית (מסקנה 7.8.3). $\partial_\theta g=-\sin\theta$, ועל מעגל
+          היחידה $\|\nabla f\|$ הוא 0 ב-$\theta=0$ ו-1 ב-$\theta=\frac\pi2$. בדיקה ישירה ב-$(0,1)$:
+          $\nabla f=(1,0)$.
+      - text: 'לפי 7.11.1(ב), $\|\nabla f\|^2=(\partial_rg)^2=0$ בכל נקודה, ולכן $\|\nabla f\|$ קבוע, 0'
+        feedback: >-
+          בזהות יש שני איברים: $(\partial_rg)^2+\frac1{r^2}(\partial_\theta g)^2$. השני מתאפס רק כש-$f$ קבועה על
+          המעגל. ל-$\frac{x}{\sqrt{x^2+y^2}}$ הוא $\frac{\sin^2\theta}{r^2}$.
+        misconception: MC-c7-polar-rule
+      - text: '$\partial_rg=0$ בכל נקודה של התחום, ולכן $f$ קבועה על כל המישור בלי הראשית, ו-$\nabla f=0$ בכל מקום'
+        feedback: >-
+          נגזרת חלקית אחת שמתאפסת נותנת קביעות רק בכיוון שלה: כאן $f$ קבועה על כל קרן (משפט 7.11.4(ב) עם $k=0$),
+          לא על כל המישור. $\frac{x}{\sqrt{x^2+y^2}}$ היא 1 על ציר ה-$x$ החיובי ו-0 על ציר ה-$y$.
+        misconception: MC-c7-partial-zero-constant
+
+  - id: Q-7.11-constant-proof
+    type: rank
+    objectives: [OBJ-7.11-1, OBJ-7.11-2]
+    level: exam
+    prompt: >-
+      $f$ דיפרנציאבילית על $\mathbb{R}^2\setminus\{0\}$, ובכל נקודה מתקיימות שתי המשוואות
+      $x\,\partial_xf+y\,\partial_yf=0$ ו-$x\,\partial_yf-y\,\partial_xf=0$. סדרו את שלבי ההוכחה ש-$f$ קבועה.
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
+    items:
+      - id: a
+        label: 'יהי $p\ne0$. לפי למה 7.3.3, $p=(r\cos\theta,r\sin\theta)$ עם $r=\|p\|>0$ וזווית $\theta$.'
+      - id: b
+        label: 'נסמן $u(s)=f(\cos s,\sin s)$. המשוואה הראשונה ומשפט 7.11.4(ב) עם $k=0$ נותנים $f(p)=f\big(r(\cos\theta,\sin\theta)\big)=u(\theta)$.'
+      - id: c
+        label: '$u$ גזירה (מסקנה 7.10.3), ולפי טענה 7.11.1(ד) עם $r=1$, $u''(s)=x\,\partial_yf-y\,\partial_xf$ בנקודה $(\cos s,\sin s)$; לפי המשוואה השנייה $u''=0$ על $\mathbb{R}$.'
+      - id: d
+        label: 'לכן $u$ קבועה (מסקנה 6.6.3(א) באינפי 1), ו-$f(p)=u(\theta)=u(0)=f(1,0)$ לכל $p\ne0$.'
+    order: [a, b, c, d]
+    correctFeedback: >-
+      נכון. כל משוואה אחראית על כיוון אחד: הראשונה (אוילר עם $k=0$) נותנת קביעות על קרניים, והשנייה
+      ($\partial_\theta g=0$) קביעות על מעגל היחידה. כל נקודה מחוברת לנקודה על המעגל בקרן, ולכן $f$ קבועה.
+    wrongFeedback: >-
+      $u$ מוגדרת בשלב שמשתמש במשוואה הראשונה, וצריך את $\theta$ של הנקודה כדי לכתוב $f(p)=u(\theta)$. רק אחרי
+      שיודעים ש-$u'=0$ אפשר להסיק ש-$u$ קבועה.

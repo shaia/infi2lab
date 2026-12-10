@@ -485,7 +485,7 @@ questions:
       - text: '$g$ דיפרנציאבילית בראשית, ו-$Dg(0,0)(h,k)=h+2k$'
         feedback: >-
           אילו $g$ הייתה דיפרנציאבילית, לפי משפט 7.7.1 היה $D_vg(0,0)=v_1+2v_2$ לכל $v$, אבל הנגזרות הכיווניות אינן
-          תלויות לינארית בכיוון. לכן $g$ אינה דיפרנציאבילית (מסקנה 7.7.2 (1)).
+          תלויות בכיוון באופן לינארי. לכן $g$ אינה דיפרנציאבילית (מסקנה 7.7.2 (1)).
         misconception: MC-c7-partials-imply-differentiable
       - text: '$x\frac{\partial g}{\partial x}+y\frac{\partial g}{\partial y}=g$ בכל נקודה שאינה הראשית'
         correct: true

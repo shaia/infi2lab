@@ -311,7 +311,7 @@ practice:
 
       (ד) הוכיחו ש-$f\notin C^3(\mathbb{R}^n)$.
     answer: >-
-      (ב) $\frac{\partial^2f}{\partial x_j\,\partial x_i}=3\delta_{ij}\|x\|+\frac{3x_ix_j}{\|x\|}$ מחוץ לראשית, ו-0 בראשית; סימטרית.
+      (ב) עם $\delta_{ij}=1$ כש-$i=j$ ו-$\delta_{ij}=0$ אחרת: $\frac{\partial^2f}{\partial x_j\,\partial x_i}=3\delta_{ij}\|x\|+\frac{3x_ix_j}{\|x\|}$ מחוץ לראשית, ו-0 בראשית; סימטרית.
       (ג) $3n\|x\|+3\|x\|$. (ד) $\frac{\partial^2f}{\partial x_1^2}(te_1)=6|t|$.
     solution:
       - kind: idea
@@ -365,7 +365,7 @@ practice:
 
       (ג) בדקו את החסם מול הספירה של דוגמה 3 בשיעור ($m=3$, $n=3$).
     answer: >-
-      (א) נגזרת נקבעת על ידי $(a_1,\dots,a_n)$ עם סכום $m$, ויש $\binom{m+n-1}{n-1}$ כאלה. (ב) $\partial_x^a\partial_y^bf=2^be^{x+2y}$, עם
+      (א) נגזרת נקבעת על ידי $(a_1,\dots,a_n)$ עם סכום $m$, ויש $\binom{m+n-1}{n-1}$ כאלה. (ב) $\partial_x^a\partial_y^bf=2^be^{x+2y}$ ($a$ גזירות לפי $x$ ו-$b$ לפי $y$), עם
       $b=0,\dots,m$. (ג) $\binom52=10$.
     solution:
       - kind: theorem
@@ -380,7 +380,7 @@ practice:
       - kind: computation
         text: >-
           (ב) $f=e^{x+2y}$ היא $C^\infty$. לפי כלל השרשרת במשתנה אחד, $\partial_xf=f$ ו-$\partial_yf=2f$, ולכן באינדוקציה
-          $\partial_x^{a}\partial_y^{b}f=2^be^{x+2y}$. מסדר $m$: $a+b=m$, ו-$b\in\{0,\dots,m\}$.
+          $\partial_x^{a}\partial_y^{b}f=2^be^{x+2y}$, כש-$\partial_x^a\partial_y^bf$ היא הנגזרת שגוזרת $a$ פעמים לפי $x$ ו-$b$ פעמים לפי $y$ (לפי (א), הסדר אינו משנה). מסדר $m$: $a+b=m$, ו-$b\in\{0,\dots,m\}$.
       - kind: step
         text: >-
           הערכים בראשית, $2^b$, שונים זה מזה עבור $b$ שונים, ולכן אלה $m+1$ פונקציות שונות. ו-$\binom{m+1}{1}=m+1$: החסם
@@ -411,12 +411,12 @@ practice:
     solution:
       - kind: idea
         text: >-
-          $f$ היא מכפלה $\varphi(x)\psi(y)$ עם $\varphi=v$, $\psi=y^2$, כמו בדוגמה 4 של השיעור, ולכן שתי הנגזרות המעורבות הן
+          $f$ היא מכפלה $\alpha(x)\beta(y)$ עם $\alpha=v$, $\beta(y)=y^2$, כמו בדוגמה 4 של השיעור, ולכן שתי הנגזרות המעורבות הן
           $v'(x)\cdot2y$. הגורם $y$ מכבה את התנודות של $v'$ ליד הראשית, אבל לא ליד נקודות אחרות של ציר ה-$y$.
       - kind: step
         text: >-
           (א) לפי משפט 6.4.4 (א) באינפי 1, $v$ גזירה בכל $\mathbb{R}$, עם $v'(0)=0$ ו-$v'(x)=2x\sin\frac1x-\cos\frac1x$ כש-$x\ne0$.
-          לפי דוגמה 4 בשיעור (עם $\varphi=v$ ו-$\psi(y)=y^2$), שתי הנגזרות המעורבות קיימות בכל נקודה ושוות ל-$2y\,v'(x)$.
+          לפי דוגמה 4 בשיעור (עם $\alpha=v$ ו-$\beta(y)=y^2$), שתי הנגזרות המעורבות קיימות בכל נקודה ושוות ל-$2y\,v'(x)$.
       - kind: step
         text: >-
           רציפות בראשית: הערך שם $2\cdot0\cdot v'(0)=0$, ו-$|v'(x)|\le2|x|+1$, ולכן $|2y\,v'(x)|\le2|y|(2|x|+1)\le2\rho(2\rho+1)$ עם
@@ -449,7 +449,7 @@ challenge:
     stars: 1
     objectives: [OBJ-7.13-2]
     prompt: >-
-      (משפט יאנג.) תהי $U\subseteq\mathbb{R}^2$ פתוחה, $f:U\to\mathbb{R}$, ו-$B((a,b),\rho)\subseteq U$. נניח ש-$\partial_xf$ ו-$\partial_yf$ קיימות
+      (משפט יאנג.) תהי $U\subseteq\mathbb{R}^2$ פתוחה, $f:U\to\mathbb{R}$, ו-$B((a,b),R)\subseteq U$. נניח ש-$\partial_xf$ ו-$\partial_yf$ קיימות
       בכל נקודה של הכדור, ושכל אחת מהן, כפונקציה על הכדור, דיפרנציאבילית בנקודה $(a,b)$ (הגדרה 7.6.1).
 
       (א) הוכיחו ששתי הנגזרות המעורבות ב-$(a,b)$ קיימות ושוות. (רמז: $\lim_{t\to0}\frac{\Delta(t,t)}{t^2}$, בשתי דרכים.)
@@ -468,29 +468,29 @@ challenge:
           של $\partial_xf$ ב-$(a,b)$.
       - kind: step
         text: >-
-          (א) **1.** לפי משפט 7.7.1, ל-$\partial_xf$ יש ב-$(a,b)$ נגזרות חלקיות, $A=\frac{\partial^2f}{\partial x^2}(a,b)$ ו-$B=\frac{\partial^2f}{\partial y\,\partial x}(a,b)$,
-          ולכל $(u,w)$ עם $\|(u,w)\|<\rho$:
-          $$\partial_xf(a+u,b+w)=\partial_xf(a,b)+Au+Bw+r(u,w),$$
-          עם $\frac{|r(u,w)|}{\|(u,w)\|}\to0$ כש-$(u,w)\to0$ (הגדרה 7.6.1). בפרט $B$ קיימת.
+          (א) **1.** לפי משפט 7.7.1, ל-$\partial_xf$ יש ב-$(a,b)$ נגזרות חלקיות, $A=\frac{\partial^2f}{\partial x^2}(a,b)$ ו-$L_1=\frac{\partial^2f}{\partial y\,\partial x}(a,b)$,
+          ולכל $(u,w)$ עם $\|(u,w)\|<R$:
+          $$\partial_xf(a+u,b+w)=\partial_xf(a,b)+Au+L_1w+r(u,w),$$
+          עם $\frac{|r(u,w)|}{\|(u,w)\|}\to0$ כש-$(u,w)\to0$ (הגדרה 7.6.1). בפרט $L_1$ קיימת.
       - kind: step
         text: >-
-          **2.** יהי $0<|t|<\frac\rho2$. לפי שלב 1 בהוכחה של משפט 7.13.6 (עם $h=k=t$; הוא משתמש רק בקיום של $\partial_xf$ בכדור) יש
+          **2.** יהי $0<|t|<\frac R2$. לפי שלב 1 בהוכחה של משפט 7.13.6 (עם $h=k=t$; הוא משתמש רק בקיום של $\partial_xf$ בכדור) יש
           $\xi$ ממש בין $a$ ל-$a+t$ עם $\Delta(t,t)=t\big[\partial_xf(\xi,b+t)-\partial_xf(\xi,b)\big]$. נסמן $u=\xi-a$, ו-$0<|u|<|t|$.
       - kind: computation
         text: >-
           **3.** לפי שלב 1, האיברים $\partial_xf(a,b)$ ו-$Au$ מתקזזים:
-          $$\frac{\Delta(t,t)}{t^2}=\frac{Bt+r(u,t)-r(u,0)}{t}=B+\frac{r(u,t)-r(u,0)}t .$$
+          $$\frac{\Delta(t,t)}{t^2}=\frac{L_1t+r(u,t)-r(u,0)}{t}=L_1+\frac{r(u,t)-r(u,0)}t .$$
       - kind: step
         text: >-
-          **4.** יהי $\varepsilon>0$, ו-$\delta>0$ כך ש-$|r(v)|\le\varepsilon\|v\|$ כש-$0<\|v\|<\delta$. אם $|t|<\min\big(\frac\rho2,\frac\delta{\sqrt2}\big)$, אז
+          **4.** יהי $\varepsilon>0$, ו-$\delta>0$ כך ש-$|r(v)|\le\varepsilon\|v\|$ כש-$0<\|v\|<\delta$. אם $|t|<\min\big(\frac R2,\frac\delta{\sqrt2}\big)$, אז
           $0<\|(u,t)\|\le\sqrt2|t|<\delta$ ו-$0<\|(u,0)\|=|u|<\delta$, ולכן
-          $$\Big|\frac{\Delta(t,t)}{t^2}-B\Big|\le\frac{\varepsilon\sqrt2|t|+\varepsilon|t|}{|t|}=(1+\sqrt2)\,\varepsilon .$$
-          כלומר $\frac{\Delta(t,t)}{t^2}\to B$ כש-$t\to0$.
+          $$\Big|\frac{\Delta(t,t)}{t^2}-L_1\Big|\le\frac{\varepsilon\sqrt2|t|+\varepsilon|t|}{|t|}=(1+\sqrt2)\,\varepsilon .$$
+          כלומר $\frac{\Delta(t,t)}{t^2}\to L_1$ כש-$t\to0$.
       - kind: step
         text: >-
           **5.** באותה דרך, עם שלב 3 בהוכחה של משפט 7.13.6 (לגרנז' ב-$y$ על $G(y)=f(a+t,y)-f(a,y)$) והדיפרנציאל של $\partial_yf$
-          ב-$(a,b)$: $C=\frac{\partial^2f}{\partial x\,\partial y}(a,b)$ קיימת, ו-$\frac{\Delta(t,t)}{t^2}\to C$. לגבול של פונקציה של משתנה
-          אחד יש לכל היותר ערך אחד (משפט 4.3.5 באינפי 1), ולכן $B=C$.
+          ב-$(a,b)$: $L_2=\frac{\partial^2f}{\partial x\,\partial y}(a,b)$ קיימת, ו-$\frac{\Delta(t,t)}{t^2}\to L_2$. לגבול של פונקציה של משתנה
+          אחד יש לכל היותר ערך אחד (משפט 4.3.5 באינפי 1), ולכן $L_1=L_2$.
       - kind: computation
         text: >-
           (ב) **6.** מחוץ לראשית, עם $s=\sin\frac1\rho$, $c=\cos\frac1\rho$, $\partial_x\rho=\frac x\rho$ ו-$\partial_x\frac1\rho=-\frac x{\rho^3}$, כלל
@@ -532,7 +532,7 @@ challenge:
     stars: 1
     objectives: [OBJ-7.13-1]
     prompt: >-
-      (ספיבק.) תהי $\varphi(x)=e^{-1/x^2}$ כש-$x\ne0$ ו-$\varphi(0)=0$. לפי טענה 7.2.6א באינפי 1, $\varphi$ גזירה כל מספר של פעמים
+      (ספיבק.) תהי $\varphi(x)=e^{-1/x^2}$ כש-$x\ne0$ ו-$\varphi(0)=0$. לפי טענה 7.2.6א באינפי 1 (בשיעור 7.2 של אינפי 1, על השארית בנוסחת טיילור), $\varphi$ גזירה כל מספר של פעמים
       בכל $\mathbb{R}$, ו-$\varphi^{(n)}(0)=0$ לכל $n$.
 
       (א) תהי $g(s)=\varphi(s)$ כש-$s>0$ ו-$g(s)=0$ כש-$s\le0$. הוכיחו ש-$g\in C^\infty(\mathbb{R})$.
@@ -542,7 +542,7 @@ challenge:
       (ג) יהיו $a\in\mathbb{R}^n$ ו-$\varepsilon>0$, ו-$G(x)=\prod_{i=1}^nb\big(\frac{x_i-a_i}\varepsilon\big)$. הוכיחו ש-$G\in C^\infty(\mathbb{R}^n)$, ש-$G>0$ על הקובייה
       הפתוחה $\prod_i(a_i-\varepsilon,a_i+\varepsilon)$ ו-$G=0$ מחוץ לה.
 
-      (ד) הוכיחו ש-$B(x)=g(1-\|x\|^2)$ היא $C^\infty(\mathbb{R}^n)$, חיובית בדיוק בכדור הפתוח $B(0,1)$.
+      (ד) הוכיחו ש-$K(x)=g(1-\|x\|^2)$ היא $C^\infty(\mathbb{R}^n)$, חיובית בדיוק בכדור הפתוח $B(0,1)$.
     answer: >-
       (א) $g^{(n)}(0)=0$ לכל $n$, מהנגזרות החד-צדדיות. (ב)–(ד) הרכבות ומכפלות של פונקציות $C^\infty$ עם פולינומים (טענה 7.13.4 (ב)).
     solution:
@@ -578,14 +578,14 @@ challenge:
           הפתוחה. מחוץ לה גורם אחד לפחות 0.
       - kind: step
         text: >-
-          (ד) $1-\|x\|^2=1-\sum_ix_i^2$ הוא פולינום, ולכן $B=g\circ(1-\|x\|^2)\in C^\infty(\mathbb{R}^n)$, ו-$B(x)>0$ אם ורק אם $\|x\|<1$.
+          (ד) $1-\|x\|^2=1-\sum_ix_i^2$ הוא פולינום, ולכן $K=g\circ(1-\|x\|^2)\in C^\infty(\mathbb{R}^n)$, ו-$K(x)>0$ אם ורק אם $\|x\|<1$.
       - kind: check
         text: >-
-          $b(0)=g(1)=e^{-1}\approx0.3679$ ו-$b\big(\frac12\big)=g\big(\frac34\big)=e^{-16/9}\approx0.1690$. שימו לב: $B$ היא $C^\infty$, שווה 0 על
+          $b(0)=g(1)=e^{-1}\approx0.3679$ ו-$b\big(\frac12\big)=g\big(\frac34\big)=e^{-16/9}\approx0.1690$. שימו לב: $K$ היא $C^\infty$, שווה 0 על
           כל הקבוצה הפתוחה $\{\|x\|>1\}$, ואינה 0 בכל מקום.
       - kind: result
         text: >-
-          $g,b\in C^\infty(\mathbb{R})$; $G$ ו-$B$ ב-$C^\infty(\mathbb{R}^n)$, חיוביות בדיוק בקובייה ובכדור הפתוחים.
+          $g,b\in C^\infty(\mathbb{R})$; $G$ ו-$K$ ב-$C^\infty(\mathbb{R}^n)$, חיוביות בדיוק בקובייה ובכדור הפתוחים.
     source:
       name: 'M. Spivak, Calculus on Manifolds (1965), as stated in Max Chien, Spivak Solutions (2024)'
       year: 1965

@@ -154,7 +154,7 @@ test.describe('lesson 7.12: the mean value theorem in ℝⁿ', () => {
 
   test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-7.12-statement', 'Q-7.12-circle', 'Q-7.12-constant', 'Q-7.12-find', 'Q-7.12-inequality']) {
+    for (const id of ['Q-7.12-statement', 'Q-7.12-find', 'Q-7.12-inequality', 'Q-7.12-conclusions', 'Q-7.12-domains']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-7-12-"]');

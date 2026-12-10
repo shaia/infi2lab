@@ -139,9 +139,9 @@ test.describe('lesson 7.7: directional derivatives, the Jacobian matrix, decidin
     for (const t of ['sqrt-worst', 'cubic-worst', 'parabola-blowup']) expect(await task(page, t)).toBeFalsy();
   });
 
-  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-7.7-shape', 'Q-7.7-jacobian', 'Q-7.7-dir', 'Q-7.7-candidate', 'Q-7.7-cuberoot']) {
+    for (const id of ['Q-7.7-shape', 'Q-7.7-jacobian', 'Q-7.7-dir', 'Q-7.7-candidate', 'Q-7.7-cuberoot', 'Q-7.7-steep-path']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-7-7-"]');

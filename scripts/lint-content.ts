@@ -453,8 +453,11 @@ function mdxMathProblems(body: string): string[] {
   return out;
 }
 
-// No time cap on a lesson (inherited from infilab, 2026-11-10): the course is heavily mathematical, with rigorous
-// proofs, and a proof is never cut to fit a sitting. `minutes` is the honest estimate; the schema bounds it (≤ 180).
+// `minutes` is the honest estimate, and a proof is never cut to fit a sitting: a lesson over MINUTES_CAP is split
+// (in course.ts, by the user's decision). Chapter 7 is exempt (user, 2026-12-10): it is beyond the syllabus, its
+// numbers 7.k.m are cited by advinfilab, and splitting would renumber them; its lessons declare their measured time.
+const MINUTES_CAP = 180;
+const MINUTES_CAP_EXEMPT = new Set([7]);
 /** A numbered result: **למה 0.5.3.**, **משפט 2.2.4 (יחידות).**, **מסקנה 0.6.7א.** */
 const NUMBERED = /\*\*(למה|טענה|משפט|מסקנה)\s+(\d+\.\d+\.\d+[א-ת]?)/g;
 /** Words that stand in for an argument. */
@@ -465,6 +468,8 @@ const TEMPLATE = ['Hook', 'Predict', 'Explore', 'Explain', 'Example', 'Check', '
 /** A prose line of MDX: Markdown joins it with its neighbours into one paragraph. */
 const prose = (s: string) => s.trim() !== '' && !/^\s*(<|\$\$|\||-|\*|#)/.test(s) && !s.includes('="') && !s.includes('$$');
 for (const l of lessons) {
+  if (l.minutes > MINUTES_CAP && !MINUTES_CAP_EXEMPT.has(Number(l.id.split('.')[0])))
+    fail(l.file, `minutes ${l.minutes} is over the ${MINUTES_CAP}-minute cap: split the lesson in course.ts (the user's decision)`);
   const plan = planned.get(l.id);
   if (!plan) fail(l.file, `lesson ${l.id} is not in the course map (src/course.ts)`);
   else {

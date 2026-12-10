@@ -39,7 +39,7 @@ async function step(page: Page, id: string) {
 }
 
 test.describe('lesson 7.5: what partial and directional derivatives do not give', () => {
-  test('the figure draws, in LTR math space, with the props state (xy/(x² + y²) on the diagonal: no derivative)', async ({ page }) => {
+  test('the figure draws, in LTR math space, with the props state (xy/(x² + y²) at 10°, a jump below 0.4: no derivative, no task)', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await ready(page);
     await expect(page.locator('.sim-stage canvas')).toHaveCount(1);
@@ -47,6 +47,8 @@ test.describe('lesson 7.5: what partial and directional derivatives do not give'
     await expect.poll(() => inked(fig.locator('canvas'))).toBeGreaterThan(200);
     await expect(ro(fig, 'preset')).toContainText('xy/(x² + y²)');
     await expect(ro(fig, 'dv')).toContainText('קופצת');
+    await expect(ro(fig, 'direction')).toContainText('10°');
+    expect(await task(page, 'xy-jump')).toBeFalsy();
   });
 
   test('xy/(x² + y²): off the axes the slice jumps; at 40° the jump is ≥ 0.4 (xy-jump); on the y-axis D_v f = 0', async ({ page }) => {
@@ -133,9 +135,9 @@ test.describe('lesson 7.5: what partial and directional derivatives do not give'
     for (const t of ['xy-jump', 'g-value', 'h-near', 'norm-sides']) expect(await task(page, t)).toBeFalsy();
   });
 
-  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-7.5-axes', 'Q-7.5-partials-imply', 'Q-7.5-dir-value', 'Q-7.5-continuity-gives', 'Q-7.5-which-directions']) {
+    for (const id of ['Q-7.5-axes', 'Q-7.5-partials-imply', 'Q-7.5-dir-value', 'Q-7.5-continuity-gives', 'Q-7.5-which-directions', 'Q-7.5-y2-over-x']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-7-5-"]');

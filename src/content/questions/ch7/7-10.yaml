@@ -4,10 +4,15 @@
 #   OBJ-7.10-2  compute the derivative along a path; identify what goes wrong when the hypotheses fail
 # Ported from advinfilab questions/ch5/5-5.yaml (slugs kept): statement, sizes, matrix, proof (items c and d reworded
 # for the Frobenius bound of lemma 7.6.5), hyp (moved off the lesson's own path: (t, 2t) instead of (t, t), and to
-# OBJ-7.10-2), curve. New: constant, path-3d, one-path. The polar and Euler questions of 5-5.yaml belong to 7.11.
+# OBJ-7.10-2), curve (data changed on 2026-12-10). New: constant, path-3d, one-path, curved-path. The polar and Euler
+# questions of 5-5.yaml belong to 7.11. Levels set on 2026-12-10 after a student read: proof and hyp are mid (they
+# order or judge steps the lesson shows), curved-path is the exam-level question (a new function along a curved path).
 # Numbers recomputed with sympy on 2026-12-09: matrix — f(1,2) = (3,2), J_g(3,2)J_f(1,2) = [[6,6],[8,5]], entry
-# (2,1) = 8; reversed product J_f J_g = [[8,3],[14,3]] gives 14; J_g(1,2)J_f(1,2) = [[2,2],[4,3]] gives 4. curve —
-# d/dt e^t(1+2t)² at 0 = 5; ⟨∇f(1,1), γ(0)⟩ = 3; ⟨∇f(1,2), (1,2)⟩ = 12. path-3d — G∘γ = (t+t²+t³, t⁶), derivative
+# (2,1) = 8; reversed product J_f J_g = [[8,3],[14,3]] gives 14; J_g(1,2)J_f(1,2) = [[2,2],[4,3]] gives 4. curve
+# (recomputed 2026-12-10, γ = (eᵗ, 1+3t) so that γ′(0) = (1,3) ≠ ∇f(γ(0)) = (1,2)) — d/dt e^t(1+3t)² at 0 = 7;
+# ⟨∇f(1,1), γ(0)⟩ = 3; ⟨∇f(1,3), (1,3)⟩ = ⟨(9,6),(1,3)⟩ = 27; the wrong ⟨∇f,∇f⟩ = 5 and ⟨γ′,γ′⟩ = 10 miss the key.
+# curved-path (2026-12-10) — g = xy²/(x²+y²) + sin y, ∇g(0,0) = (0,1); along (t+t², 2t), g(γ(t))/t → 4/5 + 2 = 14/5;
+# the formula gives ⟨(0,1),(1,2)⟩ = 2. path-3d — G∘γ = (t+t²+t³, t⁶), derivative
 # (6, 6) at t = 1, second component 6; ⟨(1,1,1),(1,1,1)⟩ = 3;
 # ⟨∇f(1,2,3), (1,2,3)⟩ = ⟨(6,3,2),(1,2,3)⟩ = 18. hyp — x²y/(x²+y²) at (t,2t) = 2t/5. one-path — x³/(x²+y²) at (t,t²)
 # = t/(1+t²), derivative 1 at 0; at (t,t) = t/2.
@@ -122,57 +127,61 @@ questions:
       - text: 'רק שהנגזרות החלקיות של $g$ ב-$b$ קיימות; שום חסם אינו נחוץ'
         feedback: >-
           חסם על $B$ נחוץ כדי ש-$Br(h)$ יהיה קטן ביחס ל-$\|h\|$, והוא מתקיים לכל העתקה לינארית. אבל ההוכחה צריכה מ-$g$ יותר
-          מנגזרות חלקיות: את הדיפרנציאביליות שלה ב-$b$, כדי לטפל בשארית $s(k)$ (טענה 7.10.4 מראה שבלעדיה הנוסחה נכשלת).
+          מנגזרות חלקיות: את הדיפרנציאביליות שלה ב-$b$, כדי לטפל בשארית $s(w)$ (טענה 7.10.4 מראה שבלעדיה הנוסחה נכשלת).
         misconception: MC-c7-chain-partials-enough
 
   - id: Q-7.10-proof
     type: rank
     objectives: [OBJ-7.10-1]
-    level: exam
+    level: mid
     prompt: >-
-      סדרו את שלבי ההוכחה של כלל השרשרת. סמנו $b=f(a)$, $A=Df(a)$, $B=Dg(b)$, ו-$\sigma(k)=\frac{\|s(k)\|}{\|k\|}$
-      ל-$k\ne0$, $\sigma(0)=0$.
+      סדרו את שלבי ההוכחה של כלל השרשרת. סמנו $b=f(a)$, $A=Df(a)$, $B=Dg(b)$, ו-$\sigma(w)=\frac{\|s(w)\|}{\|w\|}$
+      ל-$w\ne0$, $\sigma(0)=0$ ($w\in\mathbb{R}^m$ היא תזוזה ליד $b$).
     help: סדרו את שלבי ההוכחה מהראשון לאחרון.
     items:
       - id: a
-        label: 'כותבים את שתי ההגדרות: $f(a+h)=b+Ah+r(h)$ עם $\frac{\|r(h)\|}{\|h\|}\to0$, ו-$g(b+k)=g(b)+Bk+s(k)$ עם $\frac{\|s(k)\|}{\|k\|}\to0$; לכן $\sigma$ רציפה ב-0 ו-$\|s(k)\|=\sigma(k)\|k\|$ לכל $k$.'
+        label: 'כותבים את שתי ההגדרות: $f(a+h)=b+Ah+r(h)$ עם $\frac{\|r(h)\|}{\|h\|}\to0$, ו-$g(b+w)=g(b)+Bw+s(w)$ עם $\frac{\|s(w)\|}{\|w\|}\to0$; לכן $\sigma$ רציפה ב-0 ו-$\|s(w)\|=\sigma(w)\|w\|$ לכל $w$.'
       - id: b
-        label: 'מציבים $k=f(a+h)-b=Ah+r(h)$: $g(f(a+h))-g(b)=BAh+R(h)$, עם השארית $R(h)=Br(h)+s(k)$.'
+        label: 'מציבים $w=f(a+h)-b=Ah+r(h)$: $g(f(a+h))-g(b)=BAh+R(h)$, עם השארית $R(h)=Br(h)+s(w)$.'
       - id: c
         label: 'המחובר הראשון של $R(h)$: $\frac{\|Br(h)\|}{\|h\|}\le\|J_g(b)\|_F\,\frac{\|r(h)\|}{\|h\|}\to0$ (חסם פרובניוס).'
       - id: d
-        label: 'המחובר השני של $R(h)$: ל-$h$ קטן, $\|k\|\le(\|J_f(a)\|_F+1)\|h\|$; לכן $k\to0$ ו-$\frac{\|s(k)\|}{\|h\|}=\sigma(k)\frac{\|k\|}{\|h\|}\le(\|J_f(a)\|_F+1)\sigma(k)\to0$.'
+        label: 'המחובר השני של $R(h)$: ל-$h$ קטן, $\|w\|\le(\|J_f(a)\|_F+1)\|h\|$; לכן $w\to0$ ו-$\frac{\|s(w)\|}{\|h\|}=\sigma(w)\frac{\|w\|}{\|h\|}\le(\|J_f(a)\|_F+1)\sigma(w)\to0$.'
       - id: e
         label: 'השארית $R(h)$ קטנה ביחס ל-$\|h\|$, ו-$BA$ לינארית: $g\circ f$ דיפרנציאבילית ב-$a$ ו-$D(g\circ f)(a)=BA$.'
     order: [a, b, [c, d], e]
     correctFeedback: >-
-      נכון (שני החסמים על השאריות יכולים לבוא בכל סדר). הצעד העדין הוא החסם $\|k\|\le C\|h\|$: הוא שמאפשר להעביר את
-      "קטן ביחס ל-$\|k\|$" ל"קטן ביחס ל-$\|h\|$", וכאן נכנסת הדיפרנציאביליות של $f$ (לא רק הרציפות שלה). כל קבוע
+      נכון (שני החסמים על השאריות יכולים לבוא בכל סדר). הצעד העדין הוא החסם $\|w\|\le C\|h\|$: הוא שמאפשר להעביר את
+      "קטן ביחס ל-$\|w\|$" ל"קטן ביחס ל-$\|h\|$", וכאן נכנסת הדיפרנציאביליות של $f$ (לא רק הרציפות שלה). כל קבוע
       $C$ היה מספיק; חסם פרובניוס הוא דרך אחת לקבל אותו.
     wrongFeedback: >-
-      מתחילים מההגדרות, מציבים את התזוזה $k$ שהפונקציה $f$ יוצרת, ורק אז חוסמים את שתי השאריות. המסקנה באה אחרונה.
+      מתחילים מההגדרות, מציבים את התזוזה $w$ שהפונקציה $f$ יוצרת, ורק אז חוסמים את שתי השאריות. המסקנה באה אחרונה.
 
   - id: Q-7.10-curve
     type: numeric
     objectives: [OBJ-7.10-2]
     level: basic
     prompt: >-
-      $f(x,y)=xy^2$ ו-$\gamma(t)=(e^t,\ 1+2t)$. חשבו את $\frac{d}{dt}f(\gamma(t))$ ב-$t=0$.
-    answer: 5
+      $f(x,y)=xy^2$ ו-$\gamma(t)=(e^t,\ 1+3t)$. חשבו את $\frac{d}{dt}f(\gamma(t))$ ב-$t=0$.
+    answer: 7
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $\gamma(0)=(1,1)$, $\nabla f=(y^2,2xy)$ ולכן $\nabla f(1,1)=(1,2)$; $\gamma'(0)=(1,2)$; והנגזרת
-      $\langle\nabla f(\gamma(0)),\gamma'(0)\rangle=1+4=5$. בדיקה ישירה: $e^t(1+2t)^2$ גזירה ב-0 נותנת $1+4=5$.
+      נכון. $\gamma(0)=(1,1)$, $\nabla f=(y^2,2xy)$ ולכן $\nabla f(1,1)=(1,2)$; $\gamma'(t)=(e^t,3)$ ולכן $\gamma'(0)=(1,3)$; והנגזרת
+      $\langle\nabla f(\gamma(0)),\gamma'(0)\rangle=1+6=7$. בדיקה ישירה: $f(\gamma(t))=e^t(1+3t)^2$, והנגזרת שלה ב-0 היא
+      $1+2\cdot3=7$.
     wrongFeedback: >-
-      הנגזרת לאורך מסילה היא $\langle\nabla f(\gamma(t)),\gamma'(t)\rangle$: הגרדיאנט **בנקודה** כפול **וקטור המהירות**.
+      הנגזרת לאורך מסילה היא $\langle\nabla f(\gamma(t)),\gamma'(t)\rangle$: הגרדיאנט **בנקודה** $\gamma(0)$ כפול **וקטור
+      המהירות** $\gamma'(0)$. חשבו כל אחד מהם בנפרד.
     commonWrong:
       - value: 3
         feedback: >-
-          זה $\langle\nabla f(\gamma(0)),\gamma(0)\rangle=\langle(1,2),(1,1)\rangle$: כפלתם במיקום במקום במהירות $\gamma'(0)=(1,2)$.
+          זה $\langle\nabla f(\gamma(0)),\gamma(0)\rangle=\langle(1,2),(1,1)\rangle$: כפלתם במיקום $\gamma(0)=(1,1)$ במקום
+          במהירות $\gamma'(0)=(1,3)$.
         misconception: MC-c7-curve-position
-      - value: 12
+      - value: 27
         feedback: >-
-          זה $\langle\nabla f(1,2),(1,2)\rangle$: הגרדיאנט חושב ב-$\gamma'(0)$ במקום בנקודה $\gamma(0)=(1,1)$.
+          הגרדיאנט חושב בנקודה הלא נכונה: במהירות $\gamma'(0)=(1,3)$, שם $\nabla f(1,3)=(9,6)$, ו-$\langle(9,6),(1,3)\rangle=27$.
+          את הגרדיאנט מחשבים בנקודה שבה החלקיק נמצא, $\gamma(0)=(1,1)$.
         misconception: MC-c7-chain-wrong-point
 
   - id: Q-7.10-path-3d
@@ -206,7 +215,7 @@ questions:
     type: twotier
     objectives: [OBJ-7.10-2]
     qualitative: true
-    level: exam
+    level: mid
     prompt: >-
       $g(x,y)=\frac{x^2y}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$, $g(0,0)=0$, ו-$\gamma(t)=(t,2t)$. מחשבים: $g(\gamma(t))=\frac{2t}5$,
       ולכן $(g\circ\gamma)'(0)=\frac25$; אבל $\langle\nabla g(0,0),\gamma'(0)\rangle=\langle(0,0),(1,2)\rangle=0$. האם זו סתירה
@@ -271,3 +280,36 @@ questions:
           גם שתי מסילות, או אינסוף, אינן מספיקות: הנוסחה יכולה להתקיים לאורך מסילות רבות ולהיכשל לאורך אחרת. כאן היא נכשלת
           כבר לאורך $(t,t)$, אבל גם אילו לא הייתה נכשלת לאורך מסילות שבדקנו, לא היה בזה הוכחה.
         misconception: MC-c7-chain-one-path
+
+  - id: Q-7.10-curved-path
+    type: numeric
+    objectives: [OBJ-7.10-2]
+    level: exam
+    prompt: >-
+      $g(x,y)=\frac{xy^2}{x^2+y^2}+\sin y$ ל-$(x,y)\ne(0,0)$, $g(0,0)=0$, ו-$\gamma(t)=(t+t^2,\ 2t)$. חשבו את הנגזרות
+      החלקיות של $g$ בראשית ואת המספר $\langle\nabla g(0,0),\gamma'(0)\rangle$; אחר כך חשבו את $(g\circ\gamma)'(0)$ ישירות
+      מההגדרה של נגזרת, והכריעו אם $g$ דיפרנציאבילית בראשית. הקלידו את $(g\circ\gamma)'(0)$. תשובה מדויקת (שבר, למשל
+      בכתיב 3/8).
+    answer: 2.8
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. על ציר $x$, $g(x,0)=0$, ועל ציר $y$, $g(0,y)=\sin y$; לכן $\nabla g(0,0)=(0,1)$, ועם $\gamma'(0)=(1,2)$ הנוסחה של
+      כלל השרשרת נותנת $2$. ישירות: $\gamma(0)=(0,0)$, ול-$t\ne0$
+
+      $$\frac{g(\gamma(t))-g(0,0)}t=\frac{4(1+t)}{(1+t)^2+4}+\frac{\sin2t}t\xrightarrow[t\to0]{}\frac45+2=\frac{14}5 .$$
+
+      שני המספרים שונים, ו-$\gamma$ גזירה, ולכן לפי מסקנה 7.10.3 $g$ **אינה** דיפרנציאבילית בראשית (כמו בשלב 3 של
+      טענה 7.10.4).
+    wrongFeedback: >-
+      כשאין עדיין הוכחה ש-$g$ דיפרנציאבילית, אי אפשר להשתמש בנוסחה של כלל השרשרת: חשבו את
+      $\frac{g(\gamma(t))}t$ ל-$t\ne0$ והשאיפו את $t$ ל-0. החלק $\frac{xy^2}{x^2+y^2}$ ב-$\gamma(t)$ הוא
+      $\frac{(t+t^2)\cdot4t^2}{(t+t^2)^2+4t^2}$: צמצמו ב-$t^2$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          זה $\langle\nabla g(0,0),\gamma'(0)\rangle=\langle(0,1),(1,2)\rangle$: הפעלתם את כלל השרשרת בלי לבדוק שהפונקציה
+          החיצונית דיפרנציאבילית. ישירות מתקבל מספר אחר, וזה בדיוק מה שמוכיח שהיא אינה דיפרנציאבילית.
+        misconception: MC-c7-chain-partials-enough
+      - value: 0.8
+        feedback: >-
+          זו התרומה של $\frac{xy^2}{x^2+y^2}$ בלבד. גם $\sin y$ משתנה לאורך המסילה: $\frac{\sin2t}t\to2$.

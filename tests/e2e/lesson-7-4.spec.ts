@@ -95,9 +95,9 @@ test.describe('lesson 7.4: partial and directional derivatives', () => {
     for (const t of ['poly-secant', 'norm-sides']) expect(tasks[`${FIG}:${t}`]).toBeFalsy();
   });
 
-  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-7.4-def', 'Q-7.4-compute', 'Q-7.4-dir-compute', 'Q-7.4-l1', 'Q-7.4-mean-value']) {
+    for (const id of ['Q-7.4-def', 'Q-7.4-compute', 'Q-7.4-dir-compute', 'Q-7.4-l1', 'Q-7.4-mean-value', 'Q-7.4-split-segment']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-7-4-"]');

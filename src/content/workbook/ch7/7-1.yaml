@@ -316,8 +316,10 @@ practice:
       - kind: check
         text: >-
           איפה הנימוק של האיחוד הסופי נכשל ב-(ב): הנקודות $\left(1-\frac1k\right)e_1$ נמצאות ב-$B\left[0,1-\frac1m\right]$
-          רק כש-$m\ge k$; אף כדור לא מכיל אינסוף מהן. זה התמונה ההפוכה של טענה 7.1.9 (ג)-(ד): המשלים של איחוד הוא
-          חיתוך המשלימים.
+          רק כש-$m\ge k$; אף כדור לא מכיל אינסוף מהן. הקשר לטענה 7.1.9 (ג)-(ד): נקודה אינה באיחוד של קבוצות אם ורק
+          אם היא אינה באף אחת מהן, ולכן המשלים של איחוד הוא החיתוך של המשלימים. המשלים של כל קבוצה סגורה פתוח, ולכן
+          איחוד סופי של סגורות מתאים לחיתוך סופי של פתוחות, שהוא פתוח; ואיחוד אינסופי מתאים לחיתוך אינסופי, שאינו
+          פתוח בהכרח.
       - kind: result
         text: '(א) איחוד סופי וחיתוך כלשהו של סגורות סגורים; (ב) איחוד אינסופי של כדורים סגורים יכול להיות הכדור הפתוח.'
 
@@ -325,8 +327,8 @@ practice:
     level: exam
     objectives: [OBJ-7.1-2]
     prompt: >-
-      סדרה $\left(x^{(k)}\right)$ ב-$\mathbb{R}^n$ נקראת **סדרת קושי** אם לכל $\varepsilon>0$ יש $K$ כך ש-$\left\|x^{(k)}-x^{(m)}\right\|<\varepsilon$
-      לכל $k,m>K$.
+      סדרה $\left(x^{(k)}\right)$ ב-$\mathbb{R}^n$ נקראת **סדרת קושי** אם לכל $\varepsilon>0$ יש $N$ כך ש-$\left\|x^{(k)}-x^{(m)}\right\|<\varepsilon$
+      לכל $k,m>N$.
 
       (א) הוכיחו: סדרה ב-$\mathbb{R}^n$ מתכנסת אם ורק אם היא סדרת קושי.
 
@@ -340,12 +342,12 @@ practice:
           נותן גבול. ב-(ב) חוסמים את ההפרש באי-שוויון המשולש, וכל איבר באורך $\frac1{j^2}$.
       - kind: step
         text: >-
-          (א) "$\Rightarrow$" (מתכנסת, ולכן קושי): אם $x^{(k)}\to a$, יהי $\varepsilon>0$ ו-$K$ עם $\left\|x^{(k)}-a\right\|<\frac\varepsilon2$
-          לכל $k>K$. לכל $k,m>K$, לפי משפט 7.1.3 (ה): $\left\|x^{(k)}-x^{(m)}\right\|\le\left\|x^{(k)}-a\right\|+\left\|a-x^{(m)}\right\|<\varepsilon$.
+          (א) "$\Rightarrow$" (מתכנסת, ולכן קושי): אם $x^{(k)}\to a$, יהי $\varepsilon>0$ ו-$N$ עם $\left\|x^{(k)}-a\right\|<\frac\varepsilon2$
+          לכל $k>N$. לכל $k,m>N$, לפי משפט 7.1.3 (ה): $\left\|x^{(k)}-x^{(m)}\right\|\le\left\|x^{(k)}-a\right\|+\left\|a-x^{(m)}\right\|<\varepsilon$.
       - kind: step
         text: >-
           (א) "$\Leftarrow$" (קושי, ולכן מתכנסת): לפי טענה 7.1.4, לכל $i$:
-          $\left|x_i^{(k)}-x_i^{(m)}\right|\le\left\|x^{(k)}-x^{(m)}\right\|$. לכן עם אותו $K$, כל סדרת רכיבים היא סדרת קושי
+          $\left|x_i^{(k)}-x_i^{(m)}\right|\le\left\|x^{(k)}-x^{(m)}\right\|$. לכן עם אותו $N$, כל סדרת רכיבים היא סדרת קושי
           של מספרים (הגדרה 2.10.1 באינפי 1).
       - kind: theorem
         text: >-
@@ -358,8 +360,8 @@ practice:
           $\left\|x^{(m)}-x^{(k)}\right\|\le\sum_{j=k+1}^{m}\frac1{j^2}<\sum_{j=k+1}^{m}\left(\frac1{j-1}-\frac1j\right)=\frac1k-\frac1m<\frac1k$.
       - kind: step
         text: >-
-          (ב) יהי $\varepsilon>0$ ו-$K\ge\frac1\varepsilon$ טבעי. לכל $m,k>K$ שונים, עם הקטן מביניהם במקום $k$, ההפרש קטן
-          מ-$\frac1{\min(k,m)}<\frac1K\le\varepsilon$; וכש-$m=k$ הוא $0$. זו סדרת קושי, ולפי (א) היא מתכנסת.
+          (ב) יהי $\varepsilon>0$ ו-$N\ge\frac1\varepsilon$ טבעי. לכל $m,k>N$ שונים, עם הקטן מביניהם במקום $k$, ההפרש קטן
+          מ-$\frac1{\min(k,m)}<\frac1N\le\varepsilon$; וכש-$m=k$ הוא $0$. זו סדרת קושי, ולפי (א) היא מתכנסת.
       - kind: check
         text: >-
           בדיקה מספרית של החסם: $\sum_{j=11}^{20}\frac1{j^2}\approx0.0464$, קטן מ-$\frac1{10}-\frac1{20}=0.05$. וב-(א)

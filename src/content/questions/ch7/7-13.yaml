@@ -6,6 +6,9 @@
 # (MC-c5-* → MC-c7-*; citations renumbered; the feedback that used the counterexample of 5.7.6 as an in-lesson fact
 # now cites טענה 7.14.2, or uses an example of this lesson). Q-7.13-count is tagged with both objectives: its answer
 # needs מסקנה 7.13.7. New: third-order, largest-k.
+# 2026-12-10, after a student read: second-difference (rank) relabelled mid; new exam-level twotier hypothesis-needed
+# (x³y/(x²+y²): ∂ₓf(0,y) = 0, ∂_yf(x,0) = x, mixed partials at 0 are 0 and 1, recomputed with sympy); schwarz's feedback
+# says the 7.14 counterexample is shown in 7.14, and its option 4 gets x²|y| (differentiable at 0, ∂_yf(x,0) undefined).
 # Order convention, stated in every question that needs it: ∂²f/∂y∂x = ∂/∂y (∂f/∂x), first x, then y.
 # Numbers recomputed with sympy on 2026-12-09: ∂²/∂y∂x (x³y² − xy) at (1,2) = 11, ∂²/∂x² = 24, ∂²/∂y² = 2;
 # C(3+1,2) = 6, 3² = 9; C(3+3,3) = 20, 4³ = 64, C(3+2,2) = 10; for (x−y)²|x−y|: k = 2.
@@ -75,22 +78,25 @@ questions:
         feedback: >-
           נכון. (משפט 7.13.6 דורש אפילו פחות: שהנגזרות הראשונות והמעורבות יהיו קיימות בכדור סביב הנקודה, והמעורבות
           רציפות בנקודה עצמה.) הרציפות של הנגזרות המעורבות היא ההנחה שעושה את העבודה, בשלב האחרון של ההוכחה.
-      - text: 'בכל נקודה שבה שתי הנגזרות המעורבות קיימות, הן שוות'
+      - text: 'בכל נקודה של $U$ שבה שתי הנגזרות המעורבות קיימות, הן שוות זו לזו'
         feedback: >-
-          המשפט דורש רציפות של הנגזרות המעורבות בנקודה, ובלעדיה השוויון יכול להיכשל: ל-$xy\frac{x^2-y^2}{x^2+y^2}$ (ו-0
-          בראשית) שתיהן קיימות בראשית, ו-$\frac{\partial^2f}{\partial y\,\partial x}(0,0)=-1$ ואילו
-          $\frac{\partial^2f}{\partial x\,\partial y}(0,0)=1$ (טענה 7.14.2).
+          המשפט דורש רציפות של הנגזרות המעורבות בנקודה, ובלעדיה השוויון יכול להיכשל. בשיעור 7.14 (טענה 7.14.2) נראה
+          פונקציה כזו: ל-$xy\frac{x^2-y^2}{x^2+y^2}$ (ו-0 בראשית) שתיהן קיימות בראשית, ו-$\frac{\partial^2f}{\partial y\,\partial x}(0,0)=-1$
+          ואילו $\frac{\partial^2f}{\partial x\,\partial y}(0,0)=1$.
         misconception: MC-c7-mixed-always-equal
-      - text: 'אם $f\in C^1(U)$, הנגזרות המעורבות שוות בכל נקודה שבה הן קיימות'
+      - text: 'אם $f\in C^1(U)$, אז בכל נקודה שבה הנגזרות המעורבות קיימות, הן שוות'
         feedback: >-
-          $C^1$ היא הנחה על הנגזרות הראשונות, וההוכחה של משפט 7.13.6 משתמשת ברציפות של הנגזרות **המעורבות**. והיא
-          באמת נחוצה: $xy\frac{x^2-y^2}{x^2+y^2}$ (ו-0 בראשית) היא $C^1(\mathbb{R}^2)$, ובכל זאת הנגזרות המעורבות שלה
-          בראשית $-1$ ו-$1$ (טענה 7.14.2).
+          $C^1$ היא הנחה על הנגזרות הראשונות, וההוכחה של משפט 7.13.6 משתמשת ברציפות של הנגזרות **המעורבות**, בשלב 6.
+          ובשיעור 7.14 (טענה 7.14.2) נראה שהיא באמת נחוצה: $xy\frac{x^2-y^2}{x^2+y^2}$ (ו-0 בראשית) היא
+          $C^1(\mathbb{R}^2)$, ובכל זאת הנגזרות המעורבות שלה בראשית $-1$ ו-$1$.
         misconception: MC-c7-c1-enough-schwarz
-      - text: 'אם $f$ דיפרנציאבילית ב-$a$, הנגזרות המעורבות ב-$a$ שוות'
+      - text: 'אם $f$ דיפרנציאבילית בנקודה $a\in U$, שתי הנגזרות המעורבות ב-$a$ קיימות ושוות'
         feedback: >-
-          דיפרנציאביליות של $f$ היא תכונה של הנגזרות **הראשונות**, ואינה אומרת דבר על השניות; אפילו לא שהן קיימות.
-          הדוגמה $xy\frac{x^2-y^2}{x^2+y^2}$ של שיעור 7.14 דיפרנציאבילית בכל מקום, והנגזרות המעורבות שלה בראשית שונות.
+          דיפרנציאביליות ב-$a$ היא תכונה מסדר ראשון: $f$ קרובה ליד $a$ להעתקה לינארית. היא אינה אומרת דבר על
+          הנגזרות השניות, אפילו לא שהן קיימות. דוגמה: $f(x,y)=x^2|y|$ דיפרנציאבילית בראשית, כי $|f(x,y)|\le\|(x,y)\|^3$ (הגדרה 7.6.1, עם
+          דיפרנציאל 0). אבל לכל $x\ne0$ המנה $\frac{f(x,t)-f(x,0)}t=x^2\frac{|t|}t$ היא $\pm x^2$, ולכן $\partial_yf(x,0)$
+          אינה קיימת; $\partial_yf$ אינה מוגדרת באף כדור סביב הראשית, ו-$\frac{\partial^2f}{\partial x\,\partial y}(0,0)$
+          אינה קיימת בכלל.
         misconception: MC-c7-c1-enough-schwarz
 
   - id: Q-7.13-classes
@@ -209,7 +215,7 @@ questions:
   - id: Q-7.13-second-difference
     type: rank
     objectives: [OBJ-7.13-2]
-    level: exam
+    level: mid
     prompt: >-
       סדרו את שלבי ההוכחה של משפט שוורץ בנקודה $(a,b)$, בהנחה ש-$\partial_xf$, $\partial_yf$ ושתי הנגזרות המעורבות
       קיימות בכדור סביב $(a,b)$, והמעורבות רציפות ב-$(a,b)$.
@@ -232,3 +238,43 @@ questions:
     wrongFeedback: >-
       ההוכחה מתחילה מאובייקט אחד, ההפרש השני, ומבטאת אותו פעמיים: פעם דרך $x$ ואז $y$, ופעם בסדר ההפוך. הרציפות
       נכנסת רק בסוף, במעבר לגבול.
+
+  - id: Q-7.13-hypothesis-needed
+    type: twotier
+    objectives: [OBJ-7.13-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      תהי $f(x,y)=\frac{x^3y}{x^2+y^2}$ מחוץ לראשית, ו-$f(0,0)=0$. אפשר להראות ש-$f\in C^1(\mathbb{R}^2)$ (הנגזרות
+      החלקיות הראשונות חסומות ב-$3\|(x,y)\|$). נכון או לא נכון:
+      $\frac{\partial^2f}{\partial y\,\partial x}(0,0)=\frac{\partial^2f}{\partial x\,\partial y}(0,0)$? (כאן
+      $\frac{\partial^2f}{\partial y\,\partial x}=\frac{\partial}{\partial y}\big(\frac{\partial f}{\partial x}\big)$: קודם לפי $x$.)
+    choices:
+      - text: 'נכון'
+        feedback: >-
+          זה לא נכון. חשבו מההגדרה, בלי להניח את המסקנה: לכל $y$, $\frac{f(t,y)-f(0,y)}t=\frac{t^2y}{t^2+y^2}\to0$, ולכן
+          $\partial_xf(0,y)=0$ ו-$\frac{\partial^2f}{\partial y\,\partial x}(0,0)=0$. לכל $x\ne0$,
+          $\frac{f(x,t)-f(x,0)}t=\frac{x^3}{x^2+t^2}\to x$, וגם $\partial_yf(0,0)=0$; לכן $\partial_yf(x,0)=x$ לכל $x$, ו-$\frac{\partial^2f}{\partial x\,\partial y}(0,0)=1$.
+        misconception: MC-c7-mixed-always-equal
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון: הנגזרות המעורבות בראשית הן $0$ ו-$1$. לכן לפחות אחת מהן אינה רציפה בראשית, אחרת כל ההנחות של משפט
+          7.13.6 היו מתקיימות שם. (מחוץ לראשית $f$ היא $C^\infty$, וחישוב נותן לשתיהן
+          $\frac{x^2(x^4+6x^2y^2-3y^4)}{(x^2+y^2)^3}$: $1$ על ציר ה-$x$ ו-$0$ על ציר ה-$y$.)
+    reasons:
+      - text: '$\partial_xf(0,y)=0$ לכל $y$, ואילו $\partial_yf(x,0)=x$ לכל $x$; לכן הנגזרות המעורבות בראשית הן $0$ ו-$1$'
+        correct: true
+        feedback: >-
+          בדיוק. הנגזרת המעורבת בראשית היא נגזרת של $\partial_xf$ לאורך ציר ה-$y$, ולכן צריך את $\partial_xf$ בכל נקודות
+          הציר, לא רק בראשית. הדוגמה מראה שבמשפט שוורץ אי אפשר לוותר על הרציפות של הנגזרות המעורבות, גם כש-$f\in C^1$.
+      - text: '$f\in C^1(\mathbb{R}^2)$, ולפי משפט שוורץ זה מספיק כדי שהנגזרות המעורבות בראשית יהיו שוות'
+        feedback: >-
+          משפט 7.13.6 דורש רציפות של הנגזרות **המעורבות** בנקודה, ו-$C^1$ היא הנחה על הנגזרות הראשונות בלבד. כאן
+          $f\in C^1$, והנגזרות המעורבות בראשית הן $0$ ו-$1$.
+        misconception: MC-c7-c1-enough-schwarz
+      - text: 'הנוסחה של הנגזרות המעורבות מחוץ לראשית אינה מוגדרת בראשית, ולכן שם הן אינן קיימות כלל'
+        feedback: >-
+          בנקודה המיוחדת מחשבים מההגדרה, לא מהנוסחה. שתיהן קיימות:
+          $\frac{\partial^2f}{\partial y\,\partial x}(0,0)=0$ ו-$\frac{\partial^2f}{\partial x\,\partial y}(0,0)=1$.
+        misconception: MC-c7-formula-at-point

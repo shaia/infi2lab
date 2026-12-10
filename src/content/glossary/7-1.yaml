@@ -32,7 +32,7 @@
   symbol: 'x^{(k)}\to a'
   definition: >-
     סדרה $\left(x^{(k)}\right)$ של נקודות ב-$\mathbb{R}^n$ מתכנסת ל-$a\in\mathbb{R}^n$ אם $\left\|x^{(k)}-a\right\|\to0$:
-    לכל $\varepsilon>0$ יש $K$ כך ש-$\left\|x^{(k)}-a\right\|<\varepsilon$ לכל $k>K$. זה קורה אם ורק אם כל רכיב
+    לכל $\varepsilon>0$ יש $N$ כך ש-$\left\|x^{(k)}-a\right\|<\varepsilon$ לכל $k>N$. זה קורה אם ורק אם כל רכיב
     מתכנס: $x_i^{(k)}\to a_i$ לכל $i=1,\dots,n$.
   lesson: '7.1'
 - id: bounded-rn

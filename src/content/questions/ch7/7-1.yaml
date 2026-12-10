@@ -7,6 +7,9 @@
 # 2026-12-09 (lesson written): notation aligned with the lesson and the spine (x^(k), x_i^(k), a_i; d(f,g); the max of the
 # |x_i| is M(x), since chapter 7 has no other norms); feedback cites the lesson's numbers. Numbers recomputed in
 # screens/tools/recompute-7-1.py.
+# 2026-12-10 (student read): levels fixed (cs-equality, triangle-rank, not-open-closed are recall: basic; cs-proof and
+# intersection: mid); two exam questions added that analyse a new set and a new claim (closed-hyperbola, limit-tests);
+# cs-equality's feedback cites the lesson's proof, not a discriminant.
 chapter: 7
 questions:
   - id: Q-7.1-norm
@@ -151,7 +154,7 @@ questions:
   - id: Q-7.1-cs-equality
     type: mc
     objectives: [OBJ-7.1-1]
-    level: mid
+    level: basic
     qualitative: true
     prompt: >-
       עם $\langle x,y\rangle=\sum_i x_iy_i$: מתי מתקיים שוויון $|\langle x,y\rangle|=\|x\|\,\|y\|$ עבור $x,y\in\mathbb{R}^n$?
@@ -159,13 +162,13 @@ questions:
       - text: 'בדיוק כשאחד הווקטורים הוא כפולה של השני'
         correct: true
         feedback: >-
-          נכון. אם $y\ne0$, הפונקציה $\varphi(t)=\|x-ty\|^2$ מקבלת את הערך $0$ בדיוק כש-$x=ty$, וזה המקרה שבו
-          הדיסקרימיננטה מתאפסת.
+          נכון: זה חלק השוויון של משפט 7.1.2. יש שוויון בדיוק כש-$x=0$ או $y=tx$ עבור $t$ ממשי כלשהו, וגם $t$ שלילי
+          מותר.
       - text: 'רק כש-$x=y$'
         feedback: >-
           $x=(1,2)$ ו-$y=(-2,-4)$: $|\langle x,y\rangle|=10=\sqrt5\cdot\sqrt{20}$. כל כפולה, גם שלילית, נותנת שוויון.
         misconception: MC-c7-cs-equality-equal
-      - text: 'כש-$x$ ו-$y$ מאונכים, $\langle x,y\rangle=0$'
+      - text: 'כש-$x$ ו-$y$ ניצבים, $\langle x,y\rangle=0$'
         feedback: >-
           אז אגף שמאל $0$, ואגף ימין $0$ רק אם אחד מהם $0$. ל-$(1,0)$ ו-$(0,1)$: $0<1$. ניצבות היא המקרה הרחוק ביותר
           משוויון.
@@ -176,7 +179,7 @@ questions:
   - id: Q-7.1-triangle-rank
     type: rank
     objectives: [OBJ-7.1-1]
-    level: mid
+    level: basic
     prompt: 'הוכחה של אי-שוויון המשולש $\|x+y\|\le\|x\|+\|y\|$ ב-$\mathbb{R}^n$ בעזרת קושי-שוורץ.'
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
     items:
@@ -268,7 +271,7 @@ questions:
   - id: Q-7.1-not-open-closed
     type: twotier
     objectives: [OBJ-7.1-3]
-    level: mid
+    level: basic
     qualitative: true
     prompt: 'נכון או לא נכון: קבוצה ב-$\mathbb{R}$ שאינה פתוחה היא סגורה.'
     choices:
@@ -320,7 +323,7 @@ questions:
   - id: Q-7.1-cs-proof
     type: twotier
     objectives: [OBJ-7.1-1]
-    level: exam
+    level: mid
     qualitative: true
     prompt: >-
       $x,y\in\mathbb{R}^n$, $y\ne0$, ו-$\varphi(t)=\|x-ty\|^2=\|y\|^2t^2-2\langle x,y\rangle t+\|x\|^2$. נכון או לא
@@ -345,7 +348,7 @@ questions:
   - id: Q-7.1-intersection
     type: twotier
     objectives: [OBJ-7.1-3]
-    level: exam
+    level: mid
     qualitative: true
     prompt: >-
       נכון או לא נכון: אם $U_1,U_2,U_3,\dots$ קבוצות פתוחות ב-$\mathbb{R}$, אז $\bigcap_{k=1}^{\infty}U_k$ פתוחה.
@@ -367,3 +370,74 @@ questions:
         misconception: MC-c7-intersection-open
       - text: 'החיתוך של קבוצות פתוחות הוא תמיד ריק'
         feedback: '$(0,2)\cap(1,3)=(1,2)$ פתוח ולא ריק, ובדוגמה הנכונה החיתוך $\{0\}$.'
+
+  - id: Q-7.1-closed-hyperbola
+    type: twotier
+    objectives: [OBJ-7.1-3]
+    level: exam
+    qualitative: true
+    prompt: >-
+      תהי $A=\{(x,y)\in\mathbb{R}^2:\ x>0,\ xy\ge1\}$, החלק של המישור שבו $x$ חיובי ו-$xy\ge1$. נכון או לא נכון:
+      $A$ סגורה.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. אי-השוויון החזק $x>0$ אינו מאפשר לצאת מ-$A$ בגבול: בסדרה ב-$A$ שבה $x_k\to0$, הרכיב השני מקיים
+          $y_k\ge\frac1{x_k}$, ולכן אינו חסום, והסדרה אינה מתכנסת.
+      - text: 'לא נכון: בהגדרה יש אי-שוויון חזק, $x>0$, וגבול של מספרים חיוביים יכול להיות $0$'
+        feedback: >-
+          גבול של מספרים חיוביים יכול להיות $0$, אבל לא בסדרה מתכנסת של נקודות של $A$: אם $x_k\to0$, אז
+          $y_k\ge\frac1{x_k}$ אינה חסומה, ולפי משפט 7.1.6 (ד) הסדרה $(x_k,y_k)$ אינה מתכנסת.
+    reasons:
+      - text: 'אם $(x_k,y_k)\in A$ שואפת ל-$(p,q)$, אז $x_ky_k\to pq$, ולכן $pq\ge1$; לכן $p\ne0$, ו-$p\ge0$ כגבול של מספרים חיוביים'
+        correct: true
+        feedback: >-
+          בדיוק. לפי משפט 7.1.6 (א) $x_k\to p$ ו-$y_k\to q$; לפי משפט 2.4.2 באינפי 1 $x_ky_k\to pq$; ולפי מסקנה 2.5.2
+          באינפי 1 אי-שוויון חלש עובר לגבול: $pq\ge1$ ו-$p\ge0$. אילו $p=0$, היה $pq=0<1$. לכן $p>0$, $(p,q)\in A$,
+          ולפי משפט 7.1.10 $A$ סגורה.
+      - text: '$A$ אינה פתוחה, ולכן היא סגורה'
+        feedback: >-
+          $A$ אכן אינה פתוחה: כל כדור ברדיוס $r$ סביב $(1,1)$ מכיל את $\left(1,1-\frac r2\right)$, שבה $xy<1$. אבל "לא
+          פתוחה" אינו "סגורה": $[0,1)$ אינה פתוחה ואינה סגורה.
+        misconception: MC-c7-not-open-is-closed
+      - text: '$A$ היא החיתוך של הקבוצה הסגורה $\{xy\ge1\}$ עם הקבוצה הפתוחה $\{x>0\}$, וחיתוך של סגורה ופתוחה סגור'
+        feedback: >-
+          הכלל הזה שגוי: ב-$\mathbb{R}$, $[0,1]\cap(0,2)=(0,1]$ אינה סגורה, כי $\frac1k\to0\notin(0,1]$. כאן החיתוך
+          סגור, אבל את זה צריך להוכיח, למשל בסדרות.
+
+  - id: Q-7.1-limit-tests
+    type: multi
+    objectives: [OBJ-7.1-2]
+    level: exam
+    qualitative: true
+    prompt: >-
+      תהי $\left(x^{(k)}\right)$ סדרה ב-$\mathbb{R}^2$. אילו מהטענות הבאות נכונות לכל סדרה כזו? סמנו את כולן.
+    choices:
+      - text: 'אם $\left\langle x^{(k)},v\right\rangle$ מתכנסת לכל $v\in\mathbb{R}^2$, אז $x^{(k)}$ מתכנסת'
+        correct: true
+        feedback: >-
+          נכון. עם $v=e_1$ ו-$v=e_2$: $\left\langle x^{(k)},e_i\right\rangle=x_i^{(k)}$, ולכן כל רכיב מתכנס, ולפי משפט
+          7.1.6 (א) הסדרה מתכנסת.
+      - text: 'אם $\left\langle x^{(k)},v\right\rangle$ מתכנסת עבור $v=(1,1)$, אז $x^{(k)}$ מתכנסת'
+        feedback: >-
+          לא. ל-$x^{(k)}=\left((-1)^k,(-1)^{k+1}\right)$: $\left\langle x^{(k)},(1,1)\right\rangle=0$ לכל $k$, אבל
+          הרכיב הראשון אינו מתכנס. וקטור אחד רואה רק את סכום הרכיבים.
+      - text: 'אם $\left\|x^{(k)}\right\|$ מתכנסת וגם $x_1^{(k)}$ מתכנסת, אז $x^{(k)}$ מתכנסת'
+        feedback: >-
+          לא. ל-$x^{(k)}=\left(0,(-1)^k\right)$: $\left\|x^{(k)}\right\|=1$ ו-$x_1^{(k)}=0$, אבל הרכיב השני קופץ. מהנתונים
+          רק $\left(x_2^{(k)}\right)^2=\left\|x^{(k)}\right\|^2-\left(x_1^{(k)}\right)^2$ מתכנס, והסימן של $x_2^{(k)}$
+          חופשי.
+        misconception: MC-c7-norms-converge
+      - text: 'אם $x^{(k)}$ חסומה, וכל תת-סדרה מתכנסת שלה מתכנסת לאותה נקודה $a$, אז $x^{(k)}\to a$'
+        correct: true
+        feedback: >-
+          נכון. אילו לא, היה $\varepsilon>0$ כך שלכל $N$ יש $k>N$ עם $\left\|x^{(k)}-a\right\|\ge\varepsilon$, ומאינסוף
+          ה-$k$ האלה בונים תת-סדרה $x^{(k_j)}$ שכל איבריה במרחק לפחות $\varepsilon$ מ-$a$. היא חסומה, ולפי משפט 7.1.7
+          יש לה תת-סדרה שמתכנסת ל-$b$, והיא גם תת-סדרה של $x^{(k)}$. לפי משפט 7.1.6 (ג) ומסקנה 2.5.2 באינפי 1,
+          $\|b-a\|\ge\varepsilon$, כלומר $b\ne a$: סתירה.
+      - text: 'אם $x^{(k)}$ חסומה, יש לה תת-סדרה שמתכנסת ל-$\left(\limsup_k x_1^{(k)},\ \limsup_k x_2^{(k)}\right)$'
+        feedback: >-
+          לא. ל-$x^{(k)}=\left((-1)^k,(-1)^{k+1}\right)$ שני ה-$\limsup$ שווים ל-$1$, אבל כל איבר הוא $(1,-1)$ או
+          $(-1,1)$, במרחק $2$ מ-$(1,1)$. כל רכיב מגיע ל-$\limsup$ שלו על אינדקסים אחרים.
+        misconception: MC-c7-bw-separate-subsequences

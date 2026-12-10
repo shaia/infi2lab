@@ -108,9 +108,9 @@ test.describe('lesson 7.8: continuous differentiability, a sufficient condition'
     for (const t of ['rho2sin-delta', 'dx-oscillates']) expect(await task(page, FIG, t)).toBeFalsy();
   });
 
-  test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
+  test('the Check has its seven bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-7.8-c1', 'Q-7.8-ball', 'Q-7.8-converse', 'Q-7.8-oscillate', 'Q-7.8-ladder']) {
+    for (const id of ['Q-7.8-converse', 'Q-7.8-linear-approx', 'Q-7.8-c1', 'Q-7.8-ball', 'Q-7.8-oscillate', 'Q-7.8-ladder', 'Q-7.8-threshold']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-7-8-"]');

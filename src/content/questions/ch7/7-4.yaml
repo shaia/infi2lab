@@ -4,11 +4,15 @@
 #   OBJ-7.4-2  relate a directional derivative to the derivative of a one-variable slice; Lagrange along an axis
 # Ported from advinfilab questions/ch5/5-2.yaml (def, compute, dir-compute, norm, l1, mean-value). Q-5.2-along-function
 # is dropped (general: a function space). dir-compute, norm (now cone) and l1 get new functions, because lesson 7.4
-# proves the source's ones in its text (27/5, ‖x‖, |x|+|y|). New: opposite, mvl-theta, endpoint.
+# proves the source's ones in its text (27/5, ‖x‖, |x|+|y|). New: opposite, mvl-theta, endpoint, split-segment.
+# 2026-12-10, after a student read: dir-compute moves to a special point, (x³+y³)/(x²+y²) at the origin, so that the
+# unproved shortcut v₁∂ₓf + v₂∂ᵧf (7/5) is caught; endpoint is mid level; split-segment is the exam-level question.
 # Convention: D_v f(a) = lim_{t→0} (f(a+tv) − f(a))/t, a two-sided limit, v a unit vector.
 # Numbers recomputed with sympy (screens/tools/cas.py) on 2026-12-09: ∂_y(x³y − 2xy² + y)(1,2) = −6, ∂_x = −2;
-# xy² − x² at (2,1): ∂_x = −3, ∂_y = 4, along (3,4)/5: 7/5, along (3,4): 7; √(t²u² + 4t²v²)/t → √(u² + 4v²) as t → 0⁺;
+# √(t²u² + 4t²v²)/t → √(u² + 4v²) as t → 0⁺;
 # ∂_x|x² − 1| at x = 2: 4, at x = 0: 0; x³ + y on (0,1)–(2,1): 8 = 24θ², θ = 1/√3 ≈ 0.57735.
+# On 2026-12-10: (x³+y³)/(x²+y²) at 0 along (3,4)/5: 91/125 = 0.728, along (3,4): 91/25 = 3.64; ∂ₓf = ∂ᵧf = 1,
+# so (3/5)∂ₓf + (4/5)∂ᵧf = 7/5 and ∂ₓf + ∂ᵧf = 2.
 chapter: 7
 questions:
   - id: Q-7.4-def
@@ -64,27 +68,39 @@ questions:
     objectives: [OBJ-7.4-1]
     level: basic
     prompt: >-
-      תהי $f(x,y)=xy^2-x^2$ ו-$a=(2,1)$. חשבו מההגדרה את הנגזרת הכיוונית של $f$ ב-$a$ בכיוון הווקטור $(3,4)$: גזרו
-      את הפרוסה $\varphi(t)=f(a+tv)$ ב-$t=0$, עם וקטור היחידה $v$ בכיוון הזה.
-    answer: 1.4
+      תהי $f(x,y)=\frac{x^3+y^3}{x^2+y^2}$ כש-$(x,y)\ne(0,0)$, ו-$f(0,0)=0$. חשבו מההגדרה את הנגזרת הכיוונית של $f$
+      בראשית בכיוון הווקטור $(3,4)$: כתבו את הפרוסה $\varphi(t)=f(tv)$, עם וקטור היחידה $v$ בכיוון הזה, וגזרו אותה
+      ב-$t=0$. תנו תשובה מדויקת, כשבר.
+    answer: 0.728
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $v=\left(\tfrac35,\tfrac45\right)$, ו-$\varphi(t)=\left(2+\tfrac35t\right)\left(1+\tfrac45t\right)^2-\left(2+\tfrac35t\right)^2$.
-      לפי כלל המכפלה, $\varphi'(0)=\tfrac35\cdot1+2\cdot2\cdot\tfrac45-2\cdot2\cdot\tfrac35=\tfrac35+\tfrac{16}5-\tfrac{12}5=\tfrac75$.
+      נכון. $v=\left(\tfrac35,\tfrac45\right)$, ולכל $t\ne0$, כי $v_1^2+v_2^2=1$:
+      $\varphi(t)=\frac{t^3(v_1^3+v_2^3)}{t^2(v_1^2+v_2^2)}=t\,(v_1^3+v_2^3)$, וגם $\varphi(0)=0$. הפרוסה לינארית, ו-$\varphi'(0)=\tfrac{27}{125}+\tfrac{64}{125}=\tfrac{91}{125}$.
+      שימו לב: $\frac{\partial f}{\partial x}(0,0)=\frac{\partial f}{\partial y}(0,0)=1$ (הפרוסות $f(t,0)=t$ ו-$f(0,t)=t$), ואילו
+      $\tfrac35\cdot1+\tfrac45\cdot1=\tfrac75$. כאן הנגזרת הכיוונית **אינה** הצירוף של הנגזרות החלקיות עם המקדמים
+      $v_1,v_2$.
     wrongFeedback: >-
-      חלקו את $(3,4)$ באורכו, כתבו את $\varphi(t)$ במפורש, גזרו לפי $t$ והציבו $t=0$.
+      הנוסחה של $f$ אינה מוגדרת בראשית, ולכן חוזרים להגדרה: חלקו את $(3,4)$ באורכו, הציבו $tv$ בנוסחה (ל-$t\ne0$),
+      צמצמו בעזרת $\|v\|=1$, וגזרו ב-$t=0$.
     commonWrong:
-      - value: 7
+      - value: 1.4
         feedback: >-
-          זו התוצאה עם $(3,4)$ עצמו, שאורכו 5, במקום וקטור היחידה $\left(\tfrac35,\tfrac45\right)$: הנגזרת לאורך
-          הווקטור, גדולה פי 5 (טענה 7.4.3 (ב)).
-        misconception: MC-c7-nonunit-direction
-      - value: 1
+          $\tfrac75=\tfrac35\cdot\frac{\partial f}{\partial x}(0,0)+\tfrac45\cdot\frac{\partial f}{\partial y}(0,0)$: הצירוף של
+          הנגזרות החלקיות עם המקדמים $v_1,v_2$. לא הוכחנו שהנגזרת הכיוונית שווה לצירוף הזה, וכאן היא אינה שווה לו:
+          הפרוסה עצמה היא $\tfrac{91}{125}\,t$. ל-$x^2+3xy$, אחרי טענה 7.4.4, הצירוף יצא נכון, אבל שם חישבנו את
+          הפרוסה.
+        misconception: MC-c7-directional-from-partials
+      - value: 3.64
         feedback: >-
-          1 הוא $\frac{\partial f}{\partial x}(a)+\frac{\partial f}{\partial y}(a)=-3+4$, כאילו הכיוון היה $(1,1)$:
-          וקטור שאינו הכיוון הנתון וגם אינו באורך 1. הכיוון $\left(\tfrac35,\tfrac45\right)$ קובע את המשקל של כל
-          מחובר.
+          זו התוצאה עם $(3,4)$ עצמו: $f(3t,4t)=\tfrac{91}{25}\,t$. זו הנגזרת לאורך הווקטור, שאורכו 5, והיא גדולה פי 5
+          מהנגזרת הכיוונית (טענה 7.4.3 (ב)).
         misconception: MC-c7-nonunit-direction
+      - value: 2
+        feedback: >-
+          2 הוא $\frac{\partial f}{\partial x}(0,0)+\frac{\partial f}{\partial y}(0,0)$, כאילו מציבים את $(1,1)$ בצירוף
+          של הנגזרות החלקיות: גם וקטור שאינו הכיוון הנתון ואינו באורך 1, וגם צירוף שלא הוכחנו. הפרוסה בכיוון
+          $\left(\tfrac35,\tfrac45\right)$ נותנת את התשובה.
+        misconception: MC-c7-directional-from-partials
 
   - id: Q-7.4-cone
     type: twotier
@@ -234,7 +250,7 @@ questions:
     type: twotier
     objectives: [OBJ-7.4-2]
     qualitative: true
-    level: exam
+    level: mid
     prompt: >-
       תהי $f(x,y)=x$ כש-$x\ne2$, ו-$f(2,y)=0$ לכל $y$. על הקטע מ-$(0,0)$ ל-$(2,0)$ הנגזרת $\partial_xf$ קיימת בכל
       נקודה פנימית ושווה 1. האם יש $\theta\in(0,1)$ עם $f(2,0)-f(0,0)=2\,\partial_xf(2\theta,0)$?
@@ -263,3 +279,45 @@ questions:
           הלמה מפעילה את משפט לגרנז' בדיוק על פונקציה של משתנה אחד, הפרוסה $s\mapsto f(s,0)$. לפרוסות רציפות שגזירות
           בפנים היא עובדת, גם כש-$f$ של שני משתנים.
         misconception: MC-c7-partial-others-move
+
+  - id: Q-7.4-split-segment
+    type: multi
+    objectives: [OBJ-7.4-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      תהי $f:\mathbb{R}^2\to\mathbb{R}$, ונניח ש-$\frac{\partial f}{\partial x}(x,y)$ קיימת ושווה 0 בכל נקודה שבה
+      $x\ne0$. על הנקודות שבהן $x=0$ לא ידוע דבר. אילו מהטענות הבאות נובעות בוודאות? סמנו את כל הנכונות.
+    choices:
+      - text: '$f(x,y)=f(1,y)$ לכל $x>0$ ולכל $y$'
+        correct: true
+        feedback: >-
+          נכון. יהי $x>0$ עם $x\ne1$. הקטע האופקי בין $(1,y)$ ל-$(x,y)$ כולו בחצי המישור שבו $x>0$, ולכן
+          $\partial_xf$ קיימת בכל נקודה שלו, כולל הקצוות, ושווה שם 0. לפי למה 7.4.5 ((ב) ואז (א)) עם $a=(1,y)$
+          ו-$t=x-1$: $f(x,y)-f(1,y)=(x-1)\,\partial_xf\big(1+\theta(x-1),y\big)=0$, כי $1+\theta(x-1)$ בין 1 ל-$x$,
+          ולכן חיובי.
+      - text: '$f(-1,y)=f(1,y)$ לכל $y$, לפי למה 7.4.5 על הקטע מ-$(-1,y)$ ל-$(1,y)$'
+        feedback: >-
+          לא נובע. תהי $f(x,y)=1$ כש-$x>0$, ו-$f(x,y)=0$ כש-$x\le0$. ליד כל נקודה עם $x\ne0$ הפרוסה האופקית קבועה,
+          ולכן $\partial_xf=0$ שם, אבל $f(1,y)-f(-1,y)=1$. הלמה אינה חלה על הקטע הזה: בנקודה הפנימית $(0,y)$ הנגזרת
+          החלקית אינה קיימת, והפרוסה אינה רציפה שם.
+        misconception: MC-c7-mvl-interior-only
+      - text: '$f$ רציפה בכל נקודה שבה $x>0$, כי שם הפרוסות האופקיות קבועות מקומית'
+        feedback: >-
+          לא נובע. תהי $f(x,y)=g(y)$, כש-$g(y)=1$ ל-$y\in\mathbb{Q}$ ו-$g(y)=0$ אחרת. כל פרוסה אופקית קבועה, ולכן
+          $\partial_xf=0$ בכל נקודה, אבל $f$ אינה רציפה באף נקודה: בכל כדור סביב $(x_0,y_0)$ יש נקודות $(x_0,y)$ עם
+          $y$ רציונלי ועם $y$ אי-רציונלי, ו-$f$ מקבלת בהן 1 ו-0. הנגזרת לפי $x$ אינה יודעת דבר על הכיוון של $y$.
+        misconception: MC-c7-partials-imply-continuity
+      - text: 'אם בנוסף $\frac{\partial f}{\partial x}(0,y)$ קיימת לכל $y$, אז $f(-1,y)=f(1,y)$ לכל $y$'
+        correct: true
+        feedback: >-
+          נכון, אבל לא בהפעלה אחת של הלמה: על הקטע מ-$(-1,y)$ ל-$(1,y)$ הנקודה שהלמה נותנת עלולה להיות $(0,y)$,
+          ושם ערך הנגזרת אינו ידוע. מחלקים לשני קטעים. על הקטע מ-$(-1,y)$ ל-$(0,y)$ הנגזרת החלקית קיימת בכל נקודה,
+          כולל הקצוות, ולכן לפי למה 7.4.5 (ב) הפרוסה רציפה עליו; בנקודות הפנימיות שלו $-1<x<0$, והנגזרת שם 0. לפי
+          (א), $f(0,y)-f(-1,y)=1\cdot\partial_xf(-1+\theta,y)=0$. באותו אופן, על הקטע מ-$(0,y)$ ל-$(1,y)$,
+          $f(1,y)=f(0,y)$.
+      - text: '$f(x,y)=f(1,0)$ לכל $x>0$ ולכל $y$'
+        feedback: >-
+          לא נובע. $f(x,y)=y$ מקיימת $\partial_xf=0$ בכל נקודה, ו-$f(1,1)=1\ne0=f(1,0)$. הנגזרת לפי $x$ רואה רק
+          ישרים אופקיים, ואינה משווה בין ישרים שונים.
+        misconception: MC-c7-partial-zero-constant

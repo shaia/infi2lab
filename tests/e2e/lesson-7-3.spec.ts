@@ -145,7 +145,7 @@ test.describe('lesson 7.3: deciding limits by paths, bounds and polar coordinate
 
   test('the Check has its six bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
-    for (const id of ['Q-7.3-line-value', 'Q-7.3-two-paths', 'Q-7.3-x3-bound', 'Q-7.3-iterated', 'Q-7.3-separate', 'Q-7.3-polar-trap']) {
+    for (const id of ['Q-7.3-line-value', 'Q-7.3-x3-bound', 'Q-7.3-iterated', 'Q-7.3-separate', 'Q-7.3-polar-trap', 'Q-7.3-curve-exponent']) {
       await expect(page.locator(`[data-qid="${id}"]`)).toHaveCount(1);
     }
     const examples = page.locator('[id^="ex-7-3-"]');
