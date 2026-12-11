@@ -1,9 +1,9 @@
-# Lesson 8.2 — sets of measure zero and Lebesgue's criterion (chapter 8, beyond the 80132 syllabus).
+# Lesson 8.2 — sets of measure zero and the Cantor set (chapter 8, beyond the 80132 syllabus).
 # Objectives (src/course.ts):
-#   OBJ-8.2-1  define a set of measure zero; prove that every countable set has measure zero
-#   OBJ-8.2-2  state Lebesgue: a bounded f on [a,b] is integrable iff its discontinuity set has measure zero
-#   OBJ-8.2-3  apply Lebesgue to compositions, products and the Riemann function
-# Numbers recomputed in screens/tools/recompute-ch7.py.
+#   OBJ-8.2-1  define measure zero; every countable set, and a countable union of measure-zero sets, has measure zero
+#   OBJ-8.2-2  the Cantor set has measure zero and is uncountable; a closed interval does not have measure zero
+# Numbers recomputed in screens/tools/recompute-ch7.py; Q-8.2-no-seven (added 2026-12-11) has no number to recompute
+# beyond (9/10)^n -> 0. The Lebesgue questions moved to 8-3.yaml when the lesson was split (2026-12-11).
 chapter: 8
 questions:
   - id: Q-8.2-def
@@ -82,67 +82,9 @@ questions:
           $\sum\frac{\varepsilon}{n}$ הוא כפולה של הטור ההרמוני, שמתבדר. צריך אורכים שסכומם קטן מ-$\varepsilon$,
           למשל $\frac{\varepsilon}{2^{n+1}}$.
 
-  - id: Q-8.2-statement
-    type: mc
-    objectives: [OBJ-8.2-2]
-    level: basic
-    qualitative: true
-    prompt: 'איזה מהניסוחים הבאים הוא משפט לבג?'
-    choices:
-      - text: 'פונקציה **חסומה** $f:[a,b]\to\mathbb{R}$ אינטגרבילית רימן אם ורק אם קבוצת נקודות האי-רציפות שלה ממידה אפס'
-        correct: true
-        feedback: >-
-          נכון. שני הכיוונים, ושתי ההנחות: קטע סגור וחסום ופונקציה חסומה. המשפטים משיעור 1.3 (מונוטונית, רציפה,
-          מספר סופי של נקודות אי-רציפות) הם מקרים פרטיים שלו.
-      - text: 'פונקציה חסומה $f:[a,b]\to\mathbb{R}$ אינטגרבילית אם ורק אם קבוצת נקודות האי-רציפות שלה סופית או בת מנייה'
-        feedback: >-
-          הכיוון "בת מנייה גורר אינטגרבילית" נכון, אבל ההפך לא: $\mathbf{1}_C$, הפונקציה המציינת של קבוצת קנטור,
-          אינטגרבילית ואינה רציפה בכל נקודה של $C$, שאינה בת מנייה.
-        misconception: MC-c8-lebesgue-countable
-      - text: 'פונקציה $f:[a,b]\to\mathbb{R}$ אינטגרבילית אם ורק אם קבוצת נקודות האי-רציפות שלה ממידה אפס'
-        feedback: >-
-          חסרה ההנחה שהפונקציה חסומה. הפונקציה $\frac1x$ ב-$(0,1]$ עם הערך $0$ באפס אינה רציפה רק ב-$0$, ואינה
-          אינטגרבילית רימן כי אינה חסומה.
-        misconception: MC-c8-lebesgue-unbounded
-      - text: 'פונקציה חסומה $f:[a,b]\to\mathbb{R}$ אינטגרבילית אם ורק אם היא רציפה בכל נקודה פרט למספר סופי של נקודות'
-        feedback: >-
-          פונקציית רימן אינטגרבילית (שיעור 1.3) ואינה רציפה בכל רציונלי, אינסוף נקודות. מספר סופי של נקודות
-          אי-רציפות הוא תנאי מספיק בלבד.
-        misconception: MC-c8-lebesgue-countable
-
-  - id: Q-8.2-riemann
-    type: mc
-    objectives: [OBJ-8.2-3]
-    level: basic
-    qualitative: true
-    prompt: >-
-      פונקציית רימן ב-$[0,1]$: $R\left(\frac pq\right)=\frac1q$ לשבר מצומצם עם $q\in\mathbb{N}$ (ובפרט $R(0)=R(1)=1$),
-      ו-$R(x)=0$ לכל $x$ אי-רציונלי. מה נותן משפט לבג?
-    choices:
-      - text: '$R$ חסומה, קבוצת נקודות האי-רציפות שלה היא $\mathbb{Q}\cap[0,1]$, שהיא בת מנייה ולכן ממידה אפס; לכן $R$ אינטגרבילית'
-        correct: true
-        feedback: >-
-          נכון. $R$ רציפה בכל אי-רציונלי (ליד אי-רציונלי יש רק מספר סופי של שברים עם מכנה קטן מ-$q$) ואינה רציפה
-          בכל רציונלי (באי-רציונליים הקרובים הערך $0$). בשיעור 1.3 הוכחנו את זה ישירות בסכומי דרבו; לבג נותן את זה
-          בשורה אחת. האינטגרל $0$, כי כל סכום דרבו תחתון שלה הוא $0$.
-      - text: '$R$ אינה אינטגרבילית, כי נקודות האי-רציפות שלה צפופות ב-$[0,1]$'
-        feedback: >-
-          משפט לבג מודד את קבוצת נקודות האי-רציפות במידה, לא בצפיפות. $\mathbb{Q}\cap[0,1]$ צפופה וממידה אפס.
-        misconception: MC-c8-dense-discontinuities
-      - text: 'קבוצת נקודות האי-רציפות היא כל $[0,1]$, ולכן $R$ אינה אינטגרבילית'
-        feedback: >-
-          זה נכון לפונקציית דיריכלה, לא ל-$R$. ליד אי-רציונלי $x_0$ הערכים של $R$ קטנים כרצוננו, ולכן
-          $R(x)\to0=R(x_0)$.
-        misconception: MC-c8-discontinuity-set-wrong
-      - text: 'משפט לבג אינו חל, כי $R$ אינה רציפה באינסוף נקודות'
-        feedback: >-
-          משפט לבג חל על כל פונקציה חסומה בקטע סגור, וזה בדיוק המקרה שבו הוא מועיל: אינסוף נקודות אי-רציפות
-          שיוצרות קבוצה ממידה אפס.
-        misconception: MC-c8-lebesgue-countable
-
   - id: Q-8.2-cantor-length
     type: numeric
-    objectives: [OBJ-8.2-1]
+    objectives: [OBJ-8.2-2]
     level: mid
     prompt: >-
       בבניית קבוצת קנטור $C_0=[0,1]$, ו-$C_{n+1}$ מתקבלת מ-$C_n$ בהוצאת השליש האמצעי הפתוח מכל אחד מהקטעים שלה.
@@ -167,7 +109,7 @@ questions:
 
   - id: Q-8.2-converse
     type: twotier
-    objectives: [OBJ-8.2-1]
+    objectives: [OBJ-8.2-2]
     level: mid
     qualitative: true
     prompt: 'נכון או לא נכון: כל קבוצה ממידה אפס היא סופית או בת מנייה.'
@@ -198,7 +140,7 @@ questions:
 
   - id: Q-8.2-irrationals
     type: twotier
-    objectives: [OBJ-8.2-1]
+    objectives: [OBJ-8.2-2]
     level: mid
     qualitative: true
     prompt: >-
@@ -225,124 +167,42 @@ questions:
           המסקנה נכונה, הנימוק לא: קבוצת קנטור אינה בת מנייה והיא ממידה אפס.
         misconception: MC-c8-measure-zero-countable
 
-  - id: Q-8.2-cantor-indicator
+  - id: Q-8.2-no-seven
     type: twotier
     objectives: [OBJ-8.2-2]
     level: mid
     qualitative: true
     prompt: >-
-      תהי $C$ קבוצת קנטור ו-$\mathbf{1}_C(x)=1$ ל-$x\in C$, $\mathbf{1}_C(x)=0$ אחרת. האם $\mathbf{1}_C$ אינטגרבילית
-      ב-$[0,1]$?
+      תהי $E$ קבוצת המספרים $x\in[0,1)$ שבפיתוח העשרוני שלהם (זה שאינו נגמר בתשיעיות, למה 8.1.6) אין אף ספרה $7$.
+      נכון או לא נכון: $E$ ממידה אפס.
     choices:
-      - text: כן
+      - text: נכון
         correct: true
         feedback: >-
-          נכון, והאינטגרל $0$: $C$ אינה מכילה קטע, ולכן בכל קטע של כל חלוקה יש נקודה שבה $\mathbf{1}_C=0$, וכל סכום
-          דרבו תחתון הוא $0$. מכיוון שהפונקציה אינטגרבילית, האינטגרל שווה לאינטגרל התחתון, $0$.
-      - text: 'לא, כי קבוצת נקודות האי-רציפות שלה אינה בת מנייה'
+          נכון. $E$ אינה בת מנייה, ובכל זאת אפשר לכסות אותה בקטעים שסכום אורכיהם קטן כרצוננו, כמו קבוצת קנטור.
+      - text: לא נכון, כי $E$ אינה בת מנייה
         feedback: >-
-          לבג דורש מידה אפס, לא קבוצה בת מנייה. $C$ אינה בת מנייה וממידה אפס.
-        misconception: MC-c8-lebesgue-countable
+          נכון ש-$E$ אינה בת מנייה (כבר המספרים עם הספרות $0$ ו-$1$ בלבד מתאימים לכל הסדרות של $0$ ו-$1$), אבל מידה
+          אפס אינה מנייה: קבוצת קנטור אינה בת מנייה וממידה אפס.
+        misconception: MC-c8-measure-zero-countable
     reasons:
-      - text: 'היא רציפה מחוץ ל-$C$ (המשלים של $C$ איחוד של קטעים פתוחים, שבהם היא $0$) ואינה רציפה בנקודות $C$; לכן קבוצת נקודות האי-רציפות היא $C$, ממידה אפס'
+      - text: 'לכל $n$, $E$ מוכלת באיחוד של $9^n$ קטעים סגורים באורך $10^{-n}$, אחד לכל בחירה של $n$ הספרות הראשונות בלי $7$; סכום האורכים $\left(\frac{9}{10}\right)^n\to0$'
         correct: true
         feedback: >-
-          בדיוק. בכל נקודה של $C$ יש ליד נקודות מחוץ ל-$C$ (כי $C$ אינה מכילה קטע), שבהן הערך $0$, ולכן
-          $\mathbf{1}_C$ אינה רציפה שם.
-      - text: 'קבוצת נקודות האי-רציפות היא $C$, שאינה בת מנייה, ולכן משפט לבג אוסר אינטגרביליות'
-        feedback: 'מידה אפס היא התנאי, ו-$C$ מקיימת אותו.'
-        misconception: MC-c8-lebesgue-countable
-      - text: '$\mathbf{1}_C$ רציפה בכל נקודה'
+          בדיוק, כמו בקבוצת קנטור: בכל שלב נשארים $9$ מתוך $10$ תתי-קטעים של כל קטע. כיסוי בקטעים סגורים מספיק (ההערה
+          שאחרי הגדרה 8.2.1).
+      - text: '$E$ אינה מכילה אף קטע, ולכן היא ממידה אפס'
         feedback: >-
-          $\mathbf{1}_C(0)=1$, אבל הנקודות $\frac{1}{2\cdot 3^{n}}$ (האמצע של הקטע $\left[0,3^{-n}\right]$) נמצאות
-          בשליש אמצעי שהוצא, ערכן $0$, והן שואפות ל-$0$. לכן $\mathbf{1}_C$ אינה רציפה ב-$0$, וכך בכל נקודה של $C$.
-
-  - id: Q-8.2-unbounded
-    type: twotier
-    objectives: [OBJ-8.2-2]
-    level: mid
-    qualitative: true
-    prompt: >-
-      $f(x)=\frac1x$ ל-$x\in(0,1]$ ו-$f(0)=0$. קבוצת נקודות האי-רציפות של $f$ היא $\{0\}$, ממידה אפס. האם $f$
-      אינטגרבילית רימן ב-$[0,1]$?
-    choices:
-      - text: לא
-        correct: true
-        feedback: 'נכון. משפט לבג לא חל, כי $f$ אינה חסומה.'
-      - text: כן, לפי משפט לבג
+          המסקנה נכונה והנימוק לא: מכך שקבוצה אינה מכילה קטע לא נובע שהיא ממידה אפס. צריך כיסוי מפורש בקטעים
+          שסכום אורכיהם קטן כרצוננו.
+        misconception: MC-c8-no-interval-measure-zero
+      - text: '$E$ צפופה ב-$[0,1]$, ולכן אינה ממידה אפס'
         feedback: >-
-          משפט לבג עוסק בפונקציות חסומות. כאן $f$ אינה חסומה ליד $0$, ולכן אינה אינטגרבילית רימן.
-        misconception: MC-c8-lebesgue-unbounded
-    reasons:
-      - text: 'פונקציה אינטגרבילית רימן היא חסומה (אחרת סכומי דרבו העליונים אינם סופיים), ו-$f$ אינה חסומה'
-        correct: true
-        feedback: >-
-          בדיוק. האינטגרל $\int_0^1\frac{dx}{x}$ אפילו לא מתכנס כאינטגרל מוכלל (שיעור 3.1).
-      - text: 'יש לה רק נקודת אי-רציפות אחת'
-        feedback: 'נקודת אי-רציפות אחת מספיקה רק לפונקציה חסומה (שיעור 1.3).'
-        misconception: MC-c8-lebesgue-unbounded
-      - text: '$\{0\}$ אינה ממידה אפס'
-        feedback: 'כל נקודה בודדת ממידה אפס: הקטע $\left(-\frac\varepsilon3,\frac\varepsilon3\right)$ מכסה אותה.'
-
-  - id: Q-8.2-composition
-    type: twotier
-    objectives: [OBJ-8.2-3]
-    level: mid
-    qualitative: true
-    prompt: >-
-      $f:[a,b]\to\mathbb{R}$ אינטגרבילית ו-$g:\mathbb{R}\to\mathbb{R}$ רציפה. האם $g\circ f$ אינטגרבילית ב-$[a,b]$?
-    choices:
-      - text: כן, תמיד
-        correct: true
-        feedback: 'נכון. זה משפט משיעור 1.4, ועם לבג ההוכחה קצרה.'
-      - text: לא בהכרח
-        feedback: >-
-          כשהפונקציה החיצונית רציפה זה תמיד נכון. הדוגמה הנגדית להרכבה היא עם פונקציה **חיצונית** לא רציפה.
-        misconception: MC-c8-composition-integrable
-    reasons:
-      - text: 'בכל נקודה שבה $f$ רציפה גם $g\circ f$ רציפה, ולכן נקודות האי-רציפות של $g\circ f$ מוכלות באלה של $f$; ו-$g\circ f$ חסומה כי $g$ חסומה בקטע הסגור $[\inf f,\sup f]$'
-        correct: true
-        feedback: >-
-          בדיוק. תת-קבוצה של קבוצה ממידה אפס היא ממידה אפס (אותו כיסוי), והחסימות באה ממשפט ויירשטראס (מאינפי 1).
-      - text: 'הרכבה של שתי פונקציות אינטגרביליות היא תמיד אינטגרבילית'
-        feedback: >-
-          לא: עם $R$ פונקציית רימן ו-$h(y)=1$ ל-$y\ne0$, $h(0)=0$, ההרכבה $h\circ R$ היא פונקציית דיריכלה.
-        misconception: MC-c8-composition-integrable
-      - text: 'בכל נקודה שבה $g\circ f$ רציפה גם $f$ רציפה'
-        feedback: >-
-          הכיוון הפוך: $g\circ f$ יכולה להיות רציפה גם כש-$f$ לא, למשל $g=0$. מה שצריך הוא הכלה של קבוצת נקודות
-          האי-רציפות של $g\circ f$ באלה של $f$.
-
-  - id: Q-8.2-product
-    type: multi
-    objectives: [OBJ-8.2-3]
-    level: mid
-    prompt: >-
-      $f,g:[a,b]\to\mathbb{R}$ אינטגרביליות. אילו מהפונקציות הבאות בטוח אינטגרביליות ב-$[a,b]$? סמנו את כולן.
-    choices:
-      - text: '$f\cdot g$'
-        correct: true
-        feedback: >-
-          נכון. מכפלה רציפה בכל נקודה שבה שתיהן רציפות, ולכן נקודות האי-רציפות שלה מוכלות באיחוד של שתי קבוצות
-          ממידה אפס, שהוא ממידה אפס; והיא חסומה.
-      - text: '$\max(f,g)$'
-        correct: true
-        feedback: >-
-          נכון: $\max(f,g)=\frac{f+g+|f-g|}{2}$, רציפה בכל נקודה שבה שתיהן רציפות, וחסומה.
-      - text: '$\frac1f$, כאשר $f(x)\ge1$ לכל $x$'
-        correct: true
-        feedback: >-
-          נכון: $\frac1f$ חסומה (בין $0$ ל-$1$), ונקודות האי-רציפות שלה מוכלות באלה של $f$.
-      - text: '$\frac1f$, כאשר $f(x)>0$ לכל $x$'
-        feedback: >-
-          $\frac1f$ יכולה להיות לא חסומה: $f(x)=x$ ב-$(0,1]$ ו-$f(0)=1$ חיובית ואינטגרבילית, ו-$\frac1f$ אינה חסומה
-          ליד $0$, ולכן אינה אינטגרבילית רימן.
-        misconception: MC-c8-lebesgue-unbounded
-      - text: '$f\circ g$ (כאשר התמונה של $g$ מוכלת ב-$[a,b]$)'
-        feedback: >-
-          הרכבה של אינטגרביליות יכולה להיכשל: ב-$[0,1]$, עם $g=R$ פונקציית רימן ו-$f(y)=1$ ל-$y\ne0$, $f(0)=0$,
-          ההרכבה $f\circ R$ היא $1$ ברציונליים ו-$0$ באי-רציונליים.
-        misconception: MC-c8-composition-integrable
+          $E$ אינה צפופה: אין בה אף נקודה בקטע $(0.7,0.8)$, כי הספרה הראשונה שם היא $7$. ובכל מקרה צפיפות אינה גודל:
+          $\mathbb{Q}\cap[0,1]$ צפופה וממידה אפס.
+        misconception: MC-c8-dense-not-countable
+    hints:
+      - 'כמה קטעים באורך $10^{-n}$ מכסים את כל המספרים שבהם $n$ הספרות הראשונות אינן $7$?'
 
   - id: Q-8.2-union-rank
     type: rank
@@ -369,62 +229,3 @@ questions:
     wrongFeedback: >-
       מתחילים מ-$\varepsilon$, מקצים לכל $A_k$ חלק $\frac{\varepsilon}{2^k}$ ממנו, מסדרים את כל הקטעים בסדרה אחת,
       ורק אז בודקים כיסוי וסכום.
-
-  - id: Q-8.2-which-integrable
-    type: multi
-    objectives: [OBJ-8.2-2, OBJ-8.2-3]
-    level: exam
-    prompt: 'אילו מהפונקציות הבאות אינטגרביליות רימן ב-$[0,1]$? סמנו את כולן.'
-    choices:
-      - text: '$f(x)=\sin\frac1x$ ל-$x>0$, $f(0)=0$'
-        correct: true
-        feedback: 'נכון: חסומה, ואינה רציפה רק ב-$0$.'
-      - text: '$f(x)=\operatorname{sgn}\left(\sin\frac{\pi}{x}\right)$ ל-$x>0$, $f(0)=0$'
-        correct: true
-        feedback: >-
-          נכון: חסומה בין $-1$ ל-$1$, ואינה רציפה רק בנקודות $\frac1k$ (שם הסינוס מחליף סימן) וב-$0$. זו קבוצה בת
-          מנייה, ולכן ממידה אפס.
-      - text: '$\mathbf{1}_C$, הפונקציה המציינת של קבוצת קנטור'
-        correct: true
-        feedback: >-
-          נכון: קבוצת נקודות האי-רציפות היא $C$, ממידה אפס, אף שאינה בת מנייה.
-      - text: '$\mathbf{1}_{\mathbb{Q}}$, ששווה $1$ ברציונליים ו-$0$ באי-רציונליים'
-        feedback: >-
-          פונקציית דיריכלה אינה רציפה באף נקודה, כי ליד כל נקודה יש ערכים $0$ ו-$1$. $[0,1]$ אינו ממידה אפס.
-        misconception: MC-c8-discontinuity-set-wrong
-      - text: '$f(x)=\frac1{\sqrt x}$ ל-$x>0$, $f(0)=0$'
-        feedback: >-
-          לא חסומה, ולכן אינה אינטגרבילית רימן, אף שהיא רציפה בכל נקודה פרט ל-$0$. (כאינטגרל מוכלל
-          $\int_0^1\frac{dx}{\sqrt x}=2$ מתכנס; זה מושג אחר, שיעור 3.1.)
-        misconception: MC-c8-lebesgue-unbounded
-
-  - id: Q-8.2-comp-reverse
-    type: twotier
-    objectives: [OBJ-8.2-3]
-    level: exam
-    qualitative: true
-    prompt: >-
-      נכון או לא נכון: אם $g:[0,1]\to[0,1]$ ו-$h:[0,1]\to\mathbb{R}$ אינטגרביליות, אז $h\circ g$ אינטגרבילית ב-$[0,1]$.
-    choices:
-      - text: לא נכון
-        correct: true
-        feedback: >-
-          נכון. הפונקציה החיצונית צריכה להיות רציפה; אינטגרבילית לא מספיקה.
-      - text: נכון
-        feedback: >-
-          נקודות האי-רציפות של $h$ יכולות "לתפוס" קבוצה גדולה דרך $g$. ראו את הנימוק הנכון לדוגמה נגדית.
-        misconception: MC-c8-composition-integrable
-    reasons:
-      - text: '$g=R$ פונקציית רימן ו-$h(y)=1$ ל-$y\ne0$, $h(0)=0$: שתיהן אינטגרביליות, ו-$h\circ R$ שווה $1$ ברציונליים ו-$0$ באי-רציונליים'
-        correct: true
-        feedback: >-
-          בדיוק. $R(x)\ne0$ בדיוק כש-$x$ רציונלי, ולכן $h\circ R$ היא פונקציית דיריכלה, שאינה רציפה באף נקודה ואינה
-          אינטגרבילית. $h$ אינה רציפה רק ב-$0$, ו-$R$ שולחת את כל האי-רציונליים ל-$0$.
-      - text: 'נקודות האי-רציפות של $h\circ g$ מוכלות באיחוד נקודות האי-רציפות של $h$ ושל $g$'
-        feedback: >-
-          זה לא נכון. ב-$h\circ R$ כל אי-רציונלי הוא נקודת אי-רציפות, אף ש-$R$ רציפה בו ו-$h$ רציפה בכל $y\ne0$:
-          הבעיה היא ש-$R(x)=0$, הנקודה שבה $h$ אינה רציפה.
-        misconception: MC-c8-composition-integrable
-      - text: 'כל הרכבה של פונקציה אינטגרבילית עם פונקציה רציפה אינטגרבילית'
-        feedback: >-
-          זה נכון כשהרציפה בחוץ, $g\circ f$ עם $g$ רציפה. כאן אף אחת מהפונקציות אינה רציפה, ולכן המשפט לא חל.

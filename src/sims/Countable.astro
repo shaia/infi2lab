@@ -1,0 +1,7 @@
+---
+/** Lesson-8.1 figure: <Spread figure={Countable} figureProps={{…}}>. The API is in the header of Countable.tsx. */
+import Countable, { type CountableProps } from './Countable';
+type Props = CountableProps;
+---
+
+<Countable client:visible {...Astro.props} />

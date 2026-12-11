@@ -1,0 +1,527 @@
+# Workbook of lesson 8.5 — the rate of approximation, consequences and the limits of the Weierstrass theorem.
+# Objectives (src/course.ts):
+#   OBJ-8.5-1  the Lipschitz rate of Bernstein polynomials; what the theorem does not give (R, Taylor, a polynomial limit)
+#   OBJ-8.5-2  consequences, e.g. a continuous function all of whose moments vanish is zero
+# Split from workbook 8-4.yaml on 2026-12-11: old W-8.4-03, 04, 06, 07, 09, 10 are W-8.5-03, 04, 05, 06, 08, 09 (03 now
+# constructs the polynomial by a linear system); old challenge W-8.4-c2 is W-8.5-c1.
+# Numbers recomputed with sympy (scratchpad r2.py, r4.py) and plain floating point in log space on 2026-12-11: the system
+# for 20x³ + ax² + bx + c gives a = -30, b = 12, c = -1, the moments of 20x³ - 30x² + 12x - 1 are 0, 0, 0, 1/140;
+# 3/(2 sqrt n) <= 0.05 iff n >= 900, grid sup of |B_900 sin 3x - sin 3x| ≈ 0.00125; 1/√n ≤ 1/20 ⇔ n ≥ 400, grid sup of
+# |B_400 f - f| for |x - 1/3| + |x - 2/3| ≈ 0.0188 at x = 1/3; 100e⁴ ≈ 5459.815, grid sup of |B_400 e^{2t} - e^{2t}| ≈
+# 0.00426; Lagrange e²·2⁸/8! ≈ 0.0469 and e²·2⁷/7! ≈ 0.1877; (n+1)∫₀¹ x^{n+m} = (n+1)/(n+m+1); the maximum of x(1 - x²)^m on
+# [0,1] at 1/√(2m+1), value 0.3849, 0.1872, 0.0605 for m = 1, 5, 50.
+# Challenge sources (opened in this session, 2026-12-11): G. M. Bergman, Supplements to the Exercises in Chapters 1-7 of
+# Rudin's Principles, Exercise 7.7:1 (PDF, section 7.7 read); Putnam 1972 A6, Kalva archive problem list and solution page.
+# c2 (Putnam 1972 A6) replaced a classe-préparatoire homework on 2026-12-11; its numbers recomputed with sympy
+# (screens/tools/cas.py): int |x - 1/2|^3 = 1/32 = 1/(2^3*4); moments of 12(x - 1/2) are 0, 1; moments of
+# q = 20x^3 - 30x^2 + 12x - 1 are 0, 0, 0, 1/140 and int (x - 1/2)^3 * 140q = 1; q' = 0 at 1/2 -+ sqrt5/10, q = +-sqrt5/5.
+lesson: '8.5'
+practice:
+  - id: W-8.5-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.5-1]
+    prompt: >-
+      תהי $g(x)=\max\left(0,x-\frac12\right)$ ב-$[0,1]$.
+
+      (א) הוכיחו שלכל $a\in(0,1)$ עם $a\ne\frac12$ ולכל $n\ge1$, פולינום הטיילור $T_{n,a}$ של $g$ מסדר $n$ סביב $a$ מקיים
+      $\sup_{x\in[0,1]}|T_{n,a}(x)-g(x)|=\frac12$.
+
+      (ב) האם יש סדרת פולינומים שמתכנסת ל-$g$ במידה שווה ב-$[0,1]$?
+    answer: '(א) $T_{n,a}\equiv0$ כש-$a<\frac12$ ו-$T_{n,a}=x-\frac12$ כש-$a>\frac12$; (ב) כן, $B_ng$.'
+    solution:
+      - kind: idea
+        text: >-
+          פולינום טיילור סביב $a$ רואה רק את הסביבה של $a$, ושם $g$ היא פולינום ממעלה $1$ לכל היותר: $0$ משמאל ל-$\frac12$,
+          ו-$x-\frac12$ מימין. לכן פולינום הטיילור הוא אחת משתי ה"חתיכות", והוא מחטיא את החתיכה השנייה.
+      - kind: step
+        text: >-
+          (א) אם $0<a<\frac12$, אז $g=0$ בקטע $\left(0,\frac12\right)$ שמכיל את $a$, ולכן כל הנגזרות של $g$ ב-$a$ הן $0$
+          ו-$T_{n,a}\equiv0$. אז $|T_{n,a}(x)-g(x)|=g(x)$, שעולה ב-$[0,1]$, והסופרמום $g(1)=\frac12$.
+      - kind: step
+        text: >-
+          (א) אם $\frac12<a<1$, אז $g(x)=x-\frac12$ בקטע $\left(\frac12,1\right)$, ולכן $g(a)=a-\frac12$, $g'(a)=1$, וכל הנגזרות
+          מסדר $2$ ומעלה הן $0$: $T_{n,a}(x)=x-\frac12$. ב-$\left[\frac12,1\right]$ ההפרש $0$, וב-$\left[0,\frac12\right]$ הוא
+          $\frac12-x$, עם מקסימום $\frac12$ ב-$x=0$.
+      - kind: step
+        text: >-
+          (ב) $g$ רציפה ב-$[0,1]$ (מקסימום של שתי פונקציות רציפות), ולפי משפט 8.4.4 (שיעור 8.4) $B_ng\rightrightarrows g$
+          ב-$[0,1]$.
+      - kind: check
+        text: >-
+          ב-$a=\frac12$ אין לפולינום טיילור ממעלה $1$ ומעלה משמעות: הנגזרות החד-צדדיות של $g$ שם הן $0$ ו-$1$. ההגדלה של $n$
+          לא עוזרת כלל ב-(א): השגיאה $\frac12$ לכל $n$. ברנשטיין עובד כי הוא משתמש בערכים של $g$ בכל הקטע.
+      - kind: result
+        text: '(א) לכל $a\ne\frac12$ ולכל $n$ השגיאה $\frac12$; (ב) כן, $B_ng\rightrightarrows g$.'
+
+  - id: W-8.5-02
+    level: basic
+    objectives: [OBJ-8.5-1]
+    prompt: >-
+      תהי $f(x)=\sin(3x)$ ב-$[0,1]$. הוכיחו ש-$f$ מקיימת תנאי ליפשיץ עם הקבוע $L=3$, ומצאו את ה-$n$ הקטן ביותר שעבורו
+      טענה 8.5.1 מבטיחה $\sup_{[0,1]}|B_nf-f|\le0.05$.
+    answer: '$|f''|\le3$; $n=900$.'
+    solution:
+      - kind: idea
+        text: >-
+          נגזרת חסומה נותנת תנאי ליפשיץ; אחר כך פותרים את אי-השוויון $\frac{L}{2\sqrt n}\le0.05$.
+      - kind: step
+        text: >-
+          $f'(x)=3\cos(3x)$, ו-$|f'(x)|\le3$. לפי אינפי 1, מסקנה 6.6.4 (א) (נגזרת חסומה ב-$M$ גוררת תנאי ליפשיץ עם הקבוע $M$),
+          $|f(s)-f(t)|\le3|s-t|$ לכל $s,t\in[0,1]$.
+      - kind: computation
+        text: >-
+          לפי טענה 8.5.1: $\sup|B_nf-f|\le\frac{3}{2\sqrt n}$. זה לכל היותר $0.05$ אם ורק אם $\sqrt n\ge30$, כלומר $n\ge900$.
+          ב-$n=899$ החסם גדול מ-$0.05$, ולכן $900$ הוא הקטן ביותר שהחסם מבטיח.
+      - kind: check
+        text: >-
+          השגיאה האמיתית קטנה בהרבה: בבדיקה מספרית על רשת, ב-$n=900$ היא בערך $0.00125$. ל-$f$ יש נגזרת שנייה רציפה, ולכל
+          פונקציה כזו השגיאה קטנה כמו $\frac1n$, מהר יותר מ-$\frac1{\sqrt n}$ (לא נוכיח; ל-$x^2$ זה נובע ממסקנה 8.4.3א). החסם
+          של טענה 8.5.1 משתמש רק בקבוע ליפשיץ.
+      - kind: result
+        text: '$L=3$; $n=900$.'
+
+  - id: W-8.5-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.5-2]
+    prompt: >-
+      הפריכו: אם $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^k\,dx=0$ עבור $k=0,1,2$, אז $f\equiv0$. לשם כך:
+
+      (א) מצאו מספרים $a,b,c$ כך שלפולינום $q(x)=20x^3+ax^2+bx+c$ שלושת המומנטים $\int_0^1q(x)x^k\,dx$, $k=0,1,2$,
+      מתאפסים (כתבו מערכת של שלוש משוואות ליניאריות ופתרו אותה).
+
+      (ב) חשבו את המומנט ה-$3$ של $q$, והסבירו למה אין כאן סתירה למסקנה 8.5.2.
+    answer: '(א) $a=-30$, $b=12$, $c=-1$; (ב) $\frac1{140}$; מסקנה 8.5.2 דורשת את **כל** המומנטים.'
+    solution:
+      - kind: idea
+        text: >-
+          המומנטים של פולינום הם צירופים ליניאריים של המקדמים שלו, כי $\int_0^1x^m\,dx=\frac1{m+1}$. לכן שלושה מומנטים
+          מתאפסים הם שלוש משוואות ליניאריות בשלושת המקדמים הלא ידועים.
+      - kind: computation
+        text: >-
+          (א) $\int_0^1q(x)x^k\,dx=\frac{20}{k+4}+\frac{a}{k+3}+\frac{b}{k+2}+\frac{c}{k+1}$. עם $k=0,1,2$, אחרי כפל ב-$6$, ב-$12$
+          וב-$60$: $2a+3b+6c=-30$, $3a+4b+6c=-48$, $12a+15b+20c=-200$.
+      - kind: computation
+        text: >-
+          (א) נחסיר את הראשונה מהשנייה: $a+b=-18$. מהראשונה $c=\frac{-30-2a-3b}{6}$; נציב בשלישית ונכפול ב-$3$:
+          $36a+45b+10(-30-2a-3b)=-600$, כלומר $16a+15b=-300$. עם $b=-18-a$: $16a-270-15a=-300$, ולכן $a=-30$, $b=12$,
+          $c=\frac{-30+60-36}{6}=-1$.
+      - kind: step
+        text: >-
+          (א) בדיקה בהצבה: $\int_0^1q=5-10+6-1=0$, $\int_0^1xq=4-7.5+4-0.5=0$, $\int_0^1x^2q=\frac{10}3-6+3-\frac13=0$. ו-$q(0)=-1\ne0$,
+          ולכן $q$ פולינום, רציף, שאינו אפס: דוגמה נגדית לטענה.
+      - kind: computation
+        text: >-
+          (ב) $\int_0^1x^3q=\frac{20}7-\frac{30}6+\frac{12}5-\frac14=\frac{400-700+336-35}{140}=\frac1{140}\ne0$.
+      - kind: step
+        text: >-
+          (ב) מסקנה 8.5.2 מניחה ש**כל** המומנטים מתאפסים, ואצל $q$ המומנט ה-$3$ אינו אפס: ההנחה אינה מתקיימת. ההוכחה שם
+          צריכה פולינומים מכל מעלה, כי היא מקרבת את $f$ עצמה; אילו מומנטים $0,1,2$ בלבד היו מספיקים, היה מספיק לקרב
+          בפולינומים ממעלה $2$, וזה בדרך כלל בלתי אפשרי.
+      - kind: check
+        text: >-
+          בשיעור ראינו ש-$\cos(2\pi x)$ מאפסת שני מומנטים; כאן פולינום מאפס שלושה. אותה בנייה עובדת לכל $m$: פולינום ממעלה
+          $m+1$ עם מקדם מוביל קבוע, ו-$m+1$ משוואות במקדמים האחרים (שהמערכת הזו תמיד פתירה, לא נוכיח כאן). $q(1)=1$ ו-$q(0)=-1$: $q$ מחליף סימן, וזה הכרחי, כי כבר
+          $\int_0^1q=0$ מונע מפונקציה רציפה שאינה אפס להיות בעלת סימן קבוע (טענה 1.4.2א).
+      - kind: result
+        text: 'הטענה לא נכונה: $q(x)=20x^3-30x^2+12x-1$ מאפס את מומנטים $0,1,2$, והמומנט ה-$3$ שלו $\frac1{140}$.'
+
+  - id: W-8.5-04
+    level: mid
+    objectives: [OBJ-8.5-1]
+    prompt: >-
+      תהי $f(x)=\left|x-\frac13\right|+\left|x-\frac23\right|$ ב-$[0,1]$.
+
+      (א) הוכיחו ש-$f$ מקיימת תנאי ליפשיץ ב-$[0,1]$ עם הקבוע $L=2$.
+
+      (ב) מצאו את ה-$n$ הקטן ביותר שעבורו טענה 8.5.1 מבטיחה $\sup_{[0,1]}|B_nf-f|\le0.05$.
+    answer: '(א) אי-שוויון המשולש לכל מחובר; (ב) $n=400$.'
+    solution:
+      - kind: idea
+        text: >-
+          כל מחובר הוא ערך מוחלט של פונקציה ליניארית עם שיפוע $1$, ולכן ליפשיצי עם הקבוע $1$; הקבועים מתחברים. אחר כך פותרים
+          את אי-השוויון $\frac{L}{2\sqrt n}\le0.05$.
+      - kind: step
+        text: >-
+          (א) לכל $s,t$ ולכל $c$: $\big||s-c|-|t-c|\big|\le|s-t|$ (אי-שוויון המשולש). לכן
+          $|f(s)-f(t)|\le\big||s-\frac13|-|t-\frac13|\big|+\big||s-\frac23|-|t-\frac23|\big|\le2|s-t|$.
+      - kind: theorem
+        text: >-
+          (ב) לפי טענה 8.5.1 עם $L=2$: $\sup_{[0,1]}|B_nf-f|\le\frac{2}{2\sqrt n}=\frac1{\sqrt n}$.
+      - kind: computation
+        text: >-
+          (ב) $\frac1{\sqrt n}\le0.05$ אם ורק אם $\sqrt n\ge20$, כלומר $n\ge400$. ב-$n=399$ החסם $\frac1{\sqrt{399}}>0.05$, ולכן
+          $400$ הוא ה-$n$ הקטן ביותר שהחסם מבטיח.
+      - kind: check
+        text: >-
+          הקבוע $2$ אינו ניתן להקטנה: ב-$[0,\frac13]$, $f(x)=1-2x$, שיפוע $-2$. השגיאה האמיתית קטנה בהרבה מהחסם: בבדיקה
+          מספרית על רשת, ב-$n=400$ היא בערך $0.0188$, בפינה $x=\frac13$. החסם של טענה 8.5.1 הוא ערובה, לא חישוב מדויק.
+      - kind: result
+        text: '(א) $L=2$; (ב) $n=400$.'
+
+  - id: W-8.5-05
+    level: mid
+    objectives: [OBJ-8.5-1]
+    prompt: >-
+      (א) בעזרת מסקנה 8.4.5 (שיעור 8.4) וטענה 8.5.1, מצאו $n$ ופולינום מפורש $p$ (בעזרת $B_n$) כך ש-$\left|p(x)-e^x\right|\le0.1$
+      לכל $x\in[0,2]$.
+
+      (ב) מצאו מעלה $m$ כך שפולינום הטיילור של $e^x$ סביב $0$ מסדר $m$ קרוב ל-$e^x$ עד $0.1$ בכל $[0,2]$, לפי שארית
+      לגרנז'. השוו.
+    answer: '(א) $g(t)=e^{2t}$, $L=2e^2$, $n=5460$, $p(x)=B_{5460}g\left(\frac x2\right)$; (ב) $m=7$.'
+    solution:
+      - kind: idea
+        text: >-
+          מותחים את $[0,1]$ על $[0,2]$ כמו במסקנה 8.4.5: $g(t)=e^{2t}$. ל-$g$ יש נגזרת חסומה, ולכן היא ליפשיצית, וטענה 8.5.1
+          נותנת $n$. ההחלפה $t=\frac x2$ אינה משנה את הסופרמום.
+      - kind: step
+        text: >-
+          (א) $g(t)=e^{2t}$ ב-$[0,1]$, ו-$|g'(t)|=2e^{2t}\le2e^2$. לפי אינפי 1, מסקנה 6.6.4 (א) (נגזרת חסומה ב-$M$ גוררת תנאי
+          ליפשיץ עם הקבוע $M$), $g$ מקיימת תנאי ליפשיץ עם $L=2e^2$.
+      - kind: computation
+        text: >-
+          (א) לפי טענה 8.5.1: $\sup_{[0,1]}|B_ng-g|\le\frac{2e^2}{2\sqrt n}=\frac{e^2}{\sqrt n}$. זה לכל היותר $0.1$ אם ורק
+          אם $n\ge100e^4\approx5459.8$; ניקח $n=5460$.
+      - kind: step
+        text: >-
+          (א) לפי מסקנה 8.4.5 עם $a=0$, $b=2$: $p(x)=B_{5460}g\left(\frac x2\right)$ פולינום, ו-
+          $\sup_{x\in[0,2]}|p(x)-e^x|=\sup_{t\in[0,1]}|B_{5460}g(t)-g(t)|\le0.1$.
+      - kind: computation
+        text: >-
+          (ב) לפי משפט 7.2.1 באינפי 1 (שארית בצורת לגרנז'), ל-$x\in[0,2]$ השגיאה של פולינום הטיילור מסדר $m$ היא
+          $\frac{e^{c}}{(m+1)!}x^{m+1}$ עם $c$ בין $0$ ל-$x$, ולכן לכל היותר $\frac{e^2\,2^{m+1}}{(m+1)!}$. ב-$m=6$ זה
+          $\frac{128e^2}{5040}\approx0.188$, וב-$m=7$ זה $\frac{256e^2}{40320}\approx0.047\le0.1$.
+      - kind: check
+        text: >-
+          פולינום ממעלה $7$ מול פולינום ממעלה $5460$: ל-$e^x$, שהיא סכום של טור חזקות, טיילור יעיל בהרבה. היתרון של ברנשטיין
+          הוא שהוא עובד לכל פונקציה רציפה, גם לכזו שאין לה אף נגזרת. וגם החסם של (א) גס: בבדיקה מספרית, כבר ב-$n=400$
+          השגיאה של $B_{400}g$ היא בערך $0.0043$.
+      - kind: result
+        text: '(א) $n=5460$, $p(x)=B_{5460}g\left(\frac x2\right)$ עם $g(t)=e^{2t}$; (ב) $m=7$.'
+
+  - id: W-8.5-06
+    level: mid
+    objectives: [OBJ-8.5-2]
+    prompt: >-
+      תהי $f$ רציפה ב-$[0,1]$, ונניח ש-$\int_0^1f(x)x^k\,dx=0$ לכל $k\ge3$ (על $k=0,1,2$ לא ידוע דבר). הוכיחו ש-$f\equiv0$.
+    answer: '$g(x)=x^3f(x)$ מאפסת את כל המומנטים, ולכן $g\equiv0$; ב-$0$ לפי רציפות.'
+    solution:
+      - kind: idea
+        text: >-
+          המומנט ה-$k$ של $x^3f(x)$ הוא המומנט ה-$(k+3)$ של $f$. לכן ל-$x^3f$ כל המומנטים מתאפסים, ומסקנה 8.5.2 חלה עליה.
+          הגורם $x^3$ מתאפס רק ב-$0$, ושם מצילה אותנו הרציפות.
+      - kind: step
+        text: >-
+          נגדיר $g(x)=x^3f(x)$. $g$ רציפה ב-$[0,1]$ (מכפלה של רציפות), ולכל $k\ge0$:
+          $\int_0^1g(x)x^k\,dx=\int_0^1f(x)x^{k+3}\,dx=0$, כי $k+3\ge3$.
+      - kind: theorem
+        text: 'לפי מסקנה 8.5.2, $g(x)=0$ לכל $x\in[0,1]$.'
+      - kind: step
+        text: >-
+          לכל $x\in(0,1]$: $x^3\ne0$, ולכן $f(x)=\frac{g(x)}{x^3}=0$.
+      - kind: step
+        text: >-
+          ב-$0$: $f$ רציפה, ו-$\frac1k\to0$, ולכן לפי צורת היינה (טענה 5.1.2 באינפי 1)
+          $f(0)=\lim_{k\to\infty}f\left(\frac1k\right)=\lim0=0$.
+      - kind: check
+        text: >-
+          הטיעון עובד עם כל $m$ במקום $3$: מומנט אחד שחסר, או מיליון, אינם משנים, כל עוד חסר רק מספר סופי **בהתחלה**. זה
+          שונה מהמצב בבעיה 3, שבה ידועים רק מספר סופי של מומנטים ואינסוף חסרים. הרציפות של $f$ נחוצה בשלב האחרון: בלעדיה
+          אפשר לשנות את $f(0)$ בלי לשנות אף אינטגרל.
+      - kind: result
+        text: '$f\equiv0$ ב-$[0,1]$.'
+
+  - id: W-8.5-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.5-2]
+    prompt: >-
+      תהי $f$ רציפה ב-$[0,1]$. הוכיחו ש-$\lim_{n\to\infty}(n+1)\int_0^1x^nf(x)\,dx=f(1)$: קודם לפולינומים, ואחר כך, בעזרת
+      משפט הקירוב, לכל $f$ רציפה. הראו שהרציפות ב-$1$ נחוצה.
+    answer: 'ל-$x^m$: $\frac{n+1}{n+m+1}\to1$; קירוב עד $\varepsilon$ משנה את האינטגרל לכל היותר ב-$\varepsilon$.'
+    solution:
+      - kind: idea
+        text: >-
+          המשקל $(n+1)x^n$ חיובי, האינטגרל שלו $1$, והוא מתרכז ליד $1$; לכן האינטגרל הוא ממוצע משוקלל של $f$ שקרוב ל-$f(1)$.
+          את זה קל לחשב לחזקות, ולכן לפולינומים. כדי לעבור לכל $f$ רציפה, משתמשים בכך שממוצע משוקלל אינו מגדיל מרחק
+          במידה שווה: אם $|f-p|<\varepsilon$, גם הממוצעים שלהן קרובים עד $\varepsilon$.
+      - kind: computation
+        text: >-
+          לכל $m\ge0$: $(n+1)\int_0^1x^{n+m}\,dx=\frac{n+1}{n+m+1}\to1=1^m$. לפי לינאריות האינטגרל וחשבון גבולות, לכל פולינום
+          $p(x)=\sum_ma_mx^m$: $(n+1)\int_0^1x^np(x)\,dx=\sum_ma_m\frac{n+1}{n+m+1}\to\sum_ma_m=p(1)$.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$, ולפי משפט 8.4.1 יהי $p$ פולינום עם $|f(x)-p(x)|<\varepsilon$ ב-$[0,1]$. לפי מונוטוניות האינטגרל
+          (משפט 1.4.2) ומסקנה 1.4.6 (ד): $\left|(n+1)\int_0^1x^n(f-p)\right|\le(n+1)\int_0^1x^n|f-p|\le\varepsilon(n+1)\int_0^1x^n=\varepsilon$.
+      - kind: step
+        text: >-
+          לפי הצעד הראשון יש $N$ כך שלכל $n>N$: $\left|(n+1)\int_0^1x^np-p(1)\right|<\varepsilon$. לכן לכל $n>N$, לפי אי-שוויון
+          המשולש: $\left|(n+1)\int_0^1x^nf-f(1)\right|<\varepsilon+\varepsilon+|p(1)-f(1)|<3\varepsilon$.
+      - kind: step
+        text: >-
+          הרציפות ב-$1$ נחוצה: ל-$u$ ששווה $1$ ב-$x=1$ ו-$0$ בשאר הקטע, $u$ אינטגרבילית ו-$\int_0^1x^nu=0$ לכל $n$ (טענה 1.3.3:
+          שינוי בנקודה אחת אינו משנה אינטגרל), כך שהגבול $0\ne u(1)=1$.
+      - kind: check
+        text: >-
+          עם $f(x)=x$: $(n+1)\int_0^1x^{n+1}=\frac{n+1}{n+2}\to1=f(1)$. זו אותה דרך כמו במסקנה 8.5.2: מוכיחים לפולינומים,
+          ומעבירים לכל פונקציה רציפה בעזרת קירוב במידה שווה. משפט הקירוב משמש כאן רק דרך החסם
+          $\left|\int g(f-p)\right|\le\varepsilon\int|g|$.
+      - kind: result
+        text: '$(n+1)\int_0^1x^nf(x)\,dx\to f(1)$ לכל $f$ רציפה ב-$[0,1]$.'
+
+  - id: W-8.5-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-8.5-1]
+    prompt: >-
+      (א) יהי $d\ge1$, ותהיינה $p_n$ פולינומים ממעלה $d$ לכל היותר עם $p_n\rightrightarrows f$ ב-$[0,1]$. הוכיחו ש-$f$
+      פולינום ממעלה $d$ לכל היותר. (רמז: הנקודות $t_j=\frac jd$, $j=0,\dots,d$, ופולינומי לגרנז'
+      $L_j(x)=\prod_{i\ne j}\frac{x-t_i}{t_j-t_i}$.)
+
+      (ב) הסיקו: אם פולינומים $p_n$ מתכנסים במידה שווה ל-$\left|x-\frac12\right|$ ב-$[0,1]$, אז המעלות שלהם שואפות
+      לאינסוף.
+    answer: >-
+      (א) $p_n=\sum_jp_n(t_j)L_j\rightrightarrows\sum_jf(t_j)L_j$, וגבול יחיד; (ב) אחרת תת-סדרה ממעלה חסומה, והגבול היה
+      פולינום, אבל $\left|x-\frac12\right|$ אינה גזירה ב-$\frac12$.
+    solution:
+      - kind: idea
+        text: >-
+          פולינום ממעלה $d$ לכל היותר נקבע לגמרי על ידי ערכיו ב-$d+1$ נקודות, והמקדמים שלו תלויים בערכים האלה באופן
+          ליניארי. כש-$p_n$ מתכנסים, הערכים ב-$d+1$ נקודות מתכנסים, ולכן הפולינומים עצמם מתכנסים לפולינום אחד. אין מקום
+          ל"פונקציה חדשה" בגבול.
+      - kind: step
+        text: >-
+          (א) $L_j$ פולינום ממעלה $d$, עם $L_j(t_j)=1$ ו-$L_j(t_i)=0$ ל-$i\ne j$. לכל פולינום $q$ ממעלה $d$ לכל היותר,
+          $r=q-\sum_jq(t_j)L_j$ ממעלה $d$ לכל היותר ומתאפס ב-$d+1$ הנקודות $t_0,\dots,t_d$. לפי מסקנה 6.5.6 באינפי 1
+          (לפולינום ממעלה $m\ge1$ יש לכל היותר $m$ שורשים), ופולינום קבוע שמתאפס הוא אפס, $r\equiv0$. לכן
+          $q=\sum_jq(t_j)L_j$.
+      - kind: step
+        text: >-
+          (א) נסמן $P=\sum_{j=0}^{d}f(t_j)L_j$, פולינום ממעלה $d$ לכל היותר, ו-$C=\max_j\sup_{[0,1]}|L_j|$ (קיים לפי משפט 5.4.1
+          באינפי 1). עם $d_n=\sup_{[0,1]}|p_n-f|$, לכל $x\in[0,1]$:
+          $|p_n(x)-P(x)|=\left|\sum_j\big(p_n(t_j)-f(t_j)\big)L_j(x)\right|\le(d+1)C\,d_n$.
+      - kind: step
+        text: >-
+          (א) $d_n\to0$, ולכן $p_n\rightrightarrows P$ ב-$[0,1]$, ובפרט $p_n(x)\to P(x)$ לכל $x$. גם $p_n(x)\to f(x)$, ולפי
+          יחידות הגבול של סדרת מספרים $f(x)=P(x)$ לכל $x\in[0,1]$.
+      - kind: step
+        text: >-
+          (ב) נניח בשלילה שהמעלות אינן שואפות לאינסוף: יש $d$ ואינסוף ערכים $n_1<n_2<\dots$ עם מעלת $p_{n_i}$ לכל היותר $d$
+          (אפשר $d\ge1$). תת-סדרה של סדרה שמתכנסת במידה שווה מתכנסת במידה שווה לאותו גבול, ולפי (א) $\left|x-\frac12\right|$
+          היא פולינום ב-$[0,1]$.
+      - kind: step
+        text: >-
+          (ב) פולינום גזיר בכל נקודה, ו-$\left|x-\frac12\right|$ אינה גזירה ב-$\frac12$: הנגזרות החד-צדדיות שם $-1$ ו-$1$.
+          סתירה.
+      - kind: check
+        text: >-
+          (ב) מתאים לפולינומי ברנשטיין: $B_n\left|x-\frac12\right|$ ממעלה $n$ לכל היותר. (א) הוא ההפך של משפט הקירוב: כש**המעלה
+          חסומה**, הגבול נשאר פולינום; משפט הקירוב צריך מעלות שגדלות בלי חסם. זה מסביר גם למה מספר סופי של מומנטים אינו
+          מספיק במסקנה 8.5.2.
+      - kind: result
+        text: >-
+          (א) $f$ פולינום ממעלה $d$ לכל היותר; (ב) המעלות של כל סדרת פולינומים שמתכנסת במידה שווה ל-$\left|x-\frac12\right|$
+          שואפות לאינסוף.
+
+  - id: W-8.5-09
+    level: exam
+    objectives: [OBJ-8.5-2]
+    prompt: >-
+      תהי $f$ רציפה ב-$[0,1]$ עם $\int_0^1f(x)e^{kx}\,dx=0$ לכל $k=0,1,2,\dots$. הוכיחו ש-$f\equiv0$.
+    answer: '$h(t)=f(\ln t)$ ב-$[1,e]$; פולינומים $q_n\rightrightarrows h$, ואז $q_n(e^x)\rightrightarrows f$ ו-$\int_0^1f^2=0$.'
+    solution:
+      - kind: idea
+        text: >-
+          $e^{kx}=(e^x)^k$, ולכן הנתון אומר ש-$f$ ניצבת לכל פולינום **במשתנה $e^x$**. בהחלפה $t=e^x$, הפונקציה $f$ הופכת
+          לפונקציה רציפה של $t$ בקטע $[1,e]$, ושם משפט הקירוב נותן פולינומים ב-$t$. מכאן הולכים בדרך של מסקנה 8.5.2.
+      - kind: step
+        text: >-
+          נגדיר $h(t)=f(\ln t)$ ל-$t\in[1,e]$. $\ln$ רציפה ומעבירה את $[1,e]$ על $[0,1]$, ולכן $h$ רציפה (משפט 5.1.7 באינפי 1).
+          לכל $x\in[0,1]$: $h(e^x)=f(x)$.
+      - kind: theorem
+        text: >-
+          לפי משפט 8.4.1 בקטע $[1,e]$ יש פולינומים $q_n$ עם $d_n=\sup_{t\in[1,e]}|q_n(t)-h(t)|\to0$.
+      - kind: step
+        text: >-
+          נגדיר $r_n(x)=q_n(e^x)$. ההעתקה $x\mapsto e^x$ היא התאמה חד-חד-ערכית ועל מ-$[0,1]$ ל-$[1,e]$, ולכן
+          $\sup_{x\in[0,1]}|r_n(x)-f(x)|=\sup_{t\in[1,e]}|q_n(t)-h(t)|=d_n\to0$.
+      - kind: step
+        text: >-
+          אם $q_n(t)=\sum_ja_jt^j$, אז $r_n(x)=\sum_ja_je^{jx}$, ולפי לינאריות והנתון $\int_0^1fr_n=0$. עם $M=\max|f|$, לפי
+          מסקנה 1.4.6 (ד) ($\left|\int g\right|\le\int|g|$) ומשפט 1.4.2 (מונוטוניות):
+          $\left|\int_0^1f^2\right|=\left|\int_0^1f(f-r_n)\right|\le\int_0^1|f|\,|f-r_n|\le Md_n\to0$, ולכן $\int_0^1f^2=0$.
+      - kind: step
+        text: '$f^2$ רציפה ואי-שלילית עם אינטגרל $0$, ולכן לפי טענה 1.4.2א (ב) $f^2\equiv0$, כלומר $f\equiv0$.'
+      - kind: check
+        text: >-
+          אותו טיעון עובד לכל פונקציה רציפה וחד-חד-ערכית $\psi$ על $[0,1]$ במקום $e^x$: אם $\int_0^1f\,\psi^k=0$ לכל $k$,
+          אז $f\equiv0$. החד-חד-ערכיות נחוצה כדי ש-$h(t)=f\big(\psi^{-1}(t)\big)$ תהיה מוגדרת. ומספר סופי של ערכי $k$ אינו
+          מספיק גם כאן, מאותה סיבה כמו בבעיה 3.
+      - kind: result
+        text: '$f\equiv0$ ב-$[0,1]$.'
+
+  - id: W-8.5-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-8.5-1]
+    prompt: >-
+      תהי $\varphi(x)=e^{-1/x^2}$ ל-$x\ne0$ ו-$\varphi(0)=0$, בקטע $[-1,1]$.
+
+      (א) הוכיחו שיש פולינומים $q_n$ עם $q_n\rightrightarrows\varphi$ ב-$[-1,1]$.
+
+      (ב) הוכיחו או הפריכו: לכל סדרת פולינומים $q_n\rightrightarrows\varphi$ ב-$[-1,1]$ מתקיים $q_n'(0)\to\varphi'(0)=0$.
+      (רמז: חשבו את המקסימום של $x\left(1-x^2\right)^m$ ב-$[0,1]$.)
+    answer: '(א) $\varphi$ רציפה, ומשפט 8.4.1; (ב) לא נכון: מוסיפים $r_m(x)=x(1-x^2)^m$, שקטן במידה שווה ו-$r_m''(0)=1$.'
+    solution:
+      - kind: idea
+        text: >-
+          התכנסות במידה שווה שולטת בערכים, לא בשיפועים. נוסיף לקירוב "גבשושית" קטנה בגובה ותלולה ב-$0$: היא כמעט אינה
+          משנה את הערכים, אבל מזיזה את הנגזרת ב-$0$ ב-$1$.
+      - kind: step
+        text: >-
+          (א) לפי מסקנה 6.6.4 (שיעור 6.6) $\varphi$ גזירה בכל הישר, ולכן רציפה. לפי משפט 8.4.1 בקטע $[-1,1]$ יש פולינומים
+          $q_n\rightrightarrows\varphi$.
+      - kind: computation
+        text: >-
+          (ב) יהי $r_m(x)=x\left(1-x^2\right)^m$. $r_m'(x)=\left(1-x^2\right)^{m-1}\big(1-(2m+1)x^2\big)$, ולכן $r_m'(0)=1$. ב-$[0,1]$
+          הנגזרת חיובית לפני $\frac1{\sqrt{2m+1}}$ ואי-חיובית אחריו, ולפי משפט 6.7.1 באינפי 1 המקסימום שם:
+          $r_m\left(\frac1{\sqrt{2m+1}}\right)=\frac1{\sqrt{2m+1}}\left(\frac{2m}{2m+1}\right)^m\le\frac1{\sqrt{2m+1}}$.
+      - kind: step
+        text: >-
+          (ב) $r_m$ אי-זוגית ואי-שלילית ב-$[0,1]$, ולכן $\sup_{[-1,1]}|r_m|\le\frac1{\sqrt{2m+1}}\to0$. ניקח את $q_n$ של (א),
+          ונגדיר $Q_n=q_n+r_n$. אז $\sup_{[-1,1]}|Q_n-\varphi|\le\sup|q_n-\varphi|+\frac1{\sqrt{2n+1}}\to0$, ולכן
+          $Q_n\rightrightarrows\varphi$, ו-$Q_n'(0)=q_n'(0)+1$.
+      - kind: step
+        text: >-
+          (ב) אם $q_n'(0)$ אינו שואף ל-$0$, הסדרה $q_n$ עצמה היא דוגמה נגדית. אחרת $q_n'(0)\to0$, ואז $Q_n'(0)\to1\ne0$, ו-$Q_n$
+          היא דוגמה נגדית. בשני המקרים הטענה לא נכונה.
+      - kind: check
+        text: >-
+          ב-$m=50$ המקסימום של $r_m$ הוא בערך $0.0605$, והחסם $\frac1{\sqrt{101}}\approx0.0995$. כל פולינומי הטיילור של
+          $\varphi$ ב-$0$ הם $0$, ובכל זאת אפילו הנגזרת הראשונה של הקירובים אינה חייבת להתקרב לנגזרת של $\varphi$: הקירוב
+          במידה שווה אינו "טיילור מקורב".
+      - kind: result
+        text: '(א) יש $q_n\rightrightarrows\varphi$; (ב) לא נכון: יש קירובים במידה שווה שהנגזרות שלהם ב-$0$ אינן שואפות ל-$0$.'
+
+challenge:
+
+  - id: W-8.5-c1
+    stars: 1
+    objectives: [OBJ-8.5-1]
+    prompt: >-
+      תהיינה $P_n$ פולינומים שמתכנסים במידה שווה **על כל הישר** לפונקציה $f$. הוכיחו ש-$f$ היא פולינום. (מותר להשתמש
+      בלמה 8.5.3: פולינום שחסום על הישר הוא קבוע.) הסיקו שאין סדרת פולינומים שמתכנסת במידה שווה ל-$|x|$ על כל הישר.
+    answer: '$P_n-P_N$ חסום ולכן קבוע $c_n$; $c_n\to c$, ו-$f=P_N+c$. $|x|$ אינה פולינום.'
+    solution:
+      - kind: idea
+        text: >-
+          מ-$N$ מסוים כל ה-$P_n$ קרובים זה לזה על כל הישר, ולכן ההפרש $P_n-P_N$ הוא פולינום חסום על הישר, כלומר קבוע.
+          כל הסדרה היא אותו פולינום ועוד קבועים, וגבול של קבועים הוא קבוע.
+      - kind: step
+        text: >-
+          לפי ההגדרה עם $\varepsilon=\frac12$ יש $N$ כך ש-$|P_n(x)-f(x)|<\frac12$ לכל $n\ge N$ ולכל $x\in\mathbb{R}$. לכל $n\ge N$
+          ולכל $x$: $|P_n(x)-P_N(x)|\le|P_n(x)-f(x)|+|f(x)-P_N(x)|<1$.
+      - kind: step
+        text: >-
+          $P_n-P_N$ פולינום, חסום על הישר, ולכן לפי למה 8.5.3 קבוע: $P_n=P_N+c_n$ לכל $n\ge N$, עם $c_n=P_n(0)-P_N(0)$.
+      - kind: step
+        text: >-
+          $P_n(0)\to f(0)$, ולכן $c_n\to c=f(0)-P_N(0)$. לכל $x$: $f(x)=\lim_nP_n(x)=\lim_n\big(P_N(x)+c_n\big)=P_N(x)+c$.
+          לכן $f=P_N+c$ פולינום.
+      - kind: step
+        text: >-
+          $|x|$ אינה פולינום: היא אינה גזירה ב-$0$, ופולינום גזיר בכל נקודה. לכן לפי מה שהוכחנו אין פולינומים שמתכנסים
+          אליה במידה שווה על כל הישר.
+      - kind: check
+        text: >-
+          לעומת זאת, לפי תרגיל האתגר השני של שיעור 8.4, יש סדרה אחת של פולינומים שמתכנסת ל-$|x|$ במידה שווה בכל קטע חסום. על הישר הדרישה חזקה כל
+          כך שהיא מכריחה את כל הפולינומים, מאינדקס מסוים, להיות אותו פולינום עד כדי קבוע. זה ההפך הגמור ממשפט הקירוב
+          בקטע, שבו הגבול יכול להיות כל פונקציה רציפה.
+      - kind: result
+        text: 'גבול במידה שווה על הישר של פולינומים הוא פולינום; בפרט $|x|$ אינה גבול כזה.'
+    source:
+      name: "George M. Bergman, Supplements to the Exercises in Chapters 1-7 of Walter Rudin's Principles of Mathematical Analysis"
+      year: 2006
+      problem: 'Exercise 7.7:1 (The Weierstrass Theorem fails for functions on the whole line)'
+      url: 'https://math.berkeley.edu/~gbergman/ug.hndts/m104_Rudin_exs.pdf'
+      verified: 2026-12-11
+      adapted: true
+    # The source has two parts: (a) bounded polynomials on R are constant, (b) a uniform limit on R of polynomials is a
+    # polynomial (checked against the PDF 2026-12-11). Part (a) is Lemma 8.5.3 of the lesson; the |x| consequence is ours.
+
+  - id: W-8.5-c2
+    stars: 2
+    objectives: [OBJ-8.5-2]
+    prompt: >-
+      מומנטים ראשונים שמתאפסים מכריחים את $f$ להיות גדולה. תהי $f$ רציפה ב-$[0,1]$, ויהי $n\in\mathbb{N}$. נניח
+      ש-$\int_0^1x^mf(x)\,dx=0$ לכל $m=0,1,\dots,n-1$, ו-$\int_0^1x^nf(x)\,dx=1$.
+
+      (א) הוכיחו ש-$\int_0^1\left(x-\frac12\right)^nf(x)\,dx=1$.
+
+      (ב) הוכיחו שיש $x\in[0,1]$ עם $|f(x)|\ge2^n(n+1)$.
+
+      (ג) הוכיחו שהאי-שוויון חזק: $\max_{[0,1]}|f|>2^n(n+1)$.
+    answer: >-
+      (א) הבינום של ניוטון ולינאריות; (ב) עם $M=\max|f|$:
+      $1\le M\int_0^1\left|x-\frac12\right|^n\,dx=\frac{M}{2^n(n+1)}$; (ג) שוויון מכריח $|f|\equiv M$, ואז $f\equiv M$ או
+      $f\equiv-M$, בסתירה ל-$\int_0^1f=0$.
+    solution:
+      - kind: idea
+        text: >-
+          מהנתון, $f$ "ניצבת" לכל פולינום ממעלה קטנה מ-$n$. לכן את $x^n$ אפשר להחליף בכל פולינום ממעלה $n$ שהמקדם המוביל שלו
+          $1$, והאינטגרל נשאר $1$. נבחר פולינום כזה שקטן בערך מוחלט בכל $[0,1]$: $\left(x-\frac12\right)^n$, שערכו המוחלט
+          לכל היותר $2^{-n}$. אינטגרל של $f$ כפול משקל קטן כל כך יכול להיות $1$ רק אם $f$ גדולה.
+      - kind: step
+        text: >-
+          (א) לפי הבינום של ניוטון,
+          $\left(x-\frac12\right)^n=x^n+\sum_{j=0}^{n-1}\binom nj\left(-\frac12\right)^{n-j}x^j$. לפי לינאריות האינטגרל
+          והנתון: $\int_0^1\left(x-\frac12\right)^nf=\int_0^1x^nf+\sum_{j=0}^{n-1}\binom nj\left(-\frac12\right)^{n-j}\int_0^1x^jf=1+0=1$.
+      - kind: computation
+        text: >-
+          (ב) לפי אדיטיביות האינטגרל וניוטון-לייבניץ (הפונקציות הקדומות $-\frac{1}{n+1}\left(\frac12-x\right)^{n+1}$
+          ו-$\frac{1}{n+1}\left(x-\frac12\right)^{n+1}$):
+          $\int_0^1\left|x-\frac12\right|^ndx=\int_0^{1/2}\left(\frac12-x\right)^ndx+\int_{1/2}^1\left(x-\frac12\right)^ndx=\frac{2}{n+1}\left(\frac12\right)^{n+1}=\frac{1}{2^n(n+1)}$.
+      - kind: step
+        text: >-
+          (ב) $|f|$ רציפה ב-$[0,1]$, ולפי משפט 5.4.2 באינפי 1 (פונקציה רציפה בקטע סגור מקבלת בו מקסימום) יש
+          $x_0\in[0,1]$ עם $|f(x_0)|=M=\max_{[0,1]}|f|$. לפי (א), מסקנה 1.4.6 (ד) ($\left|\int g\right|\le\int|g|$) ומשפט 1.4.2
+          (מונוטוניות):
+          $1=\left|\int_0^1\left(x-\frac12\right)^nf\right|\le\int_0^1\left|x-\frac12\right|^n|f|\le M\int_0^1\left|x-\frac12\right|^n=\frac{M}{2^n(n+1)}$.
+          לכן $|f(x_0)|=M\ge2^n(n+1)$.
+      - kind: step
+        text: >-
+          (ג) נניח בשלילה ש-$M=2^n(n+1)$, ונגדיר $g(x)=\left|x-\frac12\right|^n\big(M-|f(x)|\big)$. $g$ רציפה ו-$g\ge0$, ולפי
+          (ב) והחישוב שם, $\int_0^1g=M\int_0^1\left|x-\frac12\right|^n-\int_0^1\left|x-\frac12\right|^n|f|\le1-1=0$. מצד שני
+          $\int_0^1g\ge0$ (מונוטוניות), ולכן $\int_0^1g=0$, ולפי טענה 1.4.2א (ב) $g\equiv0$.
+      - kind: step
+        text: >-
+          (ג) לכל $x\ne\frac12$ הגורם $\left|x-\frac12\right|^n$ חיובי, ולכן $|f(x)|=M$. בנקודה $\frac12$: $|f|$ רציפה, ולפי
+          צורת היינה (טענה 5.1.2 באינפי 1) $\left|f\left(\frac12\right)\right|=\lim_{k\to\infty}\left|f\left(\frac12+\frac1{2k}\right)\right|=M$.
+          לכן $|f|\equiv M>0$ בכל $[0,1]$.
+      - kind: step
+        text: >-
+          (ג) $f$ רציפה ואינה מתאפסת בקטע, ולכן לפי מסקנה 5.3.7 באינפי 1 (פונקציה רציפה בלי אפסים בקטע היא בעלת סימן קבוע)
+          $f\equiv M$ או $f\equiv-M$. אז $\int_0^1f=\pm M\ne0$, בסתירה לנתון עם $m=0$ (כאן $n\ge1$). לכן $M>2^n(n+1)$.
+      - kind: check
+        text: >-
+          $n=1$: ל-$f(x)=12\left(x-\frac12\right)$, $\int_0^1f=0$ ו-$\int_0^1xf=12\left(\frac13-\frac14\right)=1$; $\max|f|=6>4$.
+          $n=3$: הפולינום $q(x)=20x^3-30x^2+12x-1$ של בעיה 3 מאפס את מומנטים $0,1,2$, והמומנט ה-$3$ שלו $\frac1{140}$, ולכן
+          ל-$140q$ המומנטים $0,0,0,1$. $q(0)=-1$, $q(1)=1$, ובנקודות הקריטיות $\frac12\pm\frac{\sqrt5}{10}$ הערכים
+          $\mp\frac{\sqrt5}5$; לכן $\max|140q|=140>2^3\cdot4=32$. בניסוח אחר: אם מומנטים $0,\dots,n-1$ של $f$ מתאפסים, אז
+          $\left|\int_0^1x^nf\right|\le\frac{\max|f|}{2^n(n+1)}$. מספר סופי של מומנטים אינו קובע את $f$ (בעיה 3), אבל הוא כבר
+          מגביל אותה.
+      - kind: result
+        text: >-
+          (א) $\int_0^1\left(x-\frac12\right)^nf=1$; (ב) יש $x$ עם $|f(x)|\ge2^n(n+1)$; (ג) ובעצם $\max_{[0,1]}|f|>2^n(n+1)$.
+    source:
+      name: 'The 33rd William Lowell Putnam Mathematical Competition (John Scholes'' Kalva archive)'
+      year: 1972
+      problem: 'A6'
+      url: 'https://prase.cz/kalva/putnam/psoln/psol726.html'
+      verified: 2026-12-11
+      adapted: true
+    # The source (problem list putn72.html and solution page psol726.html, both opened 2026-12-11) takes f integrable on
+    # [0,1] with the same moments and asks to show |f(x)| >= 2^n(n+1) on a set of positive measure; the page's text drops
+    # the superscript ("2n(n + 1)"), and its solution, through (x - 1/2)^n, computes with 2^n. Here f is continuous, so the
+    # set becomes a point and the max theorem; part (c), strictness, is ours.

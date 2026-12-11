@@ -1,0 +1,65 @@
+---
+/**
+ * Test-only page: mounts every mode and preset of the chapter-8 figure Countable outside any lesson, so the e2e specs and the
+ * visual check can drive it before the lesson exists. It is linked from nowhere. The text steps are wired only with ?steps in
+ * the URL. Figure ids: fig-dev-ct-<key>, key one of pairs, pairs-t (target (3, 4), task reach-pair), pairs-big (N = 120),
+ * rat (task skip-seen), rat-big (N = 60), diag (bank-free, chips, task flip-digit), trap (task trap-rule), thirds.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import Countable from '~/sims/Countable.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const all = ['bank-free', 'trap', 'thirds'];
+
+const figs: Fig[] = [
+  { key: 'pairs', title: 'זוגות: הסידור באלכסונים', props: { mode: 'pairs', N: 6 }, step: { N: 12 } },
+  { key: 'pairs-t', title: 'זוגות: להגיע ל-(3, 4)', props: { mode: 'pairs', N: 6, target: [3, 4], tasks: ['reach-pair'] }, step: { N: 18 } },
+  { key: 'pairs-big', title: 'זוגות: המסלול יוצא מהחלון', props: { mode: 'pairs', N: 120 }, step: { N: 10 } },
+  { key: 'rat', title: 'שברים: דילוג על תאים לא מצומצמים', props: { mode: 'rationals', N: 3, tasks: ['skip-seen'] }, step: { N: 8 } },
+  { key: 'rat-big', title: 'שברים: רשימה ארוכה', props: { mode: 'rationals', N: 60 }, step: { N: 5 } },
+  { key: 'diag', title: 'אלכסון: טבלה כלשהי', props: { mode: 'diagonal', presets: all, tasks: ['flip-digit'] }, step: { rows: 4 } },
+  { key: 'trap', title: 'אלכסון: המלכודת', props: { mode: 'diagonal', preset: 'trap', presets: all, tasks: ['trap-rule'] }, step: { rule: 'nine-minus' } },
+  { key: 'thirds', title: 'אלכסון: שברים פשוטים', props: { mode: 'diagonal', preset: 'thirds', rows: 8, presets: all }, step: { rule: 'nine-minus' } },
+];
+---
+
+<BaseLayout title="איורי פרק 8, חלק א (בדיקה)" description="דף בדיקה של איור הקבוצות הבנות מנייה">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 8, חלק א: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור הקבוצות הבנות מנייה של שיעור 8.1 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-ct-${f.key}`}
+          n={`מ-${f.key}`}
+          caption="קטע סופי מרשימה אינסופית: הציור מראה את המקומות הראשונים בלבד, וההוכחה בשיעור אומרת מה קורה בכולם."
+          figure={Countable}
+          figureProps={f.props}
+        >
+          <h2>{f.title}</h2>
+          <Step fig={`fig-dev-ct-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

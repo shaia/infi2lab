@@ -1,0 +1,7 @@
+---
+/** Figure of lessons 8.2 (cover) and 8.3 (oscillation): <Spread figure={MeasureZero} figureProps={{…}}>. The API is in the header of MeasureZero.tsx. */
+import MeasureZero, { type MeasureZeroProps } from './MeasureZero';
+type Props = MeasureZeroProps;
+---
+
+<MeasureZero client:visible {...Astro.props} />

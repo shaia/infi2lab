@@ -116,7 +116,7 @@ questions:
       - label: א
         points: 4
         type: numeric
-        objectives: [OBJ-8.2-1]
+        objectives: [OBJ-8.2-2]
         prompt: 'מהו סכום האורכים של הקטעים של $C_4$? תשובה מדויקת (שבר).'
         answer: 0.197530864198
         tolerance: 0.001
@@ -181,7 +181,7 @@ questions:
       - label: ג
         points: 10
         type: open
-        objectives: [OBJ-8.2-2, OBJ-8.2-1]
+        objectives: [OBJ-8.3-2, OBJ-8.2-2]
         prompt: >-
           תהי $g=\mathbf{1}_C$ ($g(x)=1$ ל-$x\in C$ ו-$g(x)=0$ ל-$x\in[0,1]\setminus C$). הוכיחו ש-$g$ אינטגרבילית
           ב-$[0,1]$ ושהאינטגרל שלה $0$.
@@ -243,7 +243,7 @@ questions:
       - label: א
         points: 5
         type: expr
-        objectives: [OBJ-8.3-2]
+        objectives: [OBJ-8.4-2]
         prompt: 'חשבו את $B_3f$ עבור $f(x)=x^2$ (במשתנה x).'
         answer: '2*x^2/3 + x/3'
         answerTex: '$B_3f(x)=\frac{2x^2+x}{3}=x^2+\frac{x(1-x)}{3}$'
@@ -264,7 +264,7 @@ questions:
         points: 4
         type: numeric
         standalone: false
-        objectives: [OBJ-8.3-1, OBJ-7.1-3]
+        objectives: [OBJ-8.4-1, OBJ-7.1-3]
         prompt: 'חשבו את המרחק במידה שווה $\sup_{x\in[0,1]}|B_3f(x)-f(x)|$ עבור $f(x)=x^2$. תשובה מדויקת.'
         answer: 0.0833333333333
         tolerance: 0.001
@@ -280,7 +280,7 @@ questions:
       - label: ג
         points: 11
         type: open
-        objectives: [OBJ-8.3-3, OBJ-8.3-1]
+        objectives: [OBJ-8.5-2, OBJ-8.4-1]
         prompt: >-
           תהי $f$ רציפה ב-$[0,1]$ עם $\int_0^1f(x)x^k\,dx=0$ לכל $k=0,1,2,\dots$. הוכיחו ש-$f\equiv0$. מותר להשתמש
           במשפט הקירוב של ויירשטראס.
@@ -324,7 +324,7 @@ questions:
       - label: ד
         points: 5
         type: twotier
-        objectives: [OBJ-8.3-3]
+        objectives: [OBJ-8.5-2]
         prompt: >-
           נכון או לא נכון: אם $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^k\,dx=0$ לכל $k=0,1,\dots,100$, אז $f\equiv0$.
         choices:

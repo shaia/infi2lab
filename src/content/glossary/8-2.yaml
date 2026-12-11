@@ -16,9 +16,11 @@
     סגורים שאורך כל אחד $3^{-n}$, ו-$C=\bigcap_{n}C_n$. אלה המספרים ב-$[0,1]$ שיש להם פיתוח בבסיס 3 עם הספרות
     $0$ ו-$2$ בלבד. $C$ ממידה אפס ואינה בת מנייה.
   lesson: '8.2'
-- id: lebesgue-criterion
-  term: משפט לבג
-  en: Lebesgue's criterion for Riemann integrability
+- id: indicator-function
+  term: פונקציה מציינת
+  en: indicator function (characteristic function)
+  symbol: '\mathbf{1}_A'
   definition: >-
-    פונקציה חסומה $f:[a,b]\to\mathbb{R}$ אינטגרבילית רימן אם ורק אם קבוצת נקודות האי-רציפות שלה ממידה אפס.
+    הפונקציה המציינת של קבוצה $A$ היא $\mathbf{1}_A(x)=1$ ל-$x\in A$ ו-$\mathbf{1}_A(x)=0$ ל-$x\notin A$. למשל
+    $\mathbf{1}_{\mathbb{Q}}$ היא פונקציית דיריכלה.
   lesson: '8.2'

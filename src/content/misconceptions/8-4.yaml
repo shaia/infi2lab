@@ -1,0 +1,20 @@
+# Misconceptions first detected in lesson 8.4 (the Weierstrass approximation theorem, Bernstein's proof).
+- id: MC-c8-approx-pointwise
+  title: חושבים שקירוב בפולינומים פירושו קירוב בכל נקודה בנפרד
+  belief: >-
+    משפט הקירוב אומר שלכל $x$ ולכל $\varepsilon$ יש פולינום שקרוב ל-$f(x)$, או שמספיק ש-$p_n(x)\to f(x)$ לכל $x$.
+  truth: >-
+    לכל $x$ בנפרד הטענה טריוויאלית: הפולינום הקבוע $f(x)$. המשפט נותן פולינום **אחד** לכל הקטע:
+    $\sup_{x\in[a,b]}|f(x)-p(x)|<\varepsilon$, כלומר $p_n\to f$ במידה שווה. התכנסות נקודתית לא מספיקה:
+    $p_n(x)=nx(1-x)^n\to0$ לכל $x\in[0,1]$, ו-$\sup|p_n|\to\frac1e$.
+  remedy: { lesson: '8.4', anchor: 'statement', label: 'מה פירוש קירוב במידה שווה בפולינומים' }
+
+- id: MC-c8-bernstein-interpolates
+  title: חושבים שפולינום ברנשטיין שווה לפונקציה בנקודות k חלקי n או משחזר כל פולינום
+  belief: >-
+    $B_nf\left(\frac kn\right)=f\left(\frac kn\right)$, ו-$B_np=p$ לכל פולינום $p$, למשל $B_n\left(x^2\right)=x^2$.
+  truth: >-
+    $B_nf(x)$ הוא ממוצע משוקלל של כל הערכים $f\left(\frac kn\right)$, ולכן בדרך כלל אינו שווה ל-$f$ באף נקודה
+    פנימית. רק $1$ ו-$x$ משוחזרים: $B_n\left(x^2\right)=x^2+\frac{x(1-x)}{n}$, ו-$B_{10}\left|x-\frac12\right|$ בנקודה
+    $\frac12$ שווה $\frac{63}{512}$, לא $0$.
+  remedy: { lesson: '8.4', anchor: 'identities', label: 'פולינום ברנשטיין כממוצע משוקלל' }

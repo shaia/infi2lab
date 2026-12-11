@@ -1,0 +1,17 @@
+# Terms first defined in lesson 8.4.
+- id: weierstrass-approximation
+  term: משפט הקירוב של ויירשטראס
+  en: Weierstrass approximation theorem
+  definition: >-
+    אם $f$ רציפה בקטע סגור וחסום $[a,b]$, אז לכל $\varepsilon>0$ יש פולינום $p$ עם
+    $\sup_{x\in[a,b]}|f(x)-p(x)|<\varepsilon$. שקול לזה: יש סדרת פולינומים שמתכנסת ל-$f$ במידה שווה ב-$[a,b]$.
+  lesson: '8.4'
+- id: bernstein-polynomial
+  term: פולינום ברנשטיין
+  en: Bernstein polynomial
+  symbol: 'B_nf'
+  definition: >-
+    לפונקציה $f$ על $[0,1]$: $B_nf(x)=\sum_{k=0}^{n}f\left(\frac kn\right)\binom nk x^k(1-x)^{n-k}$, ממוצע משוקלל של
+    הערכים $f\left(\frac kn\right)$ במשקלים $\binom nk x^k(1-x)^{n-k}$ שסכומם $1$. אם $f$ רציפה, $B_nf\to f$ במידה
+    שווה ב-$[0,1]$.
+  lesson: '8.4'

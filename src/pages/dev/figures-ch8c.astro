@@ -1,0 +1,65 @@
+---
+/**
+ * Test-only page: mounts the chapter-8 figure Bernstein outside any lesson, so the e2e specs and the visual check can drive it
+ * before lesson 8.4 exists. It is linked from nowhere. The text steps are wired only with ?steps in the URL. Figure ids:
+ * fig-dev-bn-<key>, key one of abs (all presets offered, both tasks), square (band), exp, sin (weights off), sqrt, step.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import Bernstein from '~/sims/Bernstein.astro';
+import { PRESETS, type BernsteinId } from '~/math/bernstein';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  preset: BernsteinId;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const ALL = ['abs', 'square', 'exp', 'sin', 'sqrt', 'step'];
+
+const figs: Fig[] = [
+  { key: 'abs', preset: 'abs', props: { presets: ALL, tasks: ['abs-under', 'weights'] }, step: { n: 16, x: 0.5 } },
+  { key: 'square', preset: 'square', props: { n: 10, x: 0.3, band: true }, step: { n: 40, delta: 0.1 } },
+  { key: 'exp', preset: 'exp', props: { n: 5, x: 0.7, delta: 0.2 }, step: { n: 10 } },
+  { key: 'sin', preset: 'sin', props: { n: 20, x: 0.25, weights: false }, step: { weights: true } },
+  { key: 'sqrt', preset: 'sqrt', props: { n: 50, x: 0.05, delta: 0.05 }, step: { n: 400 } },
+  { key: 'step', preset: 'step', props: { n: 20, x: 0.5, band: true }, step: { n: 100 } },
+];
+---
+
+<BaseLayout title="איורי פרק 8, חלק ג (בדיקה)" description="דף בדיקה של איור פולינומי ברנשטיין">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 8, חלק ג: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור פולינומי ברנשטיין של שיעור 8.4 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-bn-${f.key}`}
+          n={`מ-${f.key}`}
+          caption={`פולינום ברנשטיין של ${PRESETS[f.preset].label}: השגיאה בנקודה שנבחרה והמקסימום עבור x² הם מדויקים; המקסימום האחר נמצא על רשת והוא בדיקה מספרית.`}
+          figure={Bernstein}
+          figureProps={{ preset: f.preset, ...f.props }}
+        >
+          <h2>
+            פולינום ברנשטיין: {f.key} ({PRESETS[f.preset].label})
+          </h2>
+          <Step fig={`fig-dev-bn-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

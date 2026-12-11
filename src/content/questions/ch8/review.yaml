@@ -49,7 +49,7 @@ questions:
 
   - id: Q-8-review-03
     type: multi
-    objectives: [OBJ-8.2-1]
+    objectives: [OBJ-8.2-1, OBJ-8.2-2]
     level: basic
     qualitative: true
     prompt: 'אילו מהקבוצות הבאות ממידה אפס? סמנו את כולן.'
@@ -71,11 +71,11 @@ questions:
         feedback: 'היא אינה מכילה קטע, אבל אילו הייתה ממידה אפס, גם $[0,1]$ הייתה (איחוד עם $\mathbb{Q}\cap[0,1]$).'
         misconception: MC-c8-no-interval-measure-zero
     hints:
-      - 'חזרו לשיעור 8.2: ההגדרה של מידה אפס וקבוצת קנטור.'
+      - 'חזרו לשיעור 8.2: ההגדרה של מידה אפס וטענה 8.2.2, קבוצת קנטור (טענה 8.2.4א) וקטע שאינו ממידה אפס (טענה 8.2.6).'
 
   - id: Q-8-review-04
     type: numeric
-    objectives: [OBJ-8.3-1, OBJ-4.2-1]
+    objectives: [OBJ-8.4-1, OBJ-4.2-1]
     level: basic
     prompt: >-
       הפולינום $p(x)=1+x$ מקרב את $e^x$ בקטע $[0,1]$. חשבו את המרחק במידה שווה
@@ -93,11 +93,11 @@ questions:
         feedback: 'ההפרש מתאפס רק ב-$x=0$. מרחק במידה שווה הוא הסופרמום על כל הקטע.'
         misconception: MC-c8-approx-pointwise
     hints:
-      - 'חזרו לשיעור 8.3 (מה פירוש קירוב במידה שווה) ולשיעור 4.2 (הסופרמום של ההפרש).'
+      - 'חזרו לשיעור 8.4 (מה פירוש קירוב במידה שווה) ולשיעור 4.2 (הסופרמום של ההפרש).'
 
   - id: Q-8-review-05
     type: twotier
-    objectives: [OBJ-1.3-1, OBJ-8.1-3, OBJ-8.2-2]
+    objectives: [OBJ-1.3-1, OBJ-8.1-3, OBJ-8.3-1]
     level: mid
     qualitative: true
     prompt: >-
@@ -122,11 +122,11 @@ questions:
       - text: 'פונקציה מונוטונית רציפה בכל נקודה'
         feedback: 'פונקציית מדרגה $\mathbf{1}_{[1/2,1]}$ עולה ואינה רציפה ב-$\frac12$.'
     hints:
-      - 'חזרו לשיעור 8.1 (הקפיצות של פונקציה מונוטונית) ולשיעור 8.2 (משפט לבג).'
+      - 'חזרו לשיעור 8.1 (הקפיצות של פונקציה מונוטונית) ולשיעור 8.3 (משפט לבג).'
 
   - id: Q-8-review-06
     type: twotier
-    objectives: [OBJ-1.4-2, OBJ-8.2-3]
+    objectives: [OBJ-1.4-2, OBJ-8.3-2]
     level: mid
     qualitative: true
     prompt: >-
@@ -150,7 +150,7 @@ questions:
       - text: '$f=|f|$ או $f=-|f|$ בכל נקודה, ולכן $f$ אינטגרבילית'
         feedback: 'הבחירה בין $+$ ל-$-$ משתנה מנקודה לנקודה, וזו בדיוק הבעיה.'
     hints:
-      - 'חזרו לשיעור 8.2: הרכבה ומשפט לבג; ולשיעור 1.4: ערך מוחלט של פונקציה אינטגרבילית.'
+      - 'חזרו לשיעור 8.3: הרכבה ומשפט לבג; ולשיעור 1.4: ערך מוחלט של פונקציה אינטגרבילית.'
 
   - id: Q-8-review-07
     type: numeric
@@ -177,7 +177,7 @@ questions:
 
   - id: Q-8-review-08
     type: twotier
-    objectives: [OBJ-6.4-1, OBJ-8.3-1]
+    objectives: [OBJ-6.4-1, OBJ-8.5-1]
     level: mid
     qualitative: true
     prompt: >-
@@ -208,11 +208,11 @@ questions:
         feedback: 'בקטע סגור אין כאלה: זה בדיוק משפט הקירוב.'
         misconception: MC-c8-approx-on-R
     hints:
-      - 'חזרו לשיעור 8.3 (משפט הקירוב) ולשיעור 6.4 (גזירות של סכום טור חזקות).'
+      - 'חזרו לשיעור 8.5 (פולינומי המשפט אינם פולינומי טיילור) ולשיעור 6.4 (גזירות של סכום טור חזקות).'
 
   - id: Q-8-review-09
     type: twotier
-    objectives: [OBJ-5.1-2, OBJ-8.3-1]
+    objectives: [OBJ-5.1-2, OBJ-8.5-1]
     level: mid
     qualitative: true
     prompt: >-
@@ -238,11 +238,11 @@ questions:
         feedback: 'הסכומים החלקיים של $\sum\frac{x^n}{n!}$ מתכנסים במידה שווה ב-$[0,1]$ ל-$e^x$.'
         misconception: MC-c8-polynomial-limit-is-polynomial
     hints:
-      - 'חזרו לשיעור 8.3 (משפט הקירוב) ולשיעור 5.1 (מבחן ה-M).'
+      - 'חזרו לשיעור 8.5 (מה יכול להיות גבול של פולינומים) ולשיעור 5.1 (מבחן ה-M).'
 
   - id: Q-8-review-10
     type: twotier
-    objectives: [OBJ-8.3-3, OBJ-4.5-1]
+    objectives: [OBJ-8.5-2, OBJ-4.5-1]
     level: exam
     qualitative: true
     prompt: >-
@@ -268,7 +268,7 @@ questions:
       - text: 'כל פולינום הוא צירוף של חזקות זוגיות'
         feedback: '$x$ אינו צירוף של $1,x^2,x^4,\dots$ כפונקציה על $\mathbb{R}$. הטיעון צריך להשתמש בכך שהקטע הוא $[0,1]$.'
     hints:
-      - 'חזרו לשיעור 8.3 (מומנטים) ולשיעור 4.5 (החלפת גבול ואינטגרל).'
+      - 'חזרו לשיעור 8.5 (מומנטים) ולשיעור 4.5 (החלפת גבול ואינטגרל).'
 
   - id: Q-8-review-11
     type: twotier
@@ -301,7 +301,7 @@ questions:
 
   - id: Q-8-review-12
     type: mc
-    objectives: [OBJ-8.1-2, OBJ-8.2-1]
+    objectives: [OBJ-8.1-2, OBJ-8.2-2]
     level: exam
     qualitative: true
     prompt: 'מה נכון לגבי קבוצת קנטור $C$?'

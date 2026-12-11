@@ -1,0 +1,31 @@
+# Videos of lesson 8.1 (countable sets). Both verified by YouTube oEmbed on 2026-12-11 (HTTP 200; title and channel as
+# below). Duration (lengthSeconds 360 and 366), the caption languages and the descriptions were read from the watch pages
+# in this session; the videos themselves were not watched, so `why` claims only what the descriptions say. Searches in
+# Hebrew ("האלכסון של קנטור", "קבוצות בנות מנייה", "המלון של הילברט" with youtube/הרצאה) found no Hebrew lecture with a
+# usable description; the TED-Ed video has Hebrew captions.
+- id: v-8-1-infinite-hotel
+  youtubeId: Uj3_KqkI9Zo
+  title: 'The Infinite Hotel Paradox - Jeff Dekofsky'
+  channel: TED-Ed
+  lang: en
+  captions: [en, he]
+  start: 0
+  minutes: 6
+  why: >-
+    סרטון אנימציה קצר, עם כתוביות בעברית, על המלון של הילברט: לפי התיאור שלו, מלון עם אינסוף חדרים, כולם תפוסים, שאליו
+    מגיע אורח אחד, אחר כך ארבעים, ואחר כך אוטובוס מלא באינסוף אורחים. כל שיבוץ כזה הוא רשימה, כמו בהגדרה 8.1.1, והשאלה
+    "יש מקום לכולם?" היא בדיוק השאלה של משפט 8.1.5 על איחוד של קבוצות בנות מנייה.
+  verified: 2026-12-11
+- id: v-8-1-hotel-full
+  youtubeId: OxGsU8oIWjY
+  title: 'How An Infinite Hotel Ran Out Of Room'
+  channel: Veritasium
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 6
+  why: >-
+    לפי התיאור של הסרטון, הוא שואל אם מלון עם אינסוף חדרים יכול להתמלא כך שלא יהיה מקום לכולם, ועונה שכן. זו המסקנה של
+    משפט 8.1.7: אורחים שמסומנים במספרים הממשיים של $(0,1)$ אי אפשר לשבץ בחדרים $1,2,3,\dots$, כי כל רשימה מחמיצה מספר.
+    כדאי לצפות בו אחרי שקראתם את ההוכחה של קנטור.
+  verified: 2026-12-11

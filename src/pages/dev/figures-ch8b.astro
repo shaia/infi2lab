@@ -1,0 +1,69 @@
+---
+/**
+ * Test-only page: mounts every preset of both modes of the chapter-8 figure MeasureZero (lessons 8.2 (cover) and 8.3 (oscillation)) outside any lesson, so the e2e
+ * specs and the visual check can drive it before the lesson exists. It is linked from nowhere. The text steps are wired only with
+ * ?steps in the URL. Figure ids: fig-dev-mz-<key>, key one of rat, rat-big, cantor, mid, interval (cover mode); riemann, jumps,
+ * xchi, cind (oscillation mode).
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import MeasureZero from '~/sims/MeasureZero.astro';
+import { COVER_LABEL, OSC_PRESETS, type CoverId, type OscId } from '~/math/measurezero';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  preset: CoverId | OscId;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const labelOf = (id: CoverId | OscId) => (id in COVER_LABEL ? COVER_LABEL[id as CoverId] : OSC_PRESETS[id as OscId].label);
+
+const figs: Fig[] = [
+  { key: 'rat', preset: 'rationals', props: { mode: 'cover', presets: ['rationals', 'cantor', 'middle-half', 'interval'] }, step: { N: 20 } },
+  { key: 'rat-big', preset: 'rationals', props: { mode: 'cover', N: 200, eps: 0.1 }, step: { eps: 0.01 } },
+  { key: 'cantor', preset: 'cantor', props: { mode: 'cover', eps: 0.1, tasks: ['cantor-under-eps'] }, step: { n: 6 } },
+  { key: 'mid', preset: 'middle-half', props: { mode: 'cover', n: 10, eps: 0.1 }, step: { n: 4 } },
+  { key: 'interval', preset: 'interval', props: { mode: 'cover', N: 6, eps: 0.5 }, step: { eps: 0.9 } },
+  { key: 'riemann', preset: 'riemann', props: { mode: 'oscillation', presets: ['riemann', 'jumps', 'xchi', 'cantor-ind'], tasks: ['count-d-eps'] }, step: { eps: 0.1 } },
+  { key: 'jumps', preset: 'jumps', props: { mode: 'oscillation' }, step: { eps: 0.01 } },
+  { key: 'xchi', preset: 'xchi', props: { mode: 'oscillation' }, step: { eps: 0.5 } },
+  { key: 'cind', preset: 'cantor-ind', props: { mode: 'oscillation', n: 3 }, step: { n: 6 } },
+];
+---
+
+<BaseLayout title="איורי פרק 8, חלק ב (בדיקה)" description="דף בדיקה של איור כיסויים ותנודה">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איורי פרק 8, חלק ב: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור הכיסויים והתנודה של שיעור 8.2 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-mz-${f.key}`}
+          n={`מ-${f.key}`}
+          caption={`כיסוי והתנודה, ${labelOf(f.preset)}: האיור מציג שלב סופי ולא את הקבוצה האינסופית; כל מספר בקריאות מדויק (שבר או נוסחה סגורה).`}
+          figure={MeasureZero}
+          figureProps={{ preset: f.preset, ...f.props }}
+        >
+          <h2>
+            כיסויים: {f.key} ({labelOf(f.preset)})
+          </h2>
+          <Step fig={`fig-dev-mz-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

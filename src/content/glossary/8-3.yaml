@@ -1,17 +1,17 @@
 # Terms first defined in lesson 8.3.
-- id: weierstrass-approximation
-  term: משפט הקירוב של ויירשטראס
-  en: Weierstrass approximation theorem
+- id: oscillation-at-point
+  term: תנודה בנקודה
+  en: oscillation of a function at a point
+  symbol: '\omega_f(x)'
   definition: >-
-    אם $f$ רציפה בקטע סגור וחסום $[a,b]$, אז לכל $\varepsilon>0$ יש פולינום $p$ עם
-    $\sup_{x\in[a,b]}|f(x)-p(x)|<\varepsilon$. שקול לזה: יש סדרת פולינומים שמתכנסת ל-$f$ במידה שווה ב-$[a,b]$.
+    תהי $f$ חסומה ב-$[a,b]$ ו-$x\in[a,b]$. לכל $\delta>0$ נסמן ב-$\Omega_f(x,\delta)$ את התנודה של $f$ בקבוצה
+    $(x-\delta,x+\delta)\cap[a,b]$, כלומר הסופרמום של $f$ שם פחות האינפימום. התנודה של $f$ בנקודה $x$ היא
+    $\omega_f(x)=\inf_{\delta>0}\Omega_f(x,\delta)=\lim_{\delta\to0^+}\Omega_f(x,\delta)$. $f$ רציפה ב-$x$ אם ורק אם
+    $\omega_f(x)=0$; בקפיצה של פונקציה עולה התנודה היא גודל הקפיצה.
   lesson: '8.3'
-- id: bernstein-polynomial
-  term: פולינום ברנשטיין
-  en: Bernstein polynomial
-  symbol: 'B_nf'
+- id: lebesgue-criterion
+  term: משפט לבג
+  en: Lebesgue's criterion for Riemann integrability
   definition: >-
-    לפונקציה $f$ על $[0,1]$: $B_nf(x)=\sum_{k=0}^{n}f\left(\frac kn\right)\binom nk x^k(1-x)^{n-k}$, ממוצע משוקלל של
-    הערכים $f\left(\frac kn\right)$ במשקלים $\binom nk x^k(1-x)^{n-k}$ שסכומם $1$. אם $f$ רציפה, $B_nf\to f$ במידה
-    שווה ב-$[0,1]$.
+    פונקציה חסומה $f:[a,b]\to\mathbb{R}$ אינטגרבילית רימן אם ורק אם קבוצת נקודות האי-רציפות שלה ממידה אפס.
   lesson: '8.3'

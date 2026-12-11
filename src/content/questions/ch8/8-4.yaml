@@ -1,0 +1,282 @@
+# Lesson 8.4 — the Weierstrass approximation theorem (chapter 8, bridge to Advanced Infi 1, beyond the 80132 syllabus).
+# Objectives (src/course.ts):
+#   OBJ-8.4-1  state the Weierstrass approximation theorem and explain uniform approximation by polynomials
+#   OBJ-8.4-2  prove the theorem with Bernstein polynomials
+# Split on 2026-12-11: the questions on the Lipschitz rate, on R, Taylor, limits of polynomials and moments moved to 8-5.yaml.
+# Notation used in every prompt: B_n f(x) = sum_{k=0}^n f(k/n) C(n,k) x^k (1-x)^(n-k), p_{n,k}(x) = C(n,k) x^k (1-x)^(n-k).
+# Numbers recomputed in screens/tools/recompute-ch7.py; Q-8.4-local-uniform (2026-12-11) by a log-space float probe of the
+# step function 1_[1/2,1] on [0,0.4] (sup about 0.0271 at n = 100, 3.3e-5 at n = 400; the bound 0.24/(0.01 n)). The probe is
+# evidence only; the key "נכון" is proved in the correct reason's feedback: Cantor (infilab 5.7.8) on [0, 0.45] gives one
+# delta <= 0.05 for the near terms (x <= 0.4 puts k/n in [0, 0.45]), and 2M times 8.4.3ב bounds the far terms uniformly.
+chapter: 8
+questions:
+  - id: Q-8.4-statement
+    type: mc
+    objectives: [OBJ-8.4-1]
+    level: basic
+    qualitative: true
+    prompt: 'איזה מהניסוחים הבאים הוא משפט הקירוב של ויירשטראס?'
+    choices:
+      - text: 'אם $f$ רציפה בקטע סגור וחסום $[a,b]$, אז לכל $\varepsilon>0$ יש פולינום $p$ עם $\sup_{x\in[a,b]}|f(x)-p(x)|<\varepsilon$'
+        correct: true
+        feedback: >-
+          נכון. פולינום **אחד** שקרוב ל-$f$ בכל הקטע בבת אחת; בשפה של פרק 4: יש סדרת פולינומים שמתכנסת ל-$f$ במידה
+          שווה ב-$[a,b]$.
+      - text: 'אם $f$ רציפה על $\mathbb{R}$, אז לכל $\varepsilon>0$ יש פולינום $p$ עם $\sup_{x\in\mathbb{R}}|f(x)-p(x)|<\varepsilon$'
+        feedback: >-
+          על הישר זה נכשל. עבור $f=\sin$ ו-$\varepsilon=\frac12$: $p$ היה חסום על $\mathbb{R}$, $|p|<\frac32$. פולינום
+          ממעלה $d\ge1$ אינו חסום ($\frac{p(x)}{x^d}$ שואף למקדם המוביל, שאינו $0$, כש-$x\to\infty$), ולכן $p$ קבוע $c$; אבל
+          קבוע אינו יכול להיות במרחק פחות מ-$\frac12$ גם מ-$1$ וגם מ-$-1$.
+        misconception: MC-c8-approx-on-R
+      - text: 'לכל $x\in[a,b]$ ולכל $\varepsilon>0$ יש פולינום $p$ עם $|f(x)-p(x)|<\varepsilon$'
+        feedback: >-
+          זה טריוויאלי: הפולינום הקבוע $p\equiv f(x)$. המשפט נותן פולינום אחד שמתאים לכל הנקודות יחד.
+        misconception: MC-c8-approx-pointwise
+      - text: 'אם $f$ גזירה אינסוף פעמים ב-$[a,b]$, פולינומי הטיילור שלה מתכנסים אליה במידה שווה'
+        feedback: >-
+          לא נכון: ל-$e^{-1/x^2}$ (עם $0$ באפס) כל פולינומי הטיילור באפס הם $0$ (שיעור 6.6). ומשפט הקירוב אינו דורש
+          גזירות בכלל.
+        misconception: MC-c8-approx-is-taylor
+
+  - id: Q-8.4-pointwise
+    type: twotier
+    objectives: [OBJ-8.4-1]
+    level: basic
+    qualitative: true
+    prompt: >-
+      פולינומים $p_n$ מקיימים $p_n(x)\to f(x)$ לכל $x\in[0,1]$, ו-$f$ רציפה. האם בהכרח
+      $\sup_{x\in[0,1]}|p_n(x)-f(x)|\to0$?
+    choices:
+      - text: לא
+        correct: true
+        feedback: 'נכון. התכנסות נקודתית אינה במידה שווה, גם לגבול רציף וגם כשהפונקציות פולינומים.'
+      - text: כן
+        feedback: >-
+          $p_n(x)=nx(1-x)^n$ שואפים ל-$0$ בכל נקודה, ובנקודה $\frac1{n+1}$ ערכם
+          $\left(\frac{n}{n+1}\right)^{n+1}\to\frac1e$.
+        misconception: MC-c8-approx-pointwise
+    reasons:
+      - text: '$p_n(x)=nx(1-x)^n$ מתכנסים ל-$0$ בכל נקודה של $[0,1]$, ו-$\sup_{[0,1]}p_n=\left(\frac{n}{n+1}\right)^{n+1}\to\frac1e$'
+        correct: true
+        feedback: >-
+          בדיוק. הנגזרת $n(1-x)^{n-1}(1-(n+1)x)$ מתאפסת ב-$\frac1{n+1}$, וזה המקסימום. משפט הקירוב מבטיח שיש
+          **סדרה אחרת** של פולינומים שמתכנסת במידה שווה ל-$0$ (כאן, טריוויאלית, $0$ עצמו).
+      - text: 'התכנסות נקודתית לפונקציה רציפה היא תמיד במידה שווה'
+        feedback: >-
+          זה נכון רק בתנאים נוספים, כמו המונוטוניות של משפט דיני (שיעור 4.4). כאן אין מונוטוניות ב-$n$.
+        misconception: MC-c8-approx-pointwise
+      - text: 'פולינומים רציפים, והגבול רציף, ולכן ההתכנסות במידה שווה בקטע סגור'
+        feedback: >-
+          הכיוון ההפוך הוא המשפט: גבול **במידה שווה** של רציפות הוא רציף (שיעור 4.3). גבול רציף אינו מבטיח
+          התכנסות במידה שווה.
+        misconception: MC-c8-approx-pointwise
+
+  - id: Q-8.4-b2-square
+    type: expr
+    objectives: [OBJ-8.4-2]
+    level: basic
+    prompt: >-
+      פולינום ברנשטיין של $f$ הוא
+      $$B_nf(x)=\sum_{k=0}^{n}f\left(\tfrac kn\right)\binom nk x^k(1-x)^{n-k}.$$
+      חשבו את $B_2f$ עבור $f(x)=x^2$ (במשתנה x).
+    answer: 'x^2/2 + x/2'
+    answerTex: '$B_2f(x)=\frac{x^2+x}{2}=x^2+\frac{x(1-x)}{2}$'
+    variables: [x]
+    domain: [0, 1]
+    correctFeedback: >-
+      נכון. $f(0)=0$, $f\left(\frac12\right)=\frac14$, $f(1)=1$:
+      $B_2f(x)=\frac14\cdot2x(1-x)+x^2=\frac{x+x^2}{2}$. באופן כללי $B_n\left(x^2\right)=x^2+\frac{x(1-x)}{n}$.
+    wrongFeedback: >-
+      הציבו $k=0,1,2$: המחובר ה-$k$ הוא $f\left(\frac k2\right)\binom 2k x^k(1-x)^{2-k}$.
+    commonWrong:
+      - expr: 'x^2'
+        feedback: >-
+          $B_n$ אינו משחזר את $x^2$: הוא ממוצע משוקלל של הערכים $f\left(\frac kn\right)$, ומוסיף
+          $\frac{x(1-x)}{n}$.
+        misconception: MC-c8-bernstein-interpolates
+      - expr: 'x/4 + 3*x^2/4'
+        feedback: 'שכחתם את המקדם $\binom21=2$ במחובר האמצעי: $\frac14\cdot2x(1-x)$, לא $\frac14x(1-x)$.'
+    hints:
+      - '$\binom20=1$, $\binom21=2$, $\binom22=1$.'
+
+  - id: Q-8.4-sup-b2
+    type: numeric
+    objectives: [OBJ-8.4-1, OBJ-8.4-2]
+    level: basic
+    prompt: >-
+      עבור $f(x)=x^2$ ידוע ש-$B_2f(x)=x^2+\frac{x(1-x)}{2}$. חשבו את המרחק במידה שווה
+      $\sup_{x\in[0,1]}\left|B_2f(x)-f(x)\right|$. תשובה מדויקת.
+    answer: 0.125
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון: $\frac{x(1-x)}{2}$ מקבלת מקסימום ב-$x=\frac12$, שם ערכה $\frac18$. באופן כללי
+      $\sup\left|B_n\left(x^2\right)-x^2\right|=\frac1{4n}\to0$: התכנסות במידה שווה.
+    wrongFeedback: 'מצאו את המקסימום של $\frac{x(1-x)}{2}$ ב-$[0,1]$.'
+    commonWrong:
+      - value: 0.25
+        feedback: '$\frac14$ הוא המקסימום של $x(1-x)$; כאן מחלקים עוד ב-$n=2$.'
+      - value: 0
+        feedback: >-
+          $B_2f$ אינו שווה ל-$f$: ההפרש $\frac{x(1-x)}2$ מתאפס רק בקצוות.
+        misconception: MC-c8-bernstein-interpolates
+
+  - id: Q-8.4-b2-abs
+    type: expr
+    objectives: [OBJ-8.4-2]
+    level: mid
+    prompt: >-
+      חשבו את פולינום ברנשטיין
+      $B_2f(x)=\sum_{k=0}^{2}f\left(\tfrac k2\right)\binom 2k x^k(1-x)^{2-k}$ עבור $f(x)=\left|x-\frac12\right|$
+      (במשתנה x).
+    answer: 'x^2 - x + 1/2'
+    answerTex: '$B_2f(x)=\frac{(1-x)^2+x^2}{2}=x^2-x+\frac12$'
+    variables: [x]
+    domain: [0, 1]
+    correctFeedback: >-
+      נכון. $f(0)=f(1)=\frac12$ ו-$f\left(\frac12\right)=0$, ולכן המחובר האמצעי נעלם:
+      $B_2f(x)=\frac12(1-x)^2+\frac12x^2=x^2-x+\frac12$. בנקודה $\frac12$ ערכו $\frac14$, ו-$f\left(\frac12\right)=0$:
+      פולינום ברנשטיין אינו עובר דרך ערכי $f$.
+    wrongFeedback: 'חשבו את $f(0)$, $f\left(\frac12\right)$ ו-$f(1)$ והציבו בסכום.'
+    commonWrong:
+      - expr: 'abs(x-1/2)'
+        feedback: >-
+          $B_2f$ הוא פולינום (מדרגה $2$ לכל היותר); $\left|x-\frac12\right|$ אינו פולינום. הקירוב משתפר רק כש-$n$ גדל.
+        misconception: MC-c8-bernstein-interpolates
+      - expr: '(1-x)^2/2'
+        feedback: 'גם $k=2$ תורם: $f(1)x^2=\frac12x^2$.'
+    hints:
+      - 'המחובר עם $k=1$ מוכפל ב-$f\left(\frac12\right)=0$.'
+
+  - id: Q-8.4-b4-half
+    type: numeric
+    objectives: [OBJ-8.4-2]
+    level: mid
+    prompt: >-
+      עבור $f(x)=\left|x-\frac12\right|$ חשבו את $B_4f\left(\frac12\right)$, כלומר את המרחק בין פולינום ברנשטיין
+      הרביעי ל-$f$ בנקודה $\frac12$. תשובה מדויקת.
+    answer: 0.1875
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac3{16}$. ב-$x=\frac12$ כל המשקלים הם $\binom4k\frac1{16}$, והערכים
+      $f\left(\frac k4\right)=\frac12,\frac14,0,\frac14,\frac12$, ולכן
+      $B_4f\left(\frac12\right)=\frac{\frac12+4\cdot\frac14+0+4\cdot\frac14+\frac12}{16}=\frac{3}{16}$. ב-$n=2$ הערך
+      היה $\frac14$: השגיאה בנקודה הגרועה קטנה לאט, בערך כמו $\frac{1}{\sqrt n}$.
+    wrongFeedback: 'בנקודה $\frac12$: $\binom4k\left(\frac12\right)^k\left(\frac12\right)^{4-k}=\frac{\binom4k}{16}$.'
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $f\left(\frac12\right)=0$, אבל $B_4f\left(\frac12\right)$ הוא ממוצע משוקלל של **כל** הערכים
+          $f\left(\frac k4\right)$, ורובם חיוביים.
+        misconception: MC-c8-bernstein-interpolates
+      - value: 3
+        feedback: 'שכחתם את הגורם $\left(\frac12\right)^4=\frac1{16}$ שבמשקלים.'
+      - value: 0.25
+        feedback: 'זה $B_2f\left(\frac12\right)$. כאן $n=4$.'
+
+  - id: Q-8.4-variance
+    type: numeric
+    objectives: [OBJ-8.4-2]
+    level: mid
+    prompt: >-
+      בהוכחה משתמשים בזהות $\sum_{k=0}^{n}\left(\frac kn-x\right)^2\binom nk x^k(1-x)^{n-k}=\frac{x(1-x)}{n}$.
+      חשבו את הסכום עבור $n=10$ ו-$x=0.3$. תשובה מדויקת.
+    answer: 0.021
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון: $\frac{0.3\cdot0.7}{10}=0.021$. המשקלים מרוכזים סביב $\frac kn\approx x$, והפיזור קטן כמו $\frac1n$:
+      זה מה שמשתיק את הסכום ה"רחוק" בהוכחה.
+    wrongFeedback: 'הציבו בזהות: $\frac{x(1-x)}{n}$.'
+    commonWrong:
+      - value: 0.21
+        feedback: 'שכחתם לחלק ב-$n=10$.'
+    hints:
+      - 'אין צורך לסכום אחד עשר מחוברים: הזהות נותנת את התשובה.'
+
+  - id: Q-8.4-why-uc
+    type: twotier
+    objectives: [OBJ-8.4-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: בהוכחה ש-$B_nf\to f$ במידה שווה צריך $\delta>0$ **אחד** כך ש-$|f(s)-f(x)|<\frac\varepsilon2$
+      לכל $s,x\in[0,1]$ עם $|s-x|<\delta$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. זו רציפות במידה שווה, ובקטע סגור היא נובעת ממשפט קנטור (מאינפי 1).'
+      - text: 'לא נכון: מספיק $\delta$ שתלוי בנקודה $x$'
+        feedback: >-
+          אז גם ה-$n$ שבוחרים בסוף היה תלוי ב-$x$ (הוא תלוי ב-$\delta$), והיינו מקבלים רק התכנסות נקודתית.
+        misconception: MC-c8-approx-pointwise
+    reasons:
+      - text: 'החסם על הסכום ה"רחוק", $\frac{M}{2n\delta^2}$, צריך להיות קטן לכל $x$ עם אותו $n$; לכן $\delta$ לא יכול להיות תלוי ב-$x$'
+        correct: true
+        feedback: >-
+          בדיוק. ה-$n$ נבחר לפי $\delta$ ו-$M$ בלבד, ולכן אותו $n$ עובד בכל הקטע: זו ההתכנסות במידה שווה.
+      - text: 'צריך את $\delta$ כדי לחסום את $|f|$ ב-$M$'
+        feedback: >-
+          החסם $M$ בא ממשפט ויירשטראס על פונקציה רציפה בקטע סגור (מאינפי 1), לא מ-$\delta$.
+      - text: 'הזהות $\sum\left(\frac kn-x\right)^2p_{n,k}(x)=\frac{x(1-x)}{n}$ נכונה רק כש-$|x|<\delta$'
+        feedback: 'הזהות היא חישוב אלגברי, נכון לכל $x$ ולכל $n$, ואין בה $\delta$.'
+
+  - id: Q-8.4-proof-rank
+    type: rank
+    objectives: [OBJ-8.4-2]
+    level: exam
+    prompt: >-
+      הוכחה ש-$B_nf\to f$ במידה שווה ב-$[0,1]$ לכל $f$ רציפה ב-$[0,1]$. מסמנים
+      $p_{n,k}(x)=\binom nk x^k(1-x)^{n-k}$; ידוע ש-$\sum_k p_{n,k}(x)=1$ ו-$\sum_k\left(\frac kn-x\right)^2p_{n,k}(x)=\frac{x(1-x)}{n}$,
+      ולכן (סכום המשקלים $1$) לכל $x\in[0,1]$:
+      $$|B_nf(x)-f(x)|\le\sum_{k=0}^{n}\left|f\left(\tfrac kn\right)-f(x)\right|p_{n,k}(x).$$
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון (שני האומדנים האמצעיים יכולים לבוא בכל סדר).'
+    items:
+      - id: given
+        label: 'יהי $\varepsilon>0$. לפי משפט קנטור (מאינפי 1) יש $\delta>0$ כך ש-$|f(s)-f(x)|<\frac\varepsilon2$ כש-$|s-x|<\delta$; ולפי משפט ויירשטראס $|f|\le M$ ב-$[0,1]$.'
+      - id: near
+        label: 'הסכום על ה-$k$ עם $\left|\frac kn-x\right|<\delta$ הוא לכל היותר $\frac\varepsilon2\sum_kp_{n,k}(x)=\frac\varepsilon2$.'
+      - id: far
+        label: 'בסכום על ה-$k$ עם $\left|\frac kn-x\right|\ge\delta$ כל מחובר לכל היותר $2M\frac{(k/n-x)^2}{\delta^2}p_{n,k}(x)$, והסכום לכל היותר $\frac{2M}{\delta^2}\cdot\frac{x(1-x)}{n}\le\frac{M}{2n\delta^2}$.'
+      - id: choose
+        label: 'נבחר $N$ עם $\frac{M}{2N\delta^2}<\frac\varepsilon2$; לכל $n>N$ ולכל $x\in[0,1]$ מתקיים $|B_nf(x)-f(x)|<\varepsilon$.'
+    order: [given, [near, far], choose]
+    correctFeedback: >-
+      נכון. ה-$N$ תלוי רק ב-$\varepsilon$, $\delta$ ו-$M$, ולא ב-$x$: זו בדיוק התכנסות במידה שווה. הזהות לפיזור
+      $\frac{x(1-x)}{n}$ היא מה שמשתיק את הסכום ה"רחוק".
+    wrongFeedback: >-
+      קודם מכינים את הכלים ($\delta$ ו-$M$), אחר כך מפצלים את הסכום המשוקלל שבנתון לקרוב ולרחוק, ורק בסוף בוחרים
+      $N$.
+
+  - id: Q-8.4-local-uniform
+    type: twotier
+    objectives: [OBJ-8.4-2]
+    level: exam
+    qualitative: true
+    prompt: >-
+      תהי $f$ חסומה ב-$[0,1]$, $|f|\le M$, ורציפה בכל נקודה של $[0,1]$ פרט לנקודה $\frac12$ (למשל מדרגה שקופצת
+      ב-$\frac12$). נכון או לא נכון: $B_nf\to f$ במידה שווה בקטע $[0,0.4]$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. ההוכחה של משפט 8.4.4 צריכה רציפות במידה שווה רק "ליד" הנקודות שבודקים: אם $x\le0.4$ ו-$\delta\le0.05$,
+          המחוברים הקרובים משתמשים רק בערכים של $f$ בקטע $[0,0.45]$, שבו $f$ רציפה, ולכן רציפה במידה שווה (קנטור).
+      - text: 'לא נכון: $f$ אינה רציפה ב-$[0,1]$, ולכן משפט 8.4.4 אינו חל והקירוב נכשל'
+        feedback: >-
+          משפט שההנחה שלו אינה מתקיימת אינו אומר שהמסקנה נכשלת; הוא פשוט שותק. כאן אפשר לחזור על ההוכחה שלו בקטע
+          $[0,0.4]$, הרחק מהקפיצה. (בקטע $\left[0,\frac12\right)$ כולו, לעומת זאת, ההתכנסות למדרגה אינה במידה שווה.)
+    reasons:
+      - text: 'בוחרים $\delta\le0.05$ מרציפות במידה שווה של $f$ ב-$[0,0.45]$; המחוברים הקרובים תורמים פחות מ-$\frac\varepsilon2$, והרחוקים לכל היותר $2M\cdot\frac{x(1-x)}{n\delta^2}\le\frac{M}{2n\delta^2}$, בלי תלות ב-$x$'
+        correct: true
+        feedback: >-
+          בדיקה: אם $x\le0.4$ ו-$\left|\frac kn-x\right|<\delta\le0.05$, אז $\frac kn<0.45$, ושתי הנקודות בקטע $[0,0.45]$.
+          החסם על הרחוקים הוא מסקנה 8.4.3ב כפול $2M$, ולכן $N$ תלוי רק ב-$\varepsilon$, $\delta$ ו-$M$.
+      - text: '$B_nf(x)$ תלוי רק בערכים של $f$ ליד $x$, ולכן הקפיצה ב-$\frac12$ אינה משפיעה עליו כלל'
+        feedback: >-
+          לא נכון: $B_nf(x)$ הוא ממוצע של **כל** הערכים $f\left(\frac kn\right)$, גם ליד $\frac12$. הקפיצה משפיעה, אבל
+          המשקל שלה קטן, לפי מסקנה 8.4.3ב, ולכן התרומה שלה שואפת ל-$0$ במידה שווה ב-$[0,0.4]$.
+        misconception: MC-c8-bernstein-interpolates
+      - text: '$B_nf$ מתכנס ל-$f$ בכל נקודה $x\ne\frac12$, ולכן במידה שווה בכל קטע שאינו מכיל את $\frac12$'
+        feedback: >-
+          התכנסות בכל נקודה אינה גוררת התכנסות במידה שווה (שיעור 4.2): בקטע $\left[0,\frac12\right)$, שאינו מכיל את
+          $\frac12$, ההתכנסות למדרגה אינה במידה שווה. בקטע הסגור $[0,0.4]$ צריך את החסם האחיד של ההוכחה.
+        misconception: MC-c8-approx-pointwise

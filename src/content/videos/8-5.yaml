@@ -1,0 +1,30 @@
+# Videos of lesson 8.5 (the rate of approximation, consequences and the limits of the Weierstrass theorem). Both verified by
+# YouTube oEmbed on 2026-12-11 (HTTP 200; title and channel as below). Lengths and descriptions read from the watch pages in
+# this session; the videos themselves were not watched, and `why` claims only what the title, the description and the
+# chapter list say. No Hebrew lecture on the approximation theorem was found by search in this session.
+- id: v-8-5-mathscape-limits
+  youtubeId: GxjrWQ5lwxY
+  title: '5.1 The Weierstrass Approximation Theorem: Polynomials Approximate Every Continuous Function'
+  channel: Mathscape - Visual Identity
+  lang: en
+  captions: []
+  start: 0
+  minutes: 13
+  why: >-
+    לפי התיאור ורשימת הפרקים של הסרטון: הוא מציג את המשפט בתמונות (פולינומים שנסגרים על $\left|x-\frac12\right|$),
+    מסביר למה פולינומי טיילור אינם מספיקים, ופותר דוגמאות, ביניהן הערכות של המעלה הדרושה ל-$e^x$ ול-$\sin x$, ולמה
+    המשפט נכשל בקטעים לא חסומים ולפונקציות לא רציפות. אלה הנושאים של ההערות בסוף השיעור ושל טענה 8.5.1.
+  verified: 2026-12-11
+- id: v-8-5-thatmath-moments
+  youtubeId: HvR6ZhqojAc
+  title: Proof and Intuition for the Weierstrass Approximation Theorem
+  channel: ThatMathThing
+  lang: en
+  captions: []
+  start: 0
+  minutes: 29
+  why: >-
+    לפי התיאור של הסרטון: מבט מעמיק על משפט הקירוב ועל ההוכחה שבספר של רודין, Principles of Mathematical Analysis,
+    שהיא הוכחה אחרת משלנו, ועל כך שההוכחה הזו פותרת גם בעיית מומנטים. כדאי לצפות אחרי מסקנה 8.5.2 ולחפש בסרטון את
+    הקשר בין קירוב בפולינומים לבין מומנטים.
+  verified: 2026-12-11

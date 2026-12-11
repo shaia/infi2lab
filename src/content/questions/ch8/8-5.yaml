@@ -1,0 +1,202 @@
+# Lesson 8.5 — the rate of approximation, consequences and the limits of the Weierstrass theorem (chapter 8, beyond the
+# 80132 syllabus). Split from lesson 8.4 on 2026-12-11; ids Q-8.4-<slug> became Q-8.5-<slug>, old OBJ-8.4-3 = OBJ-8.5-2.
+# Objectives (src/course.ts):
+#   OBJ-8.5-1  the Lipschitz rate of Bernstein polynomials, and what the theorem does not give (R, Taylor, a polynomial limit)
+#   OBJ-8.5-2  consequences, e.g. a continuous function all of whose moments vanish is zero
+# Notation used in every prompt: B_n f(x) = sum_{k=0}^n f(k/n) C(n,k) x^k (1-x)^(n-k).
+# Numbers recomputed in screens/tools/recompute-ch7.py; the two questions added on 2026-12-11 with sympy (scratchpad r2.py):
+# Q-8.5-lip-bound 4/(2*sqrt(25)) = 2/5 (wrong: 4/5, 2/25, 1/25); Q-8.5-moments-poly: the moments of 6x^2-6x+1 are 0, 0, 1/30,
+# int (6x^2-6x+1)(3x-2) = 0, int (6x^2-6x+1) e^x = 7e - 19 ≈ 0.028.
+chapter: 8
+questions:
+  - id: Q-8.5-lip-bound
+    type: numeric
+    objectives: [OBJ-8.5-1]
+    level: basic
+    prompt: >-
+      הפונקציה $f$ מקיימת $|f(s)-f(t)|\le4|s-t|$ לכל $s,t\in[0,1]$. איזה חסם עליון נותנת טענה 8.5.1 על
+      $\sup_{x\in[0,1]}|B_{25}f(x)-f(x)|$? תשובה מדויקת.
+    answer: 0.4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון: $\frac{L}{2\sqrt n}=\frac{4}{2\cdot5}=\frac25$. זה חסם עליון לכל פונקציה עם הקבוע $4$; לפונקציה מסוימת
+      השגיאה האמיתית יכולה להיות קטנה בהרבה.
+    wrongFeedback: 'הציבו $L=4$ ו-$n=25$ בחסם $\frac{L}{2\sqrt n}$.'
+    commonWrong:
+      - value: 0.8
+        feedback: 'זה $\frac{L}{\sqrt n}$. בחסם של טענה 8.5.1 יש גם $2$ במכנה, מ-$\sqrt{x(1-x)}\le\frac12$.'
+      - value: 0.08
+        feedback: 'זה $\frac{L}{2n}$. בחסם יש $\sqrt n$, לא $n$: הוא בא משורש של הפיזור $\frac{x(1-x)}{n}$.'
+      - value: 0.04
+        feedback: >-
+          זה $\frac{L}{4n}$, הצורה של השגיאה של $x^2$. טענה 8.5.1 נותנת רק $\frac{L}{2\sqrt n}$, כי היא צריכה להתאים גם
+          לפונקציות עם פינה.
+
+  - id: Q-8.5-moments-poly
+    type: mc
+    objectives: [OBJ-8.5-2]
+    level: basic
+    qualitative: true
+    prompt: >-
+      $f$ רציפה ב-$[0,1]$, וידוע **רק** ש-$\int_0^1f(x)\,dx=0$ ו-$\int_0^1xf(x)\,dx=0$. מה נובע בהכרח?
+    choices:
+      - text: '$\int_0^1f(x)(3x-2)\,dx=0$'
+        correct: true
+        feedback: >-
+          נכון. לפי לינאריות האינטגרל, $\int_0^1f(x)(3x-2)\,dx=3\int_0^1xf(x)\,dx-2\int_0^1f(x)\,dx=0$. כך עובד הצעד
+          הראשון של מסקנה 8.5.2: מהמומנטים לכל פולינום, אבל רק לפולינומים ממעלה שהמומנטים הידועים מכסים.
+      - text: '$f\equiv0$'
+        feedback: >-
+          לא: $f(x)=6x^2-6x+1$ רציפה, שני המומנטים הראשונים שלה מתאפסים, ו-$f(0)=1$. מסקנה 8.5.2 צריכה את **כל**
+          המומנטים.
+        misconception: MC-c8-finite-moments
+      - text: '$\int_0^1x^2f(x)\,dx=0$'
+        feedback: >-
+          לא: ל-$f(x)=6x^2-6x+1$ המומנט הזה הוא $\frac1{30}$. המומנט ה-$2$ אינו נקבע על ידי שני הראשונים.
+        misconception: MC-c8-finite-moments
+      - text: '$\int_0^1e^xf(x)\,dx=0$, כי $e^x$ היא גבול במידה שווה של פולינומים'
+        feedback: >-
+          הקירוב של $e^x$ צריך פולינומים ממעלה גבוהה, ועל המומנטים הגבוהים של $f$ לא ידוע דבר. ל-$f(x)=6x^2-6x+1$
+          האינטגרל הוא $7e-19\ne0$.
+        misconception: MC-c8-finite-moments
+
+  - id: Q-8.5-n-needed
+    type: numeric
+    objectives: [OBJ-8.5-1]
+    level: mid
+    prompt: >-
+      נתון שלפונקציה $f$ שמקיימת $|f(s)-f(t)|\le|s-t|$ ב-$[0,1]$ מתקיים
+      $\sup_{x\in[0,1]}|B_nf(x)-f(x)|\le\frac{1}{2\sqrt n}$. מהו ה-$n$ הקטן ביותר שעבורו החסם הזה מבטיח
+      $\sup|B_nf-f|\le0.01$?
+    answer: 2500
+    tolerance: 0.0001
+    correctFeedback: >-
+      נכון: $\frac{1}{2\sqrt n}\le\frac1{100}$ פירושו $\sqrt n\ge50$, כלומר $n\ge2500$. קירוב בפולינומי ברנשטיין הוא
+      הוכחה, לא שיטה חישובית מהירה.
+    wrongFeedback: 'פתרו $\frac{1}{2\sqrt n}\le0.01$ עבור $n$.'
+    commonWrong:
+      - value: 50
+        feedback: 'זה $\sqrt n$. צריך $n=50^2$.'
+      - value: 10000
+        feedback: 'זה מתאים לחסם $\frac1{\sqrt n}$. החסם כאן $\frac1{2\sqrt n}$, ולכן $\sqrt n\ge50$.'
+
+  - id: Q-8.5-on-R
+    type: twotier
+    objectives: [OBJ-8.5-1]
+    level: exam
+    qualitative: true
+    prompt: >-
+      נכון או לא נכון: יש סדרת פולינומים $p_n$ שמתכנסת ל-$e^x$ במידה שווה על כל הישר $\mathbb{R}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הסכומים החלקיים של טור הטיילור מתכנסים ל-$e^x$ במידה שווה בכל קטע חסום (שיעורים 6.3 ו-6.6), אבל לא על כל הישר, ואף
+          סדרת פולינומים אחרת לא תצליח.
+      - text: 'נכון: הסכומים החלקיים של $\sum\frac{x^k}{k!}$'
+        feedback: >-
+          הם מתכנסים ל-$e^x$ בכל נקודה ובמידה שווה בכל קטע חסום. על הישר, לכל $n$:
+          $e^x-\sum_{k\le n}\frac{x^k}{k!}\ge\frac{x^{n+1}}{(n+1)!}\to\infty$ כש-$x\to\infty$.
+        misconception: MC-c8-approx-on-R
+    reasons:
+      - text: 'אם $\sup_{\mathbb{R}}|p-e^x|<1$, אז $|p(x)|<2$ לכל $x\le0$; פולינום שחסום על קרן הוא קבוע $c$, ו-$|c-e^x|<1$ נכשל כש-$x\to\infty$'
+        correct: true
+        feedback: >-
+          בדיוק. פולינום ממעלה $d\ge1$ שואף ל-$\pm\infty$ כש-$x\to-\infty$, ולכן אינו חסום על הקרן. הבעיה היא שהישר
+          אינו קטע סגור וחסום.
+      - text: 'משפט הקירוב חל על כל קטע, גם לא חסום'
+        feedback: 'המשפט הוא על קטע סגור **וחסום**; ההוכחה משתמשת בקנטור ובחסם $M$ של $|f|$, ושניהם נכשלים על הישר.'
+        misconception: MC-c8-approx-on-R
+      - text: '$e^x$ אינה חסומה, ולכן אי אפשר לקרב אותה במידה שווה בשום דבר'
+        feedback: >-
+          חוסר חסימות אינו הבעיה: $x^2$ אינה חסומה ומקורבת בעצמה. הבעיה היא ש-$e^x$ שואפת ל-$0$ ב-$-\infty$, ופולינום
+          שאינו קבוע לא.
+
+  - id: Q-8.5-moments
+    type: twotier
+    objectives: [OBJ-8.5-2]
+    level: mid
+    qualitative: true
+    prompt: >-
+      $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^k\,dx=0$ לכל $k=0,1,2,\dots$. האם $f\equiv0$?
+    choices:
+      - text: כן
+        correct: true
+        feedback: 'נכון. זו המסקנה הקלאסית של משפט הקירוב.'
+      - text: לא בהכרח
+        feedback: >-
+          "לא בהכרח" היא התשובה הנכונה כשידוע רק מספר סופי של מומנטים, למשל רק $k=0$ ו-$k=1$. כאן ידוע שמתאפסים
+          **כל** המומנטים, ואז משפט הקירוב מכריח $f\equiv0$.
+        misconception: MC-c8-finite-moments
+    reasons:
+      - text: '$\int_0^1fp=0$ לכל פולינום $p$; לוקחים $p_n\to f$ במידה שווה, ואז $0=\int_0^1fp_n\to\int_0^1f^2$, ולכן $\int_0^1f^2=0$ ו-$f\equiv0$'
+        correct: true
+        feedback: >-
+          בדיוק. $fp_n\to f^2$ במידה שווה כי $|fp_n-f^2|\le\max|f|\cdot|p_n-f|$, ולכן מותר להחליף גבול ואינטגרל
+          (שיעור 4.5). פונקציה רציפה אי-שלילית עם אינטגרל $0$ היא אפס.
+      - text: 'כבר $k=0$ נותן $\int_0^1f=0$, ולכן $f\equiv0$'
+        feedback: >-
+          $f(x)=x-\frac12$ רציפה, $\int_0^1f=0$, ו-$f\not\equiv0$. אינטגרל אפס אינו פונקציה אפס.
+        misconception: MC-c8-finite-moments
+      - text: '$f$ היא סכום של טור חזקות, וכל המקדמים שלו מתאפסים'
+        feedback: >-
+          $f$ רציפה בלבד; היא לא חייבת להיות סכום של טור חזקות (למשל $\left|x-\frac12\right|$). משפט הקירוב עוקף את
+          זה: הוא דורש רק רציפות.
+        misconception: MC-c8-approx-is-taylor
+
+  - id: Q-8.5-consequences
+    type: multi
+    objectives: [OBJ-8.5-1, OBJ-8.5-2]
+    level: mid
+    qualitative: true
+    prompt: 'אילו מהטענות הבאות נכונות? סמנו את כולן.'
+    choices:
+      - text: 'יש סדרת פולינומים שמתכנסת במידה שווה ל-$|x|$ בקטע $[-1,1]$'
+        correct: true
+        feedback: >-
+          נכון: $|x|$ רציפה בקטע סגור וחסום. (אפשר גם במפורש: $q(x)=B_n g\left(\frac{x+1}{2}\right)$ עם
+          $g(t)=|2t-1|$.)
+      - text: 'לכל $f$ רציפה ב-$[0,1]$ ולכל $\varepsilon>0$ יש פולינום עם מקדמים **רציונליים** במרחק פחות מ-$\varepsilon$ מ-$f$ במידה שווה'
+        correct: true
+        feedback: >-
+          נכון. לוקחים $p(x)=\sum_{i=0}^{d}a_ix^i$ במרחק $\frac\varepsilon2$, ומחליפים כל $a_i$ ברציונלי $r_i$ עם
+          $|a_i-r_i|<\frac{\varepsilon}{2(d+1)}$; ב-$[0,1]$ מתקיים $|p-q|\le\sum|a_i-r_i|<\frac\varepsilon2$. קבוצת
+          הפולינומים האלה בת מנייה (שיעור 8.1): זה יהיה חשוב באינפי מתקדם 1.
+      - text: 'אם $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^k\,dx=0$ עבור $k=0$ ו-$k=1$ בלבד, אז $f\equiv0$'
+        feedback: >-
+          $f(x)=6x^2-6x+1$ מקיימת $\int_0^1f=0$ ו-$\int_0^1xf=0$, ואינה אפס. צריך את כל המומנטים.
+        misconception: MC-c8-finite-moments
+      - text: 'גבול במידה שווה ב-$[0,1]$ של סדרת פולינומים הוא פולינום'
+        feedback: >-
+          הסכומים החלקיים של $\sum\frac{x^k}{k!}$ מתכנסים במידה שווה ב-$[0,1]$ ל-$e^x$, שאינה פולינום. ולפי משפט
+          הקירוב, **כל** פונקציה רציפה היא גבול כזה.
+        misconception: MC-c8-polynomial-limit-is-polynomial
+      - text: 'לכל $f$ רציפה ב-$[0,1]$, פולינומי הטיילור שלה בנקודה $\frac12$ מתכנסים אליה במידה שווה'
+        feedback: >-
+          ל-$\left|x-\frac12\right|$ אין בכלל נגזרת ב-$\frac12$, ולכן אין לה פולינומי טיילור שם. הפולינומים של משפט
+          הקירוב אינם פולינומי טיילור.
+        misconception: MC-c8-approx-is-taylor
+
+  - id: Q-8.5-moments-rank
+    type: rank
+    objectives: [OBJ-8.5-2]
+    level: exam
+    prompt: >-
+      הוכחה: אם $f$ רציפה ב-$[0,1]$ ו-$\int_0^1f(x)x^k\,dx=0$ לכל $k\ge0$, אז $f\equiv0$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: approx
+        label: 'לפי משפט הקירוב יש פולינומים $p_n$ עם $\sup_{[0,1]}|p_n-f|\to0$.'
+      - id: unif
+        label: 'עם $M=\max_{[0,1]}|f|$: $|fp_n-f^2|\le M|p_n-f|$, ולכן $fp_n\to f^2$ במידה שווה ב-$[0,1]$.'
+      - id: swap
+        label: 'מלינאריות האינטגרל והנתון, $\int_0^1fp_n=0$ לכל $n$; ומותר להחליף גבול ואינטגרל (שיעור 4.5): $0=\int_0^1fp_n\to\int_0^1f^2$, ולכן $\int_0^1f^2=0$.'
+      - id: zero
+        label: '$f^2$ רציפה ואי-שלילית ואינטגרל שלה $0$, ולכן $f^2\equiv0$, כלומר $f\equiv0$.'
+    order: [approx, unif, swap, zero]
+    correctFeedback: >-
+      נכון. שימו לב לשלב האחרון: אילו $f^2(x_0)>0$, הרציפות הייתה נותנת קטע סביב $x_0$ שבו $f^2>\frac{f^2(x_0)}{2}$,
+      והאינטגרל היה חיובי.
+    wrongFeedback: >-
+      התחילו מהקירוב, הוכיחו התכנסות במידה שווה של המכפלה, החליפו גבול ואינטגרל (בעזרת מה שהנתון נותן לכל
+      פולינום), ורק בסוף הסיקו ש-$f\equiv0$.

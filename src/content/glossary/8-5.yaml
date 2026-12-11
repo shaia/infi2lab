@@ -1,0 +1,9 @@
+# Terms first defined in lesson 8.5 (moved from 8-4.yaml when lesson 8.4 was split, 2026-12-11).
+- id: moment
+  term: מומנט
+  en: moment
+  definition: >-
+    לפונקציה $f$ אינטגרבילית בקטע $[a,b]$ ולמספר שלם $k\ge0$: המומנט ה-$k$ של $f$ הוא $\int_a^bf(x)x^k\,dx$. לפי מסקנה
+    8.5.2, פונקציה רציפה ב-$[0,1]$ שכל המומנטים שלה מתאפסים היא אפס; מספר סופי של מומנטים אינו מספיק לכך.
+  reject: []
+  lesson: '8.5'

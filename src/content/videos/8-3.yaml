@@ -1,0 +1,17 @@
+# Videos of lesson 8.3 (oscillation and Lebesgue's criterion). Verified by YouTube oEmbed on 2026-12-11 (HTTP 200; title
+# and channel as below). Length and description read from the watch page when the lesson was first written; the video
+# itself was not watched, and `why` claims only what the title and the description say. No Hebrew lecture on Lebesgue's
+# criterion itself was found by search.
+- id: v-8-3-anderson-lebesgue
+  youtubeId: Iv4XxGLzCp0
+  title: The Lebesgue Criterion for Riemann Integrability
+  channel: Joel Anderson
+  lang: en
+  captions: []
+  start: 0
+  minutes: 25
+  why: >-
+    לפי התיאור של הסרטון, הוא עונה על השאלה "אילו פונקציות אינטגרביליות רימן?": כמה למות מקדימות, ובסופן אפיון מלא של
+    הפונקציות האינטגרביליות, כלומר משפט 8.3.4. המקורות שבתיאור הם Understanding Analysis של אבוט ו-Basic Analysis של
+    לבל. כדאי לצפות אחרי שקראתם את ההוכחה בשיעור, ולהשוות את הלמות שלו ללמה 8.2.5 (שיעור 8.2) וללמה 8.3.3.
+  verified: 2026-12-11

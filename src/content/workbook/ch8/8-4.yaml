@@ -1,0 +1,530 @@
+# Workbook of lesson 8.4 — the Weierstrass approximation theorem, Bernstein's proof.
+# Objectives (src/course.ts):
+#   OBJ-8.4-1  state the Weierstrass approximation theorem and explain uniform approximation by polynomials
+#   OBJ-8.4-2  prove the theorem with Bernstein polynomials
+# Split on 2026-12-11: old W-8.4-01, 05, 08 kept (renumbered 01, 05, 08), old W-8.4-02 releveled basic -> mid (now 04); the
+# problems on the Lipschitz rate, R, bounded degree and moments moved to workbook 8-5.yaml.
+# Numbers recomputed with sympy (scratchpad r1.py, r4.py) and plain floating point in log space on 2026-12-11:
+# B_n(ax² + bx + c) = ax² + bx + c + a x(1 - x)/n for n = 1, 2, 3, 5; B_2 cos(pi x) = 1 - 2x, B_3 cos(pi x)(1/2) = 0;
+# d/dx B_n f = n Σ (f((j+1)/n) - f(j/n)) p_{n-1,j} checked symbolically for n = 2, 3, 4; 16/(9n) < 0.01 iff n > 177.8,
+# 99/n < 0.01 iff n > 9900, the true tails sum_{k >= n/2} p_{n,k}(x) are about 4.5e-19 (x = 0.2, n = 178) and 9.7e-24
+# (x = 0.45, n = 9901); B_n 1_[1/2,1] (1/2) = 1/2 for odd n.
+# Challenge sources (opened in this session, 2026-12-11): MIT OCW 18.100C Fall 2012, Problem Set 9 Solutions, problem 3 (the
+# PDF, read in full); G. M. Bergman, Supplements to the Exercises in Chapters 1-7 of Rudin's Principles, Exercise 7.7:2 (PDF,
+# section 7.7 read).
+lesson: '8.4'
+practice:
+  - id: W-8.4-01
+    level: basic
+    objectives: [OBJ-8.4-2]
+    prompt: >-
+      תהי $f(x)=\alpha x^2+\beta x+\gamma$ פונקציה ריבועית כלשהי ($\alpha,\beta,\gamma\in\mathbb{R}$).
+
+      (א) הוכיחו שלכל $n\in\mathbb{N}$: $B_nf(x)=f(x)+\frac{\alpha x(1-x)}{n}$.
+
+      (ב) חשבו את $\sup_{x\in[0,1]}|B_nf(x)-f(x)|$.
+
+      (ג) לאילו פונקציות ריבועיות $f$ יש $n$ עם $B_nf=f$?
+    answer: '(ב) $\frac{|\alpha|}{4n}$, בנקודה $\frac12$; (ג) בדיוק כש-$\alpha=0$, כלומר $f$ ליניארית.'
+    solution:
+      - kind: idea
+        text: >-
+          $B_n$ ליניארי (דוגמה 1 בשיעור), ולכן מספיק לדעת את $B_n$ של $1$, של $x$ ושל $x^2$: אלה בדיוק שלוש הזהויות של
+          למה 8.4.3.
+      - kind: step
+        text: >-
+          (א) לפי הליניאריות, $B_nf=\alpha B_n\!\left(x^2\right)+\beta B_n(x)+\gamma B_n(1)$, כשבסוגריים הפונקציות $x^2$,
+          $x$, $1$. לפי למה 8.4.3 (ג), (ב) ו-(א), אלה $x^2+\frac{x(1-x)}{n}$, $x$ ו-$1$. לכן
+          $B_nf(x)=\alpha x^2+\beta x+\gamma+\frac{\alpha x(1-x)}{n}=f(x)+\frac{\alpha x(1-x)}{n}$.
+      - kind: computation
+        text: >-
+          (ב) $|B_nf(x)-f(x)|=\frac{|\alpha|}{n}x(1-x)$ ל-$x\in[0,1]$. $x(1-x)=\frac14-\left(x-\frac12\right)^2\le\frac14$, עם
+          שוויון ב-$x=\frac12$, ולכן הסופרמום הוא מקסימום: $\frac{|\alpha|}{4n}$.
+      - kind: step
+        text: >-
+          (ג) אם $\alpha=0$, לפי (א) $B_nf=f$ לכל $n$. אם $\alpha\ne0$, לפי (ב) לכל $n$ ההפרש בנקודה $\frac12$ הוא
+          $\frac{|\alpha|}{4n}\ne0$, ולכן $B_nf\ne f$ לכל $n$.
+      - kind: check
+        text: >-
+          עם $\alpha=0$ זו דוגמה 1 (ב) בשיעור. ובקצוות ההפרש $\frac{\alpha x(1-x)}{n}$ מתאפס, כמו בדוגמה 1 (ג). השגיאה
+          קטנה כמו $\frac1n$; בשיעור 8.5 נראה חסם כללי לפונקציות ליפשיציות, שקטן רק כמו $\frac1{\sqrt n}$: לפונקציות
+          חלקות $B_n$ עובד טוב יותר.
+      - kind: result
+        text: '$B_nf=f+\frac{\alpha x(1-x)}{n}$; הסופרמום $\frac{|\alpha|}{4n}$; $B_nf=f$ רק לפונקציות ליניאריות.'
+
+  - id: W-8.4-02
+    level: basic
+    objectives: [OBJ-8.4-2]
+    prompt: >-
+      תהי $f(x)=\cos(\pi x)$ ב-$[0,1]$.
+
+      (א) חשבו את $B_2f$.
+
+      (ב) הוכיחו ש-$B_nf\left(\frac12\right)=0$ לכל $n\in\mathbb{N}$.
+    answer: '(א) $B_2f(x)=1-2x$; (ב) המחוברים של $k$ ושל $n-k$ מבטלים זה את זה.'
+    solution:
+      - kind: idea
+        text: >-
+          (א) הצבה בהגדרה. (ב) $f$ "אנטי-סימטרית" סביב $\frac12$: $f(1-t)=-f(t)$; ובנקודה $\frac12$ המשקלים סימטריים:
+          $p_{n,n-k}\left(\frac12\right)=p_{n,k}\left(\frac12\right)$. לכן כל מחובר מתבטל עם המחובר ה"משוקף" שלו.
+      - kind: computation
+        text: >-
+          (א) $f(0)=1$, $f\left(\frac12\right)=0$, $f(1)=-1$, והמשקלים $(1-x)^2$, $2x(1-x)$, $x^2$. לכן
+          $B_2f(x)=(1-x)^2+0-x^2=1-2x$.
+      - kind: step
+        text: >-
+          (ב) $f\left(\frac{n-k}{n}\right)=\cos\left(\pi-\frac{\pi k}{n}\right)=-\cos\frac{\pi k}{n}=-f\left(\frac kn\right)$, ולפי
+          ההגדרה $p_{n,k}\left(\frac12\right)=\binom nk2^{-n}=\binom n{n-k}2^{-n}=p_{n,n-k}\left(\frac12\right)$.
+      - kind: step
+        text: >-
+          (ב) נסמן $S=B_nf\left(\frac12\right)=\sum_{k=0}^{n}f\left(\frac kn\right)p_{n,k}\left(\frac12\right)$. בהחלפת סדר
+          הסכימה $k\mapsto n-k$, שעוברת על אותם אינדקסים, ולפי הצעד הקודם:
+          $S=\sum_{k=0}^{n}f\left(\frac{n-k}n\right)p_{n,n-k}\left(\frac12\right)=-\sum_{k=0}^{n}f\left(\frac kn\right)p_{n,k}\left(\frac12\right)=-S$.
+          לכן $S=0$.
+      - kind: check
+        text: >-
+          ב-(א): $B_2f\left(\frac12\right)=1-1=0$, כמו ש-(ב) אומר. וב-$n=3$: הערכים $1,\frac12,-\frac12,-1$ במשקלים
+          $\frac18,\frac38,\frac38,\frac18$ נותנים $\frac{1+\frac32-\frac32-1}{8}=0$. שימו לב ש-$B_2f$ הוא המיתר: $f$ עצמה
+          אינה ליניארית, אבל ב-$n=2$ הצומת האמצעי נופל בדיוק על השורש שלה.
+      - kind: result
+        text: '(א) $B_2f(x)=1-2x$; (ב) $B_nf\left(\frac12\right)=0=f\left(\frac12\right)$ לכל $n$.'
+
+  - id: W-8.4-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.4-1]
+    prompt: >-
+      הוכיחו או הפריכו:
+
+      (א) יש סדרת פולינומים שמתכנסת במידה שווה ל-$e^{x^2}$ בקטע $[-3,3]$.
+
+      (ב) יש סדרת פולינומים שמתכנסת במידה שווה ל-$\lfloor x\rfloor$ (הערך השלם) בקטע $[0,2]$.
+
+      (ג) לכל $\varepsilon>0$ יש פולינום $p$ עם $\left|p(x)-\sqrt{1-x^2}\right|<\varepsilon$ לכל $x\in[-1,1]$.
+    answer: '(א) נכון; (ב) לא נכון: הגבול היה רציף; (ג) נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          בכל סעיף בודקים את שתי ההנחות של משפט 8.4.1: רציפות, וקטע סגור וחסום. כשהפונקציה אינה רציפה, משפט 4.3.1 אומר
+          שהיא בכלל אינה גבול במידה שווה של פונקציות רציפות.
+      - kind: step
+        text: >-
+          (א) $e^{x^2}$ רציפה (הרכבה של רציפות) בקטע הסגור והחסום $[-3,3]$. לפי משפט 8.4.1 בניסוח השקול שלו יש פולינומים
+          $p_n\rightrightarrows e^{x^2}$ ב-$[-3,3]$.
+      - kind: step
+        text: >-
+          (ב) נניח בשלילה ש-$p_n\rightrightarrows\lfloor x\rfloor$ ב-$[0,2]$. כל $p_n$ רציף, ולפי משפט 4.3.1 גם הגבול רציף. אבל
+          $\lfloor x\rfloor$ אינה רציפה ב-$1$: היא $0$ ב-$[0,1)$ ו-$1$ ב-$1$, ולכן הגבול משמאל $0\ne1$. סתירה.
+      - kind: step
+        text: >-
+          (ג) $1-x^2\ge0$ ב-$[-1,1]$, ו-$\sqrt{1-x^2}$ רציפה שם (הרכבה של רציפות). לפי משפט 8.4.1 בקטע $[-1,1]$ יש פולינום
+          כנדרש. העובדה שבקצוות השיפוע אינו חסום אינה מפריעה: המשפט דורש רציפות בלבד.
+      - kind: check
+        text: >-
+          ב-(א) הפונקציה גדלה מהר ($e^9$ בקצוות), וזה לא משנה: על קטע חסום היא חסומה. ב-(ב) אפשר לקרב את $\lfloor x\rfloor$
+          היטב **מחוץ** לסביבה של $1$, אבל לא במידה שווה בכל הקטע; זה בדיוק מה שהמדרגה של השיעור הראתה.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון; (ג) נכון.'
+
+  - id: W-8.4-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.4-1]
+    prompt: >-
+      תהי $f$ המדרגה ב-$[0,1]$: $f(x)=0$ ל-$x<\frac12$ ו-$f(x)=1$ ל-$x\ge\frac12$.
+
+      (א) הוכיחו שלכל פולינום $p$ מתקיים $\sup_{x\in[0,1]}|p(x)-f(x)|\ge\frac12$.
+
+      (ב) האם יש פולינום שבו מתקבל שוויון ב-(א)?
+
+      (ג) הוכיחו או הפריכו: יש סדרת פולינומים שמתכנסת ל-$f$ במידה שווה ב-$[0,1]$.
+    answer: '(א) מרציפות $p$ ב-$\frac12$; (ב) כן, $p\equiv\frac12$; (ג) לא נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          פולינום רציף ב-$\frac12$, ולכן ערכו שם הוא הגבול של ערכיו משמאל, שקרובים ל-$0$, והוא גם קרוב ל-$f\left(\frac12\right)=1$.
+          אי אפשר להיות קרוב גם ל-$0$ וגם ל-$1$ יותר מחצי.
+      - kind: step
+        text: >-
+          (א) $p$ רציף ב-$[0,1]$ ולכן חסום (משפט 5.4.1 באינפי 1), ו-$f$ חסומה; לכן $d=\sup_{[0,1]}|p-f|$ מספר. לכל
+          $x\in\left[0,\frac12\right)$: $|p(x)|=|p(x)-f(x)|\le d$.
+      - kind: step
+        text: >-
+          (א) הנקודות $x_k=\frac12-\frac1{2k}$ נמצאות ב-$\left[0,\frac12\right)$ ושואפות ל-$\frac12$; לפי רציפות $p$ (טענה 5.1.2
+          באינפי 1, צורת היינה) $p(x_k)\to p\left(\frac12\right)$, ולפי שימור אי-שוויון חלש (משפט 2.5.1 באינפי 1)
+          $p\left(\frac12\right)\le d$.
+      - kind: step
+        text: >-
+          (א) מצד שני $\left|p\left(\frac12\right)-1\right|\le d$, ולכן $p\left(\frac12\right)\ge1-d$. יחד: $1-d\le d$, כלומר
+          $d\ge\frac12$.
+      - kind: step
+        text: >-
+          (ב) עם $p\equiv\frac12$: $|p(x)-f(x)|=\frac12$ בכל נקודה, ולכן הסופרמום $\frac12$ בדיוק.
+      - kind: step
+        text: >-
+          (ג) אילו $p_n\rightrightarrows f$, היה $n$ עם $\sup|p_n-f|<\frac12$ (משפט 4.2.2), בסתירה ל-(א). (דרך שנייה: גבול
+          במידה שווה של פונקציות רציפות רציף, משפט 4.3.1, ו-$f$ אינה רציפה ב-$\frac12$.)
+      - kind: check
+        text: >-
+          (א) מסביר את מה שראינו בשיעור: $B_nf\left(\frac12\right)=\frac12$ לכל $n$ אי-זוגי, ולכן לפולינומי ברנשטיין של
+          המדרגה המרחק במידה שווה הוא לפחות $\frac12$, הכי קטן שאפשר בכלל. ההנחה "רציפה" במשפט 8.4.1 אינה עניין טכני של
+          ההוכחה: בלעדיה המסקנה נכשלת לכל פולינום.
+      - kind: result
+        text: '(א) $\sup|p-f|\ge\frac12$ לכל פולינום; (ב) כן, $p\equiv\frac12$; (ג) לא נכון.'
+
+  - id: W-8.4-05
+    level: mid
+    objectives: [OBJ-8.4-2]
+    prompt: >-
+      (א) הוכיחו שלכל $n\in\mathbb{N}$ ולכל $0\le k\le n$: $p_{n,k}'(x)=n\big(p_{n-1,k-1}(x)-p_{n-1,k}(x)\big)$, כשמסמנים
+      $p_{n-1,-1}=p_{n-1,n}=0$.
+
+      (ב) הוכיחו שלכל $f:[0,1]\to\mathbb{R}$:
+      $$\left(B_nf\right)'(x)=n\sum_{j=0}^{n-1}\left(f\left(\tfrac{j+1}{n}\right)-f\left(\tfrac jn\right)\right)p_{n-1,j}(x).$$
+
+      (ג) הוכיחו: אם $f$ עולה ב-$[0,1]$, גם $B_nf$ עולה ב-$[0,1]$. הסיקו שכל פונקציה רציפה ועולה ב-$[0,1]$ היא גבול
+      במידה שווה של פולינומים **עולים**.
+    answer: '(א) גזירת מכפלה ו-$k\binom nk=n\binom{n-1}{k-1}$, $(n-k)\binom nk=n\binom{n-1}{k}$; (ג) הנגזרת אי-שלילית.'
+    solution:
+      - kind: idea
+        text: >-
+          הנגזרת של $x^k(1-x)^{n-k}$ היא שני מחוברים, וכל אחד מהם, אחרי ש"מבליעים" את המקדם במקדם הבינומי, הוא משקל מסדר
+          $n-1$. בסכום של $B_nf$ המחוברים מסתדרים בזוגות של ערכים סמוכים, ולכן הנגזרת היא ממוצע משוקלל של הפרשים
+          $f\left(\frac{j+1}n\right)-f\left(\frac jn\right)$, שאי-שליליים כש-$f$ עולה.
+      - kind: step
+        text: >-
+          (א) ל-$1\le k\le n-1$, לפי כלל המכפלה:
+          $p_{n,k}'(x)=\binom nk\left(kx^{k-1}(1-x)^{n-k}-(n-k)x^k(1-x)^{n-k-1}\right)$. לפי שלב 1 בהוכחת למה 8.4.3,
+          $k\binom nk=n\binom{n-1}{k-1}$, ובאותו חישוב
+          $(n-k)\binom nk=\frac{n!}{k!\,(n-k-1)!}=n\binom{n-1}{k}$. לכן $p_{n,k}'=n\left(p_{n-1,k-1}-p_{n-1,k}\right)$.
+      - kind: step
+        text: >-
+          (א) בקצוות: $p_{n,0}=(1-x)^n$ ו-$p_{n,0}'=-n(1-x)^{n-1}=n(0-p_{n-1,0})$; $p_{n,n}=x^n$ ו-$p_{n,n}'=nx^{n-1}=n(p_{n-1,n-1}-0)$.
+          (ב-$n=1$: $p_{0,0}=1$, והנוסחאות נותנות $-1$ ו-$1$, נכון.)
+      - kind: computation
+        text: >-
+          (ב) לפי (א):
+          $(B_nf)'=n\sum_{k=0}^{n}f\left(\frac kn\right)p_{n-1,k-1}-n\sum_{k=0}^{n}f\left(\frac kn\right)p_{n-1,k}$. בסכום הראשון
+          נציב $j=k-1$ (המחובר $k=0$ הוא $0$), ובשני המחובר $k=n$ הוא $0$:
+          $(B_nf)'=n\sum_{j=0}^{n-1}f\left(\frac{j+1}n\right)p_{n-1,j}-n\sum_{j=0}^{n-1}f\left(\frac jn\right)p_{n-1,j}$, וזו הנוסחה.
+      - kind: step
+        text: >-
+          (ג) אם $f$ עולה, כל הפרש $f\left(\frac{j+1}n\right)-f\left(\frac jn\right)\ge0$, וכל $p_{n-1,j}(x)\ge0$ ב-$[0,1]$. לכן
+          $(B_nf)'\ge0$ ב-$[0,1]$, ולפי משפט 6.7.1 (א) באינפי 1 (סימן הנגזרת ומונוטוניות), $B_nf$ עולה ב-$[0,1]$.
+      - kind: theorem
+        text: >-
+          (ג) אם $f$ גם רציפה, לפי משפט 8.4.4 $B_nf\rightrightarrows f$ ב-$[0,1]$, וכל $B_nf$ פולינום עולה.
+      - kind: check
+        text: >-
+          עם $f(x)=x$: כל ההפרשים $\frac1n$, ו-$(B_nf)'=n\cdot\frac1n\sum_jp_{n-1,j}=1$, כמו שצריך, כי $B_nx=x$. ולמשפט 8.4.1
+          עצמו לא היה מה לומר על מונוטוניות: פולינום כלשהו קרוב ל-$f$ יכול לעלות ולרדת בתוך הרצועה.
+      - kind: result
+        text: >-
+          $(B_nf)'=n\sum_{j=0}^{n-1}\left(f\left(\frac{j+1}n\right)-f\left(\frac jn\right)\right)p_{n-1,j}$; $B_n$ שומר על
+          עלייה, ולכן פונקציה רציפה עולה היא גבול במידה שווה של פולינומים עולים.
+
+  - id: W-8.4-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.4-1]
+    prompt: >-
+      תהי $f$ רציפה בקטע $[a,b]$.
+
+      (א) הוכיחו שלכל $\varepsilon>0$ יש פולינום $p$ שמקרב את $f$ **מלמטה**: $f(x)-\varepsilon<p(x)<f(x)$ לכל $x\in[a,b]$.
+
+      (ב) נניח בנוסף ש-$f(x)>0$ לכל $x\in[a,b]$. הוכיחו שיש פולינום $p$ עם $0<p(x)<f(x)$ לכל $x\in[a,b]$.
+    answer: '(א) $q$ במרחק פחות מ-$\frac\varepsilon2$, ו-$p=q-\frac\varepsilon2$; (ב) (א) עם $\varepsilon=\frac m2$, $m=\min f$.'
+    solution:
+      - kind: idea
+        text: >-
+          משפט הקירוב נותן פולינום ברצועה סימטרית סביב $f$. אם מורידים אותו בחצי מרוחב הרצועה, כל הרצועה יורדת אל מתחת
+          ל-$f$, ועדיין נשארת קרובה אליה. ב-(ב) המינימום החיובי של $f$ משאיר מקום מעל $0$.
+      - kind: step
+        text: >-
+          (א) לפי משפט 8.4.1 יש פולינום $q$ עם $|f(x)-q(x)|<\frac\varepsilon2$ לכל $x\in[a,b]$. נגדיר
+          $p=q-\frac\varepsilon2$, פולינום.
+      - kind: step
+        text: >-
+          (א) לכל $x$: $q(x)<f(x)+\frac\varepsilon2$, ולכן $p(x)<f(x)$; ו-$q(x)>f(x)-\frac\varepsilon2$, ולכן
+          $p(x)>f(x)-\varepsilon$.
+      - kind: step
+        text: >-
+          (ב) לפי משפט 5.4.2 באינפי 1 (ויירשטראס השני) $f$ מקבלת מינימום $m=f(x_2)$ ב-$[a,b]$, ו-$m>0$ כי $f>0$ בכל
+          נקודה. לפי (א) עם $\varepsilon=\frac m2$ יש פולינום $p$ עם $f(x)-\frac m2<p(x)<f(x)$.
+      - kind: step
+        text: '(ב) לכל $x$: $p(x)>f(x)-\frac m2\ge m-\frac m2=\frac m2>0$. לכן $0<p<f$ ב-$[a,b]$.'
+      - kind: check
+        text: >-
+          ב-(ב) צריך מינימום **חיובי**, ולא רק $f>0$ בכל נקודה: בקטע $(0,1]$ הפונקציה $x$ חיובית, אבל $\inf=0$, וכאן הקטע
+          הסגור הוא שמבטיח שהמינימום מתקבל. ב-(א) גם פולינומי ברנשטיין היו עובדים, אחרי הזזה: $B_nf-\frac\varepsilon2$.
+      - kind: result
+        text: '(א) $p=q-\frac\varepsilon2$; (ב) יש פולינום $p$ עם $0<p<f$.'
+
+  - id: W-8.4-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.4-2]
+    prompt: >-
+      תהי $f$ המדרגה: $f(x)=0$ ל-$x<\frac12$ ו-$f(x)=1$ ל-$x\ge\frac12$. השתמשו במסקנה 8.4.3ב.
+
+      (א) הוכיחו שלכל $n\ge178$: $\left|B_nf(0.2)-f(0.2)\right|<0.01$.
+
+      (ב) מצאו $N$ כך שלכל $n>N$: $\left|B_nf(0.45)-f(0.45)\right|<0.01$.
+
+      (ג) הסבירו מה ההבדל בין (א) ל-(ב) אומר על ההתכנסות של $B_nf$ ל-$f$ בקטע $\left[0,\frac12\right)$.
+    answer: '(א) החסם $\frac{16}{9n}$; (ב) $N=9900$ (החסם $\frac{99}{n}$); (ג) ה-$N$ גדל ככל שמתקרבים ל-$\frac12$.'
+    solution:
+      - kind: idea
+        text: >-
+          ב-$x<\frac12$ הערך $f(x)=0$, ו-$B_nf(x)$ הוא סכום המשקלים של ה-$k$ עם $\frac kn\ge\frac12$: מסה רחוקה, שמסקנה
+          8.4.3ב חוסמת. ככל ש-$x$ קרוב יותר ל-$\frac12$, ה-$\delta$ שאפשר לקחת קטן יותר, והחסם גרוע יותר.
+      - kind: step
+        text: >-
+          (א) $f(0.2)=0$ ו-$B_nf(0.2)=\sum_{k\ge n/2}p_{n,k}(0.2)$. אם $\frac kn\ge\frac12$, אז $\frac kn-0.2\ge0.3$, ולכן כל
+          המחוברים האלה הם במסה הרחוקה עם $\delta=0.3$.
+      - kind: computation
+        text: >-
+          (א) לפי מסקנה 8.4.3ב: $B_nf(0.2)\le\frac{0.2\cdot0.8}{n\cdot0.09}=\frac{16}{9n}$. זה קטן מ-$0.01$ אם ורק אם
+          $n>\frac{1600}{9}\approx177.8$, ולכן לכל $n\ge178$.
+      - kind: computation
+        text: >-
+          (ב) אם $\frac kn\ge\frac12$, אז $\frac kn-0.45\ge0.05$. לפי מסקנה 8.4.3ב עם $\delta=0.05$:
+          $B_nf(0.45)\le\frac{0.45\cdot0.55}{n\cdot0.0025}=\frac{99}{n}$, וזה קטן מ-$0.01$ לכל $n>9900$. לכן $N=9900$.
+      - kind: step
+        text: >-
+          (ג) באותה דרך, בנקודה $x<\frac12$ החסם הוא $\frac{x(1-x)}{n\left(\frac12-x\right)^2}$, וה-$N$ שהוא נותן גדל בלי גבול
+          כש-$x\to\frac12$. זה רמז לכך שאין $N$ אחד לכל $\left[0,\frac12\right)$, והוא אכן אינו קיים: ליד $\frac12$, ל-$n$
+          אי-זוגי, $B_nf$ קרוב ל-$\frac12$ (בעיה 8).
+      - kind: check
+        text: >-
+          החסמים של מסקנה 8.4.3ב גסים מאוד כאן: בחישוב מספרי, ב-$n=178$ הערך $B_nf(0.2)$ הוא בערך $4.5\cdot10^{-19}$, וב-$n=9901$
+          הערך $B_nf(0.45)$ הוא בערך $10^{-23}$. החסם של (ג) לבדו אינו מוכיח שההתכנסות אינה במידה שווה: חסם גדול אינו
+          שגיאה גדולה. ההוכחה בבעיה 8 משתמשת בערך המדויק ב-$\frac12$.
+      - kind: result
+        text: '(א) $n\ge178$ מספיק; (ב) $N=9900$; (ג) ה-$N$ תלוי ב-$x$ וגדל ליד הקפיצה.'
+
+  - id: W-8.4-08
+    level: exam
+    objectives: [OBJ-8.4-2]
+    prompt: >-
+      (א) תהי $f:[0,1]\to\mathbb{R}$ חסומה, $|f|\le M$, ורציפה בנקודה $x_0\in[0,1]$. הוכיחו ש-$B_nf(x_0)\to f(x_0)$.
+
+      (ב) עבור המדרגה $f(x)=0$ ל-$x<\frac12$, $f(x)=1$ ל-$x\ge\frac12$: הוכיחו ש-$B_nf(x)\to f(x)$ לכל $x\ne\frac12$.
+
+      (ג) הוכיחו שההתכנסות של (ב) אינה במידה שווה בקטע $\left[0,\frac12\right)$, אף ש-$f$ רציפה בו.
+    answer: >-
+      (א) ההוכחה של משפט 8.4.4 בנקודה אחת, עם $\delta$ מהרציפות ב-$x_0$; (ב) מ-(א); (ג) $B_nf$ רציף ו-$B_nf\left(\frac12\right)=\frac12$
+      ל-$n$ אי-זוגי.
+    solution:
+      - kind: idea
+        text: >-
+          ההוכחה של משפט 8.4.4 השתמשה בקטע כולו רק כדי שה-$\delta$ וה-$N$ יהיו אחידים. בנקודה אחת מספיקה רציפות באותה
+          נקודה, וחסם $M$ על $|f|$ במקום משפט ויירשטראס. ב-(ג), פולינום רציף אינו יכול לקפוץ: ליד $\frac12$ הוא קרוב
+          לערכו ב-$\frac12$, שהוא $\frac12$.
+      - kind: step
+        text: >-
+          (א) יהי $\varepsilon>0$. מהרציפות ב-$x_0$ יש $\delta>0$ עם $|f(t)-f(x_0)|<\frac\varepsilon2$ לכל $t\in[0,1]$ עם
+          $|t-x_0|<\delta$. לפי שלב 1 בהוכחת משפט 8.4.4 (שמשתמש רק בלמה 8.4.3 (א)):
+          $|B_nf(x_0)-f(x_0)|\le\sum_k\left|f\left(\frac kn\right)-f(x_0)\right|p_{n,k}(x_0)$.
+      - kind: step
+        text: >-
+          (א) כמו בשלבים 3–4 שם: המחוברים עם $\left|\frac kn-x_0\right|<\delta$ תורמים לכל היותר $\frac\varepsilon2$; האחרים, עם
+          $\left|f\left(\frac kn\right)-f(x_0)\right|\le2M$ ומסקנה 8.4.3ב, לכל היותר $\frac{2M}{4n\delta^2}=\frac{M}{2n\delta^2}$.
+      - kind: step
+        text: >-
+          (א) נבחר $N>\frac{M}{\varepsilon\delta^2}$ (ארכימדס). לכל $n>N$: $|B_nf(x_0)-f(x_0)|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$.
+          לכן $B_nf(x_0)\to f(x_0)$.
+      - kind: step
+        text: >-
+          (ב) $|f|\le1$, ו-$f$ רציפה בכל $x\ne\frac12$: ל-$x<\frac12$ היא $0$ בסביבה $\left[0,\frac12\right)$, ול-$x>\frac12$ היא
+          $1$ בסביבה $\left(\frac12,1\right]$. לפי (א), $B_nf(x)\to f(x)$ לכל $x\ne\frac12$.
+      - kind: step
+        text: >-
+          (ג) בשיעור (אחרי משפט 8.4.4) ראינו ש-$B_nf\left(\frac12\right)=\frac12$ לכל $n$ אי-זוגי. יהי $n$ אי-זוגי. $B_nf$ פולינום,
+          ולכן רציף ב-$\frac12$, וב-$x_j=\frac12-\frac1{2j}$: $B_nf(x_j)\to\frac12$ כש-$j\to\infty$. לכן יש $j$ עם
+          $|B_nf(x_j)-0|>\frac13$, ו-$x_j\in\left[0,\frac12\right)$, שם $f=0$.
+      - kind: step
+        text: >-
+          (ג) לכן $\sup_{\left[0,\frac12\right)}|B_nf-f|\ge\frac13$ לאינסוף ערכים של $n$ (כל האי-זוגיים), והסופרמום אינו
+          שואף ל-$0$. לפי משפט 4.2.2 ההתכנסות אינה במידה שווה ב-$\left[0,\frac12\right)$.
+      - kind: check
+        text: >-
+          (ג) אינו סותר את משפט 8.4.4: $f$ רציפה ב-$\left[0,\frac12\right)$, אבל $B_nf$ בנויים מהערכים של $f$ בכל $[0,1]$, כולל
+          הקפיצה, והקטע אינו סגור. בבעיה 7 ראיתם את אותה תופעה מהצד של החסמים: ה-$N$ של כל נקודה גדל ככל שהיא קרובה
+          יותר ל-$\frac12$.
+      - kind: result
+        text: >-
+          (א) $B_nf(x_0)\to f(x_0)$ בכל נקודת רציפות; (ב) $B_nf\to f$ בכל $x\ne\frac12$; (ג) לא במידה שווה ב-$\left[0,\frac12\right)$.
+
+  - id: W-8.4-09
+    level: exam
+    objectives: [OBJ-8.4-2]
+    prompt: >-
+      פונקציה $f$ נקראת **קמורה** בקטע $I$ אם לכל $u,v\in I$ ולכל $t\in[0,1]$:
+      $f\big(tu+(1-t)v\big)\le tf(u)+(1-t)f(v)$.
+
+      (א) הוכיחו באינדוקציה על $m$: אם $f$ קמורה ב-$I$, $y_1,\dots,y_m\in I$, ו-$t_1,\dots,t_m\ge0$ עם
+      $t_1+\dots+t_m=1$, אז $f\left(\sum_it_iy_i\right)\le\sum_it_if(y_i)$.
+
+      (ב) הוכיחו: אם $f$ קמורה ב-$[0,1]$, אז $B_nf(x)\ge f(x)$ לכל $n$ ולכל $x\in[0,1]$.
+
+      (ג) הסיקו: אם $f$ קמורה ורציפה ב-$[0,1]$, יש פולינומים שמתכנסים אליה במידה שווה **מלמעלה**.
+    answer: '(א) מפרקים את המחובר האחרון ומשתמשים בהגדרה; (ב) (א) עם המשקלים $p_{n,k}(x)$ והנקודות $\frac kn$; (ג) $B_nf$.'
+    solution:
+      - kind: idea
+        text: >-
+          $B_nf(x)$ הוא ממוצע משוקלל של הערכים $f\left(\frac kn\right)$, וממוצע הנקודות עצמן, באותם משקלים, הוא $x$ (למה
+          8.4.3 (ב)). לפונקציה קמורה, "ממוצע הערכים" גדול מ"הערך בממוצע": זה אי-שוויון ינסן, ש-(א) מרחיב משתי נקודות
+          (ההגדרה) למספר סופי כלשהו של נקודות.
+      - kind: step
+        text: >-
+          (א) $m=1$: $t_1=1$, ושני האגפים $f(y_1)$. נניח את הטענה ל-$m-1$ נקודות ($m\ge2$). אם $t_m=1$, כל שאר המשקלים
+          $0$, ושני האגפים שווים ל-$f(y_m)$. אחרת $s=1-t_m=t_1+\dots+t_{m-1}>0$.
+      - kind: step
+        text: >-
+          (א) נסמן $w=\sum_{i<m}\frac{t_i}{s}y_i$. המשקלים $\frac{t_i}s$ אי-שליליים וסכומם $1$, ולכן $w$ בין המינימום למקסימום
+          של $y_1,\dots,y_{m-1}$, ובפרט $w\in I$ ($I$ קטע). $\sum_it_iy_i=s\,w+t_m\,y_m$, ולפי ההגדרה עם $t=s$:
+          $f\left(\sum_it_iy_i\right)\le s\,f(w)+t_mf(y_m)$.
+      - kind: step
+        text: >-
+          (א) לפי הנחת האינדוקציה, $f(w)\le\sum_{i<m}\frac{t_i}sf(y_i)$. נכפול ב-$s>0$ ונציב:
+          $f\left(\sum_it_iy_i\right)\le\sum_{i<m}t_if(y_i)+t_mf(y_m)$.
+      - kind: step
+        text: >-
+          (ב) יהיו $n$ ו-$x\in[0,1]$. המשקלים $p_{n,k}(x)$ אי-שליליים, וסכומם $1$ (למה 8.4.3 (א)); הנקודות $\frac kn$ ב-$[0,1]$;
+          ולפי למה 8.4.3 (ב), $\sum_kp_{n,k}(x)\frac kn=x$. לפי (א):
+          $f(x)=f\left(\sum_kp_{n,k}(x)\frac kn\right)\le\sum_kp_{n,k}(x)f\left(\frac kn\right)=B_nf(x)$.
+      - kind: theorem
+        text: >-
+          (ג) לפי משפט 8.4.4, $B_nf\rightrightarrows f$ ב-$[0,1]$, ולפי (ב) כל $B_nf\ge f$.
+      - kind: check
+        text: >-
+          $x^2$ קמורה, ואכן $B_n\left(x^2\right)-x^2=\frac{x(1-x)}{n}\ge0$. גם $\left|x-\frac12\right|$ קמורה, ו-$B_n$ שלה
+          בנקודה $\frac12$ חיובי, כמו באיור 8.4א, שבו הפולינום עובר **מעל** הפינה. לפונקציה קעורה האי-שוויון מתהפך:
+          $B_n\sqrt x\le\sqrt x$.
+      - kind: result
+        text: 'לכל $f$ קמורה ב-$[0,1]$: $B_nf\ge f$; אם $f$ גם רציפה, $B_nf\rightrightarrows f$ מלמעלה.'
+
+  - id: W-8.4-10
+    level: exam
+    objectives: [OBJ-8.4-1]
+    prompt: >-
+      תהי $K=[0,1]\cup[2,3]$.
+
+      (א) הוכיחו: לכל $f:K\to\mathbb{R}$ רציפה ולכל $\varepsilon>0$ יש פולינום $p$ עם $|f(x)-p(x)|<\varepsilon$ לכל $x\in K$.
+
+      (ב) תהי $g=0$ ב-$[0,1]$ ו-$g=1$ ב-$[2,3]$. הוכיחו שאין פולינום ששווה ל-$g$ בכל $K$, אף שלפי (א) יש פולינומים
+      שמתכנסים אליה במידה שווה ב-$K$.
+    answer: '(א) ממשיכים את $f$ ליניארית ב-$[1,2]$ ומפעילים את משפט 8.4.1 ב-$[0,3]$; (ב) פולינום שמתאפס ב-$[0,1]$ הוא אפס.'
+    solution:
+      - kind: idea
+        text: >-
+          משפט 8.4.1 מדבר על קטע אחד. נמלא את החור $(1,2)$ בקטע ישר שמחבר את $(1,f(1))$ ל-$(2,f(2))$, ונקבל פונקציה רציפה
+          על כל $[0,3]$. ב-(ב), לפולינום שאינו אפס יש רק מספר סופי של שורשים, ולכן הוא אינו יכול להתאפס על קטע שלם.
+      - kind: step
+        text: >-
+          (א) נגדיר $F=f$ ב-$K$, ו-$F(x)=f(1)+(x-1)\big(f(2)-f(1)\big)$ ל-$x\in(1,2)$. ב-$[1,2]$ הנוסחה נותנת $f(1)$ ב-$1$
+          ו-$f(2)$ ב-$2$, ולכן $F$ ב-$[1,2]$ היא פונקציה ליניארית, רציפה.
+      - kind: step
+        text: >-
+          (א) $F$ רציפה בכל $[0,3]$: בתוך $[0,1)$ ובתוך $(2,3]$ היא $f$; בתוך $(1,2)$ היא ליניארית; ובנקודות $1$ ו-$2$ שני
+          הגבולות החד-צדדיים שווים לערך, כי $f$ רציפה ב-$[0,1]$ וב-$[2,3]$ והקטע הליניארי מתחבר לערכים $f(1)$, $f(2)$.
+      - kind: theorem
+        text: >-
+          (א) לפי משפט 8.4.1 בקטע $[0,3]$ יש פולינום $p$ עם $|F(x)-p(x)|<\varepsilon$ לכל $x\in[0,3]$, ובפרט לכל $x\in K$,
+          שם $F=f$.
+      - kind: step
+        text: >-
+          (ב) נניח בשלילה ש-$p=g$ ב-$K$. אז $p(x)=0$ לכל $x\in[0,1]$, כלומר ל-$p$ יש אינסוף שורשים. לפי מסקנה 6.5.6 באינפי 1
+          (לפולינום ממעלה $m\ge1$ יש לכל היותר $m$ שורשים) $p$ אינו ממעלה $\ge1$, כלומר $p$ קבוע, ו-$p\equiv0$. אבל
+          $p(2)=g(2)=1$. סתירה.
+      - kind: check
+        text: >-
+          (ב) מראה שגם על $K$ גבול במידה שווה של פולינומים אינו חייב להיות פולינום. ו-(א) עובד לכל איחוד סופי של קטעים
+          סגורים וזרים, באותה המשכה ליניארית בחורים. החור עצמו לא משנה כלום: מה שקורה ב-$(1,2)$ אינו נמדד.
+      - kind: result
+        text: '(א) יש קירוב במידה שווה בפולינומים על $K$; (ב) $g$ אינה פולינום על $K$.'
+
+challenge:
+
+  - id: W-8.4-c1
+    stars: 1
+    objectives: [OBJ-8.4-1]
+    prompt: >-
+      תהי $f$ רציפה ב-$[-1,1]$ ואי-זוגית: $f(-x)=-f(x)$ לכל $x$. הוכיחו שיש פולינומים **אי-זוגיים** $q_n$ (פולינומים שבהם
+      מופיעות רק חזקות אי-זוגיות של $x$) עם $q_n\rightrightarrows f$ ב-$[-1,1]$.
+    answer: '$p_n\rightrightarrows f$ ממשפט הקירוב, ו-$q_n(x)=\frac{p_n(x)-p_n(-x)}{2}$.'
+    solution:
+      - kind: idea
+        text: >-
+          כל פולינום הוא סכום של חלק זוגי וחלק אי-זוגי, והחלק האי-זוגי של $p$ הוא $\frac{p(x)-p(-x)}2$. מקרבים את $f$
+          בפולינומים כלשהם, ולוקחים את החלק האי-זוגי שלהם. מכיוון ש-$f$ עצמה אי-זוגית, החלק האי-זוגי של $f$ הוא $f$, והקירוב
+          אינו נפגע.
+      - kind: theorem
+        text: 'לפי משפט 8.4.1 בקטע $[-1,1]$ יש פולינומים $p_n$ עם $d_n=\sup_{[-1,1]}|p_n-f|\to0$.'
+      - kind: step
+        text: >-
+          נגדיר $q_n(x)=\frac{p_n(x)-p_n(-x)}{2}$. אם $p_n(x)=\sum_ia_ix^i$, אז $p_n(-x)=\sum_i(-1)^ia_ix^i$, ולכן
+          $q_n(x)$ הוא סכום המחוברים $a_ix^i$ עם $i$ אי-זוגי: פולינום אי-זוגי.
+      - kind: step
+        text: >-
+          מכיוון ש-$f$ אי-זוגית, $f(x)=\frac{f(x)-f(-x)}{2}$. לכן לכל $x\in[-1,1]$ (גם $-x\in[-1,1]$):
+          $|q_n(x)-f(x)|=\frac12\big|\big(p_n(x)-f(x)\big)-\big(p_n(-x)-f(-x)\big)\big|\le\frac12(d_n+d_n)=d_n$.
+      - kind: step
+        text: >-
+          לכן $\sup_{[-1,1]}|q_n-f|\le d_n\to0$, ולפי משפט 4.2.2 $q_n\rightrightarrows f$ ב-$[-1,1]$.
+      - kind: check
+        text: >-
+          כל פולינום אי-זוגי מתאפס ב-$0$, וגם $f(0)=-f(0)$ נותן $f(0)=0$: אין סתירה. באותה דרך, פונקציה זוגית ורציפה היא גבול
+          במידה שווה של פולינומים זוגיים, עם $\frac{p_n(x)+p_n(-x)}2$.
+      - kind: result
+        text: 'יש פולינומים אי-זוגיים $q_n\rightrightarrows f$ ב-$[-1,1]$.'
+    source:
+      name: 'MIT OpenCourseWare, 18.100C Real Analysis (Fall 2012), Problem Set 9 Solutions'
+      year: 2012
+      problem: 'Problem 3 (uniform approximation of an odd continuous function on [-1,1] by odd polynomials)'
+      url: 'https://www.ocw.mit.edu/courses/18-100c-real-analysis-fall-2012/b2cb3e93b2359c893d94248a540dc231_MIT18_100CF12_Prob_Set_9.pdf'
+      verified: 2026-12-11
+      adapted: true
+    # The PDF is the solutions file (opened 2026-12-11); problem 3's solution builds q_n = (p_n(x) - p_n(-x))/2 from the
+    # Weierstrass theorem. The statement here is reconstructed from that solution.
+
+  - id: W-8.4-c2
+    stars: 1
+    objectives: [OBJ-8.4-1]
+    prompt: >-
+      משפט הקירוב מדבר על קטע סגור וחסום. הוכיחו שבכל זאת, לכל פונקציה $f$ רציפה ב-$\mathbb{R}$ יש סדרה **אחת** של
+      פולינומים $P_n$ כך שלכל קטע סגור וחסום $[a,b]$, $P_n\rightrightarrows f$ ב-$[a,b]$.
+    answer: 'בוחרים $P_n$ עם $\sup_{[-n,n]}|P_n-f|<\frac1n$; כל $[a,b]$ מוכל ב-$[-n,n]$ מ-$n$ מסוים והלאה.'
+    solution:
+      - kind: idea
+        text: >-
+          על כל קטע סגור לחוד אפשר לקרב, אבל צריך סדרה אחת שמתאימה לכל הקטעים. בונים אותה "באלכסון": הפולינום ה-$n$ קרוב
+          ל-$f$ עד $\frac1n$ בקטע $[-n,n]$, קטע שגדל עם $n$ ובולע בסוף כל קטע חסום.
+      - kind: step
+        text: >-
+          לכל $n\in\mathbb{N}$, $f$ רציפה בקטע $[-n,n]$, ולפי משפט 8.4.1 יש פולינום $P_n$ עם
+          $\sup_{x\in[-n,n]}|P_n(x)-f(x)|<\frac1n$.
+      - kind: step
+        text: >-
+          יהי $[a,b]$ קטע סגור וחסום, ויהי $n_0\in\mathbb{N}$ עם $n_0\ge\max(|a|,|b|)$ (ארכימדס). לכל $n\ge n_0$:
+          $[a,b]\subseteq[-n_0,n_0]\subseteq[-n,n]$, ולכן $\sup_{[a,b]}|P_n-f|\le\sup_{[-n,n]}|P_n-f|<\frac1n$.
+      - kind: step
+        text: >-
+          לכן $\sup_{[a,b]}|P_n-f|\to0$ (כלל הסנדוויץ'), ולפי משפט 4.2.2 $P_n\rightrightarrows f$ ב-$[a,b]$. הסדרה נבנתה לפני
+          ש-$[a,b]$ נבחר, ולכן היא אחת לכל הקטעים.
+      - kind: check
+        text: >-
+          כל $P_n$ טוב רק על $[-n,n]$, ומחוץ לו הוא עשוי לברוח לאינסוף. בשיעור 8.5 נראה שזה בלתי נמנע: עבור $f=\sin$ אין
+          פולינום במרחק פחות מ-$1$ ממנה על **כל** הישר. זו "התכנסות במידה שווה על קבוצות חסומות", שטורי חזקות כבר הראו לנו
+          בפרק 6.
+      - kind: result
+        text: 'יש סדרת פולינומים $P_n$ שמתכנסת ל-$f$ במידה שווה בכל קטע סגור וחסום.'
+    source:
+      name: "George M. Bergman, Supplements to the Exercises in Chapters 1-7 of Walter Rudin's Principles of Mathematical Analysis"
+      year: 2006
+      problem: 'Exercise 7.7:2 (A modified Weierstrass theorem that does work for functions on all of R)'
+      url: 'https://math.berkeley.edu/~gbergman/ug.hndts/m104_Rudin_exs.pdf'
+      verified: 2026-12-11
+      adapted: true
+    # The source states it for complex-valued f, with "finite interval" (checked against the PDF 2026-12-11); here f is real.

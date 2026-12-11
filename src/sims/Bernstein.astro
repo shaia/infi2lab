@@ -1,0 +1,7 @@
+---
+/** Lesson-8.4 figure: <Spread figure={Bernstein} figureProps={{…}}>. The API is in the header of Bernstein.tsx. */
+import Bernstein, { type BernsteinProps } from './Bernstein';
+type Props = BernsteinProps;
+---
+
+<Bernstein client:visible {...Astro.props} />
