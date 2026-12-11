@@ -12,13 +12,14 @@
  *   vertical scale adapts to the tallest weight and says so. The words say how much mass is far, and the Chebyshev bound.
  *   With `weights` off the top panel takes the whole height.
  *
- * PRESETS (ids; data in src/math/bernstein.ts): abs |x - 1/2|, square x^2, exp e^x, sin sin(2 pi x), sqrt sqrt(x), step 1_[1/2,1].
+ * PRESETS (ids; data in src/math/bernstein.ts): abs |x - 1/2|, square x^2, exp e^x, sin sin(2 pi x), sqrt sqrt(x), sqrtabs sqrt|x - 1/2| (not Lipschitz; no exact value at 1/2),
+ * step 1_[1/2,1].
  *
- * Use:   <Spread figure={Bernstein} figureProps={{ preset: 'abs', presets: ['abs', 'square', 'exp', 'sin', 'sqrt', 'step'], tasks: ['abs-under'] }}>
+ * Use:   <Spread figure={Bernstein} figureProps={{ preset: 'abs', presets: ['abs', 'square', 'exp', 'sin', 'sqrt', 'sqrtabs', 'step'], tasks: ['abs-under'] }}>
  *        <Step fig="fig-8-4a" set={{ n: 16, x: 0.5 }}>
  *
  * PROPS (all optional; `id` is added by the Spread)
- *   preset   'abs' | 'square' | 'exp' | 'sin' | 'sqrt' | 'step'. Default 'abs'.
+ *   preset   'abs' | 'square' | 'exp' | 'sin' | 'sqrt' | 'sqrtabs' | 'step'. Default 'abs'.
  *   presets  the presets offered as chips (none or one: no chips). Default: none.
  *   n        integer 1 … 400. Default 4. The slider is logarithmic.
  *   x        the probe point, 0 … 1. Default 0.5.
@@ -35,11 +36,14 @@
  *   n, x; f-x (f(x)); bnf-x (B_n f(x), a float sum); err-x (|B_n f(x) - f(x)|; data-exact="true" for abs at x = 1/2 (a
  *   rational, data-frac = "p/q"), square at every x (x(1-x)/n) and step at x = 1/2 (data-frac), otherwise "false" and
  *   labelled "חישוב מספרי"); sup-err (sup |B_n f - f| over [0,1]: exact 1/(4n) for square, data-exact="true"; otherwise the
- *   maximum over an 801-point grid, data-exact="false", labelled "בדיקה מספרית"; data-at the grid point where it is attained);
+ *   maximum over an 801-point grid, data-exact="false", labelled "בדיקה מספרית"; data-at the grid point where it is attained,
+ *   also shown as "מתקבל ב-x ≈ …" in a child [data-sup-at] whose data-num is that x; a warm hollow ring marks the point
+ *   (sup.at, B_n f(sup.at)) on the top panel);
  *   far-mass (sum of p_{n,k}(x) over |k/n - x| >= delta, a finite sum); far-bound (x(1-x)/(n delta^2), exact formula);
  *   lip-bound (L/(2 sqrt n), only for presets with a Lipschitz constant L; data-L = L).
  * TASKS (ticked only by the learner's own action, never by a text step nor in the exact state the last step produced)
  *   abs-under  preset abs and the exact error at x = 1/2 below 0.1, i.e. n >= 16 (the probe x does not matter).
+ *   lip-under  preset abs and L/(2 sqrt n) <= 0.1 with L = 1, i.e. n >= 25 (the probe x does not matter).
  *   weights    far-bound = x(1-x)/(n delta^2) < 0.05 for the current x, delta, n, with 0.1 <= x <= 0.9 (any preset; an end
  *              point would give 0 and tick it trivially).
  */
@@ -75,10 +79,11 @@ import { M, MathText } from './core/MathText';
 import SimShell, { Toggle, WideSlider, type TaskDef } from './core/SimShell';
 import { dot, label } from './techniques-draw';
 
-const ORDER: BernsteinId[] = ['abs', 'square', 'exp', 'sin', 'sqrt', 'step'];
+const ORDER: BernsteinId[] = ['abs', 'square', 'exp', 'sin', 'sqrt', 'sqrtabs', 'step'];
 const N_POS_MAX = Math.round(100 * Math.log10(N_MAX));
 const X_PAD = 0.03;
 const TASK_N = 0.1;
+const TASK_LIP = 0.1;
 const TASK_FAR = 0.05;
 
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -253,6 +258,7 @@ export default function Bernstein(props: BernsteinProps) {
     setS(next);
     if (!changed || keyOf(next) === stepKey.current) return;
     if (has('abs-under') && next.preset === 'abs' && fracToNumber(exactErrAtHalf('abs', next.n)!) < TASK_N) markTask(`${props.id}:abs-under`);
+    if (has('lip-under') && next.preset === 'abs' && lipBound(PRESETS.abs.lipschitz!, next.n) <= TASK_LIP + 1e-12) markTask(`${props.id}:lip-under`);
     if (has('weights') && next.x >= 0.1 && next.x <= 0.9 && farBound(next.n, next.x, next.delta) < TASK_FAR) markTask(`${props.id}:weights`);
   };
 
@@ -329,6 +335,7 @@ export default function Bernstein(props: BernsteinProps) {
       ctx.restore();
     }
     vline(ctx, plot, s.x, col.ink2, 1.2, [3, 3]);
+    dot(ctx, px(sup.at), py(bernstein(p.f, s.n, sup.at)), 9, col.eps, col.paper, false);
     dot(ctx, px(s.x), py(fx), 5, col.limit, col.paper, true);
     dot(ctx, px(s.x), py(bx), 6, col.curve, col.paper, false);
     const rightX = box.x + box.w - 4;
@@ -470,7 +477,12 @@ export default function Bernstein(props: BernsteinProps) {
       {ro('f-x', ltr('f(x)') + ' =', numText(fx), fx)}
       {ro('bnf-x', ltr('Bₙf(x)') + ' =', numText(bx), bx)}
       {ro('err-x', ltr('|Bₙf(x) − f(x)|') + ' =', errText, errVal, { 'data-exact': String(errExactFlag), ...(exactHalf ? { 'data-frac': fracText(exactHalf) } : {}) }, errExactFlag ? undefined : <> (חישוב מספרי)</>)}
-      {ro('sup-err', ltr('sup |Bₙf − f|') + ' =', numText(sup.value), snap(sup.value), { 'data-exact': String(sup.exact), 'data-at': String(sup.at) }, sup.exact ? undefined : <> (בדיקה מספרית)</>)}
+      {ro('sup-err', ltr('sup |Bₙf − f|') + ' =', numText(sup.value), snap(sup.value), { 'data-exact': String(sup.exact), 'data-at': String(sup.at) }, <>
+          {sup.exact ? null : <> (בדיקה מספרית)</>}{' '}
+          <span data-sup-at data-num={String(sup.at)}>
+            מתקבל ב-{ltr(`x ≈ ${decimal(sup.at, 3)}`)}
+          </span>
+        </>)}
       {ro('far-mass', 'המסה הרחוקה ' + ltr('Σ p') + ' =', numText(far), far)}
       {ro('far-bound', ltr('x(1 − x)/(nδ²)') + ' =', numText(fbound), fbound)}
       {lip !== null && ro('lip-bound', ltr('L/(2√n)') + ' =', numText(lip), lip, { 'data-L': String(p.lipschitz) })}
@@ -530,5 +542,6 @@ export default function Bernstein(props: BernsteinProps) {
 
 const TASK_LABEL: Record<string, string> = {
   'abs-under': `בחרו ב-${ltr('|x − 1/2|')} והגדילו את ${ltr('n')} עד שהשגיאה בנקודה ${ltr('1/2')} קטנה מ-${ltr('0.1')}.`,
-  weights: `קבעו ${ltr('x')}, ${ltr('δ')} ו-${ltr('n')} כך שהחסם ${ltr('x(1 − x)/(nδ²)')} על המסה הרחוקה קטן מ-${ltr('0.05')}.`,
+  'lip-under': `על ${ltr('|x − 1/2|')}: הגדילו את ${ltr('n')} עד שהחסם ${ltr('L/(2√n)')} קטן מ-${ltr('0.1')}, והשוו ל-${ltr('n')} שמצאתם לשגיאה האמיתית.`,
+  weights: `קבעו ${ltr('x')}, ${ltr('δ')} ו-${ltr('n')} כך שהחסם ${ltr('x(1 − x)/(nδ²)')} על המסה הרחוקה קטן מ-${ltr('0.05')} (עם ${ltr('x')} בין ${ltr('0.1')} ל-${ltr('0.9')}).`,
 };

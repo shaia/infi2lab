@@ -92,6 +92,9 @@ test.describe('lesson 8.4: the Weierstrass approximation theorem, the proof by B
     await expect(ro(fig, 'err-x')).toHaveAttribute('data-frac', '1/2');
     await step(page, fig, 'prediction-resolved', 100);
     expect(await num(fig, 'err-x')).toBeCloseTo(0.039794618693589384, 10);
+    // the prediction note says the largest error sits at the corner: the read-out "מתקבל ב-…" shows x = 1/2
+    await expect(ro(fig, 'sup-err')).toHaveAttribute('data-at', '0.5');
+    expect(Number(await fig.locator('[data-readout="sup-err"] [data-sup-at]').getAttribute('data-num'))).toBeCloseTo(0.5, 12);
     await page.waitForTimeout(300);
     const t = await tasks(page);
     for (const k of ['abs-under', 'weights']) expect(t[`${FIG}:${k}`]).toBeFalsy();

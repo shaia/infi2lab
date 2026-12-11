@@ -3,7 +3,7 @@ import { hydrated, inked, progress } from './helpers';
 
 /** Bernstein on the test-only page /dev/figures-ch8c/ (ids fig-dev-bn-<key>). */
 
-const KEYS = ['abs', 'square', 'exp', 'sin', 'sqrt', 'step'];
+const KEYS = ['abs', 'square', 'exp', 'sin', 'sqrt', 'sqrtabs', 'step'];
 
 const open = async (page: Page, id: string, steps = false) => {
   await page.goto(steps ? '/dev/figures-ch8c/?steps' : '/dev/figures-ch8c/');
@@ -60,6 +60,27 @@ test.describe('Bernstein', () => {
     await expect.poll(() => num(fig, 'n')).toBe(16);
     await expect(ro(fig, 'err-x')).toHaveAttribute('data-frac', '6435/65536');
     await expect.poll(() => tasks(page)).toContain('fig-dev-bn-abs:abs-under');
+  });
+
+  test('lip-under ticks at n = 25 (L/(2 sqrt n) = 0.1 on abs), not at n = 24, and the sup read-out says where it is attained', async ({ page }) => {
+    const fig = await open(page, 'abs');
+    await fig.locator('canvas').focus();
+    await page.keyboard.press('Shift+ArrowRight');
+    await page.keyboard.press('Shift+ArrowRight');
+    await expect.poll(() => num(fig, 'n')).toBe(24);
+    expect(await tasks(page)).not.toContain('fig-dev-bn-abs:lip-under');
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => num(fig, 'n')).toBe(25);
+    await expect.poll(() => tasks(page)).toContain('fig-dev-bn-abs:lip-under');
+    expect(Number(await ro(fig, 'sup-err').locator('[data-sup-at]').getAttribute('data-num'))).toBeCloseTo(0.5, 12);
+  });
+
+  test('sqrtabs: B_n f(1/2) is 0.2379 at n = 30 (probe, not exact) and has no lip-bound', async ({ page }) => {
+    const fig = await open(page, 'sqrtabs');
+    expect(await num(fig, 'n')).toBe(30);
+    expect(await num(fig, 'bnf-x')).toBeCloseTo(0.2379, 3);
+    await expect(ro(fig, 'err-x')).toHaveAttribute('data-exact', 'false');
+    await expect(ro(fig, 'lip-bound')).toHaveCount(0);
   });
 
   test('the weights task ticks when x(1-x)/(n delta^2) < 0.05 (n = 400, delta = 0.15 gives 0.0278), the far mass stays below it', async ({ page }) => {

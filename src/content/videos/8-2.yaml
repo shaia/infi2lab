@@ -1,6 +1,8 @@
 # Videos of lesson 8.2 (sets of measure zero and the Cantor set). Verified by YouTube oEmbed on 2026-12-11 (HTTP 200;
 # title and channel as below). Length and description read from the watch page when the lesson was first written; the
-# video itself was not watched, and `why` claims only what the title and the description say.
+# video itself was not watched, and `why` claims only what the title and the description say. Re-verified 2026-12-11
+# in the chapter-8 fixes (oEmbed 200, 643 s, description "הפרק הראשון בסדרה על פרקטלים ובו אנחנו מדברים על קבוצת קנטור
+# ולמה היא סוג של פרקטל."); the "what to look for" in `why` is a task for the viewer, not a claim about the video.
 - id: v-8-2-cantor-he
   youtubeId: 3zzz6hTNpVk
   title: קבוצת קנטור
@@ -10,6 +12,8 @@
   start: 0
   minutes: 11
   why: >-
-    בעברית. לפי התיאור, זה הפרק הראשון בסדרה על פרקטלים, והוא מדבר על קבוצת קנטור ולמה היא סוג של פרקטל. הסרטון
-    משלים את הבנייה של הגדרה 8.2.4 בתמונה; את שתי העובדות שהשיעור צריך, מידה אפס ואי-מנייה, מוכיחה טענה 8.2.4א.
+    בעברית. לפי התיאור, זה הפרק הראשון בסדרה על פרקטלים, והוא מדבר על קבוצת קנטור ולמה היא סוג של פרקטל. מה לחפש:
+    בכל שלב של הבנייה שמוצג, ספרו את הקטעים ואת אורך כל אחד, ובדקו את $2^n$ הקטעים באורך $3^{-n}$ ואת הסכום
+    $\left(\frac23\right)^n$ של טענה 8.2.4א (א); וכשהסרטון מסביר למה זה פרקטל, חפשו את העובדה של התרגיל W-8.2-05:
+    החלק של $C$ שבתוך $\left[0,\frac13\right]$ הוא $C$ מכווצת פי $3$. את מידה אפס ואת אי-המנייה מוכיחה טענה 8.2.4א.
   verified: 2026-12-11

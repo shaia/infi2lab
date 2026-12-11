@@ -1,7 +1,12 @@
 # Videos of lesson 8.3 (oscillation and Lebesgue's criterion). Verified by YouTube oEmbed on 2026-12-11 (HTTP 200; title
-# and channel as below). Length and description read from the watch page when the lesson was first written; the video
-# itself was not watched, and `why` claims only what the title and the description say. No Hebrew lecture on Lebesgue's
-# criterion itself was found by search.
+# and channel as below). Length (1519 s) and description read from the watch page on 2026-12-11; the description has no
+# chapter timestamps, so the lesson's Watch text names no minutes. The watch page lists one caption track, English with
+# kind 'asr' (YouTube's automatic captions), so `captions` stays empty (no human-made track) and the Watch text mentions
+# the automatic ones. The video itself was not watched, and `why` claims only what the title and the description say.
+# Searched again on 2026-12-11 (Hebrew and English queries): no Hebrew lecture on Lebesgue's criterion was found. The one
+# captioned alternative found, bryxW6Px6W8 (Dr. Bevin Maultsby, MA 426 Real Analysis II, Lecture 63, oEmbed 200, human
+# English captions), treats the criterion for functions on bounded subsets of Rⁿ with volume and nice domains, which this
+# course does not have, so it is not added.
 - id: v-8-3-anderson-lebesgue
   youtubeId: Iv4XxGLzCp0
   title: The Lebesgue Criterion for Riemann Integrability

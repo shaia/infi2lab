@@ -6,12 +6,15 @@
 # constructs the polynomial by a linear system); old challenge W-8.4-c2 is W-8.5-c1.
 # Numbers recomputed with sympy (scratchpad r2.py, r4.py) and plain floating point in log space on 2026-12-11: the system
 # for 20x³ + ax² + bx + c gives a = -30, b = 12, c = -1, the moments of 20x³ - 30x² + 12x - 1 are 0, 0, 0, 1/140;
-# 3/(2 sqrt n) <= 0.05 iff n >= 900, grid sup of |B_900 sin 3x - sin 3x| ≈ 0.00125; 1/√n ≤ 1/20 ⇔ n ≥ 400, grid sup of
-# |B_400 f - f| for |x - 1/3| + |x - 2/3| ≈ 0.0188 at x = 1/3; 100e⁴ ≈ 5459.815, grid sup of |B_400 e^{2t} - e^{2t}| ≈
+# 3/(2 sqrt n) <= 0.05 iff n >= 900, grid sup of |B_900 sin 3x - sin 3x| ≈ 0.00125; 100e⁴ ≈ 5459.815, grid sup of |B_400 e^{2t} - e^{2t}| ≈
 # 0.00426; Lagrange e²·2⁸/8! ≈ 0.0469 and e²·2⁷/7! ≈ 0.1877; (n+1)∫₀¹ x^{n+m} = (n+1)/(n+m+1); the maximum of x(1 - x²)^m on
 # [0,1] at 1/√(2m+1), value 0.3849, 0.1872, 0.0605 for m = 1, 5, 50.
 # Challenge sources (opened in this session, 2026-12-11): G. M. Bergman, Supplements to the Exercises in Chapters 1-7 of
 # Rudin's Principles, Exercise 7.7:1 (PDF, section 7.7 read); Putnam 1972 A6, Kalva archive problem list and solution page.
+# 2026-12-11 pedagogy fixes: W-8.5-04 (Lipschitz-constant drill on |x-1/3|+|x-2/3|) replaced by the Hölder rate
+# C(4n)^(-alpha/2) via Jensen (W-8.4-09 (a)) for the concave u^(alpha/2); probes in log-space Python (math.lgamma):
+# B_n sqrt|x-1/2| at 1/2 = 0.23794, 0.12919, 0.09172 for n = 30, 400, 1600, bounds (4n)^(-1/4) = 0.3021, 0.1581, 0.1118.
+# W-8.5-03's check now cites Claim 8.5.2a: d³/dx³[x³(1-x)³] = -120x³+180x²-72x+6 = -6q (sympy).
 # c2 (Putnam 1972 A6) replaced a classe-préparatoire homework on 2026-12-11; its numbers recomputed with sympy
 # (screens/tools/cas.py): int |x - 1/2|^3 = 1/32 = 1/(2^3*4); moments of 12(x - 1/2) are 0, 1; moments of
 # q = 20x^3 - 30x^2 + 12x - 1 are 0, 0, 0, 1/140 and int (x - 1/2)^3 * 140q = 1; q' = 0 at 1/2 -+ sqrt5/10, q = +-sqrt5/5.
@@ -76,7 +79,8 @@ practice:
       - kind: check
         text: >-
           השגיאה האמיתית קטנה בהרבה: בבדיקה מספרית על רשת, ב-$n=900$ היא בערך $0.00125$. ל-$f$ יש נגזרת שנייה רציפה, ולכל
-          פונקציה כזו השגיאה קטנה כמו $\frac1n$, מהר יותר מ-$\frac1{\sqrt n}$ (לא נוכיח; ל-$x^2$ זה נובע ממסקנה 8.4.3א). החסם
+          פונקציה כזו השגיאה קטנה כמו $\frac1n$, מהר יותר מ-$\frac1{\sqrt n}$ (לא נוכיח; ל-$x^2$ זה נובע מלמה 8.4.3 (ג),
+          $B_n\left(x^2\right)-x^2=\frac{x(1-x)}{n}$). החסם
           של טענה 8.5.1 משתמש רק בקבוע ליפשיץ.
       - kind: result
         text: '$L=3$; $n=900$.'
@@ -121,8 +125,10 @@ practice:
           בפולינומים ממעלה $2$, וזה בדרך כלל בלתי אפשרי.
       - kind: check
         text: >-
-          בשיעור ראינו ש-$\cos(2\pi x)$ מאפסת שני מומנטים; כאן פולינום מאפס שלושה. אותה בנייה עובדת לכל $m$: פולינום ממעלה
-          $m+1$ עם מקדם מוביל קבוע, ו-$m+1$ משוואות במקדמים האחרים (שהמערכת הזו תמיד פתירה, לא נוכיח כאן). $q(1)=1$ ו-$q(0)=-1$: $q$ מחליף סימן, וזה הכרחי, כי כבר
+          בשיעור ראינו ש-$\cos(2\pi x)$ מאפסת שני מומנטים; כאן פולינום מאפס שלושה. לכל $m$ יש פולינום כזה, לפי טענה 8.5.2א:
+          $q_m=\frac{d^{m+1}}{dx^{m+1}}\left[x^{m+1}(1-x)^{m+1}\right]$, ממעלה $m+1$, מאפס את המומנטים $0,\dots,m$. ואכן
+          $q_2(x)=\frac{d^3}{dx^3}\left[x^3(1-x)^3\right]=-120x^3+180x^2-72x+6=-6q(x)$: אותו פולינום עד כדי גורם, וזה מאשר את
+          הפתרון של המערכת. $q(1)=1$ ו-$q(0)=-1$: $q$ מחליף סימן, וזה הכרחי, כי כבר
           $\int_0^1q=0$ מונע מפונקציה רציפה שאינה אפס להיות בעלת סימן קבוע (טענה 1.4.2א).
       - kind: result
         text: 'הטענה לא נכונה: $q(x)=20x^3-30x^2+12x-1$ מאפס את מומנטים $0,1,2$, והמומנט ה-$3$ שלו $\frac1{140}$.'
@@ -131,34 +137,61 @@ practice:
     level: mid
     objectives: [OBJ-8.5-1]
     prompt: >-
-      תהי $f(x)=\left|x-\frac13\right|+\left|x-\frac23\right|$ ב-$[0,1]$.
+      יהיו $0<\alpha\le1$ ו-$C>0$, ותהי $f$ פונקציה ב-$[0,1]$ שמקיימת $|f(s)-f(t)|\le C|s-t|^{\alpha}$ לכל $s,t\in[0,1]$.
 
-      (א) הוכיחו ש-$f$ מקיימת תנאי ליפשיץ ב-$[0,1]$ עם הקבוע $L=2$.
+      (א) הוכיחו: $\sup_{x\in[0,1]}|B_nf(x)-f(x)|\le C(4n)^{-\alpha/2}$ לכל $n\in\mathbb{N}$. (רמז: פונקציה $\varphi$ נקראת
+      **קעורה** בקטע $I$ אם $-\varphi$ קמורה שם, במובן של בעיה 9 בתרגול של שיעור 8.4. הראו ש-$\varphi(u)=u^{\alpha/2}$
+      קעורה ב-$[0,\infty)$, והפעילו את בעיה 9 (א) שם על $-\varphi$, עם הנקודות $\left(\frac kn-x\right)^2$ והמשקלים
+      $p_{n,k}(x)$.)
 
-      (ב) מצאו את ה-$n$ הקטן ביותר שעבורו טענה 8.5.1 מבטיחה $\sup_{[0,1]}|B_nf-f|\le0.05$.
-    answer: '(א) אי-שוויון המשולש לכל מחובר; (ב) $n=400$.'
+      (ב) אילו חסמים מהשיעור מתקבלים מ-(א) עם $\alpha=1$, ועם $\alpha=\frac12$ ו-$f(x)=\sqrt{\left|x-\frac12\right|}$?
+    answer: >-
+      (א) $\sum_k\left|\frac kn-x\right|^{\alpha}p_{n,k}(x)\le\left(\frac{x(1-x)}{n}\right)^{\alpha/2}\le(4n)^{-\alpha/2}$, מאי-שוויון
+      בעיה 9 (א) בתרגול של שיעור 8.4, על $-u^{\alpha/2}$, הקמורה; (ב) $\alpha=1$: טענה 8.5.1, $\frac{C}{2\sqrt n}$; $\alpha=\frac12$, $C=1$: החסם
+      $(4n)^{-1/4}$ של דוגמה 4.
     solution:
       - kind: idea
         text: >-
-          כל מחובר הוא ערך מוחלט של פונקציה ליניארית עם שיפוע $1$, ולכן ליפשיצי עם הקבוע $1$; הקבועים מתחברים. אחר כך פותרים
-          את אי-השוויון $\frac{L}{2\sqrt n}\le0.05$.
+          כמו בטענה 8.5.1, השגיאה חסומה ב-$C$ כפול הממוצע המשוקלל של $\left|\frac kn-x\right|^{\alpha}$. כותבים
+          $\left|\frac kn-x\right|^{\alpha}=\varphi(u_k)$ עם $u_k=\left(\frac kn-x\right)^2$ ו-$\varphi(u)=u^{\alpha/2}$. ל-$\varphi$
+          קעורה, הממוצע של הערכים קטן או שווה לערך בממוצע, והממוצע של $u_k$ הוא הפיזור $\frac{x(1-x)}{n}$ של מסקנה 8.4.3א.
+          עם $\alpha=1$ זה מחליף את קושי-שוורץ של טענה 8.5.1.
       - kind: step
         text: >-
-          (א) לכל $s,t$ ולכל $c$: $\big||s-c|-|t-c|\big|\le|s-t|$ (אי-שוויון המשולש). לכן
-          $|f(s)-f(t)|\le\big||s-\frac13|-|t-\frac13|\big|+\big||s-\frac23|-|t-\frac23|\big|\le2|s-t|$.
+          (א) יהיו $n$ ו-$x\in[0,1]$. לפי שלב 1 בהוכחת משפט 8.4.4 (שיעור 8.4) וההנחה:
+          $|B_nf(x)-f(x)|\le\sum_{k=0}^{n}\left|f\left(\frac kn\right)-f(x)\right|p_{n,k}(x)\le C\sum_{k=0}^{n}\left|\frac kn-x\right|^{\alpha}p_{n,k}(x)$.
+      - kind: step
+        text: >-
+          (א) $\varphi(u)=u^{\alpha/2}$ רציפה ב-$[0,\infty)$ וגזירה ב-$(0,\infty)$, עם $(-\varphi)'(u)=-\frac\alpha2u^{\alpha/2-1}$.
+          המעריך $\frac\alpha2-1$ שלילי, ולכן $u^{\alpha/2-1}$ יורדת ב-$(0,\infty)$ ו-$(-\varphi)'$ עולה שם. לפי אינפי 1,
+          משפט 6.9.4 (ג) (רציפה בקטע, עם נגזרת עולה בפנים, היא קמורה בכל הקטע), $-\varphi$ קמורה ב-$[0,\infty)$, כלומר
+          $\varphi$ קעורה שם.
       - kind: theorem
         text: >-
-          (ב) לפי טענה 8.5.1 עם $L=2$: $\sup_{[0,1]}|B_nf-f|\le\frac{2}{2\sqrt n}=\frac1{\sqrt n}$.
+          (א) המשקלים $p_{n,k}(x)$ אי-שליליים וסכומם $1$ (למה 8.4.3 (א)), והנקודות $u_k=\left(\frac kn-x\right)^2$ ב-$[0,\infty)$.
+          לפי בעיה 9 (א) בתרגול של שיעור 8.4, על $-\varphi$:
+          $-\varphi\left(\sum_ku_kp_{n,k}(x)\right)\le\sum_k\big(-\varphi(u_k)\big)p_{n,k}(x)$, כלומר
+          $\sum_k\varphi(u_k)p_{n,k}(x)\le\varphi\left(\sum_ku_kp_{n,k}(x)\right)$.
       - kind: computation
         text: >-
-          (ב) $\frac1{\sqrt n}\le0.05$ אם ורק אם $\sqrt n\ge20$, כלומר $n\ge400$. ב-$n=399$ החסם $\frac1{\sqrt{399}}>0.05$, ולכן
-          $400$ הוא ה-$n$ הקטן ביותר שהחסם מבטיח.
+          (א) $\varphi(u_k)=\left|\frac kn-x\right|^{\alpha}$, ולפי מסקנה 8.4.3א $\sum_ku_kp_{n,k}(x)=\frac{x(1-x)}{n}\le\frac1{4n}$.
+          $\varphi$ עולה, ולכן $\sum_k\left|\frac kn-x\right|^{\alpha}p_{n,k}(x)\le\left(\frac1{4n}\right)^{\alpha/2}=(4n)^{-\alpha/2}$.
+          עם הצעד הראשון, $|B_nf(x)-f(x)|\le C(4n)^{-\alpha/2}$ לכל $x\in[0,1]$, ולכן גם הסופרמום.
+      - kind: step
+        text: >-
+          (ב) עם $\alpha=1$ ההנחה היא תנאי ליפשיץ עם הקבוע $L=C$, והחסם $C(4n)^{-1/2}=\frac{C}{2\sqrt n}$ הוא טענה 8.5.1. עם
+          $\alpha=\frac12$: לפי דוגמה 4 (ב), $\sqrt{\left|x-\frac12\right|}$ מקיימת את ההנחה עם $C=1$, והחסם $(4n)^{-1/4}$ הוא
+          החסם של דוגמה 4 (א).
       - kind: check
         text: >-
-          הקבוע $2$ אינו ניתן להקטנה: ב-$[0,\frac13]$, $f(x)=1-2x$, שיפוע $-2$. השגיאה האמיתית קטנה בהרבה מהחסם: בבדיקה
-          מספרית על רשת, ב-$n=400$ היא בערך $0.0188$, בפינה $x=\frac13$. החסם של טענה 8.5.1 הוא ערובה, לא חישוב מדויק.
+          המעריך $\frac\alpha2$ ב-(א) קטן עם $\alpha$: ככל שהפונקציה "תלולה" יותר, החסם קטן לאט יותר. ל-$\sqrt{\left|x-\frac12\right|}$
+          הוא מהסדר הנכון: בבדיקה מספרית $B_nf\left(\frac12\right)$ הוא בערך $0.2379$, $0.1292$ ו-$0.0917$ ב-$n=30$, $400$
+          ו-$1600$, והחסם $(4n)^{-1/4}$ שם בערך $0.3021$, $0.1581$ ו-$0.1118$, גדול רק פי $1.2$ עד $1.3$. וב-(א) אין מה
+          לשפר בהוכחה ל-$\alpha=1$: לפי טענה 8.5.1א, החזקה $n^{-1/2}$ היא הנכונה בפינה של $\left|x-\frac12\right|$.
       - kind: result
-        text: '(א) $L=2$; (ב) $n=400$.'
+        text: >-
+          (א) $\sup_{[0,1]}|B_nf-f|\le C(4n)^{-\alpha/2}$; (ב) $\alpha=1$ נותן את טענה 8.5.1, ו-$\alpha=\frac12$ עם
+          $\sqrt{\left|x-\frac12\right|}$ את החסם $(4n)^{-1/4}$ של דוגמה 4.
 
   - id: W-8.5-05
     level: mid
@@ -307,8 +340,8 @@ practice:
           יחידות הגבול של סדרת מספרים $f(x)=P(x)$ לכל $x\in[0,1]$.
       - kind: step
         text: >-
-          (ב) נניח בשלילה שהמעלות אינן שואפות לאינסוף: יש $d$ ואינסוף ערכים $n_1<n_2<\dots$ עם מעלת $p_{n_i}$ לכל היותר $d$
-          (אפשר $d\ge1$). תת-סדרה של סדרה שמתכנסת במידה שווה מתכנסת במידה שווה לאותו גבול, ולפי (א) $\left|x-\frac12\right|$
+          (ב) נניח בשלילה שהמעלות אינן שואפות לאינסוף: יש $d$ ואינסוף ערכים $n_1<n_2<\dots$ עם מעלת $p_{n_i}$ לכל היותר $d$.
+          אם $d=0$, אז המעלות האלה גם לכל היותר $1$; לכן אפשר להניח ש-$d\ge1$, כפי ש-(א) דורש. תת-סדרה של סדרה שמתכנסת במידה שווה מתכנסת במידה שווה לאותו גבול, ולפי (א) $\left|x-\frac12\right|$
           היא פולינום ב-$[0,1]$.
       - kind: step
         text: >-

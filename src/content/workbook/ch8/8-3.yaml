@@ -6,6 +6,9 @@
 # and c1 (renumbered, results 8.2.7-8.2.11 cited as 8.3.1-8.3.5); W-8.3-02, 03, 07 and c2 are new. Numbers recomputed with
 # sympy (screens/tools/cas.py) on 2026-12-11: √t − √s = (t − s)/(√t + √s) ≤ (n/2)(t − s) on [1/n², 1]; for x on ℚ and
 # 1 − x off ℚ, omega(x) = |2x − 1| and D_{1/2} = [0, 1/4] ∪ [3/4, 1]; g(x) = (x + x³)/2 has g' = (1 + 3x²)/2 ≥ 1/2.
+# Pedagogy fixes 2026-12-11: W-8.3-02 and 03 relevelled to mid, W-8.3-05 to basic; W-8.3-07 (bounded and integrable on
+# every [c, 1] gives integrable on [0, 1]) was the worked example of lesson 1.2 proved again, and is replaced by a basic
+# oscillation computation for floor(3x) (values 0, 0, 1, 1, 2, 2, 3 at 0, 1/3−, 1/3, 2/3−, 2/3, 0.999, 1, by cas.py).
 # Challenge sources: J. Lebl, Basic Analysis II (online edition, jirka.org), Exercises 10.4.13 and 10.4.8 (HTML section 10.4 opened
 # 2026-12-11).
 lesson: '8.3'
@@ -48,7 +51,7 @@ practice:
         text: '$D(f)=\{0\}\cup\left\{\frac1n\right\}$, ו-$f$ אינטגרבילית עם $\int_0^1f=0$.'
 
   - id: W-8.3-02
-    level: basic
+    level: mid
     objectives: [OBJ-8.3-1]
     prompt: >-
       תהי $f:[0,1]\to\mathbb{R}$ עם $f(x)=x$ ל-$x$ רציונלי ו-$f(x)=1-x$ ל-$x$ אי-רציונלי. מצאו את $\omega_f(x)$ לכל $x\in[0,1]$
@@ -91,7 +94,7 @@ practice:
         text: '$\omega_f(x)=|2x-1|$, $D_{1/2}=\left[0,\frac14\right]\cup\left[\frac34,1\right]$, $D=[0,1]\setminus\left\{\frac12\right\}$, ו-$f$ אינה אינטגרבילית.'
 
   - id: W-8.3-03
-    level: basic
+    level: mid
     qualitative: true
     objectives: [OBJ-8.3-1]
     prompt: >-
@@ -181,7 +184,7 @@ practice:
         text: '(א) נכון; (ב) לא נכון.'
 
   - id: W-8.3-05
-    level: mid
+    level: basic
     objectives: [OBJ-8.3-2]
     prompt: >-
       תהי $f$ אינטגרבילית ב-$[0,1]$ עם $1\le f(x)\le2$ לכל $x$, ותהי $R$ פונקציית רימן. הוכיחו שהפונקציות הבאות אינטגרביליות
@@ -257,45 +260,45 @@ practice:
         text: '(א) $h\circ g$ אינטגרבילית; (ב) בלי חסימות של $h$ המסקנה נכשלת.'
 
   - id: W-8.3-07
-    level: mid
-    objectives: [OBJ-8.3-2]
+    level: basic
+    objectives: [OBJ-8.3-1]
     prompt: >-
-      תהי $f:[0,1]\to\mathbb{R}$ חסומה, ונניח ש-$f$ אינטגרבילית בקטע $[c,1]$ לכל $c\in(0,1)$. הוכיחו בעזרת משפט לבג ש-$f$
-      אינטגרבילית ב-$[0,1]$, והראו בדוגמה שהנחת החסימות נחוצה.
+      תהי $f(x)=\lfloor3x\rfloor$ ב-$[0,1]$ (הערך השלם של $3x$). מצאו את $\omega_f(x)$ לכל $x\in[0,1]$, ואת $D_\varepsilon$ לכל
+      $\varepsilon>0$. שימו לב לנקודת הקצה $1$.
     answer: >-
-      $D(f)\subseteq\{0\}\cup\bigcup_{n\ge2}D\left(f|_{[1/n,1]}\right)$, איחוד בן מנייה של קבוצות ממידה אפס. בלי חסימות:
-      $f(x)=e^{1/x}$ ל-$x>0$, $f(0)=0$.
+      $\omega_f=1$ בנקודות $\frac13,\frac23,1$ ו-$\omega_f=0$ בכל נקודה אחרת; $D_\varepsilon=\left\{\frac13,\frac23,1\right\}$
+      ל-$0<\varepsilon\le1$ ו-$D_\varepsilon=\emptyset$ ל-$\varepsilon>1$.
     solution:
       - kind: idea
         text: >-
-          לבג, בכיוון $\Rightarrow$, נותן שבכל קטע $\left[\frac1n,1\right]$ נקודות האי-רציפות הן קבוצה ממידה אפס. כל נקודה חיובית
-          נמצאת באחד הקטעים האלה, ולכן $D(f)$ היא איחוד בן מנייה של קבוצות ממידה אפס ועוד הנקודה $0$. לבג בכיוון $\Leftarrow$
-          מסיים.
+          $f$ היא פונקציית מדרגות: $0$ ב-$\left[0,\frac13\right)$, $1$ ב-$\left[\frac13,\frac23\right)$, $2$ ב-$\left[\frac23,1\right)$, ו-$3$
+          בנקודה $1$. במקום שבו $f$ קבועה בסביבה התנודה $0$; בקפיצה של פונקציה עולה התנודה היא גודל הקפיצה; ובקצה $1$ מחשבים
+          ישר מההגדרה, כי שם יש רק צד אחד.
       - kind: definition
         text: >-
-          לכל $n\ge2$ נסמן ב-$f_n$ את הצמצום של $f$ ל-$\left[\frac1n,1\right]$. לפי ההנחה $f_n$ אינטגרבילית, ולפי משפט 8.3.4
-          קבוצת נקודות האי-רציפות שלה, $D(f_n)$, ממידה אפס.
+          לפי הגדרה 1.6.5 באינפי 1, $\lfloor y\rfloor=n$ כש-$n\le y<n+1$. לכן $f(x)=0$ ל-$0\le x<\frac13$, $f(x)=1$ ל-$\frac13\le x<\frac23$,
+          $f(x)=2$ ל-$\frac23\le x<1$, ו-$f(1)=3$.
       - kind: step
         text: >-
-          יהי $x\in\left(\frac1n,1\right]$ שבו $f_n$ רציפה. ל-$0<\delta<x-\frac1n$ הקבוצה $(x-\delta,x+\delta)\cap[0,1]$ שווה ל-$(x-\delta,x+\delta)\cap\left[\frac1n,1\right]$,
-          ולכן ההגדרה של רציפות ב-$x$ ל-$f$ ול-$f_n$ זהה עבור $\delta$ קטנים: $f$ רציפה ב-$x$. כלומר
-          $D(f)\cap\left(\frac1n,1\right]\subseteq D(f_n)$.
+          נקודה $x\in[0,1]$ שאינה $\frac13$, $\frac23$ או $1$ נמצאת באחד הקטעים $\left[0,\frac13\right)$, $\left(\frac13,\frac23\right)$,
+          $\left(\frac23,1\right)$, ויש $\delta>0$ כך ש-$U_\delta(x)$ כולה בתוך אותו קטע (ב-$x=0$: $U_\delta(0)=[0,\delta)$ עם
+          $\delta\le\frac13$). שם $f$ קבועה, ולכן $\Omega_f(x,\delta)=0$ ו-$\omega_f(x)=0$.
       - kind: step
         text: >-
-          כל $x\in(0,1]$ מקיים $x>\frac1n$ עבור $n$ כלשהו (תכונת ארכימדס, מסקנה 1.6.2 באינפי 1). לכן
-          $D(f)\subseteq\{0\}\cup\bigcup_{n=2}^{\infty}D(f_n)$, ולפי משפט 8.2.3 וטענה 8.2.2 (שיעור 8.2) $D(f)$ ממידה אפס.
-      - kind: theorem
-        text: '$f$ חסומה, ולפי משפט 8.3.4 היא אינטגרבילית ב-$[0,1]$.'
-      - kind: step
+          $f$ עולה, ו-$\frac13$ ו-$\frac23$ נקודות פנימיות. לפי דוגמה (ב) של התנודה בשיעור, התנודה שם היא גודל הקפיצה:
+          $\omega_f\left(\frac13\right)=f\left(\frac13^+\right)-f\left(\frac13^-\right)=1-0=1$, ו-$\omega_f\left(\frac23\right)=2-1=1$.
+      - kind: computation
         text: >-
-          (החסימות נחוצה.) $f(x)=e^{1/x}$ ל-$x\in(0,1]$ ו-$f(0)=0$: בכל $[c,1]$ היא רציפה, ולכן אינטגרבילית (משפט 1.3.2). אבל
-          $f\left(\frac1m\right)=e^m\ge m$, ולכן $f$ אינה חסומה ב-$[0,1]$, ולפי הגדרה 1.1.8 אינה אינטגרבילית שם.
+          בקצה $1$ הדוגמה לא חלה, כי היא עוסקת בנקודה פנימית. ל-$0<\delta\le\frac13$: $U_\delta(1)=(1-\delta,1]$, ובו $f=2$ ב-$(1-\delta,1)$
+          ו-$f(1)=3$. לכן $\sup_{U_\delta(1)}f=3$, $\inf_{U_\delta(1)}f=2$, $\Omega_f(1,\delta)=1$, ו-$\omega_f(1)=1$.
       - kind: check
         text: >-
-          בהוכחה לא השתמשנו בשום דבר מיוחד בנקודה $0$: אותו טיעון עובד לכל פונקציה חסומה שאינטגרבילית בכל קטע סגור שאינו מכיל
-          מספר סופי של נקודות "חשודות". משפט לבג הופך את השאלה "אינטגרבילית?" לשאלה מקומית: מה קורה ליד כל נקודה.
+          לפי טענה 8.3.2 (א), $f$ אינה רציפה בדיוק בשלוש הנקודות שבהן $\omega_f=1$, וזה מתאים לגרף: בקצה $1$ הערך $3$ אינו
+          הגבול השמאלי $2$. $D_\varepsilon$ סופית, ולכן סגורה, כמו שטענה 8.3.2 (ג) מבטיחה, ו-$D=\bigcup_kD_{1/k}$ היא שלוש הנקודות.
       - kind: result
-        text: '$f$ אינטגרבילית ב-$[0,1]$; בלי חסימות המסקנה נכשלת.'
+        text: >-
+          $\omega_f\left(\frac13\right)=\omega_f\left(\frac23\right)=\omega_f(1)=1$ ו-$\omega_f=0$ בשאר; $D_\varepsilon=\left\{\frac13,\frac23,1\right\}$ ל-$0<\varepsilon\le1$,
+          ו-$D_\varepsilon=\emptyset$ ל-$\varepsilon>1$.
 
   - id: W-8.3-08
     level: exam

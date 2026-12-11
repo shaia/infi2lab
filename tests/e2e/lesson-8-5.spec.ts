@@ -9,7 +9,7 @@ const num = (fig: Locator, key: string) =>
   fig.locator(`[data-readout="${key}"] [data-num]`).first().getAttribute('data-num').then(Number);
 const ro = (fig: Locator, key: string) => fig.locator(`[data-readout="${key}"]`);
 
-/** The logarithmic n slider (the first range input): position v gives n = round(10^(v/100)); 120 → 16, 260 → 400. */
+/** The logarithmic n slider (the first range input): position v gives n = round(10^(v/100)); 120 → 16, 140 → 25, 260 → 400. */
 const setN = (fig: Locator, v: number) => fig.locator('input[type=range]').first().fill(String(v));
 
 const tasks = async (page: Page) => (await progress(page))?.tasks ?? {};
@@ -17,6 +17,9 @@ const tasks = async (page: Page) => (await progress(page))?.tasks ?? {};
 /** B_n|x − 1/2| at x = 1/2, exact (sympy, 2026-12-11): n = 100 and n = 400. */
 const ERR_100 = 0.039794618693589384;
 const ERR_400 = 0.019934650981896465;
+/** e_64 = C(64,32)/2^65 (Claim 8.5.1a), and B_120 sqrt|x − 1/2| at 1/2 (log-space Python, 2026-12-11; a float probe). */
+const ERR_64 = 0.049673376873983446;
+const SQRTABS_120 = 0.17298;
 
 /** Bring the figure into view and wait for its island. */
 async function figure(page: Page) {
@@ -58,25 +61,33 @@ test.describe('lesson 8.5: the rate of approximation, consequences and the limit
     expect(await num(fig, 'lip-bound')).toBeCloseTo(1 / (2 * Math.sqrt(10)), 12);
   });
 
-  test('the first Explore step ticks no task; the learner moving n to 16 ticks abs-under while the bound is still above 0.1', async ({ page }) => {
+  test('the first Explore step ticks no task; n = 16 (true error below 0.1) does not tick lip-under, n = 25 (bound 0.1) does', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await figure(page);
     await exploreStep(page, fig, 0, 10);
     await page.waitForTimeout(300);
-    expect((await tasks(page))[`${FIG}:abs-under`]).toBeFalsy();
+    expect((await tasks(page))[`${FIG}:lip-under`]).toBeFalsy();
     await freezeSteps(page);
     await setN(fig, 120);
     await expect.poll(() => num(fig, 'n')).toBe(16);
     await expect(ro(fig, 'err-x')).toHaveAttribute('data-frac', '6435/65536');
     expect(await num(fig, 'lip-bound')).toBeGreaterThan(0.1);
-    await expect.poll(async () => (await tasks(page))[`${FIG}:abs-under`]).toBeTruthy();
+    await page.waitForTimeout(300);
+    expect((await tasks(page))[`${FIG}:lip-under`]).toBeFalsy();
+    await setN(fig, 140);
+    await expect.poll(() => num(fig, 'n')).toBe(25);
+    await expect(ro(fig, 'err-x')).toHaveAttribute('data-frac', '676039/8388608');
+    expect(await num(fig, 'lip-bound')).toBeCloseTo(0.1, 12);
+    await expect.poll(async () => (await tasks(page))[`${FIG}:lip-under`]).toBeTruthy();
   });
 
-  test('the second Explore step shows √x without a Lipschitz bound', async ({ page }) => {
+  test('the second Explore step shows √|x − 1/2| without a Lipschitz bound, its error at 1/2 a probe', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await figure(page);
     await exploreStep(page, fig, 1, 30);
     await expect(ro(fig, 'lip-bound')).toHaveCount(0);
+    await expect(ro(fig, 'err-x')).toHaveAttribute('data-exact', 'false');
+    expect(await num(fig, 'err-x')).toBeCloseTo(0.23794, 3);
   });
 
   test('the text steps: n = 400 halves the corner error (the prediction), and the remarks drive the figure; no step ticks a task', async ({ page }) => {
@@ -85,15 +96,22 @@ test.describe('lesson 8.5: the rate of approximation, consequences and the limit
     await step(page, fig, 'rate', 100);
     expect(await num(fig, 'err-x')).toBeCloseTo(ERR_100, 10);
     expect(await num(fig, 'lip-bound')).toBeCloseTo(0.05, 12);
+    await step(page, fig, 'corner', 64);
+    expect(await num(fig, 'err-x')).toBeCloseTo(ERR_64, 10);
+    await step(page, fig, 'non-lipschitz', 120);
+    await expect(ro(fig, 'lip-bound')).toHaveCount(0);
+    expect(await num(fig, 'err-x')).toBeCloseTo(SQRTABS_120, 3);
     await step(page, fig, 'prediction-resolved', 400);
     expect(await num(fig, 'err-x')).toBeCloseTo(ERR_400, 10);
     expect(ERR_100 / ERR_400).toBeCloseTo(2, 1);
     expect(await num(fig, 'lip-bound')).toBeCloseTo(0.025, 12);
-    await step(page, fig, 'moments', 30);
+    await step(page, fig, 'moments', 100);
+    await step(page, fig, 'on-r', 30);
     await step(page, fig, 'not-taylor', 100);
-    await step(page, fig, 'limit-of-polynomials', 30);
+    await step(page, fig, 'limit-of-polynomials', 100);
+    await expect(ro(fig, 'lip-bound')).toHaveCount(0);
     await page.waitForTimeout(300);
-    expect((await tasks(page))[`${FIG}:abs-under`]).toBeFalsy();
+    expect((await tasks(page))[`${FIG}:lip-under`]).toBeFalsy();
   });
 
   test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {

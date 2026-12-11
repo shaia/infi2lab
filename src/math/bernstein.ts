@@ -3,7 +3,7 @@
  *
  * System: the Bernstein weights p_{n,k}(x) = C(n,k) x^k (1-x)^(n-k), k = 0..n, on [0, 1], and the Bernstein polynomial
  *   B_n f(x) = sum_{k=0}^{n} f(k/n) p_{n,k}(x) of a function f on [0, 1], for the presets of PRESETS (abs, square, exp, sin,
- *   sqrt, step).
+ *   sqrt, sqrtabs, step).
  * Dynamics: none (n is the "time").
  * Boundary: n in [1, N_MAX = 400]; x in [0, 1]; the window half-width delta in [0.01, 0.5].
  * Ignored: nothing infinite is computed. The sup error is a maximum over a grid of GRID + 1 = 801 points plus the known
@@ -117,7 +117,7 @@ export const squareAtHalf = (n: number): Fraction => frac(BigInt(n + 1), BigInt(
 
 // ----- presets
 
-export type BernsteinId = 'abs' | 'square' | 'exp' | 'sin' | 'sqrt' | 'step';
+export type BernsteinId = 'abs' | 'square' | 'exp' | 'sin' | 'sqrt' | 'sqrtabs' | 'step';
 
 export interface BernsteinPreset {
   id: BernsteinId;
@@ -153,6 +153,8 @@ export const PRESETS: Record<BernsteinId, BernsteinPreset> = {
   exp: { id: 'exp', label: 'eˣ', f: Math.exp, lipschitz: Math.E, yRange: [0.9, Math.E + 0.1] },
   sin: { id: 'sin', label: 'sin(2πx)', f: (t) => Math.sin(2 * Math.PI * t), lipschitz: 2 * Math.PI, yRange: [-1.1, 1.1] },
   sqrt: { id: 'sqrt', label: '√x', f: Math.sqrt, yRange: [0, 1.05] },
+  /** not Lipschitz at 1/2; B_n f(1/2) is a sum of square roots, so it is a float probe (no exactAtHalf) */
+  sqrtabs: { id: 'sqrtabs', label: '√|x − 1/2|', f: (t) => Math.sqrt(Math.abs(t - 0.5)), yRange: [0, 0.75] },
   step: { id: 'step', label: '1[1/2,1]', f: (t) => (t >= 0.5 ? 1 : 0), exactAtHalf: stepAtHalf, discontinuous: true, yRange: [-0.05, 1.1] },
 };
 

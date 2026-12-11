@@ -460,8 +460,10 @@ function mdxMathProblems(body: string): string[] {
 // numbers 7.k.m are cited by advinfilab, and splitting would renumber them; its lessons declare their measured time.
 // Chapter 6 is exempt too (user, 2026-12-10): after splitting it from five lessons into eight, every half still read at
 // 190–250 minutes, so a student read does not shrink with content; its lessons declare their measured time.
+// Chapter 8 is exempt too (user, 2026-12-11): it is beyond the syllabus, already split from three lessons into five,
+// and every lesson still read at 196–245 minutes; its lessons declare their measured time.
 const MINUTES_CAP = 180;
-const MINUTES_CAP_EXEMPT = new Set([6, 7]);
+const MINUTES_CAP_EXEMPT = new Set([6, 7, 8]);
 /** A numbered result: **למה 0.5.3.**, **משפט 2.2.4 (יחידות).**, **מסקנה 0.6.7א.** */
 const NUMBERED = /\*\*(למה|טענה|משפט|מסקנה)\s+(\d+\.\d+\.\d+[א-ת]?)/g;
 /** Words that stand in for an argument. */

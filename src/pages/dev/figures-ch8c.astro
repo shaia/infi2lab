@@ -2,7 +2,7 @@
 /**
  * Test-only page: mounts the chapter-8 figure Bernstein outside any lesson, so the e2e specs and the visual check can drive it
  * before lesson 8.4 exists. It is linked from nowhere. The text steps are wired only with ?steps in the URL. Figure ids:
- * fig-dev-bn-<key>, key one of abs (all presets offered, both tasks), square (band), exp, sin (weights off), sqrt, step.
+ * fig-dev-bn-<key>, key one of abs (all presets offered, both tasks), square (band), exp, sin (weights off), sqrt, sqrtabs, step.
  */
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Spread from '~/components/Spread.astro';
@@ -18,14 +18,15 @@ interface Fig {
   step: Record<string, unknown>;
 }
 
-const ALL = ['abs', 'square', 'exp', 'sin', 'sqrt', 'step'];
+const ALL = ['abs', 'square', 'exp', 'sin', 'sqrt', 'sqrtabs', 'step'];
 
 const figs: Fig[] = [
-  { key: 'abs', preset: 'abs', props: { presets: ALL, tasks: ['abs-under', 'weights'] }, step: { n: 16, x: 0.5 } },
+  { key: 'abs', preset: 'abs', props: { presets: ALL, tasks: ['abs-under', 'lip-under', 'weights'] }, step: { n: 16, x: 0.5 } },
   { key: 'square', preset: 'square', props: { n: 10, x: 0.3, band: true }, step: { n: 40, delta: 0.1 } },
   { key: 'exp', preset: 'exp', props: { n: 5, x: 0.7, delta: 0.2 }, step: { n: 10 } },
   { key: 'sin', preset: 'sin', props: { n: 20, x: 0.25, weights: false }, step: { weights: true } },
   { key: 'sqrt', preset: 'sqrt', props: { n: 50, x: 0.05, delta: 0.05 }, step: { n: 400 } },
+  { key: 'sqrtabs', preset: 'sqrtabs', props: { n: 30, x: 0.5 }, step: { n: 120 } },
   { key: 'step', preset: 'step', props: { n: 20, x: 0.5, band: true }, step: { n: 100 } },
 ];
 ---

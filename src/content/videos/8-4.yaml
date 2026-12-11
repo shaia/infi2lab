@@ -4,8 +4,9 @@
 # the transcript says.
 # v-8-4-mit-landau: the YouTube id was read from the embed on the MIT OCW page of 18.100A (Fall 2020), "Lecture 25: Power
 # Series and the Weierstrass Approximation Theorem". Its length (4566 s) comes from the watch page. What `why` says comes from
-# the lecture's English transcript (the PDF on the same OCW page); the start of the Weierstrass part (about 38% into the
-# transcript) is an estimate, so `start` is 0. No Hebrew lecture on the approximation theorem was found by search in this
+# the lecture's English transcript (the PDF on the same OCW page). `start` (1829 s = 30:29) is the cue "So I want to now
+# prove the last theorem of the class" in the OCW WebVTT captions (1IF6ZH-tTnbGSrhsh9INxEdk_UWslK6pV_transcript.webvtt,
+# downloaded 2026-12-11), whose last cue ends at 01:16:06 = 4566 s, the YouTube length, so the timings are the video's. No Hebrew lecture on the approximation theorem was found by search in this
 # session (the Hebrew hits titled "משפט ויירשטראס" are Infi 1 lectures on the extreme value theorem).
 - id: v-8-4-mathscape-bernstein
   youtubeId: rGc5IEfIMiw
@@ -27,10 +28,10 @@
   channel: MIT OpenCourseWare
   lang: en
   captions: []
-  start: 0
-  minutes: 76
+  start: 1829
+  minutes: 46
   why: >-
-    לפי התמליל של ההרצאה: בחלקה הראשון קייסי רודריגז מסיים את טורי החזקות, ובערך מהשליש השני שלה הוא מנסח את משפט
+    לפי התמליל של ההרצאה: בחצי השעה הראשונה קייסי רודריגז מסיים את טורי החזקות, ומהדקה 30:29 (שם הסרטון מתחיל) הוא מנסח את משפט
     הקירוב ומוכיח אותו בדרך **אחרת** משלנו: במקום פולינומי ברנשטיין הוא מגדיר את הפולינומים
     $q_n(x)=c_n\left(1-x^2\right)^n$, שהאינטגרל שלהם $1$ והם שואפים ל-$0$ במידה שווה הרחק מ-$0$, ומקבל את הקירוב
     כממוצע משוקלל רציף של ערכי $f$: אינטגרל של $f$ כפול $q_n$. גם שם ההוכחה מפצלת ל"קרוב" (רציפות במידה שווה)

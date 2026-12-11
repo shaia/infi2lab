@@ -8,6 +8,10 @@
 # step function 1_[1/2,1] on [0,0.4] (sup about 0.0271 at n = 100, 3.3e-5 at n = 400; the bound 0.24/(0.01 n)). The probe is
 # evidence only; the key "נכון" is proved in the correct reason's feedback: Cantor (infilab 5.7.8) on [0, 0.45] gives one
 # delta <= 0.05 for the near terms (x <= 0.4 puts k/n in [0, 0.45]), and 2M times 8.4.3ב bounds the far terms uniformly.
+# Fixes of 2026-12-11 (pedagogy review): levels of variance, b2-abs (basic), pointwise, proof-rank (mid); new exam twotier
+# Q-8.4-continuity-point (key "נכון", proved in its correct reason: W-8.4-08 (א)); its counterexample f(t) = 4^(1/t), f(0) = 0
+# gives f(1/n) p_{n,1}(1/2) = 4^n n 2^(-n) = n 2^n (sympy, scratchpad r84.py); the step at 0.2: B_n f(0.2) is the far mass
+# with delta = 0.3, at most 0.16/(0.09 n) by 8.4.3ב.
 chapter: 8
 questions:
   - id: Q-8.4-statement
@@ -37,11 +41,17 @@ questions:
           לא נכון: ל-$e^{-1/x^2}$ (עם $0$ באפס) כל פולינומי הטיילור באפס הם $0$ (שיעור 6.6). ומשפט הקירוב אינו דורש
           גזירות בכלל.
         misconception: MC-c8-approx-is-taylor
+      - text: 'אם $f$ רציפה וחסומה בקטע $(a,b]$, אז לכל $\varepsilon>0$ יש פולינום $p$ עם $\sup_{x\in(a,b]}|f(x)-p(x)|<\varepsilon$'
+        feedback: >-
+          לא נכון: חסימות אינה מחליפה את הקטע הסגור. $\sin\frac1x$ רציפה וחסומה ב-$(0,1]$, ואין פולינום במרחק פחות
+          מ-$\frac12$ ממנה: פולינום רציף ב-$0$, ולכן ערכיו בנקודות שבהן $\sin\frac1x=1$ ובנקודות שבהן $\sin\frac1x$ שווה
+          למינוס $1$, שתיהן שואפות ל-$0$, מתקרבים לאותו מספר $p(0)$ (דוגמה 4 בשיעור).
+        misconception: MC-c8-approx-half-open
 
   - id: Q-8.4-pointwise
     type: twotier
     objectives: [OBJ-8.4-1]
-    level: basic
+    level: mid
     qualitative: true
     prompt: >-
       פולינומים $p_n$ מקיימים $p_n(x)\to f(x)$ לכל $x\in[0,1]$, ו-$f$ רציפה. האם בהכרח
@@ -123,7 +133,7 @@ questions:
   - id: Q-8.4-b2-abs
     type: expr
     objectives: [OBJ-8.4-2]
-    level: mid
+    level: basic
     prompt: >-
       חשבו את פולינום ברנשטיין
       $B_2f(x)=\sum_{k=0}^{2}f\left(\tfrac k2\right)\binom 2k x^k(1-x)^{2-k}$ עבור $f(x)=\left|x-\frac12\right|$
@@ -160,7 +170,7 @@ questions:
       נכון, $\frac3{16}$. ב-$x=\frac12$ כל המשקלים הם $\binom4k\frac1{16}$, והערכים
       $f\left(\frac k4\right)=\frac12,\frac14,0,\frac14,\frac12$, ולכן
       $B_4f\left(\frac12\right)=\frac{\frac12+4\cdot\frac14+0+4\cdot\frac14+\frac12}{16}=\frac{3}{16}$. ב-$n=2$ הערך
-      היה $\frac14$: השגיאה בנקודה הגרועה קטנה לאט, בערך כמו $\frac{1}{\sqrt n}$.
+      היה $\frac14$.
     wrongFeedback: 'בנקודה $\frac12$: $\binom4k\left(\frac12\right)^k\left(\frac12\right)^{4-k}=\frac{\binom4k}{16}$.'
     commonWrong:
       - value: 0
@@ -176,7 +186,7 @@ questions:
   - id: Q-8.4-variance
     type: numeric
     objectives: [OBJ-8.4-2]
-    level: mid
+    level: basic
     prompt: >-
       בהוכחה משתמשים בזהות $\sum_{k=0}^{n}\left(\frac kn-x\right)^2\binom nk x^k(1-x)^{n-k}=\frac{x(1-x)}{n}$.
       חשבו את הסכום עבור $n=10$ ו-$x=0.3$. תשובה מדויקת.
@@ -215,14 +225,17 @@ questions:
           בדיוק. ה-$n$ נבחר לפי $\delta$ ו-$M$ בלבד, ולכן אותו $n$ עובד בכל הקטע: זו ההתכנסות במידה שווה.
       - text: 'צריך את $\delta$ כדי לחסום את $|f|$ ב-$M$'
         feedback: >-
-          החסם $M$ בא ממשפט ויירשטראס על פונקציה רציפה בקטע סגור (מאינפי 1), לא מ-$\delta$.
+          החסם $M$ בא ממשפט ויירשטראס הראשון (משפט 5.4.1 באינפי 1: פונקציה רציפה בקטע סגור חסומה בו), לא מ-$\delta$.
+          את $\delta$ צריך למחוברים הקרובים.
+        misconception: MC-c8-bernstein-proof-roles
       - text: 'הזהות $\sum\left(\frac kn-x\right)^2p_{n,k}(x)=\frac{x(1-x)}{n}$ נכונה רק כש-$|x|<\delta$'
         feedback: 'הזהות היא חישוב אלגברי, נכון לכל $x$ ולכל $n$, ואין בה $\delta$.'
+        misconception: MC-c8-bernstein-proof-roles
 
   - id: Q-8.4-proof-rank
     type: rank
     objectives: [OBJ-8.4-2]
-    level: exam
+    level: mid
     prompt: >-
       הוכחה ש-$B_nf\to f$ במידה שווה ב-$[0,1]$ לכל $f$ רציפה ב-$[0,1]$. מסמנים
       $p_{n,k}(x)=\binom nk x^k(1-x)^{n-k}$; ידוע ש-$\sum_k p_{n,k}(x)=1$ ו-$\sum_k\left(\frac kn-x\right)^2p_{n,k}(x)=\frac{x(1-x)}{n}$,
@@ -231,7 +244,7 @@ questions:
     help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון (שני האומדנים האמצעיים יכולים לבוא בכל סדר).'
     items:
       - id: given
-        label: 'יהי $\varepsilon>0$. לפי משפט קנטור (מאינפי 1) יש $\delta>0$ כך ש-$|f(s)-f(x)|<\frac\varepsilon2$ כש-$|s-x|<\delta$; ולפי משפט ויירשטראס $|f|\le M$ ב-$[0,1]$.'
+        label: 'יהי $\varepsilon>0$. לפי משפט קנטור (מאינפי 1) יש $\delta>0$ כך ש-$|f(s)-f(x)|<\frac\varepsilon2$ כש-$|s-x|<\delta$; ולפי משפט ויירשטראס הראשון (משפט 5.4.1 באינפי 1) $|f|\le M$ ב-$[0,1]$.'
       - id: near
         label: 'הסכום על ה-$k$ עם $\left|\frac kn-x\right|<\delta$ הוא לכל היותר $\frac\varepsilon2\sum_kp_{n,k}(x)=\frac\varepsilon2$.'
       - id: far
@@ -263,7 +276,9 @@ questions:
       - text: 'לא נכון: $f$ אינה רציפה ב-$[0,1]$, ולכן משפט 8.4.4 אינו חל והקירוב נכשל'
         feedback: >-
           משפט שההנחה שלו אינה מתקיימת אינו אומר שהמסקנה נכשלת; הוא פשוט שותק. כאן אפשר לחזור על ההוכחה שלו בקטע
-          $[0,0.4]$, הרחק מהקפיצה. (בקטע $\left[0,\frac12\right)$ כולו, לעומת זאת, ההתכנסות למדרגה אינה במידה שווה.)
+          $[0,0.4]$, הרחק מהקפיצה. (בקטע $\left[0,\frac12\right)$ כולו, לעומת זאת, ההתכנסות למדרגה אינה במידה שווה, כפי
+          שראינו בשיעור אחרי המדרגה.)
+        misconception: MC-c4-lost-hypothesis-disproves
     reasons:
       - text: 'בוחרים $\delta\le0.05$ מרציפות במידה שווה של $f$ ב-$[0,0.45]$; המחוברים הקרובים תורמים פחות מ-$\frac\varepsilon2$, והרחוקים לכל היותר $2M\cdot\frac{x(1-x)}{n\delta^2}\le\frac{M}{2n\delta^2}$, בלי תלות ב-$x$'
         correct: true
@@ -274,9 +289,50 @@ questions:
         feedback: >-
           לא נכון: $B_nf(x)$ הוא ממוצע של **כל** הערכים $f\left(\frac kn\right)$, גם ליד $\frac12$. הקפיצה משפיעה, אבל
           המשקל שלה קטן, לפי מסקנה 8.4.3ב, ולכן התרומה שלה שואפת ל-$0$ במידה שווה ב-$[0,0.4]$.
-        misconception: MC-c8-bernstein-interpolates
+        misconception: MC-c8-bernstein-local
       - text: '$B_nf$ מתכנס ל-$f$ בכל נקודה $x\ne\frac12$, ולכן במידה שווה בכל קטע שאינו מכיל את $\frac12$'
         feedback: >-
           התכנסות בכל נקודה אינה גוררת התכנסות במידה שווה (שיעור 4.2): בקטע $\left[0,\frac12\right)$, שאינו מכיל את
-          $\frac12$, ההתכנסות למדרגה אינה במידה שווה. בקטע הסגור $[0,0.4]$ צריך את החסם האחיד של ההוכחה.
+          $\frac12$, ההתכנסות למדרגה אינה במידה שווה (ראו בשיעור, אחרי המדרגה). בקטע הסגור $[0,0.4]$ צריך את החסם
+          האחיד של ההוכחה.
         misconception: MC-c8-approx-pointwise
+
+  - id: Q-8.4-continuity-point
+    type: twotier
+    objectives: [OBJ-8.4-2]
+    level: exam
+    qualitative: true
+    prompt: >-
+      תהי $f:[0,1]\to\mathbb{R}$ חסומה, $|f|\le M$, ורציפה בנקודה אחת $x_0\in[0,1]$ (בשאר הנקודות אולי לא). נכון או לא
+      נכון: $B_nf(x_0)\to f(x_0)$?
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. ההוכחה של משפט 8.4.4, כשמריצים אותה בנקודה אחת, צריכה רק $\delta$ שמתאים לנקודה $x_0$, וזה בדיוק מה
+          שרציפות ב-$x_0$ נותנת; ואת החסם $M$ נותנת ההנחה, במקום משפט ויירשטראס הראשון.
+      - text: 'לא נכון: $f$ אינה רציפה ב-$[0,1]$, ולכן משפט 8.4.4 אינו חל, ו-$B_nf(x_0)$ אינו מתכנס ל-$f(x_0)$'
+        feedback: >-
+          כשההנחה של משפט אינה מתקיימת, המשפט שותק; הוא אינו אומר שהמסקנה נכשלת. למשל המדרגה ($0$ משמאל ל-$\frac12$,
+          $1$ מ-$\frac12$ והלאה) אינה רציפה ב-$[0,1]$, ובכל זאת $B_nf(0.2)\to0=f(0.2)$: הערך $B_nf(0.2)$ הוא המסה הרחוקה
+          עם $\delta=0.3$, ולפי מסקנה 8.4.3ב הוא לכל היותר $\frac{0.16}{0.09n}\to0$.
+        misconception: MC-c4-lost-hypothesis-disproves
+    reasons:
+      - text: 'מהרציפות ב-$x_0$ יש $\delta$ שבו המחוברים הקרובים תורמים פחות מ-$\frac\varepsilon2$; המחוברים הרחוקים תורמים לכל היותר $2M\cdot\frac{x_0(1-x_0)}{n\delta^2}\le\frac{M}{2n\delta^2}$ (מסקנה 8.4.3ב), וזה קטן מ-$\frac\varepsilon2$ מ-$n$ מסוים'
+        correct: true
+        feedback: >-
+          בדיוק: שלבים 1, 3, 4 ו-5 של הוכחת משפט 8.4.4, בנקודה $x_0$ בלבד. אין צורך ב-$\delta$ אחיד, כי אין צורך ב-$N$
+          אחיד. וההנחה ש-$f$ חסומה נחוצה: עבור $f(t)=4^{1/t}$ ל-$t>0$ ו-$f(0)=0$, שרציפה ב-$\frac12$, כל המחוברים
+          אי-שליליים, ולכן $B_nf\left(\frac12\right)\ge f\left(\frac1n\right)p_{n,1}\left(\frac12\right)=4^n\cdot n2^{-n}=n2^n\to\infty$.
+      - text: '$B_nf(x_0)$ נקבע רק על ידי ערכי $f$ בצמתים הקרובים ל-$x_0$, ושם $f$ קרובה ל-$f(x_0)$; לכן החסימות אינה משחקת תפקיד'
+        feedback: >-
+          $B_nf(x_0)$ הוא ממוצע משוקלל של **כל** הערכים $f\left(\frac kn\right)$. למחוברים הרחוקים משקל קטן אבל לא אפס,
+          ולכן צריך את $M$: בלי חסימות, $f(t)=4^{1/t}$ (עם $f(0)=0$) רציפה ב-$\frac12$, ובכל זאת
+          $B_nf\left(\frac12\right)\ge n2^n\to\infty$, בגלל המחובר של הצומת $\frac1n$ בלבד.
+        misconception: MC-c8-bernstein-local
+      - text: '$f$ רציפה ב-$x_0$, ולכן רציפה בקטע סגור סביב $x_0$; לפי משפט 8.4.4 באותו קטע, $B_nf\to f$ שם במידה שווה'
+        feedback: >-
+          שתי טעויות. רציפות בנקודה אינה רציפות בסביבה: $f(x)=(x-x_0)$ ברציונליים ו-$0$ באי-רציונליים רציפה ב-$x_0$
+          בלבד. וגם בקטע שבו $f$ רציפה, משפט 8.4.4 מדבר על פולינומי ברנשטיין **של הקטע הזה**, ואילו $B_nf$ משתמש בערכים
+          של $f$ בכל $[0,1]$.
+        misconception: MC-c8-bernstein-local

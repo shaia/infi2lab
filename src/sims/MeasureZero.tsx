@@ -39,7 +39,7 @@
  * READ-OUTS  data-readout = key, the number in [data-value] with its double in [data-num]:
  *   cover:  eps; rationals: N, total (ε(1 − 2^(−N))/2, data-num the value), under (data-under true|false; "הסכום קטן מ-ε" |
  *           "הסכום גדול מ-ε", data-num 1 | 0); cantor / middle-half: n, pieces (2^n), total ((2/3)^n or (1/2)^n as a fraction and a
- *           decimal; data-num the value), under; interval: N, total (= ε), uncovered (1 − ε, data-num), under (here "הסכום קטן מ-1":
+ *           decimal; data-num the value), under; interval: N, total (= ε), uncovered (1 − ε, data-num), under (here "התקציב קטן מ-1":
  *           data-under is total < 1, always true for ε < 1, and the figure says no cover of total < 1 exists).
  *   oscillation: eps; d-eps-count (riemann, jumps: the exact count, data-num it; xchi: "קטע", data-num 1; cantor-ind:
  *           "2^n = … קטעים בשלב n", data-num 2^n), riemann: Q (largest q with 1/q ≥ ε), jumps: jumps (the list's size 12);
@@ -212,7 +212,7 @@ function derive(s: State): Derived {
       base.uncovered = 1 - s.eps;
       base.under = s.eps < 1;
     }
-    base.underText = s.preset === 'interval' ? (base.under ? 'הסכום קטן מ-1' : 'הסכום שווה ל-1') : base.under ? 'הסכום קטן מ-ε' : 'הסכום גדול מ-ε';
+    base.underText = s.preset === 'interval' ? (base.under ? 'התקציב קטן מ-1' : 'התקציב שווה ל-1') :base.under ? 'הסכום קטן מ-ε' : 'הסכום גדול מ-ε';
     return base;
   }
   if (s.preset === 'riemann') {

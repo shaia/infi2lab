@@ -102,6 +102,24 @@ test.describe('lesson 8.1: countable sets', () => {
     await expect.poll(async () => (await tasks(page))[`${FIG}:trap-rule`]).toBeTruthy();
   });
 
+  test('the preset chips are offered: from the proof\'s table the learner picks the trap, switches to 9 − d, and ticks trap-rule', async ({ page }) => {
+    await page.goto(LESSON);
+    const fig = await figure(page);
+    await step(page, 'cantor-theorem');
+    await expect.poll(() => num(fig, 'y')).toBeCloseTo(0.554545, 9);
+    await freezeSteps(page);
+    expect((await tasks(page))[`${FIG}:trap-rule`]).toBeFalsy();
+    for (const name of ['טבלה כלשהי', 'המלכודת', 'שברים פשוטים']) {
+      await expect(fig.getByRole('button', { name })).toHaveCount(1);
+    }
+    await fig.getByRole('button', { name: 'המלכודת' }).click();
+    await expect.poll(() => num(fig, 'y')).toBeCloseTo(0.455555, 9);
+    await fig.getByRole('button', { name: '9 − d' }).click();
+    await expect.poll(() => num(fig, 'y')).toBeCloseTo(0.499999, 9);
+    await expect(ro(fig, 'differs')).toHaveAttribute('data-collision', 'true');
+    await expect.poll(async () => (await tasks(page))[`${FIG}:trap-rule`]).toBeTruthy();
+  });
+
   test('the Cantor step shows y = 0.554545 on the table; raising the 4th diagonal digit to 5 makes y\'s 4th digit 4 and ticks flip-digit', async ({ page }) => {
     await page.goto(LESSON);
     const fig = await figure(page);

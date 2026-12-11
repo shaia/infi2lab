@@ -149,3 +149,32 @@ describe('the weight panel: far mass and the Chebyshev bound', () => {
     expect(farBound(400, 0.5, 0.15)).toBeCloseTo(0.0277777777778, 12);
   });
 });
+
+describe('sqrtabs: sqrt|x - 1/2|, not Lipschitz, B_n f(1/2) a float probe (mpmath)', () => {
+  it('B_n f(1/2) is 0.2379, 0.1730, 0.1292 at n = 30, 120, 400, and there is no exact rational', () => {
+    const f = PRESETS.sqrtabs.f;
+    const got = [30, 120, 400].map((n) => bernstein(f, n, 0.5));
+    expect(got[0]).toBeCloseTo(0.2379, 3);
+    expect(got[1]).toBeCloseTo(0.173, 3);
+    expect(got[2]).toBeCloseTo(0.1292, 3);
+    expect(PRESETS.sqrtabs.exactAtHalf).toBeUndefined();
+    expect(PRESETS.sqrtabs.lipschitz).toBeUndefined();
+    expect(exactErrAtHalf('sqrtabs', 30)).toBeNull();
+  });
+
+  it('the sup error is attained at 1/2 and reported with its location', () => {
+    const s = supError('sqrtabs', 120);
+    expect(s.exact).toBe(false);
+    expect(s.at).toBe(0.5);
+    expect(s.value).toBeCloseTo(0.173, 3);
+  });
+});
+
+describe('lip-under: L/(2 sqrt n) <= 0.1 for |x - 1/2| (L = 1) first holds at n = 25', () => {
+  it('least n is 25, and the true sup error there is far below the bound', () => {
+    let first = -1;
+    for (let n = 1; n <= 100 && first < 0; n++) if (lipBound(PRESETS.abs.lipschitz!, n) <= 0.1 + 1e-12) first = n;
+    expect(first).toBe(25);
+    expect(bernsteinData('abs', 25).sup).toBeLessThan(0.1);
+  });
+});

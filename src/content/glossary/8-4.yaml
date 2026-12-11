@@ -15,3 +15,17 @@
     הערכים $f\left(\frac kn\right)$ במשקלים $\binom nk x^k(1-x)^{n-k}$ שסכומם $1$. אם $f$ רציפה, $B_nf\to f$ במידה
     שווה ב-$[0,1]$.
   lesson: '8.4'
+- id: far-mass
+  term: המסה הרחוקה
+  en: far mass (of the Bernstein weights)
+  definition: >-
+    לנקודה $x\in[0,1]$, ל-$n$ ול-$\delta>0$: סכום המשקלים $p_{n,k}(x)=\binom nk x^k(1-x)^{n-k}$ של ה-$k$-ים הרחוקים,
+    אלה עם $\left|\frac kn-x\right|\ge\delta$. לפי מסקנה 8.4.3ב היא לכל היותר $\frac{x(1-x)}{n\delta^2}\le\frac{1}{4n\delta^2}$.
+  lesson: '8.4'
+- id: lagrange-interpolation
+  term: פולינומי לגרנז'
+  en: Lagrange interpolation polynomials
+  definition: >-
+    לנקודות שונות $x_1,\dots,x_m$: $L_j(x)=\prod_{i\ne j}\frac{x-x_i}{x_j-x_i}$ (ו-$L_1\equiv1$ כש-$m=1$). כל $L_j$ פולינום
+    ממעלה $m-1$, ששווה ל-$1$ ב-$x_j$ ול-$0$ בשאר הנקודות; לכן $\sum_jc_jL_j$ הוא פולינום שמקבל בכל $x_j$ את הערך $c_j$.
+  lesson: '8.4'

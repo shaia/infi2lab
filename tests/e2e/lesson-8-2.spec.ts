@@ -74,6 +74,14 @@ test.describe('lesson 8.2: measure zero and the Cantor set', () => {
     expect((await tasks(page))[`${FIG}:cantor-under-eps`]).toBeFalsy();
   });
 
+  test('the interval step asks with N = 200 and ε = 0.99: the uncovered part reads 1 − ε = 0.01, whatever N', async ({ page }) => {
+    await page.goto(LESSON);
+    const fig = await figure(page);
+    await step(page, fig, 2, 0.99);
+    await expect.poll(() => num(fig, 'N')).toBe(200);
+    expect(await num(fig, 'uncovered')).toBeCloseTo(0.01, 10);
+  });
+
   test('the Check has its five bank questions, and worked solutions stay closed until opened', async ({ page }) => {
     await page.goto(LESSON);
     for (const id of ['Q-8.2-def', 'Q-8.2-countable', 'Q-8.2-converse', 'Q-8.2-no-seven', 'Q-8.2-irrationals']) {
